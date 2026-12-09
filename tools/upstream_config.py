@@ -11,7 +11,7 @@ DOCS_BUILD_DIR = ROOT / "docs" / "_build"
 MANIFEST_PATH = ROOT / "upstream_manifest.json"
 FETCH_STATE_PATH = UPSTREAM_DIR / "fetch_state.json"
 
-SKIP_SOURCE_DOCS = {"genindex.md"}
+SKIP_SOURCE_DOCS = {"genindex.md", "html_versions.md"}
 
 STATIC_ASSET_PATHS = [
     "_static/orca.svg",
@@ -24,4 +24,5 @@ PDF_ASSET_PATH = "_static/pdf/orca.pdf"
 HAND_MAINTAINED_SOURCE_FILES = {
     "conf.py",
     "_static/css/custom.css",
+    "_static/js/sw_cleanup.js",
 }

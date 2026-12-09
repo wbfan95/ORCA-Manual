@@ -37,12 +37,6 @@
 
 ::::
 
-```{toctree}
-:maxdepth: 2
-:hidden:
-
-html_versions
-```
 
 # ORCA 7.0 Manual
 

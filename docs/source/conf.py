@@ -67,6 +67,7 @@ html_title = "ORCA 7.0 Manual"
 html_logo = "_static/orca.svg"
 html_static_path = ["_static"]
 html_css_files = ["css/custom.css"]
+html_js_files = ["js/sw_cleanup.js"]
 html_copy_source = False
 
 html_theme_options = {

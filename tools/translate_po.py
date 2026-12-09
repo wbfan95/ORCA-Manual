@@ -41,12 +41,11 @@ ENV_PATH = ROOT / ".env"
 DEFAULT_GEMINI_MODEL = "gemini-3.1-flash-lite-preview"
 RETRY_BACKOFF_SECONDS = (10.0, 20.0, 40.0, 60.0, 60.0, 60.0)
 
-# Exact 4 disjoint groups covering 100% of all 148 .po files under LC_MESSAGES.
+# Exact 4 disjoint groups covering 100% of all 147 .po files under LC_MESSAGES.
 GROUP_SPECS: dict[str, tuple[str, ...]] = {
     "g1": (
         "index.po",
         "bibliography.po",
-        "html_versions.po",
         "contents/preface/",
         "contents/quickstartguide/",
         "contents/essentials/",
@@ -124,8 +123,8 @@ def partition_all_po_files(locale_dir: Path = LOCALE) -> dict[str, list[str]]:
     assert len(union_set) == len(all_rels), (
         f"Group partition covers {len(union_set)} of {len(all_rels)} .po files"
     )
-    if locale_dir == LOCALE and len(all_rels) == 148:
-        assert len(union_set) == 148
+    if locale_dir == LOCALE and len(all_rels) == 147:
+        assert len(union_set) == 147
     return partitioned
 
 

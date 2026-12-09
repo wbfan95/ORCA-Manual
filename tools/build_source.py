@@ -40,6 +40,9 @@ LOWERCASE_FILTER_RE = re.compile(r"^(:filter:\s*)false(\s*)$", re.M)
 INDEX_DUP_BIB_RE = re.compile(
     r"(?m)^(?P<fence>`{3,})\{bibliography\}\n:filter:\s*cited\n(?P=fence)[ \t]*\n?"
 )
+INDEX_HTML_VERSIONS_TOCTREE_RE = re.compile(
+    r"(?m)^(?P<fence>`{3,})\{toctree\}\n(?::[^\n]*\n)*\n*html_versions\n(?P=fence)[ \t]*\n?"
+)
 
 
 def clean_generated_source(source_dir: Path = DOCS_SOURCE_DIR) -> list[str]:
@@ -98,6 +101,17 @@ def transform_source_text(rel_md: str, text: str) -> tuple[str, list[dict[str, A
                     "doc": rel_md,
                     "type": "normalize_toctree_double_slash",
                     "detail": "contents/structurereactivity//index_structurereactivity -> contents/structurereactivity/index_structurereactivity",
+                }
+            )
+
+        updated, count = INDEX_HTML_VERSIONS_TOCTREE_RE.subn("", normalized)
+        if count:
+            normalized = updated
+            transforms.append(
+                {
+                    "doc": rel_md,
+                    "type": "remove_index_html_versions_toctree",
+                    "count": count,
                 }
             )
 

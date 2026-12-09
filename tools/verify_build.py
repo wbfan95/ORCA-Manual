@@ -23,7 +23,10 @@ from tools.upstream_config import (
     UPSTREAM_DIR,
 )
 
-EXCLUDED_DOCNAMES = {"contents/utilitiesvisualization/property_file_list"}
+EXCLUDED_DOCNAMES = {
+    "contents/utilitiesvisualization/property_file_list",
+    "html_versions",
+}
 EXPECTED_FEATURE_CARDS = ("DFT", "DLPNO-CC", "Conformers (GOAT)", "SURFF")
 SPOT_CHECK_CITATION_PAGES = (
     "contents/modelchemistries/CASSCF.html",
@@ -162,6 +165,9 @@ def check_page_coverage(html_dir: Path, upstream_dir: Path) -> CheckResult:
         elif target.stat().st_size == 0:
             empty.append(rel)
 
+    if (html_dir / "html_versions.html").exists():
+        issues.append("Unexpected html_versions.html exists in built HTML")
+
     actual_count = sum(1 for _ in html_dir.rglob("*.html"))
     issues = [f"Missing: {rel}" for rel in missing] + [f"Empty: {rel}" for rel in empty]
     return CheckResult(
@@ -242,12 +248,30 @@ def check_homepage(html_dir: Path, soups: SoupCache) -> CheckResult:
     if not pdf_links:
         issues.append("Missing 'Download PDF' link on index.html")
 
+    raw_index_html = index_path.read_text(encoding="utf-8", errors="replace")
+    if "html_versions" in raw_index_html:
+        issues.append("Unexpected 'html_versions' reference found in index.html")
+
+    sw_scripts = [
+        sc.get("src", "")
+        for sc in soup.select("script[src]")
+        if "sw_cleanup.js" in (sc.get("src") or "")
+    ]
+    if not sw_scripts:
+        issues.append("Missing 'sw_cleanup.js' <script> reference on index.html")
+    else:
+        for src in sw_scripts:
+            target = (index_path.parent / unquote(urlparse(src).path)).resolve()
+            if not target.is_file() or target.stat().st_size == 0:
+                issues.append(f"sw_cleanup.js target missing or empty: {target}")
+
     return CheckResult(
         name="Homepage (index.html)",
         passed=not issues,
         summary=(
             f"feature_cards={len(cards)}, orca_svg={len(logo_imgs)}, "
-            f"doc_biblioentry={len(bib_entries)}, pdf_links={len(pdf_links)}"
+            f"doc_biblioentry={len(bib_entries)}, pdf_links={len(pdf_links)}, "
+            f"sw_cleanup={len(sw_scripts)}"
         ),
         details=issues,
     )

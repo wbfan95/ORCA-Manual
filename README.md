@@ -5,7 +5,7 @@ Reproducible Sphinx source mirror, verification suite, and localization-ready bu
 ## Why ReadTheDocs / Sphinx + MyST + Furo + gettext (`sphinx-intl`)
 
 - **Native parity with upstream ORCA 7.0 docs**: The upstream manual is built with Sphinx, MyST-Parser (`.md`), Furo, `sphinxcontrib-bibtex`, `sphinx-design`, `sphinx-subfigure`, `linuxdoc.rstFlatTable`, `sphinx-copybutton`, and MathJax. Rebuilding in the exact same stack preserves equations, subfigures, `flat-table` row/col spans, custom ORCA input lexers (`orca`, `orcainput`, `orcainputcompound`), and exact `[1]`–`[916]` citation numbering.
-- **First-class localization (`gettext` + `sphinx-intl`)**: Sphinx extracts `148` `.pot` message catalogs (`26,799` translatable `msgid` entries) with `gettext_compact = False` and `locale_dirs = ["../locale"]`. Translated `.po` files plug directly into `docs/locale/<lang>/LC_MESSAGES/` and ReadTheDocs builds via the `READTHEDOCS_LANGUAGE` hook in `docs/source/conf.py`.
+- **First-class localization (`gettext` + `sphinx-intl`)**: Sphinx extracts `147` `.pot` message catalogs (`26,795` translatable `msgid` entries) with `gettext_compact = False` and `locale_dirs = ["../locale"]`. Translated `.po` files plug directly into `docs/locale/<lang>/LC_MESSAGES/` and ReadTheDocs builds via the `READTHEDOCS_LANGUAGE` hook in `docs/source/conf.py`.
 - **Single source for Web & PDF**: The same MyST source tree targets ReadTheDocs HTML (`furo`) and future XeLaTeX PDF builds (`latex_engine = "xelatex"`, including CJK font support for `zh_CN`).
 
 ## Repository Layout & Ownership Boundary
@@ -22,6 +22,7 @@ Reproducible Sphinx source mirror, verification suite, and localization-ready bu
 | `requirements-tools.txt` | Additional crawler/HTML/PO tooling dependencies (`beautifulsoup4`, `requests`, `polib`) |
 | `docs/source/conf.py` | Sphinx config, MyST extensions, custom lexers, `READTHEDOCS_LANGUAGE`, BibTeX O(C+E) & `_rebind_foreign_documents` build speedup, XeLaTeX hooks |
 | `docs/source/_static/css/custom.css` | Custom Furo theme CSS overrides |
+| `docs/source/_static/js/sw_cleanup.js` | Cleans stale root-origin Service Worker caches under project subpaths (e.g., `/ORCA-Manual`) |
 | `tools/upstream_config.py` | Shared paths, upstream URL, static assets, and `HAND_MAINTAINED_SOURCE_FILES` |
 | `tools/fetch_upstream.py` | Incremental HTTP sync (`ETag`/`Last-Modified` -> `304 Not Modified`) & manifest writer |
 | `tools/resolve_images.py` | Image path resolution and raw-HTML image staging (`_static/upstream_images/`) |
@@ -36,7 +37,7 @@ Reproducible Sphinx source mirror, verification suite, and localization-ready bu
 | :--- | :---: | :--- |
 | `upstream/` | Yes | `tools/fetch_upstream.py` (cached upstream `.md.txt`, `.html`, images, `searchindex.js`, `fetch_state.json`) |
 | `upstream_manifest.json` | No | `tools/fetch_upstream.py` (SHA-256, ETag, Last-Modified inventory of upstream files) |
-| `docs/source/contents/`, `index.md`, `bibliography.md`, `html_versions.md` | No | `tools/build_source.py` (`149` converted MyST `.md` docs; `genindex.md` skipped so Sphinx builds a real index) |
+| `docs/source/contents/`, `index.md`, `bibliography.md` | No | `tools/build_source.py` (`148` converted MyST `.md` docs; `genindex.md` & `html_versions.md` skipped) |
 | `docs/source/images/`, `docs/source/_static/upstream_images/`, `docs/source/_static/orca.svg` | No | `tools/build_source.py` + `tools/resolve_images.py` (`282` doc images + `2` staged raw-HTML images) |
 | `docs/source/bibliography.bib` | No | `tools/build_bibliography.py` (`1,287` BibTeX entries: `916` global cited + `371` chapter-only) |
 | `docs/_build/` | Yes | Sphinx (`html/`, `gettext/`, `warnings_*.txt`) and `build_source.py` (`sync_report.json`) |
@@ -108,7 +109,7 @@ Offline rebuild from an already populated `upstream/` cache:
 
 - **Terminology (`docs/terms/`, `tools/export_glossary.py`)**: `docs/terms/glossary_orca7.csv` (master glossary), `docs/terms/glossary_llm.json`, `docs/terms/glossary_google_v3.csv`, and `docs/terms/property_reference_zh.json`, regenerated via `tools/export_glossary.py`.
 - **Localization layout & guides (`docs/locale/`)**:
-  - `docs/locale/zh_CN/LC_MESSAGES/*.po` (`148` `.po` catalogs; **100.0% translated**: `26,799 / 26,799` entries, `0` untranslated, `0` fuzzy)
+  - `docs/locale/zh_CN/LC_MESSAGES/*.po` (`147` `.po` catalogs; **100.0% translated**: `26,795 / 26,795` entries, `0` untranslated, `0` fuzzy)
   - `docs/locale/PROGRESS.md` (auto-generated chapter completion summary)
   - `docs/locale/fuzzy_tm.jsonl` (fuzzy translation memory candidates for review)
   - `docs/locale/TERMINOLOGY_DECISIONS.md` and `docs/locale/TRANSLATION_GUIDE.md`
@@ -162,7 +163,7 @@ Offline rebuild from an already populated `upstream/` cache:
 
 `.github/workflows/deploy-pages.yml` runs on every `push` to `main` (and `workflow_dispatch`): it runs gettext extraction, `sphinx-intl build`, strict `check_translation.py` (without `--allow-untranslated`, enforcing 100% completion, 0 fuzzy, 0 MO diffs), English + `zh_CN` HTML builds with 0-warning assertions, `check_translation.py --html`, and deploys a combined `site/` artifact with Chinese HTML at `/` and English HTML at `/en/` (with `.nojekyll`). PR checks run via `.github/workflows/docs-build.yml` (also enforcing strict `check_translation.py`).
 
-To activate GitHub Pages in the repository, set **Settings -> Pages -> Source** to **GitHub Actions**. Keeping the repository name `ORCA-Manual` gives the canonical URL `https://wbfan95.github.io/ORCA-Manual/` (Chinese at `/`, English at `/en/`). Note that GitHub Pages project subpaths are **case-sensitive** and match the exact repository name (`ORCA-Manual`), so lowercase `/orca-manual/` returns `404` unless the repository itself is lowercase `orca-manual` or a redirect page is placed in `wbfan95.github.io`.
+To activate GitHub Pages in the repository, set **Settings -> Pages -> Source** to **GitHub Actions**. Keeping the repository name `ORCA-Manual` gives the canonical URL `https://wbfan95.github.io/ORCA-Manual/` (Chinese at `/`, English at `/en/`). Note that GitHub Pages project subpaths are **case-sensitive** and match the exact repository name (`ORCA-Manual`), so lowercase `/orca-manual/` returns `404` unless the repository itself is lowercase `orca-manual` or a redirect page is placed in `wbfan95.github.io`. When hosting under a root user-site Chirpy Jekyll blog with PWA enabled, add `pwa.cache.deny_paths: ["/ORCA-Manual"]` in the root blog's `_config.yml` alongside `docs/source/_static/js/sw_cleanup.js` so the root Service Worker does not intercept `/ORCA-Manual/` subpaths.
 
 ### XeLaTeX PDF Generation
 
