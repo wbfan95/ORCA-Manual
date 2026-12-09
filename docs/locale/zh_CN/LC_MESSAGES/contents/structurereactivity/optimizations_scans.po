@@ -46,6 +46,8 @@ msgid ""
 "energy barriers. ORCA supports scans over bond lengths (`B`), bond angles "
 "(`A`), dihedral angles (`D`), and Generalized Internal Coordinates (`G`)."
 msgstr ""
+"在弛豫势能面扫描中，所选坐标在给定范围内变化，并在每个点上进行一次受限几何优化。这可以揭示过渡态、反应机理或近似的能垒。ORCA "
+"支持对键长（`B`）、键角（`A`）、二面角（`D`）以及广义内坐标（`G`）进行扫描。"
 
 #: ../../source/contents/structurereactivity/optimizations_scans.md:13
 msgid ""
@@ -127,7 +129,7 @@ msgstr "OH 自由基从 CH$_4$ 上夺取氢原子的弛豫势能面扫描（B3LY
 
 #: ../../source/contents/structurereactivity/optimizations_scans.md:99
 msgid "Generalized Internal Coordinates"
-msgstr ""
+msgstr "广义内坐标"
 
 #: ../../source/contents/structurereactivity/optimizations_scans.md:101
 msgid ""
@@ -140,6 +142,9 @@ msgid ""
 "process may be   modeled using the difference between bond distances as the "
 "coordinate."
 msgstr ""
+"[广义内坐标](#sec:structurereactivity.geomopt.incgic) "
+"为研究反应过程中涉及多个键、角度或二面角坐标的过程提供了对内坐标的补充描述。使用 GIC，可以将内坐标的线性组合固定为扫描所需的特定值。例如，在 SN2"
+" 反应中，一个键形成的同时另一个键断裂，整个过程可以使用键长之差作为坐标进行建模。"
 
 #: ../../source/contents/structurereactivity/optimizations_scans.md:109
 msgid ""
@@ -149,18 +154,21 @@ msgid ""
 "   the following input scans the difference between the C–Br and C–Cl bond "
 "lengths."
 msgstr ""
+"若要请求使用 GIC 进行扫描，应首先使用 [`ADD_GIC`](#sec:structurereactivity.geomopt.incgic) "
+"模块定义该 GIC，然后可以在 `scan` 模块中请求对该坐标进行扫描。例如，以下输入扫描了 C–Br 和 C–Cl 键长之差。"
 
 #: ../../source/contents/structurereactivity/optimizations_scans.md:136
 msgid ""
 "Relaxed surface scan for the SN2 reaction of CH$_3$Cl + Br$^-$ using a "
 "generalized internal Coordinate (B3LYP/SV(P))."
-msgstr ""
+msgstr "使用广义内坐标对 CH$_3$Cl + Br$^-$ 的 SN2 反应进行弛豫势能面扫描（B3LYP/SV(P)）。"
 
 #: ../../source/contents/structurereactivity/optimizations_scans.md:140
 msgid ""
 "The definition of `ADD_GIC` follows Section [Modifying Redundant "
 "Internal](#sec:structurereactivity.geomopt.modifredint)."
 msgstr ""
+"`ADD_GIC` 的定义遵循 [修改冗余内坐标](#sec:structurereactivity.geomopt.modifredint) 一节。"
 
 #: ../../source/contents/structurereactivity/optimizations_scans.md:141
 msgid ""
@@ -169,12 +177,14 @@ msgid ""
 "for scanning GICs should be expressed using positions and distances  in "
 "Ångströms, and angles in radians."
 msgstr ""
+"与分配给 [受限优化](#sec:structurereactivity.optimization.constrained) 的值相同，扫描 GIC "
+"的值应使用 Ångström 为单位的位置和距离，以及弧度为单位的角度来表示。"
 
 #: ../../source/contents/structurereactivity/optimizations_scans.md:144
 msgid ""
 "Inclusion of Cartesian components in a GIC may break the translational "
 "and/or rotational invariance of the optimizer."
-msgstr ""
+msgstr "在 GIC 中包含笛卡尔分量可能会破坏优化器的平移和/或旋转不变性。"
 
 #: ../../source/contents/structurereactivity/optimizations_scans.md:148
 msgid "Multidimensional Scans"
@@ -329,7 +339,7 @@ msgstr "`G 3 end`"
 msgid ""
 "Scan Generalized Internal coordinate 3 (numbering start from zero) defined "
 "in `ADD_GIC`."
-msgstr ""
+msgstr "扫描在 `ADD_GIC` 中定义的广义内坐标 3（编号从零开始）。"
 
 #: ../../source/contents/structurereactivity/optimizations_scans.md:273
 msgid "`Simul_Scan`"

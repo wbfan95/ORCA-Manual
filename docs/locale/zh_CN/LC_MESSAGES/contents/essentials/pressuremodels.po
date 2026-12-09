@@ -22,13 +22,13 @@ msgstr ""
 
 #: ../../source/contents/essentials/pressuremodels.md:5
 msgid "Pressure Models"
-msgstr ""
+msgstr "压力模型"
 
 #: ../../source/contents/essentials/pressuremodels.md:7
 msgid ""
 "ORCA provides two models to simulate hydrostatic pressure applied on a "
 "molecular cavity:"
-msgstr ""
+msgstr "ORCA 提供了两种模型来模拟施加在分子空腔上的静水压力："
 
 #: ../../source/contents/essentials/pressuremodels.md:9
 #, python-brace-format
@@ -36,6 +36,8 @@ msgid ""
 "**{ref}`pressure–volume work <sec:essentials.pressuremodels.pv>`** (pV) of "
 "the cavity, and"
 msgstr ""
+"**{ref}`pressure–volume work <sec:essentials.pressuremodels.pv>`**（空腔的压力-"
+"体积功，pV），以及"
 
 #: ../../source/contents/essentials/pressuremodels.md:10
 #, python-brace-format
@@ -44,6 +46,8 @@ msgid ""
 "compresses the electron density with Gaussian potentials on the cavity "
 "surface."
 msgstr ""
+"**{ref}`GOSTSHYP "
+"<sec:essentials.pressuremodels.gostshyp>`**，它通过空腔表面的高斯势来压缩电子密度。"
 
 #: ../../source/contents/essentials/pressuremodels.md:12
 #, python-brace-format
@@ -53,6 +57,9 @@ msgid ""
 "the gas phase energy $E_0$ of the molecule, together with those of any other"
 " MOIST component, such as a continuum solvation model:"
 msgstr ""
+"两者都是 MOIST {cite}`wittmann2026moist` (第 "
+"{ref}`sec:essentials.solvationmodels.moist` 节) 的组成部分。它们的能量与分子的气相能量 $E_0$ "
+"以及任何其他 MOIST 组件（例如连续溶剂化模型）的能量相加："
 
 #: ../../source/contents/essentials/pressuremodels.md:15
 #, python-brace-format
@@ -70,24 +77,26 @@ msgid ""
 "(e.g., [14]helicene in {numref}`fig:essentials.pressuremodels.helicene`), "
 "and thus also reactivity and spectra."
 msgstr ""
+"高压会改变分子性质，例如能量和几何结构（例如 {numref}`fig:essentials.pressuremodels.helicene` 中的 "
+"[14]螺旋烯），从而也改变反应性和光谱。"
 
 #: ../../source/contents/essentials/pressuremodels.md:26
 msgid "1 GPa"
-msgstr ""
+msgstr "1 GPa"
 
 #: ../../source/contents/essentials/pressuremodels.md:26
 msgid "10 GPa"
-msgstr ""
+msgstr "10 GPa"
 
 #: ../../source/contents/essentials/pressuremodels.md:26
 msgid "25 GPa"
-msgstr ""
+msgstr "25 GPa"
 
 #: ../../source/contents/essentials/pressuremodels.md:30
 msgid ""
 "[14]Helicene at pressures of 1, 10 and 25 GPa, computed with NATIVE-GFN2-xTB"
 " and the pV model."
-msgstr ""
+msgstr "在 1、10 和 25 GPa 压力下的 [14]螺旋烯，使用 NATIVE-GFN2-xTB 和 pV 模型计算。"
 
 #: ../../source/contents/essentials/pressuremodels.md:33
 #, python-brace-format
@@ -98,18 +107,21 @@ msgid ""
 "cavity (see {ref}`sec:essentials.pressuremodels.cavity`), such simulations "
 "also give pressure-dependent molecular volumes."
 msgstr ""
+"高压模拟也可用于研究压力下的反应，例如 {numref}`fig:essentials.pressuremodels.reaction` 中压力诱导的 "
+"Diels–Alder 反应。使用等密度 DROP 空腔（参见 "
+"{ref}`sec:essentials.pressuremodels.cavity`），此类模拟还能给出与压力相关的分子体积。"
 
 #: ../../source/contents/essentials/pressuremodels.md:41
 msgid "(a) p = 0.4 GPa, V = 42.5 Å³"
-msgstr ""
+msgstr "(a) p = 0.4 GPa, V = 42.5 Å³"
 
 #: ../../source/contents/essentials/pressuremodels.md:44
 msgid "(b) p = 25.6 GPa, V = 34.3 Å³"
-msgstr ""
+msgstr "(b) p = 25.6 GPa, V = 34.3 Å³"
 
 #: ../../source/contents/essentials/pressuremodels.md:47
 msgid "(c) p = 51.2 GPa, V = 28.3 Å³"
-msgstr ""
+msgstr "(c) p = 51.2 GPa, V = 28.3 Å³"
 
 #: ../../source/contents/essentials/pressuremodels.md:51
 msgid ""
@@ -118,16 +130,18 @@ msgid ""
 "Isodensity-DROP cavity along the reaction path for three applied pressures "
 "$p$, with the associated cavity volumes $V$."
 msgstr ""
+"使用 GOSTSHYP 和等密度 DROP 空腔模拟的压力诱导 Diels–Alder 反应。该图显示了沿反应路径在三种施加压力 $p$ 下被等密度 "
+"DROP 空腔包围的几何结构，以及相关的空腔体积 $V$。"
 
 #: ../../source/contents/essentials/pressuremodels.md:56
 msgid "Quick Start"
-msgstr ""
+msgstr "快速入门"
 
 #: ../../source/contents/essentials/pressuremodels.md:58
 msgid ""
 "The pressure is given with the keyword, in GPa or in bar; a unit is "
 "required:"
-msgstr ""
+msgstr "压力通过关键字给出，单位为 GPa 或 bar；必须指定单位："
 
 #: ../../source/contents/essentials/pressuremodels.md:66
 #, python-brace-format
@@ -142,6 +156,11 @@ msgid ""
 "geometry optimizations under pressure are available for all cavities; the MT"
 " reference surfaces are limited to single points."
 msgstr ""
+"每个关键字单独描述了气相中受压的分子；不需要连续模型。pV 和 GOSTSHYP 可以相互结合，也可以与任何 MOIST "
+"连续模型结合，从而在同一个空腔上描述溶剂化和压力（第 {ref}`sec:essentials.pressuremodels.combining` "
+"节）。两者适用于所有 MOIST 空腔，尽管并非所有空腔都推荐用于 GOSTSHYP（第 "
+"{ref}`sec:essentials.pressuremodels.cavity` 节）。所有空腔均可进行压力下的几何优化解析梯度计算；MT "
+"参考表面仅限于单点计算。"
 
 #: ../../source/contents/essentials/pressuremodels.md:71
 msgid ""
@@ -149,6 +168,8 @@ msgid ""
 "at once with `Pressure` or for each model with `PV_Pressure` and "
 "`GOSTSHYP_Pressure`. These values override those of the keyword line:"
 msgstr ""
+"在 `%moist` 块中，压力以 GPa 为单位给出，可以通过 `Pressure` 同时为两个模型设置，也可以通过 `PV_Pressure` 和 "
+"`GOSTSHYP_Pressure` 分别设置。这些值会覆盖关键字行中的设置："
 
 #: ../../source/contents/essentials/pressuremodels.md:85
 #, python-brace-format
@@ -159,10 +180,13 @@ msgid ""
 "especially GOSTSHYP, the cavity is a crucial consideration, see "
 "{ref}`sec:essentials.pressuremodels.cavity`."
 msgstr ""
+"对于所有 MOIST 计算，除非另有要求，否则默认使用 SvdW-DROP 空腔（第 "
+"{ref}`sec:essentials.solvationmodels.moist.cavities` 节）。对于压力模型，特别是 "
+"GOSTSHYP，空腔是一个关键考量因素，参见 {ref}`sec:essentials.pressuremodels.cavity`。"
 
 #: ../../source/contents/essentials/pressuremodels.md:88
 msgid "pV or GOSTSHYP?"
-msgstr ""
+msgstr "pV 还是 GOSTSHYP？"
 
 #: ../../source/contents/essentials/pressuremodels.md:91
 msgid ""
@@ -173,6 +197,9 @@ msgid ""
 "such as GFN2-xTB; on the Isodensity-DROP cavity, pV also compresses the "
 "electron density at only a small increase in computational cost."
 msgstr ""
+"如果主要关注压力对结构的影响（例如几何结构、构象能量和反应能量或分子体积），请选择 "
+"pV。它是更简单、更快速的模型，在静态空腔上几乎不增加计算成本，因此非常适合超大体系和半经验方法（如 GFN2-xTB）；在等密度 DROP "
+"空腔上，pV 还能仅以极小的额外计算成本压缩电子密度。"
 
 #: ../../source/contents/essentials/pressuremodels.md:94
 #, python-brace-format
@@ -184,14 +211,17 @@ msgid ""
 "combine both models (Section "
 "{ref}`sec:essentials.pressuremodels.combining`)."
 msgstr ""
+"如果关注电子结构本身（例如压力下的轨道能量、能隙或光谱），请选择 GOSTSHYP，因为它直接作用于电子密度。它对空腔更敏感，应与 SvdW-DROP "
+"或等密度 DROP 空腔配合使用。结合两种模型也可能是有益的（第 "
+"{ref}`sec:essentials.pressuremodels.combining` 节）。"
 
 #: ../../source/contents/essentials/pressuremodels.md:100
 msgid "Pressure–Volume Work (pV)"
-msgstr ""
+msgstr "压力-体积功 (pV)"
 
 #: ../../source/contents/essentials/pressuremodels.md:112
 msgid "pV pressure applied to an Isodensity-DROP cavity."
-msgstr ""
+msgstr "施加于等密度 DROP 空腔的 pV 压力。"
 
 #: ../../source/contents/essentials/pressuremodels.md:119
 #, python-brace-format
@@ -199,6 +229,8 @@ msgid ""
 "The pV model {cite}`spooner2014compressed,zeller2025pressure` adds the work "
 "of the applied pressure $p$ on the cavity volume $V$,"
 msgstr ""
+"pV 模型 {cite}`spooner2014compressed,zeller2025pressure` 将施加压力 $p$ 对空腔体积 $V$ "
+"所做的功加入总能量中，"
 
 #: ../../source/contents/essentials/pressuremodels.md:121
 #, python-brace-format
@@ -214,6 +246,10 @@ msgid ""
 "areas $a_i$, positions $\\mathbf{r}_i$ and normals $\\mathbf{n}_i$ of the "
 "surface points, measured from the nuclear centroid $\\mathbf{c}$."
 msgstr ""
+"这使得总能量成为一种类似于焓的量。根据散度定理，体积由空腔表面得出，$V = \\tfrac13 \\sum_i "
+"a_i\\,(\\mathbf{r}_i - \\mathbf{c})\\cdot\\mathbf{n}_i$，其中 "
+"$a_i$、$\\mathbf{r}_i$ 和 $\\mathbf{n}_i$ 分别为表面点的面积、位置（相对于原子核几何中心 "
+"$\\mathbf{c}$ 测量）和法向量。"
 
 #: ../../source/contents/essentials/pressuremodels.md:128
 msgid ""
@@ -230,21 +266,26 @@ msgid ""
 "molecular volumes. Analytic gradients are available for all cavities; the MT"
 " reference surfaces are limited to single points."
 msgstr ""
+"在基于原子半径构建的空腔（例如 SvdW-DROP, iSwiG）上，体积仅取决于原子位置。因此，pV "
+"作用于几何结构并通常更有利于紧凑结构，但在固定几何结构下*不会*改变电子结构。由于它只需要空腔表面而不需要对密度进行积分，其成本与 SCF "
+"相比可忽略不计，这使得 pV 成为大体系和 GFN2-xTB 等高性价比方法的首选。使用等密度 DROP 空腔时，体积取决于电子密度，pV "
+"也会压缩密度；能量是完全变分的，且会进入 Fock 矩阵。这是一个显著优势，并允许计算与压力相关的分子体积。所有空腔均提供解析梯度；MT "
+"参考表面仅限于单点计算。"
 
 #: ../../source/contents/essentials/pressuremodels.md:139
 msgid ""
 "For a cavity from atomic radii, the cavity volume is printed with the cavity"
 " during the MOIST setup. For the Isodensity-DROP cavity, the final volume is"
 " printed after SCF convergence:"
-msgstr ""
+msgstr "对于基于原子半径的空腔，空腔体积会在 MOIST 设置期间随空腔一起打印。对于等密度 DROP 空腔，最终体积在 SCF 收敛后打印："
 
 #: ../../source/contents/essentials/pressuremodels.md:155
 msgid "GOSTSHYP"
-msgstr ""
+msgstr "GOSTSHYP"
 
 #: ../../source/contents/essentials/pressuremodels.md:167
 msgid "GOSTSHYP pressure applied to an Isodensity-DROP cavity."
-msgstr ""
+msgstr "施加于等密度 DROP 空腔的 GOSTSHYP 压力。"
 
 #: ../../source/contents/essentials/pressuremodels.md:174
 #, python-brace-format
@@ -256,6 +297,9 @@ msgid ""
 "$a_i$ and outward normal $\\mathbf{n}_i$, carries a normalized Gaussian "
 "potential"
 msgstr ""
+"表面镶嵌高斯势模拟静水压力 (GOSTSHYP) {cite}`scheurer2021gostshyp,pausch2025gostshyp` "
+"是一种更复杂的压力模型，直接将压力施加于电子密度。空腔的每个表面点 $i$（具有位置 $\\mathbf{c}_i$、面积 $a_i$ 和向外法向量 "
+"$\\mathbf{n}_i$）都携带一个归一化高斯势"
 
 #: ../../source/contents/essentials/pressuremodels.md:177
 msgid ""
@@ -275,6 +319,8 @@ msgid ""
 "gradient trace $f_i = \\int \\rho\\,\\mathbf{n}_i\\cdot\\nabla "
 "G_i\\,\\mathrm d\\mathbf{r}$, the amplitude is defined as"
 msgstr ""
+"其振幅 $p_i$ 的选择使得沿法线方向作用于密度的力等于施加在面积 $a_i$ 上的压力 $p$。利用法向梯度迹 $f_i = \\int "
+"\\rho\\,\\mathbf{n}_i\\cdot\\nabla G_i\\,\\mathrm d\\mathbf{r}$，振幅定义为"
 
 #: ../../source/contents/essentials/pressuremodels.md:186
 #, python-brace-format
@@ -286,7 +332,7 @@ msgstr "p_i = \\frac{p\\,a_i}{f_i} ."
 msgid ""
 "The energy is then given by the amplitudes and the overlap $g_i = \\int "
 "\\rho\\,G_i\\,\\mathrm d\\mathbf{r}$ as"
-msgstr ""
+msgstr "能量随后由振幅和重叠积分 $g_i = \\int \\rho\\,G_i\\,\\mathrm d\\mathbf{r}$ 给出，即"
 
 #: ../../source/contents/essentials/pressuremodels.md:192
 #, python-brace-format
@@ -301,6 +347,8 @@ msgid ""
 " captures the electronic effects of pressure, such as shifts of orbital "
 "energies, gaps and spectra."
 msgstr ""
+"由于振幅取决于密度，GOSTSHYP 通过矩（$g$ 和 $f$）进入 Fock 矩阵和解析梯度。GOSTSHYP "
+"压缩电子密度，并由此压缩几何结构，从而也能捕捉压力的电子效应，例如轨道能量、能隙和光谱的位移。"
 
 #: ../../source/contents/essentials/pressuremodels.md:203
 #, python-brace-format
@@ -312,13 +360,18 @@ msgid ""
 "pressures {cite}`gorecki1988h2plus,wittmann2026isodensitydrop`, although "
 "they depend on the chosen isodensity value $\\rho_\\mathrm{iso}$."
 msgstr ""
+"在等密度 DROP 空腔上，GOSTSHYP 压缩电子密度，从而压缩空腔。这直接得出与压力相关的分子体积 "
+"({numref}`fig:essentials.pressuremodels.gostshyp.h2plus`)。对于 "
+"H$_2^+$，这些体积与相同压力下球形盒模型的结果非常吻合 "
+"{cite}`gorecki1988h2plus,wittmann2026isodensitydrop`，尽管它们取决于所选的等密度值 "
+"$\\rho_\\mathrm{iso}$。"
 
 #: ../../source/contents/essentials/pressuremodels.md:230
 msgid ""
 "(a) SCF at 100 GPa: the pressure compresses the electron density and thus "
 "the cavity; surface points colored by their contribution to the GOSTSHYP "
 "energy"
-msgstr ""
+msgstr "(a) 100 GPa 下的 SCF：压力压缩电子密度，从而压缩空腔；表面点根据其对 GOSTSHYP 能量的贡献进行着色"
 
 #: ../../source/contents/essentials/pressuremodels.md:234
 msgid ""
@@ -326,6 +379,8 @@ msgid ""
 "geometry optimized at every pressure, for three isodensity values ρ_iso "
 "(Isodensity-DROP, ρ-DROP) and three reference models"
 msgstr ""
+"(b) 总能量和空腔体积随施加压力的变化，在每个压力下优化几何结构，针对三个等密度值 ρ_iso (Isodensity-DROP, ρ-DROP) "
+"和三个参考模型"
 
 #: ../../source/contents/essentials/pressuremodels.md:239
 #, python-brace-format
@@ -335,6 +390,9 @@ msgid ""
 "{cite}`zeller2022gostshyp`, HCFF {cite}`stauch2019hcff` and the spherical-"
 "box model {cite}`gorecki1988h2plus`."
 msgstr ""
+"压力下使用等密度 DROP 空腔的 GOSTSHYP 计算 H$_2^+$ (HF/cc-pV5Z)。(b) 中的参考模型是范德华空腔上的 "
+"GOSTSHYP {cite}`zeller2022gostshyp`、HCFF {cite}`stauch2019hcff` 和球形盒模型 "
+"{cite}`gorecki1988h2plus`。"
 
 #: ../../source/contents/essentials/pressuremodels.md:243
 #, python-brace-format
@@ -346,6 +404,9 @@ msgid ""
 "Such points are kept, and ORCA prints a warning in every SCF iteration with "
 "their number:"
 msgstr ""
+"空腔的选择对于 GOSTSHYP 至关重要（参见 "
+"{ref}`sec:essentials.pressuremodels.cavity`）。如果大部分电子密度位于空腔之外，或者空腔具有切入分子的裂隙，则可能会出现负压力振幅"
+" ($p_i<0$)。这些点会被保留，ORCA 会在每次 SCF 迭代中打印包含其数量的警告："
 
 #: ../../source/contents/essentials/pressuremodels.md:257
 #, python-brace-format, python-format
@@ -362,6 +423,12 @@ msgid ""
 "energy surface (Section "
 "{ref}`sec:essentials.solvationmodels.moist.cavities.iswig`)."
 msgstr ""
+"负振幅会使 SCF 不稳定，并可能导致崩溃或不收敛。平滑空腔（SvdW-DROP，默认值）可以减少它们，而等密度 DROP "
+"空腔通过构造消除了它们。如果它们在静态空腔上持续存在，在某些情况下移除权重较小的表面点会有所帮助：这些点携带窄高斯函数，通常位于裂隙中，因此提高修剪级别（例如在"
+" `%drop` 中设置 `WLeb_Prune 4`，第 "
+"{ref}`sec:essentials.solvationmodels.moist.cavities.drop` 节）可以平滑地移除它们。在 "
+"iSwiG 空腔上，`%iswig` 中的切换截断 `Cut_A` 和 `Cut_F` 可以移除此类点，代价是势能面不连续（第 "
+"{ref}`sec:essentials.solvationmodels.moist.cavities.iswig` 节）。"
 
 #: ../../source/contents/essentials/pressuremodels.md:273
 #, python-brace-format
@@ -376,6 +443,12 @@ msgid ""
 "help in many cases. With these settings, the SCF can take more iterations, "
 "so the maximum number of SCF cycles may be raised as well:"
 msgstr ""
+"**如果 SCF 在使用 GOSTSHYP 时振荡或不收敛**，以下 SCF 设置可能会有所帮助：使用 `SlowConv` 或 "
+"`VerySlowConv` 进行更强的阻尼（第 {ref}`sec:essentials.scf.convergence` 节），以及更低的 "
+"`DirectResetFreq`（它每 $n$ 次迭代执行一次完整的 Fock 矩阵构建，而不是增量更新，设置为 `1` 则在每次迭代中执行，第 "
+"{ref}`sec:essentials.integralhandling` 节）。在许多情况下，使用 `NoSOSCF` 关闭 SOSCF（第 "
+"{ref}`sec:essentials.scf.leanscf.diis.soscf` 节）也有帮助。使用这些设置时，SCF "
+"可能需要更多迭代，因此可以增加最大 SCF 循环次数："
 
 #: ../../source/contents/essentials/pressuremodels.md:288
 #, python-brace-format
@@ -388,16 +461,20 @@ msgid ""
 "$g_i$ and $f_i$, the amplitude and its contributions to the energy and the "
 "volume (Section {ref}`sec:essentials.solvationmodels.moist.start.output`)."
 msgstr ""
+"在 ORCA 实现中，小的迹会被平滑正则化，非常窄的高斯函数也会被平滑移除。具有负振幅的点数以及因高斯函数过窄而被关闭的点数也会在 "
+"`basename.gostshyp` 文件的头部给出，该文件列出了每个表面点的高斯函数、密度矩 $g_i$ 和 "
+"$f_i$、振幅及其对能量和体积的贡献（第 "
+"{ref}`sec:essentials.solvationmodels.moist.start.output` 节）。"
 
 #: ../../source/contents/essentials/pressuremodels.md:291
 msgid ""
 "**Example: `basename.gostshyp` output of GOSTSHYP on the Isodensity-DROP "
 "cavity**; the file is shortened to the first surface point."
-msgstr ""
+msgstr "**示例：等密度 DROP 空腔上 GOSTSHYP 的 `basename.gostshyp` 输出**；文件已缩减至第一个表面点。"
 
 #: ../../source/contents/essentials/pressuremodels.md:341
 msgid "Choice of Cavity for Pressure Models"
-msgstr ""
+msgstr "压力模型空腔的选择"
 
 #: ../../source/contents/essentials/pressuremodels.md:343
 #, python-brace-format
@@ -411,24 +488,27 @@ msgid ""
 "pressure pushes the electrons and atoms apart. Such a cavity is therefore a "
 "worse physical foundation for pressure model calculations."
 msgstr ""
+"压力模型，特别是 GOSTSHYP，通常比常规连续模型对空腔的选择更敏感。这是由于 GOSTSHYP 的构造和负压力振幅的出现，也是由于 "
+"{numref}`fig:essentials.pressuremodels.cavity.choice` 中所示的效应。在诸如 iSwiG "
+"的球体并集空腔上，裂隙会切入分子，因此压力会将电子和原子推开。因此，此类空腔对于压力模型计算而言是一个较差的物理基础。"
 
 #: ../../source/contents/essentials/pressuremodels.md:353
 msgid "(a) iSwiG van der Waals cavity"
-msgstr ""
+msgstr "(a) iSwiG 范德华空腔"
 
 #: ../../source/contents/essentials/pressuremodels.md:353
 msgid "(b) Isodensity-DROP cavity"
-msgstr ""
+msgstr "(b) 等密度 DROP 空腔"
 
 #: ../../source/contents/essentials/pressuremodels.md:356
 msgid "Applied pressure (arrows) of the pressure models on two cavities."
-msgstr ""
+msgstr "压力模型在两个空腔上的施加压力（箭头）。"
 
 #: ../../source/contents/essentials/pressuremodels.md:360
 msgid ""
 "**Use the SvdW-DROP cavity (the default) or the Isodensity-DROP cavity with "
 "GOSTSHYP.**"
-msgstr ""
+msgstr "**在 GOSTSHYP 中使用 SvdW-DROP 空腔（默认）或等密度 DROP 空腔。**"
 
 #: ../../source/contents/essentials/pressuremodels.md:369
 msgid ""
@@ -437,6 +517,8 @@ msgid ""
 "narrow Gaussians, and the crevices place surface points close to the density"
 " of neighboring atoms, where the trace $f_i$ becomes small or negative."
 msgstr ""
+"**不推荐使用 iSwiG 和其他球体并集。** "
+"重叠球体之间部分被掩埋的表面点面积较小，这会产生窄高斯函数，且裂隙使表面点靠近相邻原子的电子密度，因此迹 $f_i$ 变得很小或为负。"
 
 #: ../../source/contents/essentials/pressuremodels.md:371
 #, python-brace-format
@@ -447,6 +529,9 @@ msgid ""
 "vdW-type cavity, but can still suffer from negative pressure amplitudes. Its"
 " volume changes with the geometry only."
 msgstr ""
+"**SvdW-DROP** 提供了一个平滑、均匀离散化的表面，没有裂隙（第 "
+"{ref}`sec:essentials.solvationmodels.moist.cavities.drop` "
+"节），且仅需要原子半径；因此，它明显优于 vdW 型空腔，但仍可能受到负压力振幅的影响。其体积仅随几何结构变化。"
 
 #: ../../source/contents/essentials/pressuremodels.md:373
 #, python-brace-format
@@ -458,27 +543,31 @@ msgid ""
 "can occur.   The cavity is compressed with the density "
 "({numref}`fig:essentials.solvationmodels.moist.isodensity.applications`b)."
 msgstr ""
+"**等密度 DROP** 遵循电子密度（第 "
+"{ref}`sec:essentials.solvationmodels.moist.cavities.isodensity.applications`"
+" 节）。在等密度表面上，密度在每个点沿向外法线方向减小，因此迹 $f_i$ "
+"为正，不会出现负振幅。空腔随密度压缩（{numref}`fig:essentials.solvationmodels.moist.isodensity.applications`b）。"
 
 #: ../../source/contents/essentials/pressuremodels.md:378
 msgid "Combining pV, GOSTSHYP and Continuum Models"
-msgstr ""
+msgstr "结合 pV、GOSTSHYP 和连续模型"
 
 #: ../../source/contents/essentials/pressuremodels.md:380
 msgid ""
 "pV and GOSTSHYP describe different effects of the same pressure, and they "
 "can be used together:"
-msgstr ""
+msgstr "pV 和 GOSTSHYP 描述了相同压力的不同效应，它们可以结合使用："
 
 #: ../../source/contents/essentials/pressuremodels.md:382
 msgid ""
 "**pV** acts on the volume of the cavity, and so mainly on the geometry."
-msgstr ""
+msgstr "**pV** 作用于空腔体积，因此主要作用于几何结构。"
 
 #: ../../source/contents/essentials/pressuremodels.md:383
 msgid ""
 "**GOSTSHYP** acts on the electron density at the surface, and so on the "
 "electronic structure."
-msgstr ""
+msgstr "**GOSTSHYP** 作用于表面的电子密度，因此作用于电子结构。"
 
 #: ../../source/contents/essentials/pressuremodels.md:385
 #, python-brace-format
@@ -489,6 +578,9 @@ msgid ""
 "{ref}`sec:essentials.solvationmodels.moist`). The MOIST output lists the "
 "energy of each component separately."
 msgstr ""
+"两者也可以与 MOIST 的任何连续介质模型（如 CPCM、IEF-PCM 或 "
+"LPB）结合使用，以描述压力下溶剂中的溶质。所有项共享一个空腔，并且它们的能量相加（参见 "
+"{ref}`sec:essentials.solvationmodels.moist`）。MOIST 输出会分别列出每个组分的能量。"
 
 #: ../../source/contents/essentials/pressuremodels.md:394
 #, python-brace-format, python-format
@@ -498,14 +590,16 @@ msgid ""
 " the `%solvent` subblock of `%moist` (Section "
 "{ref}`sec:essentials.solvationmodels.moist.solvents`)."
 msgstr ""
+"未包含压力对溶剂介电常数的影响：溶剂描述符为环境压力下的数值，可在 `%moist` 的 `%solvent` 子块中进行更改（参见 "
+"{ref}`sec:essentials.solvationmodels.moist.solvents`）。"
 
 #: ../../source/contents/essentials/pressuremodels.md:397
 msgid "Keyword Summary"
-msgstr ""
+msgstr "关键字摘要"
 
 #: ../../source/contents/essentials/pressuremodels.md:399
 msgid "Simple input keywords and `%moist` settings of the pressure models."
-msgstr ""
+msgstr "压力模型的简单输入关键字和 `%moist` 设置。"
 
 #: ../../source/contents/essentials/pressuremodels.md:403
 msgid "Keyword"
@@ -522,7 +616,7 @@ msgstr "`PV(p)`"
 #: ../../source/contents/essentials/pressuremodels.md:406
 msgid ""
 "Pressure–volume work at the pressure `p`, e.g. `PV(1GPa)` or `PV(1000bar)`"
-msgstr ""
+msgstr "压力 `p` 下的压力–体积功，例如 `PV(1GPa)` 或 `PV(1000bar)`"
 
 #: ../../source/contents/essentials/pressuremodels.md:407
 msgid "`GOSTSHYP(p)`"
@@ -531,7 +625,7 @@ msgstr "`GOSTSHYP(p)`"
 #: ../../source/contents/essentials/pressuremodels.md:408
 msgid ""
 "GOSTSHYP at the pressure `p`, e.g. `GOSTSHYP(1GPa)` or `GOSTSHYP(1000bar)`"
-msgstr ""
+msgstr "压力 `p` 下的 GOSTSHYP，例如 `GOSTSHYP(1GPa)` 或 `GOSTSHYP(1000bar)`"
 
 #: ../../source/contents/essentials/pressuremodels.md:409
 msgid "`Do_PV`, `Do_GOSTSHYP` (`%moist`)"
@@ -539,7 +633,7 @@ msgstr "`Do_PV`, `Do_GOSTSHYP` (`%moist`)"
 
 #: ../../source/contents/essentials/pressuremodels.md:410
 msgid "Switch pV or GOSTSHYP on or off (`true`, `false`)"
-msgstr ""
+msgstr "开启或关闭 pV 或 GOSTSHYP（`true`，`false`）"
 
 #: ../../source/contents/essentials/pressuremodels.md:411
 msgid "`Pressure` (`%moist`)"
@@ -547,7 +641,7 @@ msgstr "`Pressure` (`%moist`)"
 
 #: ../../source/contents/essentials/pressuremodels.md:412
 msgid "Pressure in GPa for both models"
-msgstr ""
+msgstr "两个模型的压力（单位为 GPa）"
 
 #: ../../source/contents/essentials/pressuremodels.md:413
 msgid "`PV_Pressure`, `GOSTSHYP_Pressure` (`%moist`)"
@@ -555,4 +649,4 @@ msgstr "`PV_Pressure`, `GOSTSHYP_Pressure` (`%moist`)"
 
 #: ../../source/contents/essentials/pressuremodels.md:414
 msgid "Pressure in GPa for one model"
-msgstr ""
+msgstr "单个模型的压力（单位为 GPa）"

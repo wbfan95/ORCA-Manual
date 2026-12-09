@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/contents/modelchemistries/hartreefock.md:4
 msgid "Hartree-Fock Theory"
-msgstr ""
+msgstr "哈特里-福克理论"
 
 #: ../../source/contents/modelchemistries/hartreefock.md:6
 #, python-brace-format
@@ -33,6 +33,8 @@ msgid ""
 "Many post-Hartree-Fock methods like Coupled-Cluster typically make use of HF"
 " reference wavefunctions."
 msgstr ""
+"哈特里-福克（HF）方法 {cite}`hartree1928hf, slater1929spectra, fock1930hf` "
+"是一种基本的从头算量子力学方法，用于在平均场理论框架内近似多体电子波函数。许多后哈特里-福克方法（如耦合簇）通常使用 HF 参考波函数。"
 
 #: ../../source/contents/modelchemistries/hartreefock.md:9
 msgid "Basic Usage"
@@ -42,11 +44,11 @@ msgstr "基本用法"
 msgid ""
 "A basic Hartree-Fock calculation can be invoked via the simple input keyword"
 " `!HF`:"
-msgstr ""
+msgstr "基本的哈特里-福克计算可以通过简单输入关键字 `!HF` 调用："
 
 #: ../../source/contents/modelchemistries/hartreefock.md:17
 msgid "or via the `%method` block:"
-msgstr ""
+msgstr "或者通过 `%method` 块调用："
 
 #: ../../source/contents/modelchemistries/hartreefock.md:25
 msgid ""
@@ -55,6 +57,8 @@ msgid ""
 "calculations can be accelerated drastically by using different [RI "
 "approximations](sec:essentials.ri)."
 msgstr ""
+"如无另行指定，ORCA 默认使用 `def2-SVP` [基组](sec:essentials.basisset)。使用不同的 [RI "
+"近似](sec:essentials.ri)可以大幅加速哈特里-福克计算。"
 
 #: ../../source/contents/modelchemistries/hartreefock.md:28
 #, python-brace-format
@@ -65,6 +69,10 @@ msgid ""
 "part of [hybrid](sec:modelchemistries.dft.hybriddft) and [double-"
 "hybrid](sec:modelchemistries.dft.doublehybriddft) DFT."
 msgstr ""
+"ORCA 提供多种波函数类型可供选择，如限制性（RHF）、非限制性（UHF）或限制性开壳层 HF（ROHF）。这些选项在 "
+"{numref}`sec:modelchemistries.hftype` 中有文档说明。HF 也是 "
+"[杂化](sec:modelchemistries.dft.hybriddft) 和 "
+"[双杂化](sec:modelchemistries.dft.doublehybriddft) DFT 的组成部分。"
 
 #: ../../source/contents/modelchemistries/hartreefock.md:32
 msgid ""
@@ -74,6 +82,9 @@ msgid ""
 "methods](sec:modelchemistries.semiempirical) like AM1 or PM3 are also "
 "available."
 msgstr ""
+"Grimme 及其同事开发了一种基于 HF 的低成本方法 "
+"[HF-3c](sec:modelchemistries.3cmethods.hf3c)，可用于非常大的体系。此外还有一些基于 HF 的 "
+"[半经验方法](sec:modelchemistries.semiempirical) 可用，如 AM1 或 PM3。"
 
 #: ../../source/contents/modelchemistries/hartreefock.md:36
 msgid "Keywords"
@@ -81,7 +92,7 @@ msgstr "关键字"
 
 #: ../../source/contents/modelchemistries/hartreefock.md:41
 msgid "Simple input keywords for Hartree-Fock calculations."
-msgstr ""
+msgstr "用于哈特里-福克计算的简单输入关键字。"
 
 #: ../../source/contents/modelchemistries/hartreefock.md:45
 #: ../../source/contents/modelchemistries/hartreefock.md:59
@@ -101,11 +112,11 @@ msgstr "`HF`"
 #: ../../source/contents/modelchemistries/hartreefock.md:49
 #: ../../source/contents/modelchemistries/hartreefock.md:65
 msgid "Activates Hartree-Fock theory"
-msgstr ""
+msgstr "激活哈特里-福克理论"
 
 #: ../../source/contents/modelchemistries/hartreefock.md:55
 msgid "`%method` block input keywords relevant for Hartree-Fock calculations."
-msgstr ""
+msgstr "与哈特里-福克计算相关的 `%method` 块输入关键字。"
 
 #: ../../source/contents/modelchemistries/hartreefock.md:60
 msgid "Option"
@@ -121,4 +132,4 @@ msgstr "`HFGTO`"
 
 #: ../../source/contents/modelchemistries/hartreefock.md:69
 msgid "Equivalent to `Method HF`"
-msgstr ""
+msgstr "等同于 `Method HF`"

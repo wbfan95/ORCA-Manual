@@ -419,7 +419,7 @@ msgstr "OPS 关键字完整列表"
 msgid ""
 "The following list of keywords may be included directly in the corresponding"
 " module block to trigger OPS compute the corresponding intensities."
-msgstr ""
+msgstr "下面的关键字列表可以直接包含在相应的模块块中，以触发 OPS 计算相应的强度。"
 
 #: ../../source/contents/spectroscopyproperties/ops.md:360
 #, python-format
@@ -430,13 +430,17 @@ msgid ""
 "also accessible from the AUTOCI module through the `OPS` subblock of "
 "`%autoci`."
 msgstr ""
+"在 ORCA 6.1 中，可使用 OPS "
+"的模块包括：`%cis`、`%tddft`、`%rocis`、`%casscf`、`%mrci`、`%mdci`、`%lft`、`%mcrpa`、`%rasci`"
+" 和 `%xes`。从 ORCA 7.0 开始，单光子光谱（OPS）驱动程序也可以通过 `%autoci` 的 `OPS` 子块从 AUTOCI "
+"模块中访问。"
 
 #: ../../source/contents/spectroscopyproperties/ops.md:365
 msgid ""
 "This extension enables the computation of optical spectra within the fully "
 "internally contracted multireference framework, including calculations based"
 " on CAS, RAS, ORMAS and individually selected reference configurations."
-msgstr ""
+msgstr "此扩展功能支持在完全内收缩多参考框架内计算光学光谱，包括基于 CAS、RAS、ORMAS 以及单独选择的参考组态的计算。"
 
 #: ../../source/contents/spectroscopyproperties/ops.md:370
 #, python-brace-format
@@ -444,6 +448,7 @@ msgid ""
 "For corresponding input examples, we refer to "
 "{ref}`sec:modelchemistries.autoci.incomplete_active_spaces`."
 msgstr ""
+"有关相应的输入示例，请参考 {ref}`sec:modelchemistries.autoci.incomplete_active_spaces`。"
 
 #: ../../source/contents/spectroscopyproperties/ops.md:374
 msgid "Notes"

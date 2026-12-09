@@ -145,6 +145,11 @@ msgid ""
 "are constructed from the matrix elements described in section "
 "{ref}`sec:spectroscopyproperties.epr.d`."
 msgstr ""
+"这里，$\\hat{{a} }_{p}^{\\uparrow }$ 和 $\\hat{{b} }_{p}^{\\uparrow }$ 分别表示 "
+"$\\alpha$ 和 $\\beta$ 电子的产生；$\\hat{{a} }_{p}$ 和 $\\hat{{b} }_{p}$ "
+"表示相应的湮灭算符。矩阵元 $z_{pq}^{-} = z_{pq}^{x} - iz_{pq}^{y}$、$z_{pq}^{+} = "
+"z_{pq}^{x} + iz_{pq}^{y}$ 和 $z_{pq}^{0} = z_{pq}^{z}$（上标 $x$、$y$、$z$ "
+"表示笛卡尔分量）由 {ref}`sec:spectroscopyproperties.epr.d` 一节所述的矩阵元构造。"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:72
 msgid "In this concept, the SOC Hamiltonian reads:"
@@ -180,6 +185,13 @@ msgid ""
 "from state pairs that either have the same  total spin or differ by one "
 "unit.{cite}`neese1998inorgchem`"
 msgstr ""
+"其中 $m$ 表示标准矢量算符分量。$\\left( "
+"\\begin{matrix}S^\\prime&1\\\\M^\\prime&m\\\\\\end{matrix} "
+"\\left|{\\begin{matrix} S\\\\ M\\\\ \\end{matrix} } \\right. \\right)$ 是一个 "
+"Clebsch–Gordon 系数，其数值唯一且已制成表格。它满足一定的选择定则，并包含 SOC 矩阵元对 M 的全部依赖。量 "
+"$Y_{II^\\prime}^{SS^\\prime}(m)$ "
+"是一个约化矩阵元。它只依赖于所涉两个态的标准分量。$Y_{II^\\prime}^{SS^\\prime}(m)$ "
+"非零的情形只有三种，来自总自旋相同或相差一个单位的态对。{cite}`neese1998inorgchem`"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:95
 msgid "The SSC Hamiltonian reads:"
@@ -332,6 +344,8 @@ msgid ""
 "(3) A-Tensor/Matrix (Hyperfine, HFC) \\ (4) Electric Field Gradient  \\ (5) "
 "Magnetization  \\ (6) Susceptibility  \\ (7) Inclusion of Magnetic Fields"
 msgstr ""
+"(1) g 张量/矩阵 \\ (2) D 张量/矩阵（零场分裂，ZFS） \\ (3) A 张量/矩阵（超精细，HFC） \\ (4) 电场梯度 \\ "
+"(5) 磁化强度 \\ (6) 磁化率 \\ (7) 纳入磁场"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:177
 msgid "Special treatments also include"
@@ -344,6 +358,8 @@ msgid ""
 "approximation \\ (9) {ref}`sec:spectroscopyproperties.magrelax` "
 "functionality"
 msgstr ""
+"(8) 采用二阶态求和近似的 g 张量/矩阵与 A 张量/矩阵 \\ (9) "
+"{ref}`sec:spectroscopyproperties.magrelax` 功能"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:185
 msgid "Magnetic Properties Through the Effective Hamiltonian"
@@ -467,21 +483,21 @@ msgstr "QDPT 关键字为："
 msgid ""
 "Magnetic Properties with Fully Internally Contracted Multireference Methods "
 "(AUTOCI)"
-msgstr ""
+msgstr "使用全内部收缩多参考方法（AUTOCI）的磁性质"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:356
 msgid ""
 "Starting from ORCA 7.0, the fully internally contracted (FIC) multireference"
 " correlation methods available within the AUTOCI framework are connected to "
 "the common QDPT driver."
-msgstr ""
+msgstr "从 ORCA 7.0 开始，AUTOCI 框架内可用的全内部收缩（FIC）多参考相关方法已连接至通用的 QDPT 驱动程序。"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:360
 msgid ""
 "This extension enables the computation of relativistic electronic states and"
 " magnetic properties using higher-order treatments of dynamical electron "
 "correlation, including the following methods:"
-msgstr ""
+msgstr "此扩展使得能够使用更高阶的动力学电子相关处理来计算相对论电子态和磁性质，包括以下方法："
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:364
 msgid "FIC-NEVPT2"
@@ -506,6 +522,8 @@ msgid ""
 " coupling (SOC), spin-spin coupling (SSC), and the interaction with an "
 "external magnetic field (Zeeman interaction):"
 msgstr ""
+"在此框架内，相关后的无自旋电子态为构建 QDPT 哈密顿量提供了基础，包括自旋轨道耦合（SOC）、自旋-"
+"自旋耦合（SSC）以及与外部磁场的相互作用（塞曼相互作用）："
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:375
 msgid ""
@@ -535,43 +553,45 @@ msgid ""
 "electronic state and transition density information supplied to the QDPT "
 "driver."
 msgstr ""
+"这里，$E_I^{\\mathrm{FIC}}$ 表示使用所选 AUTOCI 相关方法获得的相应无自旋态的能量。相对论相互作用矩阵元是使用提供给 "
+"QDPT 驱动程序的电子态和跃迁密度信息构建的。"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:392
 msgid ""
 "The diagonalization of the resulting QDPT Hamiltonian provides access to the"
 " relativistic eigenvalues and eigenvectors, from which the requested "
 "magnetic and spectroscopic properties are evaluated."
-msgstr ""
+msgstr "对所得 QDPT 哈密顿量进行对角化，可以获得相对论本征值和本征向量，并据此评估所需的磁性质和光谱性质。"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:396
 msgid ""
 "Of particular interest is the possibility of investigating the effect of "
 "higher-order dynamical correlation on magnetic properties, such as:"
-msgstr ""
+msgstr "特别令人感兴趣的是研究更高阶动力学相关对磁性质影响的可能性，例如："
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:399
 msgid "Electronic g-tensors and g-matrices."
-msgstr ""
+msgstr "电子 g 张量和 g 矩阵。"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:400
 msgid "Zero-field splitting (ZFS) D-tensors."
-msgstr ""
+msgstr "零场分裂（ZFS）D 张量。"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:401
 msgid "Magnetization."
-msgstr ""
+msgstr "磁化强度。"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:402
 msgid "Magnetic susceptibility."
-msgstr ""
+msgstr "磁化率。"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:403
 msgid "Zeeman splitting in external magnetic fields."
-msgstr ""
+msgstr "外部磁场中的塞曼分裂。"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:404
 msgid "Magnetic circular dichroism (MCD)."
-msgstr ""
+msgstr "磁圆二色性（MCD）。"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:406
 msgid ""
@@ -581,17 +601,19 @@ msgid ""
 "significant corrections to magnetic properties, even when the underlying "
 "CASSCF active space is already converged."
 msgstr ""
+"更高阶的动力学相关可以显著改变参与自旋轨道耦合的电子态的相对能量。因此，即使在底层 CASSCF 活性空间已经收敛的情况下，FIC-NEVPT3 和 "
+"FIC-NEVPT4(SD) 等方法也能为磁性质提供显著的修正。"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:412
 msgid ""
 "The magnetic properties are requested through the `rel` block within the "
 "`%autoci` input block, following the same input conventions as the other "
 "electronic structure methods connected to the QDPT driver."
-msgstr ""
+msgstr "磁性质通过 `%autoci` 输入块内的 `rel` 块请求，遵循与连接到 QDPT 驱动程序的其他电子结构方法相同的输入约定。"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:416
 msgid "Input Example: FIC-NEVPT4(SD) g-Tensor and Zero-Field Splitting"
-msgstr ""
+msgstr "输入示例：FIC-NEVPT4(SD) g 张量和零场分裂"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:418
 msgid ""
@@ -599,6 +621,7 @@ msgid ""
 "magnetic properties using a state-averaged CASSCF(8,6) reference followed by"
 " FIC-NEVPT4(SD)."
 msgstr ""
+"作为一个简单的例子，让我们考虑氧分子，并使用态平均 CASSCF(8,6) 参考态，随后进行 FIC-NEVPT4(SD) 计算来计算其磁性质。"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:422
 msgid ""
@@ -606,7 +629,7 @@ msgid ""
 "calculation. Both spin-orbit and spin-spin coupling contributions are "
 "requested, together with the electronic g-tensor and the zero-field "
 "splitting D-tensor."
-msgstr ""
+msgstr "计算中包含了十个三重态和十个单重态电子态。同时请求了自旋轨道耦合和自旋-自旋耦合贡献，以及电子 g 张量和零场分裂 D 张量。"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:464
 #, python-format
@@ -614,7 +637,7 @@ msgid ""
 "The active-space definition, spin multiplicities and number of roots are "
 "inherited from the `%casscf` block unless explicitly specified within the "
 "`%autoci` block."
-msgstr ""
+msgstr "除非在 `%autoci` 块中明确指定，否则活性空间定义、自旋多重度和根数均继承自 `%casscf` 块。"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:468
 #, python-format
@@ -623,45 +646,47 @@ msgid ""
 " `%autoci` rather than `%casscf`, since the QDPT analysis is to be performed"
 " using the selected AUTOCI correlation treatment."
 msgstr ""
+"请注意，磁性质是在 `%autoci` 的 `rel` 子块中请求，而不是在 `%casscf` 中，因为 QDPT 分析将使用所选的 AUTOCI "
+"相关处理来执行。"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:472
 msgid "In this example, the following calculations are performed:"
-msgstr ""
+msgstr "在此示例中，执行了以下计算："
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:474
 msgid "State-averaged CASSCF orbital optimization."
-msgstr ""
+msgstr "态平均 CASSCF 轨道优化。"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:475
 msgid ""
 "FIC-NEVPT4(SD) correlation treatment of the selected electronic states."
-msgstr ""
+msgstr "所选电子态的 FIC-NEVPT4(SD) 相关处理。"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:476
 msgid "Construction and diagonalization of the SOC Hamiltonian."
-msgstr ""
+msgstr "SOC 哈密顿量的构建与对角化。"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:477
 msgid "Evaluation of the SOC contributions to the magnetic properties."
-msgstr ""
+msgstr "SOC 对磁性质贡献的评估。"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:478
 msgid "Inclusion of the spin-spin coupling contributions."
-msgstr ""
+msgstr "自旋-自旋耦合贡献的纳入。"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:479
 msgid "Evaluation of the combined SOC and SSC magnetic properties."
-msgstr ""
+msgstr "SOC 和 SSC 组合磁性质的评估。"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:481
 msgid ""
 "The same input can be used to investigate the dependence of the magnetic "
 "properties on the level of dynamical correlation by replacing"
-msgstr ""
+msgstr "通过替换以下内容，可以使用相同的输入来研究磁性质对动力学相关水平的依赖性"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:488
 msgid "with, for example,"
-msgstr ""
+msgstr "例如，替换为"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:494
 msgid "or"
@@ -671,32 +696,32 @@ msgstr "或"
 msgid ""
 "Alternatively, a fully internally contracted configuration interaction "
 "treatment can be requested using"
-msgstr ""
+msgstr "或者，可以使用以下命令请求全内部收缩组态相互作用处理"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:507
 msgid ""
 "This allows for a systematic investigation of the convergence of excitation "
 "energies and magnetic properties with respect to the active space and the "
 "level of dynamical electron correlation."
-msgstr ""
+msgstr "这允许系统地研究激发能和磁性质相对于活性空间和动力学电子相关水平的收敛性。"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:511
 msgid "Magnetization and Magnetic Susceptibility with AUTOCI"
-msgstr ""
+msgstr "使用 AUTOCI 的磁化强度与磁化率"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:513
 msgid ""
 "As in the other modules connected to the QDPT driver, magnetization and "
 "magnetic susceptibility can be requested by extending the `rel` block of the"
 " AUTOCI input as follows:"
-msgstr ""
+msgstr "与连接到 QDPT 驱动程序的其他模块一样，可以通过扩展 AUTOCI 输入的 `rel` 块来请求磁化强度和磁化率，如下所示："
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:559
 msgid ""
 "The organization of the magnetic properties calculation and the "
 "corresponding output follow the common QDPT conventions described in the "
 "following section."
-msgstr ""
+msgstr "磁性质计算的组织方式和相应的输出遵循下一节中描述的通用 QDPT 约定。"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:563
 msgid ""
@@ -706,6 +731,8 @@ msgid ""
 "of the spin-free electronic energies alone does not necessarily guarantee "
 "convergence of the magnetic properties."
 msgstr ""
+"注意：对于所有 QDPT "
+"计算，应特别注意活性空间的选择、自旋多重度以及态相互作用过程中包含的电子态数量。仅无自旋电子能量的收敛并不一定能保证磁性质的收敛。"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:569
 msgid ""
@@ -714,6 +741,8 @@ msgid ""
 "reference configurations can also be employed, allowing the relativistic "
 "treatment of specifically selected electronic excitation manifolds."
 msgstr ""
+"AUTOCI 到 QDPT 驱动程序的接口并不局限于完全活性空间参考波函数。RAS、ORMAS "
+"和单独选择的参考组态也可以使用，从而允许对特定选择的电子激发流形进行相对论处理。"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:575
 #, python-brace-format
@@ -722,6 +751,8 @@ msgid ""
 "combination with optical and magnetic properties, we refer to "
 "{ref}`sec:modelchemistries.autoci.incomplete_active_spaces`."
 msgstr ""
+"有关不完全活性空间的定义及其与光学和磁性质结合的更多详细信息，请参阅 "
+"{ref}`sec:modelchemistries.autoci.incomplete_active_spaces`。"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:581
 msgid "Organization of QDPT Magnetic Properties Computation"
@@ -734,6 +765,8 @@ msgid ""
 "CASSCF, NEVPT2, RASCI, MRCI, ROCIS, LFT and the fully internally contracted "
 "multireference correlation methods available within AUTOCI."
 msgstr ""
+"QDPT 磁性质计算的组织方式对于所有连接到 QDPT 驱动程序的电子结构方法都是通用的，包括 "
+"CASSCF、NEVPT2、RASCI、MRCI、ROCIS、LFT 以及 AUTOCI 内可用的全内部收缩多参考相关方法。"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:589
 msgid ""
@@ -741,7 +774,7 @@ msgid ""
 " QDPT Hamiltonian is constructed using the spin-free electronic energies and"
 " the corresponding relativistic interaction matrix elements provided by the "
 "selected electronic structure method."
-msgstr ""
+msgstr "第一步，评估自旋轨道耦合贡献，并使用所选电子结构方法提供的无自旋电子能量和相应的相对论相互作用矩阵元构建 QDPT 哈密顿量。"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:594
 msgid ""
@@ -749,13 +782,15 @@ msgid ""
 "fully internally contracted multireference correlation treatment, such as "
 "FIC-NEVPT2, FIC-NEVPT3, FIC-NEVPT4(SD) or FIC-MRCI."
 msgstr ""
+"对于 AUTOCI 方法，对角能量对应于所选的全内部收缩多参考相关处理，例如 FIC-NEVPT2、FIC-NEVPT3、FIC-NEVPT4(SD) "
+"或 FIC-MRCI。"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:598
 msgid ""
 "The subsequent diagonalization, analysis of relativistic eigenstates, and "
 "calculation of magnetic and spectroscopic properties follow the same general"
 " procedure across all connected methods."
-msgstr ""
+msgstr "随后的对角化、相对论本征态分析以及磁性质和光谱性质的计算，在所有连接的方法中遵循相同的通用程序。"
 
 #: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:613
 msgid ""

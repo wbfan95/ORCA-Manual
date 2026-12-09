@@ -74,6 +74,11 @@ msgid ""
 "DFT for electronic excited states\\\" {cite}`Hait2021` and \\\"excited state"
 " mean-field theory\\\" {cite}`Hardikar2020`."
 msgstr ""
+"Peter Gill 课题组提出了一种简单但通常有效的方法，即最大重叠方法（MOM）{cite}`gilbert_self-"
+"consistent_2008`。此外，ORCA 还提供一种利用有限内存对称秩-1 拟牛顿方法的 SOSCF "
+"优化技术，以及广义模式跟随方法，两者都能系统地收敛到鞍点解。激发态初始猜测可以在冻结-释放（freeze-and-release）SOSCF "
+"策略中通过约束优化加以改进。$\\Delta$SCF 也被称为“电子激发态的轨道优化 DFT” {cite}`Hait2021` 和“激发态平均场理论”"
+" {cite}`Hardikar2020`。"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:34
 #, python-brace-format
@@ -357,7 +362,7 @@ msgstr ""
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:170
 msgid "Transition properties"
-msgstr ""
+msgstr "跃迁性质"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:172
 msgid ""
@@ -367,6 +372,8 @@ msgid ""
 "using corresponding orbitals which diagonalize the overlap matrix between "
 "the states $i$ and $j$"
 msgstr ""
+"跃迁性质通过跃迁密度矩阵计算。在 $\\Delta$SCF 中，跃迁密度矩阵的评估需要考虑不同态之间的非正交性。这是通过使用对角化态 $i$ 和态 "
+"$j$ 之间重叠矩阵的对应轨道来完成的"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:177
 msgid ""
@@ -380,7 +387,7 @@ msgstr ""
 msgid ""
 "The corresponding orbitals $\\mathbf{C}^{\\mathrm{cor}}$ for states $i$ and "
 "$j$ are obtained after applying the singular value decomposition"
-msgstr ""
+msgstr "态 $i$ 和态 $j$ 的对应轨道 $\\mathbf{C}^{\\mathrm{cor}}$ 是在应用奇异值分解后获得的"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:184
 #, python-brace-format
@@ -389,7 +396,7 @@ msgstr "\\Sigma_{ij} = \\mathbf{U}_{ij}^{T}\\mathbf{S}_{ij}\\mathbf{V}_{ij}"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:188
 msgid "as"
-msgstr ""
+msgstr "为"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:190
 msgid "\\mathbf{C}_{i}^{\\mathrm{cor}} = \\mathbf{C}_{i}\\mathbf{U}_{ij}"
@@ -405,7 +412,7 @@ msgstr "\\mathbf{C}_{j}^{\\mathrm{cor}} = \\mathbf{C}_{j}\\mathbf{V}_{ij}\\,."
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:200
 msgid "The scalar state overlap is then given as"
-msgstr ""
+msgstr "标量态重叠随后给出为"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:202
 msgid "S_{ij} = \\prod_{n = 1}^{N_{\\sigma}}\\sigma_{n}^{ij}\\,,"
@@ -418,6 +425,8 @@ msgid ""
 "The diagonal cofactor matrix $\\mathbf{F}^{ij}$ of $\\mathbf{S}_{ij}$ with "
 "elements"
 msgstr ""
+"其中 $N_{\\sigma}$ 是奇异值 $\\sigma_{n}^{ij}\\,$ 的数量。$\\mathbf{S}_{ij}$ 的对角余子式矩阵 "
+"$\\mathbf{F}^{ij}$ 及其元素"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:209
 msgid "\\mathbf{F}_{nn}^{ij} = \\frac{S_{ij}}{\\sigma_{n}^{ij}}"
@@ -425,7 +434,7 @@ msgstr "\\mathbf{F}_{nn}^{ij} = \\frac{S_{ij}}{\\sigma_{n}^{ij}}"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:213
 msgid "is calculated and the transition density matrix evaluated as"
-msgstr ""
+msgstr "被计算出来，跃迁密度矩阵评估为"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:215
 msgid ""
@@ -441,6 +450,7 @@ msgid ""
 "the transition density matrix is calculated separately for the $\\alpha$ and"
 " $\\beta$ spin channels and the total transition density matrix evaluated as"
 msgstr ""
+"对于自旋限制性（RHF）形式。对于自旋非限制性形式，跃迁密度矩阵分别针对 $\\alpha$ 和 $\\beta$ 自旋通道计算，总跃迁密度矩阵评估为"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:223
 #, python-brace-format
@@ -453,7 +463,7 @@ msgstr ""
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:227
 msgid "Diabatic couplings"
-msgstr ""
+msgstr "透热态耦合"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:229
 #, python-brace-format
@@ -468,6 +478,10 @@ msgid ""
 "symmetry operation. In the GMH treatment, the states are diabatized by "
 "zeroing the transition dipole moment yielding the diabatic couplings as"
 msgstr ""
+"诸如极小分裂法 {cite}`kubas_electronic_2014` 和广义 Mulliken-Hush（GMH）{cite}`Cave1996`"
+" 方法等透热化方法可用于计算透热态耦合。对于极小分裂法，$\\Delta$SCF 态随后被近似为同一哈密顿量的准绝热态，透热态耦合给出为跃迁能量的 "
+"$\\frac{1}{2}$。该方法要求电子转移前后的态通过空间对称性操作相关联。在 GMH "
+"处理中，通过使跃迁偶极矩为零来对态进行透热化，从而得到透热态耦合为"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:237
 msgid ""
@@ -486,10 +500,12 @@ msgid ""
 "contrary to Hartree--Fock, the Kohn--Sham wave function is a purely "
 "auxiliary quantity, so its diabatic couplings should be used with care."
 msgstr ""
+"任何此类透热态耦合随后均可用于 Marcus 理论以评估转移速率。但请始终记住，与哈特里-福克不同，Kohn-Sham "
+"波函数是一个纯粹的辅助量，因此其透热态耦合应谨慎使用。"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:245
 msgid "One-photon absorption spectra with the Auto$\\Delta$SCF Compound module"
-msgstr ""
+msgstr "使用 Auto$\\Delta$SCF Compound 模块计算单光子吸收光谱"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:247
 #, python-brace-format
@@ -515,6 +531,15 @@ msgid ""
 "example Compound scripts in "
 "{ref}`sec:workflowsautomation.compound_examples.autodeltascf`."
 msgstr ""
+"由于 $\\Delta$SCF 是一种态特异性方法，原则上，单光子吸收光谱的每一条谱线都需要在单独设置的计算中进行评估，并提供用于混合自旋激发的 "
+"*AlphaConf* 占据数字符串，以及用于自旋纯化的三重态计算的相应占据数字符串。为了减轻这种巨大的用户负担，ORCA 提供了 Compound "
+"模块 *Auto$\\Delta$SCF，连同自动执行 $\\Delta$SCF 单光子吸收光谱和单独谱线计算以及广义 Mulliken-Hush "
+"透热态耦合计算的 Compound 脚本。用户可以通过提供用于自旋混合激发的常规 *AlphaConf* "
+"占据数字符串来请求单独的谱线，如果请求了自旋纯化，则会自动确定相应的用于自旋纯化的三重态激发，而光谱的占据数字符串则完全自动地从基态轨道能量中确定，因此用户只需提供所需的激发次数或轨道能量区间即可。关于"
+" *Auto$\\Delta$SCF Compound 模块的更多细节可在 "
+"{ref}`sec:workflowsautomation.compound_detailed.commands.autodeltascf` "
+"中找到，示例 Compound 脚本位于 "
+"{ref}`sec:workflowsautomation.compound_examples.autodeltascf`。"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:264
 msgid "Input and examples"
@@ -527,6 +552,8 @@ msgid ""
 "the maximum overlap method and turns off DIIS and TRAH, as these optimizers "
 "are not specifically tailored to saddle point optimization."
 msgstr ""
+"在本节中，将介绍一些示例计算及其输入。默认情况下，$\\Delta$SCF 使用不带最大重叠方法的冻结-释放方法，并关闭 DIIS 和 "
+"TRAH，因为这些优化器并非专门针对鞍点优化而设计。"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:271
 msgid "First Example: HOMO-LUMO Excited State of Formaldehyde"
@@ -546,6 +573,8 @@ msgid ""
 "since the alpha and beta orbitals will be different due to the single "
 "excitation (for doubly-excited states `RHF` might be sufficient)."
 msgstr ""
+"除了方法、基组、`Opt` 和 `Freq` 等常规关键字之外，还需要在简单输入中指定 `DeltaSCF`，并且在本例中还要指定 "
+"`UHF`，因为单激发会使 alpha 和 beta 轨道有所不同（对于双激发态，`RHF` 可能就足够了）。"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:295
 #, python-format
@@ -565,6 +594,13 @@ msgid ""
 "since DIIS is otherwise not used by default since it is not a dedicated "
 "saddle point search method."
 msgstr ""
+"还需要在 `%scf` 块下添加 `AlphaConf` 或 `BetaConf`。这是您想要收敛到的构型的最小表示。在本例中，`0,1` 表示 "
+"HOMO/LUMO 跃迁，其中 HOMO 占据数为零，LUMO 占据数为一。对于 HOMO-1/LUMO 跃迁，它将是 `AlphaConf "
+"0,1,1`。对于 HOMO/LUMO+1，它将是 `AlphaConf "
+"0,0,1`，依此类推。只需想象前线轨道占据看起来应该是什么样子。第一个零之下的任何轨道都被假定为已占据，最后一个已占据轨道之上的任何轨道都被假定为空。默认情况下，$\\Delta$SCF"
+" 不使用 MOM，而是使用冻结-释放方法。对于这个简单的示例，我们使用 `DoMOM true` 和 `SOSCFConstraints false` "
+"关键字开启 MOM 并关闭冻结-释放方法，并使用 `DIIS` 简单输入关键字显式开启 DIIS，因为 DIIS "
+"默认情况下不使用，因为它不是专门的鞍点搜索方法。"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:307
 msgid "After the regular startup, the $\\Delta$SCF-specific print shows:"
@@ -657,6 +693,8 @@ msgid ""
 "converges to the actual geometry minimum. Starting from a pyramidal "
 "structure:"
 msgstr ""
+"原因在于：甲醛的 HOMO/LUMO 跃迁使 $\\pi^*$ LUMO "
+"被占据，从而破坏双键并使碳原子呈锥形。如果从一个略微畸变的结构出发，则会收敛到实际的几何极小值。从锥形结构出发："
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:443
 msgid ""
@@ -701,6 +739,7 @@ msgid ""
 "with single   excitations. It requires a specialized version of CC which we "
 "don't have yet."
 msgstr ""
+"**不要**将 $\\Delta$SCF 波函数与 CCSD 或任何其他包含单激发的此类方法结合使用。这需要一个专门版本的 CC，而我们目前还没有。"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:495
 msgid ""
@@ -743,6 +782,8 @@ msgid ""
 "to obtain core-excited states too. Geometry optimization, EPR, and even "
 "TDDFT calculations are all valid for these states."
 msgstr ""
+"这样，2 号轨道上的电子将被移除。`IonizeBeta` 对 beta 轨道起作用。也可以先通过添加一个额外电子得到阴离子 UHF "
+"电子结构，再像这样移除一个芯电子来获得芯激发态。对这些态而言，几何优化、EPR 甚至 TDDFT 计算都是可行的。"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:522
 msgid ""
@@ -776,7 +817,7 @@ msgstr "下面是一些 1s 电子结合能的例子。被移除电子的原子�
 msgid ""
 "Binding energies from 1s electrons found by DeltaSCF using "
 "wB97M-V/def2-TZVPP, in eV."
-msgstr ""
+msgstr "用 DeltaSCF 结合 wB97M-V/def2-TZVPP 得到的 1s 电子结合能，单位为 eV。"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:576
 #, python-brace-format
@@ -797,11 +838,14 @@ msgid ""
 "(GMH). For more details please check for example this paper from the group "
 "of Blumberger {cite}`kubas_electronic_2014`."
 msgstr ""
+"$\\Delta$SCF 也是获得透热态耦合的一种相当精确的方法，所得耦合随后可用于 Marcus "
+"理论以计算电子转移速率。这类耦合可以通过计算电子转移态之间的能量差并结合广义 Mulliken-Hush 方法（GMH）得到。更多细节请参见例如 "
+"Blumberger 课题组的这篇文章 {cite}`kubas_electronic_2014`。"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:587
 msgid ""
 "For symmetric systems, this is trivial using the minimum splitting method:"
-msgstr ""
+msgstr "对于对称体系，使用极小分裂法这很简单："
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:589
 #, python-brace-format
@@ -817,11 +861,13 @@ msgid ""
 "diabatic couplings obtained for a benzene dimer, obtained by starting from "
 "the ground state cation and exciting the beta electron with"
 msgstr ""
+"其中态 $a$ 和态 $b$ 是透热态，$\\Delta E_{12}$ 是绝热态 $1$ 和 $2$ 之间的能量差（通过 "
+"SCF/$\\Delta$SCF 解近似得到）。下面是从基态阳离子出发并按如下方式激发 beta 电子而得到的苯二聚体透热态耦合示例："
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:601
 msgid ""
 "Diabatic couplings found by $\\Delta$SCF using wB97M-V/def2-TZVPP, in meV."
-msgstr ""
+msgstr "用 $\\Delta$SCF 结合 wB97M-V/def2-TZVPP 得到的透热态耦合，单位为 meV。"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:610
 #, python-brace-format
@@ -840,6 +886,12 @@ msgid ""
 " with example Compound scripts in "
 "{ref}`sec:workflowsautomation.compound_examples.autodeltascf`."
 msgstr ""
+"GMH 透热态耦合可以作为 *AutoDeltaSCF* Compound 模块计算单光子吸收光谱的一部分进行计算。更多细节可在 "
+"{ref}`sec:workflowsautomation.compound_detailed.commands.autodeltascf.printspectrum`"
+" 和 "
+"{ref}`sec:workflowsautomation.compound_detailed.commands.autodeltascf.printspectralline`"
+" 中找到，示例 Compound 脚本位于 "
+"{ref}`sec:workflowsautomation.compound_examples.autodeltascf`。"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:621
 msgid ""
@@ -925,6 +977,8 @@ msgid ""
 "converge. To this end, we force a convergence check for the SOSCF gradient "
 "with `!SCFCheckGrad`, but this amounts to personal preference."
 msgstr ""
+"这种看似简单的激发导致了从苯基到吡咯基的大量电荷转移，这使得该激发态难以收敛。为此，我们使用 `!SCFCheckGrad` 强制对 SOSCF "
+"梯度进行收敛检查，但这属于个人偏好。"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:826
 msgid ""
@@ -934,6 +988,8 @@ msgid ""
 "variational collapse, i.e. the calculation converged to a lower-energy "
 "solution than desired."
 msgstr ""
+"该计算收敛到一个激发能为 168 mE$_{\\mathrm{h}}$、偶极矩为 3.604 D "
+"的解，两者都小于这个重电荷转移态的预期值。这就是所谓的变分坍缩，即计算收敛到了比目标更低的能量解。"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:831
 #, python-format
@@ -942,6 +998,8 @@ msgid ""
 " approach by removing `SOSCFConstraints false` from the `%scf` block since "
 "the freeze-and-release method is used by default with `!DeltaSCF`:"
 msgstr ""
+"为了抵消这种变分坍缩，我们通过从 `%scf` 块中移除 `SOSCFConstraints false` 来使用冻结-释放 SOSCF "
+"方法，因为冻结-释放方法在 `!DeltaSCF` 中是默认使用的："
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:871
 msgid ""
@@ -951,13 +1009,15 @@ msgid ""
 "unconstrained optimization. This strategy saves some iterations in the "
 "constrained part of the calculation without compromising the final result."
 msgstr ""
+"我们还把约束最小化的收敛判据乘以因子 "
+"500，因为约束最小化不需要像随后的无约束优化那样严格收敛。这一策略在不影响最终结果的前提下节省了计算中约束部分的一些迭代。"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:876
 msgid ""
 "This strategy yields an excitation energy of 194 mE$_{\\mathrm{h}}$, a bit "
 "higher than the previous one, and a dipole moment of 9.676 D. This is the "
 "desired result."
-msgstr ""
+msgstr "这一策略给出激发能 194 mE$_{\\mathrm{h}}$，比前一个略高，偶极矩为 9.676 D。这正是想要的结果。"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:879
 msgid ""
@@ -967,6 +1027,8 @@ msgid ""
 "energy/gradient evaluations, while the freeze-and-release strategy takes 19 "
 "energy/gradient evaluations."
 msgstr ""
+"通常，冻结-释放方法比常规 SOSCF 需要更多的迭代，但它能更可靠地避免变分坍缩。在本例中，常规 SOSCF 在总共 17 "
+"次能量/梯度评估后收敛，而冻结-释放策略需要 19 次能量/梯度评估。"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:885
 msgid ""
@@ -975,6 +1037,8 @@ msgid ""
 "results in more robust but less efficient   convergence. It can be adjusted "
 "to the challenges of the system under investigation."
 msgstr ""
+"语句 `Scaled step length from x to 0.200000` "
+"表明程序即将迈出一步相对较大的步长。把步长缩小通常会使收敛更稳健但效率更低。可以根据所研究体系的难易程度对此进行调整。"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:890
 msgid ""
@@ -1035,7 +1099,7 @@ msgstr "说明"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:930
 msgid "`SOSCFMaxStep` (0.2)"
-msgstr ""
+msgstr "`SOSCFMaxStep` (0.2)"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:931
 #: ../../source/contents/spectroscopyproperties/deltascf.md:995
@@ -1049,11 +1113,11 @@ msgstr "`<real>`"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:932
 msgid "Maximum step size"
-msgstr ""
+msgstr "最大步长"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:933
 msgid "`DeltaSCFFromGS` (true)"
-msgstr ""
+msgstr "`DeltaSCFFromGS` (true)"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:934
 #: ../../source/contents/spectroscopyproperties/deltascf.md:937
@@ -1071,51 +1135,51 @@ msgstr "`true/false`"
 msgid ""
 "Start DeltaSCF from an input converged ground state solution or assume it is"
 " an excited state solution?"
-msgstr ""
+msgstr "从输入的已收敛基态解开始 DeltaSCF，还是假定它是激发态解？"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:936
 msgid "`SOSCFBlockDiag` (false)"
-msgstr ""
+msgstr "`SOSCFBlockDiag` (false)"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:938
 msgid ""
 "Perform a diagonalization of the occupied and virtual orbital blocks of the "
 "Fock matrix at the start?"
-msgstr ""
+msgstr "在开始时对 Fock 矩阵的占据轨道块和虚轨道块进行对角化？"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:939
 msgid "`DoMOM` (true)"
-msgstr ""
+msgstr "`DoMOM` (true)"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:941
 msgid "Use the maximum overlap method?"
-msgstr ""
+msgstr "使用最大重叠方法？"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:942
 msgid "`KeepInitialRef` (true)"
-msgstr ""
+msgstr "`KeepInitialRef` (true)"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:944
 msgid "Always keep initial reference: IMOM?"
-msgstr ""
+msgstr "始终保持初始参考：IMOM？"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:945
 msgid "`PMOM` (false)"
-msgstr ""
+msgstr "`PMOM` (false)"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:947
 msgid "Use the PMOM metric instead of the regular MOM?"
-msgstr ""
+msgstr "使用 PMOM 度量而不是常规 MOM？"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:948
 msgid "`AlphaConf` and `BetaConf`"
-msgstr ""
+msgstr "`AlphaConf` 和 `BetaConf`"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:950
 msgid ""
 "Define the occupation of the frontier orbitals in alpha and beta spin "
 "channels"
-msgstr ""
+msgstr "定义 alpha 和 beta 自旋通道中前线轨道的占据"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:952
 #: ../../source/contents/spectroscopyproperties/deltascf.md:989
@@ -1124,7 +1188,7 @@ msgstr "`0,1`"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:953
 msgid "HOMO→LUMO excitation"
-msgstr ""
+msgstr "HOMO→LUMO 激发"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:955
 msgid "`0,0,1`"
@@ -1132,7 +1196,7 @@ msgstr "`0,0,1`"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:956
 msgid "HOMO→LUMO+1 excitation"
-msgstr ""
+msgstr "HOMO→LUMO+1 激发"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:958
 msgid "`0,1,1`"
@@ -1140,7 +1204,7 @@ msgstr "`0,1,1`"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:959
 msgid "HOMO-1→LUMO excitation"
-msgstr ""
+msgstr "HOMO-1→LUMO 激发"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:961
 msgid "`0,2`"
@@ -1148,11 +1212,11 @@ msgstr "`0,2`"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:962
 msgid "Double HOMO→LUMO excitation (only valid for `RHF` and `AlphaConf`!)"
-msgstr ""
+msgstr "双 HOMO→LUMO 激发（仅对 `RHF` 和 `AlphaConf` 有效！）"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:963
 msgid "`IonizeAlpha` and `IonizeBeta`"
-msgstr ""
+msgstr "`IonizeAlpha` 和 `IonizeBeta`"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:964
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1022
@@ -1164,15 +1228,15 @@ msgstr "`<int>`"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:965
 msgid "Remove electron from specified MOs in alpha and beta spin channel"
-msgstr ""
+msgstr "从 alpha 和 beta 自旋通道中的指定 MO 移除电子"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:966
 msgid "`SOSCFHessUp` (LSR1)"
-msgstr ""
+msgstr "`SOSCFHessUp` (LSR1)"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:968
 msgid "SOSCF quasi-Newton method for Hessian update"
-msgstr ""
+msgstr "用于 Hessian 更新的 SOSCF 拟牛顿方法"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:970
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1004
@@ -1182,7 +1246,7 @@ msgstr "`LSR1`"
 #: ../../source/contents/spectroscopyproperties/deltascf.md:971
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1005
 msgid "Limited-memory symmetric rank-1 update"
-msgstr ""
+msgstr "有限内存对称秩-1 更新"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:973
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1007
@@ -1192,7 +1256,7 @@ msgstr "`LBFGS`"
 #: ../../source/contents/spectroscopyproperties/deltascf.md:974
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1008
 msgid "Limited-memory Broyden-Fletcher-Goldfarb-Shanno update"
-msgstr ""
+msgstr "有限内存 Broyden-Fletcher-Goldfarb-Shanno 更新"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:976
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1010
@@ -1202,7 +1266,7 @@ msgstr "`LPOWELL`"
 #: ../../source/contents/spectroscopyproperties/deltascf.md:977
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1011
 msgid "Limited-memory Powell update"
-msgstr ""
+msgstr "有限内存 Powell 更新"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:979
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1013
@@ -1212,30 +1276,30 @@ msgstr "`LBOFILL`"
 #: ../../source/contents/spectroscopyproperties/deltascf.md:980
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1014
 msgid "Limited-memory Bofill update (combines L-SR1 and L-Powell)"
-msgstr ""
+msgstr "有限内存 Bofill 更新（结合了 L-SR1 和 L-Powell）"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:981
 msgid "`SOSCFConstraints` (false)"
-msgstr ""
+msgstr "`SOSCFConstraints` (false)"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:983
 msgid "Activate freeze-and-release SOSCF?"
-msgstr ""
+msgstr "激活冻结-释放（freeze-and-release）SOSCF？"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:984
 msgid "`AlphaConstr` and `BetaConstr`"
-msgstr ""
+msgstr "`AlphaConstr` 和 `BetaConstr`"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:986
 msgid ""
 "Manually set constrained orbitals for freeze-and-release SOSCF in alpha and "
 "beta spin channels. This overrides the automatic constraint detection "
 "algorithm based on the excitation."
-msgstr ""
+msgstr "手动设置用于 α 和 β 自旋通道中冻结-释放 SOSCF 的约束轨道。这会覆盖基于激发态的自动约束检测算法。"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:990
 msgid "Constrain HOMO (0) and LUMO (1)"
-msgstr ""
+msgstr "约束 HOMO (0) 和 LUMO (1)"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:992
 msgid "`-i,j`"
@@ -1243,74 +1307,74 @@ msgstr "`-i,j`"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:993
 msgid "Constrain HOMO-i (-i) and LUMO+j-1 (j)"
-msgstr ""
+msgstr "约束 HOMO-i (-i) 和 LUMO+j-1 (j)"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:994
 msgid "`SOSCFConstrainedMaxStep` (0.2)"
-msgstr ""
+msgstr "`SOSCFConstrainedMaxStep` (0.2)"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:996
 msgid "Maximum step size for the constrained minimization"
-msgstr ""
+msgstr "约束最小化的最大步长"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:997
 msgid "`SOSCFConvFactor` (1)"
-msgstr ""
+msgstr "`SOSCFConvFactor` (1)"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:999
 msgid ""
 "Factor to multiply convergence criteria (e.g., 100 loosens by 2 orders of "
 "magnitude)"
-msgstr ""
+msgstr "收敛判据的乘数因子（例如，100 表示放宽 2 个数量级）"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1000
 msgid "`SOSCFConstrainedHessUp` (LBFGS)"
-msgstr ""
+msgstr "`SOSCFConstrainedHessUp` (LBFGS)"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1002
 msgid "Hessian update for constrained minimization"
-msgstr ""
+msgstr "约束最小化的 Hessian 矩阵更新"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1015
 msgid "`SOSCFWriteConstrainedGBW` (true)"
-msgstr ""
+msgstr "`SOSCFWriteConstrainedGBW` (true)"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1017
 msgid "Write a GBW file for the constrained solution"
-msgstr ""
+msgstr "为约束解写入 GBW 文件"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1018
 msgid "`SOSCFGMF` (false)"
-msgstr ""
+msgstr "`SOSCFGMF` (false)"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1020
 msgid "Use generalized mode following?"
-msgstr ""
+msgstr "使用广义模式跟随（Generalized Mode Following）？"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1021
 msgid "`SOSCFDavidsonMaxIt` (100)"
-msgstr ""
+msgstr "`SOSCFDavidsonMaxIt` (100)"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1023
 msgid "Maximum number of Davidson iterations"
-msgstr ""
+msgstr "Davidson 迭代的最大次数"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1024
 msgid "`SOSCFDavidsonTolR` (0.01)"
-msgstr ""
+msgstr "`SOSCFDavidsonTolR` (0.01)"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1026
 msgid ""
 "Davidson convergence tolerance for max component of each residual vector"
-msgstr ""
+msgstr "每个残差向量最大分量的 Davidson 收敛容差"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1027
 msgid "`SOSCFDavidsonMaxRed` (20)"
-msgstr ""
+msgstr "`SOSCFDavidsonMaxRed` (20)"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1029
 msgid "Davidson max size of Krylov subspace per target eigenvector"
-msgstr ""
+msgstr "每个目标本征向量的 Davidson Krylov 子空间最大尺寸"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1030
 msgid "`SOSCFDavidsonFDMode` (`Forward`)"
@@ -1318,7 +1382,7 @@ msgstr "`SOSCFDavidsonFDMode` (`Forward`)"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1032
 msgid "Davidson finite difference stencil to use"
-msgstr ""
+msgstr "使用的 Davidson 有限差分模板"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1034
 msgid "`Forward`"
@@ -1326,7 +1390,7 @@ msgstr "`Forward`"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1035
 msgid "One displaced gradient evaluation (linear accuracy)"
-msgstr ""
+msgstr "一次位移梯度评估（线性精度）"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1037
 msgid "`Central`"
@@ -1334,15 +1398,15 @@ msgstr "`Central`"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1038
 msgid "Two displaced gradient evaluations (quadratic accuracy)"
-msgstr ""
+msgstr "两次位移梯度评估（二次精度）"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1039
 msgid "`SOSCFDavidsonFDStep` (0.001)"
-msgstr ""
+msgstr "`SOSCFDavidsonFDStep` (0.001)"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1041
 msgid "Davidson finite difference step size"
-msgstr ""
+msgstr "Davidson 有限差分步长"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1042
 msgid "`SOSCFSPO`"
@@ -1350,15 +1414,15 @@ msgstr "`SOSCFSPO`"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1044
 msgid "GMF optional user-defined target saddle point order"
-msgstr ""
+msgstr "GMF 可选的用户自定义目标鞍点阶数"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1045
 msgid "`SOSCFSPOEst` (Auto)"
-msgstr ""
+msgstr "`SOSCFSPOEst` (Auto)"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1047
 msgid "GMF target saddle point order estimate"
-msgstr ""
+msgstr "GMF 目标鞍点阶数估计"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1049
 msgid "`Auto`"
@@ -1366,7 +1430,7 @@ msgstr "`Auto`"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1050
 msgid "Let the algorithm decide"
-msgstr ""
+msgstr "由算法决定"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1052
 msgid "`Excitation`"
@@ -1374,7 +1438,7 @@ msgstr "`Excitation`"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1053
 msgid "Use the excitation configuration"
-msgstr ""
+msgstr "使用激发态构型"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1055
 msgid "`HDiag`"
@@ -1384,7 +1448,7 @@ msgstr "`HDiag`"
 msgid ""
 "Use diagonal Hessian approximation (only different from `Excitation` if "
 "freeze-and-release is used)"
-msgstr ""
+msgstr "使用对角 Hessian 近似（仅在使用冻结-释放时与 `Excitation` 不同）"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1058
 msgid "`Davidson`"
@@ -1392,43 +1456,43 @@ msgstr "`Davidson`"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1059
 msgid "Use number of negative eigenvalues in first Davidson run"
-msgstr ""
+msgstr "在第一次 Davidson 运行中使用负本征值的数量"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1060
 msgid "`SOSCFUpdateSPOEst` (true)"
-msgstr ""
+msgstr "`SOSCFUpdateSPOEst` (true)"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1062
 msgid ""
 "GMF only: Update the SPO with the number of negative eigenvalues of the "
 "first Davidson"
-msgstr ""
+msgstr "仅 GMF：使用第一次 Davidson 运行的负本征值数量更新 SPO"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1063
 msgid "`SOSCFSPOEstNTrial` (3)"
-msgstr ""
+msgstr "`SOSCFSPOEstNTrial` (3)"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1065
 msgid "How many eigenvectors of the Hessian to target more for the SPO"
-msgstr ""
+msgstr "为 SPO 额外瞄准多少个 Hessian 本征向量"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1066
 msgid "`SOSCFUpdateSPOThresh` (-1 eV)"
-msgstr ""
+msgstr "`SOSCFUpdateSPOThresh` (-1 eV)"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1068
 msgid ""
 "Only eigenvalues below this threshold are considered negative enough for the"
 " SPO"
-msgstr ""
+msgstr "只有低于此阈值的本征值才被认为对 SPO 而言足够负"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1069
 msgid "`SOSCFPrecondType` (OrbitalEnergyDiff)"
-msgstr ""
+msgstr "`SOSCFPrecondType` (OrbitalEnergyDiff)"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1071
 msgid "SOSCF preconditioner to use"
-msgstr ""
+msgstr "使用的 SOSCF 预条件子"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1073
 msgid "`OrbitalEnergyDiff`"
@@ -1436,7 +1500,7 @@ msgstr "`OrbitalEnergyDiff`"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1074
 msgid "Regular preconditioner based on the orbital energy"
-msgstr ""
+msgstr "基于轨道能量的常规预条件子"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1076
 msgid "`DavidsonUpdate`"
@@ -1448,6 +1512,8 @@ msgid ""
 "by `SOSCFSPOEstNTrial`) are updated with the eigenvalues of one finite "
 "difference Davidson run at the start"
 msgstr ""
+"`OrbitalEnergyDiff` 预条件子，但最小的元素（数量由 `SOSCFSPOEstNTrial` 给定）在开始时通过一次有限差分 "
+"Davidson 运行的本征值进行更新"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1079
 msgid "`GradientExpansion`"
@@ -1458,12 +1524,12 @@ msgid ""
 "GMF only: Mixes preconditioner with a gradient expansion (ration given by "
 "`SOSCFPrecondGamma`). This tends to force the preconditioner to be positive-"
 "definite"
-msgstr ""
+msgstr "仅 GMF：将预条件子与梯度展开混合（比例由 `SOSCFPrecondGamma` 给定）。这倾向于强制预条件子为正定"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1081
 msgid "`SOSCFPrecondGamma` (0.25)"
-msgstr ""
+msgstr "`SOSCFPrecondGamma` (0.25)"
 
 #: ../../source/contents/spectroscopyproperties/deltascf.md:1083
 msgid "Mixing factor for `GradientExpansion`"
-msgstr ""
+msgstr "`GradientExpansion` 的混合因子"

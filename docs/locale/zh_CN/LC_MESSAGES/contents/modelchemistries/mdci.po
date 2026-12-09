@@ -251,6 +251,11 @@ msgid ""
 "{cite}`parr1994density,ridley1973theor,bacon1979theor,zerner1980am,anderson1986inorg`"
 " Otherwise, one obtains CEPA/3 with the shift:"
 msgstr ""
+"这样得到的方程在外观上就是一个对角移位（“缀饰”）的 CISD 方程 $\\left\\langle { \\Phi_{P}^{x} \\left|{ "
+"H-E_{0} +\\Delta } \\right|0+S+D} \\right\\rangle=0$。若避免上面提到的第二个近似，就得到 "
+"Malrieu 的 (SC) "
+"$^{2}$-CISD。{cite}`parr1994density,ridley1973theor,bacon1979theor,zerner1980am,anderson1986inorg`"
+" 否则，便得到带有如下移位的 CEPA/3："
 
 #: ../../source/contents/modelchemistries/mdci.md:134
 msgid ""
@@ -352,6 +357,12 @@ msgid ""
 "{cite}`ahlrichs1985chem`. In this method, the correlation energy functional "
 "is written as:"
 msgstr ""
+"其中 g$_{S}$ 和 g$_{D}$ 是统计因子 "
+"$\\frac{4}{n}$、$\\frac{2}{n}$、$\\frac{4n-6}{n\\left({ n-1} "
+"\\right)}$，视所论方法而定。这样，与 CEPA "
+"模型不同，平均模型满足驻定原理并具有幺正不变性。然而，若考虑到定域的内部轨道，对能相等的近似显然只有相当有限的适用范围，对电子对作更细致的处理是有必要的。Ahlrichs"
+" 及其合作者以精巧的方式做到了在保持驻定原理的同时给出与 CEPA 方法十分相近的对处理，即发展了 CPF 方法 "
+"{cite}`ahlrichs1985chem`。在该方法中，相关能泛函写为："
 
 #: ../../source/contents/modelchemistries/mdci.md:194
 msgid ""
@@ -689,6 +700,11 @@ msgid ""
 " are defined in Table {numref}`tab:modelchemistries.mdci.closedshell.shift` "
 "for each method implemented in ORCA."
 msgstr ""
+"双电子积分以 (11|12) 记号书写，**F** 是闭壳层 Fock 算符，**F** $^{V}$为其虚轨道子块。我们不假设 Brillouin "
+"定理成立。振幅 $C_{a}^{i} ,\\,C_{ab}^{ij}$ 在适当之处被收集为向量 $\\mathrm{\\mathbf{C} }^{i}$"
+" 和矩阵 $\\mathrm{\\mathbf{C} }^{ij}$。移位 $\\Delta^{i}$ 和 $\\Delta^{ij}$ "
+"依赖于所用方法，ORCA 中实现的每种方法的移位定义见表 "
+"{numref}`tab:modelchemistries.mdci.closedshell.shift`。"
 
 #: ../../source/contents/modelchemistries/mdci.md:388
 #, python-brace-format
@@ -1120,6 +1136,10 @@ msgid ""
 "matrix $T_{PQ}$ in equation {eq}`eqn:131` and the equivalents thereof in the"
 " CEPA and CPF methods that we have programmed."
 msgstr ""
+"这一表述将保持基于轨道的代码与基于自旋轨道的代码之间的严格等价。只有在（不现实的）平行与反平行的对相关能相等的情形下，才会得到 "
+"{numref}`tab:modelchemistries.mdci.closedshell.shift` 中的 CEPA/2 移位。然而，我们发现对 "
+"CPF 方法无法保持同样的等价，因为生成态形式体系所定义的电子对是平行与反平行自旋对的组合。为了保持最大程度的内部一致性，我们决定遵循 Ahlrichs"
+" 及其合作者的建议，在式 {eq}`eqn:131` 中使用拓扑矩阵 $T_{PQ}$，并在我们编写的 CEPA 与 CPF 方法中使用其对应形式。"
 
 #: ../../source/contents/modelchemistries/mdci.md:523
 msgid "Open-Shell Equations"
@@ -1288,6 +1308,8 @@ msgid ""
 "in {numref}`tab:modelchemistries.mdci.basic.time`. We can draw the following"
 " conclusions:"
 msgstr ""
+"为了给出直观的量级概念，考虑用 cc-pVDZ 基组对丝氨酸所作的计算——该基组在适合高阶相关计算的基组中属于偏低的一端。求解方程所需的时间列于 "
+"{numref}`tab:modelchemistries.mdci.basic.time`。我们可以得出以下结论："
 
 #: ../../source/contents/modelchemistries/mdci.md:672
 msgid ""
@@ -1390,6 +1412,12 @@ msgid ""
 "results quadruple-zeta and even larger basis sets are required and at this "
 "stage the method is restricted to rather small systems."
 msgstr ""
+"所有这些方法都旨在处理 Hartree-Fock 行列式在波函数中占主导的体系中的动态相关。其中最不具吸引力的是 "
+"CISD：它不满足尺寸一致性，因此实际上没有用处。最严格的是 CCSD(T) 和 QCISD(T)。前者或许更可取，因为它在困难情形下更稳定。[^3] "
+"这类计算可以给出非常精确的结果。然而，只有配合大基组才能获得这样的精度。用双 ζ 基组进行 CCSD(T) 计算也许意义不大（见 "
+"{numref}`tab:modelchemistries.mdci.basic.constants`）。要有意义的结果，基组质量至少应达到 "
+"def2-TZVP(-f) 这一档，最好用 def2-TZVPP（cc-pVTZ、ano-pVTZ）。要获得精确结果需要四 ζ "
+"甚至更大的基组，而到了这个阶段，该方法就只能用于相当小的体系了。"
 
 #: ../../source/contents/modelchemistries/mdci.md:745
 msgid ""
@@ -1588,6 +1616,11 @@ msgid ""
 "these calculations --- even slightly better than the much more elaborate ANO"
 " bases."
 msgstr ""
+"从 {numref}`tab:modelchemistries.mdci.basic.constants` "
+"可以看出，要达到高精度——尤其是对振动频率——需要同时具备连接三激发和大基组（TZVP "
+"的结果只是碰巧好）。虽然这只是一个个例，但这一结论更具普遍性。推向极致时，CCSD(T)（对于行为较好的体系）的精度在距离上约为 0.2 "
+"pm，谐振频率约为 \\<10 cm$^{-1}$，原子化能约为几个 kcal/mol。[^5] 同样令人惊讶的是 Ahlrichs "
+"基组在这些计算中的表现——甚至略好于精细得多的 ANO 基组。"
 
 #: ../../source/contents/modelchemistries/mdci.md:832
 #, python-brace-format
@@ -1597,6 +1630,7 @@ msgid ""
 "conjunction with large basis sets and for systems where the HF approximation"
 " is a good 0$^{th}$ order starting point."
 msgstr ""
+"一项计算并不会因为顶着“耦合簇”的标签就必然高质量。只有配合大基组、并且 HF 近似是良好的 0$^{th}$ 阶起点时，才能得到精确结果。"
 
 #: ../../source/contents/modelchemistries/mdci.md:839
 msgid "Frozen Core Options"
@@ -1701,6 +1735,9 @@ msgid ""
 "routine to evaluate the singles Coulomb term as in the SCF case, "
 "see {ref}`sec:essentials.ri.rij` and {ref}`sec:essentials.ri.splitrij`."
 msgstr ""
+"其中 $A, B$ 是 RI/DF 辅助拟合基组中的基函数。注意 ({eq}`eq:sfock`) 中的因子 2 "
+"已通过对称化加以考虑。由于我们使用的是对称密度，可以采用与 SCF 情形相同的高效例程来计算单激发库仑项，参见 "
+"{ref}`sec:essentials.ri.rij` 与 {ref}`sec:essentials.ri.splitrij`。"
 
 #: ../../source/contents/modelchemistries/mdci.md:893
 #, python-brace-format
@@ -1708,6 +1745,8 @@ msgid ""
 "For the exchange case ($K(\\mathbf{t}_1)_{\\mu\\nu}$), one possibility is to"
 " use the COSX approximation (see {ref}`sec:essentials.ri.rijcosx`)"
 msgstr ""
+"对于交换项（$K(\\mathbf{t}_1)_{\\mu\\nu}$）的情形，一种可能的做法是采用 COSX 近似（参见 "
+"{ref}`sec:essentials.ri.rijcosx`）"
 
 #: ../../source/contents/modelchemistries/mdci.md:897
 #, python-brace-format
@@ -1816,6 +1855,12 @@ msgid ""
 "density that can be easily produced in a coupled-cluster run. It is not, "
 "however, what coupled-cluster aficionados would accept as a density."
 msgstr ""
+"只有在所有可能的激发级都被穷尽时才会终止，也就是说，参考行列式 $\\Psi _0$（通常是 HF "
+"行列式）中的所有电子都从占据轨道空间被激发到虚轨道空间（这里 $D_{pq}^{}$ 表示一阶密度矩阵，$E_p^q$ "
+"是对自旋求迹后的二次量子化轨道替换算符，而 $\\hat T$ "
+"是簇算符）。因此，直接应用这些方程的代价过于高昂。不过，可以把指数展开并只保留线性项。这就定义了一个线性化密度，它与从线性化耦合簇理论（CEPA/0）算出的密度一致。与"
+" CEPA/0 "
+"密度的区别在于，求值时使用的是已收敛的耦合簇振幅。这种密度的计算简单直接，求值成本极低，因此可以在耦合簇运行中轻松产生。然而，耦合簇方法的拥趸不会把它当作真正的密度。"
 
 #: ../../source/contents/modelchemistries/mdci.md:964
 msgid ""
@@ -1981,7 +2026,7 @@ msgid ""
 "A perturbative triples correction to the OOCCD energy can be requested by "
 "the `!OOCCD(T)` simple keyword. Note that this is currently limited to the "
 "RHF case."
-msgstr ""
+msgstr "可以通过 `!OOCCD(T)` 简单关键字请求对 OOCCD 能量进行微扰三激发校正。注意，目前仅限于 RHF 情形。"
 
 #: ../../source/contents/modelchemistries/mdci.md:1072
 msgid "Static versus Dynamic Correlation"
@@ -2017,6 +2062,9 @@ msgid ""
 "potential energy surface. Dynamic correlation is treated on top of the "
 "CASSCF(2,2) method with the MRACPF approach as follows:"
 msgstr ""
+"如 {numref}`fig:modelchemistries.mdci.t1` 所示，随着接近 90$^{\\circ}$ 扭转角，能量急剧上升。HF"
+" 曲线实际上是不连续的，在 90$^{\\circ}$ 处有一个尖点。一个简单的 CASSCF(2,2) "
+"计算即可立即解决这一问题，给出光滑的势能面。然后在此 CASSCF(2,2) 方法的基础上用 MRACPF 方法处理动态相关，如下所示："
 
 #: ../../source/contents/modelchemistries/mdci.md:1127
 #, python-brace-format
@@ -2040,6 +2088,14 @@ msgid ""
 "trusted. In this calculation we have not quite reached this critical point "
 "although the T$_1$ diagnostic blows up around the 90$^{\\circ}$ twist."
 msgstr ""
+"这是该问题的参考计算。可以看出，RHF 曲线远离 MRACPF 参考，而 CASSCF "
+"计算则非常接近。可见，动态相关对这个问题并不重要！它看似重要，只是因为 RHF 行列式是一个很差的选择。MP2 相关能不足以修复 RHF "
+"的结果。CCSD 方法更好，但仍未达到定量精度。最后，CCSD(T) 曲线与 MRACPF "
+"非常接近。这甚至对总能量也成立（{numref}`fig:modelchemistries.mdci.mracpf` 的插图），两者相差不超过 2--3"
+" mEh。因此，在这个例子中，人们以不恰当的方式使用强大的 CCSD(T) 方法来描述一个具有多参考特征的体系。尽管如此，CCSD(T) "
+"的成功表明，该方法即使在棘手的情形下也十分稳定。CCSD 和 CCSD(T) 的“警报”是所谓的“T$_1$ 诊断”[^6]，它同样显示在 "
+"{numref}`fig:modelchemistries.mdci.mracpf` 中。经验规则是：若诊断值大于 "
+"0.02，结果便不可信。在本次计算中，我们尚未完全达到这一临界点，尽管 T$_1$ 诊断值在 90$^{\\circ}$ 扭转附近急剧增大。"
 
 #: ../../source/contents/modelchemistries/mdci.md:1149
 msgid ""
@@ -2058,8 +2114,8 @@ msgid ""
 "triples are omitted and in this regime the coupled pair methods (in "
 "particular CPF/1 and NCPF/1[^7]) can compete with CCSD."
 msgstr ""
-"在计算成本方面（不计三激发），CCSD 方法最贵，其次是 QCISD（约便宜 $\\sim$10%）以及所有其他方法（比 CCSD 便宜约 50% 到 "
-"2 倍）。最准确的方法通常 CCSD(T)。然而，若忽略三激发，情况就不那么明确了；在这种情形下，耦合对方法（尤其是 CPF/1 和 "
+"在计算成本方面（不计三激发），CCSD 方法开销最高，其次是 QCISD（开销约低 $\\sim$10%）以及所有其他方法（开销比 CCSD 低约 "
+"50% 到 2 倍）。最准确的方法通常是 CCSD(T)。然而，若忽略三激发，情况就不那么明确了；在这种情形下，耦合对方法（尤其是 CPF/1 和 "
 "NCPF/1[^7]）可以与 CCSD 一较高下。"
 
 #: ../../source/contents/modelchemistries/mdci.md:1162
@@ -2103,6 +2159,16 @@ msgid ""
 "appears that in this particular case CEPA/1 and CEPA/2 predict the correct "
 "result."
 msgstr ""
+"注意，我们的扫描是由外向内进行的。这有助于程序找到正确的势能面，因为在大距离处 $\\sigma$ 和 $\\sigma^{\\ast}$ "
+"轨道在能量上接近，落在 CASSCF 计算所需的 $2\\times2$ 窗口内（参见 "
+"{ref}`sec:modelchemistries.casscf` 一节）。比较 MRACPF 与 CASSCF 曲线可以清楚地看到，MRACPF "
+"过程引入的动态相关非常重要，它使渐近线（粗略地说即结合能）改变了几乎一倍（见 "
+"{numref}`fig:modelchemistries.mdci.f2-mracpdf`）。在极小点附近（大约到 2.0 Å 为止），CCSD(T)"
+" 与 MRACPF 曲线吻合得极好，几乎无法区分。超过这一距离后，CCSD(T) "
+"计算开始发散并表现出非物理行为，而多参考方法能够描述直到解离极限的整条势能面。CCSD "
+"曲线在定性上尚可，但存在明显的定量缺陷：它预测的极小点太短，解离能太高。因此，即使对这个相当“简单”的分子，连接三激发的效应也十分重要。鉴于这种（相当不愉快的）局面，简单得多的"
+" CEPA 方法的行为反而相当令人满意：它预测的极小点和解离能都比 CCSD 或 CASSCF 更接近参考的 MRACPF "
+"结果。在这个具体例子中，看来是 CEPA/1 和 CEPA/2 给出了正确的结果。"
 
 #: ../../source/contents/modelchemistries/mdci.md:1215
 msgid ""
@@ -2473,6 +2539,8 @@ msgid ""
 "calculations are a bit older from the time when the ano-pVnZ basis sets did "
 "not yet exist. Today, the ano-pVnZ would be preferred)* ."
 msgstr ""
+"让我们再看 {numref}`tab:modelchemistries.mdci.basissets2` 中的另一个例子：用 MP2 方法计算的 "
+"N$_2$ 分子优化结构随基组的变化*（这些计算年代稍早，当时 ano-pVnZ 基组尚未问世。如今则会首选 ano-pVnZ）*。"
 
 #: ../../source/contents/modelchemistries/mdci.md:1369
 msgid ""
@@ -3114,6 +3182,10 @@ msgid ""
 "CCSD(T) in the `method-details` option one can ask for `LoosePNO`, "
 "`NormalPNO` or `TightPNO`."
 msgstr ""
+"使用 `ExtrapolateEP2(n/m,bas,[method, method-details]) ` "
+"关键字可以采用上述方法的推广形式，其中可以用任何可用的相关方法代替 MP2，如文献 {cite}`liakos2012jphyschema` "
+"所述。`method` 为可选项，可取 MP2 或 DLPNO-CCSD(T)，默认为后者。若方法为 DLPNO-CCSD(T)，可在 `method-"
+"details` 选项中指定 `LoosePNO`、`NormalPNO` 或 `TightPNO`。"
 
 #: ../../source/contents/modelchemistries/mdci.md:1900
 msgid ""
@@ -3144,8 +3216,8 @@ msgid ""
 " M, using cardinal numbers $X$ and $X+1$ it is better to use cardinal "
 "numbers $X+1$ and $X+2$."
 msgstr ""
-"该结果与基组极限相差不到 2 mEh。最后，文献 {cite}`liakos2012jphyschema` 表明，对便宜方法 M，不用基数 $X$ 与 "
-"$X+1$ 外推，而是采用基数 $X+1$ 与 $X+2$ 更好。"
+"该结果与基组极限相差不到 2 mEh。最后，文献 {cite}`liakos2012jphyschema` 表明，对低开销方法 M，不用基数 $X$ 与"
+" $X+1$ 外推，而是采用基数 $X+1$ 与 $X+2$ 更好。"
 
 #: ../../source/contents/modelchemistries/mdci.md:1941
 msgid ""
@@ -3173,6 +3245,8 @@ msgid ""
 " is the DLPNO-CCSD(T) with the `NormalPNO` thresholds. There also available "
 "options with MP2, and DLPNO-CCSD(T) with `LoosePNO` and `TightPNO` settings."
 msgstr ""
+"对 ExtrapolateEP2 与 ExtrapolateEP3 关键字，默认的低开销方法是采用 `NormalPNO` 阈值的 DLPNO-"
+"CCSD(T)。也可选用 MP2，或分别采用 `LoosePNO` 与 `TightPNO` 设置的 DLPNO-CCSD(T)。"
 
 #: ../../source/contents/modelchemistries/mdci.md:1982
 msgid "Cluster in molecules (CIM)"
@@ -3262,6 +3336,10 @@ msgid ""
 "thousand atoms.{cite}`CIM2018`\\ The usage of CIM in ORCA is simple. For "
 "CIM-RI-MP2,"
 msgstr ""
+"CIM 可为子体系计算调用不同的单参考相关方法。ORCA 中提供 CIM-RI-MP2、CIM-CCSD(T)、CIM-DLPNO-MP2 与 CIM-"
+"DLPNO-CCSD(T) 方法。CIM-RI-MP2 与 CIM-DLPNO-CCSD(T) "
+"已被证明是计算含数千个原子的大分子相关能的高效且准确的方法。{cite}`CIM2018` 在 ORCA 中使用 CIM 很简单。对于 CIM-RI-"
+"MP2，"
 
 #: ../../source/contents/modelchemistries/mdci.md:2041
 msgid "For CIM-DLPNO-CCSD(T),"
@@ -3328,6 +3406,16 @@ msgid ""
 "system sizes of about 300 atoms, as becomes evident in part (b) of "
 "{numref}`fig:modelchemistries.mdci.localcorrelation.dlpno-scaling`."
 msgstr ""
+"自 ORCA 6.0 起，LPNO 变体不再受支持，因为它们包含一些更高标度的步骤（最高达 $N^5$），而 DLPNO "
+"是线性标度且精度相近。LPNO-CCSD 与 DLPNO-CCSD 的比较如 "
+"{numref}`fig:modelchemistries.mdci.localcorrelation.dlpno-scaling` "
+"所示。显然，DLPNO-CCSD（几乎）从不比 LPNO-CCSD 慢。不过，其真正优势在原子数多于约 60 的分子上才最为明显。由我们 2013 "
+"年第二篇论文加入的三激发校正表现出完美的线性标度，如 "
+"{numref}`fig:modelchemistries.mdci.localcorrelation.dlpno-scaling` 的 (a) "
+"部分所示。对大体系，它使 DLPNO-CCSD 的计算时间增加约 10%--20%，因此凡是仍能进行后者的体系都可以加上三激发校正。自 2016 "
+"年起，整个 DLPNO-CCSD(T) 算法都是线性标度的。与 DLPNO2013-CCSD(T) 相比，线性标度算法的改进在体系达到约 300 "
+"个原子时开始变得显著，如 {numref}`fig:modelchemistries.mdci.localcorrelation.dlpno-"
+"scaling` 的 (b) 部分所示。"
 
 #: ../../source/contents/modelchemistries/mdci.md:2095
 msgid "(a) DLPNO2013 Scaling"
@@ -3348,6 +3436,10 @@ msgid ""
 "molecules, is faster than the DLPNO2013 version, and even has a crossover "
 "with RHF at about 400 atoms."
 msgstr ""
+"a) 正则 CCSD、LPNO-CCSD 和 DLPNO2013-CCSD(T) 方法的标度行为。显然，只有 DLPNO2013-CCSD 和 "
+"DLPNO2013-CCSD(T) 可应用于大分子。DLPNO2013-CCSD 相对于 LPNO-CCSD 的优势在体系达到约 60 "
+"个原子之前并不明显。b) 使用 RIJCOSX 的 DLPNO2013-CCSD(T)、DLPNO-CCSD(T) 和 RHF 的标度行为。显然，只有 "
+"DLPNO-CCSD(T) 可应用于真正的大分子，它比 DLPNO2013 版本更快，甚至在约 400 个原子处与 RHF 产生交叉。"
 
 #: ../../source/contents/modelchemistries/mdci.md:2107
 #, python-brace-format
@@ -3361,6 +3453,10 @@ msgid ""
 "CCSD(T). With DLPNO-CCSD(T) even the triple-zeta basis calculation can be "
 "completed within reasonable time, taking 2 weeks on 4 CPUs."
 msgstr ""
+"借助 DLPNO-CCSD(T) 方法，2013 年首次实现了对整个蛋白质的 CCSD(T) 水平计算（含 650 多个原子的 Crambin "
+"蛋白，{numref}`fig:modelchemistries.mdci.localcorrelation.dlpno-crambin`）。使用双 ζ"
+" 基组时，DLPNO2013-CCSD(T) 在单个 CPU 上耗时约 4 周，而 DLPNO-CCSD(T) 只需约 4 天即可完成。借助 "
+"DLPNO-CCSD(T)，即使三 ζ 基组的计算也能在合理时间内完成，在 4 个 CPU 上耗时 2 周。"
 
 #: ../../source/contents/modelchemistries/mdci.md:2118
 msgid ""
@@ -3658,6 +3754,11 @@ msgid ""
 "were given the name \"pseudonatural orbitals\", a term that was used by "
 "Meyer throughout his pioneering work."
 msgstr ""
+"因此，ORCA 开发者转向了 20 世纪 70 年代初 Meyer、Kutzelnigg、Staemmler "
+"及其合作者用得非常成功的一种方法，即“对自然轨道”（PNO）方法。{cite}`meyer1971ionization,ahlrichs1975pno,meyer1973pno,werner1976pno`"
+" 正如 Loewdin 在 1955 "
+"年的开创性论文中所证明的，自然轨道（单粒子密度矩阵的本征函数）使相关波函数对虚空间中所含单粒子函数数目的收敛最快。大量研究已经确立：就此而言，近似的自然轨道几乎与真正的自然轨道（后者需要知道精确波函数）同样成功。虽然对多粒子体系使用整个体系的近似自然轨道所做的近似相关处理，其成功程度较为有限，但对自然轨道并非如此。后者最早由"
+" England 及其合作者提出用作相关计算的基，当时被命名为“赝自然轨道”，Meyer 在其整个开创性工作中都使用这一术语。"
 
 #: ../../source/contents/modelchemistries/mdci.md:2287
 #, python-brace-format
@@ -3873,6 +3974,8 @@ msgid ""
 " calculations and are accessible via `LoosePNO`, `NormalPNO` and `TightPNO` "
 "keywords in the simple input line.{cite}`liakos2015pno-defaults`"
 msgstr ""
+"在某些情况下，可能需要调整计算的精度。通过大量基准计算已确定了合理的默认值，可在简单输入行中通过 `LoosePNO`、`NormalPNO` 与 "
+"`TightPNO` 关键字选用。{cite}`liakos2015pno-defaults`"
 
 #: ../../source/contents/modelchemistries/mdci.md:2444
 msgid ""
@@ -3989,6 +4092,9 @@ msgid ""
 "RIJCOSX-UHF for linear alkane chains in triplet state are shown in "
 "{numref}`fig:modelchemistries.mdci.localcorrelation.dlpno-scaling-2`."
 msgstr ""
+"开壳层 DLPNO 使用与闭壳层 DLPNO-CCSD 相同的一组截断参数。与闭壳层变体一样，开壳层 DLPNO-CCSD 给出的相关能可达正则 "
+"CCSD 相关能的 99.9 $\\%$ 以上。UHF-DLPNO-CCSD 与 RIJCOSX-UHF 对三重态直链烷烃的计算时间见 "
+"{numref}`fig:modelchemistries.mdci.localcorrelation.dlpno-scaling-2`。"
 
 #: ../../source/contents/modelchemistries/mdci.md:2578
 msgid ""
@@ -4033,12 +4139,27 @@ msgid ""
 " all; in this case speedup attributed to the domain truncation will not be "
 "achieved at all."
 msgstr ""
+"尽管这些体系对 DLPNO 方法而言多少有些理想化，但很明显，对大的算例而言，前期的 RIJCOSX-UHF 是总计算时间中的决速步骤。在开壳层 "
+"DLPNO 实现中，SOMO 不仅出现在占据空间中，也出现在前置积分变换步骤的 PNO 空间中。这意味着 SOMO 较多时，PNO 积分变换和 "
+"DLPNO-CCSD 迭代的负担可能更重。示例包括三重态的 \\[NiFe\\] 氢化酶活性位点的模型和高自旋态的放氧复合物（OEC），分别如图 "
+"[7](#fig:modelchemistries.mdci.localcorrelation.dlpno-hydro){reference-"
+"type=\"ref\" reference=\"fig:modelchemistries.mdci.localcorrelation.dlpno-"
+"hydro\"} 和 [8](#fig:modelchemistries.mdci.localcorrelation.dlpno-"
+"OEC){reference-type=\"ref\" "
+"reference=\"fig:modelchemistries.mdci.localcorrelation.dlpno-OEC\"} 所示。采用 "
+"def2-TZVPP 基组和 `NormalPNO` 设置，在单个集群节点上用 Xeon E5-2670 的 4 个 CPU 核心对 "
+"\\[NiFe\\] 氢化酶（{numref}`fig:modelchemistries.mdci.localcorrelation.dlpno-"
+"hydro`）进行单点计算约需 45 小时。在相同计算设置下，对 OEC "
+"化合物（{numref}`fig:modelchemistries.mdci.localcorrelation.dlpno-OEC`）的单点计算在 44"
+" 小时内完成，尽管该体系的 AO 数目甚至比氢化酶还少：氢化酶活性位点模型和 OEC 分别包含 4007 和 2606 个 AO "
+"基函数。若体系拥有超过十个 SOMO，则需要特别注意，因为纳入更多 SOMO 可能急剧增加计算的前因子。此外，如果 SOMO "
+"分布在整个分子骨架上，每个对域可能根本无法截断；在这种情况下，将完全无法获得来自域截断的加速。"
 
 #: ../../source/contents/modelchemistries/mdci.md:2615
 msgid ""
 "Ni-Fe active center in the [NiFe] hydrogenase in its second-coordination "
 "sphere. The whole model system is composed of 180 atoms."
-msgstr ""
+msgstr "[NiFe] 氢化酶第二配位层中的 Ni-Fe 活性中心。整个模型体系由 180 个原子组成。"
 
 #: ../../source/contents/modelchemistries/mdci.md:2623
 #, python-brace-format
@@ -4187,6 +4308,11 @@ msgid ""
 "contain the thresholds used by the current (2016) and old (2013) "
 "implementations, respectively."
 msgstr ""
+"需要在必要时调整精度时，首选方式是使用 `LoosePNO/NormalPNO/TightPNO` 关键字。此外，`TightPNO` 会在 MP2 "
+"初猜中触发完整的迭代（DLPNO-MP2）处理，而其他选项使用半正则 MP2 "
+"计算。{numref}`tab:modelchemistries.mdci.localcorrelation.keywords.dlpno` 与 "
+"{numref}`tab:modelchemistries.mdci.localcorrelation.keywords.dlpno-2013` "
+"分别列出了当前（2016）实现与旧（2013）实现所用的阈值。"
 
 #: ../../source/contents/modelchemistries/mdci.md:2721
 msgid ""
@@ -4285,7 +4411,7 @@ msgstr ""
 
 #: ../../source/contents/modelchemistries/mdci.md:2798
 msgid "PNO Selection"
-msgstr ""
+msgstr "PNO 选择"
 
 #: ../../source/contents/modelchemistries/mdci.md:2800
 #, python-brace-format
@@ -4293,13 +4419,13 @@ msgid ""
 "By default, all PNOs with an occupation number larger than "
 "$T_\\mathrm{CutPNO}$ are selected. We refer to this as the **occupation "
 "criterion**."
-msgstr ""
+msgstr "默认情况下，所有占据数大于 $T_\\mathrm{CutPNO}$ 的 PNO 都会被选中。我们称之为**占据数准则**。"
 
 #: ../../source/contents/modelchemistries/mdci.md:2803
 msgid ""
 "ORCA 7.0 introduces two additional criteria that allow a more rigorous PNO "
 "selection and thus higher accuracy:"
-msgstr ""
+msgstr "ORCA 7.0 引入了两个额外的准则，允许更严格的 PNO 选择，从而获得更高的精度："
 
 #: ../../source/contents/modelchemistries/mdci.md:2805
 #, python-brace-format
@@ -4309,12 +4435,14 @@ msgid ""
 "PAO set. PNOs are added until this ratio exceeds the threshold "
 "$T_\\mathrm{En}$."
 msgstr ""
+"**能量准则**：对于每一对，将用 PNO 子集获得的 LMP2 对相关能与用完整 PAO 集获得的能量进行比较。不断添加 PNO，直到该比值超过阈值 "
+"$T_\\mathrm{En}$。"
 
 #: ../../source/contents/modelchemistries/mdci.md:2809
 msgid ""
 "The energy criterion can be used either on its own (`Energy`) or in "
 "combination with the occupation criterion (`OccNum_En`):"
-msgstr ""
+msgstr "能量准则既可以单独使用（`Energy`），也可以与占据数准则结合使用（`OccNum_En`）："
 
 #: ../../source/contents/modelchemistries/mdci.md:2818
 #, python-brace-format
@@ -4325,12 +4453,14 @@ msgid ""
 "be used in combination with both the occupation and the energy criterion "
 "(`All`):"
 msgstr ""
+"**迹准则**：对于每一对，不断添加 PNO，直到 PNO 子集的占据数之和与完整 PAO 集的占据数之和的比值超过阈值 "
+"$T_\\mathrm{PNOTrace}$。迹准则只能与占据数准则和能量准则结合使用（`All`）："
 
 #: ../../source/contents/modelchemistries/mdci.md:2829
 msgid ""
 "When several criteria are combined, a PNO is selected if at least one of "
 "them is fulfilled."
-msgstr ""
+msgstr "当结合多个准则时，只要满足其中至少一个，就会选中该 PNO。"
 
 #: ../../source/contents/modelchemistries/mdci.md:2831
 #, python-brace-format
@@ -4339,6 +4469,8 @@ msgid ""
 "provides two new simple keywords (see "
 "{numref}`tab:modelchemistries.mdci.localcorrelation.keywords.dlpno-2026`):"
 msgstr ""
+"为了减少需要调整的输入参数数量，ORCA 7.0 提供了两个新的简单关键字（见 "
+"{numref}`tab:modelchemistries.mdci.localcorrelation.keywords.dlpno-2026`）："
 
 #: ../../source/contents/modelchemistries/mdci.md:2833
 #: ../../source/contents/modelchemistries/mdci.md:3898
@@ -4354,7 +4486,7 @@ msgstr "`TightPNO/2026`"
 msgid ""
 "Both combine all three selection criteria (`PNOSelection All`) and aim for "
 "higher accuracy."
-msgstr ""
+msgstr "两者都结合了所有三个选择准则（`PNOSelection All`），旨在实现更高的精度。"
 
 #: ../../source/contents/modelchemistries/mdci.md:2839
 msgid ""
@@ -4363,6 +4495,8 @@ msgid ""
 "calculations. We therefore recommend using the `*PNO/2026` keywords for "
 "closed-shell calculations only."
 msgstr ""
+"`NormalPNO/2026` 和 `TightPNO/2026` 都使用迭代 MP2 初猜进行 PNO "
+"构建，这在开壳层计算中尚不可用。因此，我们建议仅在闭壳层计算中使用 `*PNO/2026` 关键字。"
 
 #: ../../source/contents/modelchemistries/mdci.md:2843
 #, python-brace-format
@@ -4372,18 +4506,23 @@ msgid ""
 " demonstrated below for relative CCSD(T) energies of the ISOL18 "
 "{cite}`sorathia2024pnoccsdt` and S66 {cite}`resac2011chem` benchmark sets."
 msgstr ""
+"`TightPNO/2026` 的改进精度（见 "
+"{numref}`tab:modelchemistries.mdci.localcorrelation.keywords.dlpno-2026`）在下文中针对"
+" ISOL18 {cite}`sorathia2024pnoccsdt` 和 S66 {cite}`resac2011chem` 基准集的相对 "
+"CCSD(T) 能量进行了演示。"
 
 #: ../../source/contents/modelchemistries/mdci.md:2848
 msgid ""
 "DLPNO errors for CCSD(T)/cc-pVTZ reaction energies with `TightPNO` and "
 "`TightPNO/2026`."
-msgstr ""
+msgstr "采用 `TightPNO` 和 `TightPNO/2026` 的 CCSD(T)/cc-pVTZ 反应能的 DLPNO 误差。"
 
 #: ../../source/contents/modelchemistries/mdci.md:2854
 msgid ""
 "DLPNO errors for CCSD(T)/haug-cc-pVTZ non-covalent interaction energies with"
 " `TightPNO` and `TightPNO/2026`."
 msgstr ""
+"采用 `TightPNO` 和 `TightPNO/2026` 的 CCSD(T)/haug-cc-pVTZ 非共价相互作用能的 DLPNO 误差。"
 
 #: ../../source/contents/modelchemistries/mdci.md:2857
 msgid ""
@@ -4392,6 +4531,8 @@ msgid ""
 "take 2 to 4 times longer than with the corresponding standard `*PNO` "
 "settings."
 msgstr ""
+"`*PNO/2026` 关键字带来的更高精度是以更高的计算成本为代价的：根据我们目前的经验，DLPNO-CCSD(T) 计算所需的时间是相应标准 "
+"`*PNO` 设置的 2 到 4 倍。"
 
 #: ../../source/contents/modelchemistries/mdci.md:2862
 #: ../../source/contents/modelchemistries/mdci.md:3679
@@ -4407,6 +4548,9 @@ msgid ""
 "calculations is to specify `TightPNO`, `NormalPNO` or `LoosePNO` keywords, "
 "rather than to change numeric values of cutoffs."
 msgstr ""
+"除非处理非常具体的问题，否则用户通常不应触碰 $T_\\mathrm{CutPairs}$、$T_\\mathrm{CutPNO}$ 和 "
+"$T_\\mathrm{CutMKN}$ 这三个阈值。控制计算精度的推荐方式是指定 `TightPNO`、`NormalPNO` 或 "
+"`LoosePNO` 关键字，而不是更改截断值的数值。"
 
 #: ../../source/contents/modelchemistries/mdci.md:2875
 msgid "Accuracy settings for DLPNO coupled cluster (current version)."
@@ -4416,7 +4560,7 @@ msgstr "DLPNO 耦合簇的精度设置（当前版本）。"
 #: ../../source/contents/modelchemistries/mdci.md:2930
 #: ../../source/contents/modelchemistries/mdci.md:2966
 msgid "Setting"
-msgstr ""
+msgstr "设置"
 
 #: ../../source/contents/modelchemistries/mdci.md:2880
 #: ../../source/contents/modelchemistries/mdci.md:2967
@@ -4445,17 +4589,17 @@ msgstr "$T_\\text{CutMKN}$"
 #: ../../source/contents/modelchemistries/mdci.md:2934
 #: ../../source/contents/modelchemistries/mdci.md:2970
 msgid "MP2 pair treatment"
-msgstr ""
+msgstr "MP2 对处理"
 
 #: ../../source/contents/modelchemistries/mdci.md:2885
 #: ../../source/contents/modelchemistries/mdci.md:2931
 msgid "Localization"
-msgstr ""
+msgstr "定域化"
 
 #: ../../source/contents/modelchemistries/mdci.md:2886
 #: ../../source/contents/modelchemistries/mdci.md:2971
 msgid "LoosePNO"
-msgstr ""
+msgstr "LoosePNO"
 
 #: ../../source/contents/modelchemistries/mdci.md:2887
 #: ../../source/contents/modelchemistries/mdci.md:2890
@@ -4484,19 +4628,19 @@ msgstr "$1.00\\times 10^{-6}$"
 #: ../../source/contents/modelchemistries/mdci.md:2975
 #: ../../source/contents/modelchemistries/mdci.md:2980
 msgid "semicanonical"
-msgstr ""
+msgstr "半正则"
 
 #: ../../source/contents/modelchemistries/mdci.md:2892
 #: ../../source/contents/modelchemistries/mdci.md:2899
 #: ../../source/contents/modelchemistries/mdci.md:2913
 #: ../../source/contents/modelchemistries/mdci.md:2920
 msgid "AHFB"
-msgstr ""
+msgstr "AHFB"
 
 #: ../../source/contents/modelchemistries/mdci.md:2893
 #: ../../source/contents/modelchemistries/mdci.md:2976
 msgid "NormalPNO"
-msgstr ""
+msgstr "NormalPNO"
 
 #: ../../source/contents/modelchemistries/mdci.md:2894
 #: ../../source/contents/modelchemistries/mdci.md:2918
@@ -4526,12 +4670,12 @@ msgstr "$3.33\\times 10^{-7}$"
 #: ../../source/contents/modelchemistries/mdci.md:2943
 #: ../../source/contents/modelchemistries/mdci.md:2952
 msgid "fully iterative"
-msgstr ""
+msgstr "完全迭代"
 
 #: ../../source/contents/modelchemistries/mdci.md:2900
 #, python-brace-format
 msgid "MediumPNO{cite}`hansen2023mediumpno`"
-msgstr ""
+msgstr "MediumPNO{cite}`hansen2023mediumpno`"
 
 #: ../../source/contents/modelchemistries/mdci.md:2901
 #: ../../source/contents/modelchemistries/mdci.md:2908
@@ -4544,12 +4688,12 @@ msgstr "$10^{-5}$"
 #: ../../source/contents/modelchemistries/mdci.md:2940
 #: ../../source/contents/modelchemistries/mdci.md:2949
 msgid "IAOIBO"
-msgstr ""
+msgstr "IAOIBO"
 
 #: ../../source/contents/modelchemistries/mdci.md:2907
 #: ../../source/contents/modelchemistries/mdci.md:2981
 msgid "TightPNO"
-msgstr ""
+msgstr "TightPNO"
 
 #: ../../source/contents/modelchemistries/mdci.md:2909
 #: ../../source/contents/modelchemistries/mdci.md:2916
@@ -4565,7 +4709,7 @@ msgstr "$1.00\\times 10^{-7}$"
 
 #: ../../source/contents/modelchemistries/mdci.md:2914
 msgid "VeryTightPNO"
-msgstr ""
+msgstr "VeryTightPNO"
 
 #: ../../source/contents/modelchemistries/mdci.md:2915
 #, python-brace-format
@@ -4580,11 +4724,11 @@ msgstr "$1.00\\times 10^{-8}$"
 #: ../../source/contents/modelchemistries/mdci.md:2926
 msgid ""
 "Additional settings for the more accurate DLPNO coupled cluster keywords."
-msgstr ""
+msgstr "更高精度 DLPNO 耦合簇关键字的附加设置。"
 
 #: ../../source/contents/modelchemistries/mdci.md:2932
 msgid "PNO selection"
-msgstr ""
+msgstr "PNO 选择"
 
 #: ../../source/contents/modelchemistries/mdci.md:2933
 #, python-brace-format
@@ -4593,7 +4737,7 @@ msgstr "$T_\\text{CutPNOSingles}$"
 
 #: ../../source/contents/modelchemistries/mdci.md:2935
 msgid "(T) treatment"
-msgstr ""
+msgstr "(T) 处理"
 
 #: ../../source/contents/modelchemistries/mdci.md:2936
 #, python-brace-format
@@ -4612,12 +4756,12 @@ msgstr "$T_\\text{PNOTrace}$"
 
 #: ../../source/contents/modelchemistries/mdci.md:2939
 msgid "NormalPNO/2026"
-msgstr ""
+msgstr "NormalPNO/2026"
 
 #: ../../source/contents/modelchemistries/mdci.md:2941
 #: ../../source/contents/modelchemistries/mdci.md:2950
 msgid "All"
-msgstr ""
+msgstr "All"
 
 #: ../../source/contents/modelchemistries/mdci.md:2942
 #, python-brace-format
@@ -4627,7 +4771,7 @@ msgstr "$3.33 \\times 10^{-10}$"
 #: ../../source/contents/modelchemistries/mdci.md:2944
 #: ../../source/contents/modelchemistries/mdci.md:2953
 msgid "iterative"
-msgstr ""
+msgstr "迭代"
 
 #: ../../source/contents/modelchemistries/mdci.md:2945
 msgid "0.01"
@@ -4640,7 +4784,7 @@ msgstr "0.990"
 
 #: ../../source/contents/modelchemistries/mdci.md:2948
 msgid "TightPNO/2026"
-msgstr ""
+msgstr "TightPNO/2026"
 
 #: ../../source/contents/modelchemistries/mdci.md:2951
 #, python-brace-format
@@ -4665,20 +4809,20 @@ msgstr "DLPNO 耦合簇的精度设置（已弃用的 2013 版本）。"
 
 #: ../../source/contents/modelchemistries/mdci.md:2985
 msgid "full iterative"
-msgstr ""
+msgstr "完全迭代"
 
 #: ../../source/contents/modelchemistries/mdci.md:2988
 msgid ""
 "Given these explanations the various cut-off parameters that can be "
 "controlled in LPNO and DLPNO calculations should be understandable and are "
 "listed below."
-msgstr ""
+msgstr "基于这些解释，LPNO 和 DLPNO 计算中可控制的各种截断参数应该是可以理解的，并列于下。"
 
 #: ../../source/contents/modelchemistries/mdci.md:2992
 msgid ""
 "Individual thresholds should normally not be changed, as the defaults are "
 "sensible and lead to good cost/performance ratios."
-msgstr ""
+msgstr "通常不应更改单个阈值，因为默认值是合理的，且能带来良好的性价比。"
 
 #: ../../source/contents/modelchemistries/mdci.md:3057
 msgid ""
@@ -4687,6 +4831,7 @@ msgid ""
 " some integrals in memory, if enough RAM is available. With the following "
 "flag"
 msgstr ""
+"对较大的体系和更紧的阈值，DLPNO 计算的磁盘 I/O 可能成为难题。此时，如果有足够的 RAM，把一些积分保留在内存中可能有用。使用以下开关"
 
 #: ../../source/contents/modelchemistries/mdci.md:3068
 msgid ""
@@ -4703,13 +4848,15 @@ msgstr "注意事项"
 
 #: ../../source/contents/modelchemistries/mdci.md:3076
 msgid "Orbital Localization"
-msgstr ""
+msgstr "轨道定域化"
 
 #: ../../source/contents/modelchemistries/mdci.md:3078
 msgid ""
 "[Localized orbitals](sec:utilities.loc) for DLPNO are obtained via the "
 "Foster-Boys method with an augmented Hessian converger (`AHFB`) by default."
 msgstr ""
+"DLPNO 的[定域轨道](sec:utilities.loc)默认通过带增广 Hessian 收敛器（`AHFB`）的 Foster-Boys "
+"方法获得。"
 
 #: ../../source/contents/modelchemistries/mdci.md:3080
 msgid ""
@@ -4793,7 +4940,7 @@ msgstr "若把 LocNAttempts 设为更高的值，相关能的可重复性有望�
 
 #: ../../source/contents/modelchemistries/mdci.md:3136
 msgid "Reproducing Canonical Results"
-msgstr ""
+msgstr "重现正则结果"
 
 #: ../../source/contents/modelchemistries/mdci.md:3138
 #, python-brace-format
@@ -4833,6 +4980,7 @@ msgid ""
 "use of properly optimized basis functions for correlating the inner "
 "electrons is highly recommended."
 msgstr ""
+"例如，可以决定关闭冻结芯近似，把所有电子都纳入相关处理。此时，程序默认将对所有涉及化学芯电子的电子对和单激发（Singles）使用更紧的阈值。请注意，在这种情况下，强烈建议使用经过恰当优化的基函数来关联内层电子。"
 
 #: ../../source/contents/modelchemistries/mdci.md:3217
 msgid ""
@@ -4959,15 +5107,15 @@ msgstr "在 ORCA 中，QM/QM 计算可用的不同方法有："
 
 #: ../../source/contents/modelchemistries/mdci.md:3339
 msgid "DLPNO-CCSD(T) with `TightPNO` thresholds"
-msgstr ""
+msgstr "采用 `TightPNO` 阈值的 DLPNO-CCSD(T)"
 
 #: ../../source/contents/modelchemistries/mdci.md:3341
 msgid "DLPNO-CCSD(T) with `NormalPNO` thresholds"
-msgstr ""
+msgstr "采用 `NormalPNO` 阈值的 DLPNO-CCSD(T)"
 
 #: ../../source/contents/modelchemistries/mdci.md:3343
 msgid "DLPNO-CCSD(T) with `LoosePNO` thresholds"
-msgstr ""
+msgstr "采用 `LoosePNO` 阈值的 DLPNO-CCSD(T)"
 
 #: ../../source/contents/modelchemistries/mdci.md:3345
 msgid "DLPNO-CCSD"
@@ -5038,7 +5186,7 @@ msgstr "这里的例子是单水合胸腺嘧啶分子，其中胸腺嘧啶作为
 msgid ""
 "The result of a full a IP-EOM-DLPNO-CCSD calculation with `NormalPNO` "
 "setting would have looked like"
-msgstr ""
+msgstr "采用 `NormalPNO` 设置的完整 IP-EOM-DLPNO-CCSD 计算本来会得到如下结果"
 
 #: ../../source/contents/modelchemistries/mdci.md:3541
 msgid ""
@@ -5433,6 +5581,8 @@ msgid ""
 "Selects loose DLPNO thresholds (cf. Table "
 "{numref}`tab:modelchemistries.mdci.localcorrelation.keywords.dlpno`)"
 msgstr ""
+"选择松散的 DLPNO 阈值（参见表 "
+"{numref}`tab:modelchemistries.mdci.localcorrelation.keywords.dlpno`）"
 
 #: ../../source/contents/modelchemistries/mdci.md:3896
 msgid "`NormalPNO`"
@@ -5444,6 +5594,8 @@ msgid ""
 "Selects default DLPNO thresholds (cf. Table "
 "{numref}`tab:modelchemistries.mdci.localcorrelation.keywords.dlpno`)"
 msgstr ""
+"选择默认的 DLPNO 阈值（参见表 "
+"{numref}`tab:modelchemistries.mdci.localcorrelation.keywords.dlpno`）"
 
 #: ../../source/contents/modelchemistries/mdci.md:3899
 #, python-brace-format
@@ -5451,6 +5603,8 @@ msgid ""
 "Slightly more accurate than default DLPNO thresholds (cf. Table "
 "{numref}`tab:modelchemistries.mdci.localcorrelation.keywords.dlpno-2026`)"
 msgstr ""
+"比默认 DLPNO 阈值稍精确（参见表 "
+"{numref}`tab:modelchemistries.mdci.localcorrelation.keywords.dlpno-2026`）"
 
 #: ../../source/contents/modelchemistries/mdci.md:3900
 msgid "`MediumPNO`"
@@ -5463,6 +5617,8 @@ msgid ""
 "{numref}`tab:modelchemistries.mdci.localcorrelation.keywords.dlpno`) "
 "proposed by Hansen et al.{cite}`hansen2023mediumpno`"
 msgstr ""
+"选择 Hansen 等人{cite}`hansen2023mediumpno`提出的中等 DLPNO 阈值（参见表 "
+"{numref}`tab:modelchemistries.mdci.localcorrelation.keywords.dlpno`）"
 
 #: ../../source/contents/modelchemistries/mdci.md:3902
 msgid "`TightPNO`"
@@ -5474,6 +5630,8 @@ msgid ""
 "Selects tight DLPNO thresholds (cf. Table "
 "{numref}`tab:modelchemistries.mdci.localcorrelation.keywords.dlpno`)"
 msgstr ""
+"选择紧的 DLPNO 阈值（参见表 "
+"{numref}`tab:modelchemistries.mdci.localcorrelation.keywords.dlpno`）"
 
 #: ../../source/contents/modelchemistries/mdci.md:3905
 #, python-brace-format
@@ -5481,6 +5639,8 @@ msgid ""
 "More accurate than tight DLPNO thresholds (cf. Table "
 "{numref}`tab:modelchemistries.mdci.localcorrelation.keywords.dlpno-2026`)"
 msgstr ""
+"比紧凑（tight）DLPNO 阈值更精确（参见表 "
+"{numref}`tab:modelchemistries.mdci.localcorrelation.keywords.dlpno-2026`）"
 
 #: ../../source/contents/modelchemistries/mdci.md:3906
 msgid "`VeryTightPNO`"
@@ -5492,6 +5652,8 @@ msgid ""
 "Selects very tight DLPNO thresholds (cf. Table "
 "{numref}`tab:modelchemistries.mdci.localcorrelation.keywords.dlpno`)"
 msgstr ""
+"选择非常紧凑（very tight）的 DLPNO 阈值（参见表 "
+"{numref}`tab:modelchemistries.mdci.localcorrelation.keywords.dlpno`）"
 
 #: ../../source/contents/modelchemistries/mdci.md:3908
 msgid "`DLPNO-HFC1`"

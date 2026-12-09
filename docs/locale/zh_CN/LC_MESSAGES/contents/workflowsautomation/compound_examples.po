@@ -322,11 +322,11 @@ msgstr "goTo_Example.inp"
 
 #: ../../source/contents/workflowsautomation/compound_examples.md:1323
 msgid "AutoDeltaSCF"
-msgstr ""
+msgstr "AutoDeltaSCF"
 
 #: ../../source/contents/workflowsautomation/compound_examples.md:1325
 msgid "Spin-purified spectrum"
-msgstr ""
+msgstr "自旋纯化光谱"
 
 #: ../../source/contents/workflowsautomation/compound_examples.md:1328
 msgid ""
@@ -336,6 +336,8 @@ msgid ""
 "and applies spatial symmetry. Additionally, diabatic couplings are "
 "calculated according to the generalized Mulliken-Hush recipe."
 msgstr ""
+"这是一个更复杂的 *AutoDeltaSCF* *Compound* 脚本，它计算 ΔSCF 光谱，通过应用自旋纯化公式对 ΔSCF "
+"单激发态中破坏的自旋对称性进行近似校正，并应用空间对称性。此外，透热态耦合是根据广义 Mulliken-Hush 方法计算的。"
 
 #: ../../source/contents/workflowsautomation/compound_examples.md:1333
 #: ../../source/contents/workflowsautomation/compound_examples.md:1724
@@ -349,6 +351,10 @@ msgid ""
 "are responsible for checking whether the underlying *DeltaSCF* calculations "
 "have converged."
 msgstr ""
+"如果在 *DeltaSCF* 步骤的 *%scf* 模块中添加 *ConvForced false* 和 *IgnoreConv "
+"true*，即使其中一个 *DeltaSCF* "
+"计算未收敛，光谱计算也会继续。请谨慎使用这些设置，因为您可能无法区分收敛计算产生的光谱线结果与未收敛计算产生的结果。您有责任检查底层的 "
+"*DeltaSCF* 计算是否已收敛。"
 
 #: ../../source/contents/workflowsautomation/compound_examples.md:1341
 msgid "AutoDeltaSCF_Spectrum_Spin_Purification.cmp"
@@ -356,7 +362,7 @@ msgstr "AutoDeltaSCF_Spectrum_Spin_Purification.cmp"
 
 #: ../../source/contents/workflowsautomation/compound_examples.md:1447
 msgid "Spin-purified spectral line"
-msgstr ""
+msgstr "自旋纯化光谱线"
 
 #: ../../source/contents/workflowsautomation/compound_examples.md:1450
 msgid ""
@@ -366,6 +372,8 @@ msgid ""
 "purification formula, and applies spatial symmetry. Additionally, diabatic "
 "couplings are calculated according to the generalized Mulliken-Hush recipe."
 msgstr ""
+"这是一个更复杂的 *AutoDeltaSCF* *Compound* 脚本，它计算指定的 ΔSCF 光谱线，通过应用自旋纯化公式对 ΔSCF "
+"单激发态中破坏的自旋对称性进行近似校正，并应用空间对称性。此外，透热态耦合是根据广义 Mulliken-Hush 方法计算的。"
 
 #: ../../source/contents/workflowsautomation/compound_examples.md:1457
 msgid "AutoDeltaSCF_Spectral_Line_Spin_Purification.cmp"
@@ -373,7 +381,7 @@ msgstr "AutoDeltaSCF_Spectral_Line_Spin_Purification.cmp"
 
 #: ../../source/contents/workflowsautomation/compound_examples.md:1573
 msgid "ROHF spectrum"
-msgstr ""
+msgstr "ROHF 光谱"
 
 #: ../../source/contents/workflowsautomation/compound_examples.md:1576
 msgid ""
@@ -383,6 +391,8 @@ msgid ""
 "construction. Additionally, diabatic couplings are calculated according to "
 "the generalized Mulliken-Hush recipe."
 msgstr ""
+"这是一个更复杂的 *AutoDeltaSCF* *Compound* 脚本，它使用限制性开壳层哈特里-福克形式计算 ΔSCF "
+"光谱，通过构建方式保持单激发跃迁中的自旋对称性。此外，透热态耦合是根据广义 Mulliken-Hush 方法计算的。"
 
 #: ../../source/contents/workflowsautomation/compound_examples.md:1583
 msgid "AutoDeltaSCF_Spectrum_ROHF.cmp"
@@ -390,7 +400,7 @@ msgstr "AutoDeltaSCF_Spectrum_ROHF.cmp"
 
 #: ../../source/contents/workflowsautomation/compound_examples.md:1716
 msgid "ROHF spectral line"
-msgstr ""
+msgstr "ROHF 光谱线"
 
 #: ../../source/contents/workflowsautomation/compound_examples.md:1719
 msgid ""
@@ -400,6 +410,8 @@ msgid ""
 "construction. Additionally, diabatic couplings are calculated according to "
 "the generalized Mulliken-Hush recipe."
 msgstr ""
+"这是一个更复杂的 *AutoDeltaSCF* *Compound* 脚本，它使用限制性开壳层哈特里-福克形式计算 ΔSCF "
+"光谱线，通过构建方式保持单激发跃迁中的自旋对称性。此外，透热态耦合是根据广义 Mulliken-Hush 方法计算的。"
 
 #: ../../source/contents/workflowsautomation/compound_examples.md:1732
 msgid "AutoDeltaSCF_Spectral_Line_ROHF.cmp"

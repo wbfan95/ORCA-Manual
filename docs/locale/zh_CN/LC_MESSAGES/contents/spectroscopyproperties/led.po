@@ -1047,11 +1047,11 @@ msgstr ""
 
 #: ../../source/contents/spectroscopyproperties/led.md:932
 msgid "CovaLED"
-msgstr ""
+msgstr "CovaLED"
 
 #: ../../source/contents/spectroscopyproperties/led.md:933
 msgid "Closed-shell CovaLED"
-msgstr ""
+msgstr "闭壳层 CovaLED"
 
 #: ../../source/contents/spectroscopyproperties/led.md:935
 #, python-brace-format
@@ -1065,6 +1065,10 @@ msgid ""
 "approach within the DLPNO-CCSD(T) framework, enabling the decomposition of "
 "both covalent and non-covalent interaction energies."
 msgstr ""
+"{ref}`sec:spectroscopyproperties.led` 中所述的分析针对的是用局域相关方法（通常为 DLPNO-"
+"CCSD(T)）计算的相互作用能。当两个片段之间存在共价键时，其固有的离域性质使共价键难以归属到片段上。为了克服这一局限，人们发展了 CovaLED "
+"方法 {cite}`colucci2026covaled`。它是标准 LED 方法在 DLPNO-CCSD(T) "
+"框架内的扩展，能够分解共价与非共价相互作用能。"
 
 #: ../../source/contents/spectroscopyproperties/led.md:944
 msgid ""
@@ -1082,6 +1086,7 @@ msgid ""
 "Fragmentation](#sec:essentials.fragmentation.automatic), the covalent bonds "
 "can be assigned automatically by setting"
 msgstr ""
+"如果使用 [自动片段化](#sec:essentials.fragmentation.automatic)，则可以通过如下设置自动指定共价键"
 
 #: ../../source/contents/spectroscopyproperties/led.md:959
 #, python-format
@@ -1091,7 +1096,7 @@ msgstr "`%frag DoInterFragBonds true end`"
 #: ../../source/contents/spectroscopyproperties/led.md:965
 msgid ""
 "The DLPNO-CCSD(T)/CovaLED input file for the ethane dimer is as follows:"
-msgstr ""
+msgstr "乙烷二聚体的 DLPNO-CCSD(T)/CovaLED 输入文件如下："
 
 #: ../../source/contents/spectroscopyproperties/led.md:994
 #, python-brace-format
@@ -1109,7 +1114,7 @@ msgstr ""
 msgid ""
 "Fragmentation scheme of the ethane dimer used in the DLPNO-CCSD(T)/CovaLED "
 "calculation."
-msgstr ""
+msgstr "DLPNO-CCSD(T)/CovaLED 计算中所用乙烷二聚体的片段化方案。"
 
 #: ../../source/contents/spectroscopyproperties/led.md:1004
 msgid ""
@@ -1130,6 +1135,9 @@ msgid ""
 "based on the population analysis of the shared orbitals, thus providing a "
 "chemically meaningful decomposition of the total energy."
 msgstr ""
+"随后打印总能量向片段内和片段间项的分解。其输出结构与标准 LED 方法相同（见第 "
+"{numref}`sec:spectroscopyproperties.led.example` 节），主要差别在于片段内项和片段间项的数值。标准 "
+"LED 方法把全部共享电子密度归属给单一片段，而 CovaLED 方法基于共享轨道的布居分析来分配电子密度，从而给出具有化学意义的总能量分解。"
 
 #: ../../source/contents/spectroscopyproperties/led.md:1018
 #, python-brace-format
@@ -1145,6 +1153,10 @@ msgid ""
 " off-diagonal elements  correspond to the interaction energy between "
 "fragment pairs."
 msgstr ""
+"与标准 LED 一样，CovaLED "
+"也可用于把分子间相互作用能分解为基于片段的贡献。对于上面考虑的乙烷二聚体，相互作用能按二聚体能量与两个孤立乙烷分子（几何结构冻结为二聚体中的几何结构）能量之差计算。标准"
+" LED 与 CovaLED 得到的相互作用能分解以热图形式示于 {numref}`fig:LED-COVALED-"
+"maps`，其中对角元表示片段内（电子制备）能量项，非对角元对应于片段对之间的相互作用能。"
 
 #: ../../source/contents/spectroscopyproperties/led.md:1029
 msgid "a) LED map"
@@ -1152,7 +1164,7 @@ msgstr "a) LED 热图"
 
 #: ../../source/contents/spectroscopyproperties/led.md:1029
 msgid "b) CovaLED map"
-msgstr ""
+msgstr "b) CovaLED 热图"
 
 #: ../../source/contents/spectroscopyproperties/led.md:1032
 #, python-brace-format
@@ -1162,13 +1174,16 @@ msgid ""
 " using the [LEDAW](https://github.com/ahmetaltunfatih/LEDAW) software "
 "{cite}`altun2025ledaw`."
 msgstr ""
+"两个乙烷分子之间相互作用能分解的热图表示，分别采用标准 LED (a) 和 CovaLED (b) 方案，使用 "
+"[LEDAW](https://github.com/ahmetaltunfatih/LEDAW) 软件 {cite}`altun2025ledaw` "
+"绘制。"
 
 #: ../../source/contents/spectroscopyproperties/led.md:1036
 msgid ""
 "Note that the total interaction energy remains unchanged, but the way it is "
 "distributed among the fragments differs between the standard LED and the "
 "CovaLED approach."
-msgstr ""
+msgstr "请注意，总相互作用能保持不变，但它在各片段之间的分配方式在标准 LED 与 CovaLED 方法之间有所不同。"
 
 #: ../../source/contents/spectroscopyproperties/led.md:1040
 msgid ""
@@ -1176,6 +1191,9 @@ msgid ""
 "[fp-LED](sec:spectroscopyproperties.led.multifrag_led) scheme can also be "
 "applied to the standard LED and CovaLED results."
 msgstr ""
+"若要对相互作用能各项进行化学上更直观的分析，还可以把 [fp-"
+"LED](sec:spectroscopyproperties.led.multifrag_led) 方案应用于标准 LED 和 CovaLED "
+"的结果。"
 
 #: ../../source/contents/spectroscopyproperties/led.md:1045
 #: ../../source/contents/spectroscopyproperties/led.md:1594
@@ -1184,7 +1202,7 @@ msgstr "关键字"
 
 #: ../../source/contents/spectroscopyproperties/led.md:1048
 msgid "Simple input keywords for the CovaLED."
-msgstr ""
+msgstr "CovaLED 的简单输入关键字。"
 
 #: ../../source/contents/spectroscopyproperties/led.md:1052
 #: ../../source/contents/spectroscopyproperties/led.md:1064
@@ -1202,11 +1220,11 @@ msgstr "`LED`"
 
 #: ../../source/contents/spectroscopyproperties/led.md:1056
 msgid "Activates LED scheme"
-msgstr ""
+msgstr "激活 LED 方案"
 
 #: ../../source/contents/spectroscopyproperties/led.md:1060
 msgid "`%mdci` block input keywords for the CovaLED."
-msgstr ""
+msgstr "CovaLED 的 `%mdci` 块输入关键字。"
 
 #: ../../source/contents/spectroscopyproperties/led.md:1065
 msgid "Options"
@@ -1228,10 +1246,12 @@ msgid ""
 "automatically if `%frag DoInterFragBonds true end` when using [Automatic "
 "Fragmentation](#sec:essentials.fragmentation.automatic)."
 msgstr ""
+"定义通过共价键相连的原子索引。当使用 [自动片段化](#sec:essentials.fragmentation.automatic) 且设置 "
+"`%frag DoInterFragBonds true end` 时，该项会自动定义。"
 
 #: ../../source/contents/spectroscopyproperties/led.md:1074
 msgid "Open-shell CovaLED"
-msgstr ""
+msgstr "开壳层 CovaLED"
 
 #: ../../source/contents/spectroscopyproperties/led.md:1075
 #, python-brace-format
@@ -1244,6 +1264,10 @@ msgid ""
 "closed shell case; these have been discussed in detail in "
 "{numref}`sec:spectroscopyproperties.led.os` and are briefly summarized here."
 msgstr ""
+"共价键的局域能量分解 (CovaLED) 也适用于开壳层体系。开壳层 CovaLED 遵循与 "
+"{numref}`sec:spectroscopyproperties.led.covaled` "
+"中描述的闭壳层版本相同的逻辑。然而，由于它依赖于不同的实现，因此与闭壳层情况相比会出现一些差异；这些差异已在 "
+"{numref}`sec:spectroscopyproperties.led.os` 中进行了详细讨论，并在此处简要总结。"
 
 #: ../../source/contents/spectroscopyproperties/led.md:1078
 msgid ""
@@ -1258,6 +1282,10 @@ msgid ""
 "also be applied to closed shell systems by adding the UHF keyword to the "
 "simple input line."
 msgstr ""
+"在闭壳层 LED 中，参考态是 HF 能量，而在开壳层变体中，参考态是 QRO 行列式的能量；在这两种情况下，总能量均为参考能量加上相关能。由于 QRO"
+" 行列式并非 HF 解，布里渊定理不一定成立，因此在闭壳层体系中通常可忽略的单激发贡献可能不为零。通过在 `%mdci` 块中添加 "
+"`PrintLevel 3`，可以可视化相关能的 $\\alpha\\alpha$、$\\alpha\\beta$ 和 $\\beta\\beta$ "
+"贡献。通过在简单输入行中添加 UHF 关键字，开壳层算法也可应用于闭壳层体系。"
 
 #: ../../source/contents/spectroscopyproperties/led.md:1085
 msgid ""
@@ -1266,12 +1294,14 @@ msgid ""
 "specifying in the `%mdci` block of the input file the `Covalent` keyword, "
 "along with the atoms connected by the covalent bond."
 msgstr ""
+"与闭壳层情况一样，共价键的局域能量分解通过在简单输入行中使用 `!LED` 关键字来调用，即在输入文件的 `%mdci` 块中指定 `Covalent`"
+" 关键字以及由该共价键相连的原子。"
 
 #: ../../source/contents/spectroscopyproperties/led.md:1099
 msgid ""
 "The input for an open shell CovaLED calculation follows the same structure "
 "as the closed shell one, as shown in the following example:"
-msgstr ""
+msgstr "开壳层 CovaLED 计算的输入遵循与闭壳层计算相同的结构，如下例所示："
 
 #: ../../source/contents/spectroscopyproperties/led.md:1124
 msgid "Dispersion Interaction Density plot"
@@ -1329,6 +1359,8 @@ msgid ""
 "procedures, as explained in the  [Automatic "
 "Fragmentation](#sec:essentials.fragmentation.automatic) section."
 msgstr ""
+"ORCA 可以自动定义用于 LED "
+"分析的[片段](#sec:essentials.fragmentation)。默认情况下，程序会尝试识别体系中所有未被共价键相连的单体，并为每个单体分配一个片段。不过，用户也可以定义其他片段化流程，如[自动片段化](#sec:essentials.fragmentation.automatic)一节所述。"
 
 #: ../../source/contents/spectroscopyproperties/led.md:1196
 msgid ""
@@ -1358,6 +1390,9 @@ msgid ""
 " procedures. If this condition is not met, ORCA    will automatically "
 "reorder all fragment numbers in ascending order, starting from 1."
 msgstr ""
+"如果有任何原子未被归属（或被显式归属到片段 "
+"0），程序将使用[自动片段化](#sec:essentials.fragmentation.automatic)把它自动归属到某个片段。在这种情况下，手动指定的最大片段编号必须小于由手动与自动流程共同生成的片段总数。如果不满足这一条件，ORCA"
+" 会自动把所有片段编号按升序重新排列，从 1 开始。"
 
 #: ../../source/contents/spectroscopyproperties/led.md:1260
 msgid "Additional Features, Defaults and List of Keywords"
@@ -1467,6 +1502,11 @@ msgid ""
 "{numref}`sec:spectroscopyproperties.adlddnl`) and exchange energies "
 "([ADEX](sec:spectroscopyproperties.led.ad.ex)):"
 msgstr ""
+"从 ORCA 6.1 开始，在 LED 框架内可以定量给出片段间原子对 London 色散的贡献 "
+"{cite}`regni2025ADLD`（[ADLD](sec:spectroscopyproperties.led.ad.ld)。[DFT-D](sec:modelchemistries.dispersioncorrections)"
+" 和 [DFT-NL](sec:modelchemistries.dispersioncorrections.nl.theory) London "
+"色散能的分解在 {numref}`sec:spectroscopyproperties.adlddnl` "
+"中描述）以及对交换能的原子贡献（[ADEX](sec:spectroscopyproperties.led.ad.ex)）："
 
 #: ../../source/contents/spectroscopyproperties/led.md:1371
 #: ../../source/contents/spectroscopyproperties/led.md:1410
@@ -1583,6 +1623,8 @@ msgid ""
 "two water molecules at the DLPNO-CCSD(T)/LED level using def2-TZVP basis set"
 " along with matching /JK and /C auxiliary basis sets is reported below."
 msgstr ""
+"作为示例，下面给出在 DLPNO-CCSD(T)/LED 水平下、使用 def2-TZVP 基组及配套的 /JK 和 /C "
+"辅助基组计算两个水分子之间色散相互作用的输入文件。"
 
 #: ../../source/contents/spectroscopyproperties/led.md:1450
 #: ../../source/contents/spectroscopyproperties/led.md:1550

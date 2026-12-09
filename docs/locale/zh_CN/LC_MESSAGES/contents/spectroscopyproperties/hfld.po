@@ -82,6 +82,12 @@ msgid ""
 " to approach the CBS limit. These settings are typically denoted as the "
 "**gold** HFLD settings {cite}`HFLDos`."
 msgstr ""
+"**精度与推荐设置** \\ 对于非共价相互作用，若采用默认 PNO 设置，HFLD 通常可提供与 DLPNO-CCSD(T) 方法相当的精度。对 "
+"HFLD 方案而言，这些默认设置定义为 TCutPNO = 3.3e-7 和 TCutPairs 1e-5。若与 def2-TZVP(-f) "
+"基组结合使用，这组设置通常记为 `HFLD*`，推荐用于大体系的常规应用 {cite}`HFLDos`。例如，文献 "
+"{cite}`altun2021unveiling` 采用 `HFLD*` 设置阐明了决定 DNA "
+"双链体稳定性的复杂相互作用模式。若需要很高的精度，建议将 TightPNO 设置与 TCutPNO 1e-8 以及双点基组外推（aug-cc-"
+"pVTZ/aug-cc-pVQZ）结合使用，以逼近 CBS 极限。这组设置通常称为 **gold** HFLD 设置 {cite}`HFLDos`。"
 
 #: ../../source/contents/spectroscopyproperties/hfld.md:48
 #, python-brace-format
@@ -97,13 +103,18 @@ msgid ""
 "output corresponds to the UHF/HFLD scheme by default, which is typically "
 "slightly more accurate. See Ref. {cite}`HFLDos` for details."
 msgstr ""
+"**开壳层 HFLD 方案中的参考行列式** \\ 在开壳层情形下，HFLD 依赖一个限制性参考行列式来计算 LD 能。若以 QRO "
+"行列式为参考，参考相互作用能原则上可以在 UHF 或 QRO 水平下计算，由此得到两种不同的方案，即 QRO/HFLD 和 "
+"UHF/HFLD。此外，也可以在 HFLD 计算中使用限制性开壳层 HF（ROHF）行列式作为参考，即 ROHF/HFLD 方法。输出中报告为 "
+"`FINAL SINGLE POINT ENERGY` 的能量值默认对应 UHF/HFLD 方案，其精度通常略高。详见文献 "
+"{cite}`HFLDos`。"
 
 #: ../../source/contents/spectroscopyproperties/hfld.md:60
 msgid ""
 "**Efficency** \\ The calculation of the dispersion correction typically "
 "requires the same time as an HF calculation. This is true for small as well "
 "as for large systems."
-msgstr ""
+msgstr "**效率** \\ 色散校正的计算耗时通常与 HF 计算相当，无论体系大小均是如此。"
 
 #: ../../source/contents/spectroscopyproperties/hfld.md:65
 msgid ""
@@ -115,6 +126,9 @@ msgid ""
 "study, among other things, the importance of London dispersion in molecular "
 "chemistry."
 msgstr ""
+"**分子间相互作用分析** \\ HFLD 方法可与局域能量分解（LED）结合，对分子间相互作用进行非常细致的研究。用 HFLD 得到的 LED "
+"色散能往往与完整 DLPNO-CCSD(T) 计算的结果非常接近。因此，HFLD 可作为 DLPNO-CCSD(T) 的高性价比替代方法，用于研究 "
+"London 色散在分子化学中的重要性等诸多问题。"
 
 #: ../../source/contents/spectroscopyproperties/hfld.md:74
 msgid ""
@@ -137,6 +151,13 @@ msgid ""
 "also that all the features of the LED scheme (e.g. automatic fragmentation) "
 "are also available for the HFLD method."
 msgstr ""
+"**其他注意事项** \\ （i）可以在简单输入行中指定 `NormalPNO` 或 `TightPNO` 设置，此时相应的 DLPNO 阈值将与 "
+"DLPNO-CCSD(T) 方法中所用的阈值完全一致。（ii）HFLD 方法中的色散能略微依赖于占据轨道和 PNO "
+"所用局域化方案的选择。在任何情况下都建议使用默认设置。但需要注意，为获得一致的结果，占据轨道和虚轨道的局域化迭代必须完全收敛。为此，可能需要增大 "
+"`LocMaxIter` 或 `LocMaxIterLed`（见下文），不过通常只有在使用非常大的基组（如 aug-cc-"
+"pV5Z）时才有必要。（iii）重要的是，该方法受益于严格收敛的 SCF 解。对于闭壳层体系，一个有用的判据是输出中 LED 部分打印的 "
+"“Singles energy” 项；对闭壳层物种，该项必须小于 1e-6。若不满足，则应更改 SCF 迭代所用的设置。另请注意，LED "
+"方案的所有功能（如自动片段化）同样适用于 HFLD 方法。"
 
 #: ../../source/contents/spectroscopyproperties/hfld.md:96
 msgid ""

@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/contents/preface/howtousethismanual.md:2
 msgid "How to Use This Manual"
-msgstr ""
+msgstr "如何使用本手册"
 
 #: ../../source/contents/preface/howtousethismanual.md:4
 msgid ""
@@ -48,6 +48,8 @@ msgid ""
 "to hear any constructive feedback from you via the [ORCA "
 "forum](https://orcaforum.kofo.mpg.de/) on how to improve further future."
 msgstr ""
+"在为 ORCA 6.1 对手册进行首次重构时，我们作出了大量改动，希望能提升手册的可读性与整体质量。然而，这仅仅是开始，我们乐于通过 [ORCA "
+"论坛](https://orcaforum.kofo.mpg.de/) 听取您对今后如何进一步改进的任何建设性意见。"
 
 #: ../../source/contents/preface/howtousethismanual.md:12
 msgid ""
@@ -84,6 +86,16 @@ msgid ""
 "processing and some technical notes on the [ORCA "
 "architecture](../orcaarchitecture/index_orcaarchitecture.md)."
 msgstr ""
+"新结构从[快速入门指南](../quickstartguide/index_quickstartguide.md)和[安装指南](sec:quickstartguide.installation)开始，帮助每位用户上手。整体结构编排如下：我们首先总结用户在进行标准计算时需要了解的"
+" [ORCA "
+"基本要素](../essentials/index_essentials.md)，例如[如何组织输入](sec:essentials.coordinates)、有哪些[基组](sec:essentials.basisset)和算法可用等。接下来，我们概述可用于计算能量、结构和性质的各种[电子结构方法](../modelchemistries/index_modelchemistries.md)，范围从[哈特里-"
+"福克（Hartree-"
+"Fock）](sec:modelchemistries.hftype)、[DFT](sec:modelchemistries.dft)直到高水平从头算方法。下一章聚焦[结构与反应性](../structurereactivity/index_structurereactivity.md)，包括在各种设定下优化[几何结构](sec:structurereactivity.optimization)、寻找[过渡态](sec:structurereactivity.optimization.transitionstate)以及计算相对能量（自由能）的所有方法。[分子光谱与性质](../spectroscopyproperties/index_spectroscopyproperties.md)涵盖结构确定之后可以计算的所有内容，从密度与波函数分析、基态与激发态性质，直到复杂的高阶性质，例如"
+" "
+"[MCD](sec:spectroscopyproperties.mcd)。最后几节介绍处理复杂任务的重要功能，例如运行[分子动力学](../moleculardynamics/index_moleculardynamics.md)、[多尺度方法](../multiscalesimulations/index_multiscalesimulations.md)，或借助"
+" [compound](sec:workflowsautomation.compound) 脚本语言编排[基于 ORCA "
+"的自动化工作流程](../workflowsautomation/index_workflowsautomation.md)。最后同样重要的是，还有关于可用于后处理的重要[实用工具]的说明，以及关于"
+" [ORCA 体系结构](../orcaarchitecture/index_orcaarchitecture.md)的一些技术说明。"
 
 #: ../../source/contents/preface/howtousethismanual.md:15
 msgid ""
@@ -97,3 +109,4 @@ msgid ""
 "We hope that you will find the manual useful and would be very happy if you "
 "give feedback online in the [ORCA forum](https://orcaforum.kofo.mpg.de/)."
 msgstr ""
+"希望本手册对您有所助益；如果您能在 [ORCA 论坛](https://orcaforum.kofo.mpg.de/) 上在线反馈，我们将非常高兴。"

@@ -26,7 +26,7 @@ msgstr "<span data-index=\"remove-from-meili\" hidden></span>"
 
 #: ../../source/contents/appendix/detailedchangelog.md:6
 msgid "Detailed Change Log"
-msgstr ""
+msgstr "详细变更日志"
 
 #: ../../source/contents/appendix/detailedchangelog.md:9
 msgid "New Features"
@@ -34,78 +34,78 @@ msgstr "新功能"
 
 #: ../../source/contents/appendix/detailedchangelog.md:11
 msgid "**ADFT**"
-msgstr ""
+msgstr "**ADFT**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:12
 msgid ""
 "Implementation of RI-RPA@ADFT for energies, relaxed densities and analytical"
 " gradient."
-msgstr ""
+msgstr "实现了用于能量、弛豫密度和解析梯度的 RI-RPA@ADFT。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:14
 #: ../../source/contents/appendix/detailedchangelog.md:249
 #: ../../source/contents/appendix/detailedchangelog.md:379
 msgid "**AUTOCI**"
-msgstr ""
+msgstr "**AUTOCI**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:15
 msgid ""
 "Renormalized Internally-Contracted Multireference Coupled Cluster Theory."
-msgstr ""
+msgstr "重正化内收缩多参考耦合簇理论。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:16
 msgid ""
 "Magnetic properties and quasi-degenerate perturbation theory using energies "
 "from all MR theories (g-tensor, ZFS, ...)."
-msgstr ""
+msgstr "使用来自所有 MR 理论的能量进行磁性质计算和准简并微扰理论计算（g-张量、ZFS 等）。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:17
 msgid "NEVPTX: arbitrary-order NEVPT(SD) correction."
-msgstr ""
+msgstr "NEVPTX：任意阶 NEVPT(SD) 校正。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:18
 msgid ""
 "RI for energy calculations with all of the methods: TrafoStep RITrafo, "
 "RIJK/RIJCOSX."
-msgstr ""
+msgstr "用于所有方法能量计算的 RI：TrafoStep RITrafo、RIJK/RIJCOSX。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:19
 msgid ""
 "Restricted virtual/occupied window. Allows \"Frozen Natural Orbital\" type "
 "calculation."
-msgstr ""
+msgstr "限制性虚轨道/占据轨道窗口。允许进行“冻结自然轨道”类型的计算。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:20
 msgid "Average natural orbitals for SORCI protocol (compound script)."
-msgstr ""
+msgstr "用于 SORCI 方案（复合脚本）的平均自然轨道。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:21
 msgid "RHF/UHF-CC2 and CC3 analytic gradients."
-msgstr ""
+msgstr "RHF/UHF-CC2 和 CC3 解析梯度。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:22
 msgid ""
 "RHF/UHF-CC2 and CC3 2nd-order response (polarizabilities, NMR shielding, EPR"
 " g-tensor, orbital hyperfine ...)."
-msgstr ""
+msgstr "RHF/UHF-CC2 和 CC3 二阶响应（极化率、NMR 屏蔽、EPR g-张量、轨道超精细相互作用等）。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:23
 msgid "CC EPR g-tensor based on CGO and unrelaxed densities."
-msgstr ""
+msgstr "基于 CGO 和未弛豫密度的 CC EPR g-张量。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:24
 msgid ""
 "CC EPR g-tensor exact 2el contribution to PSO term (in addition to SOMF and "
 "Zeff)."
-msgstr ""
+msgstr "CC EPR g-张量对 PSO 项的精确双电子贡献（除 SOMF 和 Zeff 外）。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:25
 msgid "CC EPR A-tensor (HFCC) NucOrb contribution."
-msgstr ""
+msgstr "CC EPR A-张量（HFCC）核轨道贡献。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:26
 msgid "CC EPR D-tensor (ZFS) spin-spin contribution."
-msgstr ""
+msgstr "CC EPR D-张量（ZFS）自旋-自旋贡献。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:27
 msgid ""
@@ -113,275 +113,277 @@ msgid ""
 "CCSD(T) and CC3. ZFS spin-spin coupling is also available with CCSD[T] and "
 "CCSDT. J-Coupling is available only with CCSD.*"
 msgstr ""
+"CCSD NMR J-耦合（费米接触项）。*注：CC 指 CC2、CCSD、CCSD(T) 和 CC3。ZFS 自旋-自旋耦合也可用于 CCSD[T] "
+"和 CCSDT。J-耦合仅适用于 CCSD。*"
 
 #: ../../source/contents/appendix/detailedchangelog.md:29
 msgid "EOM-CCSD:"
-msgstr ""
+msgstr "EOM-CCSD："
 
 #: ../../source/contents/appendix/detailedchangelog.md:30
 msgid "Implemented RHF and UHF AUTOCI-EOMCCSD energy and gradients."
-msgstr ""
+msgstr "实现了 RHF 和 UHF AUTOCI-EOMCCSD 能量和梯度。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:31
 msgid "Absorption intensities through connection to OPS tool."
-msgstr ""
+msgstr "通过连接到 OPS 工具实现吸收强度计算。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:32
 msgid "Root tracking for excited state geometry optimization."
-msgstr ""
+msgstr "激发态几何优化的根追踪。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:34
 #: ../../source/contents/appendix/detailedchangelog.md:261
 msgid "**Basis Sets**"
-msgstr ""
+msgstr "**基组**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:35
 msgid ""
 "Property-energy consistent basis sets pecS-n (n = 1-2), aug-pecS-n (n = "
 "1-2), and pecJ-n (n = 1-2)."
-msgstr ""
+msgstr "性质-能量一致性基组 pecS-n (n = 1-2)、aug-pecS-n (n = 1-2) 和 pecJ-n (n = 1-2)。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:36
 msgid "MP-SVP basis set."
-msgstr ""
+msgstr "MP-SVP 基组。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:37
 msgid "DH-SVPD basis set."
-msgstr ""
+msgstr "DH-SVPD 基组。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:38
 msgid "(augmented-)SIGMA basis sets ((aug-)SIGMAXZ2, X = D, T, Q)."
-msgstr ""
+msgstr "(增广) SIGMA 基组 ((aug-)SIGMAXZ2, X = D, T, Q)。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:39
 msgid "Reduced (augmented-)SIGMA basis sets ((aug-)SIGMAXZ0, X = D, T, Q)."
-msgstr ""
+msgstr "精简的 (增广) SIGMA 基组 ((aug-)SIGMAXZ0, X = D, T, Q)。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:40
 msgid "STO-3G for Xe."
-msgstr ""
+msgstr "用于 Xe 的 STO-3G。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:41
 msgid ""
 "Grimme's minimal basis set qavg-vSZPs (non-adaptive variant) (`!qavg-"
 "vSZPs`)."
-msgstr ""
+msgstr "Grimme 的极小基组 qavg-vSZPs（非自适应变体）(`!qavg-vSZPs`)。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:42
 msgid ""
 "Weigend's large-core lcecp-k-XVP (k = 1, 2, 3) basis sets for the "
 "lanthanides."
-msgstr ""
+msgstr "Weigend 用于镧系元素的重芯 lcecp-k-XVP (k = 1, 2, 3) 基组。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:43
 msgid "Added cc-pVXZ (X = D, T, Q) for K (Z = 19)."
-msgstr ""
+msgstr "为 K (Z = 19) 添加了 cc-pVXZ (X = D, T, Q)。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:44
 msgid "Extended cc-pVDZ-DK3 to cover Cs-Lu and Fr-Lr."
-msgstr ""
+msgstr "扩展了 cc-pVDZ-DK3 以覆盖 Cs-Lu 和 Fr-Lr。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:45
 msgid ""
 "Extended cc-pVXZ-DK3 (X = T, Q) to cover In-Xe, Cs-Lu, Tl-Rn, and Fr-Lr."
-msgstr ""
+msgstr "扩展了 cc-pVXZ-DK3 (X = T, Q) 以覆盖 In-Xe、Cs-Lu、Tl-Rn 和 Fr-Lr。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:46
 msgid ""
 "Added cc-pVXZ-X2C (X = D, T, Q) for K, Ca, Rb, Sr, Cs, Ba, Fr, Ra, La-Lu, "
 "and Ac-Lr."
-msgstr ""
+msgstr "为 K、Ca、Rb、Sr、Cs、Ba、Fr、Ra、La-Lu 和 Ac-Lr 添加了 cc-pVXZ-X2C (X = D, T, Q)。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:47
 msgid ""
 "Basis set families for four Hamiltonians (`<ham>` = NR, DKH, X2C, ZORA), "
 "with at least DZ, TZ and QZ:"
-msgstr ""
+msgstr "针对四种哈密顿量的基组族 (`<ham>` = NR, DKH, X2C, ZORA)，至少包含 DZ、TZ 和 QZ："
 
 #: ../../source/contents/appendix/detailedchangelog.md:48
 msgid "`GARC-ANO(n)-<ham>`: large ANO basis sets, n = 1-5."
-msgstr ""
+msgstr "`GARC-ANO(n)-<ham>`：大型 ANO 基组，n = 1-5。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:49
 msgid "`GARC-nz-<ham>`: smaller def2-based ANOs (n = SZ, DZ, TZ, QZ)."
-msgstr ""
+msgstr "`GARC-nz-<ham>`：较小的基于 def2 的 ANO (n = SZ, DZ, TZ, QZ)。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:50
 msgid ""
 "`PARC-nZVP-<ham>` (n = D, T, Q): ANO essential part with uncontracted, "
 "extended primitive polarization sets."
-msgstr ""
+msgstr "`PARC-nZVP-<ham>` (n = D, T, Q)：ANO 核心部分，带有未收缩的扩展原始极化基组。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:51
 msgid ""
 "`adef2-<cp>nZVP<D>-<ham>`: recontracted def2 bases with provision for "
 "diffuse and core polarization functions (n = D, T, Q)."
-msgstr ""
+msgstr "`adef2-<cp>nZVP<D>-<ham>`：重新收缩的 def2 基组，提供弥散函数和芯极化函数 (n = D, T, Q)。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:52
 msgid ""
 "`<c>ep-VnZ<D>-<ham>`: extended polarization basis sets with adef2 core and "
 "PARC polarization (RECOMMENDED), n = D, T, Q."
-msgstr ""
+msgstr "`<c>ep-VnZ<D>-<ham>`：扩展极化基组，具有 adef2 核心和 PARC 极化（推荐），n = D, T, Q。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:53
 msgid "`ccano-nZ`: ANO basis sets based on cc primitives."
-msgstr ""
+msgstr "`ccano-nZ`：基于 cc 原始函数的 ANO 基组。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:54
 msgid ""
 "`acc-pVnZ`: ANO essential basis sets with cc-pVnZ polarization functions. "
 "aug- and pw extensions also present."
-msgstr ""
+msgstr "`acc-pVnZ`：带有 cc-pVnZ 极化函数的 ANO 核心基组。也存在 aug- 和 pw 扩展。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:56
 #: ../../source/contents/appendix/detailedchangelog.md:264
 #: ../../source/contents/appendix/detailedchangelog.md:348
 #: ../../source/contents/appendix/detailedchangelog.md:387
 msgid "**CASSCF**"
-msgstr ""
+msgstr "**CASSCF**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:57
 msgid "MRPT2 implementation:"
-msgstr ""
+msgstr "MRPT2 实现："
 
 #: ../../source/contents/appendix/detailedchangelog.md:58
 msgid "Linearized Adiabatic Connection (AC0)."
-msgstr ""
+msgstr "线性绝热连接 (AC0)。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:59
 msgid "N-Electron Valence State Perturbation Theory within Singles (NEVPTS)."
-msgstr ""
+msgstr "单激发内的 N 电子价态微扰理论 (NEVPTS)。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:60
 msgid ""
 "Manual diagonal energies may now be input in Eh, eV, or cm^-1 for QDPT."
-msgstr ""
+msgstr "QDPT 的手动对角能量现在可以以 Eh、eV 或 cm^-1 为单位输入。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:61
 msgid "Implemented AC0/NEVPTS:"
-msgstr ""
+msgstr "实现了 AC0/NEVPTS："
 
 #: ../../source/contents/appendix/detailedchangelog.md:62
 msgid "Linearized adiabatic connection (AC0), both RI and NoRI version."
-msgstr ""
+msgstr "线性绝热连接 (AC0)，包括 RI 和 NoRI 版本。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:63
 msgid ""
 "N-electron valence state perturbation theory within singles (NEVPTS), both "
 "RI and NoRI version."
-msgstr ""
+msgstr "单激发内的 N 电子价态微扰理论 (NEVPTS)，包括 RI 和 NoRI 版本。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:64
 msgid "Full-rank AC0 with ICE-SCF reference."
-msgstr ""
+msgstr "具有 ICE-SCF 参考的全秩 AC0。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:65
 msgid "Full-rank NEVPTS with ICE-SCF reference."
-msgstr ""
+msgstr "具有 ICE-SCF 参考的全秩 NEVPTS。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:66
 msgid "FCIDUMP export without solving the CI / SCF problem (dry run)."
-msgstr ""
+msgstr "在不求解 CI / SCF 问题的情况下导出 FCIDUMP（预演）。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:67
 msgid "Orbital entropy analysis."
-msgstr ""
+msgstr "轨道熵分析。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:68
 msgid "Mutual correlation analysis."
-msgstr ""
+msgstr "互相关分析。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:69
 msgid "Initial-final active orbital analysis."
-msgstr ""
+msgstr "初始-最终活性轨道分析。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:71
 #: ../../source/contents/appendix/detailedchangelog.md:390
 msgid "**CIS**"
-msgstr ""
+msgstr "**CIS**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:72
 msgid ""
 "Implementation of the analytical excited state Hessian for the Tamm-Dancoff "
 "approximation for HF, DFT, CPCM."
-msgstr ""
+msgstr "实现了针对 HF、DFT、CPCM 的 Tamm-Dancoff 近似解析激发态 Hessian。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:74
 msgid "**Compound**"
-msgstr ""
+msgstr "**Compound**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:75
 msgid "New AutoDeltaSCF class for automated calculations of DeltaSCF spectra:"
-msgstr ""
+msgstr "用于 DeltaSCF 光谱自动计算的新 AutoDeltaSCF 类："
 
 #: ../../source/contents/appendix/detailedchangelog.md:76
 msgid ""
 "Spin-unrestricted DeltaSCF spectra with and without spin purification "
 "including singlet and triplet transitions."
-msgstr ""
+msgstr "自旋非限制 DeltaSCF 光谱，包含和不包含自旋纯化，涵盖单重态和三重态跃迁。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:77
 msgid ""
 "Spin-restricted open-shell Hartree-Fock DeltaSCF spectra including singlet "
 "and triplet transitions."
-msgstr ""
+msgstr "自旋限制开壳层 Hartree-Fock DeltaSCF 光谱，涵盖单重态和三重态跃迁。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:78
 msgid ""
 "Generalized Mulliken-Hush diabatic couplings can be evaluated with the "
 "DeltaSCF spectra."
-msgstr ""
+msgstr "广义 Mulliken-Hush 透热态耦合可以通过 DeltaSCF 光谱进行评估。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:80
 msgid "**CrystalPrep**"
-msgstr ""
+msgstr "**CrystalPrep**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:81
 msgid ""
 "Completely rewrote the codebase, improving output quality, problem and "
 "procedure reports, and overall performance."
-msgstr ""
+msgstr "完全重写了代码库，提高了输出质量、问题和程序报告以及整体性能。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:82
 msgid "Implemented a new analytical approach for charge neutralization."
-msgstr ""
+msgstr "实现了一种用于电荷中和的解析方法。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:83
 msgid "Redesigned the unit-cell and supercell generation algorithms."
-msgstr ""
+msgstr "重新设计了晶胞和超胞生成算法。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:84
 msgid "Corrected symmetry operations for several space groups."
-msgstr ""
+msgstr "修正了若干空间群的对称性操作。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:85
 msgid "Updated the internal symmetry database."
-msgstr ""
+msgstr "更新了内部对称性数据库。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:86
 msgid "Fixed XYZ file format handling."
-msgstr ""
+msgstr "修复了 XYZ 文件格式的处理。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:87
 msgid "Improved CIF parser robustness and fixed related issues."
-msgstr ""
+msgstr "提高了 CIF 解析器的鲁棒性并修复了相关问题。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:88
 msgid "Reworked the layer-splitting scheme."
-msgstr ""
+msgstr "重构了层分裂方案。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:89
 msgid ""
 "Introduced new Auto QC and Auto ECP schemes that automatically assign "
 "regions based on unit-cell shape."
-msgstr ""
+msgstr "引入了新的 Auto QC 和 Auto ECP 方案，可根据晶胞形状自动分配区域。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:90
 msgid ""
 "Refactored `DoMolecularFragments` to prevent bond breaking across unit-cell "
 "boundaries."
-msgstr ""
+msgstr "重构了 `DoMolecularFragments` 以防止跨晶胞边界的键断裂。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:92
 msgid "**CSF-ROPT2**"
@@ -391,92 +393,92 @@ msgstr "**CSF-ROPT2**"
 msgid ""
 "Implementation of the second order Restricted Open-Shell Perturbation Theory"
 " method that can be applied to arbitrary CSF wave functions."
-msgstr ""
+msgstr "实现了可应用于任意 CSF 波函数的二阶限制开壳层微扰理论方法。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:95
 #: ../../source/contents/appendix/detailedchangelog.md:351
 #: ../../source/contents/appendix/detailedchangelog.md:397
 msgid "**DeltaSCF**"
-msgstr ""
+msgstr "**DeltaSCF**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:96
 msgid "Transition density matrices of non-orthogonal DeltaSCF states."
-msgstr ""
+msgstr "非正交 DeltaSCF 态的跃迁密度矩阵。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:97
 msgid ""
 "Transition dipole moments and corresponding oscillator strengths in dipole "
 "length representation."
-msgstr ""
+msgstr "偶极长度表象下的跃迁偶极矩及相应的振子强度。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:98
 msgid "Generalized Mulliken-Hush diabatic couplings."
-msgstr ""
+msgstr "广义 Mulliken-Hush 透热态耦合。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:99
 msgid "Gradient expansion and Davidson update preconditioners."
-msgstr ""
+msgstr "梯度展开和 Davidson 更新预条件子。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:100
 msgid "Option to set freeze-and-release constraints manually."
-msgstr ""
+msgstr "手动设置冻结-释放约束的选项。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:101
 #: ../../source/contents/appendix/detailedchangelog.md:352
 msgid "Freeze-and-release method is now the default."
-msgstr ""
+msgstr "冻结-释放方法现在是默认设置。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:103
 #: ../../source/contents/appendix/detailedchangelog.md:275
 #: ../../source/contents/appendix/detailedchangelog.md:402
 msgid "**DFT**"
-msgstr ""
+msgstr "**DFT**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:104
 msgid ""
 "Skala functional available in ORCA for the energy and its analytical "
 "gradient w.r.t. nuclear displacements."
-msgstr ""
+msgstr "ORCA 中可使用 Skala 泛函计算能量及其相对于核位移的解析梯度。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:105
 msgid "RIJK Hessians for range-separated functionals."
-msgstr ""
+msgstr "针对距离分离泛函的 RIJK Hessian 矩阵。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:106
 msgid "LibXC:"
-msgstr ""
+msgstr "LibXC："
 
 #: ../../source/contents/appendix/detailedchangelog.md:107
 msgid "Updated LibXC to version 7.1.2."
-msgstr ""
+msgstr "将 LibXC 更新至 7.1.2 版本。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:108
 msgid ""
 "New simple input keywords for LibXC functionals, including COACH, LAK, SSB, "
 "CF22D, FX175-WPBE, and many more."
-msgstr ""
+msgstr "针对 LibXC 泛函的新简单输入关键字，包括 COACH、LAK、SSB、CF22D、FX175-WPBE 等。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:109
 msgid "Added simple input keywords `!LibXC(B97-3c)` and `!LibXC(wB97X-2)`."
-msgstr ""
+msgstr "添加了简单的输入关键字 `!LibXC(B97-3c)` 和 `!LibXC(wB97X-2)`。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:111
 msgid "**DHS**"
-msgstr ""
+msgstr "**DHS**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:112
 msgid ""
 "Developed a new method to obtain first-order saddle point geometries based "
 "on Dewar-Healy-Stewart ideas."
-msgstr ""
+msgstr "开发了一种基于 Dewar-Healy-Stewart 思想获取一阶鞍点几何结构的新方法。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:114
 msgid "**DLPNO-CCSD(T)**"
-msgstr ""
+msgstr "**DLPNO-CCSD(T)**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:115
 msgid "Included new keywords for higher accuracy:"
-msgstr ""
+msgstr "包含用于更高精度的新关键字："
 
 #: ../../source/contents/appendix/detailedchangelog.md:116
 msgid "`NormalPNO/2026`"
@@ -490,11 +492,11 @@ msgstr "`TightPNO/2026`"
 #: ../../source/contents/appendix/detailedchangelog.md:279
 #: ../../source/contents/appendix/detailedchangelog.md:412
 msgid "**EDA-NOCV**"
-msgstr ""
+msgstr "**EDA-NOCV**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:120
 msgid "Added optional `BSSE` correction."
-msgstr ""
+msgstr "添加了可选的 `BSSE` 校正。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:121
 msgid ""
@@ -503,6 +505,8 @@ msgid ""
 "its fragments, supporting `D2`, `D3`, `D4`, `NL`, and `SCNL` dispersion "
 "corrections."
 msgstr ""
+"EDA 对 London 色散能原子分解 (EDA-ADLD) 的支持：增加了加合物及其碎片之间色散能变化的原子级分解，支持 "
+"`D2`、`D3`、`D4`、`NL` 和 `SCNL` 色散校正。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:122
 msgid ""
@@ -510,197 +514,199 @@ msgid ""
 "and Boole's rules approximation selection through the `ORBITAL_APPROX` "
 "keyword. Simpson's rule is the default."
 msgstr ""
+"改进了轨道相互作用能积分：通过 `ORBITAL_APPROX` 关键字增加了中点法、Simpson 法和 Boole 法近似选择。Simpson "
+"法为默认值。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:123
 msgid ""
 "Configurable NOCV output: Added the `NOCVPrint` keyword to control the "
 "number of NOCV pairs saved to the density file."
-msgstr ""
+msgstr "可配置的 NOCV 输出：添加了 `NOCVPrint` 关键字以控制保存到密度文件中的 NOCV 对数量。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:125
 msgid "**Energy Decomposition**"
-msgstr ""
+msgstr "**能量分解**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:126
 msgid "ADLD support extended to non-local functionals (ADLD(NL))."
-msgstr ""
+msgstr "ADLD 支持扩展至非局域泛函 (ADLD(NL))。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:127
 msgid "Implemented CovaLED for open-shell systems."
-msgstr ""
+msgstr "实现了针对开壳层体系的 CovaLED。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:129
 #: ../../source/contents/appendix/detailedchangelog.md:419
 msgid "**ESD**"
-msgstr ""
+msgstr "**ESD**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:130
 msgid ""
 "Enabled the use of non-Hermitian `orca_mdci` methods in ESD under the right "
 "solution approximation."
-msgstr ""
+msgstr "在右解近似下，启用了 ESD 中非厄米 `orca_mdci` 方法的使用。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:132
 #: ../../source/contents/appendix/detailedchangelog.md:422
 msgid "**External Methods**"
-msgstr ""
+msgstr "**外部方法**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:133
 msgid "Extended the `ExtOpt` interface to analytic Hessians."
-msgstr ""
+msgstr "将 `ExtOpt` 接口扩展至解析 Hessian 矩阵。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:134
 msgid ""
 "Enabled External/QM2 and External/MM gradients with electrostatic embedding."
 " A `.pcgrad` file is also expected from the external program."
-msgstr ""
+msgstr "启用了具有静电嵌入的 External/QM2 和 External/MM 梯度。同时也期望外部程序提供 `.pcgrad` 文件。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:136
 #: ../../source/contents/appendix/detailedchangelog.md:290
 msgid "**Geometry**"
-msgstr ""
+msgstr "**几何结构**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:137
 msgid "Added support for MOL/SDF file formats."
-msgstr ""
+msgstr "增加了对 MOL/SDF 文件格式的支持。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:138
 msgid "Improved PDB file storage performance."
-msgstr ""
+msgstr "提高了 PDB 文件存储性能。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:139
 #, python-format
 msgid "**Breaking:** Moved the `GhostFrags` definition to the `%frag` block."
-msgstr ""
+msgstr "**重大变更：** 将 `GhostFrags` 定义移至 `%frag` 块中。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:141
 #: ../../source/contents/appendix/detailedchangelog.md:293
 #: ../../source/contents/appendix/detailedchangelog.md:425
 msgid "**Geometry Optimizations and Scans**"
-msgstr ""
+msgstr "**几何优化与扫描**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:142
 msgid "Extended `modify_internal` to geometry optimizations."
-msgstr ""
+msgstr "将 `modify_internal` 扩展至几何优化。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:143
 msgid ""
 "Extended redundant internal coordinates to Generalized Redundant "
 "Coordinates."
-msgstr ""
+msgstr "将冗余内坐标扩展为广义冗余坐标。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:144
 msgid ""
 "Extended constrained optimizations and scans to Generalized Redundant "
 "Coordinates."
-msgstr ""
+msgstr "将约束优化和扫描扩展至广义冗余坐标。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:145
 msgid "Added the `SCHLEGEL` initial Hessian."
-msgstr ""
+msgstr "添加了 `SCHLEGEL` 初始 Hessian。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:147
 #: ../../source/contents/appendix/detailedchangelog.md:354
 msgid "**IRC**"
-msgstr ""
+msgstr "**IRC**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:148
 msgid "Enabled mass-weighted coordinates."
-msgstr ""
+msgstr "启用了质量加权坐标。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:149
 msgid "Added the LQA step and the Bulirsch-Stoer corrector step."
-msgstr ""
+msgstr "添加了 LQA 步和 Bulirsch-Stoer 校正步。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:150
 msgid "Added multiple Hessian update methods:"
-msgstr ""
+msgstr "添加了多种 Hessian 更新方法："
 
 #: ../../source/contents/appendix/detailedchangelog.md:151
 msgid "Analytical recomputation."
-msgstr ""
+msgstr "解析重计算。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:152
 msgid "Numerical recomputation."
-msgstr ""
+msgstr "数值重计算。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:153
 msgid "Ruedenberg update."
-msgstr ""
+msgstr "Ruedenberg 更新。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:154
 msgid "Murtagh-Sargent (SR1) update."
-msgstr ""
+msgstr "Murtagh-Sargent (SR1) 更新。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:155
 msgid "Powell-Symmetric-Broyden (PSB) update."
-msgstr ""
+msgstr "Powell-Symmetric-Broyden (PSB) 更新。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:156
 msgid "Bofill update."
-msgstr ""
+msgstr "Bofill 更新。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:157
 msgid "Refactored the output."
-msgstr ""
+msgstr "重构了输出。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:158
 msgid "Added a gradient-step (`gstep`) convergence criterion."
-msgstr ""
+msgstr "添加了梯度步长 (`gstep`) 收敛准则。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:159
 msgid ""
 "Added predefined convergence thresholds: `LooseIRC`, `NormalIRC`, `TightIRC`"
 " and `VeryTightIRC`."
-msgstr ""
+msgstr "添加了预定义的收敛阈值：`LooseIRC`、`NormalIRC`、`TightIRC` 和 `VeryTightIRC`。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:160
 msgid "Added a `ReportProfile` output file."
-msgstr ""
+msgstr "添加了 `ReportProfile` 输出文件。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:162
 #: ../../source/contents/appendix/detailedchangelog.md:301
 #: ../../source/contents/appendix/detailedchangelog.md:433
 msgid "**MD**"
-msgstr ""
+msgstr "**MD**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:163
 msgid ""
 "Support for periodic boundary conditions in the MD module for `orca_mm`."
-msgstr ""
+msgstr "在 `orca_mm` 的 MD 模块中支持周期性边界条件。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:165
 #: ../../source/contents/appendix/detailedchangelog.md:304
 #: ../../source/contents/appendix/detailedchangelog.md:436
 msgid "**MDCI**"
-msgstr ""
+msgstr "**MDCI**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:166
 msgid "UHF IP-EOM-DLPNO."
-msgstr ""
+msgstr "UHF IP-EOM-DLPNO。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:167
 msgid "UHF IP-EOM: Dyson orbitals for DoAlpha/DoBeta."
-msgstr ""
+msgstr "UHF IP-EOM：用于 DoAlpha/DoBeta 的 Dyson 轨道。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:168
 msgid "UHF IP-EOM-DLPNO: Dyson orbitals for DoAlpha/DoBeta."
-msgstr ""
+msgstr "UHF IP-EOM-DLPNO：用于 DoAlpha/DoBeta 的 Dyson 轨道。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:170
 #: ../../source/contents/appendix/detailedchangelog.md:442
 msgid "**MM**"
-msgstr ""
+msgstr "**MM**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:171
 msgid ""
 "Implemented Smooth particle mesh Ewald algorithm for periodic boundary "
 "conditions."
-msgstr ""
+msgstr "实现了用于周期性边界条件的平滑粒子网格 Ewald 算法。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:173
 msgid "**MOIST**"
-msgstr ""
+msgstr "**MOIST**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:174
 msgid ""
@@ -708,6 +714,9 @@ msgid ""
 "enabled with `MOIST`, `FASTMOIST`, `VERYFASTMOIST`, `GSOLV`, `SOLVENT(name)`"
 " or a `%moist` block. `NOMOIST` switches it off for later jobs."
 msgstr ""
+"添加了模块化开源隐式溶剂化工具包 (MOIST)，可通过 "
+"`MOIST`、`FASTMOIST`、`VERYFASTMOIST`、`GSOLV`、`SOLVENT(name)` 或 `%moist` "
+"块启用。`NOMOIST` 可在后续作业中将其关闭。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:175
 msgid ""
@@ -715,266 +724,272 @@ msgid ""
 "MT` and `CFC-MT`. Surface grids `MOISTGRID0` to `MOISTGRID3` and "
 "`MOISTGRIDREF`."
 msgstr ""
+"空腔：`SVDW-DROP`（默认）、`ISODENSITY`、`ISWIG`、`CFC-DROP`、`SvdW-MT` 和 `CFC-MT`。表面网格"
+" `MOISTGRID0` 至 `MOISTGRID3` 以及 `MOISTGRIDREF`。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:176
 msgid ""
 "Solvation models: `IEFPCM`, `SSVPE`, `LPB`, `SLIC`, `NONLOCAL`, `DPCM` and "
 "`DPCM-ORIGINAL`, all with analytic gradients."
 msgstr ""
+"溶剂化模型：`IEFPCM`、`SSVPE`、`LPB`、`SLIC`、`NONLOCAL`、`DPCM` 和 `DPCM-"
+"ORIGINAL`，均具有解析梯度。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:177
 msgid ""
 "Pressure models: pressure-volume work (`PV(p)`) and `GOSTSHYP(p)`, both with"
 " analytic gradients."
-msgstr ""
+msgstr "压力模型：压力-体积功 (`PV(p)`) 和 `GOSTSHYP(p)`，均具有解析梯度。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:178
 msgid ""
 "Solvation free energies: new `!GSOLV` keyword computes Delta G_solv in a "
 "single input, split by MOIST component and solute polarization."
-msgstr ""
+msgstr "溶剂化自由能：新的 `!GSOLV` 关键字可在单个输入中计算 Delta G_solv，并按 MOIST 组件和溶质极化进行拆分。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:180
 msgid "**MP2**"
-msgstr ""
+msgstr "**MP2**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:181
 msgid ""
 "RIJKMP2 efficient dedicated implementation (energies, gradients, orbital "
 "optimization, RHF, UHF and high spin ROHF)."
-msgstr ""
+msgstr "RIJKMP2 高效专用实现（能量、梯度、轨道优化、RHF、UHF 和高自旋 ROHF）。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:183
 #: ../../source/contents/appendix/detailedchangelog.md:313
 #: ../../source/contents/appendix/detailedchangelog.md:361
 #: ../../source/contents/appendix/detailedchangelog.md:463
 msgid "**Properties**"
-msgstr ""
+msgstr "**Properties**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:184
 msgid "RIJK Hessian (RHF and UHF)."
-msgstr ""
+msgstr "RIJK Hessian（RHF 和 UHF）。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:185
 msgid "Calculation of the polar surface area (PSA)."
-msgstr ""
+msgstr "极性表面积 (PSA) 的计算。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:186
 msgid "Raman spectra:"
-msgstr ""
+msgstr "拉曼光谱："
 
 #: ../../source/contents/appendix/detailedchangelog.md:187
 msgid ""
 "XC grid point and grid weight derivatives for polarizability gradient (new "
 "default)."
-msgstr ""
+msgstr "用于极化率梯度的 XC 网格点和网格权重导数（新默认值）。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:188
 msgid ""
 "Improved printing: Provide polarizability derivatives w.r.t. normal modes in"
 " output."
-msgstr ""
+msgstr "改进了打印：在输出中提供相对于简正模式的极化率导数。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:189
 msgid ""
 "Second-order algorithm for polarizability gradient (free of geometric "
 "response)."
-msgstr ""
+msgstr "极化率梯度的二阶算法（无几何响应）。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:190
 msgid "Option to provide `.hess` file on input."
-msgstr ""
+msgstr "在输入中提供 `.hess` 文件的选项。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:191
 msgid ""
 "SCF Linear Response: SOC0 approach to the second-order A-tensor contribution"
 " (on by default, option to use conventional approach)."
-msgstr ""
+msgstr "SCF 线性响应：用于二阶 A-张量贡献的 SOC0 方法（默认开启，可选择使用传统方法）。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:192
 msgid "CASSCF Linear Response:"
-msgstr ""
+msgstr "CASSCF 线性响应："
 
 #: ../../source/contents/appendix/detailedchangelog.md:193
 msgid ""
 "Pople, DIIS, CG, and Davidson linear equation solvers (Davidson is default)."
-msgstr ""
+msgstr "Pople、DIIS、CG 和 Davidson 线性方程求解器（Davidson 为默认值）。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:194
 msgid "Additional support for CI solvers: CSF-ICE, ACCCI, and CFGCI."
-msgstr ""
+msgstr "对 CI 求解器的额外支持：CSF-ICE、ACCCI 和 CFGCI。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:195
 msgid ""
 "Implemented analytical gradient of Aiso and Adip hyperfine coupling for HF "
 "and DFT."
-msgstr ""
+msgstr "实现了 HF 和 DFT 的 Aiso 和 Adip 超精细耦合的解析梯度。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:196
 msgid "QDPT and Magnetic Properties:"
-msgstr ""
+msgstr "QDPT 和磁性质："
 
 #: ../../source/contents/appendix/detailedchangelog.md:197
 msgid ""
 "Unified QDPT magnetic properties driver for multireference electronic "
 "structure methods."
-msgstr ""
+msgstr "用于多参考电子结构方法的统一 QDPT 磁性质驱动程序。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:198
 msgid ""
 "Extension of the QDPT driver to fully internally contracted multireference "
 "methods within the AUTOCI framework."
-msgstr ""
+msgstr "将 QDPT 驱动程序扩展到 AUTOCI 框架内的完全内部收缩多参考方法。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:199
 msgid ""
 "Support for FIC-NEVPT2, FIC-NEVPT3, FIC-NEVPT4(SD), FIC-MRCI and related "
 "multireference correlation methods."
-msgstr ""
+msgstr "支持 FIC-NEVPT2、FIC-NEVPT3、FIC-NEVPT4(SD)、FIC-MRCI 及相关的多参考相关方法。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:200
 msgid ""
 "Calculation of g-tensors, zero-field splitting, magnetization, magnetic "
 "susceptibility and magnetic circular dichroism (MCD) within the unified QDPT"
 " framework."
-msgstr ""
+msgstr "在统一的 QDPT 框架内计算 g-张量、零场分裂、磁化强度、磁化率和磁圆二色性 (MCD)。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:201
 msgid ""
 "Dynamic polarizabilities with dipole-quadrupole and quadrupole-quadrupole "
 "electric perturbations."
-msgstr ""
+msgstr "具有偶极-四极和四极-四极电微扰的动态极化率。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:202
 msgid ""
 "Various norm options (`Frobenius`, `Maximum`, `Manhattan`) for checking "
 "convergence."
-msgstr ""
+msgstr "用于检查收敛性的各种范数选项（`Frobenius`、`Maximum`、`Manhattan`）。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:203
 msgid "Relativistic NTOs and NDOs:"
-msgstr ""
+msgstr "相对论 NTO 和 NDO："
 
 #: ../../source/contents/appendix/detailedchangelog.md:204
 msgid ""
 "Natural transition orbitals (NTOs) from complex spin-orbit-coupled "
 "transition densities."
-msgstr ""
+msgstr "来自复自旋-轨道耦合跃迁密度的自然跃迁轨道 (NTOs)。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:205
 msgid ""
 "Natural difference orbitals (NDOs) from relativistic state and difference "
 "densities."
-msgstr ""
+msgstr "来自相对论态和差分密度的自然差分轨道 (NDOs)。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:206
 msgid ""
 "Analytical phase optimization for real-component maximization of complex "
 "transition densities."
-msgstr ""
+msgstr "用于复跃迁密度实分量最大化的解析相位优化。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:207
 msgid "Real-projected singular value decomposition for relativistic NTOs."
-msgstr ""
+msgstr "用于相对论 NTO 的实投影奇异值分解。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:208
 msgid ""
 "Real-symmetric diagonalization of relativistic difference densities for "
 "NDOs."
-msgstr ""
+msgstr "用于 NDO 的相对论差分密度的实对称对角化。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:209
 msgid ""
 "Export of relativistic NTOs and NDOs to .gbw files for visualization and "
 "chemical interpretation."
-msgstr ""
+msgstr "将相对论 NTO 和 NDO 导出到 .gbw 文件，以便进行可视化和化学解释。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:211
 #: ../../source/contents/appendix/detailedchangelog.md:324
 #: ../../source/contents/appendix/detailedchangelog.md:469
 msgid "**Property File**"
-msgstr ""
+msgstr "**性质文件**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:212
 msgid "Stored $<S^2>$ value in `SCF_Energy`."
-msgstr ""
+msgstr "在 `SCF_Energy` 中存储了 $<S^2>$ 值。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:213
 msgid "Stored number of SCF iterations in `SCF_Timings`."
-msgstr ""
+msgstr "在 `SCF_Timings` 中存储了 SCF 迭代次数。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:215
 #: ../../source/contents/appendix/detailedchangelog.md:327
 msgid "**RI-RPA**"
-msgstr ""
+msgstr "**RI-RPA**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:216
 msgid ""
 "Implementation of Resolution of the Identity-Random Phase Approximation "
 "Correlation:"
-msgstr ""
+msgstr "恒等算符分解-无规相位近似相关 (RI-RPA) 的实现："
 
 #: ../../source/contents/appendix/detailedchangelog.md:217
 msgid ""
 "RI-RPA with KS and HF reference orbitals: relaxed densities and analytical "
 "gradient."
-msgstr ""
+msgstr "具有 KS 和 HF 参考轨道的 RI-RPA：弛豫密度和解析梯度。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:218
 msgid ""
 "RI-RPA with Goerling's sigma-functionals: energies, relaxed densities, and "
 "analytical gradients."
-msgstr ""
+msgstr "具有 Goerling sigma-泛函的 RI-RPA：能量、弛豫密度和解析梯度。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:219
 msgid ""
 "RI-RPA with implicit solvent models (CPCM and SMD): energies, relaxed "
 "densities and analytical gradient."
-msgstr ""
+msgstr "具有隐式溶剂模型 (CPCM 和 SMD) 的 RI-RPA：能量、弛豫密度和解析梯度。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:221
 #: ../../source/contents/appendix/detailedchangelog.md:330
 #: ../../source/contents/appendix/detailedchangelog.md:367
 msgid "**SCF**"
-msgstr ""
+msgstr "**自洽场 (SCF)**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:222
 msgid ""
 "Included frozen core and anti-core orbitals for SCF optimization (TRAH)."
-msgstr ""
+msgstr "在自洽场 (SCF) 优化 (TRAH) 中包含了冻结芯轨道和反芯轨道。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:223
 msgid ""
 "Implementation of the magnetizability at the SCF level including DFT, meta-"
 "GGA, CPCM, ECPs and point charges (RHF and UHF)."
 msgstr ""
+"在自洽场 (SCF) 水平上实现了磁化率计算，包括密度泛函理论 (DFT)、meta-GGA、导体型可极化连续介质模型 (CPCM)、有效芯势 "
+"(ECP) 和点电荷 (限制性哈特里-福克 (RHF) 和非限制性哈特里-福克 (UHF))。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:224
 msgid ""
 "Implementation of a family of SCF solvers: SmartSCF, SmartSCF(AH), "
 "SmartSCF(BFGS)."
-msgstr ""
+msgstr "实现了一系列自洽场 (SCF) 求解器：SmartSCF、SmartSCF(AH)、SmartSCF(BFGS)。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:225
 msgid "Implementation of PModel+ guess."
-msgstr ""
+msgstr "实现了 PModel+ 初猜。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:226
 msgid ""
 "Implementation of PAtom2 guess for the entire periodic system (excluding "
 "f-elements)."
-msgstr ""
+msgstr "实现了针对整个周期系（不含 f 元素）的 PAtom2 初猜。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:227
 msgid ""
 "New RIJK machinery with improved performance for energies and gradients."
-msgstr ""
+msgstr "全新的 RIJK 机制，提升了能量和梯度的计算性能。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:228
 msgid ""
 "Improved ECP integrals, Analytic ECP integrals for Hessian and CP-SCF "
 "geometric perturbations."
-msgstr ""
+msgstr "改进了有效芯势 (ECP) 积分，以及用于 Hessian 和耦合微扰自洽场 (CP-SCF) 几何微扰的解析有效芯势 (ECP) 积分。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:229
 msgid ""
@@ -982,10 +997,12 @@ msgid ""
 "basis sets, including additional kernels for GIAO, SOC, GAUGE and SS "
 "integrals and their first derivatives."
 msgstr ""
+"全新的 Obara-Saika 积分引擎，提升了 GC 和 SEG 基组的性能，包括用于规范包含原子轨道 (GIAO)、自旋轨道耦合 "
+"(SOC)、GAUGE 和 SS 积分及其一阶导数的额外核函数。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:230
 msgid "New COSX26 implementation for energy, gradient, and SOMF."
-msgstr ""
+msgstr "全新的 COSX26 实现，用于能量、梯度和 SOMF。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:231
 msgid ""
@@ -994,58 +1011,62 @@ msgid ""
 "combination with hierarchical multipole approximation (BUPO) for the long-"
 "range interactions."
 msgstr ""
+"全新的 COS-BUPO/J 线性标度半数值球链方法，通过结合用于长程相互作用的层次多极近似 (BUPO)，实现了哈特里-"
+"福克和密度泛函理论中的库仑相互作用计算。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:232
 msgid "Included connection to NVIDIA cuEST for RIJK."
-msgstr ""
+msgstr "包含了与 NVIDIA cuEST 的连接，用于 RIJK。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:234
 #: ../../source/contents/appendix/detailedchangelog.md:478
 msgid "**Solvation**"
-msgstr ""
+msgstr "**溶剂化**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:235
 msgid "Generation of Sigma profiles in ORCA/openCOSMO-RS calculations."
-msgstr ""
+msgstr "在 ORCA/openCOSMO-RS 计算中生成 Sigma 分布图。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:236
 msgid ""
 "Calculation of sigma moments (up to 6th order) and HB acceptor/donor moments"
 " (up to 4th order)."
-msgstr ""
+msgstr "计算 sigma 矩 (最高 6 阶) 和氢键受体/供体矩 (最高 4 阶)。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:237
 msgid ""
 "Maximum number of atoms per ring increased from 12 to 24 for ORCA/openCOSMO-"
 "RS calculations."
-msgstr ""
+msgstr "ORCA/openCOSMO-RS 计算中每个环的最大原子数从 12 增加到 24。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:239
 msgid "**SURFF**"
-msgstr ""
+msgstr "**SURFF**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:240
 msgid "Implementation of Simple, Universal and Robust Force Field."
-msgstr ""
+msgstr "实现了简单、通用且稳健的力场 (Simple, Universal and Robust Force Field)。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:241
 msgid ""
 "Fully integrated with GOAT, DOCKER, SOLVATOR, MD and QM/SURFF for energy and"
 " gradient calculations."
-msgstr ""
+msgstr "与 GOAT、DOCKER、SOLVATOR、分子动力学 (MD) 和 QM/SURFF 完全集成，用于能量和梯度计算。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:243
 #: ../../source/contents/appendix/detailedchangelog.md:342
 #: ../../source/contents/appendix/detailedchangelog.md:370
 #: ../../source/contents/appendix/detailedchangelog.md:484
 msgid "**Miscellaneous**"
-msgstr ""
+msgstr "**杂项**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:244
 msgid ""
 "RITrafo modes for CP-SCF, TD-DFT, GIAO RHS and other parts, speeding up "
 "calculations for medium size molecules."
 msgstr ""
+"用于耦合微扰自洽场 (CP-SCF)、含时密度泛函理论 (TD-DFT)、规范包含原子轨道 (GIAO) 右端项 (RHS) 及其他部分的 "
+"RITrafo 模式，加速了中等尺寸分子的计算。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:247
 msgid "Improvements"
@@ -1053,52 +1074,52 @@ msgstr "改进"
 
 #: ../../source/contents/appendix/detailedchangelog.md:250
 msgid "Reduced memory footprint."
-msgstr ""
+msgstr "降低了内存占用。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:251
 msgid "NEVPT4(SD): on-the-fly 4-RDM algorithm \"D4Step Efficient\"."
-msgstr ""
+msgstr "NEVPT4(SD)：即时 (on-the-fly) 4-RDM 算法“D4Step Efficient”。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:252
 msgid "Enabled implicit solvation (CPCM) for the CASSCF based methods."
-msgstr ""
+msgstr "为基于完全活性空间自洽场 (CASSCF) 的方法启用了隐式溶剂化 (CPCM)。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:253
 msgid "FIC-CEPA-0/ACPF unrelaxed 1-RDM."
-msgstr ""
+msgstr "FIC-CEPA-0/ACPF 非弛豫 1-RDM。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:254
 msgid "Improved performance of CC GIAO-NMR shielding."
-msgstr ""
+msgstr "改进了耦合簇 (CC) 规范包含原子轨道 (GIAO)-核磁共振 (NMR) 屏蔽的性能。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:255
 msgid "Better parallelization in (T) energy, gradient, properties."
-msgstr ""
+msgstr "在 (T) 能量、梯度和性质计算中实现了更好的并行化。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:256
 msgid "Improved solver convergence and added a new GMRES solver."
-msgstr ""
+msgstr "改进了求解器收敛性，并添加了新的 GMRES 求解器。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:258
 #: ../../source/contents/appendix/detailedchangelog.md:384
 msgid "**AVAS**"
-msgstr ""
+msgstr "**AVAS**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:259
 msgid ""
 "`NEl` and `NOrb` are now written to the GBW file, which improves restart "
 "capabilities of MR calculations."
-msgstr ""
+msgstr "`NEl` 和 `NOrb` 现在被写入 GBW 文件，这改善了多参考 (MR) 计算的重启能力。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:262
 msgid "Raised maximum angular momentum limit for AutoAux to 10."
-msgstr ""
+msgstr "将 AutoAux 的最大角动量限制提高到 10。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:265
 msgid ""
 "Improved performance of transition moment calculations, including those in "
 "the QDPT driver."
-msgstr ""
+msgstr "改进了跃迁矩计算的性能，包括准简并微扰理论 (QDPT) 驱动程序中的计算。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:266
 msgid ""
@@ -1106,44 +1127,45 @@ msgid ""
 "next CI cycle when the solution is good enough (keyword: "
 "`RIter/Restart_GTol`)."
 msgstr ""
+"更改了默认的 CI 初猜：当解足够好时，前一个 CI 向量被重用作为下一个 CI 循环的初猜（关键字：`RIter/Restart_GTol`）。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:267
 msgid ""
 "SA-CASSCF with NRoots = NCSF now runs through configuration-averaged "
 "Hartree-Fock (CAHF)."
-msgstr ""
+msgstr "当 NRoots = NCSF 时，态平均完全活性空间自洽场 (SA-CASSCF) 现在通过组态平均哈特里-福克 (CAHF) 运行。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:268
 msgid ""
 "RIJK CONV with two different auxiliary basis sets, e.g., `!RIJK CONV "
 "def2-TZVP/C /JK`."
-msgstr ""
+msgstr "使用两个不同辅助基组的 RIJK CONV，例如 `!RIJK CONV def2-TZVP/C /JK`。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:269
 #, python-format
 msgid ""
 "Extended orbital gradient printing for each state with `%casscf "
 "printGState`."
-msgstr ""
+msgstr "通过 `%casscf printGState` 扩展了每个态的轨道梯度打印。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:270
 msgid "Nel and Norb always overrule what has been provided in GBW file."
-msgstr ""
+msgstr "Nel 和 Norb 总是覆盖 GBW 文件中提供的内容。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:271
 msgid ""
 "If Nel and Norb were not specified, those parameters are read from GBW file."
-msgstr ""
+msgstr "如果未指定 Nel 和 Norb，则从 GBW 文件中读取这些参数。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:272
 msgid ""
 "Added conventional-integral mode `Conv` for TRAH-CASSCF (integral "
 "transformation and Fock matrices)."
-msgstr ""
+msgstr "为 TRAH-CASSCF 添加了常规积分模式 `Conv` (积分变换和 Fock 矩阵)。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:273
 msgid "Removed storage bottlenecks in DLPNO-NEVPT2 for larger systems."
-msgstr ""
+msgstr "消除了 DLPNO-NEVPT2 中针对大型系统的存储瓶颈。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:276
 msgid ""
@@ -1151,10 +1173,12 @@ msgid ""
 "parameters for the CIS(D) correction are now also used for the ground state "
 "MP2 correction."
 msgstr ""
+"对于自旋相反分量标度 (SCS) 双杂化密度泛函 (DHDF)（例如 SCS-wB2GP-PLYP、SOS-PBE-QIDH），用于单激发组态相互作用 "
+"(CIS(D)) 校正的间接 SCS 参数现在也用于基态二阶 Møller-Plesset 微扰理论 (MP2) 校正。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:277
 msgid "Allowed overriding NLb/NLC for LibXC functionals via the input."
-msgstr ""
+msgstr "允许通过输入覆盖 LibXC 泛函的 NLb/NLC。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:280
 msgid ""
@@ -1162,13 +1186,15 @@ msgid ""
 "`BSSE` settings. Ghost atoms contribute to the cavity construction with "
 "`BSSE TRUE`, while fragment-specific cavities are used with `BSSE FALSE`."
 msgstr ""
+"CPCM 空腔处理：改进了 `CPCM` 溶剂化与 `BSSE` 设置之间的一致性。当 `BSSE TRUE` 时，幽灵原子参与空腔构建；而当 "
+"`BSSE FALSE` 时，使用特定于片段的空腔。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:281
 msgid ""
 "Fragment basis and orbital correspondence: Improved handling of differences "
 "in basis-function ordering between fragments and the adduct, particularly "
 "for calculations with `BSSE FALSE`."
-msgstr ""
+msgstr "片段基组与轨道对应关系：改进了片段与加合物之间基函数排序差异的处理，特别是在 `BSSE FALSE` 计算中。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:282
 msgid ""
@@ -1176,542 +1202,547 @@ msgid ""
 "settings and additional consistency checks for energy decomposition, orbital"
 " contributions, dispersion, and fragment references."
 msgstr ""
+"扩展的输出和诊断：增加了关于化学价自然轨道 (EDA-NOCV) 设置的更详细报告，以及针对能量分解、轨道贡献、色散和片段参考的额外一致性检查。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:284
 msgid "**F12**"
-msgstr ""
+msgstr "**显式相关方法 (F12)**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:285
 msgid ""
 "Enabled maximum number of iterations in the F12 via `%method "
 "F12CABSSingles_MaxIter`."
-msgstr ""
+msgstr "通过 `%method F12CABSSingles_MaxIter` 启用了 F12 中的最大迭代次数。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:287
 msgid "**Fragmentator**"
-msgstr ""
+msgstr "**Fragmentator**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:288
 msgid "`FragProc Aminoacids` now detects SEM."
-msgstr ""
+msgstr "`FragProc Aminoacids` 现在可以检测 SEM。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:291
 msgid ""
 "Extended support for PDB file written in hybrid-36 and wrap-around formats. "
 "Multiscale calculations are able to write PDB in the same formats."
-msgstr ""
+msgstr "扩展了对以 hybrid-36 和 wrap-around 格式编写的 PDB 文件的支持。多尺度计算能够以相同的格式写入 PDB。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:294
 msgid "Updated thresholds set from block input to mirror the simple keywords."
-msgstr ""
+msgstr "更新了从块输入设置的阈值，以镜像简单关键字。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:295
 msgid "ActiveAtoms are no longer limited to MM, QM/MM."
-msgstr ""
+msgstr "ActiveAtoms 不再局限于分子力学 (MM) 和量子力学/分子力学 (QM/MM)。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:297
 msgid "**Localization**"
-msgstr ""
+msgstr "**定域化**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:298
 msgid "Consistent sorting of intrinsic atomic orbitals (IAO)."
-msgstr ""
+msgstr "本征原子轨道 (IAO) 的一致排序。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:299
 msgid ""
 "For IAOs switch automatically to ECP minimal basis if orbital basis has ECP."
-msgstr ""
+msgstr "对于 IAO，如果轨道基组具有有效芯势 (ECP)，则自动切换到 ECP 最小基组。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:302
 msgid ""
 "Faster checking for overlapping atoms during MD, particularly in large "
 "systems, including periodicity."
-msgstr ""
+msgstr "在分子动力学 (MD) 期间更快地检查重叠原子，特别是在大型系统中，包括周期性。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:305
 msgid ""
 "UHF IP/EA EOM + DLPNO: improvement on Davidson solver in canonical and "
 "DLPNO."
 msgstr ""
+"非限制性哈特里-福克 (UHF) 电离能/电子亲和能 (IP/EA) 运动方程 (EOM) + 基于域的局域对自然轨道 (DLPNO)：改进了正则和 "
+"DLPNO 中的 Davidson 求解器。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:307
 msgid "**PAL**"
-msgstr ""
+msgstr "**并行计算 (PAL)**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:308
 msgid "Generalized the `PALn` and `PALn(kxj)` keywords."
-msgstr ""
+msgstr "推广了 `PALn` 和 `PALn(kxj)` 关键字。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:310
 msgid "**Plot**"
-msgstr ""
+msgstr "**绘图 (Plot)**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:311
 msgid "Option to change box boundaries in interactive menu."
-msgstr ""
+msgstr "在交互式菜单中更改盒子边界的选项。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:314
 msgid ""
 "g-ROHF improvements including excited states, response and gradients "
 "(including ROKS gradient)."
-msgstr ""
+msgstr "g-ROHF 的改进，包括激发态、响应和梯度（包括 ROKS 梯度）。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:315
 msgid ""
 "Improved numerical stability on SCF and CASSCF Linear Response Properties."
-msgstr ""
+msgstr "提高了 SCF 和 CASSCF 线性响应性质的数值稳定性。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:316
 msgid "CASSCF Linear Response Properties:"
-msgstr ""
+msgstr "CASSCF 线性响应性质："
 
 #: ../../source/contents/appendix/detailedchangelog.md:317
 msgid ""
 "User choice to store property gradient and response solution vectors on disk"
 " or in memory (default is in memory)."
-msgstr ""
+msgstr "用户可选择将性质梯度和响应解向量存储在磁盘或内存中（默认为内存）。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:318
 msgid "Output response parameter and perturbation information."
-msgstr ""
+msgstr "输出响应参数和微扰信息。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:319
 msgid "General performance improvements."
-msgstr ""
+msgstr "常规性能改进。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:320
 msgid ""
 "Added a check that the number of Kramers pairs makes sense for the requested"
 " property."
-msgstr ""
+msgstr "增加了一项检查，确保 Kramers 对的数量对于所请求的性质是有意义的。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:321
 msgid ""
 "Unified treatment of non-relativistic and relativistic transition and state "
 "densities across supported multireference methods."
-msgstr ""
+msgstr "在支持的多参考方法中统一处理非相对论和相对论跃迁及态密度。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:322
 msgid ""
 "Improved analysis and visualization of spin-orbit-coupled electronic states."
-msgstr ""
+msgstr "改进了自旋-轨道耦合电子态的分析和可视化。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:325
 msgid "Improved performance of property file I/O."
-msgstr ""
+msgstr "提高了性质文件 I/O 的性能。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:328
 msgid "Faster RI-RPA energy calculations."
-msgstr ""
+msgstr "更快的 RI-RPA 能量计算。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:331
 msgid ""
 "Updated the SCF thresholds set from block input to mirror the simple "
 "keywords."
-msgstr ""
+msgstr "更新了从块输入设置的 SCF 阈值，以镜像简单关键字。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:333
 #: ../../source/contents/appendix/detailedchangelog.md:481
 msgid "**VPT2**"
-msgstr ""
+msgstr "**VPT2**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:334
 msgid ""
 "Introduction of user-defined thresholds for de-perturbation of Fermi "
 "resonance denominators and minimum frequency cutoff."
-msgstr ""
+msgstr "引入了用于费米共振分母去微扰和最小频率截断的用户定义阈值。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:336
 msgid "**Wall Potentials**"
-msgstr ""
+msgstr "**壁势**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:337
 msgid "Reflective wall potentials."
-msgstr ""
+msgstr "反射壁势。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:339
 msgid "**xTB**"
-msgstr ""
+msgstr "**xTB**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:340
 msgid ""
 "New `!g-xTB` simple input keyword to access the g-xTB method through the xtb"
 " interface."
-msgstr ""
+msgstr "新的 `!g-xTB` 简单输入关键字，用于通过 xtb 接口访问 g-xTB 方法。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:343
 msgid "New default configuration-based CI solver for CASSCF, RASCI and ICE."
-msgstr ""
+msgstr "针对 CASSCF、RASCI 和 ICE 的新的基于配置的默认 CI 求解器。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:346
 msgid "Changes to Defaults"
-msgstr ""
+msgstr "默认设置的更改"
 
 #: ../../source/contents/appendix/detailedchangelog.md:349
 msgid ""
 "The previous CI vector is now reused as guess for the next CI cycle when the"
 " solution is good enough (keyword: `RIter/Restart_GTol`)."
-msgstr ""
+msgstr "当解足够好时，之前的 CI 向量现在被重用作为下一个 CI 循环的初猜（关键字：`RIter/Restart_GTol`）。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:355
 msgid "Modified the default convergence thresholds."
-msgstr ""
+msgstr "修改了默认收敛阈值。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:356
 msgid "The initial step now defaults to the `LENGTH` option."
-msgstr ""
+msgstr "初始步长现在默认为 `LENGTH` 选项。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:358
 #: ../../source/contents/appendix/detailedchangelog.md:451
 msgid "**Numerical Frequencies**"
-msgstr ""
+msgstr "**数值频率**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:359
 msgid ""
 "NumHessTransInvar is now switched off for charged molecules (unless "
 "explicitly requested)."
-msgstr ""
+msgstr "NumHessTransInvar 现在对带电分子默认关闭（除非明确要求）。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:362
 msgid "g-tensor default changed to center of spin density."
-msgstr ""
+msgstr "g-张量默认值更改为自旋密度的几何中心。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:363
 msgid ""
 "Raman spectra: XC grid point and grid weight derivatives are now used by "
 "default for the polarizability gradient."
-msgstr ""
+msgstr "拉曼光谱：极化率梯度现在默认使用 XC 网格点和网格权重导数。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:364
 msgid ""
 "SCF Linear Response: SOC0 approach is now used by default for the second-"
 "order A-tensor contribution."
-msgstr ""
+msgstr "SCF 线性响应：SOC0 方法现在默认用于二阶 A-张量贡献。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:365
 msgid ""
 "CASSCF Linear Response: Davidson is now the default linear equation solver."
-msgstr ""
+msgstr "CASSCF 线性响应：Davidson 现在是默认的线性方程求解器。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:368
 msgid ""
 "Default SOMF changed to \"same approximation as in SCF\" (e.g., RIJK-SOMF, "
 "RIJCOSX-SOMF)."
-msgstr ""
+msgstr "默认 SOMF 更改为“与 SCF 中相同的近似”（例如 RIJK-SOMF，RIJCOSX-SOMF）。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:371
 msgid ""
 "Configuration-based CI solver is now the default for CASSCF, RASCI and ICE."
-msgstr ""
+msgstr "基于配置的 CI 求解器现在是 CASSCF、RASCI 和 ICE 的默认设置。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:374
 msgid "Bug Fixes"
-msgstr ""
+msgstr "错误修复"
 
 #: ../../source/contents/appendix/detailedchangelog.md:376
 msgid "**ANISO**"
-msgstr ""
+msgstr "**ANISO**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:377
 msgid ""
 "**Breaking:** Changed input keyword `Plot` to `DoPlot` in accord with other "
 "modules."
-msgstr ""
+msgstr "**重大变更：** 为了与其他模块保持一致，将输入关键字 `Plot` 更改为 `DoPlot`。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:380
 msgid ""
 "Fixed AUTOCI crash due to divide by zero occurrence during the batching."
-msgstr ""
+msgstr "修复了 AUTOCI 在批处理过程中因除以零而导致的崩溃。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:381
 msgid "Fixed AUTOCI crashes due to buffer overflow for larger active spaces."
-msgstr ""
+msgstr "修复了 AUTOCI 因更大的活性空间导致的缓冲区溢出而崩溃的问题。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:382
 msgid "Fixed renaming and JSON parsing of 2RDMs."
-msgstr ""
+msgstr "修复了 2RDM 的重命名和 JSON 解析问题。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:385
 msgid "Fixed multi-system (multi-fragment) AVAS."
-msgstr ""
+msgstr "修复了多系统（多片段）AVAS。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:388
 #, python-format
 msgid "Fixed 1e integrals print to follow the `%output` request."
-msgstr ""
+msgstr "修复了单电子积分打印以遵循 `%output` 请求。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:391
 msgid "Fixed NRoots>NGuessMat case."
-msgstr ""
+msgstr "修复了 NRoots>NGuessMat 的情况。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:392
 msgid "Fixed swapped X and Y SOCME values at large print levels."
-msgstr ""
+msgstr "修复了在高打印级别下 X 和 Y SOCME 值互换的问题。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:394
 msgid "**D4 Correction**"
-msgstr ""
+msgstr "**D4 校正**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:395
 msgid "Fixed D4 with point charges."
-msgstr ""
+msgstr "修复了带点电荷的 D4 计算。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:398
 msgid "Fixed manually set target saddle point order for GMF."
-msgstr ""
+msgstr "修复了 GMF 手动设置的目标鞍点阶数。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:399
 msgid "Fixed core-ionized states."
-msgstr ""
+msgstr "修复了核电离态。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:400
 msgid "Fixed evaluation of double excitations in an RHF/RKS framework."
-msgstr ""
+msgstr "修复了 RHF/RKS 框架中双激发的评估。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:403
 msgid ""
 "Fixed P86 correlation GGA functional to use the correct underlying LDA "
 "correlation functional (PZ81)."
-msgstr ""
+msgstr "修复了 P86 相关 GGA 泛函，使其使用正确的底层 LDA 相关泛函 (PZ81)。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:404
 msgid ""
 "Fixed crash of B97-3c GIAO calculations with error \"Exchange functional "
 "cannot be used with XCFun\"."
-msgstr ""
+msgstr "修复了 B97-3c GIAO 计算崩溃，错误为“交换泛函不能与 XCFun 一起使用”。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:405
 msgid ""
 "Fixed error in multi-batch Hessian caused by special functionals like r2SCAN"
 " and large grids producing wrong frequencies."
-msgstr ""
+msgstr "修复了由 r2SCAN 等特殊泛函和大网格导致多批次 Hessian 产生错误频率的问题。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:406
 msgid "Fixed current density in GIAO response with meta-GGA functionals."
-msgstr ""
+msgstr "修复了 meta-GGA 泛函在 GIAO 响应中的电流密度。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:407
 msgid "Fixed RIJK gradients for range-separated functionals."
-msgstr ""
+msgstr "修复了范围分离泛函的 RIJK 梯度。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:409
 msgid "**DMRG**"
-msgstr ""
+msgstr "**DMRG**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:410
 msgid ""
 "Fixed undefined pointer logic in BLOCK code that led to erratic crashes / "
 "run-time behavior."
-msgstr ""
+msgstr "修复了 BLOCK 代码中导致不稳定崩溃/运行时行为的未定义指针逻辑。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:413
 msgid ""
 "Fixed reading of fragment MP2 density files for double hybrids in open-shell"
 " EDA calculations."
-msgstr ""
+msgstr "修复了开壳层 EDA 计算中双杂化泛函读取片段 MP2 密度文件的问题。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:415
 msgid "**ELPROP**"
-msgstr ""
+msgstr "**ELPROP**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:416
 msgid "Fixed a crash when `BaseName` was too long."
-msgstr ""
+msgstr "修复了 `BaseName` 过长导致的崩溃。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:417
 msgid "Fixed crash for atomic electric properties with PGC."
-msgstr ""
+msgstr "修复了 PGC 原子电性质的崩溃。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:420
 msgid ""
 "The calculation now aborts early if the B88 third functional derivative is "
 "requested without LIBXC."
-msgstr ""
+msgstr "如果请求 B88 三阶泛函导数而没有 LIBXC，计算现在会提前中止。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:423
 msgid ""
 "Fixed `.engrad` file to be consistent with the final gradient printed in the"
 " output."
-msgstr ""
+msgstr "修复了 `.engrad` 文件，使其与输出中打印的最终梯度一致。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:426
 msgid "Fixed restarts from `.carthess` files in `!OPT` and `!COPT`."
-msgstr ""
+msgstr "修复了在 `!OPT` 和 `!COPT` 中从 `.carthess` 文件重启的问题。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:427
 #, python-format
 msgid "Added validation of atom indices in `%geom constraints`."
-msgstr ""
+msgstr "增加了在 `%geom constraints` 中对原子索引的验证。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:428
 msgid "Fixed triplet-triplet CI optimization using TDDFT."
-msgstr ""
+msgstr "修复了使用 TDDFT 进行三重态-三重态 CI 优化的相关问题。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:430
 msgid "**LeanSCF**"
-msgstr ""
+msgstr "**LeanSCF**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:431
 msgid ""
 "Fixed final COSX ROHF energy calculation with user-defined CSFs (`ROHF_CASE "
 "User_CSF`) and larger (final) grids."
-msgstr ""
+msgstr "修复了使用用户自定义 CSF (`ROHF_CASE User_CSF`) 和更大（最终）网格时的最终 COSX ROHF 能量计算问题。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:434
 msgid ""
 "Fixed a bug in well-tempered metadynamics which caused hill sizes to be "
 "tiny."
-msgstr ""
+msgstr "修复了良温元动力学（well-tempered metadynamics）中导致山丘（hill）尺寸过小的一个错误。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:437
 msgid ""
 "Fixed RHF STEOM (and DLPNO) singlet NTOs being overwritten by triplet NTOs "
 "(DoSTEOMNatTransOrb and DoTriplet are true)."
 msgstr ""
+"修复了 RHF STEOM（及 DLPNO）单重态 NTO 被三重态 NTO 覆盖的问题（当 DoSTEOMNatTransOrb 和 "
+"DoTriplet 均为 true 时）。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:438
 msgid "Fixed amplitude ordering in UHF CVS-IP + STEOM."
-msgstr ""
+msgstr "修复了 UHF CVS-IP + STEOM 中的振幅排序问题。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:439
 msgid "Fixed crash for NTO in STEOM + DoSimpleDens."
-msgstr ""
+msgstr "修复了 STEOM + DoSimpleDens 中 NTO 的崩溃问题。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:440
 msgid "Fixed NTO in ADC(2) by removing forced symmetrization."
-msgstr ""
+msgstr "通过移除强制对称化，修复了 ADC(2) 中的 NTO 问题。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:443
 msgid "Fixed the analytical gradient of `anglesUB`."
-msgstr ""
+msgstr "修复了 `anglesUB` 的解析梯度。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:445
 msgid "**NEB**"
-msgstr ""
+msgstr "**NEB**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:446
 msgid ""
 "Fixed missing `CI_converged` and `TS_converged` files for QM/Active regions "
 "when using XYZ files."
-msgstr ""
+msgstr "修复了使用 XYZ 文件时 QM/活性区域缺失 `CI_converged` 和 `TS_converged` 文件的问题。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:447
 msgid "Fixed restarts from `.gbw` files."
-msgstr ""
+msgstr "修复了从 `.gbw` 文件重启的问题。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:448
 msgid ""
 "Fixed `NEB_Restart_GBW` when the `.gbw` files were not generated by a "
 "previous NEB run."
-msgstr ""
+msgstr "修复了当 `.gbw` 文件并非由之前的 NEB 运行生成时的 `NEB_Restart_GBW` 问题。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:449
 msgid "Fixed quaternion rotation with S-IDPP initial path search."
-msgstr ""
+msgstr "修复了 S-IDPP 初始路径搜索中的四元数旋转问题。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:452
 msgid "Fixed numerical frequencies for SC-NEVPT2."
-msgstr ""
+msgstr "修复了 SC-NEVPT2 的数值频率计算。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:453
 msgid "Fixed numerical frequencies for Reduced TGeneralCI objects."
-msgstr ""
+msgstr "修复了简化版 TGeneralCI 对象的数值频率计算。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:455
 msgid "**Parallelization**"
-msgstr ""
+msgstr "**并行化**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:456
 msgid "Fixed parallel FMM analytical gradient."
-msgstr ""
+msgstr "修复了并行 FMM 解析梯度。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:457
 msgid "Fixed random crashes in `orca_eda` caused by I/O race condition."
-msgstr ""
+msgstr "修复了由 I/O 竞争条件导致的 `orca_eda` 随机崩溃问题。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:458
 msgid "Fixed crash in MDCI in case of unconverged iterations."
-msgstr ""
+msgstr "修复了 MDCI 在迭代未收敛情况下的崩溃问题。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:460
 msgid "**PNMR**"
-msgstr ""
+msgstr "**PNMR**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:461
 msgid ""
 "Fixed segfault if one of the input tensors is missing from the property "
 "file."
-msgstr ""
+msgstr "修复了如果属性文件中缺少其中一个输入张量时产生的段错误（segfault）。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:464
 msgid ""
 "Fixed printing of density container contents when Aorb is only done with "
 "relaxed CC/MP2 density."
-msgstr ""
+msgstr "修复了当 Aorb 仅使用松弛的 CC/MP2 密度完成时，密度容器内容的打印问题。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:465
 msgid ""
 "Fixed crash for `QuadrupoleAtom` and missing output for `PolarAtom` by "
 "activating the global electric property with the atomic one."
-msgstr ""
+msgstr "通过激活全局电学性质与原子性质，修复了 `QuadrupoleAtom` 的崩溃问题以及 `PolarAtom` 输出缺失的问题。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:466
 msgid ""
 "Fixed CASSCF Linear Response A-tensor for case where nuclei were not chosen "
 "in order."
-msgstr ""
+msgstr "修复了在原子核未按顺序选择的情况下 CASSCF 线性响应 A-张量的计算问题。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:467
 msgid ""
 "Fixed calculations when QDPT + linear response to a real perturbation "
 "requested."
-msgstr ""
+msgstr "修复了请求 QDPT + 对真实微扰的线性响应时的计算问题。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:470
 msgid "Fixed storage of TD-DFT triplet states."
-msgstr ""
+msgstr "修复了 TD-DFT 三重态的存储问题。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:471
 msgid "Fixed IRREP stored in `SCF_Energy`."
-msgstr ""
+msgstr "修复了存储在 `SCF_Energy` 中的 IRREP。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:473
 msgid "**QM/MM**"
-msgstr ""
+msgstr "**QM/MM**"
 
 #: ../../source/contents/appendix/detailedchangelog.md:474
 msgid "Fixed missing energies in QM/MM XYZ output files."
-msgstr ""
+msgstr "修复了 QM/MM XYZ 输出文件中缺失能量的问题。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:475
 msgid "Fixed segfault for `PCDTrim` in QM/MM calculations."
-msgstr ""
+msgstr "修复了 QM/MM 计算中 `PCDTrim` 的段错误。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:476
 msgid "Calculation now aborts if parsing of charges fails."
-msgstr ""
+msgstr "如果电荷解析失败，计算现在会中止。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:479
 msgid "Fixed analytic ROHF CPCM gradients."
-msgstr ""
+msgstr "修复了解析 ROHF CPCM 梯度。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:482
 msgid "Fixed de-perturbation scheme in case of Fermi resonances."
-msgstr ""
+msgstr "修复了费米共振情况下的去微扰方案。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:485
 msgid "Fixed erroneous partial matches of simple input keywords."
-msgstr ""
+msgstr "修复了简单输入关键字的错误部分匹配问题。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:486
 msgid "Fixed crash in RI integral loops for l>7 in the aux basis."
-msgstr ""
+msgstr "修复了辅助基组中 l>7 时 RI 积分循环的崩溃问题。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:487
 msgid ""
 "Fixed crash in COSX with cc-basis sets caused by error in memory estimation."
-msgstr ""
+msgstr "修复了 COSX 中因内存估计错误导致的 cc-基组崩溃问题。"
 
 #: ../../source/contents/appendix/detailedchangelog.md:488
 msgid "Fixed crash in DLPNO_Openshell caused by missing `StorageType Shared`."
-msgstr ""
+msgstr "修复了 DLPNO_Openshell 中因缺少 `StorageType Shared` 导致的崩溃问题。"

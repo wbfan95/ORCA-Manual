@@ -45,6 +45,9 @@ msgid ""
 "restricted multiple active spaces (ORMAS). In the following section, the "
 "primary focus is on the complete active spaces."
 msgstr ""
+"完全活性空间自洽场（CASSCF）方法是多组态自洽场（SCF）方法的一种特殊形式，可以看作 Hartree-Fock "
+"方法的推广。它是研究静态相关效应的一种非常强大的方法，也是 MR-CI 和 MR-PT 处理的坚实基础。它可应用于基态、激发态或它们的平均。ORCA "
+"中的实现相当通用，还允许使用省略活性—活性旋转的不完全活性空间。此类[不完全模型空间](sec:modelchemistries.casscf.basic.modelspace)的例子包括任意参考组态、限制性活性空间（RAS）和占据受限多重活性空间（ORMAS）。在下面的章节中，重点主要放在完全活性空间上。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:16
 msgid ""
@@ -55,6 +58,9 @@ msgid ""
 "tutorial/) (Forum login required), that covers many practical tips on the "
 "calculation design and usage of the program."
 msgstr ""
+"这一主题相当复杂，最终需要用户具备深入的洞见才能取得成功。因此，除手册内容之外，我们还编写了一份 [CASSCF "
+"教程](https://orcaforum.kofo.mpg.de/filebase/index.php?file/55-casscf-"
+"tutorial/)（需要论坛登录），其中涵盖了关于计算设计和程序使用的许多实用技巧。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:20
 msgid "There are several situations where a  CASSCF treatment is a good idea:"
@@ -70,7 +76,7 @@ msgstr "由多个近简并组态引起、具有显著多参考特征的波函数
 msgid ""
 "Wave functions which require a multideterminantal treatment (for example "
 "multiplets of atoms, ions, transition metal complexes)"
-msgstr ""
+msgstr "需要多行列式处理的波函数（例如原子、离子、过渡金属配合物的多重态）"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:28
 msgid "Situations in which bonds are broken or partially broken."
@@ -103,6 +109,9 @@ msgid ""
 "(CSFs) (b) partially occupied (active) orbitals (c)  virtual (external) "
 "orbitals which are empty in all CSFs."
 msgstr ""
+"在所有这些情形中，单行列式 Hartree-Fock/DFT 方法都会严重失效，而 CASSCF "
+"仍然是不错的选择。在后者中，轨道被划分为三个子空间：(a) 在所有组态态函数（CSF）中均双占据的内层（非活性）轨道；(b) "
+"部分占据的（活性）轨道；(c) 在所有 CSF 中均为空的虚（外层）轨道。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:44
 msgid ""
@@ -115,6 +124,9 @@ msgid ""
 "different multiplicities can be calculated and the CASSCF energy may be "
 "optimized with respect to a user defined average of these states."
 msgstr ""
+"固定数目的电子被分配给内层子空间和活性子空间。如果 $N$ 个电子在 $M$ 个轨道中是“活性”的，就称为 CASSCF($N$,$M$) "
+"波函数。$M$ 个轨道中 $N$ 个电子的所有自旋本征函数都包含在组态相互作用步骤（CAS-CI）中，并且使能量相对 MO 系数和 CI "
+"系数的变化取驻值。可以计算任意数目、任意不同多重度的根，并且 CASSCF 能量可以针对用户定义的这些态的平均进行优化。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:53
 msgid ""
@@ -148,6 +160,13 @@ msgid ""
 "{numref}`sec:spectroscopyproperties.casscfresp` for a few selected "
 "properties."
 msgstr ""
+"ORCA 中提供了许多性质（g 张量、ZFS 分裂、CD、MCD、磁化率、偶极矩、\\...）。大多数 CASSCF 性质（如 EPR "
+"参数）在[准简并微扰理论](sec:spectroscopyproperties.qdpt_magnetic_properties)的框架下计算。此外，一些性质（如"
+" ZFS 分裂）也可以通过微扰理论计算，或从有效哈密顿量中严格提取。有关可用性质和选项的详细描述，请参见 "
+"{numref}`sec:modelchemistries.casscf.properties` 节。上述所有性质都在 CASSCF "
+"模块内计算。例外是[穆斯堡尔参数](sec:spectroscopyproperties.moessbauer)，当（密度容器中的）密度可用时，它们用 "
+"`%EPRNMR` 块中的常规关键字计算。一般而言，`%EPRNMR` 块中的性质是用线性响应理论导出的。后者针对 CASSCF 波函数的推广在 "
+"{numref}`sec:spectroscopyproperties.casscfresp` 节中针对少数选定的性质作了报道。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:72
 msgid ""
@@ -193,7 +212,7 @@ msgstr "此处，波函数在一组组态态函数（CSF）中展开，这些组
 msgid ""
 "To define the actual set of CSFs ($\\Phi_{I}^{S}$), the molecular orbital "
 "space is divided into three user defined subspaces:"
-msgstr ""
+msgstr "为了定义实际的 CSF 集合（$\\Phi_{I}^{S}$），分子轨道空间被划分为三个用户定义的子空间："
 
 #: ../../source/contents/modelchemistries/CASSCF.md:90
 msgid ""
@@ -230,6 +249,13 @@ msgid ""
 "ORMAS](sec:modelchemistries.casscf.basic.modelspace) are viable "
 "alternatives."
 msgstr ""
+"完全模型空间 CAS($N$,$M$) 包含由完全组态相互作用（FCI）产生的所有 CSF，其中 $N$ 个活性电子分布在 $M$ "
+"个活性轨道上，而体系的其余电子则占据双占据的非活性轨道。**活性轨道是拟设的核心，必须由用户谨慎选择。** CSF "
+"的数目随活性电子数和活性轨道数的增加而极快增长（基本上呈阶乘式增长）。视具体体系而定，可行上限大致在 $\\sim$14 "
+"个活性轨道左右，即活性空间中约一百万个 CSF。更大的活性空间可以借助近似 FCI 求解器来处理，例如[迭代组态展开 CI（ICE-"
+"CI）](sec:modelchemistries.iceci)或[密度矩阵重正化群（DMRG）方法](sec:modelchemistries.dmrg)。[^approxfci]"
+" 在某些情况下，[RAS 或 ORMAS "
+"等不完全模型空间](sec:modelchemistries.casscf.basic.modelspace)是可行的替代方案。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:104
 msgid ""
@@ -303,6 +329,8 @@ msgid ""
 "In ORCA, the [final orbitals](sec:modelchemistries.casscf.basic.actorbs) by "
 "default are:"
 msgstr ""
+"对于完全模型空间，波函数和能量在这三个子空间内的幺正变换下保持不变。因此，子空间内的轨道只有在相差一个幺正变换的意义下才有定义，程序需要做出某种正则化选择。在"
+" ORCA 中，默认的[最终轨道](sec:modelchemistries.casscf.basic.actorbs)为："
 
 #: ../../source/contents/modelchemistries/CASSCF.md:143
 msgid "natural orbitals in the active space,"
@@ -369,6 +397,10 @@ msgid ""
 "molecular orbitals. The orbital coefficients are then updated with a unitary"
 " matrix U"
 msgstr ""
+"除 [TRAH-CASSCF](sec:modelchemistries.casscf.basic.trah) 求解器外，{cite}`Helmich-"
+"Paris2022` ORCA "
+"的实现遵循[两步流程](sec:modelchemistries.casscf.basic.2step)：在每个循环（宏迭代）中，先在当前的分子轨道集合下求解"
+" CAS-CI 问题，然后用幺正矩阵 U 更新轨道系数"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:183
 msgid ""
@@ -386,13 +418,15 @@ msgid ""
 "[one-step ansatz](sec:modelchemistries.casscf.basic.trah) updates the "
 "orbital coefficients and CI coefficients simultaneously."
 msgstr ""
+"随后开始新的循环。该过程不断重复，直至达到收敛，即能量不再变化（默认 `ETol 1e-8`）或轨道梯度接近零（默认 `GTol "
+"1e-3`）。与此相反，[一步拟设](sec:modelchemistries.casscf.basic.trah)则同时更新轨道系数和 CI 系数。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:188
 #, python-brace-format
 msgid ""
 "In both cases, the unitary transformation is parameterized using an anti-"
 "symmetric matrix ($X_{pq} =-X_{qp}$)"
-msgstr ""
+msgstr "在这两种情况下，幺正变换都用反对称矩阵参数化（$X_{pq} =-X_{qp}$）"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:190
 msgid "\\mathrm{\\mathbf{U} }=\\exp \\left({\\mathrm{\\mathbf{X} }} \\right),"
@@ -429,7 +463,7 @@ msgid ""
 "The necessary transformed integrals $(tu|vx)$, with $tuv$ active and $x$ "
 "belonging to any subspace, constitute a very small set that is readily held "
 "in central storage even for larger calculations."
-msgstr ""
+msgstr "所需的变换积分 $(tu|vx)$（其中 $tuv$ 为活性轨道，$x$ 属于任意子空间）规模很小，即使对于较大的计算也容易保存在内存中。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:203
 #, python-brace-format
@@ -449,6 +483,12 @@ msgid ""
 "approximation](sec:modelchemistries.casscf.basic.ri) in an AO direct "
 "strategy. For more details, we refer to the original publication."
 msgstr ""
+"另一方面，二阶 CASSCF 方法需要计算 Hessian 矩阵，因而要求积分 $(pq|xy)$ 和 $(px|qy)$（$p,q=$ "
+"内层、活性轨道；$x,y=$ 任意轨道）。这是一组相当庞大的积分，其生成在 CPU 时间和磁盘存储方面都很费力。标准二阶方法（如增广 "
+"Hessian（`NR`））能较好处理的分子尺寸较为有限。虽然 `NR` 在极小值附近非常高效，但当初始轨道偏离太远时鲁棒性较差。[限制步长增广 "
+"Hessian（`TRAH`）](sec:modelchemistries.casscf.basic.trah)弥补了许多缺点，提供了更鲁棒的二阶拟设，还能处理较大的体系。{cite}`Helmich-"
+"Paris2022` 在此，大多数积分在 AO 直接策略下用 [RI "
+"近似](sec:modelchemistries.casscf.basic.ri)处理。更多细节请参阅原始文献。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:211
 msgid "State-averaging"
@@ -552,6 +592,8 @@ msgid ""
 "corresponding to the *irrep* within a given symmetry are printed in the "
 "output of ORCA."
 msgstr ""
+"如果启用了 ORCA 的对称性处理（`! UseSym`），则每个多重度块都必须指定一个不可约表示。在给定对称性下与“irrep”对应的编号会打印在 "
+"ORCA 的输出中。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:283
 msgid ""
@@ -572,6 +614,8 @@ msgid ""
 "orbitals for the third excited state). If several states cross during the "
 "orbital optimization this will ultimately cause convergence problems."
 msgstr ""
+"程序会自动归一化这些权重，使所有权重之和为 1。如果希望收敛到某个激发态，`Weights[0]` 数组可以形如 `0.0,0.0,1.0 "
+"`（这将针对第三个激发态优化轨道）。如果在轨道优化过程中多个态发生交叉，最终将导致收敛问题。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:305
 msgid ""
@@ -580,6 +624,8 @@ msgid ""
 "prints the SA-CASSCF gradient norm. State-specific gradients are summarized "
 "at the end of the calculation with the keyword `PrintGState`."
 msgstr ""
+"顺带指出，态平均流程收敛得到的轨道是针对这组态的一个折中。ORCA 默认只打印 SA-CASSCF 的梯度范数。使用关键字 `PrintGState` "
+"可以在计算结束时汇总各个特定态的梯度。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:317
 msgid "Orbital Optimization (2-step approach)"
@@ -597,6 +643,10 @@ msgid ""
 "repeated until the gradient norm reaches convergence (||g|| < `GTol`)  or "
 "the energy change is minimal ($\\Delta E$ < `ETol`)."
 msgstr ""
+"在下文中，我们讨论两步拟设的可用选项，其中轨道更新和 CI 问题按顺序求解。后者通常从子矩阵猜测开始，其大小由 CI 子块中的关键字 "
+"`NGuessMat` 定义。在此方案中，轨道更新和 CI 求解定义了一个 CASSCF 宏迭代。当轨道梯度足够小（||g|| < "
+"`Restart_GTol`）时，CI 迭代使用来自前一次宏迭代的 CI 向量作为猜测。宏迭代不断重复，直至梯度范数达到收敛（||g|| < "
+"`GTol`）或能量变化极小（$\\Delta E$ < `ETol`）。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:321
 #, python-brace-format
@@ -606,6 +656,8 @@ msgid ""
 "number of convergence problems can already be resolved changing the guess "
 "orbitals."
 msgstr ""
+"在 {numref}`sec:modelchemistries.casscf.basic.trah` "
+"节中描述了一种更强大且开销稍大的一步拟设。我们指出，许多收敛问题可以通过改变初始猜测轨道来解决。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:324
 msgid ""
@@ -630,6 +682,9 @@ msgid ""
 "is used. The actual criteria for switchstep are defined with the keywords "
 "`SwitchConv` and `SwitchIter`."
 msgstr ""
+"不同的收敛器各有优劣。一阶方法开销较低，但相比二阶方法通常需要更多次迭代。当梯度远离收敛时，程序使用由 `OrbStep` "
+"定义的收敛器，而接近收敛时则使用 `SwitchStep`。SwitchStep 的实际判据由关键字 `SwitchConv` 和 "
+"`SwitchIter` 定义。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:363
 #, python-brace-format
@@ -651,6 +706,13 @@ msgid ""
 "`GradScaling` (*vide infra*), other damping techniques described further "
 "below do not apply to the `SuperCI_PT`."
 msgstr ""
+"在选择收敛策略时，程序必须平衡速度与鲁棒性。默认策略以 `SuperCI_PT` 作为 `OrbStep` 和 `SwitchStep` "
+"的收敛器。{cite}`kollmarSXPT2019` 它对于恰好双占据或空置的轨道是鲁棒的。对于占据数接近这些临界值的轨道，还可以用关键字 "
+"`DThresh`（默认=1e-6）进一步消除与之相关的旋转。然而，该方法在轨道优化中相当激进。在某些情况下，例如基组投影或 `PAtom` "
+"初始猜测（内禀基组投影）时，程序可能选取过大的步长。此时，用关键字 `MaxRot`（默认=0.2）限制步长可能会有帮助。下面描述的关键字 "
+"`DThresh` 和 `MaxRot` 是 `SuperCI_PT` 特有的。对许多用户而言，`MaxRot` "
+"不如能级移动直观。因此，本版本也允许使用能级移动。**与其他收敛器不同，不需要能级移动，并且强烈不建议使用。** 除 "
+"`GradScaling`（*vide infra*）之外，下文描述的其他阻尼技术均不适用于 `SuperCI_PT`。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:386
 #, python-brace-format
@@ -667,6 +729,11 @@ msgid ""
 "rotations. Both DIIS schemes avoid linear dependencies in the expansion "
 "space."
 msgstr ""
+"**如果默认设置出现收敛问题，建议尝试 `!TRAH` 选项。** 或者，将 `OrbStep SuperCI` 与 `SwitchStep DIIS`"
+" 组合并配合较大的能级移动（2 Eh），通常能立即奏效。该方案通常需要更多次迭代。此外，与 SuperCI(PT) "
+"不同，`SuperCI`、`DIIS` 和 `KDIIS` 对占据数恰好为 2.0 或 0.0 的活性轨道可能力不从心！`KDIIS` "
+"{cite}`kollmar1996chem,kollmar1997int` 基于微扰理论，是对常规 `DIIS` 流程的一种近似，可避免冗余旋转。两种"
+" DIIS 方案都能避免展开子空间中的线性相关。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:402
 msgid ""
@@ -714,6 +781,9 @@ msgid ""
 "norm is larger than 1.0 and the active rotations have a weight of less than "
 "5%. The feature can be turned off setting the threshold to zero."
 msgstr ""
+"有时活性空间已经过仔细选择，但初始梯度仍然偏差很大。为了保住“好的”活性空间，我们可以抑制除非活性—外层旋转之外的所有旋转，直到梯度范数小到能够安全地继续为止。该阈值可用"
+" `FreezeIE` 关键字设置。一旦非活性—外层方向的梯度分量权重小于 `FreezeIE`，所有约束即被解除。ORCA 默认在总梯度范数大于 "
+"1.0 且活性旋转的权重小于 5% 时冻结活性旋转。将阈值设为零即可关闭该功能。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:449
 msgid ""
@@ -724,6 +794,9 @@ msgid ""
 "_troublesome_ parts of internal-active rotations. This option applies to all"
 " of the orbital optimization schemes but the `SuperCI_PT`."
 msgstr ""
+"类似地，几乎双占据的轨道与非活性轨道之间的旋转可以用阈值 `FreezeActive` 加以阻尼。只要这类旋转的全部权重小于 "
+"`FreezeActive`，就会受到阻尼。与 `ShiftDn` 不同，它只阻尼内层—活性旋转中“麻烦的”部分。该选项适用于除 "
+"`SuperCI_PT` 之外的所有轨道优化方案。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:463
 msgid ""
@@ -747,7 +820,7 @@ msgid ""
 "By default rotations with frozen core (or deleted virtuals) are not omitted."
 " If the option FreezeGrad is active, the ratio with respect to the total "
 "gradient is printed."
-msgstr ""
+msgstr "默认情况下，涉及冻结芯（或删除的虚轨道）的旋转不会被省略。如果 FreezeGrad 选项处于激活状态，则会打印它们相对于总梯度的比例。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:496
 msgid ""
@@ -762,8 +835,8 @@ msgid ""
 " is large and unpredictable. It is a wildcard that can get you closer to "
 "convergence or immediate divergence of the CASSCF procedure."
 msgstr ""
-"基于 DIIS 的算法有时收敛缓慢，或在接近尾声时“拖尾”。这通常正是增广 Hessian 方法（`NR`）和更便宜的准 "
-"Newton（`SOSCF`）表现更好的区域。请记住，Newton-Raphson 方法是为在**凸面**上优化而设计的（Hessian "
+"基于 DIIS 的算法有时收敛缓慢，或在接近尾声时“拖尾”。这通常正是增广 Hessian 方法（`NR`）和计算开销更低的准 "
+"Newton（`SOSCF`）方法表现更好的区域。请记住，Newton-Raphson 方法是为在**凸面**上优化而设计的（Hessian "
 "为半正定）。如果 NR 启动过早，这一条件很可能得不到满足。此时程序会报出 Hessian "
 "的负本征值或对角元方面的问题，如下面的代码片段所示。下一个优化步长会很大且不可预测。这一步充满变数，既可能使你更接近收敛，也可能立即使 CASSCF "
 "流程发散。"
@@ -788,6 +861,9 @@ msgid ""
 "some trial and error, since the curvature of the surface is *a priori* not "
 "known."
 msgstr ""
+"有许多精细的 NR "
+"设置会影响非凸能量面上的收敛行为。出于完整性考虑我们在此列出这些关键字，但不建议更改默认设置。如果由于负本征值而无法实现整体收敛，建议推迟 NR "
+"切换（`switchconv, switchiter`）。这需要一些反复尝试，因为表面的曲率无法 *a priori* 得知。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:586
 msgid ""
@@ -810,7 +886,7 @@ msgid ""
 "your output, read the warning and see how the gradient and energy evolves. "
 "Try `!TRAH`. Increasing `MaxIter` will not help in many cases."
 msgstr ""
-"在摆弄更高级的选项之前，请先用默认设置运行程序。如果遇到收敛问题，请查看输出、阅读警告信息，并观察梯度和能量如何演化。尝试 "
+"在尝试更高级的选项之前，请先用默认设置运行程序。如果遇到收敛问题，请查看输出、阅读警告信息，并观察梯度和能量如何演化。尝试 "
 "`!TRAH`。在很多情况下，增大 `MaxIter` 并不会有所帮助。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:600
@@ -850,6 +926,9 @@ msgid ""
 "large value (1e-2) and will reduce this parameter automatically when "
 "necessary."
 msgstr ""
+"如果活性空间中的轨道变化很小，ORCA 会利用上一个循环的密度矩阵来近似活性 Fock 矩阵，从而省去第二次 Fock "
+"矩阵构建。然而，这一近似也可能是数值不稳定的一个来源。将阈值 `SwitchDens` "
+"设为零可以启用精确构建。程序默认从一个较大的值（1e-2）开始，并会在必要时自动减小该参数。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:633
 msgid "Monitoring the active space"
@@ -882,6 +961,8 @@ msgid ""
 "rotated out of the active space. In this case, ORCA aborts and stores the "
 "last valid set of orbitals. Below is an example error message."
 msgstr ""
+"除重叠最大化之外，**`ActConstraints 1` 还会检查活性空间的组成是否发生了变化**，即某个轨道被旋转出了活性空间。此时 ORCA "
+"会中止运行并存储最后一份有效的轨道集合。下面是一个错误信息示例。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:670
 msgid ""
@@ -900,6 +981,12 @@ msgid ""
 "tutorial](https://orcaforum.kofo.mpg.de/filebase/index.php?file/55-casscf-"
 "tutorial/) elaborates on the subject in more detail."
 msgstr ""
+"在上面的代码片段中，活性空间范围为 37-43。程序报告轨道 37、38 和 43 的性质发生了变化。轨道 43（活性）与前一组活性轨道的重叠仅为 "
+"3%，程序因此中止。计算中出现这种情况有多种原因。如果该错误总是出现在相同的轨道上，值得检查与之发生旋转的配对轨道（可视化）。这可能表明活性空间不平衡，应当扩展。在许多情况下，更改能级移动或降低"
+" switchconv 就足以保护活性空间。在某些情况下，关闭完整性检查（`ActConstraints 0`）并重新旋转轨道会使 CASSCF "
+"更接近收敛。通过更好地设计计算可以避免一些问题。[CASSCF "
+"教程](https://orcaforum.kofo.mpg.de/filebase/index.php?file/55-casscf-"
+"tutorial/)对该主题有更详细的阐述。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:685
 msgid ""
@@ -912,6 +999,10 @@ msgid ""
 "the eclipsed to the staggered conformation. Depending on the actual input "
 "settings (orbstep and number of scan points), this might trigger an abort."
 msgstr ""
+"在诸如参数扫描之类的情形下，`ActConstraints` "
+"会适得其反，应当禁用。换句话说，我们希望允许活性空间组成发生变化。举个例子，考虑乙烯绕其双键的旋转，用 CAS(2,2) "
+"表示。虽然活性空间由成键和反键的 $\\pi$ "
+"轨道组成，但从重叠式构象到交错式构象，它们在原子轨道层面的组成会发生变化。取决于实际的输入设置（orbstep 和扫描点数目），这可能触发中止。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:697
 msgid ""
@@ -953,6 +1044,7 @@ msgid ""
 "Possible input options for the [active-orbital "
 "basis](sec:modelchemistries.casscf.basic.2step.actconstraints) are"
 msgstr ""
+"[活性轨道基组](sec:modelchemistries.casscf.basic.2step.actconstraints)的可能输入选项为"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:745
 msgid "Active Orbitals"
@@ -1031,6 +1123,13 @@ msgid ""
 "ground state example from section "
 "{numref}`sec:modelchemistries.casscf.orbitals` with a CAS(6,6)."
 msgstr ""
+"使用 RI、RI-JK 和 RIJCOSX 近似可以显著加速较大分子的 CASSCF 计算。{cite}`kollmarSXPT2019` CASSCF"
+" 流程中有两个相互独立的积分生成与变换步骤。除了对 HF 和 DFT 方法至关重要的常规 Fock 矩阵构建之外，轨道梯度和 Hessian "
+"的构建中还会出现更多积分。后者用关键字 `TrafoStep RI` 进行近似，此时需要辅助基组（/C 或更精确的 /JK 辅助基组）。注意，/J "
+"类型的辅助基组不足以拟合这些积分。如果没有合适的辅助基组，`AutoAux` 功能可能会派上用场。{cite}`autoaux` "
+"顺带指出，原则上存在三个不同的辅助基组槽位，可以在 `%basis` 块中分别指定（见 "
+"{numref}`sec:essentials.basisset` 节）。作为示例，我们用 CAS(6,6) 重新计算 "
+"{numref}`sec:modelchemistries.casscf.orbitals` 节中的苯基态示例。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:800
 msgid ""
@@ -1044,8 +1143,8 @@ msgid ""
 "computation time."
 msgstr ""
 "该计算的能量为 `-230.590328 Eh`，而先前的结果为 `-230.590271 Eh`。因此，RI 误差仅为 0.06 "
-"mEh，无论如何都可以忽略不计。使用更大的 `/JK` 辅助基组时，误差通常要小得多（本例中为 0.02 mEh）。即使需要更精确的结果，先用 RI "
-"预收敛 CASSCF 也是个好办法。所得轨道对后续不含 RI 的计算来说应是好得多的初始猜测，从而节省计算时间。"
+"mEh，在实际应用中几乎可以忽略不计。使用更大的 `/JK` 辅助基组时，误差通常要小得多（本例中为 0.02 mEh）。即使需要更精确的结果，先用 "
+"RI 预收敛 CASSCF 也是个好办法。所得轨道对后续不含 RI 的计算来说应是好得多的初始猜测，从而节省计算时间。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:809
 msgid ""
@@ -1080,6 +1179,13 @@ msgid ""
 "well the gradient/Hessian integrals. In direct mode an additional auxiliary "
 "basis set can be set for the `AuxC` slot."
 msgstr ""
+"其加速效果和精度与 RHF 和 UHF 计算中观察到的情况类似。在本例中，`RIJCOSX` 带来 1 mEh "
+"的误差。该方法在计算能量差时表现更好，因为它能从误差抵消中获益。RIJCOSX "
+"非常适合收敛大规模体系。注意，对于大型计算，应收紧积分截断阈值和数值网格。详情参见 "
+"{numref}`sec:essentials.ri.rijcosx` 节。数值网格设置过于宽松时，CASSCF 的精度和收敛行为都会变差。RIJK "
+"近似提供了另一种拟设。它通过 `!RIJK` 设置，还可以以常规模式（`Conv`）运行以获得额外加速。使用 `Conv` "
+"时，**必须提供一个足够大的单一辅助基组**，以同时近似 Fock 矩阵以及梯度/Hessian 积分。在直接模式下，可以为 `AuxC` "
+"槽位另设一个辅助基组。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:867
 msgid ""
@@ -1104,6 +1210,10 @@ msgid ""
 "The active orbitals are chosen as natural orbitals. Other orbital choices "
 "are equally valid and can be selected for the individual subspaces."
 msgstr ""
+"计算收敛后，ORCA 会进行最后一次宏迭代，轨道在其中被“最终化”。对于完全活性空间（CAS），这些变换不会改变最终的能量和波函数。注意，近似 CAS-"
+"CI 求解器（如 ICE 方法或 DMRG 拟设）得到的解会受到最终轨道变换的影响，其大小取决于近似波函数的截断水平（如 `TGen`、`TVar` 和"
+" `MaxM`）。默认的最终轨道在内层和外层空间中相对于态平均 Fock "
+"算符是正则的。活性轨道则选为自然轨道。其他轨道选择同样有效，可以为各个子空间单独选择。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:927
 #, python-brace-format
@@ -1116,6 +1226,9 @@ msgid ""
 " subspace are canonical. The re-designed orbital are based on different "
 "concepts."
 msgstr ""
+"SDO 专用于活性轨道空间。{cite}`Lang2019` 选项组（`PMOS, OSZ, DOI, "
+"DoubleShell`）专用于非活性和外层空间，旨在辅助扩展当前的活性空间。所有这四个选项都会重新设计紧邻活性空间的前 "
+"`NOrb`（活性轨道数）个轨道，而同一子空间中的其余轨道保持正则。重新设计的轨道基于不同的概念。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:935
 msgid ""
@@ -1156,6 +1269,10 @@ msgid ""
 " in the default setting, each active orbital has a corresponding *best* "
 "orbital in the selected subspace neighboring the active space."
 msgstr ""
+"可选地，可以用关键字 `RefMO/DoubleShellMO` 为上述四个选项补充一个参考 MO。`RefMO/DoubleShellMO` "
+"的存在会改变默认行为。对于 `PMOs`、`OSZ` 和 `DOI`，给定子空间的所有轨道都被用来最大化相对参考 "
+"MO（必须是活性轨道）的单一目标函数。这与默认设置不同：默认设置中对每个活性 MO "
+"最大化一个目标函数，并挑出一个“最佳”轨道。换句话说，在默认设置中，每个活性轨道在紧邻活性空间的所选子空间中都有一个对应的“最佳”轨道。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:965
 msgid ""
@@ -1168,6 +1285,11 @@ msgid ""
 "tutorial](https://orcaforum.kofo.mpg.de/filebase/index.php?file/55-casscf-"
 "tutorial/) that supplements the manual."
 msgstr ""
+"上述选项只是辅助工具，在扩展活性空间之前应检查所得的轨道。特别是 `PMOS` "
+"选项，在过渡金属配合物中用于寻找合适的基于配体的轨道时很有用。还有更多专为配位化学设计的选项（`dOrbs, fOrbs, "
+"DoubleShell`）。更详细的描述见补充手册的 [CASSCF "
+"教程](https://orcaforum.kofo.mpg.de/filebase/index.php?file/55-casscf-"
+"tutorial/)。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:973
 #, python-brace-format
@@ -1188,10 +1310,18 @@ msgid ""
 "tutorial](https://orcaforum.kofo.mpg.de/filebase/index.php?file/55-casscf-"
 "tutorial/), where examples are shown."
 msgstr ""
+"如果活性空间仅由一组金属 d 轨道组成，自然轨道可能是这些 d 轨道的混合。若将 `ActOrbs` 设为 "
+"`dOrbs`，活性轨道会被重新混合以得到“纯”d 轨道（配体场轨道）。f 轨道与 `fOrbs` 选项亦然。此外，关键字 `dOrbs` "
+"会自动触发*从头算*配体场分析（AILFT）。{cite}`atanasov_modern_2011,lang_ailft_2020` "
+"该方法已在许多应用中见诸报道。{cite}`atanasov_detailed_2011,suturina_ailft_2015,aravena_periodic_2016,jung_ailft_2017,singh_covalency_2017,chakraborty_electronic_2017,chilkuri_revisiting_2017,chilkuri_aom_2020`"
+" 注意，实际的表示取决于所选的坐标轴框架，因此建议恰当地调整分子的取向。有关 AILFT 方法的更多细节，请参阅 AILFT 一节 "
+"{numref}`sec:modelchemistries.casscf.AbInitioLFT` 、原始论文以及展示了示例的 [CASSCF "
+"教程](https://orcaforum.kofo.mpg.de/filebase/index.php?file/55-casscf-"
+"tutorial/)。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:991
 msgid "CI Solvers (CFGCI, CSFCI, ACCCI, ..., ICE)"
-msgstr ""
+msgstr "CI 求解器（CFGCI、CSFCI、ACCCI、...、ICE）"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:993
 msgid ""
@@ -1201,6 +1331,8 @@ msgid ""
 "memory. As the active space is enlarged,  this tree becomes large, "
 "eventually limiting the applicability of the CASSCF module."
 msgstr ""
+"默认 CI 求解器在 CSF 基组中工作，同时使用轨道组态（CFGs）来组织波函数。波函数在内部表示为 CFG "
+"树数据结构并存储在内存中。随着活性空间的扩大，该树会变得庞大，最终限制了 CASSCF 模块的适用性。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:998
 #, python-brace-format
@@ -1215,6 +1347,12 @@ msgid ""
 "tutorial](https://orcaforum.kofo.mpg.de/filebase/index.php?file/55-casscf-"
 "tutorial/) covers examples with ACCCI and ICE as CI solvers."
 msgstr ""
+"更大的活性空间可以借助 [DMRG](sec:modelchemistries.dmrg) "
+"方法或我们课题组开发的[迭代组态展开（ICE）](sec:modelchemistries.iceci)来处理。{cite}`chilkuri_ice1,chilkuri_ice2`"
+" DMRG 和 ICE 返回近似的完全 CI 结果。活性空间的最大尺寸取决于体系和所需精度。10--40 "
+"个轨道的活性空间用这两种方法应该都可行。[CASSCF "
+"教程](https://orcaforum.kofo.mpg.de/filebase/index.php?file/55-casscf-"
+"tutorial/)给出了以 ACCCI 和 ICE 作为 CI 求解器的示例。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:1017
 #, python-brace-format
@@ -1234,7 +1372,7 @@ msgstr ""
 msgid ""
 "Detailed settings for the conventional CI solvers (CFGCI, CSFCI, ACCCI, ICE)"
 " can be controlled in a sub-block."
-msgstr ""
+msgstr "常规 CI 求解器（CFGCI、CSFCI、ACCCI、ICE）的详细设置可以在一个子块中控制。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:1061
 #, python-brace-format
@@ -1247,6 +1385,10 @@ msgid ""
 "approach, are available in the section {ref}`sec:modelchemistries.dmrg` of "
 "the manual."
 msgstr ""
+"`CIStep` 的 DMRGCI 接口对接 G. K.-L. Chan 课题组开发的 **BLOCK** 程序 "
+"{cite}`chan2002jcp,chan2004jcp,gosh2008jcp,sharma2012jcp`。关于 **BLOCK** "
+"程序及其输入参数的详细描述，以及密度矩阵重正化群（DMRG）方法的一般信息与示例，可参见手册的 "
+"{ref}`sec:modelchemistries.dmrg` 一节。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:1068
 #, python-brace-format
@@ -1261,6 +1403,10 @@ msgid ""
 "refined options can be set in the `dmrg` sub-block of CASSCF --- see section"
 " {numref}`sec:modelchemistries.dmrg` for a complete list of keywords."
 msgstr ""
+"**BLOCK** 中的 DMRG 实现是完全自旋适配的。然而，当前版本的 **BLOCK** 代码不提供自旋密度及相关性质。要启动 DMRG "
+"计算，请在常规 CASSCF 输入中加入关键字 `CIStep DMRGCI`。ORCA 会设置默认参数并为 **BLOCK** "
+"程序生成输入。一般而言，DMRG 对活性空间中的旋转不具有不变性。程序**默认**会运行自动排序流程（`Fiedler`）。更多及更精细的选项可以在 "
+"CASSCF 的 `dmrg` 子块中设置——完整的关键字列表见 {numref}`sec:modelchemistries.dmrg` 一节。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:1093
 #, python-brace-format
@@ -1282,7 +1428,7 @@ msgstr ""
 
 #: ../../source/contents/modelchemistries/CASSCF.md:1105
 msgid "Interface to External CI Solvers (FCIDUMP)"
-msgstr ""
+msgstr "外部 CI 求解器接口（FCIDUMP）"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:1107
 msgid ""
@@ -1290,18 +1436,19 @@ msgid ""
 "input for external programs that solve the secular CI equations.  In this "
 "**dry-run** mode, only the"
 msgstr ""
+"CASSCF 模块也可用于准备哈密顿量参数，作为求解久期 CI 方程的外部程序的输入。在这种 **预演（dry-run）** 模式下，仅计算"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:1108
 msgid "core energy,"
-msgstr ""
+msgstr "芯能量，"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:1109
 msgid "the inactive Fock matrix in the active MO basis, and"
-msgstr ""
+msgstr "活性 MO 基组下的非活性 Fock 矩阵，以及"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:1110
 msgid "the two-electron integrals in the active MO basis"
-msgstr ""
+msgstr "活性 MO 基组下的双电子积分"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:1112
 #, python-brace-format
@@ -1309,35 +1456,36 @@ msgid ""
 "are computed. Those integrals are then stored in a text file "
 "`BaseName.fcidump` in FCIDUMP format{cite}`Knowles1989` along with"
 msgstr ""
+"这些积分随后与以下信息一起以 FCIDUMP 格式{cite}`Knowles1989`存储在文本文件 `BaseName.fcidump` 中："
 
 #: ../../source/contents/modelchemistries/CASSCF.md:1114
 msgid "the number of active electrons (`NEl`),"
-msgstr ""
+msgstr "活性电子数（`NEl`），"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:1115
 msgid "the number of active orbitals (`NOrb`),"
-msgstr ""
+msgstr "活性轨道数（`NOrb`），"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:1116
 msgid "the spin (2 S), and"
-msgstr ""
+msgstr "自旋（2 S），以及"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:1117
 msgid "the irreducible representation (_irrep_) of each active orbital."
-msgstr ""
+msgstr "每个活性轨道的不可约表示（_irrep_）。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:1119
 #, python-format
 msgid ""
 "The **dry-run mode** can be easily enabled by the `DryRun` keyword in the "
 "`%casscf ... end` input block:"
-msgstr ""
+msgstr "通过在 `%casscf ... end` 输入块中使用 `DryRun` 关键字，可以轻松启用 **预演模式**："
 
 #: ../../source/contents/modelchemistries/CASSCF.md:1137
 msgid ""
 "In dry-run mode, the CASSCF energy matches the **core energy** and should "
 "not be considered further."
-msgstr ""
+msgstr "在预演模式下，CASSCF 能量等于 **芯能量**，不应作进一步考虑。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:1141
 #, python-format
@@ -1346,6 +1494,8 @@ msgid ""
 "calculation runs. Just toggle the `DumpActInts` keyword in the `%output ... "
 "end` input block:"
 msgstr ""
+"导出哈密顿量参数对于 CASSCF 能量计算运行也是可行的。只需在 `%output ... end` 输入块中切换 `DumpActInts` "
+"关键字即可："
 
 #: ../../source/contents/modelchemistries/CASSCF.md:1148
 msgid ""
@@ -1354,6 +1504,8 @@ msgid ""
 "`TCutActInts`. By default, all integrals are written to the FCIDUMP-type "
 "file."
 msgstr ""
+"对于两种执行类型（常规 CASSCF 和预演），只要哈密顿量元素小于阈值 `TCutActInts`，就可以将其丢弃。默认情况下，所有积分都会写入 "
+"FCIDUMP 类型的文件中。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:1151
 msgid "Model Spaces: CAS, RAS and ORMAS"
@@ -1370,6 +1522,9 @@ msgid ""
 " CSFs using their configurations (CFGs). The latter refer to the orbital "
 "occupation of the CSFs."
 msgstr ""
+"在 MCSCF 方法中，CI 系数和轨道系数都被优化。完全活性空间（CAS）是一种特定的模型空间，其 CI 包含在 $M$ 个活性轨道中分布 $N$ "
+"个活性电子的所有可能 CSF（即 CAS($N$,$M$)）。这自然是 `%casscf` "
+"模块的默认设置。不过，该模块足够通用，可以使用组态（CFG）来定义任意 CSF。后者指的是 CSF 的轨道占据方式。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:1158
 msgid ""
@@ -1377,6 +1532,7 @@ msgid ""
 " which might be non-negligible. Hence, the energy is sensitive to "
 "canonicalization choices (see `ActOrbs`,`ActConstraints`)."
 msgstr ""
+"轨道优化进行时省略了活性—活性旋转，而这可能是不可忽略的。因此，能量对正则化选择敏感（见 `ActOrbs`、`ActConstraints`）。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:1162
 msgid "Arbitrary References"
@@ -1399,6 +1555,8 @@ msgid ""
 "{numref}`sec:modelchemistries.casscf.orbitals` and restrict the CI space to "
 "the RHF determinant"
 msgstr ""
+"举一个简单的例子，我们取 {numref}`sec:modelchemistries.casscf.orbitals` 节中的苯分子，并将 CI "
+"空间限制为 RHF 行列式"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:1194
 msgid "Restricted Active Space (RAS)"
@@ -1415,6 +1573,10 @@ msgid ""
 "particularly useful to define [core-excited "
 "states](sec:casscf.CoreExitedStates.detailed)."
 msgstr ""
+"在 RAS 模型空间中，活性空间被进一步划分为 RAS1、RAS2 和 RAS3。输入 `RAS(NEl: R1 H/R2/ R3 P)` 需要 6 "
+"个参数：'Nel' 指体系中的电子总数；'R1/R2/R3' 定义 RAS1/RAS2/RAS3 中的轨道数；'H' 定义 RAS1 CFG "
+"中的空穴数，而 'P' 定义 RAS3 中的粒子数。在上述限制下，所有可能的 CFG 都会被构造出来。RAS "
+"对于定义[芯激发态](sec:casscf.CoreExitedStates.detailed)特别有用。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:1213
 msgid "Occupation Restricted Multiple Active Spaces (ORMAS)"
@@ -1433,6 +1595,11 @@ msgid ""
 "on. Note that the  standard CASSCF parameters `NEl`  and `NOrb` are "
 "overwritten with the parameters from the ORMAS input mask."
 msgstr ""
+"ORMAS 模型空间允许更一般的划分，它由多个活性空间组成（最多 25 个）。每个活性空间由轨道数（'m'）和从 'min' 到 'max' "
+"的电子数定义。使用输入掩码 `ORMAS(NEl: m1 min1 max1, m2 min2 max2,...)`，各活性空间的定义方式为：总共 "
+"'NEl' 个电子分布到所有子空间中。第一个子空间 (m1, min1, max1) 由 'm1' 个轨道组成，电子数从 'min1' 到 "
+"'max1'。后续参数依次定义下一个子空间 (m2,min2,max2)，依此类推。注意，标准的 CASSCF 参数 `NEl` 和 `NOrb` 会被"
+" ORMAS 输入掩码中的参数覆盖。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:1237
 msgid "The RASCI and ORMAS Module"
@@ -1463,6 +1630,9 @@ msgid ""
 "with the QDPT driver for the calculation of magnetic properties and the OPA "
 "driver for the calculation of optical spectra."
 msgstr ""
+"重要的是，该模块可以接受单个组态或 CSF 作为参考，也可以接受 RAS 参考以及 ORMAS "
+"参考，详见下文。除了这些灵活的参考空间之外，程序还可以在这些参考的基础上进行各种级别的激发。该模块与用于计算磁性质的 QDPT "
+"驱动器以及用于计算光学光谱的 OPA 驱动器相连接。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:1315
 msgid "**Relevant Papers:**"
@@ -1480,6 +1650,8 @@ msgid ""
 " a CASSCF(2,4) calculation which also includes the "
 "(1s$^{2}$2s$^{1}$2p$^{1}$) and (1s$^{2}$2s$^{0}$2p$^{2}$) configurations."
 msgstr ""
+"多参考体系的一个标准例子是 Be 原子。让我们运行两个计算：一个是标准闭壳层计算 (1s$^{2}$2s$^{2}$) 和一个 CASSCF(2,4) "
+"计算，它还包含 (1s$^{2}$2s$^{1}$2p$^{1}$) 和 (1s$^{2}$2s$^{0}$2p$^{2}$) 组态。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:1343
 msgid ""
@@ -1533,6 +1705,9 @@ msgid ""
 "IN THE DESIRED ORDER**. In many cases this will require re-ordering and "
 "**CAREFUL INSPECTION** of the starting orbitals."
 msgstr ""
+"我们是怎么知道要把 2s 和 2p 轨道放进活性空间的？答案是——我们并不知道！在这个例子中，只是碰上“好运气”，初始猜测给出的轨道顺序恰好使 2s 和"
+" 2p "
+"轨道成为活性轨道。**一般而言，轨道的排序由你负责：必须保证你想要的活性轨道以所需的顺序出现**。在许多情况下，这需要对初始轨道进行重新排序和**仔细检查**。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:1415
 #, python-brace-format
@@ -1565,6 +1740,12 @@ msgid ""
 "[atomic valence space selection (AVAS)](sec:modelchemistries.casscf.avas)  "
 "offers a user-friendly guess alternative."
 msgstr ""
+"活性轨道的初始猜测和选择对任何 CASSCF 计算的成败都至关重要。默认的 `!PModel` "
+"初始猜测常常不能提供好的初始轨道或正确的活性空间。哪些轨道作为活性轨道，取决于体系，需要用户的洞见。理想选择可能随分子和计算设计而变化。例如，对镧系/锕系元素，片段猜测特别成功，能带来快速收敛。包括片段猜测在内的许多典型示例可在"
+" [CASSCF "
+"教程](https://orcaforum.kofo.mpg.de/filebase/index.php?file/55-casscf-"
+"tutorial/)中找到。如果活性空间的本质 *a priori* "
+"已知，[原子价层空间选择（AVAS）](sec:modelchemistries.casscf.avas)则提供了一种对用户友好的猜测替代方案。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:1435
 msgid ""
@@ -1599,6 +1780,9 @@ msgid ""
 "easier using natural orbitals  from a correlated calculation. Let us run a "
 "simple selected RI-MP2 calculation and look  at the natural orbitals."
 msgstr ""
+"由于分子置于 x-y 平面内，所需的轨道必须具有 'pz' 特征。可以看到，占据的 $\\pi$ 轨道是 16、19、20 号，而非占据轨道从 21 和"
+" 22 号开始。然而，第六个高能级的 $\\pi^{\\ast}$ "
+"轨道不容易找到。使用相关计算得到的自然轨道，这项任务要容易得多。让我们运行一个简单的选择型 RI-MP2 计算并查看其自然轨道。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:1610
 msgid "The calculation prints the occupation numbers:"
@@ -1641,6 +1825,9 @@ msgid ""
 "the `Rotate`  keyword described "
 "[elsewhere](sec:essentials.initialguess.changes)."
 msgstr ""
+"这表明这六个轨道正是我们想要设为活性轨道的 $\\pi$/$\\pi^{\\ast}$ "
+"轨道（也可以把它们绘制出来以获得更深入的了解）。如果这些轨道没有处于作为活性轨道（18-23）的正确位置上，可以用[其他章节](sec:essentials.initialguess.changes)中描述的"
+" `Rotate` 关键字来交换轨道。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:1691
 msgid ""
@@ -1671,6 +1858,10 @@ msgid ""
 "choice.{cite}`kollmarSXPT2019` In difficult situations, one should consider "
 "the [TRAH optimizer](sec:modelchemistries.casscf.basic.trah)."
 msgstr ""
+"首先，我们看到程序如何在 CI 向量优化和轨道优化步骤之间循环（即所谓展开的两步流程）。3 次迭代之后，程序切换到 Newton-Raphson "
+"求解器，随后收敛得非常快。由于程序会生成冗长的积分和 Hessian 文件，使用 Newton-Raphson "
+"求解器的轨道优化只限于较小的分子。在大多数情况下，默认收敛器（SuperCI(PT)）是首选。{cite}`kollmarSXPT2019` "
+"在困难情况下，应考虑 [TRAH 优化器](sec:modelchemistries.casscf.basic.trah)。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:1840
 msgid "Guess: Atomic Valence Active Space (AVAS)"
@@ -1773,7 +1964,7 @@ msgstr "σᵒ₂ = 0.977"
 #: ../../source/contents/modelchemistries/CASSCF.md:1944
 #, python-brace-format
 msgid "Initial Minimal AS orbitals of CuCl$_{4}^{-}$ generated by AVAS."
-msgstr ""
+msgstr "由 AVAS 生成的 CuCl$_{4}^{-}$ 的初始最小活性空间轨道。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:1947
 #, python-format
@@ -1791,6 +1982,7 @@ msgid ""
 "selected, the molecule should be oriented manually to accomplish the desired"
 " basis function overlap."
 msgstr ""
+"在这里，还可以使用不同原子（`Center`）上的目标基函数，并且只选择一个壳层中的部分函数（$m_\\text{l}$）。注意，如果没有选中壳层（3p、5d、7f）的所有函数，则应手动调整分子取向，以实现所需的基函数重叠。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:1969
 msgid ""
@@ -1878,7 +2070,7 @@ msgstr "σᵛ₃ = 0.960"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:2120
 msgid "Initial $\\pi$ AS orbitals of tryptophan generated by AVAS."
-msgstr ""
+msgstr "由 AVAS 生成的色氨酸的初始 $\\pi$ 活性空间轨道。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:2123
 msgid ""
@@ -1888,6 +2080,8 @@ msgid ""
 "strongly occupied orbital from the previous CAS(10,9) ($\\sigma^{\\text{o} "
 "}_4$ in {numref}`fig:avas-tryp`) calculation is omitted."
 msgstr ""
+"也可以直接指定活性电子数 `NEl` 和轨道数 `NOrb`。对于这种计算，AVAS 奇异值分解阈值 `Tol` 会被忽略。在下面的计算中，先前的 "
+"CAS(10,9) 计算（{numref}`fig:avas-tryp` 中的 $\\sigma^{\\text{o} }_4$）中的强占据轨道被省略。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:2142
 #, python-brace-format
@@ -1912,6 +2106,8 @@ msgid ""
 "character as illustrated for the *active frontier orbitals* in "
 "{numref}`fig:avas-multi-sys`."
 msgstr ""
+"对这些体系，所有 AVAS 初始 MO 都具有所需的 $\\pi$ 或 $d$ 特征，如 {numref}`fig:avas-multi-sys` "
+"中“活性前线轨道”所示。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:2235
 msgid "AVAS HOMO"
@@ -1925,7 +2121,7 @@ msgstr "AVAS LUMO"
 msgid ""
 "Initial HOMO and LUMO AVAS orbitals of a bridged bithiophene biradical and "
 "FeTPP."
-msgstr ""
+msgstr "桥联联噻吩双自由基和 FeTPP 的初始 HOMO 和 LUMO AVAS 轨道。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:2245
 msgid "Example: Symmetry"
@@ -1946,7 +2142,7 @@ msgid ""
 "computationally cheaper unrelaxed density suffices:"
 msgstr ""
 "让我们看一个简单的例子：C$_{2}$H$_{4}$。我们先生成对称适配的 MP2 "
-"自然轨道。由于我们选择用初始猜测轨道，计算上更便宜的未弛豫密度就足够了："
+"自然轨道。由于我们选择用初始猜测轨道，计算开销更低的未弛豫密度就足够了："
 
 #: ../../source/contents/modelchemistries/CASSCF.md:2276
 #, python-brace-format
@@ -2045,6 +2241,9 @@ msgid ""
 "step. In the following, `TightSCF` is used to tighten the convergence "
 "settings of CASSCF."
 msgstr ""
+"让我们转向化学键的断裂。作为第一个例子，我们研究 H$_{2}$ 分子的解离。对键进行扫描时，计算有两种可能的设置：a) 由内向外扫描，或 b) "
+"由外向内扫描。当然，两种设置给出的结果完全相同，但在实际方面（即收敛性质）有所不同。一般而言，**推荐采用由外向内扫描的方式**。使用默认猜测（PModel）时，起始轨道在较长距离下远比在较短距离下容易识别；在较短距离处，反键轨道可能“不纯”，因而需要一些额外的准备。为确保势能面平滑，在后续所有几何结构步骤中，ORCA"
+" 都会从上一步几何结构读取收敛的 CASSCF 轨道。下文中使用 `TightSCF` 收紧 CASSCF 的收敛设置。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:2612
 #, python-brace-format
@@ -2128,6 +2327,7 @@ msgid ""
 "State averaged CASSCF(2,2) calculations on H$_2$ (two singlets, one triplet;"
 " Def2-SVP basis). The gray curve is the ground state CASSCF(2,2) curve"
 msgstr ""
+"H$_2$ 的态平均 CASSCF(2,2) 计算（两个单重态、一个三重态；Def2-SVP 基组）。灰色曲线为基态 CASSCF(2,2) 曲线"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:2713
 msgid ""
@@ -2161,7 +2361,7 @@ msgstr "输入如下（出于趣味，我们对最低两个单重态和三重态
 msgid ""
 "State averaged CASSCF(2,2) calculations on C$_2$H$_4$ (two singlets, one "
 "triplet; SV(P) basis). The gray curve is the state averaged energy."
-msgstr ""
+msgstr "C$_2$H$_4$ 的态平均 CASSCF(2,2) 计算（两个单重态、一个三重态；SV(P) 基组）。灰色曲线为态平均能量。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:2762
 #, python-brace-format
@@ -2173,6 +2373,8 @@ msgid ""
 "degenerate, again as expected. Calculations with larger basis sets and "
 "inclusion of dynamic correlation would give nice quantitative results."
 msgstr ""
+"从图中可以看出，CASSCF 方法产生了一个很好的基态势能面，在端点处具有正确的周期性和简并性，这代表了平面乙烯分子。在 90$^{\\circ}$ "
+"时，存在一个弱耦合的双自由基，且单重态和三重态变得几乎简并，正如预期那样。使用更大的基组并包含动态相关将给出很好的定量结果。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:2771
 msgid "Example: Excited States"
@@ -2218,6 +2420,11 @@ msgid ""
 "The good results are very fortuitous given the small basis set, the minimal "
 "active space and the complete neglect of dynamical correlation."
 msgstr ""
+"三重态 n $\\to \\pi^{\\ast }$ 激发态与 3.5 eV 的实验激发能完全吻合。{cite}`Robin1974` 类似地，单重态 "
+"n $\\to \\pi^{\\ast }$ 激发态与文献报道的 3.79 eV 和 4.07 eV "
+"相比也重现得很好。{cite}`Robin1974,Kuppermann1987` 只有单重态 $\\pi \\to \\pi^{\\ast }$ "
+"激发态与用 MR-AQCC 计算得到的 9.84 eV 理论估计值相比明显偏离。{cite}`muller_2001` "
+"鉴于基组很小、活性空间极小且完全忽略动态相关，这样好的结果带有很大的偶然性。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:2843
 #, python-brace-format
@@ -2270,6 +2477,8 @@ msgid ""
 " acceptor orbitals of the 2 <sup>1</sup>A<sub>1</sub> state in interactive "
 "mode:"
 msgstr ""
+"对于每个跃迁，可以使用 `orca_plot` 程序生成 NTO 对的图像（详见 {ref}`sec:utilities.plots` "
+"一节），例如以交互模式生成 2 <sup>1</sup>A<sub>1</sub> 态的受体轨道："
 
 #: ../../source/contents/modelchemistries/CASSCF.md:2937
 msgid ""
@@ -2322,6 +2531,12 @@ msgid ""
 " almost entirely of the CSF where the two Fe(III) centers are coupled "
 "antiferromagnetically. Such a CSF is represented as follows:"
 msgstr ""
+"以铁硫二聚体 $[\\text{Fe(III)}_2\\text{SR}_2]^2-$ 分子为例。在该体系中，Fe(III) 中心可以视为主要由 "
+"S=5/2 的局域自旋态组成（由于 Hund 规则，较低的自旋态如 3/2 和 1/2 的贡献很小）。在这类体系（金属原子数不断增多）上使用 "
+"CASSCF 流程的主要障碍是 Hilbert "
+"空间的指数式增长，尽管其物理本质可以有效地视为只发生在很小的一组组态态函数（CSF）之中。因此，为了获得定性正确的自旋态能量，无需对此类分子进行 "
+"Full-CI 计算，而是采用 ICE-CI 求解器的类 CIPSI 流程即可给出化学精度上正确的结果。以 Fe(III) "
+"二聚体为例，可以想象基态单重态几乎完全由两个 Fe(III) 中心反铁磁耦合的 CSF 构成。这样的 CSF 表示如下："
 
 #: ../../source/contents/modelchemistries/CASSCF.md:2977
 #, python-brace-format
@@ -2449,14 +2664,14 @@ msgid ""
 "CASSCF. The present implementation of analytic gradients is only implemented"
 " in the case that the solution is fully  variational (orbitals are optimized"
 " for a single state)."
-msgstr ""
+msgstr "本节中，我们要用 CASSCF 优化甲醛的几何结构。目前的解析梯度实现仅适用于解完全变分的情形（轨道针对单个态进行优化）。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3128
 msgid ""
 "To define the active space, let's first look at the natural orbitals from a "
 "simple correlation calculation like MP2 or a calculation with the MRCI "
 "module. Both are  usually a good choice and easily generated. For example:"
-msgstr ""
+msgstr "为了定义活性空间，让我们先看来自简单相关计算（如 MP2）或 MRCI 模块计算的自然轨道。两者通常都是不错的选择，而且容易生成。例如："
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3151
 msgid ""
@@ -2534,7 +2749,7 @@ msgstr "MO8"
 #: ../../source/contents/modelchemistries/CASSCF.md:3280
 msgid ""
 "Orbitals of the active space for the CASSCF(6,6) calculation of H$_2$CO."
-msgstr ""
+msgstr "H$_2$CO 的 CASSCF(6,6) 计算的活性空间轨道。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3283
 #, python-brace-format
@@ -2552,6 +2767,11 @@ msgid ""
 "bonding pairs in the active space plus perhaps the singly-occupied MOs of "
 "the system you probably have chosen a reasonable active space."
 msgstr ""
+"因此，可以看到我们得到了相当不错的结果：计算已对面内氧孤对以及 C-O $\\sigma$ 和 C-O $\\pi$ "
+"键进行了相关处理。活性空间中，每个强占据的成键轨道都伴随有一个弱占据的反键轨道，其特征是多一个节点。尤其是，若不采用基于自然轨道的这一流程，起相关作用的孤对轨道和"
+" C-O $\\sigma^{\\ast }$ 轨道本会很难找到。我们刚才的做法是盲目的：直到 CASSCF "
+"之后才查看轨道——通常更好的做法是在进入可能代价高昂的 CASSCF "
+"计算*之前*先查看起始轨道。如果活性空间中包含成键/反键轨道对，或许再加上体系的单占据 MO，那么所选的活性空间多半是合理的。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3297
 msgid ""
@@ -2627,6 +2847,8 @@ msgid ""
 "block (m = 0 corresponds to the doublet in this case) and `n` stands for the"
 " relevant state (n = 0,1,2)."
 msgstr ""
+"这会生成文件 `Basename.bm_sn.nat`，其中 `m` 是块的编号（在本例中 m = 0 对应二重态），`n` 代表相关的态（n = "
+"0,1,2）。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3466
 msgid ""
@@ -2654,42 +2876,42 @@ msgstr ""
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3518
 msgid "CASSCF Orbital Correlation Analysis"
-msgstr ""
+msgstr "CASSCF 轨道相关分析"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3520
 msgid ""
 "After the final CASSCF energy calculation, the following quantities of the "
 "active-space CI wavefunction are always printed for all active orbitals:"
-msgstr ""
+msgstr "在最终的 CASSCF 能量计算之后，对于所有活性轨道，总是会打印出活性空间 CI 波函数的以下量："
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3521
 #, python-brace-format
 msgid "the single-orbital entropy{cite}`rissler2006entropy`, and"
-msgstr ""
+msgstr "单轨道熵{cite}`rissler2006entropy`，以及"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3522
 #, python-brace-format
 msgid "the mutual orbital correlation{cite}`evangelista2025mutcorr`."
-msgstr ""
+msgstr "轨道间互相关{cite}`evangelista2025mutcorr`。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3524
 msgid ""
 "Active orbitals with a large entropy are strongly entangled with the rest of"
 " the active space, i.e., their occupation deviates significantly from 0 or "
 "2, and they are therefore highly relevant for describing static correlation."
-msgstr ""
+msgstr "具有大熵的活性轨道与活性空间其余部分高度纠缠，即它们的占据数显著偏离 0 或 2，因此它们对于描述静态相关非常重要。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3526
 msgid ""
 "Pairs of active orbitals with a large mutual correlation are strongly "
 "correlated with each other and should both be included in the active space."
-msgstr ""
+msgstr "具有大互相关性的活性轨道对彼此高度相关，应同时包含在活性空间中。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3528
 msgid ""
 "Both quantities can help to identify the relevant orbitals for active-space "
 "calculations:"
-msgstr ""
+msgstr "这两个量都有助于识别活性空间计算的相关轨道："
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3529
 msgid ""
@@ -2697,12 +2919,14 @@ msgid ""
 " the [ICE-CI](sec:modelchemistries.iceci) or "
 "[DMRG](sec:modelchemistries.dmrg) method."
 msgstr ""
+"从大活性空间中的近似组态相互作用（CI）计算开始，例如使用 [ICE-CI](sec:modelchemistries.iceci) 或 "
+"[DMRG](sec:modelchemistries.dmrg) 方法。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3530
 msgid ""
 "Select a smaller active space based on the orbital entropies and mutual "
 "correlations of this calculation."
-msgstr ""
+msgstr "基于此计算的轨道熵和互相关性选择一个较小的活性空间。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3532
 msgid "Example"
@@ -2712,7 +2936,7 @@ msgstr "示例"
 msgid ""
 "Let us run a full-valence CASSCF(10,8) calculation on N$_2$ with a stretched"
 " bond (twice the equilibrium distance):"
-msgstr ""
+msgstr "让我们对键长拉伸（两倍平衡距离）的 N$_2$ 进行全价层完全活性空间自洽场（CASSCF）(10,8) 计算："
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3547
 #, python-brace-format
@@ -2724,25 +2948,28 @@ msgid ""
 "$\\pi/\\pi^*$ orbitals are relevant for describing the static correlation of"
 " the stretched triple bond."
 msgstr ""
+"轨道熵 {numref}`fig:modelchemistries.casscf.orbanalysis.entropy` 和互相关性 "
+"{numref}`fig:modelchemistries.casscf.orbanalysis.mutcorr` 表明，一对 "
+"$\\sigma/\\sigma^*$ 轨道和两对 $\\pi/\\pi^*$ 轨道对于描述拉伸三键的静态相关是相关的。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3552
 msgid ""
 "Orbital entropies from a full-valence CASSCF(10,8)/cc-pVTZ calculation on "
 "N$_2$ at twice the equilibrium distance."
-msgstr ""
+msgstr "N$_2$ 在两倍平衡距离下的全价层 CASSCF(10,8)/cc-pVTZ 计算得到的轨道熵。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3558
 msgid ""
 "Mutual correlation from a full-valence CASSCF(10,8)/cc-pVTZ calculation on "
 "N$_2$ at twice the equilibrium distance. The natural occupation numbers of "
 "the orbitals are given as well."
-msgstr ""
+msgstr "N$_2$ 在两倍平衡距离下的全价层 CASSCF(10,8)/cc-pVTZ 计算得到的互相关性。同时也给出了轨道的自然占据数。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3562
 msgid ""
 "Therefore, a CAS(6,6) is a suitable choice for multireference (MR) "
 "calculations of the N$_2$ potential energy curve."
-msgstr ""
+msgstr "因此，CAS(6,6) 是 N$_2$ 势能曲线多参考（MR）计算的合适选择。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3567
 msgid "CASSCF Densities"
@@ -2754,6 +2981,8 @@ msgid ""
 "(`.densities` file). Using  the [`orca_plot` program](sec:utilities.plot) we"
 " can print a list of the available densities:"
 msgstr ""
+"通常，密度存储在所谓的密度容器（`.densities` 文件）中。使用 [`orca_plot` "
+"程序](sec:utilities.plot)可以打印可用密度的列表："
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3573
 msgid ""
@@ -2782,12 +3011,18 @@ msgid ""
 "`TDens-CASPTQDSOC`. And finally the density using the QD-NEVPT2 revised "
 "reference wavefunction contain  the string `Tdens-CAS-DPDICPT2QDSOC`."
 msgstr ""
+"这里，密度 2-12 是 CASSCF 特定态密度，以 `Tdens-CAS` "
+"加上一个标示其自旋多重度（可能还包括不可约表示）和根数的字符串来标记。类似地，密度 13-19 来自 QD-NEVPT2 流程，前缀为 `Tdens-"
+"CAS-DPDICPT2`。后者与其他对角化-微扰-对角化类型理论（DPD）共享。其余含有 `SOC` "
+"子字符串的密度属于在[准简并微扰理论](sec:spectroscopyproperties.qdpt_magnetic_properties)框架下计算的密度，它们在参考波函数的处理和对角能量的选取上有所不同。前缀"
+" `Tdens-CASQDSOC` 指的是标准 CASSCF 结果。带有 NEVPT2 对角能量的密度被标记为 `TDens-"
+"CASPTQDSOC`。最后，使用 QD-NEVPT2 修正参考波函数的密度含有字符串 `Tdens-CAS-DPDICPT2QDSOC`。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3621
 msgid ""
 "Densities with the `MO` substring in the prefix should be ignored as they "
 "are intermediates."
-msgstr ""
+msgstr "前缀中含有 `MO` 子字符串的密度应予忽略，因为它们是中间量。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3627
 msgid "CASSCF Properties"
@@ -2806,6 +3041,12 @@ msgid ""
 "tutorial](https://orcaforum.kofo.mpg.de/filebase/index.php?file/55-casscf-"
 "tutorial/)."
 msgstr ""
+"CASSCF 程序能够计算 UV 跃迁、圆二色谱（CD）、自旋轨道耦合（SOC）、自旋-自旋耦合（SSC）、Zeeman 分裂、电子顺磁共振（EPR）g"
+" 矩阵和 A 矩阵（后者的实现方式与 DCD-CAS(2) "
+"方法相同{cite}`Lang2019`）、磁化强度、磁化率以及磁圆二色谱（MCD）。请注意，若自旋密度以自旋极化（一种动态相关效应）为主，则 A 的 "
+"Fermi 接触贡献的结果将不可靠。这些性质在 [CASSCF "
+"教程](https://orcaforum.kofo.mpg.de/filebase/index.php?file/55-casscf-"
+"tutorial/)中有更详细的演练。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3638
 #, python-brace-format
@@ -2821,6 +3062,11 @@ msgid ""
 "{numref}`sec:modelchemistries.mrci.soc`. As an example, the input file to "
 "calculate g-values and HFC constants A of CO$^{+}$ is listed below:"
 msgstr ""
+"在 ORCA 中，UV/CD 光谱通过[单光子光谱工具](sec:spectroscopyproperties.ops)计算。少数选定性质（如 "
+"Zeeman 分裂）可通过 {ref}`sec:spectroscopyproperties.casscfresp` "
+"一节所述的线性响应获得。大多数磁性质在[准简并微扰理论](sec:spectroscopyproperties.qdpt_magnetic_properties)框架下计算，`orca_mrci`"
+" 程序也使用该框架。输入和关键字仿照 {numref}`sec:modelchemistries.mrci.soc` 一节所述 MRCI "
+"模块中的输入和关键字。作为示例，下面列出计算 CO$^{+}$ 的 g 值和 HFC 常数 A 的输入文件："
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3667
 #, python-brace-format
@@ -2830,6 +3076,8 @@ msgid ""
 " for the whole lowest nonrelativistic spin multiplet in the effective "
 "Hamiltonian approach.{cite}`LangThesis`"
 msgstr ""
+"除了为单个 Kramers 双重态计算赝自旋 1/2 的 A 张量之外，CASSCF "
+"模块还能在有效哈密顿量方法中为整个最低的非相对论自旋多重态计算“内禀”HFC A 张量。{cite}`LangThesis`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3672
 msgid ""
@@ -2845,6 +3093,8 @@ msgid ""
 "for practical reasons it is necessary to specify the number of user-defined "
 "magnetic fields using the keyword `SuscTensor_NFields`."
 msgstr ""
+"该示例输入在两个（矢量值的！）磁场 (35000,0,0) 和 (70000,0,0)（单位为 "
+"Gauss）下计算磁化率张量。请注意，出于实际原因，需要用关键字 `SuscTensor_NFields` 指定用户自定义磁场的数量。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3695
 msgid ""
@@ -2870,6 +3120,11 @@ msgid ""
 "similarly how it is described for the MRCI module. A more detailed "
 "documentation is presented in the MRCI property section."
 msgstr ""
+"从 ORCA 4.1 开始，自旋-自旋耦合也可以在 CASSCF 模块中通过 `rel` 子块中的关键字 `DoSSC true` "
+"直接获得。请注意，SSC 的计算需要定义辅助基组（`AuxC` 辅助基组槽位），因为它仅在结合 RI "
+"积分时才得以实现。在性质计算中引入动态相关的一种常用做法，是替换进入准简并微扰理论的能量。如果在 CASSCF 中计算了 NEVPT2 "
+"能量校正，则会有额外的打印输出，其中 CASSCF 能量被更精确的 NEVPT2 数值所取代。或者，这些对角能量也可以像针对 MRCI "
+"模块所描述的那样从输入文件中读取。更详细的文档见 MRCI 性质一节。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3739
 msgid ""
@@ -2882,7 +3137,7 @@ msgstr ""
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3748
 msgid "1- and 2-shell Ab-initio Ligand Field Theory (AILFT)"
-msgstr ""
+msgstr "1-壳层与 2-壳层从头算配体场理论（AILFT）"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3750
 #, python-brace-format
@@ -2894,6 +3149,9 @@ msgid ""
 "Hamiltonian. This provides access to all common 1- and 2-shell AILFT "
 "problems namely:"
 msgstr ""
+"从 ORCA 5.0 开始，ORCA 提供了 1-壳层和 2-壳层 AILFT 模块。AILFT 最初是为 1-壳层 d 和 f 的 LFT "
+"问题而开发的 {cite}`atanasov_modern_2011,lang_ailft_2020`。在 ORCA 5.0 中，通过扩大 LFT "
+"哈密顿量的参数空间，发展出了向 2-壳层 AILFT 的扩展。由此可以处理所有常见的 1-壳层和 2-壳层 AILFT 问题，即："
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3756
 msgid "Valence LFT problems, involving the d-, f-, sp-, ds- and df-shells"
@@ -2903,7 +3161,7 @@ msgstr "涉及 d、f、sp、ds 和 df 壳层的价层 LFT 问题"
 msgid ""
 "Core LFT problems involving the sd-, pd-, sf- and pf-shells become readily "
 "accessible."
-msgstr ""
+msgstr "涉及 sd、pd、sf 和 pf 壳层的芯层 LFT 问题也变得易于处理。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3761
 msgid ""
@@ -2913,12 +3171,14 @@ msgid ""
 "introducing new parameters. This is covered in detail in the subsequent "
 "section.)"
 msgstr ""
+"（注：自 ORCA 6.1 起，还可以将扩展活性空间计算的从头算哈密顿量投影到 1-壳层 AILFT 问题上。这样无需引入新参数即可得到改进的 "
+"1-壳层参数。相关内容将在后续章节中详细介绍。）"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3763
 msgid ""
 "Requesting a CAS-AILFT calculation within the CASSCF module is provided in "
 "two ways:"
-msgstr ""
+msgstr "在 CASSCF 模块中请求 CAS-AILFT 计算有两种方式："
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3766
 msgid ""
@@ -2926,6 +3186,8 @@ msgid ""
 "psOrbs, sdOrbs, dsOrbs, sfOrbs, fsOrbs, pdOrbs, dpOrbs, pfOrbs, fpOrbs, "
 "dfOrbs, fdOrbs)"
 msgstr ""
+"通过 ActOrbs xOrbs 关键字（例如 xOrbs: "
+"dOrbs、fOrbs、spOrbs、psOrbs、sdOrbs、dsOrbs、sfOrbs、fsOrbs、pdOrbs、dpOrbs、pfOrbs、fpOrbs、dfOrbs、fdOrbs）"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3770
 msgid ""
@@ -2953,7 +3215,7 @@ msgstr "下面给出 Ni$^{2+}$ $d^8$ 离子的一个简单输入："
 msgid ""
 "The program after the CASSCF convergence will undergo few important steps "
 "and sanity checks which involve"
-msgstr ""
+msgstr "程序在 CASSCF 收敛后将经历几个重要步骤和合理性检查，包括"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3801
 msgid "an Orbital purification step"
@@ -2968,7 +3230,7 @@ msgid ""
 "It is then important from the user's perspective to monitor that these steps"
 " have been successfully performed. The relevant parts of the output are "
 "provided below:"
-msgstr ""
+msgstr "从用户的角度来看，重要的是监控这些步骤是否已成功执行。输出的相关部分如下："
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3856
 msgid "In a subsequent step the program will"
@@ -3005,7 +3267,7 @@ msgstr "请注意："
 msgid ""
 "At the CASSCF level F0 (and subsequently Racah A) is computed from CASSCF "
 "2-electron coulomb integrals"
-msgstr ""
+msgstr "在 CASSCF 水平下，F0（进而 Racah A）由 CASSCF 双电子库仑积分计算得到"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3971
 msgid ""
@@ -3013,6 +3275,7 @@ msgid ""
 " are not printed. Below an alternative using the effective Slater exponents "
 "will be provided."
 msgstr ""
+"另一方面，在 NEVPT2 水平下 F0 没有定义，因此不打印 F0 和 Racah A。下文将提供一种使用有效 Slater 指数的替代方法。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3975
 msgid ""
@@ -3025,7 +3288,7 @@ msgstr "LFT 轨道保存在 \\*.lft.gbw 文件中，可以用 orca_plot 处理�
 msgid ""
 "AILFT provides a Fit quality analysis (see the original paper "
 "{cite}`atanasov_modern_2011,lang_ailft_2020`)."
-msgstr ""
+msgstr "AILFT 提供拟合质量分析（见原始文献 {cite}`atanasov_modern_2011,lang_ailft_2020`）。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3981
 msgid ""
@@ -3035,6 +3298,8 @@ msgid ""
 "not the case when a correlation treatment is chosen like NEVPT2 and the "
 "errors are expected to be somewhat larger."
 msgstr ""
+"注意：在 CASSCF 水平下，自由原子和离子的 AI 矩阵在所选的 LFT 参数化方案下是精确参数化的。因此，RMS AI-LFT "
+"拟合误差预计实际上为零。当选择 NEVPT2 之类的相关处理时情况并非如此，误差预计会略大一些。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:3987
 msgid "The above is shown below:"
@@ -3050,7 +3315,7 @@ msgstr "针对更专门的用途还提供了若干实用选项，可更好地控
 msgid ""
 "Skipping orbital optimization or reading in previously computed orbitals can"
 " be requested in two ways:"
-msgstr ""
+msgstr "跳过轨道优化或读入先前计算好的轨道可通过两种方式实现："
 
 #: ../../source/contents/modelchemistries/CASSCF.md:4131
 msgid "By the !NoIter keyword in the command line"
@@ -3066,12 +3331,14 @@ msgid ""
 "requested from the AILFT_EffectiveSlaterExponents true keyword in the ailft "
 "block"
 msgstr ""
+"通过 ailft 块中的 AILFT_EffectiveSlaterExponents true 关键字，可以请求由单 ζ Slater 指数估计 F0"
+" SCP 或 Racah A"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:4139
 msgid ""
 "For the above task the knowledge of the principle quantum numbers is "
 "required. This can be specified in two ways:"
-msgstr ""
+msgstr "对于上述任务，需要知道主量子数。这可以通过两种方式指定："
 
 #: ../../source/contents/modelchemistries/CASSCF.md:4142
 msgid "By the AILFT_PQN x keyword in the ailft block (x=3 for 3d)"
@@ -3081,7 +3348,7 @@ msgstr "通过 ailft 块中的 AILFT_PQN x 关键字（对 3d 而言 x=3）"
 msgid ""
 "By the LFTCase x keyword (LFTCase 3d, omitting in this way the ActOrbs dOrbs"
 " keyword)"
-msgstr ""
+msgstr "通过 LFTCase x 关键字（LFTCase 3d，这样就省去了 ActOrbs dOrbs 关键字）"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:4147
 #, python-brace-format
@@ -3107,6 +3374,8 @@ msgid ""
 "the different SCP parameters undefined. In the beginning, AILFT will check "
 "whether such case is detected and will drop a warning message."
 msgstr ""
+"在 d 和 f 的 1-壳层 AILFT 中，也可以只处理高自旋态。请注意，并非所有情形都可以这样处理，因为这会使一些 SCP "
+"参数失去定义。一开始，AILFT 会检查是否检测到这类情形，并给出警告信息"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:4281
 #, python-brace-format
@@ -3118,7 +3387,7 @@ msgstr "例如，对于 Fe$^{2+}$ $d^6$ 离子，使用类似如下的输入："
 #: ../../source/contents/modelchemistries/CASSCF.md:4301
 msgid ""
 "the following Warning will be printed in the beginning of the calculation"
-msgstr ""
+msgstr "计算开始时将打印以下警告"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:4310
 msgid ""
@@ -3140,6 +3409,8 @@ msgid ""
 "to employ DCDCAS(2) and Hermitian QD-NEVPT2 Ab-initio Hamiltonians in AILFT "
 "Example inputs are provided below for DCDCAS(2):"
 msgstr ""
+"从 ORCA 5.0 开始，除 CASSCF 和 NEVPT2 外，还可以在 AILFT 中采用 DCDCAS(2) 和厄米 QD-NEVPT2 "
+"从头算哈密顿量。下面给出 DCDCAS(2) 的示例输入："
 
 #: ../../source/contents/modelchemistries/CASSCF.md:4406
 msgid "and Hermitian QD-NEVPT2:"
@@ -3159,14 +3430,16 @@ msgid ""
 " cases. This is on the contrary not the case in CASSCF or DCDCAS(2) in which"
 " AILFT can operate under incomplete saturation of the excitation space."
 msgstr ""
+"应当注意，NEVPT2 和厄米 QD-NEVPT2 的 AILFT 要求激发空间完全饱和。这意味着，如果请求的根数少于所需数量，这些情形下将跳过 "
+"AILFT 分析。相反，在 CASSCF 或 DCDCAS(2) 中情况并非如此：在激发空间未完全饱和时 AILFT 也能运行。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:4498
 msgid "In a similar fashion one can request a 2-shell AILFT calculation."
-msgstr ""
+msgstr "以类似的方式也可以请求 2-壳层 AILFT 计算。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:4500
 msgid "For this purpose the recommended steps are the following:"
-msgstr ""
+msgstr "为此，推荐的步骤如下："
 
 #: ../../source/contents/modelchemistries/CASSCF.md:4502
 msgid ""
@@ -3189,13 +3462,13 @@ msgid ""
 "In most cases the excitation space of two multiplicities the High-Spin one "
 "and the subsequent Low-Spin one are enough for a successful fitting of the "
 "parameters"
-msgstr ""
+msgstr "在大多数情况下，两个自旋多重度（即高自旋及其随后的低自旋）的激发空间就足以成功拟合参数"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:4516
 msgid ""
 "It should be noted that 2-shell AILFT involves a 2-step fitting process "
 "following a bottom up shell angular momentum approach :"
-msgstr ""
+msgstr "应当注意，2-壳层 AILFT 遵循自下而上的壳层角动量方法，包含一个两步拟合流程："
 
 #: ../../source/contents/modelchemistries/CASSCF.md:4519
 msgid "At first when possible an intra-shell fitting is performed"
@@ -3251,6 +3524,8 @@ msgid ""
 " of roots for two multiplicities (e.g. 100 singlets and triplets in the "
 "above example) The exact number of roots will be automatically detected."
 msgstr ""
+"如上所述，激发空间的饱和在 2-壳层 AILFT 中同样是必要条件。通常只需为两个自旋多重度指定较多的根即可（例如上例中的 100 "
+"个单重态和三重态），确切的根数将被自动检测。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:4730
 msgid ""
@@ -3260,6 +3535,9 @@ msgid ""
 "(RAS) is required. In fact all LFT parameters can be determined by "
 "considering up to double excitations from the donor-shell."
 msgstr ""
+"然而，在 NEVPT2 "
+"类型计算的框架下，所需计算的态数往往相当大。在这些情况下，需要基于限制性活性空间（RAS）的哈密顿量约化流程。事实上，只需考虑来自给体壳层的至多双激发，即可确定所有"
+" LFT 参数。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:4736
 #, python-brace-format
@@ -3291,7 +3569,7 @@ msgstr "已经针对 Fe 的价态在 3d 活性空间中进行了一次初始 SA-
 msgid ""
 "The computation of the g- and D- tensors is switched off. This is "
 "recommended if the magnetism analysis is not required"
-msgstr ""
+msgstr "g 张量和 D 张量的计算已关闭。如果不需要磁性分析，建议这样做"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:4804
 msgid "As core spectroscopy is targeted the frozen core is switched off"
@@ -3321,13 +3599,15 @@ msgid ""
 "successful AILFT calculation will automatically construct relevant inputs "
 "for the orca_lft."
 msgstr ""
+"1-壳层、尤其是 2-壳层 AILFT 的一个重要特点是与独立的 orca_lft 多重态程序相连。因此，每次成功的 AILFT 计算都会自动为 "
+"orca_lft 构造相应的输入。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:4884
 #, python-brace-format
 msgid ""
 "For example in the above 2p3d case of the Fe$^{2+}$ $d^6$ ion the following "
 "inputs will be constructed"
-msgstr ""
+msgstr "例如，在上面 Fe$^{2+}$ $d^6$ 离子的 2p3d 情形中，将构造出以下输入"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:4892
 msgid "with the NEVPT2 one looking like this:"
@@ -3339,6 +3619,8 @@ msgid ""
 "Further details regarding orca_lft can be found in the orca_lft section "
 "{numref}`sec:utilities.lft` and the orca_lft tutorial."
 msgstr ""
+"关于 orca_lft 的更多细节可以在 orca_lft 一节 {numref}`sec:utilities.lft` 和 orca_lft "
+"教程中找到。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:4988
 msgid "Extended Space Ab initio Ligand Field Theory (ESAILFT)"
@@ -3355,6 +3637,9 @@ msgid ""
 "increasing the number of AILFT parameters, is not possible with the original"
 " recipes."
 msgstr ""
+"尽管 1-壳层与 2-壳层 AILFT 方法在提取可解释参数方面非常有效，这种方法仍有其局限。AILFT 提取的本质要求 CASCI "
+"矩阵或有效哈密顿量矩阵与 LFT 哈密顿量具有相同的维度。这意味着按照原始方案，无法在保持 AILFT 参数数目不变的情况下，将 CASSCF "
+"计算扩展到比 d 空间更大的活性空间以纳入静态相关。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:4992
 #, python-brace-format
@@ -3464,14 +3749,14 @@ msgid ""
 "space in order to make these orbitals suitable for the extended AILFT "
 "procedure by performing the following three steps"
 msgstr ""
-"轨道准备 通过求解 CASSCF 方程得到优化后的 CASSCF MO。随后，我们利用活性轨道空间的幺正不变性，通过执行以下三个步骤使这些轨道适合于扩展"
+"轨道准备：通过求解 CASSCF 方程得到优化后的 CASSCF MO。随后，我们利用活性轨道空间的幺正不变性，通过执行以下三个步骤使这些轨道适合于扩展"
 " AILFT 流程"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5035
 msgid ""
 "The active orbitals are localized which will separate metal-based d- or f- "
 "from ligand-based orbitals"
-msgstr ""
+msgstr "对活性轨道进行定域化，从而将金属 d 轨道与配体轨道分离开"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5037
 #, python-brace-format
@@ -3481,6 +3766,8 @@ msgid ""
 "adjusted to be consistent with the ligand field orbitals. Both steps 1.1. "
 "and 1.2. are already present in the original AILFT procedure."
 msgstr ""
+"通过将角动量算符 $\\hat{L}_z$ 的矩阵表示对角化，使金属 d 轨道正则化，然后进行相位调整以与配体场轨道保持一致。步骤 1.1. 和 "
+"1.2. 在原始 AILFT 流程中已经存在。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5040
 msgid ""
@@ -3498,7 +3785,7 @@ msgstr "在配体场流形空间上生成有效哈密顿量。各个步骤如下
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5044
 msgid "Calculation of the actual effective Hamiltonian"
-msgstr ""
+msgstr "计算实际的有效哈密顿量"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5046
 msgid "Calculation of the bias correction"
@@ -3514,7 +3801,7 @@ msgstr "然后在有效哈密顿量上使用原始 AILFT 流程。"
 msgid ""
 "We can illustrate this with an example for $V^{2+}$. The process begins with"
 " a converged minimal space CASSCF calculations."
-msgstr ""
+msgstr "我们以 $V^{2+}$ 的例子来说明这一点。该流程从收敛的最小空间 CASSCF 计算开始。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5084
 msgid "We then run an extended space CASSCF:"
@@ -3529,7 +3816,7 @@ msgid ""
 "The output will include a block dedicated for ESAILFT. The information "
 "displayed is in an identical format to the one-shell case except it is "
 "extracted from the partitioned Hamiltonian."
-msgstr ""
+msgstr "输出中将包含一个专门用于 ESAILFT 的块。所显示信息的格式与 1-壳层情形完全相同，只是提取自分割后的哈密顿量。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5162
 msgid "Core Excited Spectra: CAS-CI/RAS-CI XAS/RIXS"
@@ -3541,12 +3828,12 @@ msgid ""
 "excited spectra, namely X-ray absorption (XAS) and resonant inelastic "
 "scattering (RIXS) spectra. RASCI calculations can also be easily specified."
 msgstr ""
-"从 ORCA 4.1 开始，可以使用 CASCI/NEVPT2 流程计算芯激发光谱，即 X "
-"射线吸收（XAS）和共振非弹性X射线散射（RIXS）光谱。也可以方便地指定 RASCI 计算。"
+"从 ORCA 4.1 开始，可以使用 CASCI/NEVPT2 流程计算芯激发光谱，即 X 射线吸收（XAS）和共振非弹性 X "
+"射线散射（RIXS）光谱。也可以方便地指定 RASCI 计算。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5169
 msgid "The XAS/RIXS spectra calculations require two steps:"
-msgstr ""
+msgstr "XAS/RIXS 光谱计算需要两个步骤："
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5171
 #: ../../source/contents/modelchemistries/CASSCF.md:5265
@@ -3618,11 +3905,14 @@ msgid ""
 "{numref}`sec:modelchemistries.mrci.soc.x-ray.spectroscopy`), ORCA features a"
 " CASCI-XES protocol."
 msgstr ""
+"从 ORCA 5.0 开始，与 RASCI-XES 类似（见 "
+"{numref}`sec:modelchemistries.mrci.soc.x-ray.spectroscopy` 一节），orca 提供了 "
+"CASCI-XES 流程。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5263
 msgid ""
 "Similar to the RASCI-XES, the CASCI-XES calculations require two steps:"
-msgstr ""
+msgstr "与 RASCI-XES 一样，CASCI-XES 计算也需要两个步骤："
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5269
 msgid ""
@@ -3633,12 +3923,14 @@ msgid ""
 " this can be achieved by defining reference configurations or via the RAS "
 "functionality."
 msgstr ""
+"第二步，将相关的芯轨道（例如金属 1s 和 3p）旋转进活性空间，使用先前优化的轨道组，通过用单芯激发电子组态使激发空间饱和，对电离体系求解 CASCI"
+" 问题。在 CASCI-XES 中，这可以通过定义参考组态或经由 RAS 功能来实现。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5276
 msgid ""
 "The XESSOC calculation is called by specifying the following keywords in the"
 " rel block:"
-msgstr ""
+msgstr "通过在 rel 块中指定以下关键字来调用 XESSOC 计算："
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5286
 msgid "Following a SA-CASSCF calculation:"
@@ -3658,6 +3950,9 @@ msgid ""
 "similar fashion to  {ref}`sec:modelchemistries.mrci.soc.x-ray.spectroscopy` "
 "one can also specify the respective RAS excitation space as follows:"
 msgstr ""
+"在 ORCA 6 中，所有这类输入已在基于波函数的各个模块（如 CASSCF、MRCI、RASCI、ROCIS 和 LFT）中得到了统一，因此可以按照与"
+" {ref}`sec:modelchemistries.mrci.soc.x-ray.spectroscopy` 类似的方式指定相应的 RAS "
+"激发空间，如下所示："
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5408
 msgid ""
@@ -3666,12 +3961,14 @@ msgid ""
 "large number (e.g. 1000) and the program will automatically detect the "
 "required 4 septet and 105 quintet states:"
 msgstr ""
+"从上面的输入可以注意到，无需确切知道使激发空间饱和的态数。只需指定一个较大的数值（例如 1000），程序就会自动检测出所需的 4 个七重态和 105 "
+"个五重态："
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5433
 msgid ""
 "By running the above input for the 4 septet and the 105 quintet states, the "
 "following output is generated"
-msgstr ""
+msgstr "针对 4 个七重态和 105 个五重态运行上述输入，将生成以下输出"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5460
 msgid "Finally by processing the .out file with orca_mapspc:"
@@ -3683,6 +3980,7 @@ msgid ""
 "and by plotting the resulting XES spectrum one will get the respective "
 "RASCI-XES spectrum presented in {numref}`fig:FeCl6_RASCI_K_beta_XES`."
 msgstr ""
+"再绘制所得的 XES 光谱，即可得到 {numref}`fig:FeCl6_RASCI_K_beta_XES` 中所示的相应 RASCI-XES 光谱。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5472
 #, python-brace-format
@@ -3696,6 +3994,8 @@ msgid ""
 " taken beyond the dipole approximation by using the OPS tool; see section "
 "{numref}`sec:spectroscopyproperties.ops` for details."
 msgstr ""
+"自 ORCA 6.0 起，在存在 SOC 的情况下，可以使用 OPS 工具将计算得到的跃迁矩推进到偶极近似之外，详情请参阅 "
+"{numref}`sec:spectroscopyproperties.ops` 一节。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5478
 msgid ""
@@ -3705,42 +4005,42 @@ msgstr "所有可能的近似都可以通过以下命令请求："
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5491
 msgid "The recommended process for generating XES spectra is:"
-msgstr ""
+msgstr "生成 XES 光谱的推荐流程为："
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5492
 msgid ""
 "within the electric dipole approximation (EDA) via `DoDipoleLength` or "
 "`DoDipoleVelocity`"
-msgstr ""
+msgstr "在电偶极近似（EDA）内是通过 `DoDipoleLength` 或 `DoDipoleVelocity`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5493
 msgid ""
 "beyond the EDA, employing the Full Field Matter Interaction Operator FFMIO "
 "via `DoFullSemiclassical`"
-msgstr ""
+msgstr "超出 EDA 时，则通过 `DoFullSemiclassical` 采用全场物质相互作用算符 FFMIO"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5496
 msgid ""
 "orca_mapspc can process all these files. The list of the relevant keywords "
 "in the case of the RASCI-XES protocol is"
-msgstr ""
+msgstr "orca_mapspc 可以处理所有这些文件。RASCI-XES 流程的相关关键字列表为"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5506
 #, python-brace-format
 msgid "A more complete list can be found in {ref}`sec:utilities.mapspc`."
-msgstr ""
+msgstr "更完整的列表见 {ref}`sec:utilities.mapspc`。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5513
 msgid ""
 "This is in principle the recommended protocol for computing X-ray related "
 "spectra XAS, XES, RXES, RIXS:"
-msgstr ""
+msgstr "这原则上就是计算 X 射线相关光谱（XAS、XES、RXES、RIXS）的推荐流程："
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5515
 msgid ""
 "It provides a more direct and computationally efficient protocol for "
 "computing:"
-msgstr ""
+msgstr "因为它为计算提供了更直接、计算上更高效的流程："
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5516
 msgid "Metal K, L and M edge XAS spectra"
@@ -3767,13 +4067,13 @@ msgstr ""
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5520
 msgid "as well as the respective resonant XES (RIXS) spectra."
-msgstr ""
+msgstr "以及相应的共振 XES（RIXS）光谱。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5521
 msgid ""
 "Combined with NEVPT2 the protocol can actually treat quite challenging cases"
 " in terms of electron correlation."
-msgstr ""
+msgstr "结合 NEVPT2，该流程实际上可以处理在电子相关方面相当具有挑战性的情形。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5522
 #, python-brace-format
@@ -3795,6 +4095,7 @@ msgid ""
 "approach them on the basis of modern computational  spectroscopy "
 "methodologies is provided in reference {cite}`MatheNatRevChem2025`."
 msgstr ""
+"关于 X 射线光谱实验以及如何以现代计算光谱学方法处理这些实验的一般性讨论，见文献 {cite}`MatheNatRevChem2025`。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5530
 msgid "Keywords"
@@ -3808,6 +4109,9 @@ msgid ""
 "the CASSCF block as minimal input, the options for which are given below in"
 "  {numref}`tab:modelchemistries.casscf.keywords.combined`."
 msgstr ""
+"CASSCF 的简单输入关键字见 "
+"{numref}`tab:modelchemistries.casscf.keywords.simple`。所有这些关键字都要求以 CASSCF "
+"块作为最基本输入，其选项见下文 {numref}`tab:modelchemistries.casscf.keywords.combined`。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5541
 msgid "Simple input keywords for CASSCF"
@@ -3829,7 +4133,7 @@ msgstr "`DMRG`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5546
 msgid "Sets DMRG as `CIStep` in CASSCF"
-msgstr ""
+msgstr "在 CASSCF 中将 DMRG 设为 `CIStep`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5547
 msgid "`NEVPT2`"
@@ -3906,7 +4210,7 @@ msgstr "使用 RI 近似的二阶动态相关修饰 CAS"
 #: ../../source/contents/modelchemistries/CASSCF.md:5570
 #, python-format
 msgid "`%casscf` block keywords."
-msgstr ""
+msgstr "`%casscf` 块的输入关键字。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5575
 msgid "Option"
@@ -3914,12 +4218,12 @@ msgstr "选项"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5576
 msgid "Suboption"
-msgstr ""
+msgstr "子选项"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5579
 #, python-brace-format
 msgid "{cspan}`3` *Definition of an active space*"
-msgstr ""
+msgstr "{cspan}`3` *活性空间定义*"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5581
 msgid "`NEl`"
@@ -3932,7 +4236,7 @@ msgstr "`6`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5584
 msgid "Number of active electrons."
-msgstr ""
+msgstr "活性电子数。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5586
 msgid "`NOrb`"
@@ -3940,12 +4244,12 @@ msgstr "`NOrb`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5589
 msgid "Number of active orbitals."
-msgstr ""
+msgstr "活性轨道数。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5591
 #, python-brace-format
 msgid "{cspan}`3` **Incomplete active spaces - refs subblock (refs ... end)**"
-msgstr ""
+msgstr "{cspan}`3` **不完整活性空间 - refs 子块 (refs ... end)**"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5594
 #, python-brace-format
@@ -3954,7 +4258,7 @@ msgstr "{cspan}`1` `{2 2 2 0 0 0}`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5595
 msgid "Arbitrary CFGs."
-msgstr ""
+msgstr "任意组态（CFG）。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5598
 #, python-brace-format
@@ -3963,7 +4267,7 @@ msgstr "{cspan}`1` `RAS(6: 2 1 / 2 / 2 1)`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5599
 msgid "RAS(NEl: NOrbRAS1 MaxNHoles / NOrbRAS2 / NOrbRAS3 MaxNParticles)"
-msgstr ""
+msgstr "RAS(NEl: NOrbRAS1 MaxNHoles / NOrbRAS2 / NOrbRAS3 MaxNParticles)"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5602
 #, python-brace-format
@@ -3976,11 +4280,13 @@ msgid ""
 "with 0-4 electrons 3)  10 orbitals with 0-2 electrons. Owerwrites NEl/NOrb "
 "keywords!"
 msgstr ""
+"10 个电子分布为：1) 3 个轨道，4-6 个电子；2) 2 个轨道，0-4 个电子；3) 10 个轨道，0-2 个电子。覆盖 NEl/NOrb "
+"关键字！"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5606
 #, python-brace-format
 msgid "{cspan}`3` *Definition of states*"
-msgstr ""
+msgstr "{cspan}`3` *态定义*"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5608
 msgid "`Irrep`"
@@ -3992,7 +4298,7 @@ msgstr "`0, 1`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5611
 msgid "Irrep for each multiplicity."
-msgstr ""
+msgstr "每个自旋多重度的不可约表示。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5613
 msgid "`Mult`"
@@ -4004,7 +4310,7 @@ msgstr "`1, 3`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5616
 msgid "Multiplicities singlet and triplet."
-msgstr ""
+msgstr "单重态和三重态。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5618
 msgid "`NRoots`"
@@ -4016,12 +4322,12 @@ msgstr "`4, 2`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5621
 msgid "Number of roots for each given multiplicity."
-msgstr ""
+msgstr "每个给定自旋多重度的根数。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5623
 #, python-brace-format
 msgid "{cspan}`3` *State-averaging*"
-msgstr ""
+msgstr "{cspan}`3` *态平均*"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5625
 msgid "`BWeight`"
@@ -4033,7 +4339,7 @@ msgstr "`2, 1`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5628
 msgid "Singlets and triplets weighted 2:1."
-msgstr ""
+msgstr "单重态和三重态权重为 2:1。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5630
 msgid "`Weights[0]`"
@@ -4045,7 +4351,7 @@ msgstr "`0.5, 0.2, 0.2, 0.2`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5633
 msgid "Weights for the singlet."
-msgstr ""
+msgstr "单重态权重。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5635
 msgid "`Weights[1]`"
@@ -4057,7 +4363,7 @@ msgstr "`0.7, 0.3`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5638
 msgid "Weights for the triplet."
-msgstr ""
+msgstr "三重态权重。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5640
 msgid "`PrintGState`"
@@ -4071,12 +4377,12 @@ msgstr "`true`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5643
 msgid "Optional printing of the state-specific orbital gradients."
-msgstr ""
+msgstr "可选打印态特异性轨道梯度。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5645
 #, python-brace-format
 msgid "{cspan}`3` *Final orbital options*"
-msgstr ""
+msgstr "{cspan}`3` *最终轨道选项*"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5647
 msgid "`IntOrbs`"
@@ -4090,7 +4396,7 @@ msgstr "`CanonOrbs`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5650
 msgid "Canonical internal orbitals (default)."
-msgstr ""
+msgstr "正则内部轨道（默认）。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5653
 #: ../../source/contents/modelchemistries/CASSCF.md:5683
@@ -4100,7 +4406,7 @@ msgstr "`LocOrbs`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5655
 msgid "Localized internal orbitals."
-msgstr ""
+msgstr "定域化内部轨道。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5658
 #: ../../source/contents/modelchemistries/CASSCF.md:5688
@@ -4110,7 +4416,7 @@ msgstr "`Unchanged`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5660
 msgid "No changes to internal orbitals."
-msgstr ""
+msgstr "不对内部轨道做任何更改。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5663
 #: ../../source/contents/modelchemistries/CASSCF.md:5693
@@ -4119,7 +4425,7 @@ msgstr "`PMOs`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5665
 msgid "Partner (internal) orbitals based on orthogonalization tails."
-msgstr ""
+msgstr "基于正交化尾部的配对（内部）轨道。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5668
 #: ../../source/contents/modelchemistries/CASSCF.md:5698
@@ -4128,7 +4434,7 @@ msgstr "`OSZ`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5670
 msgid "Partner (internal) orbitals based on oscillator orbital."
-msgstr ""
+msgstr "基于振子轨道的配对（内部）轨道。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5673
 #: ../../source/contents/modelchemistries/CASSCF.md:5703
@@ -4137,7 +4443,7 @@ msgstr "`DOI`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5675
 msgid "Partner (internal) orbitals based on differential overlap."
-msgstr ""
+msgstr "基于微分重叠的配对（内部）轨道。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5677
 msgid "`ExtOrbs`"
@@ -4145,27 +4451,27 @@ msgstr "`ExtOrbs`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5680
 msgid "Canonical external orbitals (default)."
-msgstr ""
+msgstr "正则外部轨道（默认）。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5685
 msgid "Localized external orbitals."
-msgstr ""
+msgstr "定域化外部轨道。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5690
 msgid "No changes to external orbitals."
-msgstr ""
+msgstr "不对外部轨道做任何更改。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5695
 msgid "Orthogonalization tails based partner (external) orbitals."
-msgstr ""
+msgstr "基于正交化尾部的配对（外部）轨道。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5700
 msgid "Oscillator partner (external) orbitals."
-msgstr ""
+msgstr "振子配对（外部）轨道。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5705
 msgid "Differential overlap based partner (external) orbitals."
-msgstr ""
+msgstr "基于微分重叠的配对（外部）轨道。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5708
 msgid "`DoubleShell`"
@@ -4178,6 +4484,8 @@ msgid ""
 " the virtuals are canonicalized. For  example, for 3d metal complexes, these"
 " are the 4d orbitals; for 4d, the 5d orbitals etc."
 msgstr ""
+"基于最高活性轨道的壳层和角动量。前几个虚轨道对应双壳层。其余虚轨道进行正则化。例如，对于 3d 金属配合物，这些是 4d 轨道；对于 4d，则是 5d "
+"轨道等。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5714
 msgid "`ActOrbs`"
@@ -4189,19 +4497,19 @@ msgstr "`NatOrbs`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5717
 msgid "Natural active orbitals (default)."
-msgstr ""
+msgstr "自然活性轨道（默认）。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5722
 msgid "Canonical active orbitals."
-msgstr ""
+msgstr "正则活性轨道。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5727
 msgid "Localized active orbitals."
-msgstr ""
+msgstr "定域化活性轨道。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5732
 msgid "No changes to active orbitals."
-msgstr ""
+msgstr "不对活性轨道做任何更改。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5735
 msgid "`dOrbs`"
@@ -4209,7 +4517,7 @@ msgstr "`dOrbs`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5737
 msgid "Purify metal d-orbitals and call AILFT."
-msgstr ""
+msgstr "提纯金属 d 轨道并调用 AILFT。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5740
 msgid "`fOrbs`"
@@ -4217,7 +4525,7 @@ msgstr "`fOrbs`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5742
 msgid "Purify metal f-orbitals and call the AILFT"
-msgstr ""
+msgstr "提纯金属 f 轨道并调用 AILFT。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5745
 msgid "`LMBORBS`"
@@ -4225,7 +4533,7 @@ msgstr "`LMBORBS`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5747
 msgid "Calls extended AILFT."
-msgstr ""
+msgstr "调用扩展 AILFT。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5750
 msgid "`SDO`"
@@ -4236,12 +4544,12 @@ msgid ""
 "Single determinant orbitals. Only possible if the active space has a single "
 "hole or a single electron. SDOs are then the unique choice of orbitals that "
 "siumltaneously turns each CASSCF root  into a single determinant."
-msgstr ""
+msgstr "单行列式轨道。仅当活性空间具有单个空穴或单个电子时才可能。SDO 是将每个 CASSCF 根同时转化为单行列式的唯一轨道选择。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5756
 #, python-brace-format
 msgid "{cspan}`3` *PMO reference orbitals*"
-msgstr ""
+msgstr "{cspan}`3` *PMO 参考轨道*"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5758
 msgid "`RefMO`"
@@ -4255,12 +4563,12 @@ msgstr "`17`"
 #: ../../source/contents/modelchemistries/CASSCF.md:5761
 #: ../../source/contents/modelchemistries/CASSCF.md:5768
 msgid "MO with number 17 (default = -1)."
-msgstr ""
+msgstr "编号为 17 的分子轨道（默认 = -1）。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5763
 #, python-brace-format
 msgid "{cspan}`3` *Double shell reference orbital*"
-msgstr ""
+msgstr "{cspan}`3` *双壳层参考轨道*"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5765
 msgid "`DoubleShellMO`"
@@ -4269,7 +4577,7 @@ msgstr "`DoubleShellMO`"
 #: ../../source/contents/modelchemistries/CASSCF.md:5770
 #, python-brace-format
 msgid "{cspan}`3` *NTO/NDO printing*"
-msgstr ""
+msgstr "{cspan}`3` *NTO/NDO 打印*"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5772
 msgid "`DoNTO`"
@@ -4283,7 +4591,7 @@ msgstr "`false`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5775
 msgid "Generate natural transition orbitals."
-msgstr ""
+msgstr "生成自然跃迁轨道。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5777
 msgid "`NTOStates`"
@@ -4295,7 +4603,7 @@ msgstr "`1,2,3`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5780
 msgid "States to consider for NTO analysis. If empty, all are done."
-msgstr ""
+msgstr "NTO 分析需考虑的态。如果为空，则计算所有态。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5782
 msgid "`NTOThresh`"
@@ -4309,7 +4617,7 @@ msgstr "`1e-4`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5785
 msgid "Threshold for printing occupation numbers."
-msgstr ""
+msgstr "打印占据数的阈值。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5787
 msgid "`DoNDO`"
@@ -4317,7 +4625,7 @@ msgstr "`DoNDO`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5790
 msgid "General natural difference density orbitals."
-msgstr ""
+msgstr "通用自然差分密度轨道。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5792
 msgid "`NDOStates`"
@@ -4329,12 +4637,12 @@ msgstr "`1, 2, 3`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5795
 msgid "States to consider for NDO analysis. If empty, all are done."
-msgstr ""
+msgstr "NDO 分析需考虑的态。如果为空，则计算所有态。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5797
 #, python-brace-format
 msgid "{cspan}`3` *Fock options*"
-msgstr ""
+msgstr "{cspan}`3` *Fock 算符选项*"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5799
 msgid "`ResetFreq`"
@@ -4348,7 +4656,7 @@ msgstr "`15`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5802
 msgid "Reset frequency for direct SCF."
-msgstr ""
+msgstr "直接 SCF 的重置频率。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5804
 msgid "`SwitchDens`"
@@ -4362,12 +4670,12 @@ msgstr "`0.0001`"
 msgid ""
 "Threshold to approximate the active Fockian when the density is considered "
 "unchanged."
-msgstr ""
+msgstr "当密度被认为未改变时，近似活性 Fock 算符的阈值。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5809
 #, python-brace-format
 msgid "{cspan}`3` *CI settings*"
-msgstr ""
+msgstr "{cspan}`3` *CI 设置*"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5811
 msgid "`CIStep`"
@@ -4379,7 +4687,7 @@ msgstr "`CFGCI`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5814
 msgid "CSF based CI (default)."
-msgstr ""
+msgstr "基于 CSF 的 CI（默认）。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5817
 msgid "`CSFCI`"
@@ -4387,7 +4695,7 @@ msgstr "`CSFCI`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5819
 msgid "CSF based CI."
-msgstr ""
+msgstr "基于 CSF 的 CI。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5822
 msgid "`ACCCI`"
@@ -4395,7 +4703,7 @@ msgstr "`ACCCI`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5824
 msgid "CSF based CI solver, fast algorithm for multi-root calculations."
-msgstr ""
+msgstr "基于 CSF 的 CI 求解器，用于多根计算的快速算法。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5827
 msgid "`ICE`"
@@ -4403,7 +4711,7 @@ msgstr "`ICE`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5829
 msgid "CSF based approximate CI algorithm (ICE/CIPSI)."
-msgstr ""
+msgstr "基于 CSF 的近似 CI 算法（ICE/CIPSI）。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5832
 msgid "`DMRGCI`"
@@ -4411,12 +4719,12 @@ msgstr "`DMRGCI`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5834
 msgid "Density matrix renormalization group approximate CI solver."
-msgstr ""
+msgstr "密度矩阵重整化群近似 CI 求解器。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5836
 #, python-brace-format
 msgid "{cspan}`3` **CI solver specific settings - CI subblock (ci ... end)**"
-msgstr ""
+msgstr "{cspan}`3` **CI 求解器特定设置 - CI 子块 (ci ... end)**"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5839
 #: ../../source/contents/modelchemistries/CASSCF.md:5947
@@ -4430,7 +4738,7 @@ msgstr "`64`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5841
 msgid "Maximum number of CI iterations."
-msgstr ""
+msgstr "CI 最大迭代次数。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5844
 #: ../../source/contents/modelchemistries/CASSCF.md:6083
@@ -4443,7 +4751,7 @@ msgstr "`10`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5846
 msgid "Maximum size of the Davidson expansion space, MaxDim * NRoots."
-msgstr ""
+msgstr "Davidson 展开子空间的最大尺寸，MaxDim * NRoots。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5849
 msgid "`GuessType`"
@@ -4451,11 +4759,11 @@ msgstr "`GuessType`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5850
 msgid "-1 (automatic, default) / GuessMat/ Restart"
-msgstr ""
+msgstr "-1（自动，默认）/ GuessMat/ Restart"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5851
 msgid "options for the CI guess."
-msgstr ""
+msgstr "CI 初猜选项。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5854
 #: ../../source/contents/modelchemistries/CASSCF.md:6098
@@ -4468,7 +4776,7 @@ msgstr "`2048`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5856
 msgid "Number of rows/columns of the initial guess matrix."
-msgstr ""
+msgstr "初猜矩阵的行数/列数。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5859
 #: ../../source/contents/modelchemistries/CASSCF.md:6108
@@ -4483,7 +4791,7 @@ msgstr "`3`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5861
 msgid "Amount of output in CI iterations."
-msgstr ""
+msgstr "CI 迭代中的输出量。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5864
 #: ../../source/contents/modelchemistries/CASSCF.md:5937
@@ -4498,7 +4806,7 @@ msgstr "`1e-10`"
 #: ../../source/contents/modelchemistries/CASSCF.md:5866
 msgid ""
 "Energy difference convergence threshold. Default: 0.1 * ETol in CASSCF."
-msgstr ""
+msgstr "能量差收敛阈值。默认：CASSCF 中为 0.1 * ETol。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5869
 msgid "`RTol`"
@@ -4507,7 +4815,7 @@ msgstr "`RTol`"
 #: ../../source/contents/modelchemistries/CASSCF.md:5871
 msgid ""
 "Residual tolerance convergence threshold. Default: 0.1 * ETol in CASSCF."
-msgstr ""
+msgstr "残差容差收敛阈值。默认：CASSCF 中为 0.1 * ETol。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5874
 msgid "`TPrint`"
@@ -4520,7 +4828,7 @@ msgstr "`1e-3`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5876
 msgid "Threshold for printing the CI coefficients / CI weights."
-msgstr ""
+msgstr "打印 CI 系数 / CI 权重的阈值。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5879
 msgid "`PrintWF`"
@@ -4536,7 +4844,7 @@ msgstr "`0`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5881
 msgid "Prints only the CFGs (default)."
-msgstr ""
+msgstr "仅打印 CFG（默认）。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5885
 msgid "`CSF`"
@@ -4544,7 +4852,7 @@ msgstr "`CSF`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5886
 msgid "Prints the CSFs in the wave function."
-msgstr ""
+msgstr "打印波函数中的 CSF。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5890
 msgid "`DET`"
@@ -4552,7 +4860,7 @@ msgstr "`DET`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5891
 msgid "Prints the determinants in the wave function."
-msgstr ""
+msgstr "打印波函数中的行列式。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5894
 msgid "`ICEType`"
@@ -4564,7 +4872,7 @@ msgstr "`CFGs`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5896
 msgid "CFG based ICE solver (default)."
-msgstr ""
+msgstr "基于 CFG 的 ICE 求解器（默认）。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5900
 msgid "`CSFs`"
@@ -4572,7 +4880,7 @@ msgstr "`CSFs`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5901
 msgid "CSF based ICE solver."
-msgstr ""
+msgstr "基于 CSF 的 ICE 求解器。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5905
 msgid "`DETs`"
@@ -4580,7 +4888,7 @@ msgstr "`DETs`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5906
 msgid "Determinant based ICE solver."
-msgstr ""
+msgstr "基于行列式的 ICE 求解器。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5909
 msgid "`TVar`"
@@ -4592,7 +4900,7 @@ msgstr "`-1e-7`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5911
 msgid "Variational threshold. Negative means, 1e-7 * TGen."
-msgstr ""
+msgstr "变分阈值。负值表示 1e-7 * TGen。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5914
 msgid "`TGen`"
@@ -4600,7 +4908,7 @@ msgstr "`TGen`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5916
 msgid "Threshold for the generators."
-msgstr ""
+msgstr "生成器的阈值。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5919
 msgid "`RIter`"
@@ -4617,12 +4925,12 @@ msgstr "`1`"
 msgid ""
 "Iteration number to start the ICE CI iteration from the previous CI "
 "solution. default=-1 (automatic)."
-msgstr ""
+msgstr "从上一次 CI 解开始 ICE CI 迭代的迭代次数。默认=-1（自动）。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5923
 #, python-brace-format
 msgid "{cspan}`3` *Numerical gradient state-selection*"
-msgstr ""
+msgstr "{cspan}`3` *数值梯度态选择*"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5925
 msgid "`IMult`"
@@ -4630,7 +4938,7 @@ msgstr "`IMult`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5928
 msgid "Index of the multiplicity for numerical gradient state selection."
-msgstr ""
+msgstr "用于数值梯度态选择的自旋多重度索引。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5930
 msgid "`IRoot`"
@@ -4638,17 +4946,17 @@ msgstr "`IRoot`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5933
 msgid "Index of the root for numerical gradient state selection."
-msgstr ""
+msgstr "用于数值梯度态选择的根索引。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5935
 #, python-brace-format
 msgid "{cspan}`3` *Orbital optimization*"
-msgstr ""
+msgstr "{cspan}`3` *轨道优化*"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5940
 #: ../../source/contents/modelchemistries/CASSCF.md:5945
 msgid "Convergence criterion for the energy difference."
-msgstr ""
+msgstr "能量差的收敛准则。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5942
 msgid "`GTol`"
@@ -4664,7 +4972,7 @@ msgstr "`75`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5950
 msgid "Maximum number of macro-iterations."
-msgstr ""
+msgstr "最大宏迭代次数。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5952
 msgid "`OrbStep/SwitchStep`"
@@ -4676,7 +4984,7 @@ msgstr "`SuperCI_PT`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5955
 msgid "Perturbative super-CI (first-order, 2-step) (default)."
-msgstr ""
+msgstr "微扰超 CI（一阶，2 步）（默认）。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5958
 msgid "`TRAH`"
@@ -4684,7 +4992,7 @@ msgstr "`TRAH`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5960
 msgid "trust-radius augmented Hessian (second-order 1-step)."
-msgstr ""
+msgstr "信赖域增强 Hessian 矩阵（二阶 1 步）。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5963
 msgid "`SuperCI`"
@@ -4692,7 +5000,7 @@ msgstr "`SuperCI`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5965
 msgid "Super-CI (first-order)."
-msgstr ""
+msgstr "超 CI（一阶）。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5968
 msgid "`DIIS`"
@@ -4700,7 +5008,7 @@ msgstr "`DIIS`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5970
 msgid "DIIS (first-order)."
-msgstr ""
+msgstr "DIIS（一阶）。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5973
 msgid "`KDIIS`"
@@ -4708,7 +5016,7 @@ msgstr "`KDIIS`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5975
 msgid "Kollmar's DIIS (first-order)."
-msgstr ""
+msgstr "Kollmar 的 DIIS（一阶）。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5978
 msgid "`SOSCF`"
@@ -4716,7 +5024,7 @@ msgstr "`SOSCF`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5980
 msgid "Approximate Newton-Raphson (first-order)."
-msgstr ""
+msgstr "近似 Newton-Raphson（一阶）。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5983
 msgid "`NR`"
@@ -4726,7 +5034,7 @@ msgstr "`NR`"
 msgid ""
 "Augmented Hessian Newton-Raphson, unfolded two-step procedure (not true "
 "second order)."
-msgstr ""
+msgstr "增强 Hessian Newton-Raphson，展开的两步过程（非真正的二阶）。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5987
 msgid "`SwitchConv`"
@@ -4740,7 +5048,7 @@ msgstr "`0.03`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5990
 msgid "Gradient norm, ||g||, at which to switch the orbital step."
-msgstr ""
+msgstr "切换轨道步长的梯度范数 ||g||。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5992
 msgid "`SwitchIter`"
@@ -4750,12 +5058,12 @@ msgstr "`SwitchIter`"
 msgid ""
 "Iteration at which the switching of the orbital step takes space, "
 "irrespective of the gradient."
-msgstr ""
+msgstr "无论梯度如何，切换轨道步长的迭代次数。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5997
 #, python-brace-format
 msgid "{cspan}`3` *Level shifts and damping*"
-msgstr ""
+msgstr "{cspan}`3` *能级移动和阻尼*"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5999
 msgid "`MinShift`"
@@ -4767,7 +5075,7 @@ msgstr "`0.6`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6002
 msgid "Minimum separation between subspaces."
-msgstr ""
+msgstr "子空间之间的最小间隔。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6004
 msgid "`FreezeActive`"
@@ -4778,7 +5086,7 @@ msgstr "`FreezeActive`"
 msgid ""
 "Keep almost doubly occupied orbitals as long as their contribution is less "
 "than 3% of the  orbital gradient norm, ||g||."
-msgstr ""
+msgstr "保持几乎双占据的轨道，只要它们的贡献小于轨道梯度范数 ||g|| 的 3%。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6010
 msgid "`FreezeGrad`"
@@ -4790,7 +5098,7 @@ msgstr "`0.2`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6013
 msgid "Omit hitting a gradient norm ||g|| < 0.2."
-msgstr ""
+msgstr "忽略达到梯度范数 ||g|| < 0.2 的情况。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6015
 msgid "`FreezeIE`"
@@ -4805,7 +5113,7 @@ msgstr "`0.4`"
 msgid ""
 "Keep active space until int-ext rotation have a contribution of less than "
 "40% of the gradient  norm, ||g||."
-msgstr ""
+msgstr "保持活性空间，直到内-外旋转的贡献小于梯度范数 ||g|| 的 40%。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6021
 msgid "`GradScaling`"
@@ -4818,7 +5126,7 @@ msgstr "`0.5`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6024
 msgid "Constant damping in all SCF steps."
-msgstr ""
+msgstr "所有 SCF 步骤中的恒定阻尼。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6026
 msgid "`ShiftDn`"
@@ -4831,7 +5139,7 @@ msgstr "`2.0`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6029
 msgid "Static down-shift the internal orbitals."
-msgstr ""
+msgstr "静态下移内部轨道。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6031
 msgid "`ShiftUp`"
@@ -4839,12 +5147,12 @@ msgstr "`ShiftUp`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6034
 msgid "Static up-shift the external orbitals."
-msgstr ""
+msgstr "静态上移外部轨道。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6036
 #, python-brace-format
 msgid "{cspan}`3` *SuperCI_PT specific settings*"
-msgstr ""
+msgstr "{cspan}`3` *SuperCI_PT 特定设置*"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6038
 msgid "`DThresh`"
@@ -4857,7 +5165,7 @@ msgstr "`1e-6`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6041
 msgid "Trheshold for critical occupation in SuperCI_PT."
-msgstr ""
+msgstr "SuperCI_PT 中临界占据数的阈值。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6043
 msgid "`MaxRot`"
@@ -4869,12 +5177,12 @@ msgstr "`0.05`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6046
 msgid "Cap step size for SuperCI_PT."
-msgstr ""
+msgstr "限制 SuperCI_PT 的步长。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6048
 #, python-brace-format
 msgid "{cspan}`3` *DIIS/KDIIS/SuperCI_PT specific settings*"
-msgstr ""
+msgstr "{cspan}`3` *DIIS/KDIIS/SuperCI_PT 特定设置*"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6050
 #: ../../source/contents/modelchemistries/CASSCF.md:6088
@@ -4883,7 +5191,7 @@ msgstr "`MaxDIIS`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6053
 msgid "Maximum number of DIIS vectors to keep."
-msgstr ""
+msgstr "保留 DIIS 向量的最大数量。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6055
 msgid "`DIISThresh`"
@@ -4895,13 +5203,13 @@ msgstr "`1e-7`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6058
 msgid "Overlap criterion for linear dependency."
-msgstr ""
+msgstr "线性相关性的重叠判据。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6060
 #, python-brace-format
 msgid ""
 "{cspan}`3` **NR specific settings - aughess subblock (aughess ... end)**"
-msgstr ""
+msgstr "{cspan}`3` **NR 特定设置 - aughess 子块 (aughess ... end)**"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6063
 msgid "`Solver`"
@@ -4909,11 +5217,11 @@ msgstr "`Solver`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6065
 msgid "Davidson (default)"
-msgstr ""
+msgstr "Davidson（默认）"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6070
 msgid "Pople (pure NR steps)"
-msgstr ""
+msgstr "Pople（纯 NR 步）"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6074
 #: ../../source/contents/modelchemistries/CASSCF.md:6150
@@ -4931,11 +5239,11 @@ msgstr "`35`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6080
 msgid "Maxmimum number of iterations."
-msgstr ""
+msgstr "最大迭代次数。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6085
 msgid "Maxmimum size of the Davidson expansion space."
-msgstr ""
+msgstr "Davidson 展开子空间的最大尺寸。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6089
 msgid "`12`"
@@ -4943,7 +5251,7 @@ msgstr "`12`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6090
 msgid "Maxmimum number of DIIS expansion vectors."
-msgstr ""
+msgstr "DIIS 展开向量的最大数量。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6093
 msgid "`UseSubMatrixGuess`"
@@ -4951,7 +5259,7 @@ msgstr "`UseSubMatrixGuess`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6095
 msgid "Diagonalize a submatrix of the Hessian as an initial guess."
-msgstr ""
+msgstr "对 Hessian 矩阵的一个子矩阵进行对角化作为初猜。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6099
 #: ../../source/contents/modelchemistries/CASSCF.md:6104
@@ -4961,7 +5269,7 @@ msgstr "`512`"
 #: ../../source/contents/modelchemistries/CASSCF.md:6100
 msgid ""
 "Size of the initial guess matrix (part of the Hessian fully diagonalized)."
-msgstr ""
+msgstr "初猜矩阵的尺寸（完全对角化的 Hessian 部分）。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6103
 msgid "`ExactDiagSwitch`"
@@ -4969,11 +5277,11 @@ msgstr "`ExactDiagSwitch`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6105
 msgid "Up to this dimension the Hessian is fully diagonalized."
-msgstr ""
+msgstr "在此维度内，Hessian 被完全对角化。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6110
 msgid "Amount of output during AH iterations."
-msgstr ""
+msgstr "AH 迭代过程中的输出量。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6113
 msgid "`Tol`"
@@ -4981,7 +5289,7 @@ msgstr "`Tol`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6115
 msgid "Convergence tolerance."
-msgstr ""
+msgstr "收敛容差。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6118
 msgid "`DiagShift`"
@@ -4993,7 +5301,7 @@ msgstr "`0.0`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6120
 msgid "Shift of the diagonal elements of the Hessian."
-msgstr ""
+msgstr "Hessian 对角元的位移。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6123
 msgid "`UseDiagPrec`"
@@ -5001,7 +5309,7 @@ msgstr "`UseDiagPrec`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6125
 msgid "Flag for using the diagonal preconditioner."
-msgstr ""
+msgstr "使用对角预条件子的标志。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6128
 msgid "`SecShift`"
@@ -5009,7 +5317,7 @@ msgstr "`SecShift`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6130
 msgid "Shift the higher roots in the Davidson secular equations."
-msgstr ""
+msgstr "在 Davidson 久期方程中对高能根进行位移。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6133
 msgid "`UpdateShift`"
@@ -5017,12 +5325,12 @@ msgstr "`UpdateShift`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6135
 msgid "Shift of the denominator in the update of the AH coefficients."
-msgstr ""
+msgstr "AH 系数更新中分母的位移。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6137
 #, python-brace-format
 msgid "{cspan}`3` *Miscellaneous*"
-msgstr ""
+msgstr "{cspan}`3` *杂项*"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6139
 msgid "`ActConstraints`"
@@ -5030,20 +5338,20 @@ msgstr "`ActConstraints`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6142
 msgid "No checks and no changes."
-msgstr ""
+msgstr "不进行检查，也不做任何更改。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6147
 msgid ""
 "Maximize overlap of active orbitals and check sanity (default for DIIS)."
-msgstr ""
+msgstr "最大化活性轨道的重叠并检查合理性（DIIS 的默认设置）。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6152
 msgid "Make natural orbitals in every iteration (default for SuperCI)."
-msgstr ""
+msgstr "在每次迭代中生成自然轨道（SuperCI 的默认设置）。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6157
 msgid "Make canonical orbitals in every iteration."
-msgstr ""
+msgstr "在每次迭代中生成正则轨道。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6160
 msgid "`4`"
@@ -5051,7 +5359,7 @@ msgstr "`4`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6162
 msgid "Localize orbitals."
-msgstr ""
+msgstr "轨道定域化。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6164
 msgid "`DryRun`"
@@ -5059,7 +5367,7 @@ msgstr "`DryRun`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6167
 msgid "Only do a dry run for FCIDUMP."
-msgstr ""
+msgstr "仅对 FCIDUMP 进行预演。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6169
 msgid "`Printlevel`"
@@ -5067,7 +5375,7 @@ msgstr "`Printlevel`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6172
 msgid "Amount of printing."
-msgstr ""
+msgstr "打印量。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6174
 msgid "`Restart_GTol`"
@@ -5076,7 +5384,7 @@ msgstr "`Restart_GTol`"
 #: ../../source/contents/modelchemistries/CASSCF.md:6177
 msgid ""
 "Start CI with the solution from the previous macro-iteration. Default=0.03."
-msgstr ""
+msgstr "使用上一次宏迭代的解开始 CI。默认值=0.03。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6179
 msgid "`TrafoStep`"
@@ -5088,7 +5396,7 @@ msgstr "`RI`"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:6182
 msgid "Enables the RI approximation with an /C aux basis."
-msgstr ""
+msgstr "启用带有 /C 辅助基组的 RI 近似。"
 
 #: ../../source/contents/modelchemistries/CASSCF.md:5509
 msgid ""

@@ -290,6 +290,9 @@ msgid ""
 "the  MCD spectrum in an FFMIO scheme, it is necessary to subtract the "
 "natural circular dichroism by setting B to 0.0."
 msgstr ""
+"$\\textbf{NOTE:}$ 值得强调的是，所计算的 $\\Delta$f$_{osc}$ 值对应于所选跃迁矩下左旋与右旋圆偏振光吸收之差。在两种"
+" ED 近似下，$\\Delta$f$_{osc}$ 即对应 MCD 信号。当请求 FFMIO 时，得到的是自然圆二色性与磁致圆二色性之和。要在 "
+"FFMIO 方案中只得到 MCD 光谱，需要通过将 B 设为 0.0 来扣除自然圆二色性。"
 
 #: ../../source/contents/spectroscopyproperties/mcd.md:244
 msgid "Running MCD calculations in other modules"

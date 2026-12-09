@@ -35,7 +35,7 @@ jobs:
       - name: Validate translation formatting if available
         run: |
           if [ -f tools/check_translation.py ] && [ -d docs/locale/zh_CN/LC_MESSAGES ]; then
-            python tools/check_translation.py --allow-untranslated
+            python tools/check_translation.py
           fi
 
       - name: Build English HTML

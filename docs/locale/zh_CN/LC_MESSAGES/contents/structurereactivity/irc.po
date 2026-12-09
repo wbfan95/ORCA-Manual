@@ -33,13 +33,15 @@ msgid ""
 "reactants or  products, ensuring that the proposed TS corresponds to the "
 "intended chemical  transformation."
 msgstr ""
+"内禀反应坐标（IRC）代表了连接过渡态（TS）与其最近的下坡中间体之间的一种特定形式的最小能量路径（MEP）。因此，确定 IRC "
+"对于确认给定的过渡态是否直接连接到特定的反应物或产物非常有用，从而确保所提出的 TS 对应于预期的化学变换。"
 
 #: ../../source/contents/structurereactivity/irc.md:14
 msgid ""
 "Mathematically, the reaction path is obtained as the solution of a set of  "
 "first-order ordinary differential equations that describe how the system  "
 "evolves along the energy gradient starting from the TS:"
-msgstr ""
+msgstr "在数学上，反应路径是通过求解一组一阶常微分方程得到的，这些方程描述了系统如何从 TS 开始沿着能量梯度演化："
 
 #: ../../source/contents/structurereactivity/irc.md:18
 msgid "-\\frac{d \\overline{x}}{d s} = \\frac{g}{c}"
@@ -52,10 +54,12 @@ msgid ""
 "the  system, $s$ is the arc length, $g$ is the energy gradient ($\\nabla_x "
 "E$),   and $c$ is its norm."
 msgstr ""
+"其中 $\\overline{x}$ 表示描述系统的原子坐标集合，$s$ 是弧长，$g$ 是能量梯度（$\\nabla_x E$），而 $c$ "
+"是其范数。"
 
 #: ../../source/contents/structurereactivity/irc.md:25
 msgid "Basic Usage: MEP calculation"
-msgstr ""
+msgstr "基本用法：MEP 计算"
 
 #: ../../source/contents/structurereactivity/irc.md:27
 msgid ""
@@ -67,13 +71,16 @@ msgid ""
 "[NEB](#sec:structurereactivity.neb), or [DHS](#sec:structurereactivity.dhs) "
 ")."
 msgstr ""
+"在 ORCA 中执行 MEP 计算所需的最少输入包括 `!IRC` 关键字和起始几何结构，该结构必须对应于已优化的过渡态结构（可使用前述章节 "
+"[过渡态搜索](#sec:structurereactivity.optimization.transitionstate)、[NEB](#sec:structurereactivity.neb)"
+" 或 [DHS](#sec:structurereactivity.dhs) 中描述的任何方法获得）。"
 
 #: ../../source/contents/structurereactivity/irc.md:47
 msgid ""
 "The calculation then begins with an evaluation of the energy, gradient, and "
 "Hessian for the provided TS geometry, after which the IRC banner and its "
 "settings are displayed."
-msgstr ""
+msgstr "计算随后从评估所提供 TS 几何结构的能量、梯度和 Hessian 矩阵开始，之后将显示 IRC 横幅及其设置。"
 
 #: ../../source/contents/structurereactivity/irc.md:97
 #, python-brace-format
@@ -87,6 +94,10 @@ msgid ""
 "component, with positive values corresponding  to `FORWARD` and negative "
 "values to `BACKWARD`."
 msgstr ""
+"计算随后通过报告从 TS 出发沿两个反应方向每一步的结果来继续。这些方向标记为 `FORWARD` 和 "
+"`BACKWARD`，沿着最低频率的简正振动模式定义，其中方程 {eq}`eqn:IRCdeff` 中的 $\\overline{x}$ "
+"表示原子笛卡尔坐标。位移向量被归一化，`FORWARD` 或 `BACKWARD` 的分配基于其主分量的符号，正值对应 `FORWARD`，负值对应 "
+"`BACKWARD`。"
 
 #: ../../source/contents/structurereactivity/irc.md:134
 msgid ""
@@ -95,23 +106,25 @@ msgid ""
 "RMS values  of the gradient and step size (`max(|G|)`, `RMS(G)`, `max(|S|)`,"
 " `RMS(S)`). `Displ.` corresponds to the step size applied."
 msgstr ""
+"此处报告了每一步的能量（`E`），以及相对于 TS 能量的能量变化（`dE`），还有梯度和步长的当前最大值及 RMS "
+"值（`max(|G|)`，`RMS(G)`，`max(|S|)`，`RMS(S)`）。`Displ.` 对应于所应用的步长。"
 
 #: ../../source/contents/structurereactivity/irc.md:139
 msgid ""
 "A summary of the complete path is presented in the final table, with "
 "`SDispl.`  representing the cumulative displacement measured from the "
 "initial TS geometry."
-msgstr ""
+msgstr "完整路径的摘要显示在最终表格中，其中 `SDispl.` 表示从初始 TS 几何结构测量的累积位移。"
 
 #: ../../source/contents/structurereactivity/irc.md:164
 msgid ""
 "Additionally, the calculation stores the full trajectory in the "
 "`_IRC_Full_trj.xyz`  file for further visualization."
-msgstr ""
+msgstr "此外，计算将完整轨迹存储在 `_IRC_Full_trj.xyz` 文件中，以便进一步可视化。"
 
 #: ../../source/contents/structurereactivity/irc.md:167
 msgid "IRC and Isotopic Effects"
-msgstr ""
+msgstr "IRC 与同位素效应"
 
 #: ../../source/contents/structurereactivity/irc.md:169
 #, python-brace-format, python-format
@@ -121,6 +134,8 @@ msgid ""
 "  of mass-weighted Cartesian coordinates. This can be requested by including"
 "  `Follow_CoordType MassWeighted` in the `%irc` block."
 msgstr ""
+"尽管 ORCA 允许通过在核笛卡尔坐标中求解 {eq}`eqn:IRCdeff` 来获得 MEP，但 IRC "
+"的计算需要使用质量加权笛卡尔坐标。这可以通过在 `%irc` 块中包含 `Follow_CoordType MassWeighted` 来请求。"
 
 #: ../../source/contents/structurereactivity/irc.md:174
 msgid ""
@@ -129,6 +144,7 @@ msgid ""
 "done using   the syntax `M=value` next to the atomic coordinates. For "
 "example:"
 msgstr ""
+"使用质量加权坐标时，可以通过直接在输入文件中指定原子质量来显式模拟同位素效应。这可以通过在原子坐标旁边使用语法 `M=value` 来完成。例如："
 
 #: ../../source/contents/structurereactivity/irc.md:196
 #, python-brace-format
@@ -137,17 +153,18 @@ msgid ""
 "however,  mass-weighted units ($Bohr * Dalton^{0.5}$) are used in the step "
 "size definition,   as indicated in the IRC settings."
 msgstr ""
+"生成的输出遵循与标准 MEP 计算相同的格式；然而，如 IRC 设置中所述，步长定义中使用了质量加权单位（$Bohr * Dalton^{0.5}$）。"
 
 #: ../../source/contents/structurereactivity/irc.md:214
 msgid ""
 "The mass-weighted cumulative displacement, measured from the initial TS "
 "geometry,  is reported in the `FORWARD`, `BACKWARD`, and summary tables, as "
 "illustrated below."
-msgstr ""
+msgstr "从初始 TS 几何结构测量的质量加权累积位移报告在 `FORWARD`、`BACKWARD` 和摘要表中，如下所示。"
 
 #: ../../source/contents/structurereactivity/irc.md:257
 msgid "Direction"
-msgstr ""
+msgstr "方向"
 
 #: ../../source/contents/structurereactivity/irc.md:259
 msgid ""
@@ -158,6 +175,9 @@ msgid ""
 " be modified  using the keyword `HessMode`, which, as mentioned above, "
 "defaults to the   lowest-frequency mode (`HessMode 0`)."
 msgstr ""
+"在前面的示例中，计算了根据所提供几何结构的最低频率模式定义的 `forward` 和 `backward` 两个方向。然而，ORCA "
+"允许在输入文件中指定其他选项。用于选择位移方向的 Hessian 特征向量可以使用关键字 `HessMode` "
+"进行修改，如上所述，其默认为最低频率模式（`HessMode 0`）。"
 
 #: ../../source/contents/structurereactivity/irc.md:266
 #, python-format
@@ -167,13 +187,15 @@ msgid ""
 "computed by  including either `Direction forward` or `Direction backward` in"
 " the `%irc` block."
 msgstr ""
+"位移方向也可以使用 `%irc` 块中的 `Direction` 关键字进行控制。如果只需要一个方向，可以通过在 `%irc` 块中包含 "
+"`Direction forward` 或 `Direction backward` 来计算。"
 
 #: ../../source/contents/structurereactivity/irc.md:270
 msgid ""
 "Additionally, `Direction down` can be selected to continue a downhill "
 "calculation  on an unconverged IRC calculation, starting from a geometry "
 "where the gradient  is not negligible."
-msgstr ""
+msgstr "此外，可以选择 `Direction down` 以在未收敛的 IRC 计算上继续进行下坡计算，从梯度不可忽略的几何结构开始。"
 
 #: ../../source/contents/structurereactivity/irc.md:274
 msgid "Method"
@@ -190,10 +212,13 @@ msgid ""
 " is   controlled by the keyword `Method` (`Morokuma` or `LQA`) in the `%irc`"
 " block."
 msgstr ""
+"ORCA 中的 IRC 实现允许通过使用最陡下降（SD）算法跟踪核（质量加权）梯度，或者通过结合 Hessian 信息的局部二次近似（LQA）方法 "
+"{cite}`Page:JCP1988`（这是默认选项）来执行方程 {eq}`eqn:IRCdeff` 的数值积分。此选择由 `%irc` 块中的关键字"
+" `Method`（`Morokuma` 或 `LQA`）控制。"
 
 #: ../../source/contents/structurereactivity/irc.md:283
 msgid "Initial Step"
-msgstr ""
+msgstr "初始步"
 
 #: ../../source/contents/structurereactivity/irc.md:285
 msgid ""
@@ -206,6 +231,9 @@ msgid ""
 "`Init_Displ DE` and specifying the expected energy change with "
 "`DE_Init_Displ`."
 msgstr ""
+"在 `forward` 和 `backward` 方向上，从归一化的选定特征向量获得的位移均按常数因子进行缩放。默认情况下，此缩放因子由关键字 "
+"`Scale_Init_Displ` 控制。或者，假设梯度为零，可以根据与所选振动模式相关的预期能量变化来估计位移。此选项通过包含 "
+"`Init_Displ DE` 并使用 `DE_Init_Displ` 指定预期能量变化来启用。"
 
 #: ../../source/contents/structurereactivity/irc.md:293
 msgid ""
@@ -215,10 +243,12 @@ msgid ""
 "Additionally, a non-negligible  gradient may cause both directions to "
 "converge to the same final geometry."
 msgstr ""
+"TS 几何结构的质量对于准确的 IRC 计算至关重要。如果 TS "
+"收敛得不够好，导致梯度不可忽略，则每个方向的初始步可能不准确。此外，不可忽略的梯度可能导致两个方向收敛到相同的最终几何结构。"
 
 #: ../../source/contents/structurereactivity/irc.md:299
 msgid "IRC Iteration Step"
-msgstr ""
+msgstr "IRC 迭代步"
 
 #: ../../source/contents/structurereactivity/irc.md:301
 #, python-brace-format
@@ -235,23 +265,30 @@ msgid ""
 "{numref}`tab:structurereactivity.irc.keywordlist`. Further details on the SD"
 " and LQA methods are provided in the following subsections."
 msgstr ""
+"在初始位移之后，当使用 `Direction forward`、`Direction backward`、`Direction both` "
+"时，或者如果选择了 `Direction down`，则在第一步期间，IRC 迭代根据所选方法（SD 或 "
+"LQA）进行。根据所选方法，可以应用额外的校正步。对于 SD 方法，可以引入校正步，正如 Morokuma 及其同事 "
+"{cite}`Morokuma:JCP1977` 所建议的那样。在 LQA 方法中，可以使用 Bulirsch-Stoer（BS）校正来细化步长 "
+"{cite}`SchlegelJCTC2005`。启用这些校正的相关关键字列在 "
+"{numref}`tab:structurereactivity.irc.keywordlist` 中。关于 SD 和 LQA "
+"方法的更多详细信息将在以下小节中提供。"
 
 #: ../../source/contents/structurereactivity/irc.md:311
 msgid "LQA/LQA-BS"
-msgstr ""
+msgstr "LQA/LQA-BS"
 
 #: ../../source/contents/structurereactivity/irc.md:313
 msgid ""
 "Under the LQA scheme (`Method LQA`), each iteration proceeds through the "
 "following steps."
-msgstr ""
+msgstr "在 LQA 方案（`Method LQA`）下，每次迭代通过以下步骤进行。"
 
 #: ../../source/contents/structurereactivity/irc.md:315
 msgid ""
 "First, an optimal step size is determined to perform the LQA step. For a "
 "given step size  $\\Delta s$, an auxiliary step size $\\Delta t$ is obtained"
 " by numerically integrating"
-msgstr ""
+msgstr "首先，确定执行 LQA 步的最佳步长。对于给定的步长 $\\Delta s$，通过数值积分获得辅助步长 $\\Delta t$"
 
 #: ../../source/contents/structurereactivity/irc.md:318
 msgid ""
@@ -265,21 +302,21 @@ msgstr ""
 msgid ""
 "This integration may reduce the selected step size $\\Delta s$, particularly"
 " for geometries  close to convergence."
-msgstr ""
+msgstr "这种积分可能会减小所选步长 $\\Delta s$，特别是对于接近收敛的几何结构。"
 
 #: ../../source/contents/structurereactivity/irc.md:324
 msgid "The LQA step is then carried out as"
-msgstr ""
+msgstr "然后执行 LQA 步，即"
 
 #: ../../source/contents/structurereactivity/irc.md:326
 msgid " x(t) = x_0 + A(t)g_0"
-msgstr ""
+msgstr " x(t) = x_0 + A(t)g_0"
 
 #: ../../source/contents/structurereactivity/irc.md:329
 msgid ""
 "where the matrix $A(t)$ is constructed from the eigenvalues and eigenvectors"
 " of the Hessian as"
-msgstr ""
+msgstr "其中矩阵 $A(t)$ 由 Hessian 的特征值和特征向量构造为"
 
 #: ../../source/contents/structurereactivity/irc.md:331
 msgid " A(t) = U\\alpha(t)U^\\dagger     "
@@ -287,7 +324,7 @@ msgstr " A(t) = U\\alpha(t)U^\\dagger     "
 
 #: ../../source/contents/structurereactivity/irc.md:334
 msgid " \\alpha_{ii}(t) = \\frac{e^{-\\lambda_{ii} t}-1}{\\lambda_{ii}}"
-msgstr ""
+msgstr " \\alpha_{ii}(t) = \\frac{e^{-\\lambda_{ii} t}-1}{\\lambda_{ii}}"
 
 #: ../../source/contents/structurereactivity/irc.md:337
 #, python-format
@@ -299,22 +336,29 @@ msgid ""
 " t$ determination. This adjustment can be repeated up to ten times  "
 "according to the following criteria:"
 msgstr ""
+"如果使用 `%irc` 块中的 `Adapt_Scale_Displ true` 请求自适应缩放，则将 LQA "
+"步产生的能量变化与预测的能量变化进行比较。如果它落在预定义的信赖域之外，则重新调整 $\\Delta s$ 并返回到 $\\Delta t$ "
+"的确定过程。根据以下标准，此调整最多可重复十次："
 
 #: ../../source/contents/structurereactivity/irc.md:343
 msgid ""
 "If $\\frac{\\Delta E}{\\Delta E_{LQA}}$ is less than `Rout` or greater than "
 "2 -  `Rout` => $\\Delta s$ is decreased `AlphaDec` times."
 msgstr ""
+"如果 $\\frac{\\Delta E}{\\Delta E_{LQA}}$ 小于 `Rout` 或大于 2 - `Rout` => $\\Delta"
+" s$ 减小 `AlphaDec` 倍。"
 
 #: ../../source/contents/structurereactivity/irc.md:345
 msgid ""
 "If $\\frac{\\Delta E}{\\Delta E_{LQA}}$ is greater than `Rwith` and less "
 "than 2 -  `Rwith` => $\\Delta s$ is increased by the factor `AlphaInc`."
 msgstr ""
+"如果 $\\frac{\\Delta E}{\\Delta E_{LQA}}$ 大于 `Rwith` 且小于 2 - `Rwith` => "
+"$\\Delta s$ 增加 `AlphaInc` 倍。"
 
 #: ../../source/contents/structurereactivity/irc.md:347
 msgid "Otherwise the LQA step is accepted."
-msgstr ""
+msgstr "否则接受 LQA 步。"
 
 #: ../../source/contents/structurereactivity/irc.md:350
 msgid ""
@@ -322,6 +366,8 @@ msgid ""
 "initial   value.   $\\Delta s$ also has a secondary maximum limit and cannot"
 " exceed the value specified   by `SZMax`."
 msgstr ""
+"$\\Delta s$ 的值被限制在其初始值的 $1/64$ 到 $16$ 倍范围内。$\\Delta s$ 还有一个次要的最大限制，不能超过 "
+"`SZMax` 指定的值。"
 
 #: ../../source/contents/structurereactivity/irc.md:356
 msgid ""
@@ -335,6 +381,11 @@ msgid ""
 "`LQACalc_BofillUpdate` (default). These options allow balancing "
 "computational cost  and accuracy during the IRC iterations."
 msgstr ""
+"在接受 LQA 步后，根据输入文件中 `LQAHess` 指定的方法计算或更新 Hessian。可以使用 `LQAHess "
+"LQACalc_NumFreq` 在每一步数值重新计算 Hessian，或者如果 ORCA 中可用，使用 `LQAHess "
+"LQACalc_AnFreq` "
+"解析计算。或者，可以根据前一步位移的梯度变化，使用几种更新方案之一进行更新：`LQACalc_RuedenbergUpdate`、`LQACalc_MSUpdate`、`LQACalc_PSBUpdate`"
+" 或 `LQACalc_BofillUpdate`（默认）。这些选项允许在 IRC 迭代期间平衡计算成本和准确性。"
 
 #: ../../source/contents/structurereactivity/irc.md:365
 #, python-brace-format
@@ -347,6 +398,9 @@ msgid ""
 "Richardson extrapolation until either  the threshold `BSRichThresh` is "
 "reached or the maximum number of iterations `BSRichMaxIter`  is exceeded."
 msgstr ""
+"最后，可以在 LQA 步之后应用 Bulirsch-Stoer（BS）校正。此校正基于初始和最终几何结构的能量、梯度和 "
+"Hessian，构造一个拟合的、距离加权的 PES 插值函数。然后使用 `BSNEuler` 指定的步数对方程 {eq}`eqn:IRCdeff` "
+"进行欧拉积分，随后进行 Richardson 外推，直到达到阈值 `BSRichThresh` 或超过最大迭代次数 `BSRichMaxIter`。"
 
 #: ../../source/contents/structurereactivity/irc.md:374
 msgid ""
@@ -354,10 +408,11 @@ msgid ""
 "displacement may be  further adjusted by includeing `InitBSCorrector true` "
 "in he input file."
 msgstr ""
+"当请求 Bulirsch-Stoer 校正时，可以通过在输入文件中包含 `InitBSCorrector true` 来进一步调整部分初始位移。"
 
 #: ../../source/contents/structurereactivity/irc.md:378
 msgid "SD/Morokuma"
-msgstr ""
+msgstr "SD/Morokuma"
 
 #: ../../source/contents/structurereactivity/irc.md:380
 msgid ""
@@ -365,6 +420,7 @@ msgid ""
 " two main steps,  each of which involves multiple single-point (SP) and "
 "gradient calculations:"
 msgstr ""
+"在 SD/Morokuma 方案（`Method Morokuma`）下，每次迭代由两个主要步骤组成，每个步骤都涉及多次单点（SP）和梯度计算："
 
 #: ../../source/contents/structurereactivity/irc.md:383
 msgid "Initial steepest descent (SD) step:"
@@ -376,18 +432,19 @@ msgid ""
 "`Scale_Displ_SD`, and the resulting displacement vector (SD1) is applied to "
 "G0."
 msgstr ""
+"将起始几何结构（G0）的梯度（grad0）归一化并用 `Scale_Displ_SD` 缩放，然后将所得位移向量（SD1）施加到 G0 上。"
 
 #: ../../source/contents/structurereactivity/irc.md:389
 msgid ""
 "Optional (if `SD_ParabolicFit` is `true`): If SD1 increases the energy, a "
 "linear search is performed along the direction of the displacement vector:"
-msgstr ""
+msgstr "可选（若 `SD_ParabolicFit` 为 `true`）：如果 SD1 使能量升高，则沿位移向量的方向进行线性搜索："
 
 #: ../../source/contents/structurereactivity/irc.md:393
 msgid ""
 "The displacement vector SD1 is scaled by 0.5 (SD2 = 0.5 x SD1) and again "
 "added to G0."
-msgstr ""
+msgstr "位移向量 SD1 缩放 0.5（SD2 = 0.5 x SD1）并再次加到 G0 上。"
 
 #: ../../source/contents/structurereactivity/irc.md:396
 msgid ""
@@ -396,6 +453,8 @@ msgid ""
 "after SD1 and after SD2 step). SD3 has the same direction as SD1 and SD2, "
 "but can have a different length."
 msgstr ""
+"利用三个单点能（G0、施加 SD1 步之后的几何结构和施加 SD2 步之后的几何结构）进行抛物线拟合，以求得使能量最小的位移向量（SD3）。SD3 与 "
+"SD1 和 SD2 方向相同，但长度可以不同。"
 
 #: ../../source/contents/structurereactivity/irc.md:402
 msgid ""
@@ -403,6 +462,8 @@ msgid ""
 " between 0 and the length of SD1. If that is the case, the maximum length is"
 " determined by SD1, the minimum length is zero."
 msgstr ""
+"关键字 Interpolate_only 控制 SD3 的长度是否必须介于 0 与 SD1 的长度之间。如果是，则最大长度由 SD1 "
+"决定，最小长度为零。"
 
 #: ../../source/contents/structurereactivity/irc.md:407
 msgid ""
@@ -414,7 +475,7 @@ msgstr "在所得几何结构 G1（G0+SD1 或 G0+SD3）处计算梯度（grad1�
 msgid ""
 "Optional (if `Do_SD_Corr` is `true`): Correction to the steepest descent "
 "step:"
-msgstr ""
+msgstr "可选（若 `Do_SD_Corr` 为 `true`）：对最陡下降步的校正："
 
 #: ../../source/contents/structurereactivity/irc.md:413
 msgid ""
@@ -429,10 +490,12 @@ msgid ""
 "of SD1 or SD3, and the resulting displacement vector (SDC1) is applied to "
 "G1."
 msgstr ""
+"将该向量归一化，按 `Scale_Displ_SD_Corr` 乘以 SD1 或 SD3 的长度进行缩放，然后将所得位移向量（SDC1）施加到 G1 "
+"上。"
 
 #: ../../source/contents/structurereactivity/irc.md:421
 msgid "Optional (if `SD_Corr_ParabolicFit` is `true`):"
-msgstr ""
+msgstr "可选（若 `SD_Corr_ParabolicFit` 为 `true`）："
 
 #: ../../source/contents/structurereactivity/irc.md:423
 msgid ""
@@ -474,29 +537,31 @@ msgstr "检查新几何结构处的梯度是否收敛。"
 
 #: ../../source/contents/structurereactivity/irc.md:444
 msgid "Optional (if `Adapt_Scale_Displ` is true):"
-msgstr ""
+msgstr "可选（若 `Adapt_Scale_Displ` 为 true）："
 
 #: ../../source/contents/structurereactivity/irc.md:446
 msgid ""
 "If the resulting overall step size is smaller than 0.5 times "
 "`Scale_Displ_SD`, `Scale_Displ_SD` is multiplied by 0.5."
-msgstr ""
+msgstr "如果所得的总步长小于 0.5 倍的 `Scale_Displ_SD`，则将 `Scale_Displ_SD` 乘以 0.5。"
 
 #: ../../source/contents/structurereactivity/irc.md:449
 msgid ""
 "If the resulting overall step size is larger than 2 times `Scale_Displ_SD`, "
 "`Scale_Displ_SD` is multiplied by 2."
-msgstr ""
+msgstr "如果所得的总步长大于 2 倍的 `Scale_Displ_SD`，则将 `Scale_Displ_SD` 乘以 2。"
 
 #: ../../source/contents/structurereactivity/irc.md:452
 msgid ""
 "`Scale_Displ_SD` may not become smaller than $1/16$ times the initial "
 "`Scale_Displ_SD` and not larger than $4$ times the initial `Scale_Displ_SD`."
 msgstr ""
+"`Scale_Displ_SD` 不得小于初始 `Scale_Displ_SD` 的 $1/16$ 倍，也不得大于初始 `Scale_Displ_SD`"
+" 的 $4$ 倍。"
 
 #: ../../source/contents/structurereactivity/irc.md:456
 msgid "Convergency"
-msgstr ""
+msgstr "收敛性"
 
 #: ../../source/contents/structurereactivity/irc.md:458
 #, python-format
@@ -509,12 +574,16 @@ msgid ""
 "values are independent from the geometry optimization ones and should be   "
 "specified in the `%irc` block."
 msgstr ""
+"一旦请求了 IRC 计算，每个方向最多可以执行 `MaxIter` 步，直到获得满足所选收敛阈值 "
+"`TOLMAXG`、`TOLRMSG`、`TOLMAXD`、`TOLRMSD` 和 `TOLE` 的几何结构。这些值定义方式与 "
+"[几何优化](#tab:structurereactivity.optimization.thresholds) 中使用的值类似，但 IRC "
+"值独立于几何优化值，应在 `%irc` 块中指定。"
 
 #: ../../source/contents/structurereactivity/irc.md:466
 msgid ""
 "Convergence criteria are computed using nuclear Cartesian coordinates, even "
 "when mass-weighted coordinates are requested."
-msgstr ""
+msgstr "即使在请求质量加权坐标时，收敛判据也是使用核笛卡尔坐标计算的。"
 
 #: ../../source/contents/structurereactivity/irc.md:470
 #, python-brace-format
@@ -524,10 +593,13 @@ msgid ""
 "{numref}`tab:structurereactivity.irc.keywords.simple`,  which follow the "
 "same criteria as {numref}`tab:structurereactivity.optimization.thresholds`."
 msgstr ""
+"与几何优化一样，IRC 计算包括预定义的收敛默认值集，总结在 "
+"{numref}`tab:structurereactivity.irc.keywords.simple` 中，它们遵循与 "
+"{numref}`tab:structurereactivity.optimization.thresholds` 相同的判据。"
 
 #: ../../source/contents/structurereactivity/irc.md:479
 msgid "Simple input keywords for IRC calculations."
-msgstr ""
+msgstr "用于 IRC 计算的简单输入关键字。"
 
 #: ../../source/contents/structurereactivity/irc.md:481
 #: ../../source/contents/structurereactivity/irc.md:513
@@ -545,7 +617,7 @@ msgstr "`IRC`"
 
 #: ../../source/contents/structurereactivity/irc.md:484
 msgid "Optimization with default convergence tolerance (Alias: `NormalIRC`)"
-msgstr ""
+msgstr "使用默认收敛容差进行优化（别名：`NormalIRC`）"
 
 #: ../../source/contents/structurereactivity/irc.md:485
 msgid "`LooseIRC`"
@@ -553,7 +625,7 @@ msgstr "`LooseIRC`"
 
 #: ../../source/contents/structurereactivity/irc.md:486
 msgid "Optimization with looser convergence tolerance"
-msgstr ""
+msgstr "使用较宽松的收敛容差进行优化"
 
 #: ../../source/contents/structurereactivity/irc.md:487
 msgid "`NormalIRC`"
@@ -561,7 +633,7 @@ msgstr "`NormalIRC`"
 
 #: ../../source/contents/structurereactivity/irc.md:488
 msgid "Optimization with normal convergence tolerance"
-msgstr ""
+msgstr "使用常规收敛容差进行优化"
 
 #: ../../source/contents/structurereactivity/irc.md:489
 msgid "`TightIRC`"
@@ -569,7 +641,7 @@ msgstr "`TightIRC`"
 
 #: ../../source/contents/structurereactivity/irc.md:490
 msgid "Optimization with tight convergence tolerance"
-msgstr ""
+msgstr "使用紧收敛容差进行优化"
 
 #: ../../source/contents/structurereactivity/irc.md:491
 msgid "`VeryTightIRC`"
@@ -577,12 +649,12 @@ msgstr "`VeryTightIRC`"
 
 #: ../../source/contents/structurereactivity/irc.md:492
 msgid "Optimization with very tight convergence tolerance"
-msgstr ""
+msgstr "使用非常紧的收敛容差进行优化"
 
 #: ../../source/contents/structurereactivity/irc.md:499
 #, python-format
 msgid "Options available in the `%irc` input block"
-msgstr ""
+msgstr "`%irc` 输入块中的可用选项"
 
 #: ../../source/contents/structurereactivity/irc.md:501
 #, python-brace-format, python-format
@@ -592,11 +664,13 @@ msgid ""
 "allow fine-tuning of the  algorithm, Hessian handling, step-size control, "
 "and convergence thresholds."
 msgstr ""
+"表 {numref}`tab:structurereactivity.irc.keywordlist` 提供了 `%irc` "
+"输入块中可用的完整选项集，这些选项允许对算法、Hessian 矩阵处理、步长控制和收敛阈值进行微调。"
 
 #: ../../source/contents/structurereactivity/irc.md:508
 #, python-format
 msgid "`%irc` block input keywords."
-msgstr ""
+msgstr "`%irc` 块输入关键字。"
 
 #: ../../source/contents/structurereactivity/irc.md:514
 msgid "Option / Value"
@@ -617,7 +691,7 @@ msgstr "整数"
 
 #: ../../source/contents/structurereactivity/irc.md:519
 msgid "Controls verbosity of IRC output."
-msgstr ""
+msgstr "控制 IRC 输出的详细程度。"
 
 #: ../../source/contents/structurereactivity/irc.md:521
 msgid "`Direction`"
@@ -629,7 +703,7 @@ msgstr "`both`"
 
 #: ../../source/contents/structurereactivity/irc.md:523
 msgid "Compute `forward` and `backward` directions. (default)"
-msgstr ""
+msgstr "计算 `forward`（正向）和 `backward`（反向）方向。（默认）"
 
 #: ../../source/contents/structurereactivity/irc.md:525
 msgid "`forward`"
@@ -639,7 +713,7 @@ msgstr "`forward`"
 msgid ""
 "Compute the “positive” direction, following the initial eigenmode of the "
 "Hessian."
-msgstr ""
+msgstr "计算“正”方向，沿 Hessian 矩阵的初始本征模进行。"
 
 #: ../../source/contents/structurereactivity/irc.md:528
 msgid "`backward`"
@@ -649,7 +723,7 @@ msgstr "`backward`"
 msgid ""
 "Compute the “negative” direction, opposite to the initial eigenmode of the "
 "Hessian."
-msgstr ""
+msgstr "计算“负”方向，与 Hessian 矩阵的初始本征模相反。"
 
 #: ../../source/contents/structurereactivity/irc.md:531
 msgid "`down`"
@@ -657,7 +731,7 @@ msgstr "`down`"
 
 #: ../../source/contents/structurereactivity/irc.md:532
 msgid "Proceed in the downhill direction."
-msgstr ""
+msgstr "沿能量下降方向进行。"
 
 #: ../../source/contents/structurereactivity/irc.md:534
 msgid "`MaxIter`"
@@ -665,7 +739,7 @@ msgstr "`MaxIter`"
 
 #: ../../source/contents/structurereactivity/irc.md:536
 msgid "Maximum number of IRC steps per direction (default: `20`)"
-msgstr ""
+msgstr "每个方向的最大 IRC 步数（默认：`20`）"
 
 #: ../../source/contents/structurereactivity/irc.md:538
 msgid "`Method`"
@@ -678,7 +752,7 @@ msgstr "`Morokuma`"
 #: ../../source/contents/structurereactivity/irc.md:540
 #, python-brace-format
 msgid "Use a steepest-descent algorithm to integrate Eq. {eq}`eqn:IRCdeff`."
-msgstr ""
+msgstr "使用最速下降算法来积分方程 {eq}`eqn:IRCdeff`。"
 
 #: ../../source/contents/structurereactivity/irc.md:542
 msgid "`LQA`"
@@ -689,7 +763,7 @@ msgstr "`LQA`"
 msgid ""
 "Use a local-quadratic-approximation algorithm to integrate Eq. "
 "{eq}`eqn:IRCdeff`. (default)"
-msgstr ""
+msgstr "使用局部二次近似算法来积分方程 {eq}`eqn:IRCdeff`。（默认）"
 
 #: ../../source/contents/structurereactivity/irc.md:545
 msgid "`Follow_CoordType`"
@@ -702,7 +776,7 @@ msgstr "`Cartesian`"
 #: ../../source/contents/structurereactivity/irc.md:547
 #, python-brace-format
 msgid "Use cartesian coordinates in Eq. {eq}`eqn:IRCdeff`. (default)"
-msgstr ""
+msgstr "在方程 {eq}`eqn:IRCdeff` 中使用笛卡尔坐标。（默认）"
 
 #: ../../source/contents/structurereactivity/irc.md:549
 msgid "`MassWeighted`"
@@ -711,7 +785,7 @@ msgstr "`MassWeighted`"
 #: ../../source/contents/structurereactivity/irc.md:550
 #, python-brace-format
 msgid "Use mass-weighted coordinates in Eq. {eq}`eqn:IRCdeff`."
-msgstr ""
+msgstr "在方程 {eq}`eqn:IRCdeff` 中使用质量加权坐标。"
 
 #: ../../source/contents/structurereactivity/irc.md:552
 msgid "`InitHess`"
@@ -723,7 +797,7 @@ msgstr "`read`"
 
 #: ../../source/contents/structurereactivity/irc.md:554
 msgid "Read the initial Hessian from file."
-msgstr ""
+msgstr "从文件读取初始 Hessian 矩阵。"
 
 #: ../../source/contents/structurereactivity/irc.md:556
 msgid "`Calc_anfreq`"
@@ -733,7 +807,7 @@ msgstr "`Calc_anfreq`"
 msgid ""
 "Compute the initial Hessian analytically (may conflict with other input "
 "options)."
-msgstr ""
+msgstr "解析计算初始 Hessian 矩阵（可能与其他输入选项冲突）。"
 
 #: ../../source/contents/structurereactivity/irc.md:559
 msgid "`Calc_numfreq`"
@@ -741,7 +815,7 @@ msgstr "`Calc_numfreq`"
 
 #: ../../source/contents/structurereactivity/irc.md:560
 msgid "Compute the initial Hessian numerically."
-msgstr ""
+msgstr "数值计算初始 Hessian 矩阵。"
 
 #: ../../source/contents/structurereactivity/irc.md:562
 msgid "`HessMode`"
@@ -749,7 +823,7 @@ msgstr "`HessMode`"
 
 #: ../../source/contents/structurereactivity/irc.md:564
 msgid "Mode of the Hessian used for the initial displacement (default: 0)."
-msgstr ""
+msgstr "用于初始位移的 Hessian 矩阵模（默认：0）。"
 
 #: ../../source/contents/structurereactivity/irc.md:566
 msgid "`Hess_Filename`"
@@ -761,7 +835,7 @@ msgstr "字符串"
 
 #: ../../source/contents/structurereactivity/irc.md:568
 msgid "File containing the input Hessian (must be used with `InitHess read`)."
-msgstr ""
+msgstr "包含输入 Hessian 矩阵的文件（必须与 `InitHess read` 一起使用）。"
 
 #: ../../source/contents/structurereactivity/irc.md:570
 msgid "`Init_Displ`"
@@ -773,7 +847,7 @@ msgstr "`length`"
 
 #: ../../source/contents/structurereactivity/irc.md:572
 msgid "Use a fixed step size for the initial displacement."
-msgstr ""
+msgstr "对初始位移使用固定步长。"
 
 #: ../../source/contents/structurereactivity/irc.md:574
 msgid "`DE`"
@@ -781,7 +855,7 @@ msgstr "`DE`"
 
 #: ../../source/contents/structurereactivity/irc.md:575
 msgid "Estimate the step size from a predicted energy change."
-msgstr ""
+msgstr "根据预测的能量变化估算步长。"
 
 #: ../../source/contents/structurereactivity/irc.md:577
 msgid "`Scale_Init_Displ`"
@@ -804,14 +878,14 @@ msgstr "`Scale_Init_Displ`"
 #: ../../source/contents/structurereactivity/irc.md:701
 #: ../../source/contents/structurereactivity/irc.md:705
 msgid "Float"
-msgstr ""
+msgstr "浮点数"
 
 #: ../../source/contents/structurereactivity/irc.md:579
 #, python-brace-format
 msgid ""
 "Step size for initial displacement from TS. (default option 0.1 $Bohr$ or "
 "$Bohr * Dalton^{0.5}$ )"
-msgstr ""
+msgstr "从过渡态（TS）出发的初始位移步长。（默认选项 0.1 $Bohr$ 或 $Bohr * Dalton^{0.5}$ ）"
 
 #: ../../source/contents/structurereactivity/irc.md:581
 msgid "`DE_Init_Displ`"
@@ -821,7 +895,7 @@ msgstr "`DE_Init_Displ`"
 msgid ""
 "Target energy difference for initial displacement based on provided Hessian "
 "(Default: 2 mEh)"
-msgstr ""
+msgstr "基于所提供 Hessian 矩阵的初始位移目标能量差（默认：2 mEh）"
 
 #: ../../source/contents/structurereactivity/irc.md:585
 msgid "`LQAHess`"
@@ -833,7 +907,7 @@ msgstr "`LQACalc_AnFreq`"
 
 #: ../../source/contents/structurereactivity/irc.md:587
 msgid "Recompute the Hessian analytically after each LQA step."
-msgstr ""
+msgstr "在每一步 LQA 之后解析重新计算 Hessian 矩阵。"
 
 #: ../../source/contents/structurereactivity/irc.md:589
 msgid "`LQACalc_NumFreq`"
@@ -841,7 +915,7 @@ msgstr "`LQACalc_NumFreq`"
 
 #: ../../source/contents/structurereactivity/irc.md:590
 msgid "Recompute the Hessian numerically after each LQA step."
-msgstr ""
+msgstr "在每一步 LQA 之后数值重新计算 Hessian 矩阵。"
 
 #: ../../source/contents/structurereactivity/irc.md:592
 msgid "`LQACalc_RuedenbergUpdate`"
@@ -849,7 +923,7 @@ msgstr "`LQACalc_RuedenbergUpdate`"
 
 #: ../../source/contents/structurereactivity/irc.md:593
 msgid "Update the Hessian using the Ruedenberg scheme after each LQA step."
-msgstr ""
+msgstr "在每一步 LQA 之后使用 Ruedenberg 方案更新 Hessian 矩阵。"
 
 #: ../../source/contents/structurereactivity/irc.md:595
 msgid "`LQACalc_MSUpdate`"
@@ -859,7 +933,7 @@ msgstr "`LQACalc_MSUpdate`"
 msgid ""
 "Update the Hessian using the Murtagh-Sargent (SR1) scheme after each LQA "
 "step."
-msgstr ""
+msgstr "在每一步 LQA 之后使用 Murtagh-Sargent (SR1) 方案更新 Hessian 矩阵。"
 
 #: ../../source/contents/structurereactivity/irc.md:598
 msgid "`LQACalc_PSBUpdate`"
@@ -869,7 +943,7 @@ msgstr "`LQACalc_PSBUpdate`"
 msgid ""
 "Update the Hessian using the Powell-Symmetric-Broyden (PSB) scheme after "
 "each LQA step."
-msgstr ""
+msgstr "在每一步 LQA 之后使用 Powell-Symmetric-Broyden (PSB) 方案更新 Hessian 矩阵。"
 
 #: ../../source/contents/structurereactivity/irc.md:601
 msgid "`LQACalc_BofillUpdate`"
@@ -878,7 +952,7 @@ msgstr "`LQACalc_BofillUpdate`"
 #: ../../source/contents/structurereactivity/irc.md:602
 msgid ""
 "Update the Hessian using the Bofill scheme after each LQA step. (default)"
-msgstr ""
+msgstr "在每一步 LQA 之后使用 Bofill 方案更新 Hessian 矩阵。（默认）"
 
 #: ../../source/contents/structurereactivity/irc.md:604
 msgid "`Scale_Displ_SD`"
@@ -889,7 +963,7 @@ msgstr "`Scale_Displ_SD`"
 msgid ""
 "Initial step size for normal IRC steps (default: 0.15 $Bohr$ or $Bohr * "
 "Dalton^{0.5}$ )"
-msgstr ""
+msgstr "常规 IRC 步骤的初始步长（默认：0.15 $Bohr$ 或 $Bohr * Dalton^{0.5}$ ）"
 
 #: ../../source/contents/structurereactivity/irc.md:608
 msgid "`Adapt_Scale_Displ`"
@@ -909,7 +983,7 @@ msgstr "布尔值"
 
 #: ../../source/contents/structurereactivity/irc.md:610
 msgid "Allow automatic adjustment of Scale_Displ_SD (default: true)."
-msgstr ""
+msgstr "允许自动调整 Scale_Displ_SD（默认：true）。"
 
 #: ../../source/contents/structurereactivity/irc.md:612
 msgid "`Scale_Displ_SD_Corr`"
@@ -919,7 +993,7 @@ msgstr "`Scale_Displ_SD_Corr`"
 msgid ""
 "Scaling factor for scaling the correction step to the SD step. It is "
 "multiplied by the length of the final 1st SD step (default: 0.333)"
-msgstr ""
+msgstr "用于将校正步长缩放至 SD 步长的缩放因子。它乘以最终第 1 个 SD 步长的长度（默认：0.333）"
 
 #: ../../source/contents/structurereactivity/irc.md:616
 msgid "`Do_SD_Corr`"
@@ -928,7 +1002,7 @@ msgstr "`Do_SD_Corr`"
 #: ../../source/contents/structurereactivity/irc.md:618
 msgid ""
 "Apply a correction to the 1st SD step on `Method Morokuma`. (default: true)"
-msgstr ""
+msgstr "在 `Method Morokuma` 上对第 1 个 SD 步长应用校正。（默认：true）"
 
 #: ../../source/contents/structurereactivity/irc.md:620
 msgid "`SD_ParabolicFit`"
@@ -938,7 +1012,7 @@ msgstr "`SD_ParabolicFit`"
 msgid ""
 "Do a parabolic fit for finding an optimal SD step length on `Method "
 "Morokuma`. (default: true)"
-msgstr ""
+msgstr "在 `Method Morokuma` 上进行抛物线拟合以寻找最佳 SD 步长。（默认：true）"
 
 #: ../../source/contents/structurereactivity/irc.md:624
 msgid "`SD_Corr_ParabolicFit`"
@@ -948,7 +1022,7 @@ msgstr "`SD_Corr_ParabolicFit`"
 msgid ""
 "Do a parabolic fit for finding an optimal correction step length on `Method "
 "Morokuma`. (default: true)"
-msgstr ""
+msgstr "在 `Method Morokuma` 上进行抛物线拟合以寻找最佳校正步长。（默认：true）"
 
 #: ../../source/contents/structurereactivity/irc.md:628
 msgid "`Interpolate_only`"
@@ -958,7 +1032,7 @@ msgstr "`Interpolate_only`"
 msgid ""
 "Only allow interpolation for parabolic fit, not extrapolation on `Method "
 "Morokuma`."
-msgstr ""
+msgstr "在 `Method Morokuma` 上仅允许对抛物线拟合进行插值，不允许外推。"
 
 #: ../../source/contents/structurereactivity/irc.md:632
 msgid "`TStepSize`"
@@ -969,7 +1043,7 @@ msgstr "`TStepSize`"
 msgid ""
 "Stepsize for integration of equation {eq}`eqn:tintegration`. (default: "
 "Gradient-based adaptive)."
-msgstr ""
+msgstr "方程 {eq}`eqn:tintegration` 积分的步长。（默认：基于梯度的自适应）。"
 
 #: ../../source/contents/structurereactivity/irc.md:636
 msgid "`NTSteps`"
@@ -980,7 +1054,7 @@ msgstr "`NTSteps`"
 msgid ""
 "Maximum number of integration steps for Eq. {eq}`eqn:tintegration`. (default"
 " $10^6$)"
-msgstr ""
+msgstr "方程 {eq}`eqn:tintegration` 的最大积分步数。（默认 $10^6$）"
 
 #: ../../source/contents/structurereactivity/irc.md:640
 msgid "`Rout`"
@@ -990,7 +1064,7 @@ msgstr "`Rout`"
 msgid ""
 "Trust radius beyond which LQA prediction is considered unreliable in `LQA`. "
 "(default 0.6)"
-msgstr ""
+msgstr "在 `LQA` 中，超过该信任半径则认为 LQA 预测不可靠。（默认 0.6）"
 
 #: ../../source/contents/structurereactivity/irc.md:644
 msgid "`Rwith`"
@@ -1000,7 +1074,7 @@ msgstr "`Rwith`"
 msgid ""
 "Trust radius within which LQA prediction is considered really accurate in "
 "`LQA`. (default 0.8)"
-msgstr ""
+msgstr "在 `LQA` 中，在该信任半径内认为 LQA 预测非常准确。（默认 0.8）"
 
 #: ../../source/contents/structurereactivity/irc.md:648
 msgid "`AlphaInc`"
@@ -1008,7 +1082,7 @@ msgstr "`AlphaInc`"
 
 #: ../../source/contents/structurereactivity/irc.md:650
 msgid "Factor to increase trust radius ion `LQA`. (default 1.30)"
-msgstr ""
+msgstr "在 `LQA` 中增加信任半径的因子。（默认 1.30）"
 
 #: ../../source/contents/structurereactivity/irc.md:652
 msgid "`AlphaDec`"
@@ -1016,11 +1090,11 @@ msgstr "`AlphaDec`"
 
 #: ../../source/contents/structurereactivity/irc.md:653
 msgid "float"
-msgstr ""
+msgstr "浮点数"
 
 #: ../../source/contents/structurereactivity/irc.md:654
 msgid "Factor to decrease trust radius in `LQA`. (default 1.50)"
-msgstr ""
+msgstr "在 `LQA` 中减小信任半径的因子。（默认 1.50）"
 
 #: ../../source/contents/structurereactivity/irc.md:656
 msgid "`SZMax`"
@@ -1031,7 +1105,7 @@ msgstr "`SZMax`"
 msgid ""
 "Maximum allowed step size in `LQA`. (default 0.3 $Bohr$ or $Bohr * "
 "Dalton^{0.5}$)"
-msgstr ""
+msgstr "`LQA` 中的最大允许步长。（默认 0.3 $Bohr$ 或 $Bohr * Dalton^{0.5}$）"
 
 #: ../../source/contents/structurereactivity/irc.md:660
 msgid "`BSCorrector`"
@@ -1041,7 +1115,7 @@ msgstr "`BSCorrector`"
 msgid ""
 "Enables the Bulirsch-Stoer (BS) corrector step after each accepted `LQA` "
 "step (default: `false`)."
-msgstr ""
+msgstr "在每一步被接受的 `LQA` 步骤后启用 Bulirsch-Stoer (BS) 校正步长（默认：`false`）。"
 
 #: ../../source/contents/structurereactivity/irc.md:664
 msgid "`InitBSCorrector`"
@@ -1052,6 +1126,7 @@ msgid ""
 "Applies a BS corrector step to the very first displacement from the TS. "
 "Requires `Method LQA` and `BSCorrector true` (default: `false`)."
 msgstr ""
+"对从过渡态（TS）出发的最初位移应用 BS 校正步长。需要 `Method LQA` 和 `BSCorrector true`（默认：`false`）。"
 
 #: ../../source/contents/structurereactivity/irc.md:668
 msgid "`BSLQADirThresh`"
@@ -1060,7 +1135,7 @@ msgstr "`BSLQADirThresh`"
 #: ../../source/contents/structurereactivity/irc.md:670
 msgid ""
 "Threshold value that triggers BS correction when `InitBSCorrector true`."
-msgstr ""
+msgstr "当 `InitBSCorrector true` 时触发 BS 校正的阈值。"
 
 #: ../../source/contents/structurereactivity/irc.md:672
 msgid "`BSNEuler`"
@@ -1070,7 +1145,7 @@ msgstr "`BSNEuler`"
 msgid ""
 "Number of Euler integration steps performed during the BS corrector step "
 "(default: 100)"
-msgstr ""
+msgstr "在 BS 校正步长期间执行的欧拉积分步数（默认：100）"
 
 #: ../../source/contents/structurereactivity/irc.md:676
 msgid "`BSRichMaxIter`"
@@ -1079,7 +1154,7 @@ msgstr "`BSRichMaxIter`"
 #: ../../source/contents/structurereactivity/irc.md:678
 msgid ""
 "Maximum number of Richardson extrapolation iterations allowed (default: 20)"
-msgstr ""
+msgstr "允许的最大 Richardson 外推迭代次数（默认：20）"
 
 #: ../../source/contents/structurereactivity/irc.md:680
 msgid "`BSRichThresh`"
@@ -1089,7 +1164,7 @@ msgstr "`BSRichThresh`"
 #, python-brace-format
 msgid ""
 "Convergence threshold for Richardson extrapolation (default: $10^{-6}$)"
-msgstr ""
+msgstr "Richardson 外推的收敛阈值（默认：$10^{-6}$）"
 
 #: ../../source/contents/structurereactivity/irc.md:684
 msgid "`BSUpdateHG`"
@@ -1098,7 +1173,7 @@ msgstr "`BSUpdateHG`"
 #: ../../source/contents/structurereactivity/irc.md:686
 msgid ""
 "If `true`, the Hessian is updated after completing a BS corrector step."
-msgstr ""
+msgstr "如果为 `true`，则在完成 BS 校正步长后更新 Hessian 矩阵。"
 
 #: ../../source/contents/structurereactivity/irc.md:688
 msgid "`TolE`"
@@ -1122,7 +1197,7 @@ msgstr "`TolMaxG`"
 
 #: ../../source/contents/structurereactivity/irc.md:698
 msgid "Convergence threshold for maximum gradient component (a.u.)."
-msgstr ""
+msgstr "最大梯度分量的收敛阈值（a.u.）。"
 
 #: ../../source/contents/structurereactivity/irc.md:700
 msgid "`TolRMSD`"
@@ -1138,7 +1213,7 @@ msgstr "`TolMaxD`"
 
 #: ../../source/contents/structurereactivity/irc.md:706
 msgid "Convergence threshold for maximum displacement (a.u.)."
-msgstr ""
+msgstr "最大位移的收敛阈值（a.u.）。"
 
 #: ../../source/contents/structurereactivity/irc.md:708
 msgid "`ReportProfile`"
@@ -1146,7 +1221,7 @@ msgstr "`ReportProfile`"
 
 #: ../../source/contents/structurereactivity/irc.md:710
 msgid "Store Energy (and its derivatives) vs s in a .IRC.out file."
-msgstr ""
+msgstr "将能量（及其导数）与 s 的关系存储在 .IRC.out 文件中。"
 
 #: ../../source/contents/structurereactivity/irc.md:712
 msgid "`Monitor_Internals`"
@@ -1154,7 +1229,7 @@ msgstr "`Monitor_Internals`"
 
 #: ../../source/contents/structurereactivity/irc.md:714
 msgid "Print up to three user-defined internal coordinates."
-msgstr ""
+msgstr "打印最多三个用户定义的内坐标。"
 
 #: ../../source/contents/structurereactivity/irc.md:716
 #, python-brace-format
@@ -1163,7 +1238,7 @@ msgstr "`{B 0 1}`"
 
 #: ../../source/contents/structurereactivity/irc.md:717
 msgid "(B)onds definition."
-msgstr ""
+msgstr "（B）键定义。"
 
 #: ../../source/contents/structurereactivity/irc.md:719
 #, python-brace-format
@@ -1172,7 +1247,7 @@ msgstr "`{A 0 1 2}`"
 
 #: ../../source/contents/structurereactivity/irc.md:720
 msgid "(A)ngles definition."
-msgstr ""
+msgstr "（A）键角定义。"
 
 #: ../../source/contents/structurereactivity/irc.md:722
 #, python-brace-format
@@ -1181,7 +1256,7 @@ msgstr "`{D 0 1 2 3}`"
 
 #: ../../source/contents/structurereactivity/irc.md:723
 msgid "(D)ihedrals definition."
-msgstr ""
+msgstr "（D）二面角定义。"
 
 #: ../../source/contents/structurereactivity/irc.md:725
 #, python-brace-format
@@ -1190,7 +1265,7 @@ msgstr "`{I 0 1 2 3}`"
 
 #: ../../source/contents/structurereactivity/irc.md:726
 msgid "(I)mpropers definition."
-msgstr ""
+msgstr "（I）非正常二面角定义。"
 
 #: ../../source/contents/structurereactivity/irc.md:727
 msgid "`end`"
@@ -1198,19 +1273,20 @@ msgstr "`end`"
 
 #: ../../source/contents/structurereactivity/irc.md:729
 msgid "`Monitor_Internals` should be closed with an `end`"
-msgstr ""
+msgstr "`Monitor_Internals` 必须以 `end` 结束"
 
 #: ../../source/contents/structurereactivity/irc.md:734
 msgid ""
 "If an initial Hessian is provided, the same method and basis set used for  "
 "optimization and frequency calculations should also be used for the IRC run."
-msgstr ""
+msgstr "如果提供了初始 Hessian，则 IRC 运行应使用与优化和振动频率计算相同的方法和基组。"
 
 #: ../../source/contents/structurereactivity/irc.md:737
 msgid ""
 "The IRC keyword can be requested without, but also together with `OptTS`, "
 "`ScanTS`, `NEB-TS`, `AnFreq` and `NumFreq` keywords."
 msgstr ""
+"IRC 关键字既可以单独使用，也可以与 `OptTS`、`ScanTS`、`NEB-TS`、`AnFreq` 和 `NumFreq` 关键字联用。"
 
 #: ../../source/contents/structurereactivity/irc.md:740
 #, python-format
@@ -1224,6 +1300,10 @@ msgid ""
 " If the latter occurs,  numerical frequencies should be explicitly requested"
 " in the input file."
 msgstr ""
+"默认情况下，ORCA 在开始 IRC 之前会检查是否可用 Hessian 矩阵。如果在 `%irc` 模块中未指定 Hessian "
+"且之前未计算过，则会在 IRC 运行开始时计算一个新的 Hessian "
+"矩阵。默认请求解析频率计算；然而，这些可能与输入文件中的其他关键字不兼容。在这种情况下，ORCA 可能会自动切换到基于数值 Hessian "
+"的振动频率计算或中止计算。如果发生后者，则应在输入文件中显式请求基于数值 Hessian 的振动频率计算。"
 
 #: ../../source/contents/structurereactivity/irc.md:748
 msgid ""

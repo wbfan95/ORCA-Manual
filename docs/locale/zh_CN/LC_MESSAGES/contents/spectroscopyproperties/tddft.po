@@ -47,6 +47,15 @@ msgid ""
 "extensively used for the calculation of X-ray absorption spectra at the "
 "K-edge of a given element."
 msgstr ""
+"ORCA 提供了一个效率较高的单激发组态相互作用（CIS）、“无规相位近似”（RPA）和含时密度泛函理论（TD-"
+"DFT）模块，可用于计算激发能、吸收强度和 CD（圆二色性）强度。其中 TD-DFT 尤为流行，因为它能在与 HF-CIS "
+"大致相同的成本下给出明显更好的结果。然而，TD-DFT "
+"也存在许多陷阱，其中一些已在综述中讨论{cite}`neese2006jbiolinorgchem`{cite}`neese2009coordchemreviews`。TD-"
+"DFT 方法可用于闭壳层和自旋非限制参考态，并包括其共线自旋翻转变体。此外，如 "
+"{ref}`sec:spectroscopyproperties.tddft.rohf` 所述，基于 HF 的 CIS/TDA 和 RPA 支持通用的 "
+"ROHF 参考态。对于已建立的闭壳层、非限制和自旋翻转情形，在支持的情况下提供解析激发态梯度；ROHF 激发能的可用性并不意味着支持 ROHF "
+"激发态梯度。程序还实现了双激发校正，可以改善结果（但也增加计算成本）。它常与下文所述的双杂化泛函一起使用。ORCA 的 TD-DFT "
+"模块还被广泛用于计算给定元素 K 边的 X 射线吸收光谱。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:29
 #, python-brace-format
@@ -229,7 +238,7 @@ msgid ""
 "Structure of the iron-porphyrin used for the prediction of its absorption "
 "spectrum (the structure was obtained from a molecular mechanics calculation "
 "and the iron-imidazole bond length was set to 2.0 Å)."
-msgstr ""
+msgstr "用于预测吸收光谱的铁卟啉结构（该结构由分子力学计算得到，铁-咪唑键长设为 2.0 Å）。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:395
 msgid ""
@@ -269,7 +278,7 @@ msgstr ""
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:428
 msgid "Restricted Open-Shell Hartree--Fock References"
-msgstr ""
+msgstr "限制性开壳层哈特里-福克参考态"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:430
 msgid ""
@@ -280,6 +289,9 @@ msgid ""
 "the ROHF reference. It is not equivalent to unrestricted CIS/RPA, the "
 "separate ROCIS method, or the spin-flip TDA approach described below."
 msgstr ""
+"除了闭壳层和非限制性 HF 参考态外，ORCA 还支持用于 CIS/TDA 和完全无规相位近似（RPA）的**通用限制性开壳层哈特里-"
+"福克（ROHF）**参考态。该实现使用了 ROHF 参考态的轨道旋转空间和耦合系数。它不等同于非限制性 CIS/RPA、独立的 ROCIS "
+"方法或下文所述的自旋翻转 TDA 方法。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:437
 #, python-format
@@ -290,6 +302,8 @@ msgid ""
 "amplitudes. As an example, an ROHF TDA calculation for the OH radical can be"
 " requested using"
 msgstr ""
+"`%cis` 或 `%tddft` 中的 `TDA` 选项用于在两种变体之间进行选择：`TDA true` 使用 Tamm-Dancoff 近似（HF "
+"水平下的 CIS），而 `TDA false` 请求包含前向和后向振幅的完全 RPA。例如，可以使用以下输入请求 OH 自由基的 ROHF TDA 计算"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:457
 #, python-brace-format
@@ -302,6 +316,10 @@ msgid ""
 "{ref}`sec:essentials.ri.ritrafo`. The choice of integral representation "
 "affects computational efficiency, not the ROHF response model itself."
 msgstr ""
+"在此输入中将 `TDA true` 替换为 `TDA false` 即可请求 ROHF RPA 处理。两种变体均可使用 RI-JK "
+"近似，包括常规路径和积分直接路径，以及 {ref}`sec:spectroscopyproperties.tddft.compute.integral`"
+" 和 {ref}`sec:essentials.ri.ritrafo` 中记录的 RI 变换 MO 积分选项。积分表示的选择会影响计算效率，而非 "
+"ROHF 响应模型本身。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:466
 msgid ""
@@ -311,6 +329,8 @@ msgid ""
 " energies should not be taken to imply support for all excited-state "
 "gradients, nonadiabatic couplings, or other downstream properties."
 msgstr ""
+"通用的 ROHF CIS/TDA 和 RPA 实现是一种**基于 HF 参考态的方法**。目前**没有对应的通用 ROKS（限制性开壳层 Kohn-"
+"Sham）TDA/RPA 实现**。特别需要指出的是，ROHF 激发能并不意味着支持所有激发态梯度、非绝热耦合或其他下游性质。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:474
 msgid "Non-Hybrid and Hybrid DFT"
@@ -436,7 +456,7 @@ msgstr ""
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:553
 msgid "Numerical Integration Grids"
-msgstr ""
+msgstr "数值积分网格"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:555
 #, python-brace-format
@@ -447,6 +467,9 @@ msgid ""
 "computation using [RIJCOSX](sec:essentials.ri.rijcosx). For further details "
 "see Sec. {ref}`sec:essentials.numericalintegration.gridothers.tddft`."
 msgstr ""
+"TD-DFT 程序使用特殊的网格进行交换相关项的数值积分，这些网格默认比基态 SCF 网格小。对于使用 "
+"[RIJCOSX](sec:essentials.ri.rijcosx) 的半数值交换矩阵计算也是如此。更多细节请参阅 Sec. "
+"{ref}`sec:essentials.numericalintegration.gridothers.tddft`。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:561
 msgid "Collinear Spin-Flip TDA (SF-TD-DFT)"
@@ -551,6 +574,9 @@ msgid ""
 "the one given as the FINAL SINGLE POINT ENERGY is no IRoot is given). This "
 "last contribution can be either positive or negative, depending on the case."
 msgstr ""
+"现在，**必须特别注意 SF 基态不再是 UHF 基态**，SF 方案下的“新”基态实际上是 STATE 1。可以把 UHF 仅仅看作一个初始模型，SF"
+" 态是在其基础上构建的。新基态的最终能量实际上是 SCF 能量 + STATE 1 的能量（如果未指定 IROOT，FINAL SINGLE POINT"
+" ENERGY 给出的就是这一能量）。最后一项贡献可正可负，视具体情形而定。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:712
 msgid ""
@@ -578,6 +604,8 @@ msgid ""
 "splitting measured experimentally. Let's try to compute this value using SF-"
 "TDA with ORCA."
 msgstr ""
+"苯炔是一种经典的双自由基，可以通过从苯中抽取氢原子得到（{numref}`fig:SF_benzyne`）。已知它具有开壳层单重态基态，其绝热单重态-"
+"三重态分裂能已有实验测定。让我们尝试用 ORCA 的 SF-TDA 来计算这个数值。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:730
 msgid ""
@@ -594,10 +622,12 @@ msgid ""
 " By default, the IRoot to be optimized is 1, which in this case corresponds "
 "to the SF ground state."
 msgstr ""
+"首先，我们使用 SF 和下面的输入来优化开壳层单重态。这里我们使用 DFT，特别是 BHANDHLYP 泛函，它含有 50% 的 HF "
+"交换，被推荐用于此类应用。默认情况下，被优化的 IROOT 为 1，在本例中它对应于 SF 基态。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:788
 msgid "And after the optimization of IRoot 1, the final SF-TDA result is:"
-msgstr ""
+msgstr "对 IROOT 1 优化之后，最终的 SF-TDA 结果为："
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:848
 msgid ""
@@ -608,7 +638,7 @@ msgstr "由此确认基态为单重态，其上方还有一个三重态激发态
 msgid ""
 "Now to optimize the triplet state using SF-TDA, one has to use a similar "
 "input, except that now IRoot 2 has to be chosen as the one to be optimized:"
-msgstr ""
+msgstr "现在要用 SF-TDA 优化三重态，需要使用类似的输入，只是必须选择 IROOT 2 作为被优化的态："
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:883
 msgid "Giving the following results:"
@@ -636,6 +666,9 @@ msgid ""
 "[CPCM](sec:essentials.solvationmodels.cpcm.detailed) is also requested for "
 "the ground state."
 msgstr ""
+"由 Cammi 和 Tomasi {cite}`cammi_fast_2000` 开发的 LR-CPCM "
+"理论已实现用于激发态的能量和梯度计算。只要基态计算请求了 "
+"[CPCM](sec:essentials.solvationmodels.cpcm.detailed)，该方法就会默认开启。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:947
 #, python-brace-format
@@ -671,7 +704,7 @@ msgid ""
 "Linear-response CPCM is turned on automatically by default for `orca_cis` "
 "whenever CPCM is used in the calculation. It is not necessary to put the "
 "`LRCPCM` keyword in the input."
-msgstr ""
+msgstr "只要计算中使用了 CPCM，`orca_cis` 就会自动默认开启线性响应 CPCM。无需在输入中添加 `LRCPCM` 关键字。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:973
 msgid ""
@@ -679,6 +712,8 @@ msgid ""
 "models](sec:essentials.solvationmodels) and switch if off in the succeeding "
 "CIS or TDDFT run:"
 msgstr ""
+"不过，你可以在运行前序 SCF 计算时使用 [隐式溶剂模型](sec:essentials.solvationmodels)，并在随后的 CIS 或 "
+"TDDFT 运行中将其关闭："
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:983
 msgid "Equilibrium and non-equilibrium conditions"
@@ -716,12 +751,14 @@ msgid ""
 "[ORCA_ESD](sec:spectroscopyproperties.esd). This is turned on by default "
 "whenever analytic gradients are requested."
 msgstr ""
+"**平衡**：如果假设激发态已被溶剂完全溶剂化，则应使用溶剂的真实介电常数 $\\varepsilon$。几何优化、频率计算或 "
+"[ORCA_ESD](sec:spectroscopyproperties.esd) 内部即属这种情况。只要请求解析梯度，它就会默认开启。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:1003
 msgid ""
 "In any case, these conditions can be controlled by the flag `CPCMEq`, that "
 "can be set by the user, and will then override the defaults:"
-msgstr ""
+msgstr "无论哪种情况，这些条件都可以通过标志 `CPCMEq` 控制，用户可对其进行设置，从而覆盖默认值："
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:1013
 msgid ""
@@ -741,12 +778,14 @@ msgid ""
 "CIS/TD-DFT, there are two options available: using **unrelaxed** or "
 "**relaxed** densities. For the unrelaxed densities, simply use `UPop true`:"
 msgstr ""
+"如果想用 CIS/TD-DFT 打印激发态的布居分析，有两种选择：使用**未弛豫**密度或**弛豫**密度。对于未弛豫密度，只需设置 `UPop "
+"true`："
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:1042
 msgid ""
 "and the atomic changes and bond orders will be printed for the chosen IRoot "
 "(default 1):"
-msgstr ""
+msgstr "对于所选 IROOT（默认为 1），将打印原子电荷和键级："
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:1092
 msgid ""
@@ -762,7 +801,7 @@ msgstr "输出如下："
 msgid ""
 "In order to print the analysis for multiple states, simply use `IRootLIST` "
 "and `TRootList`:"
-msgstr ""
+msgstr "要打印多个态的分析，只需使用 `IRootLIST` 和 `TRootList`："
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:1182
 msgid "Simplified TDA and TD-DFT"
@@ -781,6 +820,11 @@ msgid ""
 "The sTD-DFT approach in particular yields much better electronic circular "
 "dichroism (ECD) spectra and should be used for this purpose."
 msgstr ""
+"ORCA 还支持使用 S. Grimme 提出的简化 Tamm-Dancoff 方法（sTDA）{cite}`GrimmeSTDA` "
+"计算激发态。sTDA 特别适合计算超大体系的吸收光谱。sTDA 和简化含时密度泛函理论（sTD-DFT）{cite}`BannwarthSTDDFT` "
+"方法都需要一次（杂化）DFT 基态计算。对于大体系，建议使用范围分离杂化泛函（例如 "
+"$\\omega$B97X）。{cite}`RisthausRSHSTDA` sTD-DFT "
+"方法尤其能给出好得多的电子圆二色性（ECD）光谱，为此目的应使用该方法。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:1197
 msgid "Theoretical Background"
@@ -802,6 +846,11 @@ msgid ""
 "the indices $i,j$ denote occupied, $a,b$ virtual and $p,q$ either kind of "
 "orbitals."
 msgstr ""
+"下面对该理论作简要概述。更多细节请参阅原始文献{cite}`GrimmeSTDA,BannwarthSTDDFT`。在 sTDA 中，式 "
+"{eq}`eqtda` 的 TDA 本征值问题使用一个截断并经半经验简化的 $A^{\\prime}$ "
+"矩阵求解。截断会忽略所有超出感兴趣能量范围的激发，但少数强耦合的激发除外。式 {eq}`eqamat` "
+"的矩阵元通过忽略密度泛函的响应、并把其余双电子积分近似为跃迁/电荷密度单极之间的阻尼库仑相互作用来简化。下文中，指标 $i,j$ "
+"表示占据轨道，$a,b$ 表示虚轨道，$p,q$ 表示两者中的任意一种。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:1213
 msgid ""
@@ -918,6 +967,8 @@ msgid ""
 "implemented! The methods can be invoked via the `%tddft` block. Table "
 "{ref}`tblstdakw` gives a list of the possible keywords."
 msgstr ""
+"sTDA 和 sTD-DFT 可以与任何（限制性或非限制性）杂化 DFT 单点计算结合。梯度与频率**没有**实现！这些方法可通过 `%tddft` "
+"块调用。表 {ref}`tblstdakw` 列出了可用的关键字。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:1277
 msgid "Keyword list for sTDA and sTD-DFT."
@@ -965,6 +1016,9 @@ msgid ""
 " asymptotic behavior is very important (due to the fixed amount of GGA "
 "exchange, CAM-B3LYP does **not** provide this property)."
 msgstr ""
+"在这种情况下，10 eV 以内的所有激发从一开始就会被考虑。10 至 30 eV 之间的组态，若其与 10 eV 以下组态的耦合足够强（总量大于 "
+"`PThresh`），也会被包含。14 eV 以上的所有组态都被忽略。此外请注意，对于非常大的体系，使用具有正确渐近行为的泛函非常重要（由于 GGA "
+"交换的比例固定，CAM-B3LYP 并**不**具备这一性质）。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:1527
 msgid ""
@@ -1069,6 +1123,11 @@ msgid ""
 "SCS-CIS(D) version with $\\lambda=1$ whose usage has been advocated in Ref. "
 "{cite}`Goerigk_2010`. The user is able to specify other scaling parameters."
 msgstr ""
+"在 %cis 块中设置 DoSCS TRUE，并按以下顺序给出由 Head-Gordon 及其合作者 {cite}`Rhee2007` "
+"定义的四个标度参数，即可调用 CIS(D) "
+"的自旋分量标度版本：同自旋间接项（CTss）、反自旋间接项（CTos）、同自旋直接项（CUss）和反自旋直接项（CUos）。注意，该实现只适用于文献 "
+"{cite}`Rhee2007` 中定义的 $\\lambda=1$ 版本。下面的示例展示了如何使用 $\\lambda=1$ 的 SCS-CIS(D)"
+" 版本，文献 {cite}`Goerigk_2010` 倡导了这一用法。用户也可以指定其他标度参数。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:1726
 msgid ""
@@ -1179,6 +1238,11 @@ msgid ""
 "implementation. {cite}`casanova2021scstddhdf` See Sec. "
 "{ref}`sec:modelchemistries.dft.basicusage` for a list of those functionals."
 msgstr ""
+"由 Schwabe 和 Goerigk 定义 {cite}`schwabetdpbe02017` 的、TD- 和 TDA-DFT "
+"框架下双杂化泛函的自旋分量与反自旋标度技术，可在 %tddft 块中按上文 SCS-CIS(D) "
+"所述的相同方式调用。虽然可以按这种方式输入用户自定义参数，但还有一系列新泛函可通过常规关键字使用，它们采用此处介绍的 SCS/SOS-CIS(D) "
+"实现。{cite}`casanova2021scstddhdf` 这些泛函的列表参见 "
+"{ref}`sec:modelchemistries.dft.basicusage` 节。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:1790
 #, python-brace-format
@@ -1197,6 +1261,17 @@ msgid ""
 "opposite scaled double hybrids with TD(A)-DFT from 2021 "
 "{cite}`casanova2021scstddhdf`."
 msgstr ""
+"使用含时双杂化泛函时应按如下方式引用：TD 或 TDA "
+"结合任意双杂化泛函{cite}`tdtdadftgrimme2007`、TD-B2GPLYP{cite}`goerigktdb2gplyp2009`、TDA-"
+"PBE0-DH 或 TDA-PBE0-2{cite}`meotdapbe02013`、TD-PBE0-DH、TD-PBE0-2 或 TDA-B2GP-"
+"PLYP {cite}`schwabetdpbe02017`、TD-$\\omega$B2PLYP 或 TD-$\\omega$B2GPPLYP "
+"{cite}`goerigk2019RSDHTDDFT`、TDA-$\\omega$B2PLYP 或 TDA-$\\omega$B2GPPLYP "
+"{cite}`tripletTDDH`、TD(A)-RSX-QIDH 或 TD(A)-RSX-0DH {cite}`tripletTDDH`、TDA-"
+"PBE-QIDH {cite}`RSXQIDH`、TD-PBE-QIDH {cite}`ADAMOIJQC2020`、TD(A)-DSD-BLYP 或 "
+"TD(A)-DSD-PBEP86 或 2017 年提出的与 TD(A)-DFT "
+"联用的许多其他自旋分量标度双杂化泛函{cite}`schwabetdpbe02017`，以及 TD(A) $\\omega$B88PP86 或 "
+"TD(A) $\\omega$PBEPP86 或 2021 年提出的与 TD(A)-DFT "
+"联用的许多其他自旋分量与反自旋标度双杂化泛函{cite}`casanova2021scstddhdf`。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:1804
 #, python-brace-format
@@ -1207,6 +1282,9 @@ msgid ""
 " not to be set. SCS/SOS-CIS(D) is not automatically used for PWPB95, "
 "$\\omega$wB97X-2, or the DSD functionals."
 msgstr ""
+"请注意，只有当对 Casanova-Páez 和 Goerigk 2021 年的泛函请求 TD(A)-DFT 计算时，才会自动使用 SCS/SOS-"
+"CIS(D)。{cite}`casanova2021scstddhdf` 在这种情况下，无需设置 \\\"doscs\\\"。对于 "
+"PWPB95、$\\omega$wB97X-2 或 DSD 泛函，SCS/SOS-CIS(D) 不会被自动使用。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:1813
 msgid "Spin-orbit coupling"
@@ -1226,6 +1304,10 @@ msgid ""
 "including CPCM. All the options regarding the SOC integrals can be altered "
 "in the %rel block, as usual."
 msgstr ""
+"还可以利用准简并微扰理论在 TD-DFT 计算的单重态与三重态之间包含自旋轨道耦合（请参阅相关文献 "
+"{cite}`de_souza_phosp_2019`），与 ROCIS 中的做法类似。为此，必须将标志 `DoSOC` 设为 "
+"`True`。程序会打印约化矩阵元，并且在常规跃迁偶极之后，还会打印所有 SOC 耦合态之间的新跃迁偶极。该选项目前仍与双杂化泛函不兼容，但适用于包括 "
+"CPCM 在内的所有其他情形。与 SOC 积分有关的所有选项照常可在 %rel 块中修改。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:1830
 msgid ""
@@ -1235,12 +1317,14 @@ msgid ""
 "the full SOC matrix or triplet-triplet couplings, please set a higher "
 "`PrintLevel`."
 msgstr ""
+"请记住，就目前而言，只能计算激发单重态与自旋适配三重态之间的 SOC。不存在以 UHF/UKS 波函数为起点的 SOC。如果希望打印更多信息（如完整 "
+"SOC 矩阵或三重态-三重态耦合），请设置更高的 `PrintLevel`。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:1836
 msgid ""
 "The CPCM contribution to the SOC matrix elements can be computed separately "
 "for analysis purposes:"
-msgstr ""
+msgstr "CPCM 对 SOC 矩阵元的贡献可以为了分析目的而单独计算："
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:1843
 msgid "SOC and ECPs"
@@ -1275,6 +1359,9 @@ msgid ""
 "orbital to an acceptor orbital, the concept of \\\"natural transition "
 "orbitals\\\" can be used."
 msgstr ""
+"TD-DFT 或 CIS 计算的结果可能很难解读，因为许多单独的 MO "
+"对都可能对某一给定激发态有贡献。为了便于分析，同时保留“激发态基本上源于一个电子从给体轨道跃迁到受体轨道”这一熟悉的图像，可以使用“自然跃迁轨道”（natural"
+" transition orbitals）的概念。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:1871
 msgid ""
@@ -1351,12 +1438,16 @@ msgid ""
 "auxiliary bases and numerical settings are used. See "
 "{ref}`sec:essentials.ri` for a discussion of these methods."
 msgstr ""
+"如果 SCF 计算采用了 RI 近似，相应的库仑和交换处理通常也会用于 CIS/TD-DFT 响应计算中。例如，`RIJONX` 使用 RI "
+"处理库仑贡献，同时保留解析交换；`RIJCOSX` 使用半数值交换；而 `RIJK` 则为库仑和交换同时提供 RI "
+"近似。当使用合适的辅助基组和数值设置时，这些近似可以在仅引入微小误差的情况下大幅降低计算成本。关于这些方法的讨论，请参阅 "
+"{ref}`sec:essentials.ri`。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2047
 msgid ""
 "In addition to evaluating the response integrals in the AO basis, ORCA can "
 "reuse RI-transformed MO integrals, as described below."
-msgstr ""
+msgstr "除了在 AO 基下评估响应积分外，ORCA 还可以重用 RI 变换后的 MO 积分，具体描述如下。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2051
 msgid "Integral Handling"
@@ -1371,6 +1462,8 @@ msgid ""
 " reuse them throughout the CIS/TDA or RPA calculation. Two representations "
 "are supported:"
 msgstr ""
+"若无单独的选择，程序将使用其既定的响应积分处理方式，这可能涉及直接或常规的积分评估。对于重复的响应矩阵-向量乘积，另一种选择是将 RI "
+"积分一次性变换到分子轨道（MO）基下，并在整个 CIS/TDA 或 RPA 计算过程中重用它们。目前支持两种表示形式："
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2060
 msgid ""
@@ -1379,6 +1472,8 @@ msgid ""
 "needed in the response calculation. Reusing these blocks can make subsequent"
 " sigma-vector evaluations particularly fast."
 msgstr ""
+"**四指标 MO 积分：** `RITrafo(CIS)` 和 `RI4IndexMO(CIS)` 是同义词，用于请求响应计算所需的 RI 近似四指标 "
+"MO 积分块。重用这些积分块可以使后续的 sigma 向量评估变得特别快。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2064
 msgid ""
@@ -1387,6 +1482,8 @@ msgid ""
 "storing the corresponding four-index integral blocks, at the cost of further"
 " contractions when the response vectors are formed."
 msgstr ""
+"**三指标 MO 积分：** `RI3IndexMO(CIS)` 则请求变换后的、因子分解的三指标 RI "
+"中间量。这些中间量避免了显式存储相应的四指标积分块，代价是在形成响应向量时需要进行更多的缩并。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2069
 msgid ""
@@ -1399,12 +1496,16 @@ msgid ""
 "index switches are separate flags; it is best to select only the desired "
 "representation rather than enable both."
 msgstr ""
+"不带限定的关键字 `RITrafo`、`RI4IndexMO` 和 `RI3IndexMO` 会为所有支持的响应任务（包括 CP-SCF 和 SCF "
+"稳定性分析）选择相应的表示形式，而 `(CIS)` 后缀则将选择限制在 CIS/TDA 和 RPA/TD-DFT 范围内。`NO` "
+"前缀会关闭先前选择的表示形式，例如 `NoRITrafo(CIS)`（等同于 `NoRI4IndexMO(CIS)`）或 "
+"`NoRI3IndexMO(CIS)`。相应的四指标和三指标开关是独立的标志；最好只选择所需的表示形式，而不是同时启用两者。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2079
 msgid ""
 "For example, the following requests the four-index route for CIS/TDA while "
 "leaving CP-SCF and stability analysis unaffected:"
-msgstr ""
+msgstr "例如，以下输入请求 CIS/TDA 的四指标路径，同时保持 CP-SCF 和稳定性分析不受影响："
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2093
 #, python-brace-format
@@ -1419,6 +1520,10 @@ msgid ""
 "available memory, and hardware. For the full set of task-specific and global"
 " keywords, see {ref}`sec:essentials.ri.ritrafo`."
 msgstr ""
+"将 `RITrafo(CIS)` 更改为 `RI3IndexMO(CIS)` 则请求三指标替代方案。两条路径都需要合适的 RI "
+"辅助基组，例如上述输入中的 "
+"`def2/JK`。四指标表示对于中等大小的分子和具有多个根的计算可能特别有效，而对于更大的体系或极少数根的情况，其积分变换和存储成本可能会超过节省的开销。因此，更好的选择取决于体系、活性轨道空间、根的数量、可用内存和硬件。关于任务特定和全局关键字的完整列表，请参阅"
+" {ref}`sec:essentials.ri.ritrafo`。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2105
 msgid "Valence versus Rydberg States"
@@ -1476,6 +1581,9 @@ msgid ""
 " the triplets. Please no that the IRootMULT flag must be set to TRIPLET "
 "under %CIS or %TDDFT in order to obtain that."
 msgstr ""
+"范围分离（杂化及双杂化）密度泛函有一些限制。它们目前只能与 RIJONX、RIJCOSX 和 NORI 积分方案中基于 AO "
+"的算法配合使用。此外，渐近校正已被禁用。不过，激发态的核梯度现在已经可用，三重态也包括在内。请注意，为此必须在 %CIS 或 %TDDFT 下将 "
+"IRootMULT 标志设为 TRIPLET。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2157
 msgid "Printing Extra Gradients Sequentially"
@@ -1555,6 +1663,8 @@ msgid ""
 "corresponds to electrons being ejected from the absorber atom and scattered "
 "at neighboring atoms."
 msgstr ""
+"X 射线吸收光谱通常可分为三个区域：a）前边缘（pre-edge），对应芯电子向低能虚轨道的跃迁，形成束缚态；b）上升沿（rising "
+"edge），对应向勉强束缚的高能态的激发；c）扩展 X 射线吸收精细结构区（EXAFS），对应电子从吸收原子射出并在邻近原子上散射。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2240
 msgid ""
@@ -1689,6 +1799,8 @@ msgid ""
 "interaction{cite}`jacob2012`{cite}`List2017`{cite}`List2020` can be computed"
 " by including the keyword:"
 msgstr ""
+"从 ORCA 6.0 版本开始，可以通过加入以下关键字来计算完整的半经典光-"
+"物质相互作用{cite}`jacob2012`{cite}`List2017`{cite}`List2020`："
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2468
 msgid "The full-semiclassical transition moments:"
@@ -1725,6 +1837,8 @@ msgid ""
 "invalidating the calculation with `XASLoc`. To this end, you can invoke the "
 "automatic localization for XAS which modifies the input to:"
 msgstr ""
+"观察能量范围或轨道组成，我们发现轨道 1 到 4 是 Cl 1s 轨道。由于它们本质上不相互作用，因此能量相同。因此，我们可以使用 `XASLoc` "
+"对其进行定域化，而不会使计算失效。为此，你可以调用 XAS 的自动定域化功能，这会将输入修改为："
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2532
 msgid ""
@@ -1772,6 +1886,9 @@ msgid ""
 "CIS/TDA and is done using the expectation value formalism, as the other "
 "transition dipole moments in ORCA."
 msgstr ""
+"如果要计算瞬态光谱，或从某一给定激发态出发的跃迁偶极，必须将选项 `DoTrans` 设为 TRUE，并为初始态指定 `IRoot`（默认为 "
+"1）。如果改为请求 `DoTrans All`，则会计算所有态之间的跃迁偶极。瞬态跃迁偶极将打印在常规光谱之后。该选项目前仅适用于 "
+"CIS/TDA，并采用期望值形式，与 ORCA 中其他跃迁偶极矩的做法相同。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2624
 msgid "Excited State Geometry Optimization"
@@ -1791,12 +1908,17 @@ msgid ""
 "excited state (see section "
 "{ref}`sec:spectroscopyproperties.tddft.followiroot` below)!"
 msgstr ""
+"对于 RPA、CIS、TDA 和 TD-DFT，解析激发态梯度适用于所支持的闭壳层和非限制性参考态（以及单独记录的自旋翻转情况）。此声明不扩展至 "
+"{ref}`sec:spectroscopyproperties.tddft.rohf` 中描述的通用 ROHF TDA/RPA 能量实现。借助 "
+"`IRoot` "
+"关键字，可以选择具有可用解析梯度的给定态进行几何优化。但请注意，如果在优化过程中两个态发生交叉，则可能无法收敛或无法收敛到所需的激发态（请参阅下文 "
+"{ref}`sec:spectroscopyproperties.tddft.followiroot` 节）！"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2638
 msgid ""
 "If you want to follow a triplet state instead of the singlet, please include"
 " `IRootMult TRIPLET`."
-msgstr ""
+msgstr "如果要跟踪的是三重态而不是单重态，请加入 `IRootMult TRIPLET`。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2673
 #, python-brace-format
@@ -1806,13 +1928,15 @@ msgid ""
 "{ref}`sec:spectroscopyproperties.tddft.Hessian` for more details on the "
 "calculation of the excited state Hessian):"
 msgstr ""
+"注意，此示例收敛到一个鞍点，这可以通过频率计算来验证（关于激发态 Hessian 计算的更多细节，请参阅 "
+"{ref}`sec:spectroscopyproperties.tddft.Hessian`）："
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2697
 msgid ""
 "The excited state relaxed density matrices available from such gradient runs"
 " (`MyJob.cisp` when using the `KeepDens` keyword) and can be used for "
 "various types of analysis."
-msgstr ""
+msgstr "此类梯度运行可给出激发态弛豫密度矩阵（使用 `KeepDens` 关键字时为 `MyJob.cisp`），可用于多种类型的分析。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2701
 msgid "Root Following Scheme for Difficult Cases"
@@ -1827,6 +1951,8 @@ msgid ""
 "and compared with the reference one (more below), and the `IRoot` will be "
 "automatically adjusted to keep homing the target state."
 msgstr ""
+"如果几何优化过程中某一步之后发生根翻转，使用常规方法可能无法收敛出激发态几何。为在这些情况下提供帮助，可将标志 `FollowIRoot` 设为 "
+"`True`。此时，程序会分析激发态波函数并与参考波函数比较（详见下文），并自动调整 `IRoot`，以持续锁定目标态。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2710
 msgid "One example of such a calculation is:"
@@ -1839,11 +1965,12 @@ msgid ""
 " 2. The algorithm will recognize this and automatically change the `IRoot` "
 "flag, to keep following the same state:"
 msgstr ""
+"这将要求优化氨的第三个激发态。在某一点会发生态交叉，原来的态 3 变成了态 2。算法会识别这一点并自动更改 `IRoot` 标志，以继续跟踪同一个态："
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2738
 msgid ""
 "`FollowIRoot` also works with spin-adapted triplets and spin-flip states."
-msgstr ""
+msgstr "`FollowIRoot` 也适用于自旋适配三重态和自旋翻转态。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2740
 msgid ""
@@ -1851,10 +1978,11 @@ msgid ""
 "**the very first** computed excited state, e.g. the one you get on the first"
 " cycle of a geometry optimization, you can use `FIRKeepFirstRef`, as in:"
 msgstr ""
+"如果希望只与**第一个**计算的激发态密度进行比较（例如几何优化第一个循环得到的那个态），可以使用 `FIRKeepFirstRef`，如下所示："
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2754
 msgid "Criteria to Follow IRoots - starting from ORCA6"
-msgstr ""
+msgstr "跟踪 IRoot 的判据——自 ORCA6 起"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2756
 #, python-brace-format
@@ -1904,7 +2032,7 @@ msgstr ""
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2768
 msgid "Update the IRoot to the state that went best on all these tests."
-msgstr ""
+msgstr "把 IRoot 更新为在所有这些检验中表现最好的态。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2771
 msgid "These `FIR` keywords are specific to **F**ollow **IR**oot."
@@ -1956,6 +2084,8 @@ msgid ""
 "numerical gradients and Hessians, in case you suspect of root flipping after"
 " the displacements."
 msgstr ""
+"需要强调的是，这不一定能解决所有问题（如果体系高度对称，根翻转可能特别严重），因为激发态在优化过程中可能变化太大。如果发生这种情况，建议在若干步之后重启计算，并检查你仍想要跟踪哪个"
+" IRoot。在计算数值梯度和 Hessian 时也可以使用这一功能，以防在位移之后发生根翻转。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2799
 msgid ""
@@ -1978,10 +2108,13 @@ msgid ""
 " this case corresponds to ask for the SOC ground state, which is NOT "
 "necessarily equal to the ground state from HF/DFT."
 msgstr ""
+"如果要计算 SOC 态的几何结构，只需选择 `SOCGRAD TRUE` 和一个给定的 `IRoot`。程序会在选出贡献大于 0.01% 的 "
+"CIS/TD-DFT 态之后，计算加权的“未弛豫”梯度。每个梯度分别计算，之后最终的 SOC 梯度按加权和求得。在这种情况下设置 `IRoot 0` "
+"相当于要求 SOC 基态，它并不一定等于 HF/DFT 的基态。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2817
 msgid "Excited State Hessian"
-msgstr ""
+msgstr "激发态 Hessian"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2819
 #, python-brace-format
@@ -1997,25 +2130,31 @@ msgid ""
 " is available, while for the RPA case the Hessian has to be calculated "
 "numerically via FD."
 msgstr ""
+"激发态相对于核位移的 Hessian 矩阵计算对于定位鞍点、寻找过渡态或进行激发态动力学（请参阅 "
+"{ref}`sec:spectroscopyproperties.esd`）等是必需的。与其他任何方法一样，解析 Hessian "
+"的可用性相对于数值对应物具有明显的优势，不仅是在计算效率上（计算速度更快），而且在精度方面，因为它减少了来自有限差分（FD）过程的噪声。从 ORCA "
+"7.0 开始，CIS/TDA 方法的解析 Hessian 已可用，而对于 RPA 情况，Hessian 必须通过 FD 数值计算。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2821
 msgid ""
 "Regarding the analytical Hessian for CIS/TDA, the workflow is more complex "
 "than for the SCF Hessian. The main steps and the corresponding output are as"
 " follows:"
-msgstr ""
+msgstr "关于 CIS/TDA 的解析 Hessian，其工作流程比 SCF Hessian 更复杂。主要步骤及相应的输出如下："
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2823
 msgid ""
 "Solve the SCF equations (Fock or Kohn-Sham equations). **Output:** MO "
 "coefficients ($C$), ground-state energy ($E_{\\mathrm{SCF}}$)"
 msgstr ""
+"求解 SCF 方程（Fock 或 Kohn-Sham 方程）。**输出：** MO 系数 ($C$)，基态能量 "
+"($E_{\\mathrm{SCF}}$)"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2824
 msgid ""
 "Solve the CIS/TDA equations. **Output:** excited state amplitudes ($X$), and"
 " energy ($E_{\\mathrm{ex}}$)"
-msgstr ""
+msgstr "求解 CIS/TDA 方程。**输出：** 激发态振幅 ($X$)，以及能量 ($E_{\\mathrm{ex}}$)"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2825
 msgid ""
@@ -2025,11 +2164,14 @@ msgid ""
 "unrelaxed density, $D$, is computed from the $X$ amplitudes, while the "
 "relaxed density, $Z$, is the solution of the $Z$-vector equations"
 msgstr ""
+"计算相对于核位移的能量梯度。**输出：** $\\frac{\\partial E_{\\mathrm{SCF}}}{\\partial R}$ 和 "
+"$\\frac{\\partial E_{\\mathrm{ex}}}{\\partial R}$，以及激发态密度 ($D+Z$)。未弛豫密度 $D$ "
+"由 $X$ 振幅计算得出，而弛豫密度 $Z$ 是 $Z$-向量方程的解"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2826
 #, python-brace-format
 msgid "Solve the CP-SCF equations. **Output:** $\\frac{\\partial C}{\\partial R}$"
-msgstr ""
+msgstr "求解 CP-SCF 方程。**输出：** $\\frac{\\partial C}{\\partial R}$"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2827
 #, python-brace-format
@@ -2037,13 +2179,15 @@ msgid ""
 "Solve the CP-TDDFT equations. **Output:** $\\frac{\\partial X}{\\partial "
 "R}$, and from it $\\frac{\\partial D}{\\partial R}$"
 msgstr ""
+"求解 CP-TDDFT 方程。**输出：** $\\frac{\\partial X}{\\partial R}$，并由此得到 "
+"$\\frac{\\partial D}{\\partial R}$"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2828
 #, python-brace-format
 msgid ""
 "Solve the Z-derivative vector equations. **Output:** $\\frac{\\partial "
 "Z}{\\partial R}$"
-msgstr ""
+msgstr "求解 Z-导数向量方程。**输出：** $\\frac{\\partial Z}{\\partial R}$"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2829
 msgid ""
@@ -2052,10 +2196,12 @@ msgid ""
 "mass-weighting and diagonalization of the Hessian, ORCA calculates the "
 "vibrational frequencies"
 msgstr ""
+"构建 Hessian，包含所有依赖于先前步骤输出的项 + 电子积分及其导数。**输出：** 在对 Hessian 进行质量加权和对角化后，ORCA "
+"计算振动频率"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2832
 msgid "Relevant thresholds and parameters"
-msgstr ""
+msgstr "相关阈值和参数"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2834
 #, python-brace-format
@@ -2070,6 +2216,10 @@ msgid ""
 "`%method` block (as described in {ref}`sec:essentials.cpscf`). For the "
 "analytical excited state Hessian its default is equal to $10^{-8}$."
 msgstr ""
+"由于激发态 Hessian 中存在大量项，且其依赖于各种方程（Z-向量、CP-SCF、CP-TDDFT 和 Z-导数向量方程）的解，ORCA "
+"需要比用于低级别计算（单点能计算或几何优化）更严格的阈值。关于工作流程中的第 3 点和第 4 点，$Z$ 和 $\\frac{\\partial "
+"C}{\\partial R}$ 的收敛阈值控制参数为 `Z_tol`，该参数通过 `%method` 块请求（如 "
+"{ref}`sec:essentials.cpscf` 中所述）。对于解析激发态 Hessian，其默认值为 $10^{-8}$。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2836
 #, python-brace-format
@@ -2085,6 +2235,10 @@ msgid ""
 "solution of the CIS/TDA equations, which are solved only once for a Hessian "
 "calculation."
 msgstr ""
+"对于计算振动频率的精度而言，通过 `ETol` 和 `RTol` 控制的激发态能量和振幅阈值至关重要。Hessian 的默认值设为 "
+"$10^{-9}$。这比单点能计算或几何优化的默认值更小，看起来是一个很小的值。然而，由于振幅和能量影响 Hessian "
+"中的数百个子项，因此需要机器精度。该阈值对 Hessian 的计算成本几乎没有影响，因为它仅直接影响 CIS/TDA 方程的求解，而对于 Hessian"
+" 计算，这些方程仅求解一次。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2838
 #, python-brace-format, python-format
@@ -2097,12 +2251,15 @@ msgid ""
 "norm. Its default is the maximum norm (absolute value), although other "
 "options are available, all via the `%method` block:"
 msgstr ""
+"关于工作流的第 4 点，CP-TDDFT 方程通过 Davidson 求解器求解，并带有约束 $X^T\\cdot\\frac{\\partial "
+"X}{\\partial R}=0$。CP-TDDFT 方程的收敛阈值由 `%cis/tddft` 模块中的参数 `CPTDDFT_tol` "
+"控制。默认值设为 $10^{-6}$。用于指示收敛的量是残差范数。其默认值为最大范数（绝对值），不过也可以通过 `%method` 模块使用其他选项："
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2849
 msgid ""
 "A last parameter that can be changed for the CP-TDDFT equations is the "
 "maximum number of reduced-space vectors for the Davidson solver:"
-msgstr ""
+msgstr "对于 CP-TDDFT 方程，可以更改的最后一个参数是 Davidson 求解器的缩减空间向量的最大数量："
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2855
 msgid ""
@@ -2113,18 +2270,20 @@ msgid ""
 "(the threshold is quite tight, so small changes around it don't have a big "
 "effect)."
 msgstr ""
+"通常情况下，CP-TDDFT 方程在几次迭代内即可收敛。如果遇到一个或少数几个残差几乎达到收敛但仍未达到阈值的情况，可以稍微增加 "
+"`CPTDDFT_Tol` 的值，而不会对解的精度产生显著影响（阈值相当严格，因此在其附近的小幅调整不会产生很大影响）。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2857
 msgid ""
 "With respect to point 5 in the workflow, the convergence threshold of the "
 "Z-derivative vector equations is controlled by the flag `Zder_tol` in the "
 "`%method` block:"
-msgstr ""
+msgstr "关于工作流中的第 5 点，Z-导数向量方程的收敛阈值由 `%method` 模块中的标志 `Zder_tol` 控制："
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2865
 #, python-brace-format
 msgid "The default for this parameter is of $10^{-7}$."
-msgstr ""
+msgstr "该参数的默认值为 $10^{-7}$。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2867
 msgid ""
@@ -2135,6 +2294,9 @@ msgid ""
 " DFT and Hessians (large grids are also recommended for instance for ground-"
 "state Hessians and meta-GGA functionals)."
 msgstr ""
+"如果我们关注 DFT，建议使用大网格（`defgrid3`），因为 Hessian 中的交换-相关项现在包含依赖于泛函对不同变量（密度、梯度不变量和 "
+"$\\tau$）最高四阶导数的子项。对于 DFT 和 Hessian 而言，这并非新情况（例如，对于基态 Hessian 和 meta-GGA "
+"泛函，也建议使用大网格）。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2869
 msgid ""
@@ -2146,30 +2308,32 @@ msgid ""
 "single point energy calculation in the ground state combined with a geometry"
 " optimization)."
 msgstr ""
+"关于解析激发态 Hessian 和阈值的最后一点说明是，如果运行结合了几何优化和 Hessian 的计算（例如通过 `opt + "
+"freq`），优化过程的阈值会比单独运行优化时更严格。这在 ORCA 中并非新情况，在其他模块中也会发生（例如，基态单点能计算与几何优化相结合时）。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2873
 msgid "The analytical Hessian for the CIS/TDA approach is available for:"
-msgstr ""
+msgstr "CIS/TDA 方法的解析 Hessian 可用于："
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2875
 msgid "HF and DFT, with our without solvation effects (via C-PCM)"
-msgstr ""
+msgstr "HF 和 DFT，无论是否包含溶剂化效应（通过 C-PCM）"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2877
 msgid "But not available for:"
-msgstr ""
+msgstr "但不可用于："
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2879
 msgid "Triplet roots (`irootmult triplet`)"
-msgstr ""
+msgstr "三重态根（`irootmult triplet`）"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2880
 msgid "Spin-flip"
-msgstr ""
+msgstr "自旋翻转（Spin-flip）"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2882
 msgid "For these last 2 cases, ORCA will trigger the numerical Hessian"
-msgstr ""
+msgstr "对于最后这 2 种情况，ORCA 将触发数值 Hessian"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2886
 msgid "Potential Energy Surface Scans"
@@ -2196,6 +2360,8 @@ msgid ""
 "calculations are nevertheless very helpful in obtaining at least a rough "
 "idea about excited state energy surfaces."
 msgstr ""
+"该计算的输出文件包含每个激发态的*总*能量（即基态能量加激发能）随 C-O "
+"键长的变化，如下所示。不过，由于曲线交叉，各个态的归属会随几何结构改变。因此，态与态之间的对应关系必须“手工”整理。尽管如此，这些计算对于至少粗略了解激发态能量面仍然很有帮助。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:2945
 msgid ""
@@ -2460,6 +2626,8 @@ msgid ""
 "`*.dat` files will be generated only for the structures which are "
 "simultaneously displaced along not more than 2 normal coordinates."
 msgstr ""
+"原则上，简正坐标轨迹可以对任意数目的简正振动模式进行。这意味着轨迹一般会包含沿多个（>2）模式同时位移的几何结构。不过，只有沿不超过 2 "
+"个简正坐标同时位移的结构才会生成轨迹文件 `*.xyz` 及相应的 `*.dat` 文件。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3165
 msgid ""
@@ -2484,6 +2652,10 @@ msgid ""
 "of geometry difference between both structures in terms of the dimensionless"
 " normal coordinates. This can be done in `orca_vib` run as follows :"
 msgstr ""
+"这种类型的计算可用于绘制两个不同结构之间以简正坐标为变量的势能面。H$_{2}$O 分子是一个平凡的例子：它形式上有 2 个等价的平衡结构，差别在于角 "
+"H$_{1}$---O---H$_{2}$（根据 BP86/SV(P) 计算，分别为 103.5$^{\\circ}$ 和 "
+"256.5$^{\\circ}$）。在这种情况下，简正振动模式轨迹运行的输入需要以无量纲简正坐标计算两个结构之间的几何差。这可以在 `orca_vib`"
+" 运行中按如下方式完成："
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3188
 msgid ""
@@ -2564,6 +2736,10 @@ msgid ""
 "!CPCM(solvent) is chosen in the main input, ZORA effects and will make use "
 "of RIJ and COSX, if they are chosen for the SCF. The usage is simple, e.g.:"
 msgstr ""
+"CIS 模块可以计算基态与由 IROOT 给定的激发态之间的非绝热耦合矩阵元（NACME），即 $\\langle \\Psi_{GS} | "
+"\\frac{\\partial}{\\partial R_x} | \\Psi_{IRoot} \\rangle$ "
+"{cite}`send_first-order_2010`。如果在主输入中选择了 !CPCM(solvent)，这些矩阵元还可包含 LR-CPCM "
+"效应和 ZORA 效应；如果为 SCF 选择了 RIJ 和 COSX，计算也会加以利用。用法很简单，例如："
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3297
 msgid ""
@@ -2601,6 +2777,10 @@ msgid ""
 "{cite}`fatehi_analytic_2011`, and those are added with `ETF true` under "
 "`%tddft`. By now using the input:"
 msgstr ""
+"如上所见，上面的计算并不具有完全的平移不变性！这是由于 Born-Oppenheimer 近似而产生的、从 CI 波函数计算 NAC "
+"时的固有特性。通过引入所谓的“电子平移因子”（electron-translation "
+"factors，ETFs）{cite}`fatehi_analytic_2011` 可以在一定程度上改善这一问题，这些因子在 `%tddft` 下通过 "
+"`ETF true` 添加。现在使用如下输入："
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3351
 msgid "one gets the following output:"
@@ -2639,6 +2819,9 @@ msgid ""
 "check {ref}`sec:essentials.numericalgradients.numgrads`. All options "
 "regarding step size and so on can be changed from `%numgrad`."
 msgstr ""
+"随后 ORCA 会以相同的代价同时计算给定 IRoot 的 NACME 和数值梯度。由于涉及位移，请小心 SCF 选项和 GRID 大小，更多信息请参见"
+" {ref}`sec:essentials.numericalgradients.numgrads`。所有与步长等相关的选项均可在 `%numgrad`"
+" 中修改。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3402
 #, python-brace-format
@@ -2662,6 +2845,8 @@ msgid ""
 "between two excited states `IRoot` and `JRoot`. For further details see "
 "{numref}`sec:structurereactivity.conicalintersections.ciexcitedstates`."
 msgstr ""
+"TD-DFT 模块允许计算两个激发态 `IRoot` 和 `JRoot` 之间的锥形交叉（CI）。更多详情请参见 "
+"{numref}`sec:structurereactivity.conicalintersections.ciexcitedstates`。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3414
 msgid "Magnetic Circular Dichroism"
@@ -2675,6 +2860,9 @@ msgid ""
 "of keywords to be added to `%cis end` input block can be found in "
 "{numref}`sec:spectroscopyproperties.mcd.keywordlist`."
 msgstr ""
+"TD-DFT 模块还允许计算磁圆二色性（MCD）光谱的强度（[MCD](sec:spectroscopyproperties.mcd)）。可在 "
+"`%cis end` 输入块中添加的关键字列表可在 "
+"{numref}`sec:spectroscopyproperties.mcd.keywordlist` 中找到。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3420
 msgid "Keyword List"
@@ -2689,6 +2877,9 @@ msgid ""
 "`%tddft` block keywords. See "
 "{ref}`sec:spectroscopyproperties.tddft.compute.integral`."
 msgstr ""
+"独立的*简单输入*关键字 `RITrafo(CIS)`、`RI4IndexMO(CIS)`、`RI3IndexMO(CIS)` 及其带有 `NO` "
+"前缀的形式控制 CIS/TDA 和 RPA/TD-DFT 中 RI 积分的表示。它们**不是** `%cis` 或 `%tddft` 块的关键字。参见 "
+"{ref}`sec:spectroscopyproperties.tddft.compute.integral`。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3436
 #, python-format
@@ -2719,7 +2910,7 @@ msgstr "`3`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3444
 msgid "The number of desired roots."
-msgstr ""
+msgstr "所需根的数量。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3445
 msgid "`IRoot`"
@@ -2731,7 +2922,7 @@ msgstr "`1`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3447
 msgid "The root to be optimized."
-msgstr ""
+msgstr "待优化的根。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3448
 msgid "`JRoot`"
@@ -2743,7 +2934,7 @@ msgstr "`<Val>`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3450
 msgid "Second root index for computing ES conical intersections."
-msgstr ""
+msgstr "用于计算激发态锥形交叉的第二个根索引。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3451
 msgid "`Triplets`"
@@ -2776,7 +2967,7 @@ msgstr "`false`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3453
 msgid "Compute both singlet and triplet transitions."
-msgstr ""
+msgstr "计算单重态和三重态跃迁。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3454
 msgid "`IRootMult`"
@@ -2788,7 +2979,7 @@ msgstr "`singlet`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3456
 msgid "Multiplicity of the root to be optimized."
-msgstr ""
+msgstr "待优化根的自旋多重度。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3458
 msgid "`triplet`"
@@ -2806,7 +2997,7 @@ msgstr "`-1`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3462
 msgid "List of singlet roots for multi-state features."
-msgstr ""
+msgstr "用于多态特征的单重态根列表。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3463
 msgid "`TRootList`"
@@ -2814,7 +3005,7 @@ msgstr "`TRootList`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3465
 msgid "List of triplet roots for multi-state features."
-msgstr ""
+msgstr "用于多态特征的三重态根列表。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3466
 msgid "`SpinFlip`"
@@ -2822,7 +3013,7 @@ msgstr "`SpinFlip`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3468
 msgid "Spin-flip TD-DFT."
-msgstr ""
+msgstr "自旋翻转 TD-DFT。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3469
 msgid "`DCorr`"
@@ -2836,7 +3027,7 @@ msgstr "`0`"
 #: ../../source/contents/spectroscopyproperties/tddft.md:3471
 msgid ""
 "Integral-approximation algorithm types for computing the (D) correction."
-msgstr ""
+msgstr "用于计算 (D) 校正的积分近似算法类型。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3472
 msgid "`DoSCS`"
@@ -2844,7 +3035,7 @@ msgstr "`DoSCS`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3474
 msgid "Spin-component scaling for CIS(D)."
-msgstr ""
+msgstr "CIS(D) 的自旋分量标度。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3475
 msgid "`SCSPar`"
@@ -2856,7 +3047,7 @@ msgstr "`<Val1>, <Val2>, <Val3>, <Val4>`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3477
 msgid "Spin-component scaling parameters."
-msgstr ""
+msgstr "自旋分量标度参数。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3478
 msgid "`OrbWin[0]`"
@@ -2869,7 +3060,7 @@ msgstr "`= <FirstOccupied>,-1,-1,<LastVirtual>`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3480
 msgid "Orbital window for spin-up MOs."
-msgstr ""
+msgstr "自旋向上 MO 的轨道窗口。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3481
 msgid "`OrbWin[1]`"
@@ -2877,7 +3068,7 @@ msgstr "`OrbWin[1]`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3483
 msgid "Orbital window for spin-down MOs."
-msgstr ""
+msgstr "自旋向下 MO 的轨道窗口。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3484
 msgid "`EWin`"
@@ -2889,7 +3080,7 @@ msgstr "`= <FirstOccupied>,<LastVirtual>`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3486
 msgid "Orbital energy window for MO selection."
-msgstr ""
+msgstr "用于 MO 选择的轨道能量窗口。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3487
 msgid "`ForceECP`"
@@ -2897,7 +3088,7 @@ msgstr "`ForceECP`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3489
 msgid "Allow a ECPs together with SOC in this module."
-msgstr ""
+msgstr "允许在该模块中同时使用 ECP 和 SOC。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3490
 msgid "`Mode`"
@@ -2905,7 +3096,7 @@ msgstr "`Mode`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3492
 msgid "Select calculation type (`0` =default, `sTDA`, `sTDDFT`)."
-msgstr ""
+msgstr "选择计算类型（`0` = 默认，`sTDA`，`sTDDFT`）。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3493
 msgid "`TDA`"
@@ -2913,7 +3104,7 @@ msgstr "`TDA`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3495
 msgid "Switch off for full TDDFT."
-msgstr ""
+msgstr "关闭以进行完全 TDDFT 计算。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3496
 msgid "`NACME`"
@@ -2923,7 +3114,7 @@ msgstr "`NACME`"
 msgid ""
 "Non-adiabatic coupling elements between ground state and excited-state "
 "`IRoot`."
-msgstr ""
+msgstr "基态与激发态 `IRoot` 之间的非绝热耦合元。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3499
 msgid "`NumNACME`"
@@ -2931,7 +3122,7 @@ msgstr "`NumNACME`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3501
 msgid "NACME calculation based on numerical differentiation."
-msgstr ""
+msgstr "基于数值微分的 NACME 计算。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3502
 msgid "`ETF`"
@@ -2939,7 +3130,7 @@ msgstr "`ETF`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3504
 msgid "NACME with built-in electronic transfer factor."
-msgstr ""
+msgstr "带有内建电子平移因子的 NACME。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3505
 msgid "`LRCPCM`"
@@ -2947,7 +3138,7 @@ msgstr "`LRCPCM`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3507
 msgid "Use LRCPCM."
-msgstr ""
+msgstr "使用 LRCPCM。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3508
 msgid "`CPCMEq`"
@@ -2955,7 +3146,7 @@ msgstr "`CPCMEq`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3510
 msgid "Which epsilon is used to compute the charges."
-msgstr ""
+msgstr "用于计算电荷的介电常数。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3511
 msgid "`CPCMAfterSOC`"
@@ -2963,7 +3154,7 @@ msgstr "`CPCMAfterSOC`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3513
 msgid "Print CPCM contribution to SOC matrix elements."
-msgstr ""
+msgstr "打印 CPCM 对 SOC 矩阵元的贡献。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3514
 msgid "`CPTDDFT_tol`"
@@ -2977,7 +3168,7 @@ msgstr "`1e-6`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3516
 msgid "Convergence threshold for the CP-TDDFT equations."
-msgstr ""
+msgstr "CP-TDDFT 方程的收敛阈值。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3517
 msgid "`CPTDDFT_maxred`"
@@ -2989,7 +3180,7 @@ msgstr "`400`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3519
 msgid "Maximum number of reduced space vectors for the CP-TDDFT equations."
-msgstr ""
+msgstr "CP-TDDFT 方程的缩减空间向量的最大数量。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3520
 msgid "`FollowIRoot`"
@@ -2998,7 +3189,7 @@ msgstr "`FollowIRoot`"
 #: ../../source/contents/spectroscopyproperties/tddft.md:3522
 msgid ""
 "Follow root with greatest overlap in excited-state geometry optimizations."
-msgstr ""
+msgstr "在激发态几何优化中跟踪重叠最大的根。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3523
 msgid "`FIRKeepFirstRef`"
@@ -3006,7 +3197,7 @@ msgstr "`FIRKeepFirstRef`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3525
 msgid "Make comparison to densities in first geometry cycle."
-msgstr ""
+msgstr "与第一个几何循环中的密度进行比较。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3526
 msgid "`FIRMinOverlap`"
@@ -3019,7 +3210,7 @@ msgstr "`0.5`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3528
 msgid "Minimum state overlap threshold for root following."
-msgstr ""
+msgstr "根跟踪的最小态重叠阈值。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3529
 msgid "`FIRDynOverlap`"
@@ -3027,7 +3218,7 @@ msgstr "`FIRDynOverlap`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3531
 msgid "Also consider the second largest state overlaps."
-msgstr ""
+msgstr "同时考虑第二大态重叠。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3532
 msgid "`FIRDynOverRatio`"
@@ -3039,7 +3230,7 @@ msgstr "`0.3`, `0.6`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3534
 msgid "Lower and upper bound for ratio of state overlaps."
-msgstr ""
+msgstr "态重叠比率的下限和上限。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3535
 msgid "`FIRSThresh`"
@@ -3051,7 +3242,7 @@ msgstr "`0.05`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3537
 msgid "Transition-dipole moment overlap threshold."
-msgstr ""
+msgstr "跃迁偶极矩重叠阈值。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3538
 msgid "`FIREnThresh`"
@@ -3063,7 +3254,7 @@ msgstr "`1.0`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3540
 msgid "Energy difference threshold."
-msgstr ""
+msgstr "能量差阈值。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3541
 msgid "`FIRS2Thresh`"
@@ -3072,7 +3263,7 @@ msgstr "`FIRS2Thresh`"
 #: ../../source/contents/spectroscopyproperties/tddft.md:3543
 #, python-brace-format
 msgid "$\\mathrm{S^2}$ difference threshold."
-msgstr ""
+msgstr "$\\mathrm{S^2}$ 差值阈值。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3544
 msgid "`Solver`"
@@ -3084,7 +3275,7 @@ msgstr "`FN01`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3546
 msgid "Davidson implementation type (`FN01` = default, `BHP22`)"
-msgstr ""
+msgstr "Davidson 实现类型（`FN01` = 默认，`BHP22`）"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3547
 msgid "`MaxDim`"
@@ -3096,7 +3287,7 @@ msgstr "`5`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3549
 msgid "Davidson expansion space (per root for `FN01`; total for `BHP22`) ."
-msgstr ""
+msgstr "Davidson 展开子空间（`FN01` 为每个根；`BHP22` 为总计）。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3550
 msgid "`MaxIter`"
@@ -3108,7 +3299,7 @@ msgstr "`35`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3552
 msgid "Maximum CI Iterations."
-msgstr ""
+msgstr "最大 CI 迭代次数。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3553
 msgid "`NGuessMat`"
@@ -3120,7 +3311,7 @@ msgstr "`512`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3555
 msgid "The dimension of the guess matrix."
-msgstr ""
+msgstr "猜测矩阵的维度。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3556
 msgid "`MaxCore`"
@@ -3132,7 +3323,7 @@ msgstr "`4096`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3558
 msgid "The maximum memory to be used on this calculation."
-msgstr ""
+msgstr "此计算中使用的最大内存。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3559
 msgid "`ETol`"
@@ -3140,7 +3331,7 @@ msgstr "`ETol`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3561
 msgid "Energy convergence tolerance. Only needed for `FN01`."
-msgstr ""
+msgstr "能量收敛容差。仅在 `FN01` 中需要。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3562
 msgid "`RTol`"
@@ -3148,7 +3339,7 @@ msgstr "`RTol`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3564
 msgid "Residual Convergence tolerance."
-msgstr ""
+msgstr "残差收敛容差。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3565
 msgid "`OTol`"
@@ -3162,7 +3353,7 @@ msgstr "`1e-14`"
 msgid ""
 "Orthogonality threshold for Gram-Schmidt orthogonalization. Only needed for "
 "`FN01`."
-msgstr ""
+msgstr "Gram-Schmidt 正交化的正交性阈值。仅在 `FN01` 中需要。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3568
 msgid "`NormType`"
@@ -3176,7 +3367,7 @@ msgstr "`Maximum`"
 msgid ""
 "Residual norm type (`Maximum` = default, `Euclidean`, `Taxicab`) to compare "
 "with `RTol`."
-msgstr ""
+msgstr "用于与 `RTol` 进行比较的残差范数类型（`Maximum` = 默认值，`Euclidean`，`Taxicab`）。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3571
 msgid "`DoCD`"
@@ -3189,7 +3380,7 @@ msgstr "`true`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3573
 msgid "Request circular dichroism calculation."
-msgstr ""
+msgstr "请求圆二色性计算。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3574
 msgid "`DoDipoleLength`"
@@ -3197,7 +3388,7 @@ msgstr "`DoDipoleLength`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3576
 msgid "Request the use of electric moments in a length formulation."
-msgstr ""
+msgstr "请求在长度表述中使用电多极矩。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3577
 msgid "`DoDipoleVelocity`"
@@ -3205,7 +3396,7 @@ msgstr "`DoDipoleVelocity`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3579
 msgid "Request the use of electric moments in a velocity formulation."
-msgstr ""
+msgstr "请求在速度表述中使用电多极矩。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3580
 msgid "`DoFullSemiclassical`"
@@ -3213,7 +3404,7 @@ msgstr "`DoFullSemiclassical`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3582
 msgid "Request the calculation of complete semiclassical multipolar moments."
-msgstr ""
+msgstr "请求计算完整的半经典多极矩。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3583
 msgid "`DecomposeFosc`"
@@ -3223,7 +3414,7 @@ msgstr "`DecomposeFosc`"
 msgid ""
 "Request the decomposition of the oscillator strengths in a multipolar "
 "expansion."
-msgstr ""
+msgstr "请求在多极展开中分解振子强度。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3586
 msgid "`ORI`"
@@ -3235,7 +3426,7 @@ msgstr "`0.0, 0.0, 0.0`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3588
 msgid "Electric dipole origin."
-msgstr ""
+msgstr "电偶极矩原点。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3589
 msgid "`DoNTO`"
@@ -3245,7 +3436,7 @@ msgstr "`DoNTO`"
 msgid ""
 "Generate Natural Transition Orbitals. (For double hybrids, the NTOs do not "
 "contain PT2 contributions)"
-msgstr ""
+msgstr "生成自然跃迁轨道。（对于双杂化泛函，NTO 不包含 PT2 贡献）"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3592
 msgid "`NTOStates`"
@@ -3257,7 +3448,7 @@ msgstr "`1,2,3`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3594
 msgid "States to consider for NTO analysis. If empty, all will be done."
-msgstr ""
+msgstr "NTO 分析需考虑的态。如果为空，则处理所有态。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3595
 msgid "`NTOThresh`"
@@ -3269,7 +3460,7 @@ msgstr "`1e-4`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3597
 msgid "Threshold for printing occupation numbers."
-msgstr ""
+msgstr "打印占据数的阈值。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3598
 msgid "`UnrelaxedNatOrb`"
@@ -3279,7 +3470,7 @@ msgstr "`UnrelaxedNatOrb`"
 msgid ""
 "Saves natural orbitals (not NTO) from unrelaxed densities for the IRoot "
 "chosen (including IRootLISTs)."
-msgstr ""
+msgstr "保存所选 IRoot（包括 IRootLISTs）的未弛豫密度对应的自然轨道（非 NTO）。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3601
 msgid "`DoSoc`"
@@ -3287,7 +3478,7 @@ msgstr "`DoSoc`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3603
 msgid "Include spin-orbit coupling."
-msgstr ""
+msgstr "包含自旋轨道耦合。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3604
 msgid "`SocGrad`"
@@ -3295,7 +3486,7 @@ msgstr "`SocGrad`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3606
 msgid "Set true to compute the SOC gradient for a given IRoot."
-msgstr ""
+msgstr "设置为 true 以计算给定 IRoot 的 SOC 梯度。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3607
 msgid "`DoTrans`"
@@ -3303,7 +3494,7 @@ msgstr "`DoTrans`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3609
 msgid "Transient spectra - starting from IRoot."
-msgstr ""
+msgstr "瞬态光谱 - 从 IRoot 开始。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3611
 msgid "`ALL`"
@@ -3311,7 +3502,7 @@ msgstr "`ALL`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3612
 msgid "Compute all possible transitions."
-msgstr ""
+msgstr "计算所有可能的跃迁。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3613
 msgid "`XASLoc[0]`"
@@ -3326,7 +3517,7 @@ msgstr "`= <FirstAtom>, <LastAtom>`"
 msgid ""
 "Automatic localization of spin-up orbitals in range `<FirstAtom>`, "
 "`<LastAtom>` for XAS"
-msgstr ""
+msgstr "XAS 中 `<FirstAtom>` 到 `<LastAtom>` 范围内 α 轨道的自动定域化"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3616
 msgid "`XASLoc[1]`"
@@ -3336,7 +3527,7 @@ msgstr "`XASLoc[1]`"
 msgid ""
 "Automatic localization of spin-down orbitals in range `<FirstAtom>`, "
 "`<LastAtom>` for XAS"
-msgstr ""
+msgstr "XAS 中 `<FirstAtom>` 到 `<LastAtom>` 范围内 β 轨道的自动定域化"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3619
 msgid "`UPop`"
@@ -3345,7 +3536,7 @@ msgstr "`UPop`"
 #: ../../source/contents/spectroscopyproperties/tddft.md:3621
 msgid ""
 "Excited-state population analysis based on the unrelaxed TD-DFT density."
-msgstr ""
+msgstr "基于未弛豫 TD-DFT 密度的激发态布居分析。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3622
 msgid "`Restart`"
@@ -3357,7 +3548,7 @@ msgstr "`<ORCA_BaseName>.gbw`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3624
 msgid "GBW file name for restarting."
-msgstr ""
+msgstr "用于重启的 GBW 文件名。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3625
 msgid "`PrintLevel`"
@@ -3369,7 +3560,7 @@ msgstr "`2`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3627
 msgid "Print level controlling the output."
-msgstr ""
+msgstr "控制输出的打印级别。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3628
 msgid "`TPrint`"
@@ -3381,12 +3572,12 @@ msgstr "`1e-2`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3630
 msgid "Threshold to print the CI coefficients."
-msgstr ""
+msgstr "打印 CI 系数的阈值。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3634
 #, python-format
 msgid "`%cis` block input keywords for sTDA and sTDDFT."
-msgstr ""
+msgstr "用于 sTDA 和 sTDDFT 的 `%cis` 模块输入关键字。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3638
 msgid "Options"
@@ -3402,7 +3593,7 @@ msgstr "`10.`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3642
 msgid "Desired spectral range in eV."
-msgstr ""
+msgstr "以 eV 为单位的所需光谱范围。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3643
 msgid "`PThresh`"
@@ -3414,7 +3605,7 @@ msgstr "`1.e-4`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3645
 msgid "Threshold for perturbation selection of CSF."
-msgstr ""
+msgstr "CSF 微扰选择的阈值。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3646
 msgid "`PTLimit`"
@@ -3428,7 +3619,7 @@ msgstr "`1.e+308`"
 msgid ""
 "PTLimit determines the range of CSF that are included in selection procedure"
 " (in eV)."
-msgstr ""
+msgstr "PTLimit 确定选择过程中包含的 CSF 范围（以 eV 为单位）。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3649
 msgid "`AxsTDA`"
@@ -3440,13 +3631,13 @@ msgstr "`AxsTDA`"
 #: ../../source/contents/spectroscopyproperties/tddft.md:3659
 #: ../../source/contents/spectroscopyproperties/tddft.md:3662
 msgid "Not set by default."
-msgstr ""
+msgstr "默认未设置。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3651
 msgid ""
 "Fock exchange parameter used in sTDA/sTD-DFT calculation (for range-"
 "separated hybrids)"
-msgstr ""
+msgstr "sTDA/sTD-DFT 计算中使用的 Fock 交换参数（用于长程校正杂化泛函）"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3652
 msgid "`Beta1`"
@@ -3454,7 +3645,7 @@ msgstr "`Beta1`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3654
 msgid "Constant part of $J$ integral parameter $\\beta$."
-msgstr ""
+msgstr "$J$ 积分参数 $\\beta$ 的常数部分。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3655
 msgid "`Beta2`"
@@ -3462,7 +3653,7 @@ msgstr "`Beta2`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3657
 msgid "$a_{\\text{X} }$ scaled part of $J$ integral parameter $\\beta$."
-msgstr ""
+msgstr "$J$ 积分参数 $\\beta$ 的 $a_{\\text{X} }$ 标度部分。"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3658
 msgid "`Alpha1`"
@@ -3470,7 +3661,7 @@ msgstr "`Alpha1`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3660
 msgid "Constant part of $K$ integral parameter $\\alpha$"
-msgstr ""
+msgstr "$K$ 积分参数 $\\alpha$ 的常数部分"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3661
 msgid "`Alpha2`"
@@ -3478,4 +3669,4 @@ msgstr "`Alpha2`"
 
 #: ../../source/contents/spectroscopyproperties/tddft.md:3663
 msgid "$a_{\\text{X} }$ scaled part of $K$ integral parameter $\\alpha$"
-msgstr ""
+msgstr "$K$ 积分参数 $\\alpha$ 的 $a_{\\text{X} }$ 标度部分"

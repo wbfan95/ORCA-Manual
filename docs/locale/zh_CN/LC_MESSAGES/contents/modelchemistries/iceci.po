@@ -56,9 +56,9 @@ msgid ""
 msgstr ""
 "ORCA 提供了一种被称为迭代组态展开组态相互作用（ICE-CI）的方法。{cite}`chilkuri_ice1,chilkuri_ice2` 它基于"
 " Jean-Paul Malrieu 及其合作者在 20 世纪 70 年代初于 CIPSI 框架下提出的更为久远的思想（CIPSI "
-"是一个名称相当冗长的方法的缩写：*Configuration Interaction by Perturbation with "
-"multiconfigurational zeroth-order wave functions Selected by Iterative "
-"process*）。"
+"是一个名称相当冗长的方法的缩写：*通过迭代过程选择的多组态零阶波函数微扰组态相互作用*，即 *Configuration "
+"Interaction（组态相互作用）by Perturbation（微扰）with multiconfigurational zeroth-order"
+" wave functions（多组态零阶波函数）Selected by Iterative process（迭代过程选择）*）。"
 
 #: ../../source/contents/modelchemistries/iceci.md:28
 msgid ""
@@ -73,6 +73,10 @@ msgid ""
 "wonders. Its scope is similar to the density matrix renormalization group "
 "(DMRG) or Quantum Monte Carlo Full CI (QMCFCI) procedures."
 msgstr ""
+"ICE-CI 的目标是以计算成本中很小的一部分提供接近全 CI 极限的紧凑波函数（例如一个或几个态）。然而，ICE-CI "
+"本身并非为处理数百个原子或数千个基函数而设计。因此，与（比如说）DLPNO-CCSD(T) 这种处理大体系的高精度方法不同，ICE-CI "
+"要么是针对非常小体系的高度稳健的高精度方法，要么是用于大体系的“构件”。就其本身而言，它可以处理几十个电子和轨道——例如*远*多于全 "
+"CI——但不能创造奇迹。其适用范围与密度矩阵重正化群（DMRG）或量子蒙特卡罗全 CI（QMCFCI）方法相当。"
 
 #: ../../source/contents/modelchemistries/iceci.md:40
 msgid ""
@@ -112,6 +116,15 @@ msgid ""
 "important configurations are found and the total energy converges (See "
 "{numref}`icecifig:flowchart`)."
 msgstr ""
+"ICE-CI 的总体思想很直接：考虑一个多粒子态，它至少从一个给定组态 $\\mathrm{\\mathbf{n} }^{0}$ "
+"获得可观的贡献（这是一组活性轨道的占据数，$n_{p}^{0} =0,1\\,\\,or\\,\\,2$（$p \\quad =$ "
+"任意活性轨道）。由于非相对论哈密顿量的本性，只有与 $\\mathrm{\\mathbf{n} }^{0}$ "
+"相差至多两个轨道占据的组态才会与它相互作用。我们可以利用微扰理论选出与 $\\mathrm{\\mathbf{n} }^{0}$ "
+"相互作用最强的单激发和双激发子集，然后求解变分问题。接着我们可以分析 CI 向量，找出对基态有主导贡献的组态。比如说，挑出满足 $C_{I}^{2} "
+">T_{\\text{gen} }$ "
+"的组态。这就定义了“生成”组态集合。其余组态被称为“变分”组态。它们按变分原理被处理到无穷阶，但其重要性不足以引入它们的单激发和双激发。在下一次迭代中，我们相对于这些生成组态进行单激发和双激发，并根据它们与前一次"
+" CI 向量主要部分（截断到生成组态）的相互作用进行选择。这一过程可以重复进行，直到不再发现新的重要组态且总能量收敛（见 "
+"{numref}`icecifig:flowchart`）。"
 
 #: ../../source/contents/modelchemistries/iceci.md:74
 msgid "Flowchart of the ICE-CI procedure."
@@ -331,6 +344,14 @@ msgid ""
 "thresholds. Large active spaces will require either loosening of the "
 "thresholds or large, more powerful machines."
 msgstr ""
+"结果展示于 {numref}`icecifig:polyene-scaling`。从 {numref}`icecifig:polyene-"
+"scaling` 可以明显看出，ICE-CI 打破了全 CI 问题的阶乘标度。事实上，对于 T$_{\\mathrm{gen} "
+"}=$10$^{\\mathrm{-4} }$、10$^{\\mathrm{-3} }$ 和 10$^{\\mathrm{-2} }$ "
+"的阈值，观测到的标度分别约为 $O$(N$^{\\mathrm{8} })$、$O$(N$^{\\mathrm{7} })$ 和 "
+"$O$(N$^{\\mathrm{6} })$。这些数字显然非常依赖于体系，但可作为粗略参考。如果收紧 T$_{\\mathrm{gen} "
+"}$，计算成本会迅速变得昂贵得多。一个经验法则是：T$_{\\mathrm{gen} }$ 每收紧一个数量级，计算时间就增加 10 "
+"倍。上述计算在一台普通台式计算机上完成，使用默认阈值时，已经能够在不到一天的运行时间内求解 CAS(30,30) "
+"问题。大活性空间则要么需要放宽阈值，要么需要大型、更强大的机器。"
 
 #: ../../source/contents/modelchemistries/iceci.md:323
 msgid ""
@@ -427,6 +448,10 @@ msgid ""
 "close to high-level coupled-cluster methods that, however, all fail badly as"
 " the bond is stretched."
 msgstr ""
+"例如，让我们看一下 N$_{\\mathrm{2} }$ "
+"分子的势能面（{numref}`icecifig:n2-surface`）——它是量子化学方法的常见测试案例。能正确解离 N$_{\\mathrm{2}"
+" }$ 三键的方法并不多——ICE-CI "
+"是其中之一。该势能面完全平滑，并且在解离极限下行为也正确。在极小值附近，它与高水平耦合簇方法非常接近；然而当键被拉伸时，那些方法都会严重失效。"
 
 #: ../../source/contents/modelchemistries/iceci.md:386
 msgid ""
@@ -486,6 +511,12 @@ msgid ""
 "impressively shows that a dominant configuration is not necessary for a "
 "successful ICE-CI calculation."
 msgstr ""
+"沿解离路径分析 ICE-CI "
+"波函数（{numref}`icecifig:h2o-bond`）很有启发。可以明显看出，波函数在整个势能面上都保持紧凑，即使在解离极限下也是如此——此时"
+" Hartree-Fock 波函数的权重降至 25% 以下。即便在这种极端极限下，ICE-CI 波函数也仅由约 60000 个 CSF "
+"组成，与平衡几何结构下波函数的大小非常相近。随着波函数变得更具多组态特征，生成组态的数目从平衡值 77 略微上升至最大值 118，并在解离时最终为 "
+"112。同样有趣的是，沿整个解离路径都没有生成开壳层数超过 8 的组态，这意味着 ICE-CI 波函数中包含的激发不超过四激发。ICE-CI "
+"过程所需的迭代次数沿势能面也保持在 4 次不变，这有力地表明，成功的 ICE-CI 计算并不需要一个主导组态。"
 
 #: ../../source/contents/modelchemistries/iceci.md:435
 msgid ""
@@ -545,7 +576,7 @@ msgstr "技巧与窍门"
 
 #: ../../source/contents/modelchemistries/iceci.md:519
 msgid "Using the CSF-Based Algorithm"
-msgstr ""
+msgstr "使用基于 CSF 的算法"
 
 #: ../../source/contents/modelchemistries/iceci.md:521
 msgid ""
@@ -556,6 +587,9 @@ msgid ""
 "However, CSF-ICE-CI comes with the caveat that a memory buffer is needed to "
 "store all significant singles and doubles excitation per CSF."
 msgstr ""
+"CSF-ICE-CI 在处理含有大量过渡金属原子的分子时能带来显著增益，其中每个原子都包含一个高自旋中心。在这种情况下，主导 CFG 的少数几个 CSF"
+" 起主导作用，而其他 CSF 对波函数的贡献可忽略不计。然而，CSF-ICE-CI 的代价是需要一个内存缓冲区来存储每个 CSF "
+"的所有重要单激发和双激发。"
 
 #: ../../source/contents/modelchemistries/iceci.md:533
 #, python-format
@@ -567,10 +601,13 @@ msgid ""
 "this issue. Keep that workaround in mind when running ICE-CI calculations "
 "for large multi-center transition metal clusters and complexes."
 msgstr ""
+"默认缓冲区大小 `CIBufferLength` 通常足以满足大多数频繁的计算。如果 `CIBufferLength` 对于给定的计算太小，ICE-CI"
+" 程序将会崩溃。使用更大的缓冲区大小重新启动，例如 `%ice CIBufferLength 1000000 "
+"end`，通常可以解决此问题。在运行大型多中心过渡金属簇和配合物的 ICE-CI 计算时，请记住这个变通方法。"
 
 #: ../../source/contents/modelchemistries/iceci.md:540
 msgid "Choice of Orbitals"
-msgstr ""
+msgstr "轨道的选择"
 
 #: ../../source/contents/modelchemistries/iceci.md:542
 #, python-brace-format, python-format
@@ -591,6 +628,11 @@ msgid ""
 " as shown above). On the other hand, the IVOs behave very similar to "
 "canonical orbitals and hence, seem to offer fewer advantages."
 msgstr ""
+"ICE-CI 与（比如说）MP2 自然轨道结合使用会非常有成效。这通常使结果更接近全 CI 结果，同时得到更紧凑的波函数（或可称为 nICE）。在 "
+"%ice 块中选择 `UseMP2nat true` 即可要求使用 MP2 自然轨道。此外，也可以使用改进虚轨道（通过 `UseIVOs true` "
+"要求）。比较如方案 {ref}`icecifig:startorbitals` 所示。显然，基于 MP2 自然轨道的计算相对全 CI "
+"的误差几乎比正则轨道的相应结果小一半，同时波函数更紧凑 30% 以上。因此，在 ICE-CI 过程中使用 MP2 自然轨道似乎是个非常好的主意。即使 "
+"MP2 本身是糟糕的近似（例如上所示 H2O 分子的解离极限），这一点同样成立。另一方面，IVO 的表现与正则轨道非常相似，因此似乎优势较小。"
 
 #: ../../source/contents/modelchemistries/iceci.md:562
 msgid ""
@@ -665,10 +707,15 @@ msgid ""
 "missing dynamic correlation. However, the correct states and their sequence "
 "has been found."
 msgstr ""
+"（%cclib 语句将在下文解释，此处并非必需）。Auto-ICE 过程给出了多达 19 个轨道 24 "
+"个电子的活性空间，这已经是一个相当繁重的计算。该过程在五次迭代内收敛，并且确实给出了正确的态：基态、位于 6.4 eV 的 $^{\\mathrm{1}"
+" }$B$_{\\mathrm{2u} }$ 态、位于 8.9 eV 的 $^{\\mathrm{1} }$B$_{\\mathrm{1u} }$ "
+"态，以及位于 10.0 eV 的简并 $^{\\mathrm{1} }$E$_{\\mathrm{1u} }$ 态。这些激发能相对实验仍有约 2 eV "
+"的误差，这主要源于动态相关的缺失。不过，正确的态及其顺序已经被找到。"
 
 #: ../../source/contents/modelchemistries/iceci.md:655
 msgid "State Detection"
-msgstr ""
+msgstr "态检测"
 
 #: ../../source/contents/modelchemistries/iceci.md:657
 msgid ""
@@ -688,7 +735,7 @@ msgid ""
 "the selection. In the example below (once more the water molecule) one can "
 "converge to the second excited singlet state by judicious choice of the "
 "start configuration:"
-msgstr ""
+msgstr "然而，如果想收敛到某个激发态，就应开启选择。在下面的例子中（还是水分子），通过明智地选择起始组态，可以收敛到第二激发单重态："
 
 #: ../../source/contents/modelchemistries/iceci.md:726
 msgid "Large-scale approximate CASSCF: ICE-SCF"
@@ -740,6 +787,12 @@ msgid ""
 "tutorial/) also covers larger examples and excitations energies computed "
 "with the ICE-CI as CI solver."
 msgstr ""
+"其余的全部输入就是标准 CASSCF 计算的输入。这样，就可以在合理的周转时间内进行具有很大活性空间的 CASSCF 计算。我们没有观察到比标准 "
+"CASSCF 过程更严重的收敛问题。{numref}`icecifig:casdevs-energies` 中的结果表明，与常规 CASSCF "
+"能量的偏差非常小。对 C$_{\\mathrm{2} }$H$_{\\mathrm{4} }$ 观察到的最大偏差在 0.2 mEh "
+"量级，看来可以接受。请注意，[CASSCF "
+"教程](https://orcaforum.kofo.mpg.de/filebase/index.php?file/55-casscf-"
+"tutorial/) 还涵盖了更大的示例以及以 ICE-CI 作为 CI 求解器计算的激发能。"
 
 #: ../../source/contents/modelchemistries/iceci.md:780
 msgid ""

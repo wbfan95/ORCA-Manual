@@ -382,6 +382,10 @@ msgid ""
 "calculate than EOM-CCSD. In ORCA, only the second-order approximation to ADC"
 " (ADC2) is implemented. It scales as O($N^{5}$) power of the basis set."
 msgstr ""
+"在可用于激发态的各种近似相关方法中，代数图构造（ADC）方法是最流行的方法之一。ADC "
+"源于格林函数理论。它按微扰阶展开能量和波函数，可以直接计算激发能、电离能和电子亲和能，与 EOM-CCSD 方法类似。由于 ADC "
+"中的本征值问题是对称的，性质的计算比 EOM-CCSD 更直接。在 ORCA 中，仅实现了 ADC 的二阶近似（ADC2）。其计算标度随基组规模为 "
+"O($N^{5}$)。"
 
 #: ../../source/contents/spectroscopyproperties/excitedstates.md:701
 msgid ""

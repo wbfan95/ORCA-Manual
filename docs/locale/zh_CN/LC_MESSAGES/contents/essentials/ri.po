@@ -37,6 +37,13 @@ msgid ""
 "RI-J](sec:essentials.ri.splitrij), [RIJONX](sec:essentials.ri.rijonx), [RI-"
 "JK](sec:essentials.ri.rijk), and [RIJCOSX](sec:essentials.ri.rijcosx)."
 msgstr ""
+"恒等算符分解（RI），也称为密度拟合，提供了一种高效且成熟的方法来加速库仑和交换计算 "
+"{cite}`whitten1973chem,baerends1973chem,dunlap1979chem,vanalsenoy1988comp,kendall1997theor,eichkorn1995chem,eichkorn1997theor`。对于库仑和哈特里-"
+"福克交换贡献，可以使用不同的近似（参见 [哈特里-福克](sec:essentials.hartreefock) 和 [杂化 "
+"DFT](sec:modelchemistries.dft.hybriddft)）。可用的选择包括 "
+"[RI-J](sec:essentials.ri.rij), [Split-RI-J](sec:essentials.ri.splitrij), "
+"[RIJONX](sec:essentials.ri.rijonx), [RI-JK](sec:essentials.ri.rijk) 和 "
+"[RIJCOSX](sec:essentials.ri.rijcosx)。"
 
 #: ../../source/contents/essentials/ri.md:9
 msgid "Some Notes on RI in ORCA"
@@ -53,12 +60,16 @@ msgid ""
 "[Split-RI-J](sec:essentials.ri.splitrij) using the `def2/J` auxiliary basis "
 "is the default for [non-hybrid DFT](sec:modelchemistries.dft.gga)."
 msgstr ""
+"使用 `def2/J` 辅助基组的 [Split-RI-J](sec:essentials.ri.splitrij) 是[非杂化 "
+"DFT](sec:modelchemistries.dft.gga) 的默认设置。"
 
 #: ../../source/contents/essentials/ri.md:13
 msgid ""
 "[RIJCOSX](sec:essentials.ri.rijcosx) using the `def2/J` auxiliary basis is "
 "the default for [hybrid DFT](sec:modelchemistries.dft.hybriddft)."
 msgstr ""
+"使用 `def2/J` 辅助基组的 [RIJCOSX](sec:essentials.ri.rijcosx) 是[杂化 "
+"DFT](sec:modelchemistries.dft.hybriddft) 的默认设置。"
 
 #: ../../source/contents/essentials/ri.md:14
 msgid ""
@@ -67,6 +78,8 @@ msgid ""
 "purpose [auxiliary basis set](../essentials/basisset.md). Other choices are "
 "documented in the [basis sets section](sec:essentials.basisset)."
 msgstr ""
+"当[标量相对论哈密顿量](../essentials/relativistic.md)与全电子基组一起使用时，可以选择 `SARC/J` "
+"作为通用的[辅助基组](../essentials/basisset.md)。其他选择记录在[基组一节](sec:essentials.basisset)中。"
 
 #: ../../source/contents/essentials/ri.md:15
 msgid ""
@@ -82,7 +95,7 @@ msgstr ""
 msgid ""
 "The default usage of RI approximations can be disabled by the `!NoRI` "
 "keyword (not recommended!)."
-msgstr ""
+msgstr "RI 近似的默认使用可以通过 `!NoRI` 关键字禁用（不推荐！）。"
 
 #: ../../source/contents/essentials/ri.md:17
 msgid ""
@@ -103,7 +116,7 @@ msgstr "RI-J"
 #: ../../source/contents/essentials/ri.md:26
 msgid ""
 "This is the default for non-hybrid DFT! Can be turned off by using `!NoRI`."
-msgstr ""
+msgstr "这是非杂化 DFT 的默认设置！可以使用 `!NoRI` 将其关闭。"
 
 #: ../../source/contents/essentials/ri.md:29
 msgid ""
@@ -151,6 +164,10 @@ msgid ""
 "{cite}`baerends1973chem, dunlap1979chem, vanalsenoy1988comp, "
 "whitten1973chem`"
 msgstr ""
+"RI 方法背后的基本理论早已为人所知；至少从 20 世纪 60 年代后期起，与 RI 近似类似的方法就已被使用——主要用于诸如 LEDO、PDDO 和 "
+"MADO 等“近似从头算方法”的背景中，而在 20 世纪 70 年代中后期，Baerends、Dunlap 等人也将它们用于密度泛函理论 "
+"{cite}`baerends1973chem, dunlap1979chem, vanalsenoy1988comp, "
+"whitten1973chem`"
 
 #: ../../source/contents/essentials/ri.md:44
 msgid "Define:"
@@ -355,11 +372,14 @@ msgid ""
 "about an extra 13 MB for Split-RI-J, which is a trivial requirement on "
 "present-day hardware."
 msgstr ""
+"Split-RI-J 是 RI-J 算法的一种改进实现。它给出与标准 RI 算法相同的库仑能，但当基组包含许多高角动量函数（d、f、g "
+"函数）时速度显著更快。对于小基组，两种算法几乎没有差别，只是 Split-RI-J 比标准 RI 使用更多内存。不过，对于约 2000 "
+"个基函数的计算，Split-RI-J 只需额外约 13 MB 内存，这在当今的硬件上是微不足道的要求。"
 
 #: ../../source/contents/essentials/ri.md:132
 msgid ""
 "The Split-RI-J algorithm is invoked with the `!Split-RI-J` simple keyword."
-msgstr ""
+msgstr "Split-RI-J 算法通过 `!Split-RI-J` 简单关键字调用。"
 
 #: ../../source/contents/essentials/ri.md:135
 msgid ""
@@ -412,12 +432,18 @@ msgid ""
 "calculations. Note that this introduces another grid on top of the DFT "
 "integration grid which is usually significantly smaller."
 msgstr ""
+"由于纯泛函与杂化泛函的执行时间相差很大，我们受到启发去研究 Hartree-Fock 交换项的近似。我们最终提出的方法称为“球链”COSX "
+"近似，可以视为伪谱（pseudo-"
+"spectral）思想的一种变体。本质上，在计算双电子积分时，第一次积分在网格上数值完成，第二次积分（涉及库仑奇点）则解析完成。算法和理论细节见文献 "
+"{cite}`neese2009chemphys` 和 {cite}`Helmich-Paris2021a`。把这种处理与库仑项的 [Split-"
+"RI-J](sec:essentials.ri.splitrij) 方法相结合（因此需要一个库仑拟合基组！），我们设计了可用于加速 Hartree-"
+"Fock 和杂化 DFT 计算的 RIJCOSX 近似。注意，这会在 DFT 积分网格之外再引入一个通常小得多的网格。"
 
 #: ../../source/contents/essentials/ri.md:162
 msgid ""
 "RIJCOSX is the default for hybrid DFT (and can be turned off using "
 "`!NoCOSX`), but it is not enabled by default for Hartree-Fock calculations."
-msgstr ""
+msgstr "RIJCOSX 是杂化 DFT 的默认设置（可以使用 `!NoCOSX` 关闭），但它在 Hartree-Fock 计算中不是默认启用的。"
 
 #: ../../source/contents/essentials/ri.md:165
 #, python-brace-format
@@ -515,7 +541,7 @@ msgstr "其中 $w_{g}$ 表示网格权重。因此，第一次积分以数值方
 msgid ""
 "Equation {eq}`eqn:essentials.ri.rijcosx.kmunuapprox` is perhaps best "
 "evaluated in three steps:"
-msgstr ""
+msgstr "方程 {eq}`eqn:essentials.ri.rijcosx.kmunuapprox` 最好分三步进行评估："
 
 #: ../../source/contents/essentials/ri.md:202
 msgid "F_{\\tau g} =(\\mathrm{\\mathbf{PX} })_{\\tau g}"
@@ -580,11 +606,11 @@ msgstr ""
 msgid ""
 "This is the default for hybrid DFT! The COSX part can be turned off by using"
 " the `!NoCOSX` keyword."
-msgstr ""
+msgstr "这是杂化 DFT 的默认设置！COSX 部分可以通过 `!NoCOSX` 关键字关闭。"
 
 #: ../../source/contents/essentials/ri.md:240
 msgid "COSX26: An Alternative COSX Implementation"
-msgstr ""
+msgstr "COSX26：一种替代的 COSX 实现"
 
 #: ../../source/contents/essentials/ri.md:242
 msgid ""
@@ -598,6 +624,9 @@ msgid ""
 "electronic-structure approximation or require a different auxiliary basis "
 "set."
 msgstr ""
+"COSX 交换贡献可以使用标准实现或 **COSX26** 进行评估，后者是通过简单关键字 `!COSX26` "
+"选择的优化实现。两种实现都基于上述相同的半数值交换近似：一次积分在 COSX 网格上执行，而库仑势积分则解析评估。将任一实现与库仑项的 RI-J "
+"相结合即可得到 RIJCOSX。因此，COSX26 **并不**定义不同的电子结构近似，也不需要不同的辅助基组。"
 
 #: ../../source/contents/essentials/ri.md:244
 msgid ""
@@ -611,19 +640,23 @@ msgid ""
 "remains determined by the electronic-structure method and its supported "
 "features."
 msgstr ""
+"COSX26 在 SHARK "
+"框架内重组了交换积分的生成、筛选和矩阵收缩。特别是，该实现旨在利用高效的块矩阵运算，并减少交换矩阵构建中不必要的工作。相同的 COSX "
+"网格选择、数值精度参数、重叠拟合（S-fitting）和相关的积分对称性设置均适用。请求 COSX26 "
+"不会改变解析导数或性质的可用性，这些仍然由电子结构方法及其支持的功能决定。"
 
 #: ../../source/contents/essentials/ri.md:246
 msgid ""
 "The implementation is **optional**, and the standard COSX implementation "
 "remains the default. It can be requested for a hybrid DFT calculation, for "
 "example, as follows:"
-msgstr ""
+msgstr "该实现是**可选的**，标准 COSX 实现仍然是默认设置。例如，可以在杂化 DFT 计算中按如下方式请求它："
 
 #: ../../source/contents/essentials/ri.md:253
 msgid ""
 "For Hartree-Fock calculations, where RIJCOSX is not selected by default, "
 "both `RIJCOSX` and `COSX26` should be specified:"
-msgstr ""
+msgstr "对于默认未选择 RIJCOSX 的 Hartree-Fock 计算，应同时指定 `RIJCOSX` 和 `COSX26`："
 
 #: ../../source/contents/essentials/ri.md:261
 msgid ""
@@ -637,6 +670,10 @@ msgid ""
 " in the same calculation. This is a performance choice, **not a restriction "
 "on the availability of gradients, Hessians, or response properties**."
 msgstr ""
+"**在选定步骤中自动使用标准 COSX 实现。** 即使指定了 `!COSX26`，程序也会在**解析梯度**、**显式 Hessian "
+"矩阵**和**几何微扰右端项（GeoPert RHS）**评估中刻意绕过 COSX26。基准测试表明，现有的 COSX "
+"实现对于这些特定任务效率更高。因此，程序在这些阶段自动使用标准 COSX 代码，而 COSX26 "
+"仍可用于同一计算中的其他交换评估。这是一种性能选择，**而非对梯度、Hessian 矩阵或响应性质可用性的限制**。"
 
 #: ../../source/contents/essentials/ri.md:264
 msgid ""
@@ -653,6 +690,10 @@ msgid ""
 "details may occur; numerical accuracy should be assessed with the grid and "
 "fitting controls described in the following sections."
 msgstr ""
+"在许多计算中，COSX26 "
+"减少了交换评估所需的时间。然而，增益并非固定因子，且在很大程度上取决于轨道基组的大小和收缩、分子体系、机器架构以及并行执行情况。特别是，不应假设在单处理器或中等规模体系上获得的加速会原封不动地延续到更大的体系或大量的"
+" MPI "
+"进程中。对于要求苛刻的生产计算，使用相同的网格和收敛阈值，针对代表性输入比较这两种实现是很有用的。由于两者都是数值交换算法，可能会出现与数值细节相关的能量和导数上的微小差异；应使用后续章节中描述的网格和拟合控制来评估数值精度。"
 
 #: ../../source/contents/essentials/ri.md:267
 msgid "RIJCOSX Gradient"
@@ -676,7 +717,7 @@ msgstr ""
 msgid ""
 "An earlier approximation to the gradient of the COSX exchange energy "
 "considered only selected derivatives:"
-msgstr ""
+msgstr "一种较早的 COSX 交换能梯度近似仅考虑了选定的导数："
 
 #: ../../source/contents/essentials/ri.md:277
 msgid ""
@@ -716,6 +757,8 @@ msgid ""
 "numerical smoothness of the gradients. The earlier, approximate gradient can"
 " be recovered for comparison (not recommended) using:"
 msgstr ""
+"已实现的解析 COSX 梯度包括所有贡献的导数，包括网格权重、重叠拟合矩阵以及 $F$ 和 $G$ "
+"中间量。这显著提高了梯度的一致性和数值平滑度。为了进行比较（不推荐），可以使用以下命令恢复较早的近似梯度："
 
 #: ../../source/contents/essentials/ri.md:301
 msgid "COSX Numerical Grids"
@@ -760,6 +803,8 @@ msgid ""
 " fitting matrix for the gradients as for the energy calculation and is the "
 "default behavior."
 msgstr ""
+"请注意，在不指定任何额外关键字的情况下，重叠拟合也适用于 HF 和 MP2 梯度。`UseQGradFit` "
+"参数对梯度使用与能量计算相同的拟合矩阵，这是默认行为。"
 
 #: ../../source/contents/essentials/ri.md:331
 msgid "Partial Contraction Scheme"
@@ -776,6 +821,8 @@ msgid ""
 "purposes, the K matrix computation can be done in the original basis by "
 "using the flag"
 msgstr ""
+"广义收缩基组可以通过在交换矩阵计算中使用部分收缩（pc）的中间原子轨道基组来高效处理，且不影响结果 {cite}`Helmich-"
+"Paris2021a`。根据基组和元素类型，可以获得多个数量级的计算加速。出于测试或基准测试的目的，可以使用以下标志在原始基组中进行 K 矩阵计算"
 
 #: ../../source/contents/essentials/ri.md:344
 msgid "Restoring Full Symmetry"
@@ -791,6 +838,8 @@ msgid ""
 "Paris2022`. An input option is available to preserve the full eight-fold "
 "permutational symmetry of the two-electron integrals:"
 msgstr ""
+"默认 COSX 算法中的半数值积分方案破坏了双电子积分的置换对称性。我们观察到，这一缺陷往往是迭代算法收敛问题的原因，对于多参考理论尤其如此 "
+"{cite}`Helmich-Paris2022`。提供了一个输入选项，可以保持双电子积分完整的八重置换对称性："
 
 #: ../../source/contents/essentials/ri.md:355
 #, python-brace-format
@@ -814,16 +863,16 @@ msgstr "每个密度矩阵的 COSX $\\mathbf{F}$ 中间量数目"
 
 #: ../../source/contents/essentials/ri.md:364
 msgid "S fitting"
-msgstr ""
+msgstr "S 拟合"
 
 #: ../../source/contents/essentials/ri.md:365
 msgid "P symmetry (S, A, N)"
-msgstr ""
+msgstr "P 对称性 (S, A, N)"
 
 #: ../../source/contents/essentials/ri.md:366
 #, python-brace-format
 msgid "Number of $\\mathbf{F}$ intermediates"
-msgstr ""
+msgstr "$\\mathbf{F}$ 中间量的数量"
 
 #: ../../source/contents/essentials/ri.md:368
 #: ../../source/contents/essentials/ri.md:371
@@ -833,7 +882,7 @@ msgstr "No"
 #: ../../source/contents/essentials/ri.md:369
 #: ../../source/contents/essentials/ri.md:375
 msgid "S / A"
-msgstr ""
+msgstr "S / A"
 
 #: ../../source/contents/essentials/ri.md:370
 msgid "1"
@@ -852,7 +901,7 @@ msgstr "2"
 #: ../../source/contents/essentials/ri.md:374
 #: ../../source/contents/essentials/ri.md:377
 msgid "Yes"
-msgstr ""
+msgstr "是"
 
 #: ../../source/contents/essentials/ri.md:379
 msgid "4"
@@ -888,6 +937,9 @@ msgid ""
 "fitting is on, the following error message may also be encountered: \"`Error"
 " in Cholesky inversion of numerical overlap`\"."
 msgstr ""
+"**收敛问题的症状：**不规律的收敛行为，通常从第一个 SCF "
+"步就开始，也可能在较晚阶段才出现，会产生带有“兆哈特里”（megahartree）跳变的异常能量值。如果开启了重叠拟合，还可能遇到如下错误信息：“`Error"
+" in Cholesky inversion of numerical overlap`”。"
 
 #: ../../source/contents/essentials/ri.md:389
 #, python-brace-format
@@ -973,6 +1025,10 @@ msgid ""
 "Coulomb-fitting basis such as `def2/J` is not a suitable substitute for the "
 "exchange-fitting basis."
 msgstr ""
+"RI-JK 近似最初由 Kendall 和 Früchtl 开发 {cite}`kendall1997theor`，它对库仑和哈特里-"
+"福克交换贡献都使用密度拟合。与 RIJCOSX 不同，交换矩阵完全由解析积分评估，无需数值交换网格。需要一个旨在同时拟合库仑和交换的辅助基组（参见 "
+"{ref}`sec:essentials.basisset`）。例如，`def2/JK` 和 `def2/JKsmall` 可用于 Karlsruhe "
+"基组。像 `def2/J` 这样的库仑拟合基组不能替代交换拟合基组。"
 
 #: ../../source/contents/essentials/ri.md:417
 msgid ""
@@ -984,6 +1040,9 @@ msgid ""
 "consistently in the derivatives; an RI-JK calculation does not require "
 "numerical differentiation merely because RI-JK is used."
 msgstr ""
+"RI-JK 可用于哈特里-福克和杂化 DFT 单点能、**解析梯度和解析 SCF Hessian 矩阵**，适用于支持的参考类型和计算设置。因此，RI-"
+"JK 也可用于几何优化和解析振动频率计算，以及 SCF 稳定性分析。积分近似在导数中保持一致；RI-JK 计算不会仅仅因为使用了 RI-JK "
+"而需要数值微分。"
 
 #: ../../source/contents/essentials/ri.md:419
 msgid ""
@@ -995,6 +1054,8 @@ msgid ""
 "direct implementation can be preferable when storage or memory constraints "
 "dominate. The most efficient choice is system- and hardware-dependent."
 msgstr ""
+"直接和常规 RI-JK "
+"积分处理模式均可用。常规实现可以重用积分中间量，并在交换构建中采用高效的块矩阵收缩。对于紧凑和中等规模的体系以及广义收缩轨道基组，只要有足够的内存，它通常很有吸引力。当存储或内存限制占主导地位时，直接实现可能更可取。最有效的选择取决于体系和硬件。"
 
 #: ../../source/contents/essentials/ri.md:421
 msgid ""
@@ -1006,6 +1067,8 @@ msgid ""
 "molecule, the integral implementation, and parallel scaling all influence "
 "the relative performance."
 msgstr ""
+"与 RIJCOSX 相比，RI-JK 避免了数值交换网格误差，通常使能量对分子几何结构具有平滑的依赖性。其精度仍然取决于辅助基组的完备性。RIJCOSX"
+" 在大型、空间延展的体系中通常具有优势，但没有通用的交叉点：基组收缩、分子密度、积分实现和并行扩展都会影响相对性能。"
 
 #: ../../source/contents/essentials/ri.md:424
 msgid ""
@@ -1013,6 +1076,7 @@ msgid ""
 "fitting (`AuxJK`), for example `def2/JK`. An appropriate auxiliary basis "
 "must be used for each orbital basis and Hamiltonian."
 msgstr ""
+"RI-JK 需要一个用于**库仑和交换拟合**的辅助基组（`AuxJK`），例如 `def2/JK`。必须为每个轨道基组和哈密顿量使用适当的辅助基组。"
 
 #: ../../source/contents/essentials/ri.md:425
 msgid ""
@@ -1020,7 +1084,7 @@ msgid ""
 "unrestricted calculations two spin-dependent exchange matrices are required,"
 " so the exchange work may be appreciably higher than in a restricted "
 "calculation."
-msgstr ""
+msgstr "RI-JK 可用于限制性和非限制性 SCF 计算。在非限制性计算中，需要两个自旋相关的交换矩阵，因此交换工作量可能比限制性计算高得多。"
 
 #: ../../source/contents/essentials/ri.md:426
 msgid ""
@@ -1028,20 +1092,21 @@ msgid ""
 "SCF method or every combination of options has an analytical Hessian. The "
 "individual method sections describe any additional restrictions."
 msgstr ""
+"解析 SCF Hessian 矩阵的可用性并不意味着每种后 SCF 方法或每种选项组合都有解析 Hessian 矩阵。各个方法章节描述了任何额外的限制。"
 
 #: ../../source/contents/essentials/ri.md:432
 msgid "RI-JK can be selected with either `!RIJK` or `!RI-JK`:"
-msgstr ""
+msgstr "RI-JK 可以通过 `!RIJK` 或 `!RI-JK` 选择："
 
 #: ../../source/contents/essentials/ri.md:438
 msgid ""
 "For geometry optimizations and analytical frequency calculations the same "
 "RI-JK approximation can be retained:"
-msgstr ""
+msgstr "对于几何优化和解析频率计算，可以保留相同的 RI-JK 近似："
 
 #: ../../source/contents/essentials/ri.md:451
 msgid "RI-Transformed MO Integrals for Response and Excited States"
-msgstr ""
+msgstr "用于响应和激发态的 RI 变换分子轨道积分"
 
 #: ../../source/contents/essentials/ri.md:453
 msgid ""
@@ -1053,6 +1118,9 @@ msgid ""
 " and perturbations. For medium-sized molecules, this is often the fastest "
 "approach, provided sufficient memory is available."
 msgstr ""
+"在 CIS/TDA、RPA/TD-DFT、耦合微扰自洽场 (CP-SCF) 和自洽场稳定性分析计算中，迭代矩阵-"
+"向量乘积的积分贡献可以通过不同方式进行评估。除了积分直接构建外，ORCA 还可以将 RI 积分变换到分子轨道 (MO) 基组中 "
+"**一次**，并在后续迭代中或针对多个根和微扰重复使用它们。对于中等大小的分子，只要有足够的内存，这通常是最快的方法。"
 
 #: ../../source/contents/essentials/ri.md:461
 msgid ""
@@ -1062,6 +1130,8 @@ msgid ""
 "the **three-index MO** route, the RI three-index integrals are transformed "
 "to the MO basis and retained in this factorized form. Schematically,"
 msgstr ""
+"提供了两种相关的表示形式。在 **四指标 MO** 路径中，选定的 MO 双电子积分块从 RI 近似中重构，并存储或在随后的响应计算中重复使用。在 "
+"**三指标 MO** 路径中，RI 三指标积分被变换到 MO 基组中，并以这种因子分解的形式保留。示意性地，"
 
 #: ../../source/contents/essentials/ri.md:467
 #, python-brace-format
@@ -1079,6 +1149,8 @@ msgid ""
 "route is preferable depends on the number of roots or right-hand sides, "
 "orbital and auxiliary basis dimensions, available memory, and hardware."
 msgstr ""
+"其中 $B^P_{pq}$ 表示度量正交化的三指标 MO 积分。四指标路径可以使重复的响应矩阵-向量乘积非常快，代价是需要存储相关的四指标 MO "
+"块。保留三指标表示避免了显式形成这些四指标块，但在迭代过程中需要额外的收缩。哪种路径更可取取决于根或右侧项的数量、轨道和辅助基组维度、可用内存以及硬件。"
 
 #: ../../source/contents/essentials/ri.md:479
 msgid "Simple Input Keywords"
@@ -1091,26 +1163,28 @@ msgid ""
 "These options can be requested for all supported tasks or restricted to one "
 "task family by the suffix `(CIS)`, `(CPSCF)`, or `(STAB)`."
 msgstr ""
+"四指标实现通过 `RITrafo` 或同义的 `RI4IndexMO` 关键字选择。`RI3IndexMO` "
+"选择三指标替代方案。这些选项可以针对所有支持的任务请求，或者通过后缀 `(CIS)`、`(CPSCF)` 或 `(STAB)` 限制为某一任务族。"
 
 #: ../../source/contents/essentials/ri.md:486
 msgid "Scope"
-msgstr ""
+msgstr "范围"
 
 #: ../../source/contents/essentials/ri.md:486
 msgid "Four-index MO representation"
-msgstr ""
+msgstr "四指标 MO 表示"
 
 #: ../../source/contents/essentials/ri.md:486
 msgid "Three-index MO representation"
-msgstr ""
+msgstr "三指标 MO 表示"
 
 #: ../../source/contents/essentials/ri.md:486
 msgid "All supported tasks"
-msgstr ""
+msgstr "所有支持的任务"
 
 #: ../../source/contents/essentials/ri.md:486
 msgid "`RITrafo` or `RI4IndexMO`"
-msgstr ""
+msgstr "`RITrafo` 或 `RI4IndexMO`"
 
 #: ../../source/contents/essentials/ri.md:488
 #: ../../source/contents/essentials/ri.md:656
@@ -1119,11 +1193,11 @@ msgstr "`RI3IndexMO`"
 
 #: ../../source/contents/essentials/ri.md:488
 msgid "CIS/TDA and RPA/TD-DFT"
-msgstr ""
+msgstr "CIS/TDA 和 RPA/TD-DFT"
 
 #: ../../source/contents/essentials/ri.md:488
 msgid "`RITrafo(CIS)` or `RI4IndexMO(CIS)`"
-msgstr ""
+msgstr "`RITrafo(CIS)` 或 `RI4IndexMO(CIS)`"
 
 #: ../../source/contents/essentials/ri.md:489
 msgid "`RI3IndexMO(CIS)`"
@@ -1131,23 +1205,23 @@ msgstr "`RI3IndexMO(CIS)`"
 
 #: ../../source/contents/essentials/ri.md:489
 msgid "Electric and magnetic CP-SCF/response"
-msgstr ""
+msgstr "电学和磁学 CP-SCF/响应"
 
 #: ../../source/contents/essentials/ri.md:489
 msgid "`RITrafo(CPSCF)` or `RI4IndexMO(CPSCF)`"
-msgstr ""
+msgstr "`RITrafo(CPSCF)` 或 `RI4IndexMO(CPSCF)`"
 
 #: ../../source/contents/essentials/ri.md:490
 msgid "`RI3IndexMO` (global workaround; see below)"
-msgstr ""
+msgstr "`RI3IndexMO`（全局变通方法；见下文）"
 
 #: ../../source/contents/essentials/ri.md:490
 msgid "SCF stability analysis"
-msgstr ""
+msgstr "自洽场稳定性分析"
 
 #: ../../source/contents/essentials/ri.md:490
 msgid "`RITrafo(STAB)` or `RI4IndexMO(STAB)`"
-msgstr ""
+msgstr "`RITrafo(STAB)` 或 `RI4IndexMO(STAB)`"
 
 #: ../../source/contents/essentials/ri.md:491
 msgid "`RI3IndexMO(STAB)`"
@@ -1162,6 +1236,10 @@ msgid ""
 "family. Thus, for example, `RITrafo(CIS)` need not change the integral "
 "treatment chosen for CP-SCF or stability analysis."
 msgstr ""
+"每个选项还有一个 **`NO` 前缀形式** 来禁用相应的路径，例如 "
+"`NoRITrafo`、`NoRI4IndexMO(CIS)`、`NoRI3IndexMO(CPSCF)` 或 "
+"`NoRITrafo(STAB)`。不带限定的选项作用于上述所有任务族，而带括号的选项仅作用于指定的任务族。因此，例如，`RITrafo(CIS)` "
+"不需要更改为 CP-SCF 或稳定性分析选择的积分处理方式。"
 
 #: ../../source/contents/essentials/ri.md:501
 msgid ""
@@ -1175,6 +1253,11 @@ msgid ""
 "broader selection is acceptable. The four-index "
 "`RITrafo(CPSCF)`/`RI4IndexMO(CPSCF)` selection is not affected."
 msgstr ""
+"特定于任务的 `RI3IndexMO(CPSCF)` "
+"开关目前存在解析器不一致：对于其中一个响应消费者，它选择了四指标而不是三指标标志。在修正此问题之前，不要依赖此特定于任务的开关在整个 CP-SCF "
+"中一致地选择三指标算法。不带限定的 `RI3IndexMO` 关键字为所有相关的响应消费者正确设置了三指标标志，但也更改了 "
+"CIS/TDA、RPA/TD-DFT 和稳定性计算。仅当这种更广泛的选择可以接受时才使用它。四指标 "
+"`RITrafo(CPSCF)`/`RI4IndexMO(CPSCF)` 选择不受影响。"
 
 #: ../../source/contents/essentials/ri.md:512
 #, python-brace-format
@@ -1185,12 +1268,14 @@ msgid ""
 "integrals need to be reconstructed accurately. See "
 "{ref}`sec:essentials.basisset.aux.auxjk`."
 msgstr ""
+"变换积分的选择与自洽场库仑/交换近似的选择是分开的。必须有合适的 RI 拟合基组可用；当需要精确重构交换积分时，合适的 `/JK` "
+"基组是一个可靠的选择。参见 {ref}`sec:essentials.basisset.aux.auxjk`。"
 
 #: ../../source/contents/essentials/ri.md:518
 msgid ""
 "For example, to use stored RI-approximated four-index MO integrals in a "
 "CIS/TDA calculation:"
-msgstr ""
+msgstr "例如，要在 CIS/TDA 计算中使用存储的 RI 近似四指标 MO 积分："
 
 #: ../../source/contents/essentials/ri.md:531
 msgid ""
@@ -1198,6 +1283,8 @@ msgid ""
 "`RITrafo(CIS)` by `RI3IndexMO(CIS)`. The same options can be applied to "
 "ROHF-based TDA and RPA calculations (see the CIS/TD-DFT chapter)."
 msgstr ""
+"要请求因子分解的三指标 MO 路径，请将 `RITrafo(CIS)` 替换为 `RI3IndexMO(CIS)`。相同的选项可以应用于基于 ROHF "
+"的 TDA 和 RPA 计算（参见 CIS/TD-DFT 章节）。"
 
 #: ../../source/contents/essentials/ri.md:536
 msgid ""
@@ -1206,6 +1293,7 @@ msgid ""
 " same RI approximation, the different routes should converge to the same "
 "result, apart from numerical effects."
 msgstr ""
+"这些选项影响 **积分表示和响应算法**，而不是电子结构近似的底层选择。在相同的 RI 近似内，除了数值效应外，不同的路径应该收敛到相同的结果。"
 
 #: ../../source/contents/essentials/ri.md:540
 msgid ""
@@ -1214,10 +1302,12 @@ msgid ""
 "integral-direct evaluation may be preferable. A particularly favorable case "
 "is a calculation with many excited states or CP-SCF right-hand sides."
 msgstr ""
+"变换路径具有预先的积分生成和变换成本；对于单个右侧项或非常大的系统，积分直接评估可能更可取。一个特别有利的情况是具有许多激发态或 CP-SCF "
+"右侧项的计算。"
 
 #: ../../source/contents/essentials/ri.md:547
 msgid "Performance of RIJCOSX and RI-JK"
-msgstr ""
+msgstr "RIJCOSX 和 RI-JK 的性能"
 
 #: ../../source/contents/essentials/ri.md:549
 #, python-brace-format
@@ -1230,6 +1320,10 @@ msgid ""
 "{cite}`Kossmann2009`; its absolute times and crossovers should not be "
 "interpreted as general predictions for current calculations."
 msgstr ""
+"[RIJCOSX](sec:essentials.ri.rijcosx) 和 [RI-JK](sec:essentials.ri.rijk) "
+"的性能在很大程度上取决于系统大小、轨道基组、收缩方案、硬件和并行执行。{numref}`tab:essentials.ri.speedcomparison`"
+" 中的历史比较说明了 Ref. {cite}`Kossmann2009` "
+"中使用的实现和计算机架构的行为；其绝对时间和交叉点不应被解释为当前计算的一般预测。"
 
 #: ../../source/contents/essentials/ri.md:553
 #, python-brace-format
@@ -1239,6 +1333,8 @@ msgid ""
 "taken from Ref. {cite}`Kossmann2009`; timings refer to the hardware and "
 "implementations used in that study."
 msgstr ""
+"$\\text{(gly)}_{2}$、$\\text{(gly)}_{4}$ 和 $\\text{(gly)}_{8}$ "
+"全自洽场计算的挂钟时间（秒）的历史比较。数据取自 Ref. {cite}`Kossmann2009`；时间参考了该研究中使用的硬件和实现。"
 
 #: ../../source/contents/essentials/ri.md:559
 msgid "def2-SVP"
@@ -1265,7 +1361,7 @@ msgstr "$\\text{(gly)}_{2}$"
 #: ../../source/contents/essentials/ri.md:583
 #: ../../source/contents/essentials/ri.md:601
 msgid "*Default*"
-msgstr ""
+msgstr "*默认*"
 
 #: ../../source/contents/essentials/ri.md:566
 msgid "105"
@@ -1287,7 +1383,7 @@ msgstr "27856"
 #: ../../source/contents/essentials/ri.md:589
 #: ../../source/contents/essentials/ri.md:607
 msgid "*RI-JK*"
-msgstr ""
+msgstr "*RI-JK*"
 
 #: ../../source/contents/essentials/ri.md:572
 msgid "44"
@@ -1309,7 +1405,7 @@ msgstr "3072"
 #: ../../source/contents/essentials/ri.md:595
 #: ../../source/contents/essentials/ri.md:613
 msgid "*RIJCOSX*"
-msgstr ""
+msgstr "*RIJCOSX*"
 
 #: ../../source/contents/essentials/ri.md:578
 msgid "70"
@@ -1443,6 +1539,10 @@ msgid ""
 "Fock builds in the SCF procedure, whereas conventional RI-JK exchange does "
 "not use this form of incremental exchange construction."
 msgstr ""
+"该表显示了为什么这两种方法仍然有用。RI-JK 对于较小或紧凑的系统非常有竞争力，而 RIJCOSX 则受益于大系统下的有利标度。然而，传统的 RI-"
+"JK "
+"交换算法在某些轨道基组上以及在具有高度优化的稠密矩阵乘法的处理器上可以表现得特别好。在其他机器上，特别是在使用多个并行进程时，性能平衡可能会大不相同。因此，在代表性计算上对两种方法进行基准测试，而不是依赖固定的基组大小或分子大小截断，是明智的。RIJCOSX"
+" 还在自洽场过程中提供增量 Fock 构建，而传统的 RI-JK 交换不使用这种形式的增量交换构建。"
 
 #: ../../source/contents/essentials/ri.md:624
 msgid "Keywords"
@@ -1472,6 +1572,8 @@ msgid ""
 "Activates [RI-J](sec:essentials.ri.rij) (uses [Split-"
 "RI-J](sec:essentials.ri.splitrij) by default)"
 msgstr ""
+"激活 [RI-J](sec:essentials.ri.rij)（默认使用 [Split-"
+"RI-J](sec:essentials.ri.splitrij)）"
 
 #: ../../source/contents/essentials/ri.md:638
 msgid "`NoRI`"
@@ -1479,7 +1581,7 @@ msgstr "`NoRI`"
 
 #: ../../source/contents/essentials/ri.md:639
 msgid "Deactivates RI treatments"
-msgstr ""
+msgstr "禁用 RI 处理"
 
 #: ../../source/contents/essentials/ri.md:640
 msgid "`SplitRIJ`, `Split-RI-J`"
@@ -1487,7 +1589,7 @@ msgstr "`SplitRIJ`, `Split-RI-J`"
 
 #: ../../source/contents/essentials/ri.md:641
 msgid "Activates [Split-RI-J](sec:essentials.ri.splitrij)"
-msgstr ""
+msgstr "激活 [Split-RI-J](sec:essentials.ri.splitrij)"
 
 #: ../../source/contents/essentials/ri.md:642
 msgid "`NoSplitRIJK`, `NoSplit-RI-J`"
@@ -1495,7 +1597,7 @@ msgstr "`NoSplitRIJK`, `NoSplit-RI-J`"
 
 #: ../../source/contents/essentials/ri.md:643
 msgid "Disables [Split-RI-J](sec:essentials.ri.splitrij)"
-msgstr ""
+msgstr "禁用 [Split-RI-J](sec:essentials.ri.splitrij)"
 
 #: ../../source/contents/essentials/ri.md:644
 msgid "`RIJONX`, `RIJDX`"
@@ -1503,7 +1605,7 @@ msgstr "`RIJONX`, `RIJDX`"
 
 #: ../../source/contents/essentials/ri.md:645
 msgid "Activates [RIJONX](sec:essentials.ri.rijonx)"
-msgstr ""
+msgstr "激活 [RIJONX](sec:essentials.ri.rijonx)"
 
 #: ../../source/contents/essentials/ri.md:646
 msgid "`RIJCOSX`"
@@ -1511,7 +1613,7 @@ msgstr "`RIJCOSX`"
 
 #: ../../source/contents/essentials/ri.md:647
 msgid "Activates [RIJCOSX](sec:essentials.ri.rijcosx)"
-msgstr ""
+msgstr "激活 [RIJCOSX](sec:essentials.ri.rijcosx)"
 
 #: ../../source/contents/essentials/ri.md:648
 msgid "`NoRIJCOSX`, `NoCOSX`"
@@ -1519,7 +1621,7 @@ msgstr "`NoRIJCOSX`, `NoCOSX`"
 
 #: ../../source/contents/essentials/ri.md:649
 msgid "Deactivates RIJCOSX; RIJONX will be activated instead"
-msgstr ""
+msgstr "禁用 RIJCOSX；将改为激活 RIJONX"
 
 #: ../../source/contents/essentials/ri.md:650
 msgid "`RIJK`, `RI-JK`"
@@ -1528,7 +1630,7 @@ msgstr "`RIJK`, `RI-JK`"
 #: ../../source/contents/essentials/ri.md:651
 msgid ""
 "Activates [RI-JK](sec:essentials.ri.rijk) for Coulomb and exchange fitting"
-msgstr ""
+msgstr "激活 [RI-JK](sec:essentials.ri.rijk) 用于库仑和交换拟合"
 
 #: ../../source/contents/essentials/ri.md:652
 msgid "`COSX26`"
@@ -1540,6 +1642,7 @@ msgid ""
 "implementation](sec:essentials.ri.rijcosx.cosx26) for semi-numerical "
 "exchange (standard COSX remains the default)"
 msgstr ""
+"为半数值交换选择可选的 [COSX26 实现](sec:essentials.ri.rijcosx.cosx26)（标准 COSX 仍然是默认值）"
 
 #: ../../source/contents/essentials/ri.md:654
 msgid "`RITrafo`, `RI4IndexMO`"
@@ -1551,12 +1654,14 @@ msgid ""
 "blocks](sec:essentials.ri.ritrafo) for CIS/TDA, RPA/TD-DFT, CP-SCF/response,"
 " and stability analysis"
 msgstr ""
+"对 CIS/TDA、RPA/TD-DFT、CP-SCF/响应和稳定性分析使用 [RI 变换四指标 MO "
+"积分块](sec:essentials.ri.ritrafo)"
 
 #: ../../source/contents/essentials/ri.md:657
 msgid ""
 "Use [transformed three-index MO RI integrals](sec:essentials.ri.ritrafo) for"
 " these tasks"
-msgstr ""
+msgstr "对这些任务使用 [变换三指标 MO RI 积分](sec:essentials.ri.ritrafo)"
 
 #: ../../source/contents/essentials/ri.md:658
 msgid "`RITrafo(CIS)`, `RI4IndexMO(CIS)`, `RI3IndexMO(CIS)`"
@@ -1566,7 +1671,7 @@ msgstr "`RITrafo(CIS)`, `RI4IndexMO(CIS)`, `RI3IndexMO(CIS)`"
 msgid ""
 "Restrict the corresponding integral transformation option to CIS/TDA and "
 "RPA/TD-DFT"
-msgstr ""
+msgstr "将相应的积分变换选项限制为 CIS/TDA 和 RPA/TD-DFT"
 
 #: ../../source/contents/essentials/ri.md:660
 msgid "`RITrafo(CPSCF)`, `RI4IndexMO(CPSCF)`"
@@ -1576,7 +1681,7 @@ msgstr "`RITrafo(CPSCF)`, `RI4IndexMO(CPSCF)`"
 msgid ""
 "Select the four-index MO route for electric and magnetic CP-SCF/response "
 "tasks"
-msgstr ""
+msgstr "为电学和磁学 CP-SCF/响应任务选择四指标 MO 路径"
 
 #: ../../source/contents/essentials/ri.md:662
 msgid "`RI3IndexMO(CPSCF)`"
@@ -1586,7 +1691,7 @@ msgstr "`RI3IndexMO(CPSCF)`"
 msgid ""
 "Three-index CP-SCF selection (currently affected by a parser defect; use the"
 " global `RI3IndexMO` if acceptable)"
-msgstr ""
+msgstr "三指标 CP-SCF 选择（目前受解析器缺陷影响；如果可以接受，请使用全局 `RI3IndexMO`）"
 
 #: ../../source/contents/essentials/ri.md:664
 msgid "`RITrafo(STAB)`, `RI4IndexMO(STAB)`, `RI3IndexMO(STAB)`"
@@ -1594,17 +1699,17 @@ msgstr "`RITrafo(STAB)`, `RI4IndexMO(STAB)`, `RI3IndexMO(STAB)`"
 
 #: ../../source/contents/essentials/ri.md:665
 msgid "Restrict the corresponding option to stability analysis"
-msgstr ""
+msgstr "将相应的选项限制为稳定性分析"
 
 #: ../../source/contents/essentials/ri.md:666
 msgid "`NoRITrafo`, `NoRI4IndexMO`, `NoRI3IndexMO` (also with task suffixes)"
-msgstr ""
+msgstr "`NoRITrafo`、`NoRI4IndexMO`、`NoRI3IndexMO`（也带有任务后缀）"
 
 #: ../../source/contents/essentials/ri.md:667
 msgid ""
 "Deactivate the matching transformed-integral route, globally or for the "
 "chosen task"
-msgstr ""
+msgstr "全局或针对所选任务禁用匹配的变换积分路径"
 
 #: ../../source/contents/essentials/ri.md:668
 msgid "`NoSFitting`"
@@ -1612,7 +1717,7 @@ msgstr "`NoSFitting`"
 
 #: ../../source/contents/essentials/ri.md:669
 msgid "Deactivates [SFitting](sec:essentials.ri.rijcosx.sfitting)"
-msgstr ""
+msgstr "禁用 [SFitting](sec:essentials.ri.rijcosx.sfitting)"
 
 #: ../../source/contents/essentials/ri.md:675
 msgid "`%method` block input keywords for the RI approximations."
@@ -1628,7 +1733,7 @@ msgstr "`on`/`off`"
 
 #: ../../source/contents/essentials/ri.md:685
 msgid "Activates/deactivates RI (default: Split-RI-J)"
-msgstr ""
+msgstr "激活/禁用 RI（默认：Split-RI-J）"
 
 #: ../../source/contents/essentials/ri.md:686
 msgid "`IntAccX`"
@@ -1642,7 +1747,7 @@ msgstr "`<Acc1, Acc2, Acc3>`"
 msgid ""
 "Control exchange grid accuracy parameters (cf. [Numerical "
 "Integration](sec:essentials.numericalintegration.keywords))"
-msgstr ""
+msgstr "控制交换网格精度参数（参见 [数值积分](sec:essentials.numericalintegration.keywords)）"
 
 #: ../../source/contents/essentials/ri.md:689
 msgid "`GridX`"
@@ -1656,7 +1761,7 @@ msgstr "`<Ang1, Ang2, Ang3>`"
 msgid ""
 "Controls exchange grid parameters (cf. [Numerical "
 "Integration](sec:essentials.numericalintegration.keywords))"
-msgstr ""
+msgstr "控制交换网格参数（参见 [数值积分](sec:essentials.numericalintegration.keywords)）"
 
 #: ../../source/contents/essentials/ri.md:692
 msgid "`UseSFitting`"
@@ -1671,7 +1776,7 @@ msgstr "`true`/`false`"
 #: ../../source/contents/essentials/ri.md:694
 msgid ""
 "Activates [SFitting](sec:essentials.ri.rijcosx.sfitting) (default: true)"
-msgstr ""
+msgstr "激活 [SFitting](sec:essentials.ri.rijcosx.sfitting)（默认：true）"
 
 #: ../../source/contents/essentials/ri.md:695
 msgid "`SFitInvertType`"
@@ -1683,7 +1788,7 @@ msgstr "`Cholesky`"
 
 #: ../../source/contents/essentials/ri.md:697
 msgid "Uses Cholesky inversion (default)"
-msgstr ""
+msgstr "使用 Cholesky 求逆（默认）"
 
 #: ../../source/contents/essentials/ri.md:699
 msgid "`Cholesky_Q`"
@@ -1691,7 +1796,7 @@ msgstr "`Cholesky_Q`"
 
 #: ../../source/contents/essentials/ri.md:700
 msgid "Uses Cholesky + full Q matrix"
-msgstr ""
+msgstr "使用 Cholesky + 完整 Q 矩阵"
 
 #: ../../source/contents/essentials/ri.md:702
 msgid "`Diag`"
@@ -1699,7 +1804,7 @@ msgstr "`Diag`"
 
 #: ../../source/contents/essentials/ri.md:703
 msgid "Activates inversion via diagonalization"
-msgstr ""
+msgstr "激活通过对角化求逆"
 
 #: ../../source/contents/essentials/ri.md:705
 msgid "`Diag_Q`"
@@ -1707,7 +1812,7 @@ msgstr "`Diag_Q`"
 
 #: ../../source/contents/essentials/ri.md:706
 msgid "Activates diagonalization + full Q matrix"
-msgstr ""
+msgstr "激活对角化 + 完整 Q 矩阵"
 
 #: ../../source/contents/essentials/ri.md:707
 msgid "`SInvThresh`"
@@ -1719,7 +1824,7 @@ msgstr "`<real>`"
 
 #: ../../source/contents/essentials/ri.md:709
 msgid "Inversion threshold for Diag and Diag_Q (default: 1e-8)"
-msgstr ""
+msgstr "Diag 和 Diag_Q 的求逆阈值（默认：1e-8）"
 
 #: ../../source/contents/essentials/ri.md:710
 msgid "`UseQGradFit`"
@@ -1727,7 +1832,7 @@ msgstr "`UseQGradFit`"
 
 #: ../../source/contents/essentials/ri.md:712
 msgid "Activates SCF fitting matrix for gradient calculations (default: true)"
-msgstr ""
+msgstr "激活梯度计算的自洽场拟合矩阵（默认：true）"
 
 #: ../../source/contents/essentials/ri.md:713
 msgid "`COSX_PartialContraction`"
@@ -1736,7 +1841,7 @@ msgstr "`COSX_PartialContraction`"
 #: ../../source/contents/essentials/ri.md:715
 msgid ""
 "Activates intermediate basis for generally contracted shells (default: true)"
-msgstr ""
+msgstr "为一般收缩壳层激活中间基组（默认：true）"
 
 #: ../../source/contents/essentials/ri.md:716
 msgid "`COSX_IntSymmetry`"
@@ -1748,7 +1853,7 @@ msgstr "`full`"
 
 #: ../../source/contents/essentials/ri.md:718
 msgid "Use fully symmetrized integrals"
-msgstr ""
+msgstr "使用完全对称化的积分"
 
 #: ../../source/contents/essentials/ri.md:720
 msgid "`standard`"
@@ -1756,7 +1861,7 @@ msgstr "`standard`"
 
 #: ../../source/contents/essentials/ri.md:721
 msgid "Use original COSX algorithm"
-msgstr ""
+msgstr "使用原始的 COSX 算法"
 
 #: ../../source/contents/essentials/ri.md:123
 msgid ""
@@ -1770,3 +1875,7 @@ msgid ""
 "explicit matrix inversion, avoiding an unnecessary bottleneck in the "
 "solution of the linear equation system."
 msgstr ""
+"或许应当指出，该流程中一个略显棘手的步骤是对辅助积分矩阵 V 求逆，它很容易变得非常大。矩阵求逆是一个 $O(N^3)$ "
+"过程，因此对于大分子，这一步会花费不少实际时间。不过，在 ORCA "
+"中，这一步在整个计算期间只执行一次，而其他把拟合约束为同时精确重现电子数的程序则每次迭代都要执行类似的过程。此处使用 Cholesky "
+"分解代替了显式的矩阵求逆，避免了线性方程组求解过程中出现不必要的瓶颈。"

@@ -93,6 +93,9 @@ msgid ""
 "[QM/MM](sec:multiscalesimulations.qmmm.orca))! Combination with these method"
 " will result in an abort."
 msgstr ""
+"电场功能不适用于 [GFN-xTB](sec:modelchemistries.semiempirical.xtb) 和力场方法（以及任何涉及 GFN-"
+"xTB 或力场的方法，例如 [QM/XTB](sec:multiscalesimulations.qmmm.orca) 和 "
+"[QM/MM](sec:multiscalesimulations.qmmm.orca)）！与这些方法组合将导致程序中止。"
 
 #: ../../source/contents/essentials/finEfield.md:27
 #, python-brace-format
@@ -182,6 +185,10 @@ msgid ""
 "direction, and increases by 0.001 au for every Bohr as one goes in the "
 "positive z direction:"
 msgstr ""
+"[偶极电场](sec:essentials.finEfield.dipolar) 与 "
+"[四极电场](sec:essentials.finEfield.quadrupolar) 可以通过 `%scf` 块中相应的 `EField` 和 "
+"`QField` 关键字组合使用。这样可以模拟逐渐变化的电场，例如下面的输入指定了一个这样的电场：在规范原点（默认为 (0,0,0)）处强度为 0.01"
+" au、指向 z 正方向，且沿 z 正方向每移动 1 Bohr 强度增加 0.001 au："
 
 #: ../../source/contents/essentials/finEfield.md:71
 msgid "As a second example, one can also simulate an ion trap:"
@@ -310,6 +317,11 @@ msgid ""
 "simulations](sec:moldyn) with explicit treatment of the ions must be carried"
 " out."
 msgstr ""
+"尽管程序允许将电场与 [隐式溶剂化模型](sec:essentials.solvationmodels) "
+"结合使用，但对结果的解释必须谨慎，因为溶剂介质本身感受不到电场。因此，结果可能与溶质和溶剂都受电场作用的实验装置所给出的结果有很大差别。如果溶剂对电场的响应很重要，则应改用显式溶剂化模型。或者，也可以通过向体系中加入惰性离子（如"
+" "
+"Na$^+$、Cl$^-$）来在隐式溶剂中模拟电场。同样，隐式溶剂化模型无法描述电场中双电层的形成及其对溶质性质的影响，因此当双电层很重要时，必须进行显式处理离子的"
+" [MD 模拟](sec:moldyn)。"
 
 #: ../../source/contents/essentials/finEfield.md:96
 msgid ""
@@ -363,7 +375,7 @@ msgstr "`<x, y, z>`"
 msgid ""
 "Activates [dipolar electric field](sec:essentials.finEfield.dipolar) with x,"
 " y, z components (in au)"
-msgstr ""
+msgstr "激活 [偶极电场](sec:essentials.finEfield.dipolar)，包含 x、y、z 分量（单位为 au）"
 
 #: ../../source/contents/essentials/finEfield.md:118
 msgid "`QField`"
@@ -378,6 +390,8 @@ msgid ""
 "Activates [quadrupolar electric field](sec:essentials.finEfield.quadrupolar)"
 " with xx, yy, zz, xz, xz, yz components (in au)"
 msgstr ""
+"激活 [四极电场](sec:essentials.finEfield.quadrupolar)，包含 xx、yy、zz、xz、xz、yz 分量（单位为 "
+"au）"
 
 #: ../../source/contents/essentials/finEfield.md:122
 msgid "`EFieldOrigin`"
@@ -389,7 +403,7 @@ msgstr "`CenterOfMass`"
 
 #: ../../source/contents/essentials/finEfield.md:124
 msgid "Sets origin to center of mass"
-msgstr ""
+msgstr "将原点设为质心"
 
 #: ../../source/contents/essentials/finEfield.md:127
 msgid "`CenterOfNucCharge`"
@@ -397,7 +411,7 @@ msgstr "`CenterOfNucCharge`"
 
 #: ../../source/contents/essentials/finEfield.md:128
 msgid "Sets origin to center of nuclear charge"
-msgstr ""
+msgstr "将原点设为核电荷中心"
 
 #: ../../source/contents/essentials/finEfield.md:131
 msgid "`<X, Y, Z>`"
@@ -407,4 +421,4 @@ msgstr "`<X, Y, Z>`"
 msgid ""
 "Sets origin to X,Y,Z coordinates (default: 0,0,0) in the units chosen for "
 "the coordinates (Angstrom/Bohr)"
-msgstr ""
+msgstr "将原点设为 X,Y,Z 坐标（默认：0,0,0），单位为坐标所选单位（埃/Bohr）"

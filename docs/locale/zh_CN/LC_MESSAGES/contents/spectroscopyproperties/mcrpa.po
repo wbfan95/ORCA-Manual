@@ -617,6 +617,8 @@ msgid ""
 "protocols](sec:casscf.CoreExitedStates.detailed), the core orbitals must not"
 " get added to the active space for CVS-MCRPA calculations."
 msgstr ""
+"请注意，与其他[多参考方案](sec:casscf.CoreExitedStates.detailed)不同，CVS-MCRPA "
+"计算不得将芯轨道加入活性空间。"
 
 #: ../../source/contents/spectroscopyproperties/mcrpa.md:375
 msgid ""
@@ -654,6 +656,8 @@ msgid ""
 "[RIJCOSX](sec:essentials.ri.rijcosx) approximation is employed, which is "
 "highly recommended."
 msgstr ""
+"该实现是 AO 驱动的，这意味着计算瓶颈在于为若干个态特定的赝 AO 密度构建 Fock 矩阵。请注意每个态最多有 6 个赝 AO 密度。如果采用 "
+"[RIJCOSX](sec:essentials.ri.rijcosx) 近似，可以显著降低计算成本，强烈推荐使用。"
 
 #: ../../source/contents/spectroscopyproperties/mcrpa.md:399
 #, python-brace-format
@@ -690,12 +694,14 @@ msgid ""
 "matrices is employed, the /JK bases are used for both the Fock matrices and "
 "the $g_{ptuv}$ integrals."
 msgstr ""
+"如果 Fock 矩阵采用 [RIJCOSX](sec:essentials.ri.rijcosx) 近似，则 Fock 矩阵和 $g_{ptuv}$ "
+"积分均使用 /JK 基组。"
 
 #: ../../source/contents/spectroscopyproperties/mcrpa.md:417
 msgid ""
 "Note that the [RIJK](sec:essentials.ri.rijk) approximation is not yet "
 "available."
-msgstr ""
+msgstr "请注意，[RIJK](sec:essentials.ri.rijk) 近似目前尚不可用。"
 
 #: ../../source/contents/spectroscopyproperties/mcrpa.md:419
 msgid "Convergence"
@@ -710,6 +716,9 @@ msgid ""
 "electronic gradients otherwise numerical issues in the eigenvalue / response"
 " equations may occur."
 msgstr ""
+"在开始运行 MCRPA 之前，建议将态特定的 CASSCF 能量计算收敛得非常严格。[TRAH-"
+"CASSCF](sec:modelchemistries.casscf.basic.trah) "
+"非常适合此目的。请注意，性质计算一般假定电子梯度为零，否则本征值/响应方程中可能出现数值问题。"
 
 #: ../../source/contents/spectroscopyproperties/mcrpa.md:428
 #, python-brace-format
@@ -721,6 +730,9 @@ msgid ""
 "  that is compared to the Euclidean norm of the residual vector for each "
 "root."
 msgstr ""
+"本征值和本征向量由专门用于求解大规模 TDA 或 RPA 本征值方程的 Davidson "
+"算法变体确定。{cite}`Olsen1988,Helmich-Paris2019a` 其精度仅由 `TolR`（默认 "
+"1.e-5）决定，该阈值与每个根的残差向量的欧几里得范数进行比较。"
 
 #: ../../source/contents/spectroscopyproperties/mcrpa.md:433
 #, python-brace-format, python-format
@@ -738,6 +750,11 @@ msgid ""
 "helpful for analyzing excitations, though, their choice usually result in "
 "slower convergence of the eigenvalue equations."
 msgstr ""
+"与 CASSCF 方程的收敛类似，MCTDA 和 MCRPA 的收敛速率也受分子轨道选择的影响。这必须在 `%casscf` 输入块中设置。MCRPA "
+"程序不会改变已收敛的轨道和 CI 系数。对大多数计算而言，默认设置最为合适，即非活性轨道和虚轨道采用 *正则轨道*，活性轨道采用 *自然轨道*，如 "
+"{ref}`sec:modelchemistries.casscf.basic.actorbs` "
+"小节所述。对于双金属过渡金属配合物等多中心体系，*定域轨道* 是更好的选择。对单金属配合物，纯化的 d 或 f 轨道（`ActOrbs dorbs` 或"
+" `ddorbs` 和 `forbs`）通常有助于分析激发，但这种选择通常会使本征值方程的收敛变慢。"
 
 #: ../../source/contents/spectroscopyproperties/mcrpa.md:445
 #, python-brace-format

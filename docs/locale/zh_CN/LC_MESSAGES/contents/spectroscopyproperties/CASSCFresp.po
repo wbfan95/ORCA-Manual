@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:5
 msgid "CASSCF Linear Response Properties"
-msgstr ""
+msgstr "CASSCF 线性响应性质"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:7
 msgid "Introduction"
@@ -110,6 +110,12 @@ msgid ""
 "applicable to all methods as the densities house the method-specific "
 "information."
 msgstr ""
+"在 ORCA 中，这些方程由 `orca_casscfresp` 模块求解，该模块支持多种线性方程求解器：Pople 算法、DIIS 外推法、默认的 "
+"Davidson 算法以及共轭梯度算法（详见 "
+"{ref}`sec:spectroscopyproperties.casscfresp.solveroptions` 章节）。右端项（RHS）由 "
+"`orca_propint` 模块计算出的性质积分构建。在解收敛并生成并存储响应密度后，调用 `orca_prop` "
+"模块，其中将适当的密度和响应密度与必要的性质积分（同样来自 `orca_propint`）进行缩并。这种对密度的使用使得 `orca_prop` "
+"中的响应性质计算通常适用于所有方法，因为密度中包含了方法特定的信息。"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:31
 msgid "Technical Notes"
@@ -170,6 +176,10 @@ msgid ""
 "properties currently available (sorted by perturbation taken for the "
 "response) include:"
 msgstr ""
+"要计算所需的性质，必须在 `%elprop` 和 `%eprnmr` 块中设置相应的性质标志（参见 "
+"[elprop](sec:spectroscopyproperties.elprop.keywords) 和 "
+"[eprnmr](sec:spectroscopyproperties.properties.eprnmr) 关键字章节）。虽然所有一阶导数性质都可用于"
+" CASSCF，但目前并非所有二阶导数性质都可用于 CASSCF。当前可用的静态性质（按响应所取的微扰排序）包括："
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:50
 msgid "Electric ($\\mathbf E$) Field"
@@ -244,7 +254,7 @@ msgstr "以下是进行性质计算所需的块的概览："
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:96
 msgid "ICE-SCF and Other CI Solvers"
-msgstr ""
+msgstr "ICE-SCF 与其他 CI 求解器"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:98
 #, python-brace-format, python-format
@@ -256,6 +266,10 @@ msgid ""
 "details). Of particular note is the availability of (approximate) properties"
 " using the ICE method!"
 msgstr ""
+"在 ORCA 7 中，CASSCF 线性响应的兼容性已扩展至其他 CI 求解器。支持 CFGCI（默认）、CSFCI、ACCCI 和 ICE "
+"求解器，并在输入文件中使用 `%casscf CIStep` 关键字进行设置（详见 "
+"{ref}`sec:modelchemistries.casscf.basic.cascistep`）。特别值得注意的是，使用 ICE "
+"方法可以获得（近似）性质！"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:102
 msgid ""
@@ -265,77 +279,79 @@ msgid ""
 "The selected CSFs can then be used to compute second derivative properties "
 "using linear response."
 msgstr ""
+"ICE 选择 CI 算法通过用大活性空间近似 CASSCF 能量，从而允许获得接近 FCI 的能量。这是通过迭代搜索 CI 空间中对计算能量最重要的 "
+"CSF 来实现的。选定的 CSF 随后可用于通过线性响应计算二阶导数性质。"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:106
 msgid "There are a few things to consider when performing such calculations:"
-msgstr ""
+msgstr "执行此类计算时有几点需要考虑："
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:108
 #, python-format
 msgid ""
 "Only the CSF-based ICE solver is supported at the moment (`%casscf CI "
 "IceType CSFs end end`)."
-msgstr ""
+msgstr "目前仅支持基于 CSF 的 ICE 求解器（`%casscf CI IceType CSFs end end`）。"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:109
 #, python-brace-format, python-format
 msgid "CSF references must be supplied (`%casscf Refs { ... } end end`)."
-msgstr ""
+msgstr "必须提供 CSF 参考（`%casscf Refs { ... } end end`）。"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:110
 #, python-format
 msgid ""
 "Linear response properties are not currently available with the ICE routine "
 "via the `%ice`/`%cipsi` block."
-msgstr ""
+msgstr "目前无法通过 `%ice`/`%cipsi` 块使用 ICE 程序进行线性响应性质计算。"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:111
 msgid ""
 "Properties are more sensitive than the energy to errors in the wavefunction."
-msgstr ""
+msgstr "性质对波函数中的误差比能量更敏感。"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:112
 msgid ""
 "There may be CSFs that are more important to the property evaluation than to"
 " the energy."
-msgstr ""
+msgstr "可能存在对性质评估比对能量更重要的 CSF。"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:113
 #, python-format
 msgid ""
 "`TGen` and `TVar` thresholds (in the `%casscf CI` block) may need to be "
 "tightened to include additional CSFs."
-msgstr ""
+msgstr "可能需要收紧 `%casscf CI` 块中的 `TGen` 和 `TVar` 阈值，以包含额外的 CSF。"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:114
 msgid "Additional references may be supplied to explore more of the CI space."
-msgstr ""
+msgstr "可以提供额外的参考以探索更多的 CI 空间。"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:115
 msgid ""
 "ICE properties have different convergence behavior than the full CAS "
 "response."
-msgstr ""
+msgstr "ICE 性质具有与完全 CAS 响应不同的收敛行为。"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:116
 msgid ""
 "The `TolR` convergence threshold can be tightened to better converge the "
 "properties."
-msgstr ""
+msgstr "可以收紧 `TolR` 收敛阈值以更好地收敛性质。"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:117
 msgid "`MaxIter` may need to be increased."
-msgstr ""
+msgstr "可能需要增加 `MaxIter`。"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:118
 msgid ""
 "The ICE method ignores non-redundant active-active orbital rotations and as "
 "a result, so does the response evaluation."
-msgstr ""
+msgstr "ICE 方法忽略了非冗余的活性-活性轨道旋转，因此响应评估也忽略了它们。"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:122
 msgid "Solver Options"
-msgstr ""
+msgstr "求解器选项"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:124
 msgid ""
@@ -344,10 +360,12 @@ msgid ""
 "stability. Different solvers or solver settings may be used to aid in "
 "convergence. A brief overview of the available solvers follows."
 msgstr ""
+"ORCA "
+"为响应计算提供了多种线性方程求解器，每种求解器在效率和稳定性方面各有优劣。可以使用不同的求解器或求解器设置来辅助收敛。以下是可用求解器的简要概述。"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:127
 msgid "Pople Solver"
-msgstr ""
+msgstr "Pople 求解器"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:128
 msgid ""
@@ -358,10 +376,12 @@ msgid ""
 "however, require more iterations than other solvers, especially for well-"
 "behaved systems."
 msgstr ""
+"用于求解耦合微扰方程的 Pople 迭代法。这种简单的迭代更新方案仅使用局部解信息，因此对于困难的收敛情况通常较为稳健。它不对电子 Hessian "
+"矩阵的全局结构做任何假设。然而，与其他求解器相比，它可能需要更多的迭代次数，特别是在系统表现良好的情况下。"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:132
 msgid "DIIS Solver"
-msgstr ""
+msgstr "DIIS 求解器"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:133
 msgid ""
@@ -372,24 +392,25 @@ msgid ""
 "subspace spanned by previous iterations. This is expected to converge faster"
 " than other solvers for well-conditioned systems."
 msgstr ""
+"带有可选能级移动的迭代子空间直接求逆（DIIS）外推法。该求解器从先前迭代的子空间中外推解，并能加速许多系统的收敛。关键假设是残差向量可以在先前迭代所张成的子空间内最小化。对于良性系统，预计该方法比其他求解器收敛更快。"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:137
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:147
 msgid "**Key features:**"
-msgstr ""
+msgstr "**关键特性：**"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:138
 msgid ""
 "Number of stored vectors controlled by `MaxDIIS` parameter (default: 10)"
-msgstr ""
+msgstr "存储向量的数量由 `MaxDIIS` 参数控制（默认值：10）"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:139
 msgid "Level shift parameter `Shift` can be used to improve stability"
-msgstr ""
+msgstr "能级移动参数 `Shift` 可用于提高稳定性"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:141
 msgid "Davidson-type solver (BHP)"
-msgstr ""
+msgstr "Davidson 型求解器（BHP）"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:142
 msgid ""
@@ -401,20 +422,23 @@ msgid ""
 "conditioned problems, the larger per-iteration computational overhead may be"
 " superfluous."
 msgstr ""
+"一种使用子空间迭代法的 Davidson "
+"型线性方程求解器。它稳健且对于大多数应用通常很高效。该算法构建一个小的试探向量子空间，并使用预条件残差校正对其进行迭代扩展。与 DIIS "
+"不同，该子空间保证随着维度的增加而收敛到解。对于良性问题，较大的单次迭代计算开销可能是多余的。"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:148
 msgid "Reduced space size controlled by `MaxRed` parameter"
-msgstr ""
+msgstr "约化空间大小由 `MaxRed` 参数控制"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:149
 msgid ""
 "Solution locking may be toggled (set with `DoLocking true/false`, on by "
 "default)"
-msgstr ""
+msgstr "可以切换解的锁定（通过 `DoLocking true/false` 设置，默认开启）"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:151
 msgid "CG Solver"
-msgstr ""
+msgstr "CG 求解器"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:152
 msgid ""
@@ -423,6 +447,7 @@ msgid ""
 " is symmetric positive definite. For simple cases, fast convergence is "
 "expected, though it is generally less robust."
 msgstr ""
+"预条件共轭梯度法。这是用于良性响应问题的高效求解器。此处的假设是 Hessian 矩阵是正定对称的。对于简单情况，预计收敛速度快，尽管它通常稳健性较差。"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:157
 msgid "Troubleshooting"
@@ -474,7 +499,7 @@ msgstr "可能需要合适的辅助基组（或 `!AutoAux` 关键字），尤其
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:166
 msgid "The residual preconditioner (which is on by default)"
-msgstr ""
+msgstr "残差预条件子（默认开启）"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:167
 #, python-format
@@ -483,7 +508,7 @@ msgstr "`%casscf` 块中的 `TrafoStep RI`"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:168
 msgid "RIJCOSX, RIJONX, RIJK"
-msgstr ""
+msgstr "RIJCOSX, RIJONX, RIJK"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:169
 #, python-brace-format
@@ -491,17 +516,19 @@ msgid ""
 "General convergence difficulties: Try switching to a different solver (see "
 "{ref}`sec:spectroscopyproperties.casscfresp.solveroptions`)"
 msgstr ""
+"一般收敛困难：尝试切换到不同的求解器（参见 "
+"{ref}`sec:spectroscopyproperties.casscfresp.solveroptions`）"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:170
 msgid ""
 "The `Pople` and `Davidson` solvers are often more robust for difficult cases"
-msgstr ""
+msgstr "`Pople` 和 `Davidson` 求解器对于困难情况通常更稳健"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:171
 msgid ""
 "The `DIIS` solver with increased `MaxDIIS` and/or an appropriate level shift"
 " (e.g. 0.1-0.3) can handle challenging systems"
-msgstr ""
+msgstr "带有增加的 `MaxDIIS` 和/或适当能级移动（例如 0.1-0.3）的 `DIIS` 求解器可以处理具有挑战性的系统"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:173
 #, python-format
@@ -509,6 +536,7 @@ msgid ""
 "**NB:** Solver-related options in the `%elprop`, `%eprnmr`, and `%method` "
 "blocks **do not** affect the solution of the CP-CASSCF equations!"
 msgstr ""
+"**注意：** `%elprop`、`%eprnmr` 和 `%method` 块中与求解器相关的选项**不**影响 CP-CASSCF 方程的求解！"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:176
 msgid "Notes on Printing"
@@ -618,11 +646,11 @@ msgstr "`<real>`"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:262
 msgid "Convergence threshold for residual norm of LR equations"
-msgstr ""
+msgstr "LR 方程残差范数的收敛阈值"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:266
 msgid "(default) Tightest reasonable threshold based on CAS convergence"
-msgstr ""
+msgstr "（默认）基于 CAS 收敛的最紧合理阈值"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:268
 msgid "`NormType`"
@@ -634,16 +662,16 @@ msgstr "`Euclidean`"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:270
 msgid "(default) Use euclidean norm for convergence check"
-msgstr ""
+msgstr "（默认）使用欧几里得范数进行收敛检查"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:273
 msgid "`Maximum` or `AbsMax`"
-msgstr ""
+msgstr "`Maximum` 或 `AbsMax`"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:274
 msgid ""
 "Use absolute maximum vector element (infinity norm) for convergence check"
-msgstr ""
+msgstr "使用绝对最大向量元素（无穷范数）进行收敛检查"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:277
 msgid "`Taxicab`"
@@ -651,7 +679,7 @@ msgstr "`Taxicab`"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:278
 msgid "Use taxicab (Manhattan) norm for convergence check"
-msgstr ""
+msgstr "使用出租车（曼哈顿）范数进行收敛检查"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:280
 msgid "`MaxIter`"
@@ -677,7 +705,7 @@ msgstr "`true`"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:286
 msgid "Use normalized RHS vectors for solution of linear response equations"
-msgstr ""
+msgstr "使用归一化的 RHS 向量求解线性响应方程"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:288
 msgid "`VectorStorage`"
@@ -685,11 +713,11 @@ msgstr "`VectorStorage`"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:289
 msgid "`InCore` or `RAM`"
-msgstr ""
+msgstr "`InCore` 或 `RAM`"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:290
 msgid "(default) Store RHS and solution vectors in memory"
-msgstr ""
+msgstr "（默认）在内存中存储 RHS 和解向量"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:293
 msgid "`Disk`"
@@ -697,7 +725,7 @@ msgstr "`Disk`"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:294
 msgid "Store RHS and solution vectors on disk"
-msgstr ""
+msgstr "在磁盘上存储 RHS 和解向量"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:296
 msgid "`PrintRHSVec`"
@@ -711,7 +739,7 @@ msgstr "`false`"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:298
 msgid "Print significant contributions to the RHS vector"
-msgstr ""
+msgstr "打印对 RHS 向量的重要贡献"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:300
 msgid "`PrintRspVec`"
@@ -719,7 +747,7 @@ msgstr "`PrintRspVec`"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:302
 msgid "Print significant contributions to the response vector"
-msgstr ""
+msgstr "打印对响应向量的重要贡献"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:304
 msgid "`PrintWF`"
@@ -731,7 +759,7 @@ msgstr "`CFG`"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:306
 msgid "(default) Print CI part of RHS/rsp vector in configuration basis"
-msgstr ""
+msgstr "（默认）在组态基下打印 RHS/响应向量的 CI 部分"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:309
 msgid "`CSF`"
@@ -739,7 +767,7 @@ msgstr "`CSF`"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:310
 msgid "Print CI part of RHS/rsp vector in CSF basis"
-msgstr ""
+msgstr "在 CSF 基下打印 RHS/响应向量的 CI 部分"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:313
 msgid "`DET`"
@@ -747,7 +775,7 @@ msgstr "`DET`"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:314
 msgid "Print CI part of RHS/rsp vector in determinant basis"
-msgstr ""
+msgstr "在行列式基下打印 RHS/响应向量的 CI 部分"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:316
 msgid "`TolPrintVec`"
@@ -759,7 +787,7 @@ msgstr "`1.e-2`"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:318
 msgid "Threshold to print a contribution to the RHS/response vector"
-msgstr ""
+msgstr "打印对 RHS/响应向量贡献的阈值"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:320
 msgid "`PreCondType`"
@@ -771,7 +799,7 @@ msgstr "`full`"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:322
 msgid "(default) Full preconditioner of residual vector (requires aux basis)"
-msgstr ""
+msgstr "（默认）残差向量的完全预条件子（需要辅助基）"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:325
 msgid "`Diag`"
@@ -779,7 +807,7 @@ msgstr "`Diag`"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:326
 msgid "Diagonal preconditioner of residual vector (requires aux basis)"
-msgstr ""
+msgstr "残差向量的对角预条件子（需要辅助基）"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:329
 msgid "`None`"
@@ -787,7 +815,7 @@ msgstr "`None`"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:330
 msgid "No preconditioning of residual vector"
-msgstr ""
+msgstr "不对残差向量进行预处理"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:332
 msgid "`PreCondMaxRed`"
@@ -799,7 +827,7 @@ msgstr "`400`"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:334
 msgid "Subspace Hessian dimension for preconditioner"
-msgstr ""
+msgstr "预条件子的子空间 Hessian 维度"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:336
 msgid "`DoOrbResp`"
@@ -807,7 +835,7 @@ msgstr "`DoOrbResp`"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:338
 msgid "Include orbital response"
-msgstr ""
+msgstr "包含轨道响应"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:340
 msgid "`Solver`"
@@ -815,11 +843,11 @@ msgstr "`Solver`"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:341
 msgid "`Davidson` or `BHP`"
-msgstr ""
+msgstr "`Davidson` 或 `BHP`"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:342
 msgid "(default) Davidson-type algortihm"
-msgstr ""
+msgstr "（默认）Davidson 型算法"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:345
 msgid "`Pople`"
@@ -827,7 +855,7 @@ msgstr "`Pople`"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:346
 msgid "Pople algorithm"
-msgstr ""
+msgstr "Pople 算法"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:349
 msgid "`DIIS`"
@@ -835,7 +863,7 @@ msgstr "`DIIS`"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:350
 msgid "DIIS extrapolation algorithm"
-msgstr ""
+msgstr "DIIS 外推算法"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:353
 msgid "`CG`"
@@ -843,7 +871,7 @@ msgstr "`CG`"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:354
 msgid "Conjugate gradient algorithm"
-msgstr ""
+msgstr "共轭梯度算法"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:356
 msgid "`MaxDIIS`"
@@ -855,7 +883,7 @@ msgstr "`10`"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:358
 msgid "Maximum DIIS subspace size (for DIIS solver only)"
-msgstr ""
+msgstr "最大 DIIS 子空间大小（仅适用于 DIIS 求解器）"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:360
 msgid "`Shift`"
@@ -867,7 +895,7 @@ msgstr "`0.0`"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:362
 msgid "DIIS level shift parameter (for DIIS solver only)"
-msgstr ""
+msgstr "DIIS 能级移动参数（仅适用于 DIIS 求解器）"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:364
 msgid "`DoLocking`"
@@ -877,7 +905,7 @@ msgstr "`DoLocking`"
 msgid ""
 "Lock solutions to perturbations as they meet convergence criteria (for "
 "Davidson solver only)"
-msgstr ""
+msgstr "当解满足收敛判据时将其锁定至微扰（仅适用于 Davidson 求解器）"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:368
 msgid "`DoOlsen`"
@@ -885,7 +913,7 @@ msgstr "`DoOlsen`"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:370
 msgid "Use Olsen preconditioner (for Davidson solver only)"
-msgstr ""
+msgstr "使用 Olsen 预条件子（仅适用于 Davidson 求解器）"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:372
 msgid "`MaxRed`"
@@ -897,4 +925,4 @@ msgstr "`200`"
 
 #: ../../source/contents/spectroscopyproperties/CASSCFresp.md:374
 msgid "Maximum size of the reduced space per RHS (for Davidson solver only)"
-msgstr ""
+msgstr "每个 RHS 的约化空间最大大小（仅适用于 Davidson 求解器）"

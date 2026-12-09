@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/contents/spectroscopyproperties/adld.md:5
 msgid "ADLD(D/NL): Atomic Decomposition of DFT-D/NL London Dispersion Energy"
-msgstr ""
+msgstr "ADLD(D/NL)：DFT-D/NL London 色散能的原子分解"
 
 #: ../../source/contents/spectroscopyproperties/adld.md:7
 #, python-brace-format
@@ -39,6 +39,12 @@ msgid ""
 "original scheme for DLPNO-based LED methods is documented in the [ADLD(LED) "
 "section](sec:spectroscopyproperties.led.ad)."
 msgstr ""
+"从 6.1 版本开始，ORCA 提供了一种方法，结合多种电子结构技术，以原子分辨率量化 London 色散（LD）能，如 "
+"{cite}`baldinelli2024unraveling` 和 {cite}`regni2025ADLD` 中所述。该分解方案的特殊情况包括 "
+"[DFT-D](sec:modelchemistries.dispersioncorrections) LD 的原子分解（例如用于 DFT-D4 的 "
+"ADLD(D4)），适用于 D2、D3 和 D4；从 7 版本开始，还包括 [DFT-"
+"NL](sec:modelchemistries.dispersioncorrections.nl.theory) 非局域 LD 的原子分解。基于 "
+"DLPNO 的 LED 方法的原始方案记录在 [ADLD(LED) 章节](sec:spectroscopyproperties.led.ad) 中。"
 
 #: ../../source/contents/spectroscopyproperties/adld.md:10
 msgid "ADLD(D): Atomic Decomposition of DFT-D London Dispersion Energy"
@@ -80,6 +86,10 @@ msgid ""
 "\\neq C} \\sum_{C \\neq A \\neq B}\\epsilon_{ABC}^{\\text{DFT-D}} = "
 "\\sum_{A} \\epsilon_{A}^{\\text{DFT-D}} (ABC)"
 msgstr ""
+" E_{\\text{disp}}^{\\text{DFT-D}} (ABC) = \\sum_{A>B>C} "
+"\\epsilon_{ABC}^{\\text{DFT-D}} = \\frac{1}{6} \\sum_{A} \\sum_{B \\neq A "
+"\\neq C} \\sum_{C \\neq A \\neq B}\\epsilon_{ABC}^{\\text{DFT-D}} = "
+"\\sum_{A} \\epsilon_{A}^{\\text{DFT-D}} (ABC)"
 
 #: ../../source/contents/spectroscopyproperties/adld.md:26
 #: ../../source/contents/spectroscopyproperties/adld.md:131
@@ -117,7 +127,7 @@ msgstr "关键字"
 
 #: ../../source/contents/spectroscopyproperties/adld.md:79
 msgid "Simple input keywords for ADLD(D)."
-msgstr ""
+msgstr "ADLD(D) 的简单输入关键字。"
 
 #: ../../source/contents/spectroscopyproperties/adld.md:83
 #: ../../source/contents/spectroscopyproperties/adld.md:188
@@ -137,17 +147,19 @@ msgstr "`ADLD`"
 #: ../../source/contents/spectroscopyproperties/adld.md:87
 #: ../../source/contents/spectroscopyproperties/adld.md:192
 msgid "Activates atomic decomposition of LD"
-msgstr ""
+msgstr "激活 LD 的原子分解"
 
 #: ../../source/contents/spectroscopyproperties/adld.md:95
 msgid "ADLD(NL): Atomic Decomposition of DFT-NL London Dispersion Energy"
-msgstr ""
+msgstr "ADLD(NL)：DFT-NL London 色散能的原子分解"
 
 #: ../../source/contents/spectroscopyproperties/adld.md:100
 msgid ""
 "VV10 correlation energy $E_c^{\\mathrm{VV10}}$ consist of a non-local "
 "contribution $E_c^{\\mathrm{NL}}$ plus a constant term $\\beta N$:"
 msgstr ""
+"VV10 相关能 $E_c^{\\mathrm{VV10}}$ 由非局域贡献 $E_c^{\\mathrm{NL}}$ 加上一个常数项 $\\beta "
+"N$ 组成："
 
 #: ../../source/contents/spectroscopyproperties/adld.md:102
 msgid "E_c^{\\mathrm{VV10}} = E_c^{\\mathrm{NL}} + \\beta N"
@@ -162,6 +174,9 @@ msgid ""
 "coupled. In ADLD(NL), only the double integral $E_c^{\\mathrm{NL}}$ is "
 "decomposed. Evaluating this term on the Becke-partitioned atomic grid gives:"
 msgstr ""
+"非局域项考虑了长程色散相互作用，而常数 $\\beta N$ 确保了 $E_c^{\\mathrm{VV10}}$ "
+"在均匀电子气极限下消失。这防止了对校正所耦合的泛函已经描述的相关能进行重复计算。在 ADLD(NL) 中，仅对双重积分 "
+"$E_c^{\\mathrm{NL}}$ 进行分解。在 Becke 分区的原子网格上评估该项得到："
 
 #: ../../source/contents/spectroscopyproperties/adld.md:108
 msgid ""
@@ -179,6 +194,7 @@ msgid ""
 "where $w_{Ai}$ are the quadrature weights and the grid points $r_{Ai} = R_A "
 "+ r_i$ are generated from the one-center grid $r_i$ centered at nucleus $A$."
 msgstr ""
+"其中 $w_{Ai}$ 是求积权重，网格点 $r_{Ai} = R_A + r_i$ 是由以原子核 $A$ 为中心的单中心网格 $r_i$ 生成的。"
 
 #: ../../source/contents/spectroscopyproperties/adld.md:116
 #, python-brace-format
@@ -187,6 +203,8 @@ msgid ""
 "pairwise term $\\epsilon_{ij}^{AB}$ is distributed equally between the two "
 "interacting centers, so that the contribution of atom $A$ reads:"
 msgstr ""
+"类比 [ADLD(D)](sec:spectroscopyproperties.adlddnl.dftd)，每个成对项 "
+"$\\epsilon_{ij}^{AB}$ 在两个相互作用中心之间平均分配，因此原子 $A$ 的贡献为："
 
 #: ../../source/contents/spectroscopyproperties/adld.md:118
 msgid ""
@@ -202,11 +220,11 @@ msgstr ""
 msgid ""
 "The decomposition is applicable to both the post-SCF (NL) and the self-"
 "consistent (SCNL) evaluation of the non-local term."
-msgstr ""
+msgstr "该分解适用于非局域项的后 SCF (NL) 和自洽 (SCNL) 评估。"
 
 #: ../../source/contents/spectroscopyproperties/adld.md:126
 msgid "General Advice"
-msgstr ""
+msgstr "一般性建议"
 
 #: ../../source/contents/spectroscopyproperties/adld.md:127
 #, python-brace-format
@@ -216,25 +234,27 @@ msgid ""
 "keyword `VdWIntAcc` in `%method` section. You can find more information in "
 "{numref}`sec:essentials.numericalintegration.gridothers.nonlocal`."
 msgstr ""
+"分区对原子网格非常敏感，因此如果需要更高的精度，可以通过 `%method` 章节中的关键字 `VdWIntAcc` 增加径向点数。您可以在 "
+"{numref}`sec:essentials.numericalintegration.gridothers.nonlocal` 中找到更多信息。"
 
 #: ../../source/contents/spectroscopyproperties/adld.md:133
 msgid ""
 "The atomic decomposition of non-local LD energy is invoked using the `!ADLD`"
 " keyword in the simple input line."
-msgstr ""
+msgstr "非局域 LD 能的原子分解通过在简单输入行中使用 `!ADLD` 关键字来调用。"
 
 #: ../../source/contents/spectroscopyproperties/adld.md:142
 msgid ""
 "As an example, the atomic dispersion energies at the B3LYP-NL/def2-TZVP "
 "level of a water dimer can be analyzed using the following input file:"
-msgstr ""
+msgstr "例如，可以使用以下输入文件分析水二聚体在 B3LYP-NL/def2-TZVP 水平下的原子色散能："
 
 #: ../../source/contents/spectroscopyproperties/adld.md:159
 msgid ""
 "The corresponding output file is reported below. The LD energy in atomic "
 "units is printed for each atom, along with the total sum."
-msgstr ""
+msgstr "相应的输出文件报告如下。每个原子的 LD 能以原子单位打印，并附带总和。"
 
 #: ../../source/contents/spectroscopyproperties/adld.md:184
 msgid "Simple input keywords for ADLD(NL)."
-msgstr ""
+msgstr "ADLD(NL) 的简单输入关键字。"

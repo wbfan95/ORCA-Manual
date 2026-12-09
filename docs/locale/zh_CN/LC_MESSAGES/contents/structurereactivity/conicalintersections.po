@@ -62,7 +62,7 @@ msgstr "\\mathbf{P} = \\mathbf{1} - \\mathbf{x x^T} - \\mathbf{y y^T}"
 msgid ""
 "Now we have three approaches to solve this problem in ORCA, which are "
 "explained below."
-msgstr ""
+msgstr "目前 ORCA 中有三种解决该问题的方法，下面将逐一介绍。"
 
 #: ../../source/contents/structurereactivity/conicalintersections.md:20
 msgid "Gradient Projection"
@@ -73,7 +73,7 @@ msgid ""
 "This is exactly what has been described above and will be chosen as default "
 "whenever NACMEs between I and J are available. It is in principle the "
 "fastest and most accurate method. It can be invoked by setting:"
-msgstr ""
+msgstr "这正是上文所描述的方法；只要 I 与 J 之间的 NACME 可用，就会默认选用它。它原则上是最快、最准确的方法。可以通过如下设置调用："
 
 #: ../../source/contents/structurereactivity/conicalintersections.md:30
 #, python-brace-format
@@ -87,7 +87,7 @@ msgstr ""
 
 #: ../../source/contents/structurereactivity/conicalintersections.md:33
 msgid "Gradient Projection Without NACME"
-msgstr ""
+msgstr "不含 NACME 的梯度投影"
 
 #: ../../source/contents/structurereactivity/conicalintersections.md:35
 #, python-brace-format
@@ -97,6 +97,8 @@ msgid ""
 "crossing point and will not necessarily find minima inside the CI seam-"
 "space, although the final $\\Delta E_{IJ}$ should be zero."
 msgstr ""
+"它是上述方法的一种近似，通过完全忽略 NACME 得到。它本质上等价于寻找势能面交叉点，因此不一定能找到 CI 缝隙空间内的极小值，尽管最终的 "
+"$\\Delta E_{IJ}$ 应为零。"
 
 #: ../../source/contents/structurereactivity/conicalintersections.md:44
 msgid "Updated Branching Plane"
@@ -113,6 +115,9 @@ msgid ""
 "accurate and is the default whenever NACMEs are not available. It can be "
 "used with:"
 msgstr ""
+"其思路是从一个猜测的 NACME 出发——它可以是垂直于 $\\mathbf{x}$ 的任意单位向量——并对其进行渐进更新，类似于对 Hessian "
+"矩阵的 BFGS 更新 {cite}`maeda_updated_2010`。由 $\\mathbf{x}$ 和 $\\mathbf{y}$ "
+"定义的“分支平面”随迭代变得越来越准确，直至收敛。已证明该方法相当准确，并且在 NACME 不可用时它是默认方法。可通过以下方式使用："
 
 #: ../../source/contents/structurereactivity/conicalintersections.md:54
 #, python-brace-format
@@ -123,7 +128,7 @@ msgstr "最后，优化的 $\\Delta E_{IJ}$ 能量阈值可以通过以下方式
 
 #: ../../source/contents/structurereactivity/conicalintersections.md:63
 msgid "Example: CI Between Ground and Excited State"
-msgstr ""
+msgstr "示例：基态与激发态之间的 CI"
 
 #: ../../source/contents/structurereactivity/conicalintersections.md:65
 msgid ""
@@ -138,6 +143,8 @@ msgid ""
 " versions. More details about the specific options are given in "
 "{ref}`sec:spectroscopyproperties.tddft`."
 msgstr ""
+"目前这只能通过 TD-DFT 实现，将在未来版本中扩展。有关具体选项的更多细节见 "
+"{ref}`sec:spectroscopyproperties.tddft`。"
 
 #: ../../source/contents/structurereactivity/conicalintersections.md:72
 msgid ""
@@ -149,13 +156,16 @@ msgid ""
 "purpose, e.g. use the $T_1$ state as the reference state, and calculate both"
 " the $S_0$ and $S_1$ states as excited states. (*vide infra*)"
 msgstr ""
+"尽管支持定位 TD-DFT 激发态与参考态之间的 CI，但这并不是寻找基态—激发态 CI 的推荐方式，因为 TD-DFT 不能恰当地描述这类 "
+"CI（特别是，TD-DFT 甚至会预测出错误的交叉空间维度）。建议改用 SF-TD-DFT 来实现这一目的，例如以 $T_1$ 态作为参考态，并把 "
+"$S_0$ 和 $S_1$ 两个态都作为激发态来计算。(*vide infra*)"
 
 #: ../../source/contents/structurereactivity/conicalintersections.md:89
 msgid ""
 "You can often use a structure between the optimized structures of both "
 "states for your CI optimization. If this doesn't work, you might try a scan "
 "to get a better initial guess."
-msgstr ""
+msgstr "进行 CI 优化时，通常可以使用两个态的优化结构之间的某个结构作为初始结构。如果这样行不通，可以尝试用扫描来获得更好的初始猜测。"
 
 #: ../../source/contents/structurereactivity/conicalintersections.md:92
 #, python-brace-format
@@ -166,6 +176,9 @@ msgid ""
 "of the calculation of the non-adiabatic couplings at this geometry, see "
 "{numref}`sec:spectroscopyproperties.tddft.nacmes.numnacme`."
 msgstr ""
+"CI 优化的结果在下面的输出中给出。基态与激发态的能量差打印为 E diff. "
+"(CI)，对于锥形交叉点而言两者已相当接近。关于在该几何结构下非绝热耦合计算的描述，见 "
+"{numref}`sec:spectroscopyproperties.tddft.nacmes.numnacme`。"
 
 #: ../../source/contents/structurereactivity/conicalintersections.md:153
 msgid "CI Minima Between Excited States"
@@ -176,7 +189,7 @@ msgid ""
 "In an analogous way, the conical intersection minima between two excited "
 "states can be requested by selecting both an `IROOT` and a `JROOT`, as shown"
 " below."
-msgstr ""
+msgstr "类似地，通过同时指定 `IROOT` 和 `JROOT`，可以请求求解两个激发态之间的锥形交叉点极小值，如下所示。"
 
 #: ../../source/contents/structurereactivity/conicalintersections.md:176
 msgid "Keywords"
@@ -184,7 +197,7 @@ msgstr "关键字"
 
 #: ../../source/contents/structurereactivity/conicalintersections.md:181
 msgid "Simple input keywords for conical intersection optimizations."
-msgstr ""
+msgstr "用于锥形交叉点优化的简单输入关键字。"
 
 #: ../../source/contents/structurereactivity/conicalintersections.md:185
 #: ../../source/contents/structurereactivity/conicalintersections.md:200
@@ -202,13 +215,13 @@ msgstr "`CI-OPT`"
 
 #: ../../source/contents/structurereactivity/conicalintersections.md:189
 msgid "Activates conical-intersection optimization"
-msgstr ""
+msgstr "激活锥形交叉点优化"
 
 #: ../../source/contents/structurereactivity/conicalintersections.md:196
 #, python-format
 msgid ""
 "`%conical` block input keywords for conical intersection optimizations."
-msgstr ""
+msgstr "用于锥形交叉点优化的 `%conical` 块输入关键字。"
 
 #: ../../source/contents/structurereactivity/conicalintersections.md:201
 msgid "Option"
@@ -220,11 +233,11 @@ msgstr "`Method`"
 
 #: ../../source/contents/structurereactivity/conicalintersections.md:205
 msgid "`Gradient_Projection` or `GP`"
-msgstr ""
+msgstr "`Gradient_Projection` 或 `GP`"
 
 #: ../../source/contents/structurereactivity/conicalintersections.md:206
 msgid "Full gradient-projection approach; default when NACMEs are available"
-msgstr ""
+msgstr "完全梯度投影方法；当 NACME 可用时为默认值"
 
 #: ../../source/contents/structurereactivity/conicalintersections.md:209
 msgid "`GP_NoNACME`"
@@ -232,7 +245,7 @@ msgstr "`GP_NoNACME`"
 
 #: ../../source/contents/structurereactivity/conicalintersections.md:210
 msgid "Gradient projection without NACMEs"
-msgstr ""
+msgstr "不含 NACME 的梯度投影"
 
 #: ../../source/contents/structurereactivity/conicalintersections.md:213
 msgid "`UBP`"
@@ -240,7 +253,7 @@ msgstr "`UBP`"
 
 #: ../../source/contents/structurereactivity/conicalintersections.md:214
 msgid "Updated branching plane method; default when NACMEs are not available"
-msgstr ""
+msgstr "更新分支平面的方法；当 NACME 不可用时为默认值"
 
 #: ../../source/contents/structurereactivity/conicalintersections.md:216
 msgid "`ETol`"
@@ -252,4 +265,4 @@ msgstr "`<real>`"
 
 #: ../../source/contents/structurereactivity/conicalintersections.md:218
 msgid "Energy threshold for the CI optimization"
-msgstr ""
+msgstr "CI 优化的能量阈值"

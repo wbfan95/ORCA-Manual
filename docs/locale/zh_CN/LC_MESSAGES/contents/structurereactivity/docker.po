@@ -33,6 +33,8 @@ msgid ""
 "process of taking two systems and putting them together in their best "
 "possible interaction."
 msgstr ""
+"化学和物理学中最重要的方面并非发生在单个分子上，而是发生在分子彼此相互作用之时。那么，给定任意两个分子，如何将它们以最有利于相互作用的“姿态”放在一起？这正是使用"
+" ORCA DOCKER 时要回答的问题。这里的对接（docking）指的是把两个体系组合在一起、使它们达到最佳可能相互作用的过程。"
 
 #: ../../source/contents/structurereactivity/docker.md:9
 msgid ""
@@ -40,6 +42,7 @@ msgid ""
 "accuracy, when compared to ORCA 6.0. These changes can also alter the "
 "results, but only because they are even more accurate."
 msgstr ""
+"与 ORCA 6.0 相比，ORCA 6.1 中的 DOCKER 在速度和精度上都有显著改进。这些改动也可能使结果发生变化，但这只是因为结果会更加准确。"
 
 #: ../../source/contents/structurereactivity/docker.md:13
 msgid "Example 1: A Simple Water Dimer"
@@ -50,7 +53,7 @@ msgid ""
 "Let us start with a very simple example. Given two water molecules, how do "
 "we find the optimal dimer? With the DOCKER, that is simple and can be done "
 "with:"
-msgstr ""
+msgstr "让我们从一个非常简单的例子开始。给定两个水分子，如何找到最优的二聚体？使用 DOCKER 这很简单，只需："
 
 #: ../../source/contents/structurereactivity/docker.md:29
 msgid ""
@@ -58,12 +61,13 @@ msgid ""
 "structure, optionally with charge and multiplicity (in that order) on the "
 "comment line (the second line by default):"
 msgstr ""
+"文件 `water.xyz` 是一个 `.xyz` 文件，包含相同的水结构；还可以选择在注释行（默认为第二行）上给出电荷和自旋多重度（按此顺序）："
 
 #: ../../source/contents/structurereactivity/docker.md:39
 msgid ""
 "The molecule given in the regular ORCA input will be the host, and the guest"
 " structure is always provided through an external file using `Guest`."
-msgstr ""
+msgstr "在常规 ORCA 输入中给出的分子将作为主体（host），而客体（guest）结构始终通过 `Guest` 使用外部文件提供。"
 
 #: ../../source/contents/structurereactivity/docker.md:41
 msgid "The output will start with:"
@@ -75,12 +79,13 @@ msgid ""
 "structures read, some extra information, and then optimizes both host and "
 "guest, which are the same in this case, by default using GFN2-XTB."
 msgstr ""
+"此处它会写入包含客体结构的文件名、读取的结构数量、一些额外信息，然后对主体和客体进行优化（本例中二者相同），默认使用 GFN2-XTB 方法。"
 
 #: ../../source/contents/structurereactivity/docker.md:60
 msgid ""
 "If no multiplicity or charge are given, the guest is assumed to be neutral "
 "and closed-shell."
-msgstr ""
+msgstr "如果未给出自旋多重度或电荷，则客体被假定为中性闭壳层体系。"
 
 #: ../../source/contents/structurereactivity/docker.md:64
 msgid ""
@@ -89,13 +94,16 @@ msgid ""
 "the first three with the ALPB solvation model. It will be expanded later to "
 "others."
 msgstr ""
+"DOCKER 目前**仅**适用于 GFN-XTB、GFN-FF、SURFF 和 "
+"[`ExtOpt`](sec:structurereactivity.optimization.externalmethods) 方法，前三种方法支持 "
+"ALPB 溶剂化模型。后续将扩展至其他方法。"
 
 #: ../../source/contents/structurereactivity/docker.md:67
 #, python-brace-format
 msgid ""
 "That is followed by some extra information that is explained in more detail "
 "in {ref}`sec:structurereactivity.docker.output`:"
-msgstr ""
+msgstr "随后是一些附加信息，其细节将在 {ref}`sec:structurereactivity.docker.output` 中进一步说明："
 
 #: ../../source/contents/structurereactivity/docker.md:90
 msgid ""
@@ -111,12 +119,13 @@ msgid ""
 "optimize, but it is important to note that we do not look for multiple "
 "conformers of the host and guest here."
 msgstr ""
+"这一步的想法是尽可能多地收集局部极小值，也就是说，为不同结构之间所有可能的相互作用模式收集一个初始猜测。我们通过允许两个结构进行部分优化来做到这一点；但需要说明的是，我们在这里不会寻找主体和客体的多个构象异构体。"
 
 #: ../../source/contents/structurereactivity/docker.md:107
 msgid ""
 "With all solutions collected, we take a fraction of them and do a final full"
 " optimization:"
-msgstr ""
+msgstr "收集完全部解之后，我们会取其中的一部分进行最终的完整优化："
 
 #: ../../source/contents/structurereactivity/docker.md:131
 msgid ""
@@ -126,6 +135,9 @@ msgid ""
 " the `Basename.docker.xyz` file. If needed, all other structures are saved "
 "in `Basename.docker.struc1.all.optimized.xyz`, as written in the output:"
 msgstr ""
+"而且可以看到，我们还会自动打印 `Interaction "
+"Energy`，它就是最终复合物、主体与客体之间的能量差。随后，相互作用能最低的最佳结构会保存到 `Basename.docker.xyz` "
+"文件中。如有需要，所有其他结构都保存在 `Basename.docker.struc1.all.optimized.xyz` 中，如输出中所写："
 
 #: ../../source/contents/structurereactivity/docker.md:147
 msgid ""
@@ -133,10 +145,12 @@ msgid ""
 "because that is the first docked guest. Later this can be done with multiple"
 " guests, and that is only a way to organize the outputs."
 msgstr ""
+"文件名 `Basename.docker.struc1.all.optimized.xyz` 之所以带有 "
+"`struc1`，是因为这是第一个被对接的客体。之后还可以对多个客体进行对接，这只是一种组织输出的方式。"
 
 #: ../../source/contents/structurereactivity/docker.md:150
 msgid "We are all set. The output can be visualized and it is, as expected:"
-msgstr ""
+msgstr "至此一切就绪，可以对输出进行可视化，结果正如预期："
 
 #: ../../source/contents/structurereactivity/docker.md:155
 msgid "The final water dimer found using the GFN2-XTB PES."
@@ -154,7 +168,7 @@ msgstr "接下来是一个稍微复杂一些的例子——尿嘧啶二聚体：
 msgid ""
 "The file `uracil.xyz` is a simple repetition of the structure, as with the "
 "water before."
-msgstr ""
+msgstr "文件 `uracil.xyz` 就是该结构的简单重复，与前面的水一样。"
 
 #: ../../source/contents/structurereactivity/docker.md:186
 msgid ""
@@ -166,7 +180,7 @@ msgstr "此例的输出更加多样，实际上出现了许多不同的姿态作
 msgid ""
 "Structure number 6 is found to be the one with the lowest interaction "
 "energy:"
-msgstr ""
+msgstr "发现 6 号结构的相互作用能最低："
 
 #: ../../source/contents/structurereactivity/docker.md:214
 msgid ""
@@ -183,7 +197,7 @@ msgstr "DOCKER 生成的尿嘧啶二聚体结构（已去除重复结构），�
 msgid ""
 "There might be duplicated results after the final optimization. These are "
 "currently **not** removed automatically. Here they were removed manually."
-msgstr ""
+msgstr "最终优化后可能出现重复的结果，目前这些重复结构**不会**被自动去除。本例中它们是手动去除的。"
 
 #: ../../source/contents/structurereactivity/docker.md:226
 msgid ""
@@ -192,6 +206,8 @@ msgid ""
 "That will be done for future versions and will be significantly more "
 "efficient."
 msgstr ""
+"`Pal16` 标志表示 XTB 将并行运行，但 ORCA DOCKER "
+"还可以通过对各个工作进程并行来实现效率高得多的并行化。这将在后续版本中实现，届时效率将显著提高。"
 
 #: ../../source/contents/structurereactivity/docker.md:230
 msgid "Example 3: Adding Multiple Copies of a Guest"
@@ -202,7 +218,7 @@ msgid ""
 "Suppose you want to add multiple copies of the same guest, for example three"
 " water molecules on top of the uracil one after the other. That can be done "
 "with:"
-msgstr ""
+msgstr "假设想要添加同一客体的多个副本，例如一个接一个地在尿嘧啶上添加三个水分子。这可以简单地通过如下输入完成："
 
 #: ../../source/contents/structurereactivity/docker.md:258
 msgid ""
@@ -215,21 +231,26 @@ msgid ""
 "`Basename.docker.build.xyz` file is also printed, with the best result after"
 " each iteration."
 msgstr ""
+"`water.xyz` 中的客体将被三次添加到之前最佳的复合物之上。现在将生成名为 "
+"`Basename.docker.struc1.all.optimized.xyz`、`Basename.docker.struc2.all.optimized.xyz`"
+" 和 `Basename.docker.struc3.all.optimized.xyz` 的文件，每一步对应一个。最终仍会写入相同的 "
+"`Basename.docker.xyz` 文件，并且现在还会打印一个 `Basename.docker.build.xyz` "
+"文件，其中包含每次迭代后的最佳结果。"
 
 #: ../../source/contents/structurereactivity/docker.md:260
 msgid "That is how the results look, from `Basename.docker.xyz`:"
-msgstr ""
+msgstr "以下就是 `Basename.docker.xyz` 中的结果："
 
 #: ../../source/contents/structurereactivity/docker.md:265
 msgid "Cumulative docking of three guests."
-msgstr ""
+msgstr "三个客体的累积对接。"
 
 #: ../../source/contents/structurereactivity/docker.md:269
 #, python-format
 msgid ""
 "By default the host is always optimized. This can be changed with `%docker "
 "FixHost true end`."
-msgstr ""
+msgstr "默认情况下，主体始终会被优化。这可以通过 `%docker FixHost true end` 进行更改。"
 
 #: ../../source/contents/structurereactivity/docker.md:273
 msgid "Example 4: Find the Best Guest"
@@ -243,6 +264,8 @@ msgid ""
 "to know what the \"best guest\" is, that is, the one with the lowest "
 "interaction energy."
 msgstr ""
+"另一种常见情形是：给定一组客体——或同一客体的若干构象异构体（见 "
+"{ref}`sec:structurereactivity.GOAT`）——想知道哪个是“最佳客体”，即相互作用能最低的那一个。"
 
 #: ../../source/contents/structurereactivity/docker.md:277
 msgid ""
@@ -258,7 +281,7 @@ msgstr "这里文件 `uracil_water.xyz` 的内容如下："
 msgid ""
 "with a water followed by a uracil molecule. First, the water will be added, "
 "then the uracil, but both separately. The initial output is a bit different:"
-msgstr ""
+msgstr "其中是一个水分子后面跟一个尿嘧啶分子。首先会添加水，然后是尿嘧啶，但二者是分别进行的。初始输出略有不同："
 
 #: ../../source/contents/structurereactivity/docker.md:338
 msgid ""
@@ -266,6 +289,7 @@ msgid ""
 " as `independent`, meaning each structure will be docked independently of "
 "the other."
 msgstr ""
+"此时从文件中读入了两个结构，并且 `Docking approach` 被标记为 `independent`，表示每个结构将彼此独立地进行对接。"
 
 #: ../../source/contents/structurereactivity/docker.md:340
 msgid "After everything, the output is:"
@@ -278,10 +302,12 @@ msgid ""
 "molecule does. The file `Basename.docker.xyz` will contain all final "
 "structures, ordered by interaction energy."
 msgstr ""
+"可以看到，相互作用能最低的是 2 号结构（尿嘧啶），这意味着它与主体的相互作用比水分子更强。文件 `Basename.docker.xyz` "
+"将包含所有最终结构，并按相互作用能排序。"
 
 #: ../../source/contents/structurereactivity/docker.md:358
 msgid "Independent docking of water and uracil on top of an uracil molecule."
-msgstr ""
+msgstr "水和尿嘧啶在尿嘧啶分子上的独立对接。"
 
 #: ../../source/contents/structurereactivity/docker.md:362
 #, python-format
@@ -290,12 +316,16 @@ msgid ""
 "give the same result on the same machine. To make it completely random, add "
 "`%docker RandomSeed true end`."
 msgstr ""
+"默认情况下，对接方式使用固定的随机种子，在同一台机器上应始终给出相同的结果。要使其始终完全随机，请添加 `%docker RandomSeed true"
+" end`。"
 
 #: ../../source/contents/structurereactivity/docker.md:366
 msgid ""
 "In order to use the faster GFN-FF instead of GFN2-XTB, use `!Dock(GFN-FF)`. "
 "For a quicker (and less accurate) docking, use `!QuickDock`."
 msgstr ""
+"要使用更快的 GFN-FF 代替 GFN2-XTB，请使用 `!Dock(GFN-FF)`。要进行更快速（但精度更低）的对接，请使用 "
+"`!QuickDock`。"
 
 #: ../../source/contents/structurereactivity/docker.md:370
 msgid ""
@@ -303,17 +333,19 @@ msgid ""
 "`Basename.finalensemble.xyz`, can be given directly here and the whole "
 "ensemble will be tested against a given host."
 msgstr ""
+"要尝试客体的多个构象异构体，可以直接提供 GOAT 输出的系综文件 "
+"`Basename.finalensemble.xyz`，整个系综都将与给定的主体进行对接测试。"
 
 #: ../../source/contents/structurereactivity/docker.md:373
 #, python-brace-format
 msgid ""
 "A detailed summary of the other options can be found in "
 "{ref}`sec:structurereactivity.docker.keywords`."
-msgstr ""
+msgstr "其他选项的详细汇总见 {ref}`sec:structurereactivity.docker.keywords`。"
 
 #: ../../source/contents/structurereactivity/docker.md:376
 msgid "Underlying Theory"
-msgstr ""
+msgstr "基本理论"
 
 #: ../../source/contents/structurereactivity/docker.md:378
 #, python-brace-format
@@ -323,39 +355,41 @@ msgid ""
 "best positioned with respect to each other, based on the energies and "
 "gradients of a given potential energy surface (PES)."
 msgstr ""
+"DOCKER 背后的基本思想是利用一类群体智能（swarm "
+"intelligence）{cite}`shami_particle_2022`，基于给定势能面（PES）的能量和梯度，寻找主体和客体最佳放置位置处的局部极小值。"
 
 #: ../../source/contents/structurereactivity/docker.md:380
 msgid ""
 "Swarm-intelligence algorithms were invented to mimic the behavior of animals"
 " such as bees and ants, and they fit the problem here quite well, as shown "
 "below. The basic steps needed for the algorithm are:"
-msgstr ""
+msgstr "群体智能算法的发明是为了模仿蜜蜂和蚂蚁等动物的行为，而它实际上与这里的问题相当契合（如下所示）。该算法所需的基本步骤为："
 
 #: ../../source/contents/structurereactivity/docker.md:382
 msgid "Optimize host and guest."
-msgstr ""
+msgstr "优化主体和客体。"
 
 #: ../../source/contents/structurereactivity/docker.md:383
 msgid "Create a spatial grid around the host."
-msgstr ""
+msgstr "在主体周围创建一个空间网格。"
 
 #: ../../source/contents/structurereactivity/docker.md:384
 msgid "Initialize a possible set of random solutions."
-msgstr ""
+msgstr "初始化一组可能的随机解。"
 
 #: ../../source/contents/structurereactivity/docker.md:385
 msgid "Let the swarm intelligence find local minima."
-msgstr ""
+msgstr "让群体智能寻找局部极小值。"
 
 #: ../../source/contents/structurereactivity/docker.md:386
 msgid "Preoptimize with SURFF a large number of these minima."
-msgstr ""
+msgstr "用 SURFF 对其中大量的极小值进行预优化。"
 
 #: ../../source/contents/structurereactivity/docker.md:387
 msgid ""
 "Collect a fraction of the best solutions found in step 4 and fully optimize "
 "them."
-msgstr ""
+msgstr "从步骤 4 中找到的最佳解里取一部分，并对它们进行完整优化。"
 
 #: ../../source/contents/structurereactivity/docker.md:388
 msgid "The structure with the lowest energy is considered the best solution."
@@ -367,7 +401,7 @@ msgid ""
 "different local minima, take the substituted biphenyl below as an example "
 "host. The figure below demonstrates how a water molecule, used as the guest,"
 " is docked onto the initial host."
-msgstr ""
+msgstr "为了快速演示初始解集如何“演化”以寻找不同的局部极小值，以下面的取代联苯作为主体示例。下图演示了如何将用作客体的水分子对接至初始主体上。"
 
 #: ../../source/contents/structurereactivity/docker.md:392
 msgid ""
@@ -378,13 +412,14 @@ msgid ""
 " than the aromatic rings, as expected, and the possible solutions start to "
 "converge to those points."
 msgstr ""
+"每个灰色球代表水分子的一种可能放置位置，此处忽略其旋转角度。起初，它们在主体上均匀分布，没有任何偏向。随着迭代进行，算法开始检测到分子两侧存在比芳香环处能量更低的解，正如预期，可能的解开始向这些点收敛。"
 
 #: ../../source/contents/structurereactivity/docker.md:394
 msgid ""
 "In the end, solutions containing water molecules binding to both sides are "
 "taken, the system is then fully optimized, and one finds that the best "
 "binding occurs with the hydroxy group to the right."
-msgstr ""
+msgstr "最后，选取包含与两侧结合的水分子的解，然后对体系进行完整优化，发现最佳结合发生在右侧的羟基处。"
 
 #: ../../source/contents/structurereactivity/docker.md:398
 msgid "The docking process of a water molecule on the substituted biphenyl."
@@ -396,7 +431,7 @@ msgid ""
 "methods; it will be generalized later. It is also not fully exploiting the "
 "available parallelization potential yet, and can be much faster in future "
 "versions."
-msgstr ""
+msgstr "目前 DOCKER 只能与快速的 GFN-XTB 方法联用，稍后会推广到其他方法。它的并行化潜力也尚未被完全发掘，后续版本中它可以快得多。"
 
 #: ../../source/contents/structurereactivity/docker.md:406
 msgid "Looking Deeper into the Output"
@@ -407,7 +442,7 @@ msgid ""
 "The details related to the grid and the swarm optimization can be found in "
 "the output. Here is one example taken from the water-dimer example in the "
 "earlier section:"
-msgstr ""
+msgstr "与网格和群体优化相关的细节可在输出中找到。下面这个例子取自前面小节的水二聚体示例："
 
 #: ../../source/contents/structurereactivity/docker.md:424
 #, python-format
@@ -417,6 +452,8 @@ msgid ""
 "SwarmPopDensity 0.50 end`, while the population size is a direct consequence"
 " of that, unless specified by `SwarmPopSize` under `%docker`."
 msgstr ""
+"这里的 `Population Density` 定义了在主体周围的初始网格上将放置多少个解，可通过 `%docker SwarmPopDensity "
+"0.50 end` 控制；群体规模则是它的直接结果，除非通过 `%docker` 下的 `SwarmPopSize` 指定。"
 
 #: ../../source/contents/structurereactivity/docker.md:426
 #, python-format
@@ -426,6 +463,8 @@ msgid ""
 " the maximum possible number of iterations. These can be changed by setting "
 "`SwarmMinIter` and `SwarmMaxIter` under `%docker`."
 msgstr ""
+"另一项重要信息是 `Min, Max Iterations`，它定义了开始检查收敛之前的最小迭代次数和可能的最大迭代次数。可以通过在 `%docker`"
+" 下设置 `SwarmMinIter` 和 `SwarmMaxIter` 来更改它们。"
 
 #: ../../source/contents/structurereactivity/docker.md:428
 msgid ""
@@ -434,6 +473,8 @@ msgid ""
 "`!SloppyOpt`, and their energy at convergence is taken as a convergence "
 "criterion. The printing, again for the previous example, reads:"
 msgstr ""
+"然后，在群体搜索本身（此处称为“演化步骤”）期间，主体和客体使用与 `!SloppyOpt` "
+"相同的判据进行部分优化，并将它们收敛时的能量作为收敛判据。打印输出（同样针对前一个例子）如下："
 
 #: ../../source/contents/structurereactivity/docker.md:431
 #, python-format
@@ -441,7 +482,7 @@ msgid ""
 "All of the optimizations respect constraints and/or wall potentials given in"
 " the `%geom` block. The host can be easily frozen with `%docker FixHost true"
 " end`."
-msgstr ""
+msgstr "所有优化都会遵循 `%geom` 块中给出的约束和/或壁势。主体可以通过 `%docker FixHost true end` 轻松冻结。"
 
 #: ../../source/contents/structurereactivity/docker.md:447
 msgid ""
@@ -451,17 +492,18 @@ msgid ""
 "system is evolving toward lower-energy solutions, and the latter two give an"
 " idea of the \"spread\" of the energies found."
 msgstr ""
+"这里给出了迭代次数、过程中找到的最佳解的能量、与最低解的平均能量差及其标准差。第一个数字显示体系是否在向能量更低的解演化，后两个数字则反映所得能量的“分散程度”。"
 
 #: ../../source/contents/structurereactivity/docker.md:449
 msgid ""
 "If no new minimum is found over `SwarmMinIter` iterations, the algorithm is "
 "considered converged and the best solutions are taken to the final "
 "optimization step."
-msgstr ""
+msgstr "如果在 `SwarmMinIter` 次迭代内没有发现新的极小值，则认为算法已收敛，最佳解将进入最终优化步骤。"
 
 #: ../../source/contents/structurereactivity/docker.md:452
 msgid "The Final Steps"
-msgstr ""
+msgstr "最后的步骤"
 
 #: ../../source/contents/structurereactivity/docker.md:454
 msgid ""
@@ -481,6 +523,9 @@ msgid ""
 "`AutoCoordSys false` to avoid that, or use `%geom CoordSys Cartesian end` to"
 " use Cartesian coordinates throughout the docking process."
 msgstr ""
+"为避免在此处优化冗余解，会进行检查，仅选取那些在通过四元数方法进行最优旋转后，能量差至少为 `Minimum energy difference` 且 "
+"`Maximum RMSD` 满足条件的结构。如果总原子数超过 300，坐标系也会自动设置为笛卡尔坐标系。设置 `AutoCoordSys false`"
+" 可避免此行为，或使用 `%geom CoordSys Cartesian end` 在整个对接过程中使用笛卡尔坐标。"
 
 #: ../../source/contents/structurereactivity/docker.md:468
 msgid ""
@@ -497,10 +542,12 @@ msgid ""
 "change the final convergence criteria, just change them using the `%geom` "
 "block as usual."
 msgstr ""
+"这只表示部分解在最后未能完成完整优化，在打印的文件中它们的能量被设为 1000 "
+"Eh，以表明任务未完成。如果想增加迭代次数或更改最终的收敛判据，只需像往常一样通过 `%geom` 块进行设置。"
 
 #: ../../source/contents/structurereactivity/docker.md:485
 msgid "Adding a Bond Bias to the Docking Process"
-msgstr ""
+msgstr "为对接过程添加键偏置"
 
 #: ../../source/contents/structurereactivity/docker.md:487
 #, python-brace-format
@@ -509,6 +556,8 @@ msgid ""
 "{ref}`sec:structurereactivity.optimization.bondbias`, can also be applied to"
 " the DOCKER, but the input here is slightly different."
 msgstr ""
+"几何优化中可用的键偏置（见 {ref}`sec:structurereactivity.optimization.bondbias`）也可以应用于 "
+"DOCKER，但这里的输入略有不同。"
 
 #: ../../source/contents/structurereactivity/docker.md:489
 #, python-format
@@ -517,36 +566,37 @@ msgid ""
 "`%docker` block needs the first atom numbers from guest and host, in that "
 "order, and not the atom numbers in the final complex."
 msgstr ""
+"由于 DOCKER 在开始时不知道总原子数，因此 `%docker` 块需要客体和主体的初始原子编号（按此顺序），而不是最终复合物中的原子编号。"
 
 #: ../../source/contents/structurereactivity/docker.md:491
 msgid ""
 "For example, to add a bond bias between atom 2 from the guest and atom 19 "
 "from the host during the docking process, use:"
-msgstr ""
+msgstr "例如，要在对接过程中在客体的 2 号原子与主体的 19 号原子之间添加键偏置，请使用："
 
 #: ../../source/contents/structurereactivity/docker.md:499
 #, python-format
 msgid ""
 "The same parameters and their defaults from the `%geom` block are used here."
-msgstr ""
+msgstr "这里使用 `%geom` 块中相同的参数及其默认值。"
 
 #: ../../source/contents/structurereactivity/docker.md:502
 msgid ""
 "This will also be applied to the SOLVATOR if `ClusterMode Docking` (default)"
 " is used. The guest atom number corresponds to that of the solvent, as "
 "printed in the output."
-msgstr ""
+msgstr "如果使用 `ClusterMode Docking`（默认），这也将应用于 SOLVATOR。客体原子编号对应于输出中打印的溶剂原子编号。"
 
 #: ../../source/contents/structurereactivity/docker.md:506
 #, python-format
 msgid ""
 "If biases are added from the `%docker` block, they will override any other "
 "bias from the `%geom` block."
-msgstr ""
+msgstr "如果通过 `%docker` 块添加偏置，它们将覆盖 `%geom` 块中的任何其他偏置。"
 
 #: ../../source/contents/structurereactivity/docker.md:510
 msgid "Defining the Center and Extent of the Grid"
-msgstr ""
+msgstr "定义网格的中心与范围"
 
 #: ../../source/contents/structurereactivity/docker.md:512
 msgid ""
@@ -555,16 +605,17 @@ msgid ""
 "host molecule. However, if a different position for the grid is wanted, it "
 "can be changed by setting an arbitrary center and extents."
 msgstr ""
+"如上所述，客体分子的放置是借助一个空间网格完成的。默认情况下，网格围绕主体分子的几何中心构建。但在希望网格位于其他位置的情形下，可以通过设置任意的中心和范围来更改。"
 
 #: ../../source/contents/structurereactivity/docker.md:514
 msgid "Its center can be defined directly in terms of Cartesian coordinates:"
-msgstr ""
+msgstr "其中心可以直接通过笛卡尔坐标定义："
 
 #: ../../source/contents/structurereactivity/docker.md:522
 msgid ""
 "A list of atoms can also be given, and the centroid of those atoms will be "
 "taken. If a single atom is given, that will of course be the center:"
-msgstr ""
+msgstr "也可以给出一个原子列表，此时将取这些原子的几何中心。如果只给出单个原子，那它当然就是中心："
 
 #: ../../source/contents/structurereactivity/docker.md:531
 msgid ""
@@ -573,6 +624,8 @@ msgid ""
 " optimized. For the `GridCenter` option, the center will be fixed at the "
 "desired Cartesian coordinates."
 msgstr ""
+"如果给出了 `GridCenterAtoms` 且主体已优化（这是默认情况），则网格中心仅在几何结构优化**之后**定义。对于 `GridCenter`"
+" 选项，中心将固定在所需的笛卡尔坐标处。"
 
 #: ../../source/contents/structurereactivity/docker.md:534
 msgid "The extent of the grid around that center can be controlled by:"
@@ -583,17 +636,17 @@ msgid ""
 "Then all x, y, and z coordinates will expand that much from the center. It "
 "has to be a cube, and all dimensions will be the same. If an extent is not "
 "given, the default values will be used."
-msgstr ""
+msgstr "然后所有 x、y 和 z 坐标都将从中心向外扩展相同的幅度。它必须是一个立方体，各维度大小相同。如果未给出范围，则使用默认值。"
 
 #: ../../source/contents/structurereactivity/docker.md:545
 msgid ""
 "There is no problem setting the grid extent to regions where atoms are "
 "present. The grid will only be built around them, as in the default case."
-msgstr ""
+msgstr "将网格范围设置到有原子存在的区域也没有问题。与默认情形一样，网格仍只会围绕这些原子构建。"
 
 #: ../../source/contents/structurereactivity/docker.md:549
 msgid "Combining the DOCKER with Any Other Method"
-msgstr ""
+msgstr "将 DOCKER 与任何其他方法结合使用"
 
 #: ../../source/contents/structurereactivity/docker.md:551
 #, python-brace-format
@@ -607,6 +660,10 @@ msgid ""
 " the `SwarmPES` keyword, during the preoptimization via `PreOptPES`, or only"
 " for the final optimization if given as simple input."
 msgstr ""
+"DOCKER 还可以与 ORCA 或任何外部 AI/ML 势能的任何其他方法结合使用。这可以通过 "
+"[`ExtOpt`](sec:structurereactivity.optimization.externalmethods) 功能实现；参见 "
+"{ref}`sec:structurereactivity.optimization.externalmethods`。外部方法既可以在群体智能步骤中使用（通过"
+" `SwarmPES` 关键字控制），也可以在预优化期间使用（通过 `PreOptPES`），或者如果作为简单输入给出，则仅用于最终优化。"
 
 #: ../../source/contents/structurereactivity/docker.md:553
 msgid ""
@@ -615,6 +672,8 @@ msgid ""
 " in any or all of these steps. During the swarm step, as usual, it will "
 "**only** do single points and will not run any optimization."
 msgstr ""
+"定义外部方法的方式与参考章节中描述的完全相同。在 DOCKER "
+"运行的任何或所有步骤中，每次只能使用一种外部方法。在群体步骤中，照例，它将**仅**进行单点能计算，而不会进行任何优化。"
 
 #: ../../source/contents/structurereactivity/docker.md:556
 msgid "General Tips"
@@ -625,12 +684,14 @@ msgid ""
 "To quickly change the PES of the docking process, you can use "
 "`!Dock(GFN2-XTB)`, `!Dock(GFN1-XTB)`, `!Dock(GFN0-XTB)`, or `!Dock(GFN-FF)`."
 msgstr ""
+"要快速更改对接过程的势能面，可以使用 `!Dock(GFN2-XTB)`、`!Dock(GFN1-XTB)`、`!Dock(GFN0-XTB)` 或 "
+"`!Dock(GFN-FF)`。"
 
 #: ../../source/contents/structurereactivity/docker.md:559
 msgid ""
 "For a quicker and less accurate docking, the input `!QuickDock` is also "
 "available."
-msgstr ""
+msgstr "要进行更快速、精度更低的对接，还可以使用输入 `!QuickDock`。"
 
 #: ../../source/contents/structurereactivity/docker.md:560
 #, python-format
@@ -639,13 +700,15 @@ msgid ""
 "`Screening`, `Quick`, `Normal` (default), and `Complete`, which can be given"
 " as `%docker DockLevel Complete end`."
 msgstr ""
+"对接过程有四个级别，从简单到复杂依次为：`Screening`、`Quick`、`Normal`（默认）和 `Complete`，可以通过 "
+"`%docker DockLevel Complete end` 指定。"
 
 #: ../../source/contents/structurereactivity/docker.md:561
 #, python-format
 msgid ""
 "To increase the final number of structures optimized in the end, just change"
 " `NOpt` under `%docker`."
-msgstr ""
+msgstr "要增加最终优化的结构数目，只需更改 `%docker` 下的 `NOpt`。"
 
 #: ../../source/contents/structurereactivity/docker.md:562
 #, python-format
@@ -654,12 +717,13 @@ msgid ""
 "structure will be discarded. This can be turned off by setting `%docker "
 "CheckTopo false end`."
 msgstr ""
+"如果客体拓扑在对接过程中以某种方式发生改变，该结构将被丢弃。可以通过设置 `%docker CheckTopo false end` 关闭这一行为。"
 
 #: ../../source/contents/structurereactivity/docker.md:565
 msgid ""
 "By the time of the ORCA 6.1 release, this algorithm had still not been "
 "published. Publications were under preparation."
-msgstr ""
+msgstr "截至 ORCA 6.1 发布时，该算法仍未发表。相关论文正在准备中。"
 
 #: ../../source/contents/structurereactivity/docker.md:569
 msgid "Keywords"
@@ -673,6 +737,9 @@ msgid ""
 "`%docker`-block options are summarized in "
 "{numref}`tab:structurereactivity.docker.keywords.block`."
 msgstr ""
+"DOCKER 相关的简单输入关键字汇总于 "
+"{numref}`tab:structurereactivity.docker.keywords.simple`。所有 `%docker` 块选项汇总于"
+" {numref}`tab:structurereactivity.docker.keywords.block`。"
 
 #: ../../source/contents/structurereactivity/docker.md:576
 msgid "Simple input keywords for the DOCKER algorithm."
@@ -694,7 +761,7 @@ msgstr "`QuickDock`"
 
 #: ../../source/contents/structurereactivity/docker.md:584
 msgid "Set `DockLevel` to `Quick`"
-msgstr ""
+msgstr "将 `DockLevel` 设置为 `Quick`"
 
 #: ../../source/contents/structurereactivity/docker.md:586
 msgid "`NormalDock`"
@@ -702,7 +769,7 @@ msgstr "`NormalDock`"
 
 #: ../../source/contents/structurereactivity/docker.md:587
 msgid "Set `DockLevel` to `Normal`"
-msgstr ""
+msgstr "将 `DockLevel` 设置为 `Normal`"
 
 #: ../../source/contents/structurereactivity/docker.md:589
 msgid "`CompleteDock`"
@@ -710,7 +777,7 @@ msgstr "`CompleteDock`"
 
 #: ../../source/contents/structurereactivity/docker.md:590
 msgid "Set `DockLevel` to `Complete`"
-msgstr ""
+msgstr "将 `DockLevel` 设置为 `Complete`"
 
 #: ../../source/contents/structurereactivity/docker.md:592
 msgid "`Dock(GFN-FF)`"
@@ -718,7 +785,7 @@ msgstr "`Dock(GFN-FF)`"
 
 #: ../../source/contents/structurereactivity/docker.md:593
 msgid "Use `GFN-FF` as the docking PES"
-msgstr ""
+msgstr "使用 `GFN-FF` 作为对接势能面"
 
 #: ../../source/contents/structurereactivity/docker.md:595
 msgid "`Dock(GFN0-XTB)`"
@@ -726,7 +793,7 @@ msgstr "`Dock(GFN0-XTB)`"
 
 #: ../../source/contents/structurereactivity/docker.md:596
 msgid "Use `GFN0-XTB` as the docking PES"
-msgstr ""
+msgstr "使用 `GFN0-XTB` 作为对接势能面"
 
 #: ../../source/contents/structurereactivity/docker.md:598
 msgid "`Dock(GFN1-XTB)`"
@@ -734,7 +801,7 @@ msgstr "`Dock(GFN1-XTB)`"
 
 #: ../../source/contents/structurereactivity/docker.md:599
 msgid "Use `GFN1-XTB` as the docking PES"
-msgstr ""
+msgstr "使用 `GFN1-XTB` 作为对接势能面"
 
 #: ../../source/contents/structurereactivity/docker.md:601
 msgid "`Dock(GFN2-XTB)`"
@@ -742,7 +809,7 @@ msgstr "`Dock(GFN2-XTB)`"
 
 #: ../../source/contents/structurereactivity/docker.md:602
 msgid "Use `GFN2-XTB` as the docking PES"
-msgstr ""
+msgstr "使用 `GFN2-XTB` 作为对接势能面"
 
 #: ../../source/contents/structurereactivity/docker.md:609
 #, python-format
@@ -768,6 +835,8 @@ msgid ""
 "on the comment line. These are only read if exactly two integer numbers are "
 "given; otherwise they are ignored."
 msgstr ""
+"一个 `.xyz` "
+"文件，可以是多结构文件，从中读取客体。它可以在注释行中包含每个客体不同的电荷和自旋多重度。仅当给出两个整数时才会读取这些值；否则将被忽略。"
 
 #: ../../source/contents/structurereactivity/docker.md:621
 msgid "`DockLevel`"
@@ -789,7 +858,7 @@ msgstr "`Quick`"
 msgid ""
 "Will alter things like population density and the final number of optimized "
 "structures. The default is `normal`."
-msgstr ""
+msgstr "会改变群体密度和最终优化结构数目等设置。默认为 `normal`。"
 
 #: ../../source/contents/structurereactivity/docker.md:630
 #: ../../source/contents/structurereactivity/docker.md:642
@@ -810,7 +879,7 @@ msgstr "`Low`"
 
 #: ../../source/contents/structurereactivity/docker.md:643
 msgid "Default."
-msgstr ""
+msgstr "默认。"
 
 #: ../../source/contents/structurereactivity/docker.md:646
 msgid "`High`"
@@ -818,7 +887,7 @@ msgstr "`High`"
 
 #: ../../source/contents/structurereactivity/docker.md:647
 msgid "Will print many extra files."
-msgstr ""
+msgstr "会打印许多额外的文件。"
 
 #: ../../source/contents/structurereactivity/docker.md:649
 msgid "`NRepeatGuest`"
@@ -831,7 +900,7 @@ msgstr "`1`"
 
 #: ../../source/contents/structurereactivity/docker.md:651
 msgid "Number of times to repeat the content of the `Guest` file."
-msgstr ""
+msgstr "重复 `Guest` 文件内容的次数。"
 
 #: ../../source/contents/structurereactivity/docker.md:653
 msgid "`Cumulative`"
@@ -852,7 +921,7 @@ msgstr "`true`/`false`"
 msgid ""
 "Add the contents of the `Guest` file one on top of each other. The default "
 "is `false`, meaning each will be done independently."
-msgstr ""
+msgstr "将 `Guest` 文件的内容一个接一个地叠加。默认为 `false`，即每个都独立进行。"
 
 #: ../../source/contents/structurereactivity/docker.md:657
 msgid "`GuestCharge`"
@@ -864,7 +933,7 @@ msgstr "`0`"
 
 #: ../../source/contents/structurereactivity/docker.md:659
 msgid "Can be used to define a charge for the guest (default: `0`)."
-msgstr ""
+msgstr "可用于为客体定义电荷（默认：`0`）。"
 
 #: ../../source/contents/structurereactivity/docker.md:661
 msgid "`GuestMult`"
@@ -874,7 +943,7 @@ msgstr "`GuestMult`"
 msgid ""
 "Same for multiplicity (default: `1`). Both can also be given via the comment"
 " line of `\"filename.xyz\"`, see above."
-msgstr ""
+msgstr "自旋多重度同理（默认：`1`）。二者也可以通过 `\"filename.xyz\"` 的注释行给出，见上文。"
 
 #: ../../source/contents/structurereactivity/docker.md:665
 msgid "`RandomSeed`"
@@ -884,7 +953,7 @@ msgstr "`RandomSeed`"
 msgid ""
 "Whether to allow the process to be truly random and give different results "
 "every time (default: `false`)."
-msgstr ""
+msgstr "是否允许该过程完全随机，从而每次都给出不同的结果（默认：`false`）。"
 
 #: ../../source/contents/structurereactivity/docker.md:669
 msgid "`FixHost`"
@@ -892,7 +961,7 @@ msgstr "`FixHost`"
 
 #: ../../source/contents/structurereactivity/docker.md:671
 msgid "Freeze coordinates for the host during all steps (default: `false`)."
-msgstr ""
+msgstr "在所有步骤中冻结主体的坐标（默认：`false`）。"
 
 #: ../../source/contents/structurereactivity/docker.md:673
 msgid "`OptLevel`"
@@ -904,7 +973,7 @@ msgstr "`SloppyOpt`"
 
 #: ../../source/contents/structurereactivity/docker.md:675
 msgid "Default optimization level inside the DOCKER."
-msgstr ""
+msgstr "DOCKER 内的默认优化级别。"
 
 #: ../../source/contents/structurereactivity/docker.md:678
 msgid "`LooseOpt`"
@@ -922,7 +991,7 @@ msgstr "`AutoCoordSys`"
 msgid ""
 "Automatically use Cartesian coordinates for the docking process (default: "
 "`false`)."
-msgstr ""
+msgstr "对接过程自动使用笛卡尔坐标（默认：`false`）。"
 
 #: ../../source/contents/structurereactivity/docker.md:689
 msgid "`AllowMetalCoord`"
@@ -933,7 +1002,7 @@ msgid ""
 "Allow the DOCKER to place atoms close enough to metals to create "
 "coordination bonds. By default this is `false`, and such bonds will only "
 "occur through optimization."
-msgstr ""
+msgstr "允许 DOCKER 将原子放置在足够靠近金属的位置以形成配位键。默认情况下为 `false`，此类键仅通过优化形成。"
 
 #: ../../source/contents/structurereactivity/docker.md:693
 msgid "`MBondFac`"
@@ -947,12 +1016,12 @@ msgstr "`1.0`"
 msgid ""
 "A multiplying factor for the radii when defining a bond with metals. The "
 "default is `1.0`."
-msgstr ""
+msgstr "定义与金属成键时半径的乘法因子。默认为 `1.0`。"
 
 #: ../../source/contents/structurereactivity/docker.md:697
 #, python-brace-format
 msgid "{cspan}`1` *Grid options:*"
-msgstr ""
+msgstr "{cspan}`1` *网格选项：*"
 
 #: ../../source/contents/structurereactivity/docker.md:699
 msgid "`GridCenter`"
@@ -964,7 +1033,7 @@ msgstr "`1.00, 0.642, -1.234`"
 
 #: ../../source/contents/structurereactivity/docker.md:701
 msgid "Cartesian coordinates for the center in Angström."
-msgstr ""
+msgstr "中心的笛卡尔坐标（单位：Å）。"
 
 #: ../../source/contents/structurereactivity/docker.md:703
 msgid "`GridCenterAtoms`"
@@ -977,7 +1046,7 @@ msgstr "`{0:5 7} end`"
 
 #: ../../source/contents/structurereactivity/docker.md:705
 msgid "A list of atoms from which the centroid will be taken."
-msgstr ""
+msgstr "将取其几何中心的原子列表。"
 
 #: ../../source/contents/structurereactivity/docker.md:707
 msgid "`GridExtent`"
@@ -989,12 +1058,12 @@ msgstr "`15`"
 
 #: ../../source/contents/structurereactivity/docker.md:709
 msgid "The extent, from the center, in one dimension in Angström."
-msgstr ""
+msgstr "从中心算起一维方向的范围（单位：Å）。"
 
 #: ../../source/contents/structurereactivity/docker.md:711
 #, python-brace-format
 msgid "{cspan}`1` *Swarm-intelligence step:*"
-msgstr ""
+msgstr "{cspan}`1` *群体智能步骤：*"
 
 #: ../../source/contents/structurereactivity/docker.md:713
 msgid "`PopDensity`"
@@ -1008,7 +1077,7 @@ msgstr "`5.0`"
 msgid ""
 "Population density per Angström squared. The default depends on the docking "
 "level."
-msgstr ""
+msgstr "每平方 Å 的群体密度。默认值取决于对接层级。"
 
 #: ../../source/contents/structurereactivity/docker.md:717
 msgid "`PopSize`"
@@ -1020,7 +1089,7 @@ msgstr "`500`"
 
 #: ../../source/contents/structurereactivity/docker.md:719
 msgid "A fixed number for the population size."
-msgstr ""
+msgstr "群体规模的固定数值。"
 
 #: ../../source/contents/structurereactivity/docker.md:721
 msgid "`SwarmMaxIter`"
@@ -1033,7 +1102,7 @@ msgstr "`10`"
 
 #: ../../source/contents/structurereactivity/docker.md:723
 msgid "Maximum number of iterations."
-msgstr ""
+msgstr "最大迭代次数。"
 
 #: ../../source/contents/structurereactivity/docker.md:725
 msgid "`SwarmMinIter`"
@@ -1047,7 +1116,7 @@ msgstr "`3`"
 msgid ""
 "Minimum number of iterations before checking for convergence, and the "
 "minimum number of unchanged steps required to signal convergence."
-msgstr ""
+msgstr "检查收敛前的最小迭代次数，以及判定收敛所需的最少未改变步数。"
 
 #: ../../source/contents/structurereactivity/docker.md:729
 msgid "`SwarmPopDensity`"
@@ -1059,7 +1128,7 @@ msgstr "`0.5`"
 
 #: ../../source/contents/structurereactivity/docker.md:731
 msgid "The population density based on the host grid."
-msgstr ""
+msgstr "基于主体网格的群体密度。"
 
 #: ../../source/contents/structurereactivity/docker.md:733
 msgid "`SwarmPopSize`"
@@ -1071,7 +1140,7 @@ msgstr "`150`"
 
 #: ../../source/contents/structurereactivity/docker.md:735
 msgid "A fixed number for the swarm population size."
-msgstr ""
+msgstr "群体智能种群规模的固定数值。"
 
 #: ../../source/contents/structurereactivity/docker.md:737
 msgid "`SwarmPES`"
@@ -1085,7 +1154,7 @@ msgstr "`CDP`"
 msgid ""
 "Which PES to use **only** during the evolution step. The default, `CDP`, is "
 "**much** faster than the others."
-msgstr ""
+msgstr "**仅**在演化步骤中使用的势能面。默认的 `CDP` 比其他选项**快得多**。"
 
 #: ../../source/contents/structurereactivity/docker.md:742
 #: ../../source/contents/structurereactivity/docker.md:780
@@ -1126,12 +1195,12 @@ msgstr "`CheckTopo`"
 msgid ""
 "Check the topology of both host and guest during the docking process. The "
 "default is `true`."
-msgstr ""
+msgstr "在对接过程中检查主体和客体双方的拓扑。默认为 `true`。"
 
 #: ../../source/contents/structurereactivity/docker.md:769
 #, python-brace-format
 msgid "{cspan}`1` *Preoptimizations:*"
-msgstr ""
+msgstr "{cspan}`1` *预优化：*"
 
 #: ../../source/contents/structurereactivity/docker.md:771
 msgid "`PreOpt`"
@@ -1140,7 +1209,7 @@ msgstr "`PreOpt`"
 #: ../../source/contents/structurereactivity/docker.md:773
 msgid ""
 "Controls whether the preoptimization step will be done. Default: `true`."
-msgstr ""
+msgstr "控制是否执行预优化步骤。默认：`true`。"
 
 #: ../../source/contents/structurereactivity/docker.md:775
 msgid "`PreOptPES`"
@@ -1148,12 +1217,12 @@ msgstr "`PreOptPES`"
 
 #: ../../source/contents/structurereactivity/docker.md:777
 msgid "Can be different from the final optimization. The default is `surff`."
-msgstr ""
+msgstr "可以与最终优化不同。默认值为 `surff`。"
 
 #: ../../source/contents/structurereactivity/docker.md:787
 #, python-brace-format
 msgid "{cspan}`1` *Final optimizations:*"
-msgstr ""
+msgstr "{cspan}`1` *最终优化：*"
 
 #: ../../source/contents/structurereactivity/docker.md:789
 msgid "`NOpt`"
@@ -1161,7 +1230,7 @@ msgstr "`NOpt`"
 
 #: ../../source/contents/structurereactivity/docker.md:791
 msgid "A fixed number of structures to be optimized."
-msgstr ""
+msgstr "要优化的固定结构数目。"
 
 #: ../../source/contents/structurereactivity/docker.md:793
 msgid "`NoOpt`"
@@ -1169,4 +1238,4 @@ msgstr "`NoOpt`"
 
 #: ../../source/contents/structurereactivity/docker.md:795
 msgid "Do not optimize any structure at all (default: `false`)."
-msgstr ""
+msgstr "完全不优化任何结构（默认：`false`）。"

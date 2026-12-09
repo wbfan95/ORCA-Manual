@@ -389,7 +389,7 @@ msgstr "输入选项："
 
 #: ../../source/contents/modelchemistries/mm.md:232
 msgid "The atom indices passed to `orca_mm` will start from 1!"
-msgstr ""
+msgstr "传递给 `orca_mm` 的原子索引将从 1 开始！"
 
 #: ../../source/contents/modelchemistries/mm.md:235
 msgid "Merge force field files: mergeff"
@@ -561,11 +561,11 @@ msgstr ""
 
 #: ../../source/contents/modelchemistries/mm.md:440
 msgid "Nonbonded Interaction Calculation"
-msgstr ""
+msgstr "非键相互作用计算"
 
 #: ../../source/contents/modelchemistries/mm.md:443
 msgid "Finite Systems"
-msgstr ""
+msgstr "有限体系"
 
 #: ../../source/contents/modelchemistries/mm.md:445
 #, python-brace-format
@@ -646,7 +646,7 @@ msgstr ""
 
 #: ../../source/contents/modelchemistries/mm.md:519
 msgid "Periodic Boundary Conditions"
-msgstr ""
+msgstr "周期性边界条件"
 
 #: ../../source/contents/modelchemistries/mm.md:521
 msgid ""
@@ -655,14 +655,16 @@ msgid ""
 "short-range non-bonded terms, the distance between atoms $i$ and $j$ is "
 "evaluated with the image of $j$ closest to $i$:"
 msgstr ""
+"从 7.0 版本开始，ORCA 引入了结合最小镜像约定的周期性边界条件 (PBC)，这意味着对于短程非键项，原子 $i$ 和 $j$ 之间的距离通过 "
+"$j$ 最接近 $i$ 的镜像来评估："
 
 #: ../../source/contents/modelchemistries/mm.md:528
 msgid "Minimum image convention in periodic system."
-msgstr ""
+msgstr "周期性体系中的最小镜像约定。"
 
 #: ../../source/contents/modelchemistries/mm.md:532
 msgid "Defining the Box"
-msgstr ""
+msgstr "定义盒子"
 
 #: ../../source/contents/modelchemistries/mm.md:534
 #, python-brace-format
@@ -674,6 +676,10 @@ msgid ""
 " these values ORCA builds the box placing vector $\\mathbf{a}$ along the $x$"
 " axis and vector $\\mathbf{b}$ in the $xy$ plane:"
 msgstr ""
+"ORCA 支持三斜晶系盒子。模拟盒子由盒子向量的长度 $a$、$b$、$c$ 以及角度 $\\alpha$（$\\mathbf{b}$ 和 "
+"$\\mathbf{c}$ 之间）、$\\beta$（$\\mathbf{a}$ 和 $\\mathbf{c}$ 之间）和 "
+"$\\gamma$（$\\mathbf{a}$ 和 $\\mathbf{b}$ 之间）定义。根据这些值，ORCA 构建盒子，将向量 "
+"$\\mathbf{a}$ 沿 $x$ 轴放置，并将向量 $\\mathbf{b}$ 放置在 $xy$ 平面上："
 
 #: ../../source/contents/modelchemistries/mm.md:536
 #, python-brace-format
@@ -709,7 +715,7 @@ msgstr ""
 
 #: ../../source/contents/modelchemistries/mm.md:552
 msgid "In addition, the box must not be excessively skewed:"
-msgstr ""
+msgstr "此外，盒子不能过度倾斜："
 
 #: ../../source/contents/modelchemistries/mm.md:554
 #, python-brace-format
@@ -722,14 +728,14 @@ msgstr ""
 
 #: ../../source/contents/modelchemistries/mm.md:559
 msgid "Choosing the Cutoff"
-msgstr ""
+msgstr "选择截断半径"
 
 #: ../../source/contents/modelchemistries/mm.md:561
 msgid ""
 "The minimum image convention implies that the cutoff radius $R_c$ used to "
 "truncate non-bonded interactions may not exceed half the shortest box "
 "vector, because otherwise more than one image would be seen:"
-msgstr ""
+msgstr "最小镜像约定意味着用于截断非键相互作用的截断半径 $R_c$ 不得超过最短盒子向量的一半，否则会看到多个镜像："
 
 #: ../../source/contents/modelchemistries/mm.md:563
 #, python-brace-format
@@ -740,7 +746,7 @@ msgstr "R_c < \\frac{1}{2}\\operatorname{min}(|a|, |b|, |c|)"
 msgid ""
 "An additional restriction ensures that only the 26 boxes surrounding the "
 "central one need to be considered:"
-msgstr ""
+msgstr "一个额外的限制确保只需考虑中心盒子周围的 26 个盒子："
 
 #: ../../source/contents/modelchemistries/mm.md:569
 #, python-brace-format
@@ -751,7 +757,7 @@ msgstr "R_c < \\frac{1}{2}\\operatorname{min}(a_x, b_y, c_z)"
 msgid ""
 "and when the grid-based pair search is used, an additional restriction "
 "applies:"
-msgstr ""
+msgstr "当使用基于网格的配对搜索时，适用一个额外的限制："
 
 #: ../../source/contents/modelchemistries/mm.md:575
 msgid "R_c < \\frac{d_{\\alpha}}{2.5} "
@@ -763,13 +769,15 @@ msgid ""
 "where $d_{\\alpha}$ is the distance between opposite faces of the cell. The "
 "grid search divides the simulation box into subcells of width at least "
 "$R_c/2$:"
-msgstr ""
+msgstr "其中 $d_{\\alpha}$ 是晶胞相对面之间的距离。网格搜索将模拟盒子划分为宽度至少为 $R_c/2$ 的子晶胞："
 
 #: ../../source/contents/modelchemistries/mm.md:581
 msgid ""
 "n_{\\alpha} = \\lfloor \\frac{d_{\\alpha}}{(R_{c}/2)} \\rfloor = \\lfloor "
 "\\frac{2d_{\\alpha}}{R_{c}} \\rfloor"
 msgstr ""
+"n_{\\alpha} = \\lfloor \\frac{d_{\\alpha}}{(R_{c}/2)} \\rfloor = \\lfloor "
+"\\frac{2d_{\\alpha}}{R_{c}} \\rfloor"
 
 #: ../../source/contents/modelchemistries/mm.md:585
 #, python-brace-format
@@ -782,10 +790,14 @@ msgid ""
 " pair list scales as $O(N)$, rather than $O(N^2)$ when a simple pair search "
 "is performed. For this reason grid pair search is set by default."
 msgstr ""
+"并且每个原子仅与相邻子晶胞中的原子进行比较，最多比较两个子晶胞远。这要求每个方向上至少有五个子晶胞，这由方程 "
+"{eq}`eqn:modelchemistries.pbc.cutoff.eq3` "
+"保证。通过这种方式，远超截断距离的原子永远不会被考虑，构建配对列表的成本按 $O(N)$ 缩放，而不是执行简单配对搜索时的 "
+"$O(N^2)$。因此，默认设置网格配对搜索。"
 
 #: ../../source/contents/modelchemistries/mm.md:592
 msgid "Grid-based pair search."
-msgstr ""
+msgstr "基于网格的配对搜索。"
 
 #: ../../source/contents/modelchemistries/mm.md:596
 msgid ""
@@ -794,10 +806,12 @@ msgid ""
 "and used for both; with different cutoffs, a separate list is built for each"
 " interaction, which increases the computational cost."
 msgstr ""
+"如果库仑相互作用和 Lennard-Jones 相互作用使用相同的截断半径（`PBCCutoffCoul` = "
+"`PBCCutoffLJ`），则配对列表构建一次并用于两者；如果使用不同的截断半径，则为每种相互作用构建单独的列表，这会增加计算成本。"
 
 #: ../../source/contents/modelchemistries/mm.md:600
 msgid "Long-range Interactions: Smooth Particle Mesh Ewald"
-msgstr ""
+msgstr "长程相互作用：平滑粒子网格 Ewald 方法"
 
 #: ../../source/contents/modelchemistries/mm.md:602
 #, python-brace-format
@@ -813,6 +827,10 @@ msgid ""
 "$E_\\text{Coul}=E_\\text{Coul,dir}+E_\\text{Coul,rec}+E_\\text{Coul,corr}$, "
 "with:"
 msgstr ""
+"平滑粒子网格 Ewald (SPME) {cite}`essmann1995spme` "
+"用于处理周期性体系中的长程相互作用，如静电和色散。该方法背后的主要思想是将一个缓慢且有条件收敛的求和转换为两个快速且绝对收敛的级数，即实空间中的直接求和与傅里叶空间中的倒易求和，外加一个校正项。该求和仅针对总电荷为零的晶胞定义，因此体系必须是中性的。对于静电相互作用，总能量为"
+" "
+"$E_\\text{Coul}=E_\\text{Coul,dir}+E_\\text{Coul,rec}+E_\\text{Coul,corr}$，其中："
 
 #: ../../source/contents/modelchemistries/mm.md:605
 msgid ""
@@ -869,6 +887,18 @@ msgid ""
 "total energy). It is determined from the cutoff $R_c$ and the tolerance "
 "$\\varepsilon_\\text{C}$ (`PBCEpsilonCoul`):"
 msgstr ""
+"其中 $N$ 是原子数，$V$ 是盒子体积，$\\mathbf{n}$ 是晶格向量，$q_i$ 是原子电荷，$\\mathbf{r}_i$ 是原子 "
+"$i$ 的位置，$\\mathbf{m}$ 是倒易晶格向量，$S_q(\\mathbf{m}) = \\sum_j q_j\\, e^{2\\pi i "
+"\\mathbf{m}\\cdot\\mathbf{r}_j}$ 是结构因子。方程 "
+"{eq}`eqn:modelchemistries.pbc.spme.eq1` 中的星号表示省略了 $\\mathbf{n}=0$ 且 $i=j$ 或 "
+"$(i,j) \\in M$ 的项，其中 $M$ "
+"是所谓的*掩蔽配对列表*，它包含不通过非键项相互作用的原子对。具体而言，由一个或两个共价键分隔的原子（分别为 1-2 和 1-3 对）属于 "
+"$M$，而由三个共价键分隔的原子（1-4 "
+"对）则使用标度或专门指定的参数进行相互作用。在两个原子通过不同长度的多条路径连接的情况下（如在小环中发生的那样），最短路径决定了配对分类。由于倒易求和包含所有配对，$E_\\text{Coul,corr}$"
+" 的第一项消除了掩蔽配对的倒易空间贡献，而第二项（通常称为*自能*）消除了每个电荷与其自身的相互作用。1-4 对包含在直接求和中，其相互作用由因子 "
+"$s_{14}$ 标度；由于倒易求和包含它们的全部相互作用，因此其倒易贡献的多余部分 $1-s_{14}$ 也在校正项中被消除。参数 $\\beta$ "
+"控制计算工作如何在直接求和与倒易求和之间分配（而不改变总能量）。它由截断半径 $R_c$ 和容差 "
+"$\\varepsilon_\\text{C}$（`PBCEpsilonCoul`）确定："
 
 #: ../../source/contents/modelchemistries/mm.md:619
 #, python-brace-format
@@ -879,7 +909,7 @@ msgstr "\\operatorname{erfc}(\\beta R_c) = \\varepsilon_\\text{C} ."
 msgid ""
 "A smaller tolerance (larger $\\beta$) gives a more accurate direct sum, but "
 "requires a finer grid for the reciprocal sum."
-msgstr ""
+msgstr "较小的容差（较大的 $\\beta$）可提供更精确的直接求和，但需要更精细的倒易求和网格。"
 
 #: ../../source/contents/modelchemistries/mm.md:625
 #, python-brace-format
@@ -898,10 +928,15 @@ msgid ""
 "the center of mass. For this reason, as suggested in "
 "{cite}`essmann1995spme`, the average net force is subtracted from each atom."
 msgstr ""
+"倒易求和在网格上计算，其中原子电荷使用 B 样条插值分布，求和使用三维快速傅里叶变换 (FFT) 进行评估，成本为 $O(N\\log "
+"N)$。倒易求和的精度由网格间距和 B 样条的阶数控制。ORCA 中实现的 FFT 要求每个方向上的网格点数必须是 2 的幂。这意味着 ORCA "
+"使用网格间距不超过 `MaxSpacingFFT` 请求值的最小 2 的幂。因此，输出中打印的实际间距可能小于请求的间距。由于网格上的插值，倒易空间中的"
+" SPME 力在所有原子上的总和并不完全为零，这会导致质心的缓慢布朗运动。因此，正如 {cite}`essmann1995spme` "
+"中建议的那样，从每个原子中减去平均净力。"
 
 #: ../../source/contents/modelchemistries/mm.md:629
 msgid "Analogous equations can be derived for dispersion."
-msgstr ""
+msgstr "可以推导出类似的色散方程。"
 
 #: ../../source/contents/modelchemistries/mm.md:631
 #, python-brace-format
@@ -911,6 +946,8 @@ msgid ""
 "SPME, while the repulsion decays fast enough to be computed entirely within "
 "the cutoff."
 msgstr ""
+"原子 $i$ 和 $j$ 之间的 Lennard-Jones (LJ) 相互作用为 $C_{12,ij}/r^{12} - "
+"C_{6,ij}/r^6$。仅色散项使用 SPME 处理，而排斥项衰减足够快，可以完全在截断半径内计算。"
 
 #: ../../source/contents/modelchemistries/mm.md:633
 msgid ""
@@ -918,12 +955,12 @@ msgid ""
 " of two atomic charges, $q_iq_j$, the SPME formulation of the dispersion "
 "requires the coefficient of each pair to be the product of two atomic "
 "quantities:"
-msgstr ""
+msgstr "对于静电相互作用（其中每对的相互作用是两个原子电荷 $q_iq_j$ 的乘积），色散的 SPME 公式要求每对的系数是两个原子量的乘积："
 
 #: ../../source/contents/modelchemistries/mm.md:635
 #, python-brace-format
 msgid "C_{6,ij} = \\lambda_i \\lambda_j, \\qquad \\lambda_i = C_{6,ii}^{1/2},"
-msgstr ""
+msgstr "C_{6,ij} = \\lambda_i \\lambda_j, \\qquad \\lambda_i = C_{6,ii}^{1/2},"
 
 #: ../../source/contents/modelchemistries/mm.md:639
 msgid ""
@@ -931,7 +968,7 @@ msgid ""
 "is exactly satisfied by the geometric combination rule. In this case the "
 "dispersion energy is split, as for the electrostatics, into three "
 "contributions:"
-msgstr ""
+msgstr "其中 $\\lambda_i$ 起到原子 $i$ 电荷的作用。此条件完全满足几何组合规则。在这种情况下，色散能量与静电能量一样，分为三个贡献："
 
 #: ../../source/contents/modelchemistries/mm.md:641
 msgid ""
@@ -965,6 +1002,9 @@ msgid ""
 "\\lambda_i\\lambda_j\\,\\frac{1-g_6(\\beta r_{ij})}{r_{ij}^6} + "
 "\\frac{\\beta^6}{12}\\sum_{i=1}^{N}\\lambda_i^2 ,"
 msgstr ""
+"E_{\\text{LJ,corr}} = \\frac{1}{2} \\sum_{(i,j)\\in M} "
+"\\lambda_i\\lambda_j\\,\\frac{1-g_6(\\beta r_{ij})}{r_{ij}^6} + "
+"\\frac{\\beta^6}{12}\\sum_{i=1}^{N}\\lambda_i^2 ,"
 
 #: ../../source/contents/modelchemistries/mm.md:653
 msgid "where"
@@ -990,6 +1030,13 @@ msgid ""
 "$\\varepsilon_\\text{LJ}$ (`PBCEpsilonLJ`): $g_6(\\beta R_c) = "
 "\\varepsilon_\\text{LJ}$."
 msgstr ""
+"$S_\\lambda(\\mathbf{m}) = \\sum_j \\lambda_j\\, e^{2\\pi "
+"i\\,\\mathbf{m}\\cdot\\mathbf{r}_j}$，倒易求和包含 $\\mathbf{m}=0$，且 $M$ 包含掩蔽配对。方程 "
+"{eq}`eqn:modelchemistries.pbc.spme.eq6` 中的星号表示省略了 $\\mathbf{n}=0$ 且 $i=j$ 或 "
+"$(i,j)\\in M$ 的项。对于库仑相互作用，直接求和包含每种相互作用的 $g_6$ 部分，倒易求和包含剩余的 $1-g_6$ "
+"部分，而校正项消除了掩蔽配对的倒易贡献和自相互作用。色散的分裂参数的确定方式与静电相同，由截断半径和容差 "
+"$\\varepsilon_\\text{LJ}$（`PBCEpsilonLJ`）确定：$g_6(\\beta R_c) = "
+"\\varepsilon_\\text{LJ}$。"
 
 #: ../../source/contents/modelchemistries/mm.md:661
 #, python-brace-format
@@ -1002,6 +1049,10 @@ msgid ""
 " {eq}`eqn:modelchemistries.pbc.spme.eq7`) with the geometric coefficients "
 "$\\lambda_i\\lambda_j$ and corrects the difference"
 msgstr ""
+"对于其他组合规则（如 Lorentz-Berthelot），系数不能因式分解，必须将 Lorentz-Berthelot "
+"系数展开为七个可因式分解项的和，每一项都需要其自身的结构因子和其自身的倒易求和，即七次 FFT 计算 "
+"{cite}`essmann1995spme`。ORCA 而是使用几何系数 $\\lambda_i\\lambda_j$ 评估单个倒易求和（方程 "
+"{eq}`eqn:modelchemistries.pbc.spme.eq7`），并校正差异"
 
 #: ../../source/contents/modelchemistries/mm.md:663
 #, python-brace-format
@@ -1014,6 +1065,8 @@ msgid ""
 "in the direct sum, as described by Wennberg et al. "
 "{cite}`wennberg2013geomcomb`{cite}`wennberg2015deltac6`, which becomes"
 msgstr ""
+"在直接求和中，如 Wennberg 等人 {cite}`wennberg2013geomcomb`{cite}`wennberg2015deltac6`"
+" 所述，这变为"
 
 #: ../../source/contents/modelchemistries/mm.md:669
 msgid ""
@@ -1039,6 +1092,11 @@ msgid ""
 "Eq. {eq}`eqn:modelchemistries.pbc.spme.eq11` reduces to Eq. "
 "{eq}`eqn:modelchemistries.pbc.spme.eq6`."
 msgstr ""
+"最后一项消除了用 $\\lambda_i\\lambda_j$ 计算的倒易贡献，并将其替换为用实际系数 $C_{6,ij}$ "
+"计算的贡献，使得直接求和与倒易求和加在一起对于截断半径内的每一对都精确给出 "
+"$-C_{6,ij}/r^6$。在截断半径之外，色散用几何系数描述，这是一种近似，但由于相互作用位于长程部分，误差相对于总能量很小，而性能显著提高。使用几何规则时，$\\Delta"
+" C_{6,ij}=0$，方程 {eq}`eqn:modelchemistries.pbc.spme.eq11` 简化为方程 "
+"{eq}`eqn:modelchemistries.pbc.spme.eq6`。"
 
 #: ../../source/contents/modelchemistries/mm.md:675
 #, python-brace-format
@@ -1054,6 +1112,11 @@ msgid ""
 "{eq}`eqn:modelchemistries.pbc.spme.eq8` corrects only the contributions from"
 " 1-2 and 1-3 pairs."
 msgstr ""
+"1-4 对在库仑和 Lennard-Jones "
+"实现中的处理方式不同，具体体现在校正其倒易空间贡献的位置上。在这两种情况下，倒易空间求和最初都包含它们未标度的贡献。然而，对于库仑相互作用，多余的倒易空间贡献通过方程"
+" {eq}`eqn:modelchemistries.pbc.spme.eq3` 中的校正项消除，而对于 Lennard-Jones "
+"相互作用，相应的校正直接通过 $\\Delta C_6$ 项在直接空间求和中应用。因此，方程 "
+"{eq}`eqn:modelchemistries.pbc.spme.eq8` 仅校正来自 1-2 和 1-3 对的贡献。"
 
 #: ../../source/contents/modelchemistries/mm.md:677
 #, python-brace-format
@@ -1063,6 +1126,8 @@ msgid ""
 "(atomic virial) {cite}`essmann1995spme`. It is currently provided for "
 "diagnostic purposes only and is not yet used in any calculation."
 msgstr ""
+"在更高的打印级别，ORCA 还会为柔性分子打印非键相互作用的应力张量 "
+"$V\\boldsymbol\\Pi$（原子维里）{cite}`essmann1995spme`。它目前仅用于诊断目的，尚未用于任何计算。"
 
 #: ../../source/contents/modelchemistries/mm.md:680
 msgid "Basic Usage"
@@ -1076,6 +1141,8 @@ msgid ""
 "ENGRAD`, gradients are also computed (use a `PrintLevel` greater than `2` to"
 " have them printed in the output file)."
 msgstr ""
+"PBC 模块可用于几何优化和简单的分子动力学模拟（例如，NPT 系综尚不支持周期性体系）。QM/MM 计算尚不支持。使用关键字 `! "
+"ENGRAD`，也会计算梯度（使用大于 `2` 的 `PrintLevel` 以在输出文件中打印它们）。"
 
 #: ../../source/contents/modelchemistries/mm.md:702
 msgid "Rigid Waters"
@@ -1094,7 +1161,7 @@ msgstr ""
 
 #: ../../source/contents/modelchemistries/mm.md:718
 msgid "Available Keywords for the MM Module"
-msgstr ""
+msgstr "MM 模块的可用关键字"
 
 #: ../../source/contents/modelchemistries/mm.md:720
 msgid ""
@@ -1237,7 +1304,7 @@ msgstr "`<int>`"
 
 #: ../../source/contents/modelchemistries/mm.md:756
 msgid "Printing options: can be 0 to 4, 0=nothing, 1=normal, ..."
-msgstr ""
+msgstr "打印选项：可取 0 到 4，0=无，1=正常，..."
 
 #: ../../source/contents/modelchemistries/mm.md:760
 #, python-brace-format
@@ -1372,7 +1439,7 @@ msgstr "额外为整个体系打印 pdb 文件，在优化过程中每次迭代�
 
 #: ../../source/contents/modelchemistries/mm.md:812
 msgid "`%mm` block input keywords relative to periodic boundary conditions."
-msgstr ""
+msgstr "与周期性边界条件相关的 `%mm` 块输入关键字。"
 
 #: ../../source/contents/modelchemistries/mm.md:819
 msgid "`DoPBC`"
@@ -1380,7 +1447,7 @@ msgstr "`DoPBC`"
 
 #: ../../source/contents/modelchemistries/mm.md:821
 msgid "Treat the system as periodic (default: false)."
-msgstr ""
+msgstr "将体系视为周期性的（默认：false）。"
 
 #: ../../source/contents/modelchemistries/mm.md:822
 msgid "`CellLengthA`"
@@ -1389,7 +1456,7 @@ msgstr "`CellLengthA`"
 #: ../../source/contents/modelchemistries/mm.md:824
 #, python-brace-format
 msgid "Length of cell vector $\\mathbf{a}$ (in angstroem)."
-msgstr ""
+msgstr "晶胞向量 $\\mathbf{a}$ 的长度（单位：埃）。"
 
 #: ../../source/contents/modelchemistries/mm.md:825
 msgid "`CellLengthB`"
@@ -1398,7 +1465,7 @@ msgstr "`CellLengthB`"
 #: ../../source/contents/modelchemistries/mm.md:827
 #, python-brace-format
 msgid "Length of cell vector $\\mathbf{b}$ (in angstroem)."
-msgstr ""
+msgstr "晶胞向量 $\\mathbf{b}$ 的长度（单位：埃）。"
 
 #: ../../source/contents/modelchemistries/mm.md:828
 msgid "`CellLengthC`"
@@ -1407,7 +1474,7 @@ msgstr "`CellLengthC`"
 #: ../../source/contents/modelchemistries/mm.md:830
 #, python-brace-format
 msgid "Length of cell vector $\\mathbf{c}$ (in angtsroem)."
-msgstr ""
+msgstr "晶胞向量 $\\mathbf{c}$ 的长度（单位：埃）。"
 
 #: ../../source/contents/modelchemistries/mm.md:831
 msgid "`CellAngleAlpha`"
@@ -1418,7 +1485,7 @@ msgstr "`CellAngleAlpha`"
 msgid ""
 "Angle $\\alpha$ between cell vectors $\\mathbf{b}$ and $\\mathbf{c}$ (in "
 "degrees)."
-msgstr ""
+msgstr "晶胞向量 $\\mathbf{b}$ 和 $\\mathbf{c}$ 之间的角度 $\\alpha$（单位：度）。"
 
 #: ../../source/contents/modelchemistries/mm.md:834
 msgid "`CellAngleBeta`"
@@ -1429,7 +1496,7 @@ msgstr "`CellAngleBeta`"
 msgid ""
 "Angle $\\beta$ between cell vectors $\\mathbf{a}$ and $\\mathbf{c}$ (in "
 "degrees)."
-msgstr ""
+msgstr "晶胞向量 $\\mathbf{a}$ 和 $\\mathbf{c}$ 之间的角度 $\\beta$（单位：度）。"
 
 #: ../../source/contents/modelchemistries/mm.md:837
 msgid "`CellAngleGamma`"
@@ -1440,7 +1507,7 @@ msgstr "`CellAngleGamma`"
 msgid ""
 "Angle $\\gamma$ between cell vectors $\\mathbf{a}$ and $\\mathbf{b}$ (in "
 "degrees)."
-msgstr ""
+msgstr "晶胞向量 $\\mathbf{a}$ 和 $\\mathbf{b}$ 之间的角度 $\\gamma$（单位：度）。"
 
 #: ../../source/contents/modelchemistries/mm.md:840
 msgid "`PBCCutoffCoul`"
@@ -1448,7 +1515,7 @@ msgstr "`PBCCutoffCoul`"
 
 #: ../../source/contents/modelchemistries/mm.md:842
 msgid "Real-space cutoff for Coulomb (in angstroem; default: 9.0)."
-msgstr ""
+msgstr "库仑相互作用的实空间截断半径（单位：埃；默认：9.0）。"
 
 #: ../../source/contents/modelchemistries/mm.md:843
 msgid "`PBCCutoffLJ`"
@@ -1456,7 +1523,7 @@ msgstr "`PBCCutoffLJ`"
 
 #: ../../source/contents/modelchemistries/mm.md:845
 msgid "Real-space cutoff for Lennard-Jones (in angstroem; default: 9.0)."
-msgstr ""
+msgstr "Lennard-Jones 相互作用的实空间截断半径（单位：埃；默认：9.0）。"
 
 #: ../../source/contents/modelchemistries/mm.md:846
 msgid "`PBCEpsilonCoul`"
@@ -1466,7 +1533,7 @@ msgstr "`PBCEpsilonCoul`"
 msgid ""
 "Relative tolerance of the Coulomb direct sum at the cutoff. It determines "
 "the Ewald splitting parameter $\\beta$ for Coulomb terms (default: 1e-5)."
-msgstr ""
+msgstr "截断半径处库仑直接求和的相对容差。它决定了库仑项的 Ewald 分裂参数 $\\beta$（默认：1e-5）。"
 
 #: ../../source/contents/modelchemistries/mm.md:849
 msgid "`PBCEpsilonLJ`"
@@ -1476,7 +1543,7 @@ msgstr "`PBCEpsilonLJ`"
 msgid ""
 "Relative tolerance of the LJ direct sum at the cutoff. It determines the "
 "Ewald splitting parameter $\\beta$ for LJ terms (default: 1e-5)."
-msgstr ""
+msgstr "截断半径处 LJ 直接求和的相对容差。它决定了 LJ 项的 Ewald 分裂参数 $\\beta$（默认：1e-5）。"
 
 #: ../../source/contents/modelchemistries/mm.md:852
 msgid "`MaxSpacingFFT`"
@@ -1486,7 +1553,7 @@ msgstr "`MaxSpacingFFT`"
 msgid ""
 "Maximum grid spacing, i.e. the minimum number of grid points (in angstroem; "
 "default: 1.2). Same grid is used for LJ and Coulomb."
-msgstr ""
+msgstr "最大网格间距，即网格点的最小数量（单位：埃；默认：1.2）。LJ 和库仑使用相同的网格。"
 
 #: ../../source/contents/modelchemistries/mm.md:855
 msgid "`BsOrder`"
@@ -1494,7 +1561,7 @@ msgstr "`BsOrder`"
 
 #: ../../source/contents/modelchemistries/mm.md:857
 msgid "B-spline order (default: 4)."
-msgstr ""
+msgstr "B 样条阶数（默认：4）。"
 
 #: ../../source/contents/modelchemistries/mm.md:858
 msgid "`PotShift`"
@@ -1504,7 +1571,7 @@ msgstr "`PotShift`"
 msgid ""
 "Shift the potential so that the energy is zero at the cutoff (default: "
 "false)."
-msgstr ""
+msgstr "平移势能，使得能量在截断半径处为零（默认：false）。"
 
 #: ../../source/contents/modelchemistries/mm.md:861
 msgid "`PBCPairSearch`"
@@ -1518,10 +1585,10 @@ msgstr "`0`/`1`"
 msgid ""
 "Algorithm used to build the pair list; 0=simple search, 1=grid search "
 "(default: 1)."
-msgstr ""
+msgstr "用于构建配对列表的算法；0=简单搜索，1=网格搜索（默认：1）。"
 
 #: ../../source/contents/modelchemistries/mm.md:866
 msgid ""
 "Printing options: Can be 0 to 4, 0=nothing, 1=minimal, 2=normal, 3=verbose, "
 "4=debug."
-msgstr ""
+msgstr "打印选项：可取 0 到 4，0=无，1=最小，2=正常，3=详细，4=调试。"

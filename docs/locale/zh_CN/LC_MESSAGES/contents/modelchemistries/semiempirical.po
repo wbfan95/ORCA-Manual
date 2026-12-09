@@ -34,6 +34,9 @@ msgid ""
 "to define a SQM region in [multi-scale "
 "approaches](sec:modelchemistries.mm.orca) like ONIOM."
 msgstr ""
+"半经验量子力学方法（SQM）对于处理许多非常大的体系非常有用。它们采用量身定制的近似来大幅降低计算成本，同时对化学空间的很大一部分保持合理的精度。它们特别适合用于通过"
+" [NEB-TS](sec:structurereactivity.neb.nebts) 模拟反应路径，或在 ONIOM "
+"等[多尺度方法](sec:modelchemistries.mm.orca)中定义 SQM 区域。"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:11
 msgid "Neglect of Differential Overlap: CNDO, INDO, NDDO"
@@ -58,6 +61,14 @@ msgid ""
 "too "
 "{cite}`ridley1973theor,bacon1979theor,zerner1980am,anderson1986inorg,anderson1990inorg,anderson1991int,zerner1990reviews,zerner1992metal,zerner1996metal,cory1991chem,kotzian1992theor`."
 msgstr ""
+"目前已实现了一些基于“忽略双原子微分重叠” {cite}`pople1970approx,sedlej1985semi` "
+"的方法，用于计算能量和解析梯度，包括 AM1 {cite}`dewar1985am`、PM3 {cite}`stewart1989comp`、MNDO "
+"{cite}`dewar1977theor,thiel1992theor,dewar1977am` 以及 CNDO、INDO 和 NDDO "
+"的其他变体。MNDO、AM1 和 PM3 方法仅适用于主族元素，源自 Dewar 研究组的工作。它们经过优化，旨在重现分子结构和能量学性质。较早的 "
+"CNDO/1,2 和 INDO/1,2 由 Pople 研究组开发 "
+"{cite}`pople1965chem,pople1966chem,santry1968am,santry1967chem,pople1967chem,clack1972chem,clack1974mol,clack1974theor,boehm1981theor`，旨在粗略模拟最小基组的从头算计算。Zerner"
+" 研究组的方法（ZINDO/1,2 和 ZINDO/S）与较早的方法密切相关，但也针对过渡金属进行了良好的参数化 "
+"{cite}`ridley1973theor,bacon1979theor,zerner1980am,anderson1986inorg,anderson1990inorg,anderson1991int,zerner1990reviews,zerner1992metal,zerner1996metal,cory1991chem,kotzian1992theor`。"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:15
 #, python-brace-format
@@ -82,6 +93,14 @@ msgid ""
 "to disastrous results because there is no accurate representation of nuclear"
 " repulsion in these methods."
 msgstr ""
+"ZINDO/1（ZINDO/2 稍逊）适用于几何优化。ZINDO/S "
+"在中等构型相互作用水平下能为电子激发态提供良好的结果，在计算大型过渡金属配合物的电子和自旋分布方面也表现成功 "
+"{cite}`anderson1991int,zerner1990reviews,zerner1992metal,zerner1996metal,cory1991chem,kotzian1992theor`。ZNDDO/1,2"
+" 方法已作为相应 INDO 方法的直接扩展实现到 ORCA 中，无需更改任何参数。然而，这些方法受益于 NDDO 近似下对库仑相互作用更准确的描述 "
+"{cite}`nieke1984theor,koehler1972zchem`。对这些方法的初步经验表明，它们在计算过渡金属配合物结构方面优于相应的 "
+"INDO "
+"方法，但总体上也存在类似的缺陷。所有这些方法均可使用解析梯度，并可用于以较低的计算成本生成合理的分子结构，或初步了解所研究体系的行为。但是，不要尝试使用"
+" ZINDO/S（或 CNDO/S）进行结构优化——这没有意义，且会导致灾难性的结果，因为这些方法中没有对核排斥的准确描述。"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:18
 msgid ""
@@ -94,6 +113,12 @@ msgid ""
 "be downloaded from the [ORCA external tools GitHub "
 "repository](https://github.com/ORCAQuantumChemistry/orca-external-tools)."
 msgstr ""
+"尽管 ORCA 并未实现 PM6 或 RM1 等较新的 MNDO 方法，但仍可以通过 ORCA "
+"的[外置优化器功能](sec:structurereactivity.optimization.externalmethods)配合 "
+"[MOPAC](https://github.com/openmopac/mopac) 来使用它们。通过这种方式，可以将 "
+"[MOPAC](https://github.com/openmopac/mopac) 接入 ORCA，经由相应的包装脚本（可从 [ORCA "
+"external tools GitHub 仓库](https://github.com/ORCAQuantumChemistry/orca-"
+"external-tools) 下载）为 ORCA 提供能量和梯度。"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:22
 msgid "Basic Usage"
@@ -103,7 +128,7 @@ msgstr "基本用法"
 msgid ""
 "The NDDO-based MNDO, AM1, and PM3 methods can be invoked via the simple "
 "input keywords `!MNDO`, `!AM1`, and `!PM3`."
-msgstr ""
+msgstr "基于 NDDO 的 MNDO、AM1 和 PM3 方法可通过简单输入关键字 `!MNDO`、`!AM1` 和 `!PM3` 调用。"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:38
 msgid ""
@@ -113,7 +138,7 @@ msgstr "这些方法以及其他方法可通过 `%method` 块进一步定义，�
 
 #: ../../source/contents/modelchemistries/semiempirical.md:47
 msgid "Or by directly invoking the respective parameterization as `Method`:"
-msgstr ""
+msgstr "或者直接通过 `Method` 调用相应的参数化方案："
 
 #: ../../source/contents/modelchemistries/semiempirical.md:56
 msgid ""
@@ -122,6 +147,8 @@ msgid ""
 "this makes the results of semiempirical calculations any better, but at "
 "least it is possible in ORCA."
 msgstr ""
+"如果需要，也可以将半经验方法与 MP2 结合使用（仅限能量）。例如使用 `Method AM1` 和 `DoMP2 "
+"true`。这是否能改善半经验计算的结果尚有疑问，但至少在 ORCA 中是可行的。"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:60
 msgid "Custom Parameters"
@@ -132,13 +159,13 @@ msgid ""
 "You can change the built-in semiempirical parameters in a straightforward "
 "fashion via the `%ndoparas` block. To do so, any element-specific parameters"
 " can be defined via an array `P`:"
-msgstr ""
+msgstr "可以通过 `%ndoparas` 块以简单直接的方式修改内置的半经验参数。为此，任何元素特有的参数均可通过数组 `P` 定义："
 
 #: ../../source/contents/modelchemistries/semiempirical.md:70
 msgid ""
 "For example, we can set the resonance integral parameter BS (s-shell beta) "
 "with the number 25 for Carbon (Z = 6) to 20 eV:"
-msgstr ""
+msgstr "例如，我们可以将碳（Z = 6）的共振积分参数 BS（s 壳层 beta，编号 25）设为 20 eV："
 
 #: ../../source/contents/modelchemistries/semiempirical.md:78
 msgid ""
@@ -148,6 +175,8 @@ msgid ""
 "require a negative number here. In ORCA the resonance integrals are defined "
 "in a way that makes the Betas positive."
 msgstr ""
+"可修改参数的完整列表见下文。其中大多数只有专业用户才会感兴趣。最常修改的参数是各 Beta（编号 25 至 "
+"28）。请注意，大多数程序要求此处为负值。而在 ORCA 中，共振积分的定义方式使得 Beta 为正值。"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:83
 msgid "List of parameters that can be set in the `%ndoparas` block."
@@ -421,7 +450,7 @@ msgstr "`24`"
 #: ../../source/contents/modelchemistries/semiempirical.md:196
 #, python-brace-format
 msgid "{cspan}`2` *Resonance Integral Parameters (in eV):*"
-msgstr ""
+msgstr "{cspan}`2` *共振积分参数（单位：eV）：*"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:198
 msgid "`BS`"
@@ -433,7 +462,7 @@ msgstr "`25`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:200
 msgid "s-shell beta"
-msgstr ""
+msgstr "s 壳层 beta"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:202
 msgid "`BP`"
@@ -445,7 +474,7 @@ msgstr "`26`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:204
 msgid "p-shell beta"
-msgstr ""
+msgstr "p 壳层 beta"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:206
 msgid "`BD`"
@@ -457,7 +486,7 @@ msgstr "`27`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:208
 msgid "d-shell beta"
-msgstr ""
+msgstr "d 壳层 beta"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:210
 msgid "`BF`"
@@ -469,12 +498,12 @@ msgstr "`28`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:212
 msgid "f-shell beta"
-msgstr ""
+msgstr "f 壳层 beta"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:214
 #, python-brace-format
 msgid "{cspan}`2` *Number of Electrons in the Ground State:*"
-msgstr ""
+msgstr "{cspan}`2` *基态电子数：*"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:216
 msgid "`NEL`"
@@ -539,7 +568,7 @@ msgstr "f 壳层的分数占据数"
 #: ../../source/contents/modelchemistries/semiempirical.md:236
 #, python-brace-format
 msgid "{cspan}`2` *One-Center Repulsion (gamma) Integrals (in eV):*"
-msgstr ""
+msgstr "{cspan}`2` *单中心排斥（gamma）积分（单位：eV）：*"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:238
 msgid "`GSS`"
@@ -624,7 +653,7 @@ msgstr "`43`"
 #: ../../source/contents/modelchemistries/semiempirical.md:278
 #, python-brace-format
 msgid "{cspan}`2` *Slater-Condon Parameters (in eV):*"
-msgstr ""
+msgstr "{cspan}`2` *Slater-Condon 参数（单位：eV）：*"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:280
 msgid "`F2PP`"
@@ -717,7 +746,7 @@ msgstr "`54`"
 #: ../../source/contents/modelchemistries/semiempirical.md:324
 #, python-brace-format
 msgid "{cspan}`2` *The Nuclear Repulsion Parameters for Dewar-Type Models:*"
-msgstr ""
+msgstr "{cspan}`2` *Dewar 型模型的核排斥参数：*"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:326
 msgid "`NR1`"
@@ -826,7 +855,7 @@ msgstr "`67`"
 #: ../../source/contents/modelchemistries/semiempirical.md:378
 #, python-brace-format
 msgid "{cspan}`2` *Nuclear Attraction/Repulsion Parameter for MNDO/d:*"
-msgstr ""
+msgstr "{cspan}`2` *MNDO/d 的核吸引/排斥参数：*"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:380
 msgid "`RHO`"
@@ -839,7 +868,7 @@ msgstr "`68`"
 #: ../../source/contents/modelchemistries/semiempirical.md:384
 #, python-brace-format
 msgid "{cspan}`2` *Spin-Orbit Coupling Parameters:*"
-msgstr ""
+msgstr "{cspan}`2` *自旋轨道耦合参数：*"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:386
 msgid "`SOCP`"
@@ -881,7 +910,7 @@ msgstr "f 壳层的 SOC"
 msgid ""
 "The \"molecular\" parameters are also set in the `%ndoparas` block using "
 "`IntFA` (\"interaction factors\"):"
-msgstr ""
+msgstr "“分子”参数同样在 `%ndoparas` 块中通过 `IntFA`（“相互作用因子”）设置："
 
 #: ../../source/contents/modelchemistries/semiempirical.md:423
 #: ../../source/contents/modelchemistries/semiempirical.md:1195
@@ -1081,7 +1110,7 @@ msgstr "`CNDO`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:530
 msgid "Activates CNDO, requires `Version` to be set"
-msgstr ""
+msgstr "激活 CNDO，需要设置 `Version`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:533
 msgid "`INDO`"
@@ -1089,7 +1118,7 @@ msgstr "`INDO`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:534
 msgid "Activates INDO, requires `Version` to be set"
-msgstr ""
+msgstr "激活 INDO，需要设置 `Version`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:537
 msgid "`NDDO`"
@@ -1097,7 +1126,7 @@ msgstr "`NDDO`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:538
 msgid "Activates NDDO, requires `Version` to be set"
-msgstr ""
+msgstr "激活 NDDO，需要设置 `Version`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:540
 msgid "`Version`"
@@ -1161,7 +1190,7 @@ msgstr "将 NDDO 的参数集设置为 `PM3`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:601
 msgid "Extended Tight-Binding: GFN0-xTB, GFN1-xTB, GFN2-xTB"
-msgstr ""
+msgstr "扩展紧束缚：GFN0-xTB、GFN1-xTB、GFN2-xTB"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:603
 #, python-brace-format
@@ -1177,6 +1206,11 @@ msgid ""
 "is used by ORCA. The user should copy this file into the directory where the"
 " other ORCA executables are located, and rename it as `otool_xtb`."
 msgstr ""
+"ORCA 与 Grimme 等人开发的 xtb 程序建立了接口，使用户能够借助流行的 GFN0-xTB、GFN1-xTB 和 GFN2-xTB "
+"哈密顿量发起各类计算。{cite}`grimme2017xtb,grimme2019xtb,pracht2019xtb` 在技术层面，用户需要自行提供 "
+"Grimme 研究组发布的可执行文件。xtb 程序包可从 GitHub releases 免费获取，关于 `xtb` "
+"独立程序及其配套工具用法的详细信息见 `xtb` 文档。ORCA 只使用其中的 `bin/xtb` 文件。用户应将该文件复制到其他 ORCA "
+"可执行文件所在的目录，并将其重命名为 `otool_xtb`。"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:606
 msgid ""
@@ -1186,6 +1220,8 @@ msgid ""
 " users should copy `libiomp5md.dll` from the XTB directory to the ORCA "
 "directory."
 msgstr ""
+"请使用 6.7.1 或更高版本的 `xtb`；较旧的版本已不再与 ORCA 完全兼容，或缺少某些功能，例如可能无法调用溶剂化模型。此外，Windows "
+"用户应将 XTB 目录中的 `libiomp5md.dll` 复制到 ORCA 目录。"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:607
 msgid ""
@@ -1201,6 +1237,8 @@ msgid ""
 "The xTB methods can be invoked via the `GFN0-xTB`, `GFN-xTB`, and `GFN2-xTB`"
 " keywords. The GFN-FF generic force-field can be invoked via `GFN-FF`:"
 msgstr ""
+"xTB 方法可通过 `GFN0-xTB`、`GFN-xTB` 和 `GFN2-xTB` 关键字调用。GFN-FF 通用力场可通过 `GFN-FF` "
+"调用："
 
 #: ../../source/contents/modelchemistries/semiempirical.md:633
 msgid ""
@@ -1212,18 +1250,21 @@ msgid ""
 "not provide all features available for the other xTB methods, such as "
 "solvation."
 msgstr ""
+"g-xTB 目前处于实验阶段，只能使用其专用二进制文件运行，该文件可从 Grimme 研究组的 [GitHub "
+"仓库](https://github.com/grimme-lab/g-xtb) 获取。因此，要么必须用相应的二进制文件替换 "
+"`otool_xtb`，要么必须相应地设置 `XTBEXE` 环境变量。请注意，此实验版本并未提供其他 xTB 方法所具备的所有功能，例如溶剂化。"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:636
 msgid "The following methods can be used in conjunction with xTB:"
-msgstr ""
+msgstr "以下方法可与 xTB 结合使用："
 
 #: ../../source/contents/modelchemistries/semiempirical.md:638
 msgid "Single-point energy"
-msgstr ""
+msgstr "单点能量"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:639
 msgid "Energy and gradient"
-msgstr ""
+msgstr "能量与梯度"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:640
 msgid ""
@@ -1232,19 +1273,19 @@ msgstr "优化，可使用各种约束、弛豫势能面扫描等"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:641
 msgid "Nudged-elastic band calculations"
-msgstr ""
+msgstr "轻推弹性带计算"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:642
 msgid "Numerical frequency calculations"
-msgstr ""
+msgstr "数值振动频率计算"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:643
 msgid "Intrinsic reaction coordinate"
-msgstr ""
+msgstr "内禀反应坐标"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:644
 msgid "Molecular dynamics calculations"
-msgstr ""
+msgstr "分子动力学计算"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:645
 msgid "QM/MM calculations"
@@ -1258,6 +1299,9 @@ msgid ""
 "From our experience, we only recommend GFN0-xTB when both GFN1-xTB and "
 "GFN2-xTB exhibit qualitative failures for the system of interest."
 msgstr ""
+"GFN0-xTB 是一种非自洽紧束缚方法，因此，尽管它比 GFN1-xTB 和 GFN2-xTB 快几倍，但其精度通常低于 GFN1-xTB 和 "
+"GFN2-xTB（有时甚至低于 GFN-FF）。根据我们的经验，仅当 GFN1-xTB 和 GFN2-xTB 对所研究体系表现出定性失效时，才推荐使用 "
+"GFN0-xTB。"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:649
 #, python-brace-format
@@ -1268,6 +1312,9 @@ msgid ""
 " level of theory. For more details, please consult section "
 "{ref}`sec:structurereactivity.neb`."
 msgstr ""
+"请注意，GFN0-xTB、GFN1-xTB 和 GFN2-xTB 也可用于生成初始路径，或在 xTB 水平上计算初始 TS "
+"结构，二者均可作为随后在更高理论水平上进行 NEB 计算的输入。更多细节请参阅 {ref}`sec:structurereactivity.neb` "
+"一节。"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:653
 msgid "Solvation in xTB"
@@ -1282,19 +1329,19 @@ msgstr "在 xTB 计算中可以选用三种隐式溶剂化模型："
 msgid ""
 "the analytical linearized Poisson-Boltzmann (ALPB) {cite}`grimme2021alpb` "
 "solvation model"
-msgstr ""
+msgstr "解析线性化 Poisson-Boltzmann（ALPB）{cite}`grimme2021alpb` 溶剂化模型"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:658
 #, python-brace-format
 msgid "the domain decomposition COSMO (ddCOSMO) {cite}`ddcosmo2013`"
-msgstr ""
+msgstr "区域分解 COSMO（ddCOSMO）{cite}`ddcosmo2013`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:659
 #, python-brace-format
 msgid ""
 "the extended conductor-like polarizable continuum model (CPCM-X) "
 "{cite}`cpcmx2023`"
-msgstr ""
+msgstr "扩展的导体型可极化连续介质模型（CPCM-X）{cite}`cpcmx2023`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:661
 msgid "These models can be requested via the simple keyword input:"
@@ -1315,7 +1362,7 @@ msgstr ""
 msgid ""
 "They can further be invoked via the `%xtb` block, here exemplarily shown for"
 " ALPB:"
-msgstr ""
+msgstr "它们还可以通过 `%xtb` 块调用，此处以 ALPB 为例："
 
 #: ../../source/contents/modelchemistries/semiempirical.md:689
 msgid ""
@@ -1325,7 +1372,7 @@ msgstr "可与 `xtb` 配合使用的各种隐式溶剂化方法的可用溶剂�
 
 #: ../../source/contents/modelchemistries/semiempirical.md:693
 msgid "Solvent"
-msgstr ""
+msgstr "溶剂"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:694
 msgid "ALPB"
@@ -1333,11 +1380,11 @@ msgstr "ALPB"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:695
 msgid "ddCOSMO"
-msgstr ""
+msgstr "ddCOSMO"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:696
 msgid "CPCM-X"
-msgstr ""
+msgstr "CPCM-X"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:698
 msgid "`1,2,4-trimethylbenzene`"
@@ -1882,7 +1929,7 @@ msgstr "`xylene`"
 msgid ""
 "If jobs are run over several nodes, the number of cores used by the XTB tool"
 " might be lower than requested via the `PAL` keyword."
-msgstr ""
+msgstr "如果作业跨多个节点运行，XTB 工具实际使用的核心数可能会低于通过 `PAL` 关键字请求的数量。"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1200
 msgid "Simple input keywords for the extended tight-binding methods."
@@ -1951,7 +1998,7 @@ msgstr "`g-xTB`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1235
 msgid "Activates g-xTB. Experimental feature, requires explicit g-xTB binary."
-msgstr ""
+msgstr "激活 g-xTB。实验性功能，需要显式的 g-xTB 二进制文件。"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1237
 #: ../../source/contents/modelchemistries/semiempirical.md:1469
@@ -1961,7 +2008,7 @@ msgstr "`ALPB(<solvent>)`"
 #: ../../source/contents/modelchemistries/semiempirical.md:1238
 #: ../../source/contents/modelchemistries/semiempirical.md:1470
 msgid "Activates ALPB solvation for a `<solvent>`, e.g. `ALPB(Water)`"
-msgstr ""
+msgstr "为某个 `<solvent>` 激活 ALPB 溶剂化，例如 `ALPB(Water)`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1240
 msgid "`DDCOSMO(<solvent>)`"
@@ -1969,7 +2016,7 @@ msgstr "`DDCOSMO(<solvent>)`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1241
 msgid "Activates DDCOSMO solvation for a `<solvent>`, e.g. `DDCOSMO(Water)`"
-msgstr ""
+msgstr "为某个 `<solvent>` 激活 DDCOSMO 溶剂化，例如 `DDCOSMO(Water)`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1243
 msgid "`CPCMX(<solvent>)`"
@@ -1977,7 +2024,7 @@ msgstr "`CPCMX(<solvent>)`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1244
 msgid "Activates CPCMX solvation for a `<solvent>`, e.g. `CPCMX(Water)`"
-msgstr ""
+msgstr "为某个 `<solvent>` 激活 CPCMX 溶剂化，例如 `CPCMX(Water)`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1251
 #, python-format
@@ -1995,7 +2042,7 @@ msgstr "`\"<string>\"`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1261
 msgid "Parse a string to the `otool_xtb` call"
-msgstr ""
+msgstr "将字符串传递给 `otool_xtb` 调用进行解析"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1263
 msgid "`XTBInputString2`"
@@ -2003,7 +2050,7 @@ msgstr "`XTBInputString2`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1265
 msgid "Parse a second string to the `otool_xtb` call"
-msgstr ""
+msgstr "将第二个字符串传递给 `otool_xtb` 调用进行解析"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1267
 msgid "`NProcs`"
@@ -2018,7 +2065,7 @@ msgstr "`<integer>`"
 msgid ""
 "Control the number of processors for the `otool_xtb` run; default is ORCA's "
 "`PAL` setting"
-msgstr ""
+msgstr "控制 `otool_xtb` 运行所使用的处理器数；默认为 ORCA 的 `PAL` 设置"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1271
 msgid "`MaxCore`"
@@ -2027,7 +2074,7 @@ msgstr "`MaxCore`"
 #: ../../source/contents/modelchemistries/semiempirical.md:1273
 msgid ""
 "Memory in MB reserved for the `xtb` run; default is ORCA's `maxcore` setting"
-msgstr ""
+msgstr "为 `xtb` 运行预留的内存（MB）；默认为 ORCA 的 `maxcore` 设置"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1275
 msgid "`Accuracy`"
@@ -2043,7 +2090,7 @@ msgstr "`<real>`"
 msgid ""
 "Accuracy setting for `--acc` in `otool_xtb`; default is ORCA's accuracy × "
 "1.e6"
-msgstr ""
+msgstr "`otool_xtb` 中 `--acc` 的精度设置；默认为 ORCA 精度 × 1.e6"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1279
 msgid "`DoALPB`"
@@ -2062,7 +2109,7 @@ msgstr "`true`/`false`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1281
 msgid "Activate ALPB solvation in the `xtb` run"
-msgstr ""
+msgstr "在 `xtb` 运行中激活 ALPB 溶剂化"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1283
 msgid "`ALPBSolvent`"
@@ -2076,7 +2123,7 @@ msgstr "`\"<solvent>\"`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1285
 msgid "Control the `<solvent>` used for ALPB"
-msgstr ""
+msgstr "控制 ALPB 所使用的 `<solvent>`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1287
 msgid "`DoDDCOSMO`"
@@ -2084,7 +2131,7 @@ msgstr "`DoDDCOSMO`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1289
 msgid "Activate DDCOSMO solvation in the `xtb` run"
-msgstr ""
+msgstr "在 `xtb` 运行中激活 DDCOSMO 溶剂化"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1291
 msgid "`DDCOSMOSolvent`"
@@ -2092,7 +2139,7 @@ msgstr "`DDCOSMOSolvent`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1293
 msgid "Control the `<solvent>` used for DDCOSMO"
-msgstr ""
+msgstr "控制 DDCOSMO 所使用的 `<solvent>`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1295
 msgid "`Epsilon`"
@@ -2100,7 +2147,7 @@ msgstr "`Epsilon`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1297
 msgid "Control the dielectric constant, only for ddCOSMO"
-msgstr ""
+msgstr "控制介电常数，仅适用于 ddCOSMO"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1299
 msgid "`DoCPCMX`"
@@ -2108,7 +2155,7 @@ msgstr "`DoCPCMX`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1301
 msgid "Activate CPCMX solvation in the `xtb` run"
-msgstr ""
+msgstr "在 `xtb` 运行中激活 CPCMX 溶剂化"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1303
 msgid "`CPCMXSolvent`"
@@ -2116,7 +2163,7 @@ msgstr "`CPCMXSolvent`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1305
 msgid "Control the `<solvent>` used in CPCMX"
-msgstr ""
+msgstr "控制 CPCMX 所使用的 `<solvent>`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1307
 msgid "`ETemp`"
@@ -2124,7 +2171,7 @@ msgstr "`ETemp`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1309
 msgid "Control the electronic temperature `--etemp` in `otool_xtb`"
-msgstr ""
+msgstr "控制 `otool_xtb` 中的电子温度 `--etemp`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1316
 msgid "Native GFN-xTB and GFN2-xTB"
@@ -2142,6 +2189,8 @@ msgid ""
 "the {ref}`SCF <sec:essentials.scf>` and {ref}`plotting "
 "<sec:utilities.plots>` infrastructure."
 msgstr ""
+"ORCA 自带 GFN-xTB 与 GFN2-xTB 的原生实现。与 `xtb` 程序接口不同，原生 xTB 实现可以使用 {ref}`SCF "
+"<sec:essentials.scf>` 和 {ref}`plotting <sec:utilities.plots>` 基础设施。"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1324
 msgid ""
@@ -2160,7 +2209,7 @@ msgstr ""
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1339
 msgid "Custom Parameterization"
-msgstr ""
+msgstr "自定义参数化"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1341
 msgid ""
@@ -2172,6 +2221,10 @@ msgid ""
 "writing of semiempirical parameters can be turned on and off via the "
 "`%method` block:"
 msgstr ""
+"原生实现支持通过读取名为 `basename.xtb.json` 的 JSON 参数文件来使用自定义半经验参数。该文件与 dxtb 程序中的 JSON "
+"文件格式相同（[dxtb "
+"文档](https://dxtb.readthedocs.io/en/latest/)），并且可以通过写出内部参数来生成。半经验参数的读取与写出可通过 "
+"`%method` 块开启或关闭："
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1353
 msgid ""
@@ -2181,6 +2234,8 @@ msgid ""
 "generates the parameter file from default parameters set `WriteXTBParamDry "
 "true`."
 msgstr ""
+"默认情况下，参数文件将按照计算的文件基名命名（`basename.xtb.json`），但可以通过 `%method` 块中的 "
+"`XTBParamFile` 选项指定其他名称。如需一次仅根据默认参数生成参数文件的试运行，请设置 `WriteXTBParamDry true`。"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1356
 msgid ""
@@ -2190,7 +2245,7 @@ msgstr "请注意，原生 xTB 实现不允许更改基组。"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1362
 msgid "Spin-Polarized Native xTB"
-msgstr ""
+msgstr "自旋极化的原生 xTB"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1364
 #, python-brace-format
@@ -2224,10 +2279,12 @@ msgid ""
 "underlying UHF/UKS-type wavefunctions require two Fock matrix "
 "diagonalizations instead of one - approximately doubling the cost."
 msgstr ""
+"请注意，自旋极化项只会影响高自旋态。与 RHF/RKS 型计算相比，计算成本会有所增加，因为其底层采用的 UHF/UKS 型波函数需要两次而非一次 "
+"Fock 矩阵对角化——成本大约增加一倍。"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1379
 msgid "SCF with Native xTB"
-msgstr ""
+msgstr "原生 xTB 的 SCF"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1381
 msgid ""
@@ -2240,13 +2297,16 @@ msgid ""
 " default SCF is more robust and may succeed in converging problematic cases "
 "where the `xtb` SCF fails."
 msgstr ""
+"原生 xTB 方法默认采用模仿 `xtb` 程序 SCF 流程的特殊 SCF 设置，并会覆盖其他所有 ORCA SCF 设置。这些特殊设置利用了 xTB"
+" 特有的性质，其中最突出的是 Fock 矩阵可以仅由原子电荷和多极矩构建。由于这些捷径，对 xTB 方法而言，特殊 SCF 设置通常比 ORCA 默认 "
+"SCF 更快。不过，默认 SCF 更为稳健，在 `xtb` SCF 失败的棘手情形中也可能成功收敛。"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1383
 #, python-format
 msgid ""
 "To use the standard ORCA SCF infrastructure instead, set `UseXTBMixer` to "
 "`false` in the `%scf` block:"
-msgstr ""
+msgstr "若要改用标准的 ORCA SCF 基础设施，请在 `%scf` 块中将 `UseXTBMixer` 设为 `false`："
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1391
 msgid ""
@@ -2267,7 +2327,7 @@ msgstr "请注意，xTB 方法中的所有 SCF 迭代均为直接方式。"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1398
 msgid "FOD with Native xTB"
-msgstr ""
+msgstr "原生 xTB 的 FOD"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1400
 #, python-format
@@ -2282,10 +2342,15 @@ msgid ""
 "electronic temperature can be controlled - just as for other methods - via "
 "the `SmearTemp` keyword:"
 msgstr ""
+"为了更好地处理静态相关，xTB 方法默认使用[有限温度 "
+"SCF](sec:essentials.scf.leanscf.specialfeatures.finitetemp)，电子温度为 300 "
+"K。相应的[分数占据数加权密度（FOD）](sec:spectroscopyproperties.fod)默认不打印输出，因为 300 K "
+"的温度过低，不足以将其用作诊断工具。可通过在 `%scf` 输入块中将 `XTBFOD` 设为 `true` 来启用 FOD "
+"打印输出。电子温度与其他方法一样，可通过 `SmearTemp` 关键字控制："
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1410
 msgid "Solvation in Native xTB"
-msgstr ""
+msgstr "原生 xTB 中的溶剂化"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1412
 #, python-brace-format
@@ -2401,7 +2466,7 @@ msgstr "`WriteXTBParam`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1487
 msgid "Write semiempirical parameters to an xtb.json file"
-msgstr ""
+msgstr "将半经验参数写入 xtb.json 文件"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1489
 msgid "`WriteXTBParamDry`"
@@ -2409,7 +2474,7 @@ msgstr "`WriteXTBParamDry`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1491
 msgid "Write semiempirical parameters to an xtb.json file and abort"
-msgstr ""
+msgstr "将半经验参数写入 xtb.json 文件并中止"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1493
 msgid "`ReadXTBParam`"
@@ -2417,7 +2482,7 @@ msgstr "`ReadXTBParam`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1495
 msgid "Read semiempirical parameters from an xtb.json file"
-msgstr ""
+msgstr "从 xtb.json 文件读取半经验参数"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1497
 msgid "`XTBParamFile`"
@@ -2429,7 +2494,7 @@ msgstr "`\"filename.xtb.json\"`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1499
 msgid "Specify the xtb.json filename as `\"filename.xtb.json\"`"
-msgstr ""
+msgstr "将 xtb.json 文件名指定为 `\"filename.xtb.json\"`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1506
 #, python-format
@@ -2451,4 +2516,4 @@ msgstr "`UseXTBMixer`"
 
 #: ../../source/contents/modelchemistries/semiempirical.md:1520
 msgid "Use special SCF settings similar to those in `xtb`"
-msgstr ""
+msgstr "使用与 `xtb` 中类似的特殊 SCF 设置"

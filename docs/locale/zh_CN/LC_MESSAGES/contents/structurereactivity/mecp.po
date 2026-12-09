@@ -40,7 +40,7 @@ msgstr ""
 
 #: ../../source/contents/structurereactivity/mecp.md:8
 msgid "For the minimization two different gradients are constructed."
-msgstr ""
+msgstr "为了进行极小化，需要构造两个不同的梯度。"
 
 #: ../../source/contents/structurereactivity/mecp.md:10
 msgid "The first gradient chosen for the minimization is"
@@ -108,18 +108,18 @@ msgstr "交叉超线定义为 PES1 中与 $x_1$ 正交的 $3N-7$ 维子空间。
 
 #: ../../source/contents/structurereactivity/mecp.md:44
 msgid "For MECP optimizations the following options exist."
-msgstr ""
+msgstr "MECP 优化可用的选项如下。"
 
 #: ../../source/contents/structurereactivity/mecp.md:70
 msgid "Effective Hessian And Normal Modes"
-msgstr ""
+msgstr "有效 Hessian 矩阵与简正振动模式"
 
 #: ../../source/contents/structurereactivity/mecp.md:72
 msgid ""
 "Our calculation of normal modes and force constants for movements along the "
 "crossing hyperline differ from the one proposed by Harvey et al. A standard "
 "frequency analysis cannot be performed, but a similar procedure is applied."
-msgstr ""
+msgstr "我们对沿交叉超线运动的简正振动模式和力常数的计算方式与 Harvey 等人提出的方法有所不同。无法进行标准的频率分析，但采用了类似的流程。"
 
 #: ../../source/contents/structurereactivity/mecp.md:74
 msgid ""
@@ -138,11 +138,11 @@ msgstr ""
 
 #: ../../source/contents/structurereactivity/mecp.md:84
 msgid "Symbols used in the effective Hessian expression."
-msgstr ""
+msgstr "有效 Hessian 表达式中使用的符号。"
 
 #: ../../source/contents/structurereactivity/mecp.md:88
 msgid "Symbol"
-msgstr ""
+msgstr "符号"
 
 #: ../../source/contents/structurereactivity/mecp.md:89
 msgid "Meaning"
@@ -156,7 +156,7 @@ msgstr "$\\mathbf{E}_{A}$"
 #: ../../source/contents/structurereactivity/mecp.md:92
 #, python-brace-format
 msgid "Energy $E_{1}$ on PES1 or $E_{2}$ on PES2"
-msgstr ""
+msgstr "PES1 上的能量 $E_{1}$ 或 PES2 上的能量 $E_{2}$"
 
 #: ../../source/contents/structurereactivity/mecp.md:94
 msgid "$H_{\\mathrm{eff},A}$"
@@ -164,7 +164,7 @@ msgstr "$H_{\\mathrm{eff},A}$"
 
 #: ../../source/contents/structurereactivity/mecp.md:95
 msgid "Effective Hessian for PES1 or PES2"
-msgstr ""
+msgstr "PES1 或 PES2 的有效 Hessian"
 
 #: ../../source/contents/structurereactivity/mecp.md:97
 msgid "$\\Delta q$"
@@ -172,7 +172,7 @@ msgstr "$\\Delta q$"
 
 #: ../../source/contents/structurereactivity/mecp.md:98
 msgid "Displacement along the crossing hyperline"
-msgstr ""
+msgstr "沿交叉超线的位移"
 
 #: ../../source/contents/structurereactivity/mecp.md:102
 msgid ""
@@ -193,24 +193,26 @@ msgid ""
 "the conditions of a stationary point, is excluded) are projected out from "
 "the Hessian matrix."
 msgstr ""
+"有效 Hessian 的计算流程如下。对两个势能面分别计算二阶导数矩阵。然后从 Hessian 矩阵中投影掉 6 个转动和平动，以及梯度差向量 "
+"$x_1$ 的方向（这确保排除与交叉超线正交的运动——对于这些运动我们并不满足驻点条件）。"
 
 #: ../../source/contents/structurereactivity/mecp.md:107
 msgid "Examples"
-msgstr ""
+msgstr "示例"
 
 #: ../../source/contents/structurereactivity/mecp.md:109
 #, python-brace-format
 msgid ""
 "As an example we show the MECP optimization of the quartet and sextet state "
 "of [FeO]$^{+}$."
-msgstr ""
+msgstr "作为例子，我们展示 [FeO]$^{+}$ 的四重态与六重态的 MECP 优化。"
 
 #: ../../source/contents/structurereactivity/mecp.md:125
 msgid ""
 "You can often use a minimum or TS structure of one of the two spin states as"
 " initial guess for your MECP optimization. If this doesn't work, you might "
 "try a scan to get a better initial guess."
-msgstr ""
+msgstr "通常可以用两个自旋态之一的极小值结构或 TS 结构作为 MECP 优化的初猜。如果这样行不通，可以尝试用扫描来获得更好的初猜。"
 
 #: ../../source/contents/structurereactivity/mecp.md:128
 #, python-brace-format
@@ -222,6 +224,10 @@ msgid ""
 "{numref}`fig:structurereactivity.mecp.examples.feoscan` for comparison. Here"
 " we see that the crossing occurs at a Fe-O distance of around 2 Å."
 msgstr ""
+"MECP 优化的结果在下面的输出中给出。两个势能面交叉处的距离为 1.994 Å。在这个简单的例子中只有一个自由度，我们也可以通过参数扫描来确定 "
+"MECP。扫描结果见 "
+"{numref}`fig:structurereactivity.mecp.examples.feoscan`，以供比较。可以看到交叉发生在约 2 Å "
+"的 Fe-O 距离处。"
 
 #: ../../source/contents/structurereactivity/mecp.md:130
 msgid ""
@@ -256,7 +262,7 @@ msgstr "关键字"
 
 #: ../../source/contents/structurereactivity/mecp.md:190
 msgid "Simple input keywords for MECP optimization."
-msgstr ""
+msgstr "MECP 优化的简单输入关键字。"
 
 #: ../../source/contents/structurereactivity/mecp.md:194
 #: ../../source/contents/structurereactivity/mecp.md:212
@@ -276,7 +282,7 @@ msgstr "`SurfCrossOpt`"
 #: ../../source/contents/structurereactivity/mecp.md:198
 #: ../../source/contents/structurereactivity/mecp.md:218
 msgid "Switches on the MECP optimization"
-msgstr ""
+msgstr "开启 MECP 优化"
 
 #: ../../source/contents/structurereactivity/mecp.md:200
 #: ../../source/contents/structurereactivity/mecp.md:220
@@ -286,11 +292,11 @@ msgstr "`SurfCrossNumFreq`"
 #: ../../source/contents/structurereactivity/mecp.md:201
 #: ../../source/contents/structurereactivity/mecp.md:222
 msgid "Switches on the MECP effective Hessian calculation"
-msgstr ""
+msgstr "开启 MECP 有效 Hessian 计算"
 
 #: ../../source/contents/structurereactivity/mecp.md:208
 msgid "`%mecp` block input keywords for MECP optimization."
-msgstr ""
+msgstr "MECP 优化的 `%mecp` 块输入关键字。"
 
 #: ../../source/contents/structurereactivity/mecp.md:213
 msgid "Option"
@@ -311,7 +317,7 @@ msgstr "`\"Myfile.gbw\"`"
 
 #: ../../source/contents/structurereactivity/mecp.md:226
 msgid "MO input for PES2"
-msgstr ""
+msgstr "PES2 的 MO 输入"
 
 #: ../../source/contents/structurereactivity/mecp.md:228
 msgid "`Mult`"
@@ -325,7 +331,7 @@ msgstr "`<int>`"
 
 #: ../../source/contents/structurereactivity/mecp.md:230
 msgid "Multiplicity of PES2"
-msgstr ""
+msgstr "PES2 的自旋多重度"
 
 #: ../../source/contents/structurereactivity/mecp.md:232
 msgid "`BrokenSym`"
@@ -337,7 +343,7 @@ msgstr "`<int>,<int>`"
 
 #: ../../source/contents/structurereactivity/mecp.md:234
 msgid "Broken symmetry for PES2"
-msgstr ""
+msgstr "PES2 的破缺对称性"
 
 #: ../../source/contents/structurereactivity/mecp.md:236
 msgid "`CASSCF_Nel`"
@@ -345,7 +351,7 @@ msgstr "`CASSCF_Nel`"
 
 #: ../../source/contents/structurereactivity/mecp.md:238
 msgid "Number of active space electrons"
-msgstr ""
+msgstr "活性空间电子数"
 
 #: ../../source/contents/structurereactivity/mecp.md:240
 msgid "`CASSCF_Norb`"
@@ -353,7 +359,7 @@ msgstr "`CASSCF_Norb`"
 
 #: ../../source/contents/structurereactivity/mecp.md:242
 msgid "Number of active orbitals"
-msgstr ""
+msgstr "活性轨道数"
 
 #: ../../source/contents/structurereactivity/mecp.md:244
 msgid "`CASSCF_Mult`"
@@ -367,7 +373,7 @@ msgstr "`<int>,<int>,...`"
 
 #: ../../source/contents/structurereactivity/mecp.md:246
 msgid "Multiplicities of the CASSCF states"
-msgstr ""
+msgstr "CASSCF 态的自旋多重度"
 
 #: ../../source/contents/structurereactivity/mecp.md:248
 msgid "`CASSCF_Nroots`"
@@ -375,7 +381,7 @@ msgstr "`CASSCF_Nroots`"
 
 #: ../../source/contents/structurereactivity/mecp.md:250
 msgid "Number of roots for each multiplicity"
-msgstr ""
+msgstr "每个自旋多重度的根数"
 
 #: ../../source/contents/structurereactivity/mecp.md:252
 msgid "`CASSCF_Bweight`"
@@ -383,7 +389,7 @@ msgstr "`CASSCF_Bweight`"
 
 #: ../../source/contents/structurereactivity/mecp.md:254
 msgid "Relative weights for different multiplicities"
-msgstr ""
+msgstr "不同自旋多重度的相对权重"
 
 #: ../../source/contents/structurereactivity/mecp.md:256
 msgid "`CASSCF_Weights[n]`"
@@ -395,4 +401,4 @@ msgstr "`<real>,<real>,...`"
 
 #: ../../source/contents/structurereactivity/mecp.md:258
 msgid "State weights for multiplicity block `n`"
-msgstr ""
+msgstr "自旋多重度块 `n` 的态权重"

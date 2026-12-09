@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/contents/modelchemistries/rpa.md:4
 msgid "Resolution of the Identity-Random Phase Approximation (RI-RPA)"
-msgstr ""
+msgstr "恒等算符分解-无规相位近似 (RI-RPA)"
 
 #: ../../source/contents/modelchemistries/rpa.md:6
 #, python-brace-format
@@ -42,6 +42,12 @@ msgid ""
 "based on the foundational work of Langreth and Perdew "
 "{cite}`langreth1975excmetal`."
 msgstr ""
+"无规相位近似 (RPA) 是一种在绝热连接波动耗散 (ACFD) 框架内描述电子相关的有效方法 "
+"{cite}`langreth1975excmetal,gunnarsson1976exc,langreth1977wavevector`。它通过电子系统的频率相关密度响应来表达相关能。RPA"
+" 的后自洽场 (post-SCF) 版本通常基于 Kohn-Sham DFT 参考态，其计算需求比标准 DFT "
+"更高，但提供了一种极具吸引力的非经验性电子相关描述。其优势包括对长程色散相互作用和集体电子响应的描述。在量子化学背景下确立 RPA "
+"地位的开创性工作归功于 Furche {cite}`Furche2001rpaexc,Furche2008rpaks`，并基于 Langreth 和 "
+"Perdew 的基础性工作 {cite}`langreth1975excmetal`。"
 
 #: ../../source/contents/modelchemistries/rpa.md:8
 #, python-brace-format
@@ -60,6 +66,12 @@ msgid ""
 " 1kcal/mol chemical accuracy in reaction and transition state energies "
 "{cite}`TrushinJCP2021sigma`."
 msgstr ""
+"恒等算符分解 ([RI](sec:essentials.ri)，或密度拟合，DF) 近似通过近似电子排斥积分，将 RPA 的标度降低至 "
+"$\\mathcal{O}\\left(N^{4}\\right)$。在 ORCA 中，RI-RPA 能量的实现紧随 Görling 及其同事的工作 "
+"{cite}`TrushinJCP2021sigma`，在此衷心感谢他们的贡献和对实现的协助。此外，对 RPA 相关能的 $\\sigma$-泛函修正 "
+"{cite}`TrushinJCP2021sigma` 可以在保持底层 RI-RPA "
+"方法计算标度的同时，显著提高精度。这些修正已在不同的基准测试数据集上展现出良好的化学精度表现，例如在反应和过渡态能量方面达到 1kcal/mol "
+"的化学精度 {cite}`TrushinJCP2021sigma`。"
 
 #: ../../source/contents/modelchemistries/rpa.md:10
 #, python-brace-format
@@ -76,6 +88,12 @@ msgid ""
 "[(CPCM)](sec:essentials.solvationmodels.cpcm.detailed) and the solvation "
 "model based on density [(SMD)](sec:essentials.solvationmodels.smd.detailed)."
 msgstr ""
+"ORCA 为常规 RI-RPA 以及带有 $\\sigma$-泛函修正的 RI-RPA 提供弛豫密度和解析核梯度。常规 RI-RPA 解析梯度的实现遵循"
+" Burow 及其同事的工作 {cite}`burow2014analytical`，而 $\\sigma$-泛函修正方法的梯度则遵循 Neiss "
+"及其同事的方法 {cite}`NeissJCP2023sigmagrad`。此外，RI-RPA 和带有 $\\sigma$-泛函修正的 RI-RPA "
+"能量及一阶分子性质，均可通过使用导体型可极化连续介质模型 "
+"[(CPCM)](sec:essentials.solvationmodels.cpcm.detailed) 和基于密度的溶剂化模型 "
+"[(SMD)](sec:essentials.solvationmodels.smd.detailed) 来描述溶剂效应。"
 
 #: ../../source/contents/modelchemistries/rpa.md:14
 msgid "Theory"
@@ -90,6 +108,8 @@ msgid ""
 "reference. The calculation proceeds by a numerical integration over "
 "frequencies:"
 msgstr ""
+"常规 RI-RPA 相关能 $\\left(E_{RI-RPA}^{C}\\right)$ 是使用一组参考轨道和轨道能量计算的。在实践中，推荐使用 "
+"PBE 轨道和能量，但不限于此参考态。计算过程通过对频率进行数值积分来完成："
 
 #: ../../source/contents/modelchemistries/rpa.md:17
 msgid ""
@@ -114,7 +134,7 @@ msgid ""
 "where $\\sigma_{K}$ are the eigenvalues of the RPA response matrix "
 "$Q(\\omega)$ expressed in an auxiliary fitting basis (an auxiliary basis of "
 "the `/C` type)."
-msgstr ""
+msgstr "其中 $\\sigma_{K}$ 是以辅助拟合基组（`/C` 型辅助基组）表示的 RPA 响应矩阵 $Q(\\omega)$ 的本征值。"
 
 #: ../../source/contents/modelchemistries/rpa.md:27
 msgid ""
@@ -137,7 +157,7 @@ msgstr "X_{aK}^{i, \\eta}\\mathbf{=}\\left( ia\\eta|K \\right)"
 
 #: ../../source/contents/modelchemistries/rpa.md:37
 msgid "and,"
-msgstr ""
+msgstr "以及，"
 
 #: ../../source/contents/modelchemistries/rpa.md:39
 msgid ""
@@ -145,6 +165,9 @@ msgid ""
 "\\epsilon_{i\\eta}\\right)}{\\left( \\epsilon_{a\\eta} - \\epsilon_{i\\eta} "
 "\\right)^{2} + \\omega^{2}}"
 msgstr ""
+"\\lambda_{ia\\eta} = \\frac{\\left(\\epsilon_{a\\eta} - "
+"\\epsilon_{i\\eta}\\right)}{\\left( \\epsilon_{a\\eta} - \\epsilon_{i\\eta} "
+"\\right)^{2} + \\omega^{2}}"
 
 #: ../../source/contents/modelchemistries/rpa.md:43
 #, python-brace-format
@@ -153,6 +176,8 @@ msgid ""
 " from the SCF calculation, $(ia \\eta| K)$ is an orthonormalized three-index"
 " electron repulsion integral in the MO basis for $\\eta$ spin."
 msgstr ""
+"此处 $\\epsilon_{i},\\epsilon_{a}$ 是来自 SCF 计算的占据轨道和虚轨道能量，$(ia \\eta| K)$ 是在 "
+"$\\eta$ 自旋的 MO 基组下正交归一化的三中心电子排斥积分。"
 
 #: ../../source/contents/modelchemistries/rpa.md:45
 #, python-brace-format
@@ -161,6 +186,8 @@ msgid ""
 "reported {cite}`TrushinJCP2021sigma, fauser2021chemical, erhard2022scaled` "
 "optimized functional $H^{\\sigma_f}$:"
 msgstr ""
+"能量的 $\\sigma$-泛函修正通过使用已报道的 {cite}`TrushinJCP2021sigma, fauser2021chemical, "
+"erhard2022scaled` 优化泛函 $H^{\\sigma_f}$ 添加："
 
 #: ../../source/contents/modelchemistries/rpa.md:47
 msgid ""
@@ -169,17 +196,21 @@ msgid ""
 "\\right) -  H^{\\sigma_f}\\left[\\sigma_K\\left( \\omega_{g} "
 "\\right)\\right]"
 msgstr ""
+"E_{RI-RPA+\\sigma}^{C} \\approx "
+"\\frac{1}{2\\pi}\\sum_{g}^{}{w_{g}\\sum_{K}^{}h_{K}}\\left( \\omega_{g} "
+"\\right) -  H^{\\sigma_f}\\left[\\sigma_K\\left( \\omega_{g} "
+"\\right)\\right]"
 
 #: ../../source/contents/modelchemistries/rpa.md:52
 msgid "The numerical integration is carried out using two schemes:"
-msgstr ""
+msgstr "数值积分通过两种方案进行："
 
 #: ../../source/contents/modelchemistries/rpa.md:54
 #, python-brace-format
 msgid ""
 "**A**. Gauss-Legendre quadrature using the weights and frequencies given by "
 "{cite}`TrushinJCP2021sigma`:"
-msgstr ""
+msgstr "**A**. 使用 {cite}`TrushinJCP2021sigma` 给出的权重和频率进行 Gauss-Legendre 求积："
 
 #: ../../source/contents/modelchemistries/rpa.md:56
 msgid "w_{g} = w_{g0}\\frac{5}{\\left( 1 - \\omega_{g0} \\right)^{2}}"
@@ -198,7 +229,7 @@ msgstr ""
 msgid ""
 "where $w_{g0}$ and $\\omega_{g0}$ are the Gauss-Legendre weights and roots "
 "mapped on the interval -1 to 1, and,"
-msgstr ""
+msgstr "其中 $w_{g0}$ 和 $\\omega_{g0}$ 是映射到 -1 至 1 区间上的 Gauss-Legendre 权重和节点，以及，"
 
 #: ../../source/contents/modelchemistries/rpa.md:66
 #, python-brace-format
@@ -208,6 +239,9 @@ msgid ""
 "integrand (Eq. {eq}`eqn:modelchemistries.rpa.lambda`) requiring only 10-20 "
 "grid points to get energy convergence."
 msgstr ""
+"**B**. Minimax 网格 {cite}`kaltak2014low,azizi2023minimax`，这是一种专门针对 RI-RPA "
+"相关能这类被积函数（公式 {eq}`eqn:modelchemistries.rpa.lambda`）优化的网格，仅需 10-20 "
+"个网格点即可达到能量收敛。"
 
 #: ../../source/contents/modelchemistries/rpa.md:68
 msgid ""
@@ -217,6 +251,8 @@ msgid ""
 "calculations, a default of 50 Gauss-Legendre grid points are set since "
 "Minimax grids are not optimized for it."
 msgstr ""
+"Gauss-Legendre 网格需要更多的点数才能达到收敛。默认情况下，常规 RI-RPA 计算采用更高效的 15 点 Minimax 网格。对于 "
+"RI-RPA+$\\sigma$ 计算，默认设置为 50 个 Gauss-Legendre 网格点，因为 Minimax 网格未针对该方法进行优化。"
 
 #: ../../source/contents/modelchemistries/rpa.md:71
 msgid "Basic Usage"
@@ -224,18 +260,18 @@ msgstr "基本用法"
 
 #: ../../source/contents/modelchemistries/rpa.md:73
 msgid "Regular RI-RPA"
-msgstr ""
+msgstr "常规 RI-RPA"
 
 #: ../../source/contents/modelchemistries/rpa.md:75
 msgid ""
 "The inclusion of RI-RPA correlation in ORCA calculation can be either "
 "invoked via the `!RPAC` simple input keyword (with a preceding reference DFT"
 " or HF calculation)"
-msgstr ""
+msgstr "在 ORCA 计算中包含 RI-RPA 相关能，可以通过 `!RPAC` 简单输入关键字（需先进行参考 DFT 或 HF 计算）调用"
 
 #: ../../source/contents/modelchemistries/rpa.md:87
 msgid "or, via the `%method` block"
-msgstr ""
+msgstr "或者通过 `%method` 输入块调用："
 
 #: ../../source/contents/modelchemistries/rpa.md:96
 #, python-brace-format
@@ -244,16 +280,18 @@ msgid ""
 "Resolution of the identity/density fitting approach, an auxillary basis `/C`"
 " is imperative in the ORCA input for an RI-RPA calculation."
 msgstr ""
+"由于 $\\mathcal{O}(N^4)$ 标度的 RI-RPA 是通过采用恒等算符分解/密度拟合方法实现的，因此在 ORCA 输入文件中，RI-"
+"RPA 计算必须包含 `/C` 辅助基组。"
 
 #: ../../source/contents/modelchemistries/rpa.md:99
 msgid "RI-RPA with $\\sigma$-functional Correction"
-msgstr ""
+msgstr "带有 $\\sigma$-泛函修正的 RI-RPA"
 
 #: ../../source/contents/modelchemistries/rpa.md:101
 msgid ""
 "To add $\\sigma$-functional correction, `RPA_Sigma` has to be invoked in the"
 " `%method` block:"
-msgstr ""
+msgstr "要添加 $\\sigma$-泛函修正，必须在 `%method` 块中调用 `RPA_Sigma`："
 
 #: ../../source/contents/modelchemistries/rpa.md:110
 #, python-brace-format
@@ -264,17 +302,21 @@ msgid ""
 "for PBE, PBE0, TPSS and B3LYP respectively. Use of non-default datasets can "
 "be specified in the method section with `Sigma_DataSet` keyword:"
 msgstr ""
+"针对 Kohn-Sham DFT 参考态选择的默认优化 $\\sigma$-泛函参数数据集 {cite}`fauser2021chemical, "
+"erhard2022scaled` 分别为：PBE 使用 `\"PBE_S1\"`，PBE0 使用 `\"PBE0_S1\"`，TPSS 使用 "
+"`\"TPSS_W1\"`，B3LYP 使用 `\"B3LYP_W1\"`。使用非默认数据集可在方法部分通过 `Sigma_DataSet` "
+"关键字指定："
 
 #: ../../source/contents/modelchemistries/rpa.md:122
 msgid "Analytical Gradient and Solvent Models"
-msgstr ""
+msgstr "解析梯度和溶剂模型"
 
 #: ../../source/contents/modelchemistries/rpa.md:124
 msgid ""
 "The analytical nuclear gradient can be calculated by the `!EnGrad` keyword "
 "as used in a typical ORCA calculation. Solvent effects through `CPCM` can be"
 " added using the keyword:"
-msgstr ""
+msgstr "解析核梯度可以通过典型 ORCA 计算中使用的 `!EnGrad` 关键字进行计算。通过 `CPCM` 的溶剂效应可以使用以下关键字添加："
 
 #: ../../source/contents/modelchemistries/rpa.md:134
 #, python-brace-format
@@ -284,6 +326,8 @@ msgid ""
 "(for `RPA_Sigma`) of the response matrix which is of the dimension of RI "
 "basis (`NAuxC`). This can become expensive for large molecules."
 msgstr ""
+"该方法需要一个标度为 $\\mathcal{O}\\left(N^4\\right)$ 的积分变换，并对维度为 RI 基组大小 (`NAuxC`) "
+"的响应矩阵进行约 50 次对角化（对于 `RPA_Sigma`）。对于大型分子，这可能会变得非常昂贵。"
 
 #: ../../source/contents/modelchemistries/rpa.md:135
 msgid ""
@@ -291,6 +335,8 @@ msgid ""
 "points upto a maximum `RPACNPoints` of 30, beyond that the Gauss-Legendre "
 "quadrature takes over."
 msgstr ""
+"对于常规 RI-RPA，默认采用 15 个积分点的 Minimax 网格，最高可达 `RPACNPoints` 为 30，超过此值则采用 Gauss-"
+"Legendre 求积。"
 
 #: ../../source/contents/modelchemistries/rpa.md:139
 msgid "Keywords"
@@ -298,7 +344,7 @@ msgstr "关键字"
 
 #: ../../source/contents/modelchemistries/rpa.md:144
 msgid "Simple input keywords for the RI-RPA method."
-msgstr ""
+msgstr "RI-RPA 方法的简单输入关键字。"
 
 #: ../../source/contents/modelchemistries/rpa.md:148
 #: ../../source/contents/modelchemistries/rpa.md:162
@@ -316,11 +362,11 @@ msgstr "`RPAC`"
 
 #: ../../source/contents/modelchemistries/rpa.md:152
 msgid "Activate the random phase approximation correlation energy"
-msgstr ""
+msgstr "激活无规相位近似相关能"
 
 #: ../../source/contents/modelchemistries/rpa.md:158
 msgid "`%method` block input keywords for the RI-RPA method."
-msgstr ""
+msgstr "RI-RPA 方法的 `%method` 块输入关键字。"
 
 #: ../../source/contents/modelchemistries/rpa.md:163
 msgid "Option"
@@ -336,7 +382,7 @@ msgstr "`true`/`RPA_Default`"
 
 #: ../../source/contents/modelchemistries/rpa.md:168
 msgid "Activate regular RI-RPA correlation"
-msgstr ""
+msgstr "激活常规 RI-RPA 相关能"
 
 #: ../../source/contents/modelchemistries/rpa.md:171
 msgid "`RPA_Sigma`"
@@ -344,7 +390,7 @@ msgstr "`RPA_Sigma`"
 
 #: ../../source/contents/modelchemistries/rpa.md:172
 msgid "Activate RI-RPA correlation with $\\sigma$-functional correction"
-msgstr ""
+msgstr "激活带有 $\\sigma$-泛函修正的 RI-RPA 相关能"
 
 #: ../../source/contents/modelchemistries/rpa.md:174
 msgid "`RPACNPoints`"
@@ -360,6 +406,8 @@ msgid ""
 "(default = `15` (Minimax) for regular RI-RPA, `50` (Gauss-Legendre) for RI-"
 "RPA+$\\sigma$.)"
 msgstr ""
+"RI-RPA 频率求积的数值积分点数（默认值 = 常规 RI-RPA 为 `15` (Minimax)，RI-RPA+$\\sigma$ 为 `50` "
+"(Gauss-Legendre)）。"
 
 #: ../../source/contents/modelchemistries/rpa.md:178
 msgid "`Density`"
@@ -373,7 +421,7 @@ msgstr "`0`/`1`/`2`"
 msgid ""
 "Density to be produced (default = `0` for energy calculations (SCF density),"
 " `1` for SCF + Unrelaxed and `2` for total RI-RPA densities)"
-msgstr ""
+msgstr "要生成的密度（默认值 = `0` 为能量计算（SCF 密度），`1` 为 SCF + 非弛豫密度，`2` 为总 RI-RPA 密度）"
 
 #: ../../source/contents/modelchemistries/rpa.md:182
 msgid "`Sigma_DataSet`"
@@ -387,7 +435,7 @@ msgstr "`\"PBE_S1\"` `\"PBE_S2\"` `\"PBE_W1\"` `\"PBE_P1\"`"
 msgid ""
 "Choice of $\\sigma$-functional parameter datasets (S1, S2, W1 and P1) for "
 "PBE (default = `\"PBE_S1\"`)."
-msgstr ""
+msgstr "PBE 的 $\\sigma$-泛函参数数据集选择（S1, S2, W1 和 P1）（默认值 = `\"PBE_S1\"`）。"
 
 #: ../../source/contents/modelchemistries/rpa.md:190
 msgid "`\"PBE0_S1\"` `\"PBE0_S2\"` `\"PBE0_W1\"` `\"PBE0_W2\"` `\"PBE0_W3\"`"
@@ -395,7 +443,7 @@ msgstr "`\"PBE0_S1\"` `\"PBE0_S2\"` `\"PBE0_W1\"` `\"PBE0_W2\"` `\"PBE0_W3\"`"
 
 #: ../../source/contents/modelchemistries/rpa.md:195
 msgid "(S1, S2, W1, W2 and W3) for PBE0 (default = `\"PBE0_S1\"`)."
-msgstr ""
+msgstr "(S1, S2, W1, W2 和 W3) 用于 PBE0（默认值 = `\"PBE0_S1\"`）。"
 
 #: ../../source/contents/modelchemistries/rpa.md:198
 msgid "`\"TPSS_W1\"`"
@@ -403,7 +451,7 @@ msgstr "`\"TPSS_W1\"`"
 
 #: ../../source/contents/modelchemistries/rpa.md:199
 msgid "(W1) for TPSS."
-msgstr ""
+msgstr "(W1) 用于 TPSS。"
 
 #: ../../source/contents/modelchemistries/rpa.md:202
 msgid "`\"B3LYP_W1\"`"
@@ -411,4 +459,4 @@ msgstr "`\"B3LYP_W1\"`"
 
 #: ../../source/contents/modelchemistries/rpa.md:203
 msgid "(W1) for B3LYP."
-msgstr ""
+msgstr "(W1) 用于 B3LYP。"

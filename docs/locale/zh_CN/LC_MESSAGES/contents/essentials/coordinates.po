@@ -33,7 +33,7 @@ msgstr "坐标既可以直接在输入文件中指定，也可以从外部文件
 
 #: ../../source/contents/essentials/coordinates.md:9
 msgid "Reading Coordinates from the Input File"
-msgstr ""
+msgstr "从输入文件读取坐标"
 
 #: ../../source/contents/essentials/coordinates.md:11
 msgid ""
@@ -138,7 +138,7 @@ msgstr ""
 
 #: ../../source/contents/essentials/coordinates.md:115
 msgid "Reading Coordinates from External Files"
-msgstr ""
+msgstr "从外部文件读取坐标"
 
 #: ../../source/contents/essentials/coordinates.md:117
 #, python-brace-format
@@ -183,7 +183,7 @@ msgstr "这样，优化作业和单点作业就可以非常方便地组合在一
 msgid ""
 "Essential information from CT files (`.mol` and `.sdf`) can also be read by "
 "ORCA in the same way, by specifying `ctfile`. For example:"
-msgstr ""
+msgstr "CT 文件（`.mol` 和 `.sdf`）中的必要信息也可以通过指定 `ctfile` 以相同方式被 ORCA 读取。例如："
 
 #: ../../source/contents/essentials/coordinates.md:154
 msgid ""
@@ -191,6 +191,7 @@ msgid ""
 "the Atom Block, with the charges used solely for printing purposes, while "
 "connectivity is obtained from the Bond Block."
 msgstr ""
+"在这种情况下，仅从原子块（Atom Block）中读取坐标、原子类型和电荷，其中电荷仅用于打印目的，而连接性则从键块（Bond Block）中获取。"
 
 #: ../../source/contents/essentials/coordinates.md:157
 msgid ""
@@ -203,11 +204,11 @@ msgstr ""
 
 #: ../../source/contents/essentials/coordinates.md:160
 msgid "System coordinates can also be read from a `.pdb` file:"
-msgstr ""
+msgstr "系统坐标也可以从 `.pdb` 文件中读取："
 
 #: ../../source/contents/essentials/coordinates.md:166
 msgid "Ensure that your PDB file has a continuous ordering of atoms IDs."
-msgstr ""
+msgstr "确保您的 PDB 文件具有连续的原子 ID 排序。"
 
 #: ../../source/contents/essentials/coordinates.md:169
 msgid ""
@@ -216,10 +217,12 @@ msgid ""
 " PDB file for those atoms, the keyword `pdbformat` can be used in the `geom`"
 " section to force the reading (and the writing) with that format."
 msgstr ""
+"支持 100,000 及以上原子的不同格式（十六进制、hybrid36 和 wrap-around）。虽然 ORCA 会自动检测 PDB "
+"文件中用于这些原子的格式，但可以在 `geom` 部分使用关键字 `pdbformat` 来强制以该格式进行读取（和写入）。"
 
 #: ../../source/contents/essentials/coordinates.md:180
 msgid "Special Definitions"
-msgstr ""
+msgstr "特殊定义"
 
 #: ../../source/contents/essentials/coordinates.md:182
 msgid ""
@@ -368,6 +371,8 @@ msgid ""
 "of these parameters.  Finally, ORCA has some special features that may help "
 "to reduce the computational effort for surface scans:"
 msgstr ""
+"虽然不是强制性的，但一个好的做法是*首先*定义静态参数或扫描参数，然后再定义作为这些参数函数的参数。最后，ORCA "
+"具有一些特殊功能，可能有助于减少表面扫描的计算工作量："
 
 #: ../../source/contents/essentials/coordinates.md:297
 #, python-brace-format
@@ -391,7 +396,7 @@ msgstr ""
 
 #: ../../source/contents/essentials/coordinates.md:302
 msgid "Mixing Internal and Cartesian Coordinates"
-msgstr ""
+msgstr "混合使用内坐标与笛卡尔坐标"
 
 #: ../../source/contents/essentials/coordinates.md:304
 #, python-brace-format

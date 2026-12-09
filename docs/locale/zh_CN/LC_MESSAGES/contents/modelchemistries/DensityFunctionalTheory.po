@@ -39,6 +39,10 @@ msgid ""
 "strongly varies and careful study of benchmark studies is generally "
 "recommended."
 msgstr ""
+"凭借良好的成本–精度比，Kohn-Sham "
+"密度泛函理论（DFT）已成为量子化学的主力方法。在过去几十年中，人们开发了种类繁多的密度泛函，它们在构造方式和设计理念上各不相同。由 Perdew "
+"{cite}`perdew2001jacobsladder` 提出的“雅各布天梯”（Jacob's "
+"Ladder）图像（{numref}`fig:modelchemistries.dft.jacobsladder`）按照基本物理要素将密度泛函划分为不同的梯级。梯级越高，相应泛函的计算成本越高，但从概念上也预期获得更高的精度。然而，密度泛函的精度差异很大，通常建议仔细研读基准测试研究。"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:17
 msgid "Jacob's ladder picture of density functionals."
@@ -54,6 +58,9 @@ msgid ""
 "features a useful toolkit of [resolution-of-identity "
 "(RI)](../essentials/ri.md) methods to speed-up DFT calculations."
 msgstr ""
+"ORCA 通过原生实现或 {ref}`sec:modelchemistries.dft.libxc` "
+"提供了每一梯级的多种密度泛函。这些泛函可与多种[基组](../essentials/basisset.md)和[相对论方法](../essentials/relativistic.md)结合使用。此外，ORCA"
+" 还提供了一套实用的[恒等算符分解（RI）](../essentials/ri.md)方法工具箱，可用于加速 DFT 计算。"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:24
 msgid ""
@@ -91,6 +98,8 @@ msgid ""
 "grids](../essentials/numericalintegration.md)! To achieve higher accuracy, "
 "specifically the [basis set](../essentials/basisset.md) should be adjusted!"
 msgstr ""
+"如果只定义了泛函，则会使用多种默认设置，包括较小的 def2-SVP 基组、适当的 [RI](../essentials/ri.md) "
+"处理以及默认的[数值积分网格](../essentials/numericalintegration.md)！若要获得更高的精度，尤其应当调整[基组](../essentials/basisset.md)！"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:41
 msgid ""
@@ -116,6 +125,8 @@ msgid ""
 "the `%method` block is used instead, these approximations should be "
 "specified explicitly via `!RI` or `!RIJCOSX`."
 msgstr ""
+"[RI](sec:essentials.ri)/[RIJCOSX](sec:essentials.ri.rijcosx) 只有在简单输入中选择了 DFT"
+" 泛函时才会默认激活！如果改用 `%method` 块，则应通过 `!RI` 或 `!RIJCOSX` 显式指定这些近似。"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:62
 msgid "Local Functionals"
@@ -175,7 +186,7 @@ msgstr "说明"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:87
 msgid "HFS"
-msgstr ""
+msgstr "HFS"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:88
 msgid "`HFS`"
@@ -183,11 +194,11 @@ msgstr "`HFS`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:89
 msgid "Hartree--Fock--Slater exchange only functional"
-msgstr ""
+msgstr "仅 Hartree--Fock--Slater 交换泛函"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:90
 msgid "LDA or LSD"
-msgstr ""
+msgstr "LDA 或 LSD"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:91
 msgid "`LDA`, `LSD`"
@@ -195,12 +206,12 @@ msgstr "`LDA`, `LSD`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:92
 msgid "Local density approximation (defaults to VWN5)"
-msgstr ""
+msgstr "局域密度近似（默认为 VWN5）"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:93
 #, python-brace-format
 msgid "VWN-V {cite}`vosko1980can`"
-msgstr ""
+msgstr "VWN-V {cite}`vosko1980can`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:94
 msgid "`VWN`, `VWN5`"
@@ -208,12 +219,12 @@ msgstr "`VWN`, `VWN5`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:95
 msgid "Vosko-Wilk-Nusair local density approx. parameter set \"V\""
-msgstr ""
+msgstr "Vosko-Wilk-Nusair 局域密度近似参数集“V”"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:96
 #, python-brace-format
 msgid "VWN-III {cite}`vosko1980can`"
-msgstr ""
+msgstr "VWN-III {cite}`vosko1980can`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:97
 msgid "`VWN3`"
@@ -221,12 +232,12 @@ msgstr "`VWN3`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:98
 msgid "Vosko-Wilk-Nusair local density approx. parameter set \"III\""
-msgstr ""
+msgstr "Vosko-Wilk-Nusair 局域密度近似参数集“III”"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:99
 #, python-brace-format
 msgid "PW-LDA {cite}`perdew1992physb`"
-msgstr ""
+msgstr "PW-LDA {cite}`perdew1992physb`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:100
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2085
@@ -235,12 +246,12 @@ msgstr "`PWLDA`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:101
 msgid "Perdew-Wang parameterization of LDA"
-msgstr ""
+msgstr "LDA 的 Perdew-Wang 参数化"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:102
 #, python-brace-format
 msgid "PZ81 {cite}`perdew1992physb`"
-msgstr ""
+msgstr "PZ81 {cite}`perdew1992physb`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:103
 msgid "`PZ81`"
@@ -250,7 +261,7 @@ msgstr "`PZ81`"
 msgid ""
 "Perdew-Zunger '81 LDA correlation functional with (Hartree--Fock--)Slater "
 "exchange"
-msgstr ""
+msgstr "Perdew-Zunger '81 LDA 相关泛函，配合（Hartree--Fock--）Slater 交换"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:114
 msgid "Gradient Corrected Functionals: (meta-)GGAs"
@@ -296,12 +307,12 @@ msgstr "关键字"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:139
 msgid "**GGAs**"
-msgstr ""
+msgstr "**GGA 泛函**"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:142
 #, python-brace-format
 msgid "BP86 {cite}`becke1988phys, perdew1986phys`"
-msgstr ""
+msgstr "BP86 {cite}`becke1988phys, perdew1986phys`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:143
 msgid "`BP86`"
@@ -309,12 +320,12 @@ msgstr "`BP86`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:144
 msgid "Becke '88 exchange and Perdew '86 correlation"
-msgstr ""
+msgstr "Becke '88 交换与 Perdew '86 相关"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:145
 #, python-brace-format
 msgid "BLYP {cite}`BLYP`"
-msgstr ""
+msgstr "BLYP {cite}`BLYP`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:146
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2185
@@ -323,12 +334,12 @@ msgstr "`BLYP`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:147
 msgid "Becke '88 exchange and Lee-Yang-Parr correlation"
-msgstr ""
+msgstr "Becke '88 交换与 Lee-Yang-Parr 相关"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:148
 #, python-brace-format
 msgid "OLYP {cite}`handy2001molphys`"
-msgstr ""
+msgstr "OLYP {cite}`handy2001molphys`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:149
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2209
@@ -337,12 +348,12 @@ msgstr "`OLYP`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:150
 msgid "Handy's \"optimal\" exchange and Lee-Yang-Parr correlation"
-msgstr ""
+msgstr "Handy 的“最优”交换与 Lee-Yang-Parr 相关"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:151
 #, python-brace-format
 msgid "GLYP {cite}`gill1996mol`"
-msgstr ""
+msgstr "GLYP {cite}`gill1996mol`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:152
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2197
@@ -351,12 +362,12 @@ msgstr "`GLYP`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:153
 msgid "Gill's '96 exchange and Lee-Yang-Parr correlation"
-msgstr ""
+msgstr "Gill '96 交换与 Lee-Yang-Parr 相关"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:154
 #, python-brace-format
 msgid "XLYP {cite}`goddard2004pnas`"
-msgstr ""
+msgstr "XLYP {cite}`goddard2004pnas`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:155
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2182
@@ -365,12 +376,12 @@ msgstr "`XLYP`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:156
 msgid "The Xu and Goddard exchange and Lee-Yang-Parr correlation"
-msgstr ""
+msgstr "Xu 和 Goddard 交换与 Lee-Yang-Parr 相关"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:157
 #, python-brace-format
 msgid "PW91 {cite}`perdew1991pw91`"
-msgstr ""
+msgstr "PW91 {cite}`perdew1991pw91`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:158
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2221
@@ -379,12 +390,12 @@ msgstr "`PW91`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:159
 msgid "Perdew-Wang '91 GGA functional"
-msgstr ""
+msgstr "Perdew-Wang '91 GGA 泛函"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:160
 #, python-brace-format
 msgid "mPWPW {cite}`barone1997jcp`"
-msgstr ""
+msgstr "mPWPW {cite}`barone1997jcp`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:161
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2203
@@ -393,12 +404,12 @@ msgstr "`MPWPW`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:162
 msgid "Modified PW exchange and PW correlation"
-msgstr ""
+msgstr "修正的 PW 交换与 PW 相关"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:163
 #, python-brace-format
 msgid "mPWLYP {cite}`barone1997jcp`"
-msgstr ""
+msgstr "mPWLYP {cite}`barone1997jcp`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:164
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2200
@@ -407,12 +418,12 @@ msgstr "`MPWLYP`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:165
 msgid "Modified PW exchange and LYP correlation"
-msgstr ""
+msgstr "修正的 PW 交换与 LYP 相关"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:166
 #, python-brace-format
 msgid "PBE {cite}`perdew1996phys`"
-msgstr ""
+msgstr "PBE {cite}`perdew1996phys`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:167
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2212
@@ -421,12 +432,12 @@ msgstr "`PBE`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:168
 msgid "Perdew-Burke-Erzerhoff GGA functional"
-msgstr ""
+msgstr "Perdew-Burke-Erzerhoff GGA 泛函"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:169
 #, python-brace-format
 msgid "RPBE {cite}`hammer1999phys`"
-msgstr ""
+msgstr "RPBE {cite}`hammer1999phys`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:170
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2269
@@ -435,12 +446,12 @@ msgstr "`RPBE`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:171
 msgid "\"Modified\" PBE"
-msgstr ""
+msgstr "“修正的”PBE"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:172
 #, python-brace-format
 msgid "revPBE {cite}`zhang1998phys`"
-msgstr ""
+msgstr "revPBE {cite}`zhang1998phys`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:173
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2278
@@ -449,12 +460,12 @@ msgstr "`REVPBE`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:174
 msgid "\"Revised\" PBE"
-msgstr ""
+msgstr "“修订的”PBE"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:175
 #, python-brace-format
 msgid "RPW86PBE {cite}`rPW86PBE`"
-msgstr ""
+msgstr "RPW86PBE {cite}`rPW86PBE`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:176
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2215
@@ -463,12 +474,12 @@ msgstr "`RPW86PBE`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:177
 msgid "PBE correlation with refitted Perdew '86 exchange"
-msgstr ""
+msgstr "PBE 相关与重新拟合的 Perdew '86 交换"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:178
 #, python-brace-format
 msgid "PWP {cite}`perdew1991pw91`"
-msgstr ""
+msgstr "PWP {cite}`perdew1991pw91`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:179
 msgid "`PWP`"
@@ -476,18 +487,18 @@ msgstr "`PWP`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:180
 msgid "Perdew-Wang '91 exchange and Perdew '86 correlation"
-msgstr ""
+msgstr "Perdew-Wang '91 交换与 Perdew '86 相关"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:181
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:220
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:834
 msgid "**composite**"
-msgstr ""
+msgstr "**复合方法**"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:184
 #, python-brace-format
 msgid "B97-3c {cite}`grimme2018b973c`"
-msgstr ""
+msgstr "B97-3c {cite}`grimme2018b973c`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:185
 msgid "`B97-3C`"
@@ -496,16 +507,16 @@ msgstr "`B97-3C`"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:186
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:225
 msgid "Composite DFT method by Grimme et al."
-msgstr ""
+msgstr "Grimme 等人的复合 DFT 方法"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:187
 msgid "**meta-GGAs**"
-msgstr ""
+msgstr "**meta-GGA 泛函**"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:190
 #, python-brace-format
 msgid "B97M-V {cite}`headgordon2015B97MV`"
-msgstr ""
+msgstr "B97M-V {cite}`headgordon2015B97MV`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:191
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2285
@@ -514,12 +525,12 @@ msgstr "`B97M-V`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:192
 msgid "Head-Gordon's DF B97M-V with VV10 non-local correlation"
-msgstr ""
+msgstr "Head-Gordon 的 B97M-V 泛函，配合 VV10 非局域相关"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:193
 #, python-brace-format
 msgid "B97M-D3(BJ) {cite}`goerigk2018`"
-msgstr ""
+msgstr "B97M-D3(BJ) {cite}`goerigk2018`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:194
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2288
@@ -528,12 +539,12 @@ msgstr "`B97M-D3BJ`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:195
 msgid "Modified version of B97M-V with D3BJ correction by Najibi and Goerigk"
-msgstr ""
+msgstr "Najibi 和 Goerigk 对 B97M-V 的修正版本，配合 D3BJ 校正"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:196
 #, python-brace-format
 msgid "B97M-D4 {cite}`najibi2020`"
-msgstr ""
+msgstr "B97M-D4 {cite}`najibi2020`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:197
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2291
@@ -543,12 +554,12 @@ msgstr "`B97M-D4`"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:198
 msgid ""
 "Modified version of B97M-V with DFT-D4 correction by Najibi and Goerigk"
-msgstr ""
+msgstr "Najibi 和 Goerigk 对 B97M-V 的修正版本，配合 DFT-D4 校正"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:199
 #, python-brace-format
 msgid "SCAN {cite}`perdew2015scan`"
-msgstr ""
+msgstr "SCAN {cite}`perdew2015scan`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:200
 msgid "`SCANFUNC`"
@@ -556,12 +567,12 @@ msgstr "`SCANFUNC`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:201
 msgid "Perdew's SCAN functional"
-msgstr ""
+msgstr "Perdew 的 SCAN 泛函"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:202
 #, python-brace-format
 msgid "rSCAN {cite}`bartok2019rscan`"
-msgstr ""
+msgstr "rSCAN {cite}`bartok2019rscan`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:203
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2339
@@ -570,12 +581,12 @@ msgstr "`RSCAN`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:204
 msgid "Regularized SCAN functional"
-msgstr ""
+msgstr "正则化 SCAN 泛函"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:205
 #, python-brace-format
 msgid "r²SCAN {cite}`furness2020r2scan`"
-msgstr ""
+msgstr "r²SCAN {cite}`furness2020r2scan`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:206
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2336
@@ -584,12 +595,12 @@ msgstr "`R2SCAN`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:207
 msgid "Regularized and restored SCAN functional by Furness, Sun et al."
-msgstr ""
+msgstr "Furness、Sun 等人正则化并恢复的 SCAN 泛函"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:208
 #, python-brace-format
 msgid "Skala {cite}`luise2026Skala`"
-msgstr ""
+msgstr "Skala {cite}`luise2026Skala`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:209
 msgid "`SKALA`"
@@ -597,12 +608,12 @@ msgstr "`SKALA`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:210
 msgid "The Skala deep-learning meta-GGA functional"
-msgstr ""
+msgstr "Skala 深度学习 meta-GGA 泛函"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:211
 #, python-brace-format
 msgid "M06-L {cite}`m06l`"
-msgstr ""
+msgstr "M06-L {cite}`m06l`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:212
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2315
@@ -611,12 +622,12 @@ msgstr "`M06L`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:213
 msgid "The Minnesota M06-L meta-GGA functional"
-msgstr ""
+msgstr "Minnesota M06-L meta-GGA 泛函"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:214
 #, python-brace-format
 msgid "TPSS {cite}`TPSS2003`"
-msgstr ""
+msgstr "TPSS {cite}`TPSS2003`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:215
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2360
@@ -625,12 +636,12 @@ msgstr "`TPSS`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:216
 msgid "The TPSS meta-GGA functional"
-msgstr ""
+msgstr "TPSS meta-GGA 泛函"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:217
 #, python-brace-format
 msgid "revTPSS {cite}`revtpss, revtpsserratum`"
-msgstr ""
+msgstr "revTPSS {cite}`revtpss, revtpsserratum`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:218
 msgid "`REVTPSS`"
@@ -638,12 +649,12 @@ msgstr "`REVTPSS`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:219
 msgid "Revised TPSS meta-GGA functional"
-msgstr ""
+msgstr "修正的 TPSS meta-GGA 泛函"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:223
 #, python-brace-format
 msgid "r²SCAN-3c {cite}`grimme2020r2scan3c`"
-msgstr ""
+msgstr "r²SCAN-3c {cite}`grimme2020r2scan3c`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:224
 msgid "`R2SCAN-3C`"
@@ -662,6 +673,9 @@ msgid ""
 "respectively. For example BP86 (`!BP86`) is constructed from Becke's ‘88 "
 "exchange via `X_BECKE` and Perdew's ‘86 correlation functional via `C_P86`."
 msgstr ""
+"基本交换相关泛函也可以通过 `%method` 块由其组分构造，所用的关键字为 `Exchange`、`Correlation` 和 "
+"`LDAOpt`。它们分别控制泛函的交换部分、相关部分以及相关泛函的局域部分。例如 BP86（`!BP86`）由 Becke ‘88 交换（通过 "
+"`X_BECKE`）和 Perdew ‘86 相关泛函（通过 `C_P86`）构成。"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:251
 #, python-brace-format
@@ -685,6 +699,12 @@ msgid ""
 "functional. The old ORCA default can be restore by changing the LDA part of "
 "`P86` in the input (`LDAOpt C_PWLDA`)."
 msgstr ""
+"在 ORCA 7.0 之前，`C_P86` 对 GGA 相关泛函的局域部分（`LDAOpt C_PWLDA`）采用了 Perdew 和 Wang 的 "
+"LDA 重参数化{cite}`perdew1992physb` `PWLDA`。自 ORCA 7.0 起，`PZ81` "
+"局域相关泛函{cite}`perdew1981pz81` 可用，并被 `P86` 默认使用，这与 Perdew "
+"的原始文章一致{cite}`perdew1986phys`。这也影响了所有其他使用 `P86` "
+"相关泛函的泛函，例如杂化泛函和双杂化泛函。可以通过在输入文件中更改 `P86` 的 LDA 部分（`LDAOpt C_PWLDA`）来恢复旧的 ORCA"
+" 默认设置。"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:260
 #, python-brace-format
@@ -827,7 +847,7 @@ msgstr "选项"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:350
 #, python-brace-format
 msgid "{cspan}`2`  *--- Exchange Functionals ---*"
-msgstr ""
+msgstr "{cspan}`2`  *--- 交换泛函 ---*"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:352
 msgid "`Exchange`"
@@ -839,7 +859,7 @@ msgstr "`X_NOX`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:354
 msgid "No exchange"
-msgstr ""
+msgstr "无交换"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:357
 msgid "`X_SLATER`"
@@ -847,7 +867,7 @@ msgstr "`X_SLATER`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:358
 msgid "Slater's local exchange"
-msgstr ""
+msgstr "Slater 局域交换"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:361
 msgid "`X_BECKE`"
@@ -855,7 +875,7 @@ msgstr "`X_BECKE`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:362
 msgid "Becke's '88 exchange"
-msgstr ""
+msgstr "Becke ‘88 交换"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:365
 msgid "`X_B88`"
@@ -863,7 +883,7 @@ msgstr "`X_B88`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:366
 msgid "Alias for `X_BECKE`"
-msgstr ""
+msgstr "`X_BECKE` 的别名"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:369
 msgid "`X_PW91`"
@@ -871,7 +891,7 @@ msgstr "`X_PW91`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:370
 msgid "Perdew-Wang (PW) '91 gradient exchange"
-msgstr ""
+msgstr "Perdew-Wang (PW) ‘91 梯度交换"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:373
 msgid "`X_PW`"
@@ -879,7 +899,7 @@ msgstr "`X_PW`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:374
 msgid "Alias for `X_PW91`"
-msgstr ""
+msgstr "`X_PW91` 的别名"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:377
 msgid "`X_PBE`"
@@ -887,7 +907,7 @@ msgstr "`X_PBE`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:378
 msgid "Perdew-Burke-Ernzerhof (PBE) exchange"
-msgstr ""
+msgstr "Perdew-Burke-Ernzerhof (PBE) 交换"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:381
 msgid "`X_RPBE`"
@@ -895,7 +915,7 @@ msgstr "`X_RPBE`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:382
 msgid "Revised PBE exchange"
-msgstr ""
+msgstr "修正的 PBE 交换"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:385
 msgid "`X_G96`"
@@ -903,7 +923,7 @@ msgstr "`X_G96`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:386
 msgid "Gill '96 gradient exchange"
-msgstr ""
+msgstr "Gill ‘96 梯度交换"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:389
 msgid "`X_LB94`"
@@ -911,7 +931,7 @@ msgstr "`X_LB94`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:390
 msgid "van Leeuwen-Baerends LB94 exchange potential"
-msgstr ""
+msgstr "van Leeuwen-Baerends LB94 交换势"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:393
 msgid "`X_OPTX`"
@@ -919,7 +939,7 @@ msgstr "`X_OPTX`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:394
 msgid "Handy-Cohen optimized exchange"
-msgstr ""
+msgstr "Handy-Cohen 优化交换"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:397
 msgid "`X_OPTX3`"
@@ -927,7 +947,7 @@ msgstr "`X_OPTX3`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:398
 msgid "OPTX3 exchange"
-msgstr ""
+msgstr "OPTX3 交换"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:401
 msgid "`X_X`"
@@ -935,7 +955,7 @@ msgstr "`X_X`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:402
 msgid "Xu-Goddard exchange"
-msgstr ""
+msgstr "Xu-Goddard 交换"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:405
 msgid "`X_M06L`"
@@ -943,7 +963,7 @@ msgstr "`X_M06L`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:406
 msgid "Exchange component of the M06-L meta-GGA"
-msgstr ""
+msgstr "M06-L meta-GGA 的交换组分"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:409
 msgid "`X_M06`"
@@ -951,7 +971,7 @@ msgstr "`X_M06`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:410
 msgid "Exchange component of the M06 hybrid meta-GGA"
-msgstr ""
+msgstr "M06 杂化 meta-GGA 的交换组分"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:413
 msgid "`X_M062X`"
@@ -959,7 +979,7 @@ msgstr "`X_M062X`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:414
 msgid "Exchange component of the M06-2X hybrid meta-GGA"
-msgstr ""
+msgstr "M06-2X 杂化 meta-GGA 的交换组分"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:417
 msgid "`X_TPSS`"
@@ -967,7 +987,7 @@ msgstr "`X_TPSS`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:418
 msgid "TPSS meta-GGA exchange"
-msgstr ""
+msgstr "TPSS meta-GGA 交换"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:421
 msgid "`X_REVTPSS`"
@@ -975,7 +995,7 @@ msgstr "`X_REVTPSS`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:422
 msgid "Revised TPSS meta-GGA exchange"
-msgstr ""
+msgstr "修正的 TPSS meta-GGA 交换"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:425
 msgid "`X_MPW`"
@@ -983,7 +1003,7 @@ msgstr "`X_MPW`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:426
 msgid "Adamo-Barone modification of PW exchange"
-msgstr ""
+msgstr "PW 交换的 Adamo-Barone 修改版"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:429
 msgid "`X_RPW86`"
@@ -991,7 +1011,7 @@ msgstr "`X_RPW86`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:430
 msgid "Revised PW86 exchange"
-msgstr ""
+msgstr "修正的 PW86 交换"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:433
 msgid "`X_PW86`"
@@ -999,7 +1019,7 @@ msgstr "`X_PW86`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:434
 msgid "Perdew-Wang '86 exchange"
-msgstr ""
+msgstr "Perdew-Wang ‘86 交换"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:437
 msgid "`X_PW6`"
@@ -1007,7 +1027,7 @@ msgstr "`X_PW6`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:438
 msgid "PW6 exchange"
-msgstr ""
+msgstr "PW6 交换"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:441
 msgid "`X_B97BECKE`"
@@ -1015,7 +1035,7 @@ msgstr "`X_B97BECKE`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:442
 msgid "Becke's original exchange for the B97 hybrid"
-msgstr ""
+msgstr "B97 杂化泛函的 Becke 原始交换"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:445
 msgid "`X_B97D`"
@@ -1023,7 +1043,7 @@ msgstr "`X_B97D`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:446
 msgid "Grimme's modified exchange for the B97-D GGA"
-msgstr ""
+msgstr "B97-D GGA 的 Grimme 修改版交换"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:449
 msgid "`X_WB97`"
@@ -1031,7 +1051,7 @@ msgstr "`X_WB97`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:450
 msgid "Exchange component of the $\\omega$B97 functional"
-msgstr ""
+msgstr "$\\omega$B97 泛函的交换组分"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:453
 msgid "`X_WB97X`"
@@ -1039,7 +1059,7 @@ msgstr "`X_WB97X`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:454
 msgid "Exchange component of the $\\omega$B97X functional"
-msgstr ""
+msgstr "$\\omega$B97X 泛函的交换组分"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:457
 msgid "`X_WB97XD3`"
@@ -1047,7 +1067,7 @@ msgstr "`X_WB97XD3`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:458
 msgid "Exchange component of the $\\omega$B97X-D3 functional"
-msgstr ""
+msgstr "$\\omega$B97X-D3 泛函的交换组分"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:461
 msgid "`X_WB97X2TQZ`"
@@ -1055,7 +1075,7 @@ msgstr "`X_WB97X2TQZ`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:462
 msgid "Exchange component of the $\\omega$B97X-2(TQZ) functional"
-msgstr ""
+msgstr "$\\omega$B97X-2(TQZ) 泛函的交换组分"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:465
 msgid "`X_B973C`"
@@ -1063,7 +1083,7 @@ msgstr "`X_B973C`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:466
 msgid "Exchange component of the B97-3c method"
-msgstr ""
+msgstr "B97-3c 方法的交换组分"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:469
 msgid "`X_SCAN`"
@@ -1071,7 +1091,7 @@ msgstr "`X_SCAN`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:470
 msgid "Exchange component of the SCAN meta-GGA"
-msgstr ""
+msgstr "SCAN meta-GGA 的交换组分"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:473
 msgid "`X_RSCAN`"
@@ -1079,7 +1099,7 @@ msgstr "`X_RSCAN`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:474
 msgid "Exchange component of the rSCAN meta-GGA"
-msgstr ""
+msgstr "rSCAN meta-GGA 的交换组分"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:477
 msgid "`X_R2SCAN`"
@@ -1087,7 +1107,7 @@ msgstr "`X_R2SCAN`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:478
 msgid "Exchange component of the r²SCAN meta-GGA"
-msgstr ""
+msgstr "r²SCAN meta-GGA 的交换组分"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:481
 msgid "`X_WR2SCAN`"
@@ -1095,7 +1115,7 @@ msgstr "`X_WR2SCAN`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:482
 msgid "Range-separated r²SCAN exchange"
-msgstr ""
+msgstr "长程校正 r²SCAN 交换"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:485
 msgid "`X_WB88`"
@@ -1103,7 +1123,7 @@ msgstr "`X_WB88`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:486
 msgid "Short-range Becke '88 exchange for range-separated functionals"
-msgstr ""
+msgstr "用于长程校正泛函的短程 Becke ‘88 交换"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:489
 msgid "`X_LRCPBE`"
@@ -1111,7 +1131,7 @@ msgstr "`X_LRCPBE`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:490
 msgid "Long-range corrected PBE exchange"
-msgstr ""
+msgstr "长程校正 PBE 交换"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:493
 msgid "`X_SRLDA`"
@@ -1119,7 +1139,7 @@ msgstr "`X_SRLDA`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:494
 msgid "Short-range LDA exchange"
-msgstr ""
+msgstr "短程 LDA 交换"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:497
 msgid "`X_SRPBE`"
@@ -1127,7 +1147,7 @@ msgstr "`X_SRPBE`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:498
 msgid "Short-range PBE exchange"
-msgstr ""
+msgstr "短程 PBE 交换"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:501
 msgid "`X_CTLDA`"
@@ -1135,7 +1155,7 @@ msgstr "`X_CTLDA`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:502
 msgid "CT-LDA exchange"
-msgstr ""
+msgstr "CT-LDA 交换"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:505
 msgid "`X_CTPBE`"
@@ -1143,12 +1163,12 @@ msgstr "`X_CTPBE`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:506
 msgid "CT-PBE exchange"
-msgstr ""
+msgstr "CT-PBE 交换"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:508
 #, python-brace-format
 msgid "{cspan}`2`  *--- Correlation Functionals ---*"
-msgstr ""
+msgstr "{cspan}`2`  *--- 相关泛函 ---*"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:510
 msgid "`Correlation`"
@@ -1160,7 +1180,7 @@ msgstr "`C_NOC`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:512
 msgid "Sets the local part of any correlation functional to no correlation"
-msgstr ""
+msgstr "将任何相关泛函的局域部分设为无相关"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:515
 msgid "`C_PWLDA`"
@@ -1168,7 +1188,7 @@ msgstr "`C_PWLDA`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:516
 msgid "Sets the local part of any correlation functional to PWLDA"
-msgstr ""
+msgstr "将任何相关泛函的局域部分设为 PWLDA"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:519
 msgid "`C_VWN5`"
@@ -1176,7 +1196,7 @@ msgstr "`C_VWN5`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:520
 msgid "Sets the local part of any correlation functional to VWN5"
-msgstr ""
+msgstr "将任何相关泛函的局域部分设为 VWN5"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:523
 msgid "`C_VWNA`"
@@ -1184,7 +1204,7 @@ msgstr "`C_VWNA`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:524
 msgid "VWN correlation corresponding to `C_VWN5`"
-msgstr ""
+msgstr "对应于 `C_VWN5` 的 VWN 相关"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:527
 msgid "`C_VWN3`"
@@ -1192,7 +1212,7 @@ msgstr "`C_VWN3`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:528
 msgid "Sets the local part of any correlation functional to VWN3"
-msgstr ""
+msgstr "将任何相关泛函的局域部分设为 VWN3"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:531
 msgid "`C_VWNB`"
@@ -1200,7 +1220,7 @@ msgstr "`C_VWNB`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:532
 msgid "VWN correlation corresponding to `C_VWN3`"
-msgstr ""
+msgstr "对应于 `C_VWN3` 的 VWN 相关"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:535
 msgid "`C_PZ81`"
@@ -1208,7 +1228,7 @@ msgstr "`C_PZ81`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:536
 msgid "Perdew-Zunger correlation corresponding to `PZ81`"
-msgstr ""
+msgstr "对应于 `PZ81` 的 Perdew-Zunger 相关"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:539
 msgid "`C_P86`"
@@ -1216,7 +1236,7 @@ msgstr "`C_P86`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:540
 msgid "Perdew '86 correlation"
-msgstr ""
+msgstr "Perdew ‘86 相关"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:543
 msgid "`C_PW91`"
@@ -1224,7 +1244,7 @@ msgstr "`C_PW91`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:544
 msgid "Perdew-Wang '91 correlation"
-msgstr ""
+msgstr "Perdew-Wang ‘91 相关"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:547
 msgid "`C_P`"
@@ -1232,7 +1252,7 @@ msgstr "`C_P`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:548
 msgid "Alias for `C_P86`"
-msgstr ""
+msgstr "`C_P86` 的别名"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:551
 msgid "`C_LYP`"
@@ -1240,7 +1260,7 @@ msgstr "`C_LYP`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:552
 msgid "Lee-Yang-Parr correlation"
-msgstr ""
+msgstr "Lee-Yang-Parr 相关"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:555
 msgid "`C_PBE`"
@@ -1248,7 +1268,7 @@ msgstr "`C_PBE`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:556
 msgid "PBE correlation"
-msgstr ""
+msgstr "PBE 相关"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:559
 msgid "`C_OP`"
@@ -1256,7 +1276,7 @@ msgstr "`C_OP`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:560
 msgid "OP correlation"
-msgstr ""
+msgstr "OP 相关"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:563
 msgid "`C_M06L`"
@@ -1264,7 +1284,7 @@ msgstr "`C_M06L`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:564
 msgid "Correlation component of the M06-L meta-GGA"
-msgstr ""
+msgstr "M06-L meta-GGA 的相关分量"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:567
 msgid "`C_M06`"
@@ -1272,7 +1292,7 @@ msgstr "`C_M06`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:568
 msgid "Correlation component of the M06 hybrid meta-GGA"
-msgstr ""
+msgstr "M06 杂化 meta-GGA 的相关分量"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:571
 msgid "`C_M062X`"
@@ -1280,7 +1300,7 @@ msgstr "`C_M062X`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:572
 msgid "Correlation component of the M06-2X hybrid meta-GGA"
-msgstr ""
+msgstr "M06-2X 杂化 meta-GGA 的相关分量"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:575
 msgid "`C_TPSS`"
@@ -1288,7 +1308,7 @@ msgstr "`C_TPSS`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:576
 msgid "TPSS meta-GGA correlation"
-msgstr ""
+msgstr "TPSS meta-GGA 相关"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:579
 msgid "`C_REVTPSS`"
@@ -1296,7 +1316,7 @@ msgstr "`C_REVTPSS`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:580
 msgid "Revised TPSS meta-GGA correlation"
-msgstr ""
+msgstr "修正的 TPSS meta-GGA 相关"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:583
 msgid "`C_B95`"
@@ -1304,7 +1324,7 @@ msgstr "`C_B95`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:584
 msgid "Becke '95 correlation"
-msgstr ""
+msgstr "Becke '95 相关"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:587
 msgid "`C_B97BECKE`"
@@ -1312,7 +1332,7 @@ msgstr "`C_B97BECKE`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:588
 msgid "Becke's original correlation for the B97 hybrid"
-msgstr ""
+msgstr "B97 杂化泛函中 Becke 的原始相关"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:591
 msgid "`C_B97D`"
@@ -1320,7 +1340,7 @@ msgstr "`C_B97D`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:592
 msgid "Grimme's modified correlation for the B97-D GGA"
-msgstr ""
+msgstr "B97-D GGA 中 Grimme 的修正相关"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:595
 msgid "`C_WB97`"
@@ -1328,7 +1348,7 @@ msgstr "`C_WB97`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:596
 msgid "Correlation component of the $\\omega$B97 functional"
-msgstr ""
+msgstr "$\\omega$B97 泛函的相关分量"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:599
 msgid "`C_WB97X`"
@@ -1336,7 +1356,7 @@ msgstr "`C_WB97X`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:600
 msgid "Correlation component of the $\\omega$B97X functional"
-msgstr ""
+msgstr "$\\omega$B97X 泛函的相关分量"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:603
 msgid "`C_WB97XD3`"
@@ -1344,7 +1364,7 @@ msgstr "`C_WB97XD3`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:604
 msgid "Correlation component of the $\\omega$B97X-D3 functional"
-msgstr ""
+msgstr "$\\omega$B97X-D3 泛函的相关分量"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:607
 msgid "`C_WB97X2TQZ`"
@@ -1352,7 +1372,7 @@ msgstr "`C_WB97X2TQZ`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:608
 msgid "Correlation component of the $\\omega$B97X-2(TQZ) functional"
-msgstr ""
+msgstr "$\\omega$B97X-2(TQZ) 泛函的相关分量"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:611
 msgid "`C_B973C`"
@@ -1360,7 +1380,7 @@ msgstr "`C_B973C`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:612
 msgid "Correlation component of the B97-3c method"
-msgstr ""
+msgstr "B97-3c 方法的相关分量"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:615
 msgid "`C_SCAN`"
@@ -1368,7 +1388,7 @@ msgstr "`C_SCAN`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:616
 msgid "Correlation component of the SCAN meta-GGA"
-msgstr ""
+msgstr "SCAN meta-GGA 的相关分量"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:619
 msgid "`C_RSCAN`"
@@ -1376,7 +1396,7 @@ msgstr "`C_RSCAN`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:620
 msgid "Correlation component of the rSCAN meta-GGA"
-msgstr ""
+msgstr "rSCAN meta-GGA 的相关分量"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:623
 msgid "`C_R2SCAN`"
@@ -1384,7 +1404,7 @@ msgstr "`C_R2SCAN`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:624
 msgid "Correlation component of the r²SCAN meta-GGA"
-msgstr ""
+msgstr "r²SCAN meta-GGA 的相关分量"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:627
 msgid "`C_SRLDA`"
@@ -1392,7 +1412,7 @@ msgstr "`C_SRLDA`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:628
 msgid "Short-range LDA correlation"
-msgstr ""
+msgstr "短程 LDA 相关"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:631
 msgid "`C_SRPBE`"
@@ -1400,7 +1420,7 @@ msgstr "`C_SRPBE`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:632
 msgid "Short-range PBE correlation"
-msgstr ""
+msgstr "短程 PBE 相关"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:635
 msgid "`C_CTLDA`"
@@ -1408,7 +1428,7 @@ msgstr "`C_CTLDA`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:636
 msgid "CT-LDA correlation"
-msgstr ""
+msgstr "CT-LDA 相关"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:639
 msgid "`C_CTPBE`"
@@ -1416,12 +1436,12 @@ msgstr "`C_CTPBE`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:640
 msgid "CT-PBE correlation"
-msgstr ""
+msgstr "CT-PBE 相关"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:642
 #, python-brace-format
 msgid "{cspan}`2`  *--- Specific Parameters ---*"
-msgstr ""
+msgstr "{cspan}`2`  *--- 特定参数 ---*"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:644
 msgid "`XAlpha`"
@@ -1443,7 +1463,7 @@ msgstr "`<real>`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:646
 msgid "Modifies Slater's $\\alpha$ parameter (default 2/3)"
-msgstr ""
+msgstr "修改 Slater 的 $\\alpha$ 参数（默认 2/3）"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:648
 msgid "`XBeta`"
@@ -1451,7 +1471,7 @@ msgstr "`XBeta`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:650
 msgid "Modifies Becke's $\\beta$ parameter (default 0.0042)"
-msgstr ""
+msgstr "修改 Becke 的 $\\beta$ 参数（默认 0.0042）"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:652
 msgid "`XKappa`"
@@ -1459,7 +1479,7 @@ msgstr "`XKappa`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:654
 msgid "Modifies the PBE exchange $\\kappa$ parameter (default 0.804)"
-msgstr ""
+msgstr "修改 PBE 交换 $\\kappa$ 参数（默认 0.804）"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:656
 msgid "`XMuePBE`"
@@ -1467,7 +1487,7 @@ msgstr "`XMuePBE`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:658
 msgid "Modifies the PBE exchange $\\mu$ parameter (default 0.21952)"
-msgstr ""
+msgstr "修改 PBE 交换 $\\mu$ 参数（默认 0.21952）"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:660
 msgid "`CBetaPBE`"
@@ -1475,7 +1495,7 @@ msgstr "`CBetaPBE`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:662
 msgid "Modifies the PBE correlation $\\beta$ parameter (default 0.066725)"
-msgstr ""
+msgstr "修改 PBE 相关 $\\beta$ 参数（默认 0.066725）"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:670
 msgid "Hybrid DFT"
@@ -1533,6 +1553,10 @@ msgid ""
 " correlation energy, and $E_{\\text{GGA} }^{\\text{C} }$ is the gradient "
 "correction to the correlation energy."
 msgstr ""
+"其中，$E_{\\text{XC} }$ 为总交换/相关能，$E_{\\text{HF} }^{\\text{X} }$ 为 Hartree-Fock "
+"交换，$E_{\\text{LSD} }^{\\text{X} }$ 为局域（Slater）交换，$E_{\\text{GGA} "
+"}^{\\text{X} }$ 为对交换的梯度校正，$E_{\\text{LSD} }^{\\text{C} }$ "
+"为基于自旋密度的局域相关能部分，$E_{\\text{GGA} }^{\\text{C} }$ 为对相关能的梯度校正。"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:691
 #, python-brace-format
@@ -1576,6 +1600,8 @@ msgid ""
 "(meta-)GGAs, ORCA uses the sophisticated [RIJCOSX](../essentials/ri.md) "
 "algorithm as a default to speed up hybrid DFT calculations."
 msgstr ""
+"由于从理论上讲杂化泛函比 (meta-)GGA 的计算成本高得多，ORCA 默认采用成熟的 [RIJCOSX](../essentials/ri.md)"
+" 算法来加速杂化 DFT 计算。"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:704
 msgid "Global Hybrid Functionals"
@@ -1593,6 +1619,9 @@ msgid ""
 "{cite}`ernzerhof1998density` and large amounts of HFX are known to be "
 "disadvantageous for transition metal complexes."
 msgstr ""
+"全局杂化泛函采用固定比例的 Hartree-Fock 精确交换。ORCA 提供了组分和 HFX 比例各异的多种此类泛函。HFX "
+"的最佳比例在文献中存在争议，许多经验泛函是通过拟合以再现某一实验性质来构造的。不过，从理论角度有观点认为 HF 交换的最佳混合比例为 25% "
+"{cite}`ernzerhof1998density`，而且已知大量的 HFX 对过渡金属配合物不利。"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:712
 #, python-brace-format
@@ -1600,6 +1629,7 @@ msgid ""
 "A list of natively implemented global hybrid functionals is given in "
 "{numref}`tab:modelchemistries.dft.hybriddft.globalhybrids`."
 msgstr ""
+"原生实现的全局杂化泛函列表见 {numref}`tab:modelchemistries.dft.hybriddft.globalhybrids`。"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:723
 msgid "List of available global hybrid functionals."
@@ -1607,12 +1637,12 @@ msgstr "可用全局杂化泛函列表。"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:730
 msgid "**hybrid GGAs**"
-msgstr ""
+msgstr "**杂化 GGA**"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:734
 #, python-brace-format
 msgid "B97 {cite}`becke1997jcp`"
-msgstr ""
+msgstr "B97 {cite}`becke1997jcp`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:735
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2413
@@ -1625,12 +1655,12 @@ msgstr "19.43"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:737
 msgid "Hybrid functional by Becke"
-msgstr ""
+msgstr "Becke 的杂化泛函"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:738
 #, python-brace-format
 msgid "B1LYP {cite}`adamo1997b1lyp`"
-msgstr ""
+msgstr "B1LYP {cite}`adamo1997b1lyp`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:739
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2374
@@ -1656,12 +1686,12 @@ msgstr "25"
 msgid ""
 "The one-parameter hybrid functional with Becke '88 exchange and Lee-Yang-"
 "Parr correlation (25% HF exchange)"
-msgstr ""
+msgstr "采用 Becke '88 交换和 Lee-Yang-Parr 相关的一参数杂化泛函（25% HF 交换）"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:742
 #, python-brace-format
 msgid "B3LYP {cite}`b3lyp`"
-msgstr ""
+msgstr "B3LYP {cite}`b3lyp`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:743
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2389
@@ -1680,12 +1710,12 @@ msgstr "20"
 msgid ""
 "The popular B3LYP functional (20% HF exchange) as defined in the TurboMole "
 "program system (`LDAOPT C_VWN5`)"
-msgstr ""
+msgstr "TurboMole 程序系统中定义的流行 B3LYP 泛函（20% HF 交换）（`LDAOPT C_VWN5`）"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:746
 #, python-brace-format
 msgid "B3LYP/G {cite}`b3lyp`"
-msgstr ""
+msgstr "B3LYP/G {cite}`b3lyp`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:747
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2392
@@ -1696,12 +1726,12 @@ msgstr "`B3LYP/G`"
 msgid ""
 "The popular B3LYP functional (20% HF exchange) as defined in the Gaussian "
 "program system (`LDAOPT C_VWN3`)"
-msgstr ""
+msgstr "Gaussian 程序系统中定义的流行 B3LYP 泛函（20% HF 交换）（`LDAOPT C_VWN3`）"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:750
 #, python-brace-format
 msgid "O3LYP {cite}`cohen2001o3lyp`"
-msgstr ""
+msgstr "O3LYP {cite}`cohen2001o3lyp`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:751
 msgid "`O3LYP`"
@@ -1713,12 +1743,12 @@ msgstr "11.61"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:753
 msgid "The Handy hybrid functional"
-msgstr ""
+msgstr "Handy 杂化泛函"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:754
 #, python-brace-format
 msgid "X3LYP {cite}`goddard2004pnas`"
-msgstr ""
+msgstr "X3LYP {cite}`goddard2004pnas`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:755
 msgid "`X3LYP`"
@@ -1730,12 +1760,12 @@ msgstr "21.8"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:757
 msgid "The Xu and Goddard hybrid functional"
-msgstr ""
+msgstr "Xu 和 Goddard 杂化泛函"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:758
 #, python-brace-format
 msgid "B1P86 {cite}`perdew1986phys`"
-msgstr ""
+msgstr "B1P86 {cite}`perdew1986phys`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:759
 msgid "`B1P86`"
@@ -1743,12 +1773,12 @@ msgstr "`B1P86`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:761
 msgid "The one-parameter hybrid version of BP86"
-msgstr ""
+msgstr "BP86 的一参数杂化版本"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:762
 #, python-brace-format
 msgid "B3P86 {cite}`becke1993chem1`"
-msgstr ""
+msgstr "B3P86 {cite}`becke1993chem1`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:763
 msgid "`B3P86`"
@@ -1756,12 +1786,12 @@ msgstr "`B3P86`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:765
 msgid "The three-parameter hybrid version of BP86"
-msgstr ""
+msgstr "BP86 的三参数杂化版本"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:766
 #, python-brace-format
 msgid "B3PW91 {cite}`becke1993chem1`"
-msgstr ""
+msgstr "B3PW91 {cite}`becke1993chem1`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:767
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2407
@@ -1770,12 +1800,12 @@ msgstr "`B3PW91`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:769
 msgid "The three-parameter hybrid version of PW91"
-msgstr ""
+msgstr "PW91 的三参数杂化版本"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:770
 #, python-brace-format
 msgid "PW1PW {cite}`adamo1999chem`"
-msgstr ""
+msgstr "PW1PW {cite}`adamo1999chem`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:771
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2623
@@ -1784,12 +1814,12 @@ msgstr "`PW1PW`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:773
 msgid "One-parameter hybrid version of PW91"
-msgstr ""
+msgstr "PW91 的一参数杂化版本"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:774
 #, python-brace-format
 msgid "mPW1PW {cite}`barone1997jcp`"
-msgstr ""
+msgstr "mPW1PW {cite}`barone1997jcp`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:775
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2581
@@ -1798,12 +1828,12 @@ msgstr "`MPW1PW`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:777
 msgid "One-parameter hybrid version of mPWPW"
-msgstr ""
+msgstr "mPWPW 的一参数杂化版本"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:778
 #, python-brace-format
 msgid "mPW1LYP {cite}`barone1997jcp`"
-msgstr ""
+msgstr "mPW1LYP {cite}`barone1997jcp`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:779
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2575
@@ -1812,12 +1842,12 @@ msgstr "`MPW1LYP`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:781
 msgid "One-parameter hybrid version of mPWLYP"
-msgstr ""
+msgstr "mPWLYP 的一参数杂化版本"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:782
 #, python-brace-format
 msgid "PBE0 {cite}`adamo1999chem`"
-msgstr ""
+msgstr "PBE0 {cite}`adamo1999chem`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:783
 msgid "`PBE0`"
@@ -1825,12 +1855,12 @@ msgstr "`PBE0`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:785
 msgid "One-parameter hybrid version of PBE"
-msgstr ""
+msgstr "PBE 的单参数杂化版本"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:786
 #, python-brace-format
 msgid "revPBE0 {cite}`grimme2011gmtkn30`"
-msgstr ""
+msgstr "revPBE0 {cite}`grimme2011gmtkn30`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:787
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2662
@@ -1839,12 +1869,12 @@ msgstr "`REVPBE0`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:789
 msgid "\"Revised\" PBE0"
-msgstr ""
+msgstr "“修正版” PBE0"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:790
 #, python-brace-format
 msgid "revPBE38 {cite}`grimme2011gmtkn30`"
-msgstr ""
+msgstr "revPBE38 {cite}`grimme2011gmtkn30`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:791
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2665
@@ -1857,12 +1887,12 @@ msgstr "37.5"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:793
 msgid "\"Revised\" PBE0 with 37.5% HF exchange"
-msgstr ""
+msgstr "含 37.5% HF 精确交换的“修正版” PBE0"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:794
 #, python-brace-format
 msgid "BHandHLYP {cite}`becke1993chem1`"
-msgstr ""
+msgstr "BHandHLYP {cite}`becke1993chem1`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:795
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2431
@@ -1888,16 +1918,16 @@ msgstr "50"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:797
 msgid "Half-and-half hybrid functional by Becke"
-msgstr ""
+msgstr "Becke 提出的半对半杂化泛函"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:798
 msgid "**hybrid meta-GGAs**"
-msgstr ""
+msgstr "**杂化 meta-GGA 泛函**"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:802
 #, python-brace-format
 msgid "M06 {cite}`m06`"
-msgstr ""
+msgstr "M06 {cite}`m06`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:803
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2813
@@ -1913,7 +1943,7 @@ msgstr "27"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:806
 #, python-brace-format
 msgid "M06-2X {cite}`m06`"
-msgstr ""
+msgstr "M06-2X {cite}`m06`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:807
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2816
@@ -1929,7 +1959,7 @@ msgstr "54"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:810
 #, python-brace-format
 msgid "PW6B95 {cite}`zhao2005phys`"
-msgstr ""
+msgstr "PW6B95 {cite}`zhao2005phys`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:811
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2756
@@ -1945,7 +1975,7 @@ msgstr "28"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:814
 #, python-brace-format
 msgid "TPSSh {cite}`TPSS2003`"
-msgstr ""
+msgstr "TPSSh {cite}`TPSS2003`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:815
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2786
@@ -1959,12 +1989,12 @@ msgstr "10"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:817
 msgid "The hybrid version of TPSS (10% HF exchange)"
-msgstr ""
+msgstr "TPSS 的杂化版本（10% HF 精确交换）"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:818
 #, python-brace-format
 msgid "TPSS0 {cite}`grimme2005tpss0`"
-msgstr ""
+msgstr "TPSS0 {cite}`grimme2005tpss0`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:819
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2780
@@ -1974,12 +2004,12 @@ msgstr "`TPSS0`"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:821
 #, python-format
 msgid "A 25% exchange version of TPSSh that yields improved energetics"
-msgstr ""
+msgstr "一种 25% 交换版本的 TPSSh，可提供改进的能量结果"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:822
 #, python-brace-format
 msgid "r²SCANh {cite}`bursch_r2scanhybrids_2022`"
-msgstr ""
+msgstr "r²SCANh {cite}`bursch_r2scanhybrids_2022`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:823
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2771
@@ -1988,12 +2018,12 @@ msgstr "`R2SCANH`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:825
 msgid "Global hybrid variant of r²SCAN with 10% HF exchange"
-msgstr ""
+msgstr "含 10% HF 精确交换的 r²SCAN 全局杂化变体"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:826
 #, python-brace-format
 msgid "r²SCAN0 {cite}`bursch_r2scanhybrids_2022`"
-msgstr ""
+msgstr "r²SCAN0 {cite}`bursch_r2scanhybrids_2022`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:827
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2765
@@ -2002,12 +2032,12 @@ msgstr "`R2SCAN0`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:829
 msgid "Global hybrid variant of r²SCAN with 25% HF exchange"
-msgstr ""
+msgstr "含 25% HF 精确交换的 r²SCAN 全局杂化变体"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:830
 #, python-brace-format
 msgid "r²SCAN50 {cite}`bursch_r2scanhybrids_2022`"
-msgstr ""
+msgstr "r²SCAN50 {cite}`bursch_r2scanhybrids_2022`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:831
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2768
@@ -2016,12 +2046,12 @@ msgstr "`R2SCAN50`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:833
 msgid "Global hybrid variant of r²SCAN with 50% HF exchange"
-msgstr ""
+msgstr "含 50% HF 精确交换的 r²SCAN 全局杂化变体"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:838
 #, python-brace-format
 msgid "PBEh-3c {cite}`grimme_pbeh3c`"
-msgstr ""
+msgstr "PBEh-3c {cite}`grimme_pbeh3c`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:839
 msgid "`PBEH-3C`"
@@ -2036,12 +2066,12 @@ msgstr "42"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:841
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:845
 msgid "Composite DFT approach by Grimme et al."
-msgstr ""
+msgstr "Grimme 等人提出的组合 DFT 方法"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:842
 #, python-brace-format
 msgid "B3LYP-3c {cite}`grimme2020b3lyp3c`"
-msgstr ""
+msgstr "B3LYP-3c {cite}`grimme2020b3lyp3c`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:843
 msgid "`B3LYP-3C`"
@@ -2250,6 +2280,9 @@ msgid ""
 "[RIJCOSX](../essentials/ri.md) is used by default to drastically speed up "
 "the calculations. Alternatively, only RIJONX can be used."
 msgstr ""
+"目前，RSH 泛函可用于积分直接单点计算、涉及一阶核梯度的计算（即几何优化）、振动频率计算、TDDFT、TDDFT 核梯度以及 EPR/NMR "
+"计算。与[全局杂化泛函](sec:modelchemistries.dft.globalhybrids)一样，默认使用 "
+"[RIJCOSX](../essentials/ri.md) 来大幅加速计算。也可以只使用 RIJONX。"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:996
 #, python-brace-format
@@ -2274,12 +2307,12 @@ msgstr "$\\mu$ / $\\text{bohr}^{-1}$"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1012
 #, python-brace-format
 msgid "{cspan}`4` **hybrid GGAs**"
-msgstr ""
+msgstr "{cspan}`4` **杂化 GGA 泛函**"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1014
 #, python-brace-format
 msgid "$\\omega$B97 {cite}`headgordon2008wB97wB97X`"
-msgstr ""
+msgstr "$\\omega$B97 {cite}`headgordon2008wB97wB97X`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1015
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2668
@@ -2320,7 +2353,7 @@ msgstr "\\---"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1020
 #, python-brace-format
 msgid "$\\omega$B97X {cite}`headgordon2008wB97wB97X`"
-msgstr ""
+msgstr "$\\omega$B97X {cite}`headgordon2008wB97wB97X`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1021
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2671
@@ -2352,7 +2385,7 @@ msgstr "0.30"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1026
 #, python-brace-format
 msgid "$\\omega$B97X-V {cite}`headgordon2014wB97XV`"
-msgstr ""
+msgstr "$\\omega$B97X-V {cite}`headgordon2014wB97XV`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1027
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2677
@@ -2370,7 +2403,7 @@ msgstr "16.7 -- 100"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1032
 #, python-brace-format
 msgid "$\\omega$B97X-D3 {cite}`chai2013wB97XD3`"
-msgstr ""
+msgstr "$\\omega$B97X-D3 {cite}`chai2013wB97XD3`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1033
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2674
@@ -2389,7 +2422,7 @@ msgstr "0.25"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1038
 #, python-brace-format
 msgid "$\\omega$B97X-D3(BJ) {cite}`goerigk2018`"
-msgstr ""
+msgstr "$\\omega$B97X-D3(BJ) {cite}`goerigk2018`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1039
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2680
@@ -2399,7 +2432,7 @@ msgstr "`WB97X-D3BJ`"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1044
 #, python-brace-format
 msgid "$\\omega$B97X-D4 {cite}`najibi2020`"
-msgstr ""
+msgstr "$\\omega$B97X-D4 {cite}`najibi2020`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1045
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2683
@@ -2409,7 +2442,7 @@ msgstr "`WB97X-D4`"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1050
 #, python-brace-format
 msgid "$\\omega$B97X-D4rev {cite}`grimme2022wb97x3c`"
-msgstr ""
+msgstr "$\\omega$B97X-D4rev {cite}`grimme2022wb97x3c`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1051
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2686
@@ -2419,7 +2452,7 @@ msgstr "`WB97X-D4REV`"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1056
 #, python-brace-format
 msgid "CAM-B3LYP {cite}`handy2004CAMB3LYPLC`"
-msgstr ""
+msgstr "CAM-B3LYP {cite}`handy2004CAMB3LYPLC`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1057
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2437
@@ -2443,7 +2476,7 @@ msgstr "35%"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1062
 #, python-brace-format
 msgid "LC-BLYP {cite}`hirao2004LC_TDDFT`"
-msgstr ""
+msgstr "LC-BLYP {cite}`hirao2004LC_TDDFT`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1063
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2521
@@ -2453,7 +2486,7 @@ msgstr "`LC-BLYP`"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1068
 #, python-brace-format
 msgid "LRC-PBE {cite}`hirao2001rangeseparation`"
-msgstr ""
+msgstr "LRC-PBE {cite}`hirao2001rangeseparation`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1069
 msgid "`LRC-PBE`"
@@ -2467,12 +2500,12 @@ msgstr "0.47"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1074
 #, python-brace-format
 msgid "{cspan}`4` **hybrid meta-GGAs**"
-msgstr ""
+msgstr "{cspan}`4` **杂化 meta-GGA 泛函**"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1076
 #, python-brace-format
 msgid "COACH {cite}`liang2026coach`"
-msgstr ""
+msgstr "COACH {cite}`liang2026coach`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1077
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2723
@@ -2496,7 +2529,7 @@ msgstr "0.27"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1082
 #, python-brace-format
 msgid "$\\omega$B97M-V {cite}`headgordon2016wB97MV`"
-msgstr ""
+msgstr "$\\omega$B97M-V {cite}`headgordon2016wB97MV`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1083
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2789
@@ -2513,7 +2546,7 @@ msgstr "15 -- 100"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1088
 #, python-brace-format
 msgid "$\\omega$B97M-D3(BJ) {cite}`goerigk2018`"
-msgstr ""
+msgstr "$\\omega$B97M-D3(BJ) {cite}`goerigk2018`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1089
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2792
@@ -2523,7 +2556,7 @@ msgstr "`WB97M-D3BJ`"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1094
 #, python-brace-format
 msgid "$\\omega$B97M-D4 {cite}`najibi2020`"
-msgstr ""
+msgstr "$\\omega$B97M-D4 {cite}`najibi2020`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1095
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2795
@@ -2533,7 +2566,7 @@ msgstr "`WB97M-D4`"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1100
 #, python-brace-format
 msgid "$\\omega$B97M-D4rev {cite}`grimme2022wb97x3c`"
-msgstr ""
+msgstr "$\\omega$B97M-D4rev {cite}`grimme2022wb97x3c`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1101
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2798
@@ -2543,7 +2576,7 @@ msgstr "`WB97M-D4REV`"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1106
 #, python-brace-format
 msgid "$\\omega$r²SCAN {cite}`Wittmann2023`"
-msgstr ""
+msgstr "$\\omega$r²SCAN {cite}`Wittmann2023`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1107
 msgid "`WR2SCAN`"
@@ -2552,12 +2585,12 @@ msgstr "`WR2SCAN`"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1112
 #, python-brace-format
 msgid "{cspan}`4` **Composite**"
-msgstr ""
+msgstr "{cspan}`4` **组合方法**"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1114
 #, python-brace-format
 msgid "$\\omega$B97X-3c {cite}`grimme2022wb97x3c`"
-msgstr ""
+msgstr "$\\omega$B97X-3c {cite}`grimme2022wb97x3c`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1115
 msgid "`WB97X-3C`"
@@ -2570,6 +2603,8 @@ msgid ""
 "employs the SC-NL and DFT-D4 three-body (ATM) dispersion corrections as "
 "described in the reference paper.{cite}`liang2026coach`"
 msgstr ""
+"`!COACH` 简单关键字使用 LibXC 实现，并自动采用参考论文中描述的 SC-NL 和 DFT-D4 三体 (ATM) "
+"色散校正。{cite}`liang2026coach`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1126
 msgid "Customizing Range-Separated Hybrids"
@@ -2593,7 +2628,7 @@ msgstr ""
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1131
 msgid "In this example, we will recreate the LRC-PBE functional:"
-msgstr ""
+msgstr "在此例中，我们将重建 LRC-PBE 泛函："
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1151
 msgid "Which is equivalent to the `ScalX` syntax described before."
@@ -2725,6 +2760,9 @@ msgid ""
 "deactivated generally by using the `!NoRI` keyword or if only the RI "
 "approximation of the MP2 part should be deactivated via the `%mp2` block:"
 msgstr ""
+"ORCA 默认采用 [RIJCOSX](../essentials/ri.md) 和 [RI-"
+"MP2](../essentials/ri.md)。如果不需要，可通过 `!NoRI` 关键字总体关闭 RI；若只想关闭 MP2 部分的 RI "
+"近似，则可通过 `%mp2` 块："
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1236
 msgid "Indeed, there is hardly ever any reason to use conventional MP2."
@@ -2764,6 +2802,11 @@ msgid ""
 "revDSD-PBEP86-D4{cite}`martin2021revdsd` by Martin and co-workers has proven"
 " to be accurate for most thermochemistry applications."
 msgstr ""
+"全局双杂化泛函基于相应的[全局杂化泛函](sec:modelchemistries.dft.globalhybrids)，采用固定比例的 "
+"[Hartree-Fock](sec:essentials.hartreefock) 交换和 [MP2 "
+"相关能](../modelchemistries/MP2.md)。目前已实现的全局双杂化泛函列表见 "
+"{numref}`tab:modelchemistries.dft.doublehybriddft.globaldoublehybrids`。Martin"
+" 及其合作者提出的 revDSD-PBEP86-D4{cite}`martin2021revdsd` 已被证明对大多数热化学应用是准确的。"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1261
 msgid ""
@@ -3472,7 +3515,7 @@ msgstr "**激发态优化**"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1524
 #, python-brace-format
 msgid "SCS/SOS-B2PLYP21 {cite}`casanova2021scstddhdf,hancock2024scstddhdf`"
-msgstr ""
+msgstr "SCS/SOS-B2PLYP21 {cite}`casanova2021scstddhdf,hancock2024scstddhdf`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1525
 msgid "`SCS/SOS-B2PLYP21`"
@@ -3480,16 +3523,16 @@ msgstr "`SCS/SOS-B2PLYP21`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1530
 msgid "0.334 [^a]"
-msgstr ""
+msgstr "0.334 [^a]"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1531
 msgid "0 [^a]"
-msgstr ""
+msgstr "0 [^a]"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1532
 #, python-brace-format
 msgid "SCS-PBE-QIDH {cite}`casanova2021scstddhdf,hancock2024scstddhdf`"
-msgstr ""
+msgstr "SCS-PBE-QIDH {cite}`casanova2021scstddhdf,hancock2024scstddhdf`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1533
 msgid "`SCS-PBE-QIDH`"
@@ -3497,16 +3540,16 @@ msgstr "`SCS-PBE-QIDH`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1538
 msgid "0.515 [^b]"
-msgstr ""
+msgstr "0.515 [^b]"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1539
 msgid "0.70 [^b]"
-msgstr ""
+msgstr "0.70 [^b]"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1540
 #, python-brace-format
 msgid "SOS-PBE-QIDH {cite}`casanova2021scstddhdf,hancock2024scstddhdf`"
-msgstr ""
+msgstr "SOS-PBE-QIDH {cite}`casanova2021scstddhdf,hancock2024scstddhdf`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1541
 msgid "`SOS-PBE-QIDH`"
@@ -3514,16 +3557,16 @@ msgstr "`SOS-PBE-QIDH`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1546
 msgid "0.547 [^c]"
-msgstr ""
+msgstr "0.547 [^c]"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1547
 msgid "0 [^c]"
-msgstr ""
+msgstr "0 [^c]"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1548
 #, python-brace-format
 msgid "SCS-B2GP-PLYP21 {cite}`casanova2021scstddhdf,hancock2024scstddhdf`"
-msgstr ""
+msgstr "SCS-B2GP-PLYP21 {cite}`casanova2021scstddhdf,hancock2024scstddhdf`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1549
 msgid "`SCS-B2GP-PLYP21`"
@@ -3531,16 +3574,16 @@ msgstr "`SCS-B2GP-PLYP21`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1554
 msgid "0.475 [^d]"
-msgstr ""
+msgstr "0.475 [^d]"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1555
 msgid "0.018 [^d]"
-msgstr ""
+msgstr "0.018 [^d]"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1556
 #, python-brace-format
 msgid "SOS-B2GP-PLYP21 {cite}`casanova2021scstddhdf,hancock2024scstddhdf`"
-msgstr ""
+msgstr "SOS-B2GP-PLYP21 {cite}`casanova2021scstddhdf,hancock2024scstddhdf`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1557
 msgid "`SOS-B2GP-PLYP21`"
@@ -3548,11 +3591,11 @@ msgstr "`SOS-B2GP-PLYP21`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1562
 msgid "0.489 [^e]"
-msgstr ""
+msgstr "0.489 [^e]"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1563
 msgid "0 [^e]"
-msgstr ""
+msgstr "0 [^e]"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1579
 msgid "Range-Separated Double-Hybrid Functionals"
@@ -3764,6 +3807,7 @@ msgstr "48"
 msgid ""
 "SCS/SOS-$\\omega$B2PLYP {cite}`casanova2021scstddhdf,hancock2024scstddhdf`"
 msgstr ""
+"SCS/SOS-$\\omega$B2PLYP {cite}`casanova2021scstddhdf,hancock2024scstddhdf`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1692
 msgid "`SCS/SOS-WB2PLYP`"
@@ -3771,17 +3815,18 @@ msgstr "`SCS/SOS-WB2PLYP`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1697
 msgid "0.433 [^g]"
-msgstr ""
+msgstr "0.433 [^g]"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1698
 msgid "0 [^g]"
-msgstr ""
+msgstr "0 [^g]"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1699
 #, python-brace-format
 msgid ""
 "SCS-$\\omega$B2GP-PLYP {cite}`casanova2021scstddhdf,hancock2024scstddhdf`"
 msgstr ""
+"SCS-$\\omega$B2GP-PLYP {cite}`casanova2021scstddhdf,hancock2024scstddhdf`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1700
 msgid "`SCS-WB2GP-PLYP`"
@@ -3789,17 +3834,18 @@ msgstr "`SCS-WB2GP-PLYP`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1705
 msgid "0.571 [^h]"
-msgstr ""
+msgstr "0.571 [^h]"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1706
 msgid "0 [^h]"
-msgstr ""
+msgstr "0 [^h]"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1707
 #, python-brace-format
 msgid ""
 "SOS-$\\omega$B2GP-PLYP {cite}`casanova2021scstddhdf,hancock2024scstddhdf`"
 msgstr ""
+"SOS-$\\omega$B2GP-PLYP {cite}`casanova2021scstddhdf,hancock2024scstddhdf`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1708
 msgid "`SOS-WB2GP-PLYP`"
@@ -3807,16 +3853,16 @@ msgstr "`SOS-WB2GP-PLYP`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1713
 msgid "0.570 [^i]"
-msgstr ""
+msgstr "0.570 [^i]"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1714
 msgid "0 [^i]"
-msgstr ""
+msgstr "0 [^i]"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1715
 #, python-brace-format
 msgid "SCS-RSX-QIDH {cite}`casanova2021scstddhdf,hancock2024scstddhdf`"
-msgstr ""
+msgstr "SCS-RSX-QIDH {cite}`casanova2021scstddhdf,hancock2024scstddhdf`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1716
 msgid "`SCS-RSX-QIDH`"
@@ -3824,16 +3870,16 @@ msgstr "`SCS-RSX-QIDH`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1721
 msgid "0.541 [^j]"
-msgstr ""
+msgstr "0.541 [^j]"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1722
 msgid "0 [^j]"
-msgstr ""
+msgstr "0 [^j]"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1723
 #, python-brace-format
 msgid "SOS-RSX-QIDH {cite}`casanova2021scstddhdf,hancock2024scstddhdf`"
-msgstr ""
+msgstr "SOS-RSX-QIDH {cite}`casanova2021scstddhdf,hancock2024scstddhdf`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1724
 msgid "`SOS-RSX-QIDH`"
@@ -3841,16 +3887,16 @@ msgstr "`SOS-RSX-QIDH`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1729
 msgid "0.632 [^k]"
-msgstr ""
+msgstr "0.632 [^k]"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1730
 msgid "0 [^k]"
-msgstr ""
+msgstr "0 [^k]"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1731
 #, python-brace-format
 msgid "SCS-$\\omega$B88PP86 {cite}`casanova2021scstddhdf,hancock2024scstddhdf`"
-msgstr ""
+msgstr "SCS-$\\omega$B88PP86 {cite}`casanova2021scstddhdf,hancock2024scstddhdf`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1732
 msgid "`SCS-WB88PP86`"
@@ -3858,16 +3904,16 @@ msgstr "`SCS-WB88PP86`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1737
 msgid "0.557 [^l]"
-msgstr ""
+msgstr "0.557 [^l]"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1738
 msgid "0 [^l]"
-msgstr ""
+msgstr "0 [^l]"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1739
 #, python-brace-format
 msgid "SOS-$\\omega$B88PP86 {cite}`casanova2021scstddhdf,hancock2024scstddhdf`"
-msgstr ""
+msgstr "SOS-$\\omega$B88PP86 {cite}`casanova2021scstddhdf,hancock2024scstddhdf`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1740
 msgid "`SOS-WB88PP86`"
@@ -3875,16 +3921,16 @@ msgstr "`SOS-WB88PP86`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1745
 msgid "0.559 [^m]"
-msgstr ""
+msgstr "0.559 [^m]"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1746
 msgid "0 [^m]"
-msgstr ""
+msgstr "0 [^m]"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1747
 #, python-brace-format
 msgid "SCS-$\\omega$PBEPP86 {cite}`casanova2021scstddhdf,hancock2024scstddhdf`"
-msgstr ""
+msgstr "SCS-$\\omega$PBEPP86 {cite}`casanova2021scstddhdf,hancock2024scstddhdf`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1748
 msgid "`SCS-WPBEPP86`"
@@ -3892,16 +3938,16 @@ msgstr "`SCS-WPBEPP86`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1753
 msgid "0.610 [^n]"
-msgstr ""
+msgstr "0.610 [^n]"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1754
 msgid "0 [^n]"
-msgstr ""
+msgstr "0 [^n]"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1755
 #, python-brace-format
 msgid "SOS-$\\omega$PBEPP86 {cite}`casanova2021scstddhdf,hancock2024scstddhdf`"
-msgstr ""
+msgstr "SOS-$\\omega$PBEPP86 {cite}`casanova2021scstddhdf,hancock2024scstddhdf`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1756
 msgid "`SOS-WPBEPP86`"
@@ -3909,11 +3955,11 @@ msgstr "`SOS-WPBEPP86`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1761
 msgid "0.613 [^o]"
-msgstr ""
+msgstr "0.613 [^o]"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1762
 msgid "0 [^o]"
-msgstr ""
+msgstr "0 [^o]"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1781
 msgid "$\\omega$B97M(2)"
@@ -3964,6 +4010,8 @@ msgid ""
 "Many other MP2 related options like the DLPNO treatment and regularization "
 "can be found in the [MP2](../modelchemistries/MP2.md) section of the manual."
 msgstr ""
+"许多其他与 MP2 相关的选项（如 DLPNO 处理和正则化）可以在手册的 [MP2](../modelchemistries/MP2.md) "
+"一节中找到。"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1894
 msgid ""
@@ -4135,6 +4183,10 @@ msgid ""
 "Table {numref}`tab:modelchemistries.dft.libxc.simpleinput` lists the "
 "available functionals and their LibXC names."
 msgstr ""
+"一些 LibXC 泛函可以通过简单输入关键字 `!LibXC(Keyword)` 调用，例如 `!LibXC(TPSS)`。这些关键字与 ORCA "
+"原生实现的泛函关键字相同。使用此语法时，[DFT-D "
+"色散校正](../modelchemistries/dispersioncorrections.md)的参数也会自动设置（如果已实现）。表 "
+"{numref}`tab:modelchemistries.dft.libxc.simpleinput` 列出了可用的泛函及其 LibXC 名称。"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2077
 msgid "LibXC functionals available via the simple input `!LibXC(Keyword)`"
@@ -4142,7 +4194,7 @@ msgstr "通过简单输入 `!LibXC(Keyword)` 可用的 LibXC 泛函"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2082
 msgid "LibXC components"
-msgstr ""
+msgstr "LibXC 组件"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2083
 msgid "Notes"
@@ -4151,7 +4203,7 @@ msgstr "注意事项"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2084
 #, python-brace-format
 msgid "{cspan}`2` **LDA**"
-msgstr ""
+msgstr "{cspan}`2` **LDA**"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2086
 msgid "`lda_x` + `gga_c_pw`"
@@ -4168,7 +4220,7 @@ msgstr "`lda_x` + `gga_c_vwn`"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2091
 #, python-brace-format
 msgid "{cspan}`2` **GGA**"
-msgstr ""
+msgstr "{cspan}`2` **GGA**"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2092
 msgid "`B97-D`"
@@ -4182,7 +4234,7 @@ msgstr "`gga_xc_b97_d`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2094
 msgid "Uses D2"
-msgstr ""
+msgstr "使用 D2"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2095
 msgid "`B97-D3`"
@@ -4191,7 +4243,7 @@ msgstr "`B97-D3`"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2097
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2676
 msgid "Uses D3(0)"
-msgstr ""
+msgstr "使用 D3(0)"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2098
 msgid "`B97-D4`"
@@ -4202,7 +4254,7 @@ msgstr "`B97-D4`"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2685
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2797
 msgid "Uses D4"
-msgstr ""
+msgstr "使用 D4"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2101
 msgid "`DLB97`"
@@ -4656,7 +4708,7 @@ msgstr "`gga_x_xpbe` + `gga_c_xpbe`"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2280
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2664
 msgid "$\\kappa$=1.245"
-msgstr ""
+msgstr "$\\kappa$=1.245"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2281
 msgid "`B97-3c`"
@@ -4668,12 +4720,12 @@ msgstr "`gga_xc_b97_3c`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2283
 msgid "Activates [B97-3c](sec:modelchemistries.3cmethods.b973c)"
-msgstr ""
+msgstr "激活 [B97-3c](sec:modelchemistries.3cmethods.b973c)"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2284
 #, python-brace-format
 msgid "{cspan}`2` **meta-GGA**"
-msgstr ""
+msgstr "{cspan}`2` **meta-GGA**"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2286
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2289
@@ -4685,13 +4737,13 @@ msgstr "`mgga_xc_b97m_v`"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2679
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2791
 msgid "Uses VV10"
-msgstr ""
+msgstr "使用 VV10"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2290
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2682
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2794
 msgid "Uses D3(BJ)"
-msgstr ""
+msgstr "使用 D3(BJ)"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2294
 msgid "`CC06`"
@@ -4712,7 +4764,7 @@ msgstr "`mgga_xc_hle17`"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2300
 #, python-brace-format
 msgid "`LAK`{cite}`lebeda2024lak`"
-msgstr ""
+msgstr "`LAK`{cite}`lebeda2024lak`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2301
 msgid "`mgga_x_lak` + `mgga_c_lak`"
@@ -4871,7 +4923,7 @@ msgstr "`mgga_x_tpss` + `mgga_c_tpss`"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2363
 #, python-brace-format
 msgid "{cspan}`2` **Hybrid LDA**"
-msgstr ""
+msgstr "{cspan}`2` **杂化 LDA**"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2364
 msgid "`HFLDA`"
@@ -4884,7 +4936,7 @@ msgstr "`lda_x` + `lda_c_pw`"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2367
 #, python-brace-format
 msgid "{cspan}`2` **Hybrid GGA**"
-msgstr ""
+msgstr "{cspan}`2` **杂化 GGA**"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2368
 msgid "`APBE0`"
@@ -4941,7 +4993,7 @@ msgstr "`B1PW`"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2913
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2916
 msgid "Custom mixing"
-msgstr ""
+msgstr "自定义混合"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2383
 msgid "`B1WC`"
@@ -4989,7 +5041,7 @@ msgstr "`hyb_gga_xc_b3lyps`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2403
 msgid "B3LYP*, 15% HFX"
-msgstr ""
+msgstr "B3LYP*, 15% HFX"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2404
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2434
@@ -5172,7 +5224,7 @@ msgstr "`hyb_gga_xc_lc_wpbe_whs`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2478
 msgid "$\\omega$=0.175"
-msgstr ""
+msgstr "$\\omega$=0.175"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2479
 msgid "`HAPBE`"
@@ -5533,7 +5585,7 @@ msgstr "`hyb_gga_xc_pbeb0`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2620
 msgid "``PW91_0``"
-msgstr ""
+msgstr "``PW91_0``"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2626
 msgid "`G1LYP`"
@@ -5629,7 +5681,7 @@ msgstr "`hyb_gga_xc_tuned_cam_b3lyp`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2667
 msgid "37.5% HFX, $\\kappa$=1.245"
-msgstr ""
+msgstr "37.5% HFX, $\\kappa$=1.245"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2669
 msgid "`hyb_gga_xc_wb97`"
@@ -5654,7 +5706,7 @@ msgstr "`hyb_gga_xc_wb97x_v`"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2688
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2800
 msgid "Uses D4 with revised parameters"
-msgstr ""
+msgstr "使用带有修订参数的 D4"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2689
 msgid "`WHPBE0`"
@@ -5691,7 +5743,7 @@ msgstr "`hyb_gga_x_sogga11_x` + `gga_c_sogga11_x`"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2701
 #, python-brace-format
 msgid "{cspan}`2` **Hybrid meta-GGA**"
-msgstr ""
+msgstr "{cspan}`2` **杂化 meta-GGA**"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2702
 msgid "`B0KCIS`"
@@ -5872,7 +5924,7 @@ msgstr "`R2SCAN38`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2776
 msgid "37.5% HFX"
-msgstr ""
+msgstr "37.5% HFX"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2777
 msgid "`REVTPSSH`"
@@ -6052,7 +6104,7 @@ msgstr "`hyb_mgga_x_wr2scan` + `mgga_c_r2scan`"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2858
 #, python-brace-format
 msgid "{cspan}`2` **Double-hybrid GGA**"
-msgstr ""
+msgstr "{cspan}`2` **双杂化 GGA**"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2874
 msgid "`MPW2-PLYP`"
@@ -6069,12 +6121,12 @@ msgstr "`wB97X-2`"
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2888
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2892
 msgid "Custom mixing and `ExtParam`'s"
-msgstr ""
+msgstr "自定义混合和 `ExtParam`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2889
 #, python-brace-format
 msgid "{cspan}`2` **Double-hybrid meta-GGA**"
-msgstr ""
+msgstr "{cspan}`2` **双杂化 meta-GGA**"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2891
 msgid "`gga_x_mpw91` + `mgga_c_bc95`"
@@ -6091,7 +6143,7 @@ msgstr "`gga_x_pbe` + `mgga_c_bc95`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2895
 msgid "Custom mixing, uses D3(BJ)"
-msgstr ""
+msgstr "自定义混合，使用 D3(BJ)"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2896
 msgid "`DSD-PBEB95-D4`"
@@ -6099,7 +6151,7 @@ msgstr "`DSD-PBEB95-D4`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2898
 msgid "Custom mixing, uses D4"
-msgstr ""
+msgstr "自定义混合，使用 D4"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2905
 msgid "`SOS1-R2SCAN0-DH`"
@@ -6119,7 +6171,7 @@ msgstr "`SOS1-R2SCAN0-2`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2925
 msgid "Skala Functional"
-msgstr ""
+msgstr "Skala 泛函"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2927
 msgid ""
@@ -6127,6 +6179,7 @@ msgid ""
 "traditional functionals. The Skala functional, developed by Microsoft "
 "Research AI for Science is one of the best examples."
 msgstr ""
+"基于深度学习的 DFT 泛函已成为传统泛函的替代方案。由微软研究院 AI for Science 开发的 Skala 泛函便是其中最好的例子之一。"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2929
 #, python-brace-format
@@ -6143,34 +6196,38 @@ msgid ""
 "the GMTKN55 benchmark set), while retaining the asymptotic computational "
 "scaling of semi-local DFT and enabling GPU acceleration."
 msgstr ""
+"Skala 是一种可扩展的深度学习 meta-GGA XC "
+"泛函，旨在克服计算成本与预测精度之间的传统权衡{cite}`luise2026Skala`。它结合了一种神经网络架构，该架构能够从简单的基于半局域密度的特征中学习非局域电子表示，并采用基于大规模高精度波函数能量差数据集（400.000"
+" 个数据点）的训练策略。这使得 Skala 在广泛的主族化学领域能够达到与领先的杂化泛函相当甚至更高的精度（在 GMTKN55 "
+"基准测试集上的加权总平均绝对偏差为 2.80 kcal/mol），同时保持了半局域 DFT 的渐近计算标度，并支持 GPU 加速。"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2931
 msgid ""
 "To use Skala in ORCA, the user can request it via the simple input with the "
 "following flag:"
-msgstr ""
+msgstr "要在 ORCA 中使用 Skala，用户可以通过简单输入并使用以下标志来请求它："
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2937
 msgid "or through the `%method` block:"
-msgstr ""
+msgstr "或者通过 `%method` 块："
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2945
 msgid ""
 "A dispersion D3 correction with BJ damping (with B3LYP parameters) is added "
 "to the final energy."
-msgstr ""
+msgstr "最终能量中会添加带有 BJ 阻尼（使用 B3LYP 参数）的 D3 色散校正。"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2947
 msgid "The Skala functional is available for:"
-msgstr ""
+msgstr "Skala 泛函可用于："
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2948
 msgid "single point energy calculations"
-msgstr ""
+msgstr "单点能量计算"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2949
 msgid "analytical gradient (geometry optimization)"
-msgstr ""
+msgstr "解析梯度（几何优化）"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2951
 msgid ""
@@ -6181,6 +6238,8 @@ msgid ""
 " Actually, any property/method which requires functional derivatives from "
 "2nd order on will not work with Skala."
 msgstr ""
+"由于 Skala 泛函相对于不同量（密度、梯度不变量等）的二阶导数计算尚未在 ORCA 中实现，因此 Skala 目前不能与 TRAH、解析 SCF "
+"Hessian 矩阵或激发态性质结合使用。实际上，任何需要二阶及以上泛函导数的方法或性质均无法与 Skala 配合使用。"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2953
 msgid ""
@@ -6195,16 +6254,21 @@ msgid ""
 "is the default in ORCA). ORCA automatically detects which version is used, "
 "and proceeds accordingly."
 msgstr ""
+"ORCA 默认使用 Skala1.1 版本的泛函（最新版本）。该泛函可通过相应的 `skala.fun` 检查点文件获得，下载 `ORCA` "
+"时该文件与其他可执行文件位于同一位置。之前的 Skala 版本（如 Skala1.0）也可以与 ORCA 一起使用。用户需要从相应的网站下载它们。对于 "
+"Skala1.0，网址为 <https://huggingface.co/microsoft/skala-1.0>，而对于 Skala1.1，网址为 "
+"<https://huggingface.co/microsoft/skala-1.1>。之后，需要将文件重命名为 `skala.fun`（对于 "
+"Skala1.1，无需执行任何操作，因为它是 ORCA 中的默认设置）。ORCA 会自动检测所使用的版本，并相应地进行处理。"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2955
 msgid ""
 "If the user wants to provide a different path for the skala.fun checkpoint "
 "file, it can be done through the `%method block`:"
-msgstr ""
+msgstr "如果用户想要为 skala.fun 检查点文件提供不同的路径，可以通过 `%method block` 完成："
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2964
 msgid "Speed-up calculations with Skala"
-msgstr ""
+msgstr "加速 Skala 计算"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2966
 msgid ""
@@ -6213,25 +6277,26 @@ msgid ""
 "density, gradient invariants or kinetic energy density. The ORCA/Skala "
 "workflow works as follows:"
 msgstr ""
+"Skala 的工作方式与其他泛函略有不同，其他泛函的不同泛函导数是根据密度、梯度不变量或动能密度的值即时计算的。ORCA/Skala 的工作流程如下："
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2968
 msgid ""
 "The quantities needed by the Skala functional on the grid are stored in "
 "files"
-msgstr ""
+msgstr "Skala 泛函在网格上所需的量存储在文件中"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2969
 msgid ""
 "ORCA calls an executable that retrieves the files and through the checkpoint"
 " Skala file calculates the derivatives of the functional w.r.t the different"
 " quantities. The functional and derivatives are stored in output files."
-msgstr ""
+msgstr "ORCA 调用一个可执行文件来检索这些文件，并通过 Skala 检查点文件计算泛函相对于不同量的导数。泛函和导数存储在输出文件中。"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2970
 msgid ""
 "The output files from step 2 are processed by ORCA, which calculates then "
 "the XC potential and related quantities as done for the rest of functionals"
-msgstr ""
+msgstr "步骤 2 的输出文件由 ORCA 处理，随后由 ORCA 计算 XC 势及相关量，其方式与其他泛函相同"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2972
 msgid ""
@@ -6244,19 +6309,23 @@ msgid ""
 "with `!PAL(4x2)` spawns 4 groups of 2 workers each, so Skala is again called"
 " with `OMP_NUM_THREADS=2`."
 msgstr ""
+"步骤 1 和步骤 3 与任何其他泛函一样，在批次上并行运行。对于步骤 2，我们通过使用与 MPI 进程数相同数量的 OpenMP "
+"线程来优化计算成本。因此，对于使用 `PAL2` 的单点或梯度计算，Skala 以 `OMP_NUM_THREADS=2` 调用。对于使用工作组并行（如"
+" NumFreq、GOAT 或 NEB）的计算，Skala 以 `NProcs_Group` 的值调用。例如，使用 `!PAL(4x2)` 的 "
+"NumFreq 计算会生成 4 个组，每组 2 个工作进程，因此 Skala 再次以 `OMP_NUM_THREADS=2` 调用。"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2978
 msgid ""
 "The user can also request a different number of threads to call Skala via "
 "the `NThreads_Skala` flag in the `%method block`:"
-msgstr ""
+msgstr "用户还可以通过 `%method block` 中的 `NThreads_Skala` 标志请求不同数量的线程来调用 Skala："
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2986
 msgid ""
 "However, this path is in general not encouraged/needed, and if chosen, the "
 "user has to make sure that the submission script accounts for the requested "
 "resources."
-msgstr ""
+msgstr "然而，通常并不推荐也无需采用这种方式；若选择手动指定，用户必须确保作业提交脚本中已相应分配所请求的资源。"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2988
 #, python-brace-format
@@ -6266,10 +6335,13 @@ msgid ""
 "the processor binding to `none`, as described in that section, can improve "
 "performance."
 msgstr ""
+"有关并行的更多详细信息，请参见 "
+"{ref}`sec:essentials.parallel.hints.multiprocess`。另请注意，按照该节所述将处理器绑定设置为 "
+"`none` 可以提高性能。"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2992
 msgid "Installing LibTorch"
-msgstr ""
+msgstr "安装 LibTorch"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2994
 msgid ""
@@ -6280,6 +6352,9 @@ msgid ""
 "available, the version 2.14.1 is the one used in the compilation/testing of "
 "ORCA with Skala, so we recommend the user to stick to it."
 msgstr ""
+"ORCA/Skala 接口与常规 ORCA/DFT 工作流程的一个主要区别在于 ORCA 需要访问 libtorch 库。这些库不随 ORCA "
+"的其他可执行文件一起分发，必须单独安装。虽然有多个 LibTorch 版本可用，但 ORCA 与 Skala 编译/测试时使用的是 2.14.1 "
+"版本，因此我们建议用户统一使用该版本。"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:2997
 msgid ""
@@ -6289,6 +6364,8 @@ msgid ""
 "support, download and extract the precompiled LibTorch 2.14.1 distribution "
 "using:"
 msgstr ""
+"有关安装和可用下载选项的一般信息，请访问 PyTorch 网站：<https://pytorch.org/>。最简单的方法是下载预构建的 "
+"LibTorch 版本。例如，对于支持 CPU 的 Linux，使用以下命令下载并解压预编译的 LibTorch 2.14.1 发行版："
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:3001
 msgid ""
@@ -6300,7 +6377,7 @@ msgstr ""
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:3003
 msgid "Afterwards, unzip the downloaded file:"
-msgstr ""
+msgstr "之后，解压下载的文件："
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:3005
 msgid "`unzip 'libtorch-shared-with-deps-2.14.1+cpu.zip'`"
@@ -6312,6 +6389,7 @@ msgid ""
 "libraries required by Skala. Other available distributions can be found on "
 "the LibTorch CPU download page:"
 msgstr ""
+"这将创建一个包含 Skala 所需头文件和共享库的 `libtorch` 目录。其他可用发行版可以在 LibTorch CPU 下载页面找到："
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:3010
 msgid "`https://download.pytorch.org/libtorch/cpu/`"
@@ -6321,7 +6399,7 @@ msgstr "`https://download.pytorch.org/libtorch/cpu/`"
 msgid ""
 "Alternatively, users can compile LibTorch themselves by following the "
 "instructions on the PyTorch C++ documentation website:"
-msgstr ""
+msgstr "或者，用户可以按照 PyTorch C++ 文档网站上的说明自行编译 LibTorch："
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:3015
 msgid "`https://docs.pytorch.org/cppdocs/installing.html`"
@@ -6329,7 +6407,7 @@ msgstr "`https://docs.pytorch.org/cppdocs/installing.html`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:3017
 msgid "The source code and build instructions are also available on:"
-msgstr ""
+msgstr "源代码和构建说明也可在以下位置获得："
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:3019
 msgid "`https://github.com/pytorch/pytorch`"
@@ -6339,7 +6417,7 @@ msgstr "`https://github.com/pytorch/pytorch`"
 msgid ""
 "When compiling from source, one has to select version 2.14.1 and ensure that"
 " the resulting libraries are compatible with the Skala executable."
-msgstr ""
+msgstr "从源代码编译时，必须选择 2.14.1 版本，并确保生成的库与 Skala 可执行文件兼容。"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:3023
 msgid ""
@@ -6348,6 +6426,8 @@ msgid ""
 "distribution must be compatible with this ABI setting. One has to ensure "
 "that the selected precompiled version satisfies this requirement."
 msgstr ""
+"Skala 可执行文件是使用选项 `-D_GLIBCXX_USE_CXX11_ABI=1` 编译的。因此，下载的 LibTorch 发行版必须与此 "
+"ABI 设置兼容。必须确保所选的预编译版本满足此要求。"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:3027
 msgid ""
@@ -6359,6 +6439,9 @@ msgid ""
 "`/home/user/libtorch/lib`. After that, from a `bash` shell one has to "
 "execute:"
 msgstr ""
+"安装 LibTorch 后，包含其共享库的目录（`lib` 子目录）必须包含在 `LD_LIBRARY_PATH` 环境变量中。这允许系统在运行时定位 "
+"Skala 所需的库。假设 LibTorch 被解压到 `/home/user/libtorch`。那么库目录将是 "
+"`/home/user/libtorch/lib`。之后，在 `bash` shell 中必须执行："
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:3033
 msgid "`export LD_LIBRARY_PATH=\"/home/user/libtorch/lib:\\$LD_LIBRARY_PATH\"`"
@@ -6366,7 +6449,7 @@ msgstr "`export LD_LIBRARY_PATH=\"/home/user/libtorch/lib:\\$LD_LIBRARY_PATH\"`"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:3035
 msgid "From a `tcsh` shell, the command would be:"
-msgstr ""
+msgstr "在 `tcsh` shell 中，命令将是："
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:3037
 msgid "`setenv LD_LIBRARY_PATH \"/home/user/libtorch/lib\"`"
@@ -6378,6 +6461,8 @@ msgid ""
 "path to the LibTorch library directory, and then one can run calculations "
 "with ORCA in combination with the Skala functional."
 msgstr ""
+"在这两种情况下，都必须将 `/home/user/libtorch/lib` 替换为 LibTorch 库目录的实际路径，然后就可以结合 Skala "
+"泛函运行 ORCA 计算了。"
 
 #: ../../source/contents/modelchemistries/DensityFunctionalTheory.md:1570
 msgid "SCS/SOS-B2PLYP21: CTss: 0.000; CTos: 0.334; CUss: 0.000; CUos: 0.283."

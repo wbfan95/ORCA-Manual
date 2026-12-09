@@ -83,7 +83,7 @@ msgstr "不能使用 `edit orca.out`，因为这会导致共享冲突。"
 
 #: ../../source/contents/quickstartguide/running.md:64
 msgid "A Simple Example"
-msgstr ""
+msgstr "一个简单示例"
 
 #: ../../source/contents/quickstartguide/running.md:66
 msgid ""
@@ -120,3 +120,5 @@ msgid ""
 "{ref}`sec:quickstartguide.hellowater` will guide you through your first "
 "steps with ORCA."
 msgstr ""
+"有关 ORCA 输入文件语法的更多细节可参见 {ref}`sec:essentials.input` "
+"一节，{ref}`sec:quickstartguide.hellowater` 一节将引导用户完成使用 ORCA 的最初几步。"

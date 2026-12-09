@@ -55,6 +55,11 @@ msgid ""
 "MRCI](#sec:modelchemistries.autoci.ficmrci)) are available and described "
 "elsewhere in the manual."
 msgstr ""
+"内收缩（internally contracted）多参考方法（如 [N "
+"电子价态微扰理论（NEVPT2）](sec:modelchemistries.nevpt2)）则不存在这些瓶颈。在这类方法中，激发是相对于整个参考波函数定义的。手册中有若干内收缩方法（[NEVPT2](sec:modelchemistries.nevpt2)、[NEVPT4(SD)](sec:modelchemistries.autoci.ficnevpt.nevpt4)、[FIC-"
+"MRCC](sec:modelchemistries.autoci.ficmrcc2)、[RIC-"
+"MRCC](sec:modelchemistries.autoci.ricmrcc) 和 [FIC-"
+"MRCI](#sec:modelchemistries.autoci.ficmrci)）可用，并在其他章节中介绍。"
 
 #: ../../source/contents/modelchemistries/mrci.md:22
 msgid ""
@@ -494,6 +499,23 @@ msgid ""
 "allowed to allocate for integrals and for trial and sigma-vectors "
 "respectively."
 msgstr ""
+"变量 `EUnselOpt` 与 `DavidsonOpt` 控制 MR-CI 能量的校正。`EUnselOpt` 指定把 MR-CI 能量外推到零阈值"
+" T$_{\\text{Sel} }$ 的方式。这里我们选择在变分步骤*之后*完整地进行一次 MR-MP2 "
+"计算来补上缺失的贡献，即使用参考波函数的弛豫部分作为 MR-PT 的 0$^{\\text{th} }$ 阶态。`DavidsonOpt` "
+"控制对更高阶取代效应所作估计的类型。同样有多种选择（Davidson1 {cite}`davidson-1`、Davidson2 "
+"{cite}`davidson-2`、Siegbahn {cite}`siegbahn_correction` 和 Pople "
+"{cite}`pople_correction`，见下文），但最常用的（尽管存在一些实际缺陷）无疑是 `Davidson1`（关于不同选项的比较，另见 "
+"{cite}`Duch_CI_extensivity_corrections`）。标志 `UseIVOs` 指示程序使用“改进虚轨道”（improved"
+" virtual orbitals）。这类虚轨道来自对一个 Fock 算符的对角化，该 Fock "
+"算符对应有一个电子已从价层轨道中以平均方式移除的体系。因此，这些轨道“感受”到的只是 $N-1$ 电子的势场（这正是所需的），不像 Hartree-"
+"Fock 计算得到的标准虚轨道那样弥散。如果向 MR-CI 模块输入 DFT "
+"轨道（这是完全允许的，而且在某些情况下（例如过渡金属配合物）也是推荐的），则建议关闭该标志，因为 DFT 轨道在这方面已经足够好。两个阈值 `Tsel`"
+" 与 `Tpre` 已在上文解释过，分别是一级相互作用空间和参考空间的选择判据。`Tsel` 以 Eh 为单位，指某个给定激发 CSF 的二阶 MR-"
+"MP2 能量贡献。10$^{-6}$ Eh 是相当不错的取值。要得到可靠的跃迁能，需从 $\\approx 10^{-5}$ "
+"开始；但总能量随该参数收敛得相当慢，这是逐个选择型 CI 流程最大的缺点之一！（见下文）。`Tpre` "
+"无量纲，指给定初始参考组态在给定初始参考空间对角化后的*权重*（10$^{-4\\, }$ 是相当好的取值，几乎没有必要再取低很多。诸如 "
+"10$^{-2}$ 这样的激进取值只会选出给定目标态真正起主导作用的组态，可以节省时间。中间取值并不特别推荐）。参数 `MaxMemInt` 与 "
+"`MaxMemVec` 告诉程序分别为积分以及试探向量与 σ 向量分配多少内存（以 MB 为单位）。"
 
 #: ../../source/contents/modelchemistries/mrci.md:381
 msgid ""
@@ -1514,7 +1536,7 @@ msgstr "(d) MO 12(LUMO)"
 
 #: ../../source/contents/modelchemistries/mrci.md:1900
 msgid "Frontier MOs of the Ozone Molecule."
-msgstr ""
+msgstr "臭氧分子的前线分子轨道。"
 
 #: ../../source/contents/modelchemistries/mrci.md:1904
 #, python-brace-format
@@ -1614,7 +1636,7 @@ msgstr "(f) CCSD(T)/MRCI+Q 差值"
 msgid ""
 "2D potential energy surface for the $ O_3 $ molecule calculated with "
 "different methods"
-msgstr ""
+msgstr "用不同方法计算的 $ O_3 $ 分子二维势能面"
 
 #: ../../source/contents/modelchemistries/mrci.md:1990
 msgid ""
@@ -1679,7 +1701,7 @@ msgstr "(b)  "
 msgid ""
 "Rotation of stilbene around the central double bond using a CASSCF(2,2) "
 "reference and correlating the reference with MR-MP2."
-msgstr ""
+msgstr "使用 CASSCF(2,2) 参考波函数并用 MR-MP2 对参考波函数进行相关，计算二苯乙烯绕中心双键的旋转。"
 
 #: ../../source/contents/modelchemistries/mrci.md:2042
 msgid ""
@@ -2358,7 +2380,7 @@ msgid ""
 "(XAS) and resonant inelastic scattering (RIXS) spectra."
 msgstr ""
 "与 {ref}`sec:casscf.CoreExitedStates.detailed` 一节介绍的 CASCI/NEVPT2 计算流程类似，从 "
-"ORCA 4.2 起，MRCI 模块可用于计算芯激发光谱，即 X 射线吸收（XAS）与共振非弹性X射线散射（RIXS）光谱。"
+"ORCA 4.2 起，MRCI 模块可用于计算芯激发光谱，即 X 射线吸收（XAS）与共振非弹性 X 射线散射（RIXS）光谱。"
 
 #: ../../source/contents/modelchemistries/mrci.md:3105
 #, python-brace-format

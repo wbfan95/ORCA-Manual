@@ -40,6 +40,14 @@ msgid ""
 "available keywords and options can be found in "
 "{numref}`sec:structurereactivity.solvator.keywords`."
 msgstr ""
+"SOLVATOR 是一种向给定体系自动添加显式溶剂分子的算法。默认情况下，SOLVATOR 使用 "
+"[DOCKER](sec:structurereactivity.docker) "
+"算法。若需要添加非常多的溶剂分子，可以使用一种非常快速但精度较低的[随机方法](sec:structurereactivity.solvator.stochastic)。[ALPB"
+" "
+"溶剂化模型](sec:modelchemistries.semiempirical.xtb.solvation)用于在生成的簇周围构建隐式连续介质溶剂化。目前"
+" SOLVATOR **只能**与 [GFN-xTB 和 GFN-FF "
+"方法](sec:modelchemistries.semiempirical.xtb)配合使用。可用关键字和选项的完整列表见 "
+"{numref}`sec:structurereactivity.solvator.keywords`。"
 
 #: ../../source/contents/structurereactivity/solvator.md:9
 msgid ""
@@ -65,6 +73,9 @@ msgid ""
 "providing a [custom "
 "solvent](sec:structurereactivity.solvator.customsolvents)."
 msgstr ""
+"默认的 SOLVATOR 通过 `%solvator` 块调用，并用 `NSolv <integer>` 定义溶剂分子的数目。要添加的溶剂既可以从 "
+"ORCA 内部溶剂库中选取，配合 `!ALPB(<solvent>)` 简单输入关键字使用（参见 "
+"{numref}`tab:modelchemistries.semiempirical.xtb.solvation.solvents`），也可以通过提供[自定义溶剂](sec:structurereactivity.solvator.customsolvents)来指定。"
 
 #: ../../source/contents/structurereactivity/solvator.md:18
 msgid ""
@@ -74,6 +85,9 @@ msgid ""
 "`!NormalDock` or even `!CompleteDock` may be used, however these approaches "
 "will be much slower!"
 msgstr ""
+"SOLVATOR 默认会使用 `ClusterMode Docking`，其设置等同于 `!QuickDock`（参见 "
+"[DOCKER](sec:structurereactivity.docker)）。若要获得更精确的结果，可以使用 `!NormalDock` 甚至 "
+"`!CompleteDock`，但这些方法会慢得多！"
 
 #: ../../source/contents/structurereactivity/solvator.md:19
 #, python-brace-format, python-format
@@ -81,6 +95,8 @@ msgid ""
 "All options related to the docking process can be controlled via the "
 "`%docker` block as described in {numref}`sec:structurereactivity.docker`."
 msgstr ""
+"与对接过程相关的所有选项都可以通过 `%docker` 块控制，如 {numref}`sec:structurereactivity.docker` "
+"所述。"
 
 #: ../../source/contents/structurereactivity/solvator.md:20
 #, python-format
@@ -90,6 +106,8 @@ msgid ""
 "respected during the docking of the solvent, but can only be given for the "
 "solute."
 msgstr ""
+"在 `%geom` "
+"块中给出的所有选项（例如[约束](sec:structurereactivity.geomopt.constrained)等）在溶剂对接过程中都会被遵守，但只能针对溶质给出。"
 
 #: ../../source/contents/structurereactivity/solvator.md:31
 msgid ""
@@ -124,6 +142,8 @@ msgid ""
 "frozen by default in the SOLVATOR algorithm. Set `FixSolute false` in the "
 "`%solvator` block to change that."
 msgstr ""
+"与 [DOCKER](sec:structurereactivity.docker) 不同，SOLVATOR 算法中默认冻结溶质。若要改变这一行为，请在"
+" `%solvator` 块中设置 `FixSolute false`。"
 
 #: ../../source/contents/structurereactivity/solvator.md:111
 #, python-brace-format
@@ -131,6 +151,8 @@ msgid ""
 "The solvated Histidine molecule generated this way is depicted in "
 "{numref}`fig:structurereactivity.solvator.basicusage.his_water`."
 msgstr ""
+"以这种方式生成的溶剂化组氨酸分子如 "
+"{numref}`fig:structurereactivity.solvator.basicusage.his_water` 所示。"
 
 #: ../../source/contents/structurereactivity/solvator.md:116
 msgid "Three water molecules added to Histidine by the SOLVATOR."
@@ -150,6 +172,9 @@ msgid ""
 "custom solvent molecule can be provided in `.xyz` format via the "
 "`SolventFile` keyword in the `%solvator` block."
 msgstr ""
+"SOLVATOR 方法本身对溶剂不敏感，原则上可以使用任何其他溶剂。如果所需的溶剂不在 ORCA "
+"的[内部溶剂数据库](tab:modelchemistries.semiempirical.xtb.solvation.solvents)中，可以在 "
+"`%solvator` 块中通过 `SolventFile` 关键字以 `.xyz` 格式提供自定义溶剂分子。"
 
 #: ../../source/contents/structurereactivity/solvator.md:130
 msgid ""
@@ -162,6 +187,10 @@ msgid ""
 "available solvent. Currently, it is not possible to define custom dielectric"
 " constants for ALPB."
 msgstr ""
+"与 [DOCKER](sec:structurereactivity.docker) 相同，可以在 `solvent_file_name.xyz` "
+"的注释行中以两个整数的形式为溶剂指定 `charge` 和 `multiplicty`（默认为中性闭壳层）。由于 `ALPB` "
+"方法仅支持有限数量的[可用溶剂](tab:modelchemistries.semiempirical.xtb.solvation.solvents)，因此应将介电常数"
+" $\\epsilon$ 近似为最接近的可用溶剂。目前尚无法为 ALPB 自定义介电常数。"
 
 #: ../../source/contents/structurereactivity/solvator.md:132
 #, python-brace-format
@@ -173,10 +202,13 @@ msgid ""
 "similar. The resulting cluster is depicted in "
 "{numref}`fig:structurereactivity.solvator.customsolvents.his_isoprop`."
 msgstr ""
+"例如，可以通过提供 `isopropanol.xyz` 文件来使用异丙醇作为溶剂。此时，异丙醇的介电常数近似取乙醇的数值。由于 ALPB "
+"隐式溶剂化是相当粗糙的隐式溶剂化模型，结果仍会足够相似。所得的簇如 "
+"{numref}`fig:structurereactivity.solvator.customsolvents.his_isoprop` 所示。"
 
 #: ../../source/contents/structurereactivity/solvator.md:165
 msgid "Three iso-propanol molecules added by the SOLVATOR."
-msgstr ""
+msgstr "由 SOLVATOR 添加的三个异丙醇分子。"
 
 #: ../../source/contents/structurereactivity/solvator.md:169
 msgid "Stochastic Method"
@@ -189,6 +221,8 @@ msgid ""
 " the `Stochastic` mode will be significantly faster. It can be invoked via "
 "the `ClusterMode Stochastic` keyword in the `%solvator` block."
 msgstr ""
+"若需要添加非常多的显式溶剂分子，`Stochastic` 模式会显著更快。它可以通过 `%solvator` 块中的 `ClusterMode "
+"Stochastic` 关键字调用。"
 
 #: ../../source/contents/structurereactivity/solvator.md:174
 msgid ""
@@ -196,6 +230,8 @@ msgid ""
 "accurate as `ClusterMode Docking`! Nonetheless it is useful for quite a few "
 "applications."
 msgstr ""
+"`ClusterMode Stochastic` 是一种概率性方法，其精度远不如 `ClusterMode "
+"Docking`！尽管如此，它在不少应用中依然很有用。"
 
 #: ../../source/contents/structurereactivity/solvator.md:188
 #, python-brace-format
@@ -205,11 +241,12 @@ msgid ""
 "molecule "
 "({numref}`fig:structurereactivity.solvator.stochastic.his_100water`)."
 msgstr ""
+"输出与默认方式生成的输出会略有不同。在此示例中，一百个水分子在几秒内就被添加到组氨酸分子上（{numref}`fig:structurereactivity.solvator.stochastic.his_100water`）。"
 
 #: ../../source/contents/structurereactivity/solvator.md:224
 msgid ""
 "A hundred water molecules added to Histidine using `ClusterMode Stochastic`."
-msgstr ""
+msgstr "使用 `ClusterMode Stochastic` 添加到组氨酸上的一百个水分子。"
 
 #: ../../source/contents/structurereactivity/solvator.md:228
 msgid "Details on the Stochastic Method"
@@ -223,6 +260,8 @@ msgid ""
 "consistent EEQ charges {cite}`caldeweyher2019` as part of an simplistic "
 "potential to guide the placing of polar molecules in a more reasonable way."
 msgstr ""
+"`ClusterMode Stochastic` 基本上是通过随机试错来确定溶剂的放置。该算法实际上将自洽 EEQ 电荷 "
+"{cite}`caldeweyher2019` 的信息用作简化势的一部分，以更合理的方式引导极性分子的放置。"
 
 #: ../../source/contents/structurereactivity/solvator.md:232
 msgid ""
@@ -264,7 +303,7 @@ msgid ""
 "The `Stochastic` mode then consists of finding the correct solvent placement"
 " that minimizes $V$ for a given solute. The damping function is there to "
 "ensure that:"
-msgstr ""
+msgstr "`Stochastic` 模式的要点在于为给定溶质找出使 $V$ 最小化的正确溶剂放置位置。阻尼函数的作用在于保证："
 
 #: ../../source/contents/structurereactivity/solvator.md:248
 msgid "The electrostatic interaction decays strongly with distance,"
@@ -283,6 +322,7 @@ msgid ""
 "the solvent shell such that it does look like the actual result one would "
 "expect from a more elaborate calculation, but with essentially zero cost."
 msgstr ""
+"其结果是溶剂分子被放置得尽可能靠近溶质，并使静电相互作用最大化。这有助于构建出与更精细计算所得预期结果十分接近的溶剂壳层，而计算成本几乎为零。"
 
 #: ../../source/contents/structurereactivity/solvator.md:253
 msgid ""
@@ -297,6 +337,8 @@ msgid ""
 "the $R_{min}$ is defined as the distance to the centroid of the solute, "
 "instead of that of the closest atom pair instead."
 msgstr ""
+"使用[`Droplet` 模式](sec:structurereactivity.solvator.droplets)时，$R_{min}$ "
+"定义为到溶质几何中心的距离，而不是最近原子对的距离。"
 
 #: ../../source/contents/structurereactivity/solvator.md:266
 #, python-format
@@ -305,6 +347,7 @@ msgid ""
 "just set `%solvator UseEEQCharges false end`. In the future other charge "
 "models will be available as well."
 msgstr ""
+"如果出于任何原因不希望包含静电成分，只需设置 `%solvator UseEEQCharges false end`。将来还会提供其他电荷模型。"
 
 #: ../../source/contents/structurereactivity/solvator.md:269
 msgid "Creating a Droplet"
@@ -315,6 +358,8 @@ msgid ""
 "The droplet mode and its variants are only available for [`ClusterMode "
 "Stochastic`](sec:structurereactivity.solvator.stochastic)."
 msgstr ""
+"液滴模式及其变体仅适用于 [`ClusterMode "
+"Stochastic`](sec:structurereactivity.solvator.stochastic)。"
 
 #: ../../source/contents/structurereactivity/solvator.md:275
 msgid ""
@@ -326,6 +371,9 @@ msgid ""
 " the solvator will add solvent molecules until the desired radius is "
 "reached."
 msgstr ""
+"常规的随机方法会围绕溶质、依照其形状和拓扑生成一个溶剂化球层。如有需要，可以启用 `Droplet` 模式来创建球形液滴，其大小既可以由通过 "
+"`NSolv` 添加的溶剂分子数目控制，也可以由通过 `Radius` 关键字控制的预定半径控制。若给定了预定半径，SOLVATOR "
+"会持续添加溶剂分子，直至达到所需半径。"
 
 #: ../../source/contents/structurereactivity/solvator.md:277
 #, python-brace-format
@@ -334,6 +382,8 @@ msgid ""
 " defined by `NSolv` the resulting cluster will look like "
 "{numref}`fig:structurereactivity.solvator.droplets.his_100water_droplet`."
 msgstr ""
+"球形液滴通过 `Droplet true` 关键字启用。若大小由 `NSolv` 定义，所得的簇将如 "
+"{numref}`fig:structurereactivity.solvator.droplets.his_100water_droplet` 所示。"
 
 #: ../../source/contents/structurereactivity/solvator.md:294
 msgid ""
@@ -346,7 +396,7 @@ msgid ""
 "If the maximum radius is defined by `Radius` the SOLVATOR will add as many "
 "molecules as necessary until the radius is reached. The radius is always "
 "taken from the centroid of the solute."
-msgstr ""
+msgstr "若最大半径由 `Radius` 定义，SOLVATOR 将按需添加分子，直至达到该半径。半径始终从溶质的几何中心量起。"
 
 #: ../../source/contents/structurereactivity/solvator.md:310
 #, python-brace-format
@@ -356,6 +406,8 @@ msgid ""
 "cluster is depicted in "
 "{numref}`fig:structurereactivity.solvator.droplets.his_rad15`."
 msgstr ""
+"对于此示例，输出会打印实际达到的液滴半径以及达到该半径所需的分子数目，本例中为 668。所得的簇如 "
+"{numref}`fig:structurereactivity.solvator.droplets.his_rad15` 所示。"
 
 #: ../../source/contents/structurereactivity/solvator.md:321
 msgid ""
@@ -374,6 +426,8 @@ msgid ""
 "such that they fill most of the first solvation sphere around the solute "
 "before being placed further."
 msgstr ""
+"若使用基于 `ClusterMode Docking` "
+"的默认方法，会加入一个虚拟壁势，以保证在把溶剂放到更远处之前，先让它们填满溶质周围第一溶剂化球层的大部分。"
 
 #: ../../source/contents/structurereactivity/solvator.md:330
 #, python-brace-format
@@ -383,6 +437,8 @@ msgid ""
 "single outer wall potential is used {cite}`spicher_automated_2022`. "
 "Otherwise, the present algorithm is independent and unrelated to it."
 msgstr ""
+"这在一定程度上类似于 Stefan Grimme 教授课题组最近发表的工作（称为 \"quantum cluster "
+"growth\"），但这里只使用单个外壁势 {cite}`spicher_automated_2022`。除此之外，本算法是独立的，与该工作无关。"
 
 #: ../../source/contents/structurereactivity/solvator.md:333
 #, python-brace-format
@@ -393,6 +449,7 @@ msgid ""
 "of the solvent in all directions "
 "({numref}`fig:structurereactivity.solvator.wallpotential.his_wall`)."
 msgstr ""
+"从前几节讨论的组氨酸示例的输出可以看出，默认情况下会构建一个椭球形势，其尺寸保证在所有方向上都能包住溶质并再加上至少一个溶剂分子（{numref}`fig:structurereactivity.solvator.wallpotential.his_wall`）。"
 
 #: ../../source/contents/structurereactivity/solvator.md:342
 msgid ""
@@ -409,6 +466,8 @@ msgid ""
 "initial wall by about half the sum of the maximum dimensions of solute plus "
 "solvent for each unit."
 msgstr ""
+"`%solvator` 块中的单一参数 `SolvWallFac` 定义该壁在溶质之外向外延伸的程度。其默认值为 1.0，每增大 1 "
+"个单位，默认初始壁大约增大溶质与溶剂最大尺寸之和的一半。"
 
 #: ../../source/contents/structurereactivity/solvator.md:347
 msgid ""
@@ -432,13 +491,15 @@ msgid ""
 " results are always obtained on the same machine if calculations are "
 "repeated."
 msgstr ""
+"`Docking` 和 `Stochastic` 两种簇模式本质上都依赖于随机数。不过，ORCA "
+"设置了固定的随机数种子，因此在同一台机器上重复计算时总能得到相同的结果。"
 
 #: ../../source/contents/structurereactivity/solvator.md:354
 #, python-format
 msgid ""
 "In order to make both fully random, please use the `RandomSolvation true` "
 "keyword in the `%solvator` block."
-msgstr ""
+msgstr "若要使两者完全随机，请在 `%solvator` 块中使用 `RandomSolvation true` 关键字。"
 
 #: ../../source/contents/structurereactivity/solvator.md:357
 msgid "Vacuum Search"
@@ -463,6 +524,9 @@ msgid ""
 "to compute energies and gradients. In the `Stochastic` method, the "
 "$\\epsilon_{solv}$ will be set to 1.0."
 msgstr ""
+"这在尝试生成仅能在气相中形成的溶质加溶剂聚集体时非常有用，此时周围没有其他溶剂分子。这可以通过 `%solvator` 块中的 "
+"`VacuumSearch true` 关键字设置，此时隐式溶剂化方法将被忽略，不用于计算能量和梯度。在 `Stochastic` "
+"方法中，$\\epsilon_{solv}$ 将被设为 1.0。"
 
 #: ../../source/contents/structurereactivity/solvator.md:364
 msgid ""
@@ -481,10 +545,12 @@ msgid ""
 "{numref}`tab:structurereactivity.solvator.keywords.block` and "
 "{numref}`tab:structurereactivity.solvator.keywords.simple`."
 msgstr ""
+"SOLVATOR 相关关键字的集合见 {numref}`tab:structurereactivity.solvator.keywords.block`"
+" 和 {numref}`tab:structurereactivity.solvator.keywords.simple`。"
 
 #: ../../source/contents/structurereactivity/solvator.md:375
 msgid "Simple input keywords related to the SOLVATOR workflow."
-msgstr ""
+msgstr "与 SOLVATOR 工作流相关的简单输入关键字。"
 
 #: ../../source/contents/structurereactivity/solvator.md:379
 #: ../../source/contents/structurereactivity/solvator.md:403
@@ -503,7 +569,7 @@ msgstr "`ALPB(<solvent>)`"
 #: ../../source/contents/structurereactivity/solvator.md:383
 msgid ""
 "Select the implicit solvent model and solvent from ORCA's solvent library"
-msgstr ""
+msgstr "从 ORCA 的溶剂库中选择隐式溶剂模型和溶剂"
 
 #: ../../source/contents/structurereactivity/solvator.md:385
 msgid "`QuickDock`"
@@ -513,7 +579,7 @@ msgstr "`QuickDock`"
 msgid ""
 "Use the quick docking settings for the default docking-based solvation "
 "workflow"
-msgstr ""
+msgstr "对默认的基于对接的溶剂化工作流使用快速对接设置"
 
 #: ../../source/contents/structurereactivity/solvator.md:388
 msgid "`NormalDock`"
@@ -521,7 +587,7 @@ msgstr "`NormalDock`"
 
 #: ../../source/contents/structurereactivity/solvator.md:389
 msgid "Use more accurate docking settings than `QuickDock`"
-msgstr ""
+msgstr "使用比 `QuickDock` 更精确的对接设置"
 
 #: ../../source/contents/structurereactivity/solvator.md:391
 msgid "`CompleteDock`"
@@ -529,12 +595,12 @@ msgstr "`CompleteDock`"
 
 #: ../../source/contents/structurereactivity/solvator.md:392
 msgid "Use the most elaborate docking settings, at significantly higher cost"
-msgstr ""
+msgstr "使用最精细的对接设置，但成本显著更高"
 
 #: ../../source/contents/structurereactivity/solvator.md:399
 #, python-format
 msgid "`%solvator` block input keywords for the SOLVATOR algorithm."
-msgstr ""
+msgstr "SOLVATOR 算法的 `%solvator` 块输入关键字。"
 
 #: ../../source/contents/structurereactivity/solvator.md:404
 msgid "Options"
@@ -551,7 +617,7 @@ msgstr "`10`"
 
 #: ../../source/contents/structurereactivity/solvator.md:409
 msgid "Number of explicit solvent molecules to be added"
-msgstr ""
+msgstr "要添加的显式溶剂分子数目"
 
 #: ../../source/contents/structurereactivity/solvator.md:411
 msgid "`SolventFile`"
@@ -565,7 +631,7 @@ msgstr "`\"solvent_file_name.xyz\"`"
 msgid ""
 "File for custom solvents; not needed for the regular solvents available via "
 "`ALPB(<solvent>)`. Charge and multiplicity can be given on the comment line"
-msgstr ""
+msgstr "自定义溶剂所用文件；通过 `ALPB(<solvent>)` 提供的常规溶剂不需要此文件。电荷和多重度可在注释行中给出"
 
 #: ../../source/contents/structurereactivity/solvator.md:415
 msgid "`ClusterMode`"
@@ -577,7 +643,7 @@ msgstr "`Docking`"
 
 #: ../../source/contents/structurereactivity/solvator.md:417
 msgid "Docking method for adding new solvent molecules (default)"
-msgstr ""
+msgstr "用于添加新溶剂分子的对接方法（默认）"
 
 #: ../../source/contents/structurereactivity/solvator.md:420
 msgid "`Stochastic`"
@@ -586,7 +652,7 @@ msgstr "`Stochastic`"
 #: ../../source/contents/structurereactivity/solvator.md:421
 msgid ""
 "Stochastic method for adding new solvent molecules; default is `Docking`"
-msgstr ""
+msgstr "用于添加新溶剂分子的随机方法；默认为 `Docking`"
 
 #: ../../source/contents/structurereactivity/solvator.md:423
 msgid "`PrintLevel`"
@@ -598,7 +664,7 @@ msgstr "`Low`"
 
 #: ../../source/contents/structurereactivity/solvator.md:425
 msgid "Low level of print verbosity"
-msgstr ""
+msgstr "低详细程度的打印"
 
 #: ../../source/contents/structurereactivity/solvator.md:428
 msgid "`Normal`"
@@ -606,7 +672,7 @@ msgstr "`Normal`"
 
 #: ../../source/contents/structurereactivity/solvator.md:429
 msgid "Normal level of print verbosity (default)"
-msgstr ""
+msgstr "正常详细程度的打印（默认）"
 
 #: ../../source/contents/structurereactivity/solvator.md:432
 msgid "`High`"
@@ -614,7 +680,7 @@ msgstr "`High`"
 
 #: ../../source/contents/structurereactivity/solvator.md:433
 msgid "High level of print verbosity"
-msgstr ""
+msgstr "高详细程度的打印"
 
 #: ../../source/contents/structurereactivity/solvator.md:435
 msgid "`RandomSolvation`"
@@ -628,7 +694,7 @@ msgstr "`false`"
 
 #: ../../source/contents/structurereactivity/solvator.md:437
 msgid "Make the process completely random (default = `false`)"
-msgstr ""
+msgstr "使其完全随机（默认 = `false`）"
 
 #: ../../source/contents/structurereactivity/solvator.md:439
 msgid "`FixSolute`"
@@ -641,7 +707,7 @@ msgstr "`true`"
 
 #: ../../source/contents/structurereactivity/solvator.md:441
 msgid "Keep the solute constrained (default = `true`)"
-msgstr ""
+msgstr "保持溶质受约束（默认 = `true`）"
 
 #: ../../source/contents/structurereactivity/solvator.md:443
 msgid "`VacuumSearch`"
@@ -649,12 +715,12 @@ msgstr "`VacuumSearch`"
 
 #: ../../source/contents/structurereactivity/solvator.md:445
 msgid "Activate the search in vacuum (default = `false`)"
-msgstr ""
+msgstr "启用真空搜索（默认 = `false`）"
 
 #: ../../source/contents/structurereactivity/solvator.md:447
 #, python-brace-format
 msgid "{cspan}`2` *Stochastic Method:*"
-msgstr ""
+msgstr "{cspan}`2` *随机方法：*"
 
 #: ../../source/contents/structurereactivity/solvator.md:449
 msgid "`UseEEQCharges`"
@@ -662,7 +728,7 @@ msgstr "`UseEEQCharges`"
 
 #: ../../source/contents/structurereactivity/solvator.md:451
 msgid "Use EEQ charges during the stochastic mode (default = `true`)"
-msgstr ""
+msgstr "在随机模式下使用 EEQ 电荷（默认 = `true`）"
 
 #: ../../source/contents/structurereactivity/solvator.md:453
 msgid "`Droplet`"
@@ -670,7 +736,7 @@ msgstr "`Droplet`"
 
 #: ../../source/contents/structurereactivity/solvator.md:455
 msgid "Create a spherical droplet (default = `false`)"
-msgstr ""
+msgstr "创建球形液滴（默认 = `false`）"
 
 #: ../../source/contents/structurereactivity/solvator.md:457
 msgid "`Radius`"
@@ -680,12 +746,12 @@ msgstr "`Radius`"
 msgid ""
 "Radius in Angström for the droplet; solvent molecules will be added until "
 "the target radius is reached"
-msgstr ""
+msgstr "液滴的半径，单位为 Angström；将持续添加溶剂分子，直至达到目标半径"
 
 #: ../../source/contents/structurereactivity/solvator.md:461
 #, python-brace-format
 msgid "{cspan}`2` *Docking Method:*"
-msgstr ""
+msgstr "{cspan}`2` *对接方法：*"
 
 #: ../../source/contents/structurereactivity/solvator.md:463
 msgid "`SolvWallFac`"
@@ -697,11 +763,11 @@ msgstr "`1.0`"
 
 #: ../../source/contents/structurereactivity/solvator.md:465
 msgid "Factor used to define the initial size of the wall potential"
-msgstr ""
+msgstr "用于定义壁势初始大小的因子"
 
 #: ../../source/contents/structurereactivity/solvator.md:470
 #, python-format
 msgid ""
 "All other docking options are controlled as usual via the `%docker` block. "
 "Flags such as `!NormalDock` and `!CompleteDock` will apply here as well."
-msgstr ""
+msgstr "所有其他对接选项照常通过 `%docker` 块控制。`!NormalDock` 和 `!CompleteDock` 等开关在此同样适用。"

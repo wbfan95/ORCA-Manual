@@ -35,6 +35,10 @@ msgid ""
 "are available through computer-generated code in the [AUTOCI "
 "module](sec:modelchemistries.autoci)."
 msgstr ""
+"在本节中，我们将讨论二阶 Møller-Plesset 微扰理论（MP2）及其在 `orca_mp2` 和 `orca_rijkmp2` "
+"模块中的实现。这两种实现**彼此互斥**：每个 MP2 计算由其中之一处理，而不会同时调用两者。当选择 RIJKMP2 实现时，会调用 "
+"`orca_rijkmp2`，而该计算不会使用 `orca_mp2`。更高阶的相关方法（如 MP3 和 MP4 理论）可通过 [AUTOCI "
+"模块](sec:modelchemistries.autoci) 中的计算机生成代码获得。"
 
 #: ../../source/contents/modelchemistries/MP2.md:14
 msgid ""
@@ -44,6 +48,8 @@ msgid ""
 "dedicated `orca_rijkmp2` implementation; the choice of MP2 module does not "
 "preclude using implicit solvation."
 msgstr ""
+"MP2 计算可以与导体型可极化连续介质模型（CPCM）结合使用，以描述溶剂效应。CPCM 同时受传统的 `orca_mp2` 实现（包括 RI-"
+"MP2）和专门的 `orca_rijkmp2` 实现支持；选择哪种 MP2 模块并不妨碍使用隐式溶剂化模型。"
 
 #: ../../source/contents/modelchemistries/MP2.md:21
 msgid "Standard (non-RI) MP2"
@@ -134,6 +140,12 @@ msgid ""
 "$=$`Direct` the MP2 energy evaluation will be fully in the integral direct "
 "mode."
 msgstr ""
+"`! MP2` 命令执行以下操作：（a）将 `Method` 更改为 `HFGTO`，以及（b）将标志 `DoMP2` 设置为 "
+"`true`。程序随后将首先进行 Hartree-Fock 自洽场（SCF）计算，然后通过 MP2 理论估算相关能。RHF、UHF 和高自旋 ROHF "
+"参考波函数均可使用，且将要执行的 MP2 计算类型会根据 `HFTyp` 的值自动选择。专门的 [RIJK-"
+"MP2](sec:modelchemistries.mp2.rijkmp2) 模块支持高自旋 ROHF 的解析梯度。如果 SCF "
+"是以常规方式进行的，除非用户强制要求进行直接计算，否则 MP2 计算也将以常规方案进行。对于 `SCFMode` $=$`Direct`，MP2 "
+"能量评估将完全处于积分直接模式。"
 
 #: ../../source/contents/modelchemistries/MP2.md:78
 msgid ""
@@ -167,6 +179,9 @@ msgid ""
 "transformation is parallelized and has no specifically large core memory "
 "requirements."
 msgstr ""
+"`orca_mp2` 中的常规 RI-MP2 实现相当直截。程序首先变换三指标积分 $(ia| "
+"\\tilde{P})$，其中“$i$”为占据分子轨道（MO），“$a$”为虚 "
+"MO，“$\\tilde{P}$”为对库仑度规正交化的辅助基函数。这些积分存储在磁盘上，即使基组有数千个函数，这也不是关键问题。积分变换是并行的，且没有特别大的核心内存需求。"
 
 #: ../../source/contents/modelchemistries/MP2.md:146
 msgid ""
@@ -302,6 +317,9 @@ msgid ""
 "implementation](sec:modelchemistries.mp2.rijkmp2) is generally the more "
 "efficient choice for MP2 and double-hybrid DFT calculations."
 msgstr ""
+"常规 RI-MP2 能量和梯度计算可以通过采用 RIJCOSX 或 RIJONX 近似得到显著加速。当 SCF 参考使用 RI-JK 时，对于 MP2 "
+"和双杂化密度泛函理论（DFT）计算，专门的 [RIJK-MP2 实现](sec:modelchemistries.mp2.rijkmp2) "
+"通常是更高效的选择。"
 
 #: ../../source/contents/modelchemistries/MP2.md:221
 msgid "RIJK-MP2"
@@ -318,6 +336,10 @@ msgid ""
 "ROHF references and can be used with segmented and generally contracted "
 "basis sets."
 msgstr ""
+"`orca_rijkmp2` 模块提供了一种 RI-MP2 实现，旨在与使用 [RI-JK "
+"近似](sec:essentials.ri.rijk)（同时用于库仑和 Hartree-Fock 交换）的 SCF "
+"参考波函数协同工作，效率极高。除了常规的相关能计算外，它还支持自旋分量标度、解析一阶导数和轨道优化 MP2。该实现适用于 RHF、UHF 和高自旋 "
+"ROHF 参考，并可与分段收缩和一般收缩基组一起使用。"
 
 #: ../../source/contents/modelchemistries/MP2.md:232
 msgid ""
@@ -331,6 +353,10 @@ msgid ""
 "particularly for **analytical gradient calculations and geometry "
 "optimizations**. No separate switch is needed to activate this optimization."
 msgstr ""
+"该专用模块的主要优势在于，SCF 参考和随后的相关计算可以使用一致的基于 RI "
+"的积分表示。在有利的情况下，可以重用积分数据和变换，从而减少冗余工作。该模块会自动检查相关拟合基组（`AuxC`）是否与库仑/交换拟合基组（`AuxJK`）相同。如果"
+" `AuxC = AuxJK`，它会利用这种相等性来重用适当的 RI 中间量，从而提供进一步的加速，特别是在 **解析梯度计算和几何优化** "
+"方面。无需单独的开关来激活此优化。"
 
 #: ../../source/contents/modelchemistries/MP2.md:242
 msgid ""
@@ -344,6 +370,9 @@ msgid ""
 "considerations; they simply do not benefit from the shared-basis "
 "optimization."
 msgstr ""
+"因此，对于 RIJK-MP2 梯度计算和几何优化，建议在基组对于相关拟合也足够准确时，**对 `AuxJK` 和 `AuxC` 使用合适的 `/JK` "
+"辅助基组**，以便 `AuxC = AuxJK`。这对于 RIJK-OO-MP2 优化特别有吸引力，因为梯度会被重复评估。单独的 `/JK` 和 "
+"`/C` 辅助基组仍然受支持，并且在轨道基组或精度考虑要求时可能更可取；它们只是无法从共享基组优化中获益。"
 
 #: ../../source/contents/modelchemistries/MP2.md:251
 msgid ""
@@ -354,6 +383,9 @@ msgid ""
 "`RIJK` in the SCF does not by itself establish which MP2 module was invoked;"
 " the selected correlation implementation should be checked in the output."
 msgstr ""
+"对于基于 RI-JK 参考的 MP2 和双杂化 DFT 计算，**通常使用专门的 RIJKMP2 实现**比旧的 RI-MP2 "
+"路径更有利。实际的增益取决于系统、基组、硬件和并行执行设置。特别是，SCF 中使用 `RIJK` 本身并不能确定调用了哪个 MP2 "
+"模块；应在输出中检查所选的相关实现。"
 
 #: ../../source/contents/modelchemistries/MP2.md:258
 msgid ""
@@ -364,6 +396,10 @@ msgid ""
 "that job. By contrast, the ordinary `MP2`, `RI-MP2`, and `OO-RI-MP2` "
 "keywords follow the conventional MP2 implementation."
 msgstr ""
+"`orca_mp2` 和 `orca_rijkmp2` 模块是 **互斥的**。选择 `RIJK-MP2`、`RIJKMP2`、`RIJK-SCS-"
+"MP2` 或 `RIJK-OO-MP2` 变体会将计算分派给 `orca_rijkmp2`；常规的 `orca_mp2` "
+"模块不会被额外调用，也不是该作业中的替代后端。相比之下，普通的 `MP2`、`RI-MP2` 和 `OO-RI-MP2` 关键字遵循常规的 MP2 "
+"实现。"
 
 #: ../../source/contents/modelchemistries/MP2.md:265
 msgid "Basic Usage"
@@ -376,6 +412,8 @@ msgid ""
 "contributions in the SCF, enable the RI treatment of the MP2 correlation "
 "energy, and disable COSX for this calculation. For example:"
 msgstr ""
+"简单输入关键字 `RIJK-MP2` 和 `RIJKMP2` 调用专门的 `orca_rijkmp2` 模块。它们在 SCF 中为库仑和交换贡献选择 "
+"RI，启用 MP2 相关能的 RI 处理，并为此计算禁用 COSX。例如："
 
 #: ../../source/contents/modelchemistries/MP2.md:282
 msgid ""
@@ -384,6 +422,8 @@ msgid ""
 "the `%mp2` block (see the [SCS-MP2 "
 "discussion](sec:modelchemistries.mp2.energies))."
 msgstr ""
+"相应的自旋分量标度变体通过 `RIJK-SCS-MP2` 选择。它在 `%mp2` 块中使用通常的同自旋和异自旋标度参数（参见 [SCS-MP2 "
+"讨论](sec:modelchemistries.mp2.energies)）。"
 
 #: ../../source/contents/modelchemistries/MP2.md:296
 msgid ""
@@ -393,10 +433,13 @@ msgid ""
 "selects `orca_rijkmp2`. The modules are not run together, and RIJKMP2 does "
 "not automatically fall back to `orca_mp2`."
 msgstr ""
+"组合 `RIJK RI-MP2` **不等同于** `RIJK-MP2`：前者为通过常规 RI-MP2 路径（`orca_mp2`）请求的计算指定 "
+"RI-JK SCF 参考，而后者明确选择了 `orca_rijkmp2`。这些模块不会一起运行，且 RIJKMP2 不会自动回退到 "
+"`orca_mp2`。"
 
 #: ../../source/contents/modelchemistries/MP2.md:302
 msgid "Energies, Gradients, and Reference Types"
-msgstr ""
+msgstr "能量、梯度和参考类型"
 
 #: ../../source/contents/modelchemistries/MP2.md:304
 msgid ""
@@ -408,12 +451,14 @@ msgid ""
 " frozen-core and all-electron variants, as well as supported double-hybrid "
 "DFT calculations."
 msgstr ""
+"支持冻结核心和全电子计算。可以使用通常的 `FrozenCore` 和 `NoFrozenCore` 选项，默认应用冻结核心近似。解析梯度适用于 "
+"RHF、UHF 和高自旋 ROHF 参考，允许进行几何优化和基于解析梯度的数值频率计算。这包括冻结核心和全电子变体，以及受支持的双杂化 DFT 计算。"
 
 #: ../../source/contents/modelchemistries/MP2.md:312
 msgid ""
 "For example, the following performs a high-spin ROHF RIJK-MP2 gradient "
 "calculation:"
-msgstr ""
+msgstr "例如，以下执行高自旋 ROHF RIJK-MP2 梯度计算："
 
 #: ../../source/contents/modelchemistries/MP2.md:324
 msgid ""
@@ -423,10 +468,12 @@ msgid ""
 "first derivatives; the corresponding property sections describe their "
 "supported implementations separately."
 msgstr ""
+"专用模块还为受支持的计算提供松弛密度构建。不应仅根据解析一阶导数的可用性来推断更高阶的响应性质和解析 MP2 Hessian "
+"矩阵；相应的性质章节分别描述了它们受支持的实现。"
 
 #: ../../source/contents/modelchemistries/MP2.md:330
 msgid "CPCM Solvation"
-msgstr ""
+msgstr "CPCM 溶剂化"
 
 #: ../../source/contents/modelchemistries/MP2.md:332
 msgid ""
@@ -437,16 +484,18 @@ msgid ""
 " the same way as for other electronic-structure methods, without a separate "
 "RIJKMP2-specific switch. For example:"
 msgstr ""
+"RIJK-MP2 计算与 CPCM 兼容，包括用于几何优化的解析一阶导数机制。这也适用于 `orca_mp2` 中的常规 MP2 和 RI-MP2 "
+"实现：CPCM 不限于单个 MP2 后端。溶剂模型以与其他电子结构方法相同的方式请求，无需单独的 RIJKMP2 特定开关。例如："
 
 #: ../../source/contents/modelchemistries/MP2.md:349
 msgid ""
 "The corresponding `MP2` or `RI-MP2` keywords may also be combined with "
 "`CPCM(Water)` when using the conventional MP2 module."
-msgstr ""
+msgstr "当使用常规 MP2 模块时，相应的 `MP2` 或 `RI-MP2` 关键字也可以与 `CPCM(Water)` 结合使用。"
 
 #: ../../source/contents/modelchemistries/MP2.md:352
 msgid "Orbital-Optimized RIJK-MP2"
-msgstr ""
+msgstr "轨道优化 RIJK-MP2"
 
 #: ../../source/contents/modelchemistries/MP2.md:354
 msgid ""
@@ -457,6 +506,9 @@ msgid ""
 " a combination of first- and second-order orbital-optimization strategies. "
 "The following simple-input keywords select the available solver strategies:"
 msgstr ""
+"轨道优化在专门的 RIJKMP2 实现中可用于 RHF、UHF 和高自旋 ROHF 参考。它在存在 MP2 "
+"相关贡献的情况下优化轨道，而不是将它们限制在原始 SCF 驻点。RIJK-OO-MP2 "
+"优化结合了第一阶和第二阶轨道优化策略。以下简单输入关键字选择可用的求解器策略："
 
 #: ../../source/contents/modelchemistries/MP2.md:361
 #: ../../source/contents/modelchemistries/MP2.md:2616
@@ -465,7 +517,7 @@ msgstr "关键字"
 
 #: ../../source/contents/modelchemistries/MP2.md:361
 msgid "Orbital-optimization controls enabled"
-msgstr ""
+msgstr "轨道优化控制已启用"
 
 #: ../../source/contents/modelchemistries/MP2.md:361
 #: ../../source/contents/modelchemistries/MP2.md:2648
@@ -475,7 +527,7 @@ msgstr "`RIJK-OO-MP2`, `RIJK-OO-MP2(AUTO)`"
 #: ../../source/contents/modelchemistries/MP2.md:363
 #: ../../source/contents/modelchemistries/MP2.md:365
 msgid "DIIS, BFGS, and BDIIS"
-msgstr ""
+msgstr "DIIS、BFGS 和 BDIIS"
 
 #: ../../source/contents/modelchemistries/MP2.md:363
 #: ../../source/contents/modelchemistries/MP2.md:2650
@@ -484,7 +536,7 @@ msgstr "`RIJK-OO-MP2(DIIS)`"
 
 #: ../../source/contents/modelchemistries/MP2.md:364
 msgid "DIIS only"
-msgstr ""
+msgstr "仅 DIIS"
 
 #: ../../source/contents/modelchemistries/MP2.md:364
 #: ../../source/contents/modelchemistries/MP2.md:2652
@@ -498,7 +550,7 @@ msgstr "`RIJK-OO-MP2(AH)`"
 
 #: ../../source/contents/modelchemistries/MP2.md:366
 msgid "DIIS, BFGS, BDIIS, and augmented Hessian (AH)"
-msgstr ""
+msgstr "DIIS、BFGS、BDIIS 和增强 Hessian（AH）"
 
 #: ../../source/contents/modelchemistries/MP2.md:368
 msgid ""
@@ -508,6 +560,9 @@ msgid ""
 " determine which orbital solvers are available to the optimization layer, "
 "not a requirement that every enabled solver be used on every iteration."
 msgstr ""
+"未限定的关键字和 `(AUTO)` 配置相同的策略。`(BFGS)` 变体 **不会** 禁用 DIIS 或 BDIIS；同样，`(AH)` 在 "
+"DIIS、BFGS 和 BDIIS **之外** 启用了 AH "
+"方法。这些设置决定了哪些轨道求解器可用于优化层，而不是要求在每次迭代中使用每个启用的求解器。"
 
 #: ../../source/contents/modelchemistries/MP2.md:375
 msgid ""
@@ -522,10 +577,14 @@ msgid ""
 "auxiliary bases for `AuxJK` and `AuxC` also enables the shared-basis RI "
 "optimization described above."
 msgstr ""
+"对于 RIJK-OO-MP2 的几何优化，**仅在第一个几何结构处**执行 SCF "
+"计算以获得初始轨道。在随后的每个几何结构处，使用前一个几何结构优化后的轨道直接开始下一次轨道优化 MP2 计算。因此，几何优化 **不会** "
+"在每一步重复独立的 SCF 收敛。这避免了不必要的 SCF 迭代，并保持了轨道优化波函数沿优化路径的连续性。对于重复的梯度评估，为 `AuxJK` 和 "
+"`AuxC` 选择相同且足够准确的 `/JK` 辅助基组也启用了上述共享基组 RI 优化。"
 
 #: ../../source/contents/modelchemistries/MP2.md:396
 msgid "Orbital-Optimization Controls in `%mp2`"
-msgstr ""
+msgstr "`%mp2` 中的轨道优化控制"
 
 #: ../../source/contents/modelchemistries/MP2.md:398
 msgid ""
@@ -537,17 +596,20 @@ msgid ""
 " with a `RIJK-OO-MP2` calculation; they do not extend the older `OO-RI-MP2` "
 "optimizer in `orca_mp2`."
 msgstr ""
+"RIJKMP2 轨道优化器也可以通过 `%mp2` 块进行配置。**以下关键字仅在 `orca_rijkmp2` 中实现，不在常规 `orca_mp2`"
+" 程序中实现。** 尽管输入写在 `%mp2` 块中，但设置会传递给 `orca_rijkmp2` 并由其专门的轨道优化机制解释。因此，它们必须与 "
+"`RIJK-OO-MP2` 计算一起使用；它们不会扩展 `orca_mp2` 中较旧的 `OO-RI-MP2` 优化器。"
 
 #: ../../source/contents/modelchemistries/MP2.md:406
 msgid ""
 "The simple-input variants above establish useful combinations; the following"
 " keywords allow expert users to modify individual components or control the "
 "size and acceptance of orbital steps."
-msgstr ""
+msgstr "上述简单输入变体建立了有用的组合；以下关键字允许专家用户修改单个组件或控制轨道步长的大小和接受度。"
 
 #: ../../source/contents/modelchemistries/MP2.md:410
 msgid "`%mp2` keyword"
-msgstr ""
+msgstr "`%mp2` 关键字"
 
 #: ../../source/contents/modelchemistries/MP2.md:410
 #: ../../source/contents/modelchemistries/MP2.md:2617
@@ -561,7 +623,7 @@ msgstr "`OOUseDIIS`"
 
 #: ../../source/contents/modelchemistries/MP2.md:412
 msgid "Enables the orbital DIIS optimizer."
-msgstr ""
+msgstr "启用轨道 DIIS 优化器。"
 
 #: ../../source/contents/modelchemistries/MP2.md:412
 msgid "`OOUseBFGS`"
@@ -569,7 +631,7 @@ msgstr "`OOUseBFGS`"
 
 #: ../../source/contents/modelchemistries/MP2.md:413
 msgid "Enables the quasi-Newton BFGS stage."
-msgstr ""
+msgstr "启用拟牛顿 BFGS 阶段。"
 
 #: ../../source/contents/modelchemistries/MP2.md:413
 msgid "`OOUseBDIIS`"
@@ -577,7 +639,7 @@ msgstr "`OOUseBDIIS`"
 
 #: ../../source/contents/modelchemistries/MP2.md:414
 msgid "Enables the BDIIS stage."
-msgstr ""
+msgstr "启用 BDIIS 阶段。"
 
 #: ../../source/contents/modelchemistries/MP2.md:414
 msgid "`OOUseAH`"
@@ -585,7 +647,7 @@ msgstr "`OOUseAH`"
 
 #: ../../source/contents/modelchemistries/MP2.md:415
 msgid "Enables augmented-Hessian orbital steps."
-msgstr ""
+msgstr "启用增强 Hessian 轨道步长。"
 
 #: ../../source/contents/modelchemistries/MP2.md:415
 msgid "`OODIISMinHist`"
@@ -593,7 +655,7 @@ msgstr "`OODIISMinHist`"
 
 #: ../../source/contents/modelchemistries/MP2.md:416
 msgid "Minimum DIIS history length used for orbital extrapolation."
-msgstr ""
+msgstr "用于轨道外推的最小 DIIS 历史长度。"
 
 #: ../../source/contents/modelchemistries/MP2.md:416
 #: ../../source/contents/modelchemistries/MP2.md:453
@@ -602,7 +664,7 @@ msgstr "`OODIISMaxHist`"
 
 #: ../../source/contents/modelchemistries/MP2.md:417
 msgid "Maximum number of DIIS history vectors."
-msgstr ""
+msgstr "DIIS 历史向量的最大数量。"
 
 #: ../../source/contents/modelchemistries/MP2.md:417
 msgid "`OOBFGSMaxHist`"
@@ -610,7 +672,7 @@ msgstr "`OOBFGSMaxHist`"
 
 #: ../../source/contents/modelchemistries/MP2.md:418
 msgid "Maximum length of the BFGS history."
-msgstr ""
+msgstr "BFGS 历史的最大长度。"
 
 #: ../../source/contents/modelchemistries/MP2.md:418
 #: ../../source/contents/modelchemistries/MP2.md:454
@@ -619,7 +681,7 @@ msgstr "`OOBDIISMaxHist`"
 
 #: ../../source/contents/modelchemistries/MP2.md:419
 msgid "Maximum history length for BDIIS."
-msgstr ""
+msgstr "BDIIS 的最大历史长度。"
 
 #: ../../source/contents/modelchemistries/MP2.md:419
 msgid "`OOMaxStep`"
@@ -627,7 +689,7 @@ msgstr "`OOMaxStep`"
 
 #: ../../source/contents/modelchemistries/MP2.md:420
 msgid "Maximum permitted orbital step."
-msgstr ""
+msgstr "允许的最大轨道步长。"
 
 #: ../../source/contents/modelchemistries/MP2.md:420
 msgid "`OOMaxStepRMS`"
@@ -635,7 +697,7 @@ msgstr "`OOMaxStepRMS`"
 
 #: ../../source/contents/modelchemistries/MP2.md:421
 msgid "RMS limit applied to an orbital step."
-msgstr ""
+msgstr "应用于轨道步长的 RMS 限制。"
 
 #: ../../source/contents/modelchemistries/MP2.md:421
 #: ../../source/contents/modelchemistries/MP2.md:455
@@ -644,7 +706,7 @@ msgstr "`OODIISMaxCoeff`"
 
 #: ../../source/contents/modelchemistries/MP2.md:422
 msgid "Limit on the coefficients used in DIIS extrapolation."
-msgstr ""
+msgstr "DIIS 外推中使用的系数限制。"
 
 #: ../../source/contents/modelchemistries/MP2.md:422
 #: ../../source/contents/modelchemistries/MP2.md:456
@@ -653,7 +715,7 @@ msgstr "`OOMaxFirstOrderCoeff`"
 
 #: ../../source/contents/modelchemistries/MP2.md:423
 msgid "Coefficient limit for a first-order orbital step."
-msgstr ""
+msgstr "一阶轨道步长的系数限制。"
 
 #: ../../source/contents/modelchemistries/MP2.md:423
 #: ../../source/contents/modelchemistries/MP2.md:457
@@ -662,7 +724,7 @@ msgstr "`OOBFGSStartGrad`"
 
 #: ../../source/contents/modelchemistries/MP2.md:424
 msgid "Orbital-gradient criterion controlling entry into the BFGS stage."
-msgstr ""
+msgstr "控制进入 BFGS 阶段的轨道梯度准则。"
 
 #: ../../source/contents/modelchemistries/MP2.md:424
 #: ../../source/contents/modelchemistries/MP2.md:458
@@ -673,7 +735,7 @@ msgstr "`OOBFGSCollectGrad`"
 msgid ""
 "Orbital-gradient criterion controlling the collection of BFGS history "
 "information."
-msgstr ""
+msgstr "控制收集 BFGS 历史信息的轨道梯度准则。"
 
 #: ../../source/contents/modelchemistries/MP2.md:425
 #: ../../source/contents/modelchemistries/MP2.md:459
@@ -682,7 +744,7 @@ msgstr "`OOSemicanonicalStart`"
 
 #: ../../source/contents/modelchemistries/MP2.md:426
 msgid "Selects semicanonical starting orbitals."
-msgstr ""
+msgstr "选择半正则初始轨道。"
 
 #: ../../source/contents/modelchemistries/MP2.md:426
 #: ../../source/contents/modelchemistries/MP2.md:460
@@ -691,7 +753,7 @@ msgstr "`OONatOrbStart`"
 
 #: ../../source/contents/modelchemistries/MP2.md:427
 msgid "Selects natural-orbital-based starting orbitals."
-msgstr ""
+msgstr "选择基于自然轨道的初始轨道。"
 
 #: ../../source/contents/modelchemistries/MP2.md:429
 msgid ""
@@ -701,27 +763,29 @@ msgid ""
 "determined by the implementation and are not generally parameters that need "
 "adjustment for routine calculations."
 msgstr ""
+"所有四个 `OOUse...` "
+"开关和两个初始轨道开关均为布尔选项；历史参数为整数，步长和梯度准则为实值参数。它们的数值默认值由实现决定，通常不是常规计算中需要调整的参数。"
 
 #: ../../source/contents/modelchemistries/MP2.md:435
 msgid ""
 "For example, the augmented-Hessian solver can be enabled in the ordinary "
 "RIJK-OO-MP2 calculation without switching to another simple-input variant:"
-msgstr ""
+msgstr "例如，可以在普通的 RIJK-OO-MP2 计算中启用增强 Hessian 求解器，而无需切换到其他简单输入变体："
 
 #: ../../source/contents/modelchemistries/MP2.md:447
 msgid ""
 "Several alternative keyword spellings are accepted by the parser. They are "
 "**aliases of the same settings**, not additional independent optimization "
 "algorithms:"
-msgstr ""
+msgstr "解析器接受几种替代的关键字拼写。它们是 **相同设置的别名**，而不是额外的独立优化算法："
 
 #: ../../source/contents/modelchemistries/MP2.md:451
 msgid "Preferred keyword"
-msgstr ""
+msgstr "首选关键字"
 
 #: ../../source/contents/modelchemistries/MP2.md:451
 msgid "Accepted aliases"
-msgstr ""
+msgstr "接受的别名"
 
 #: ../../source/contents/modelchemistries/MP2.md:453
 msgid "`OOUseMOMO`, `OOUseKDIIS`, `OOUseMODIIS`"
@@ -768,6 +832,8 @@ msgid ""
 "recommended; changes to the thresholds and history lengths are mainly useful"
 " in difficult convergence cases."
 msgstr ""
+"这些控制 **仅属于 `orca_rijkmp2` 中的轨道优化器**。它们在 `orca_mp2` 中不可用，不应与 SCF DIIS/BFGS "
+"设置或常规 OO-RI-MP2 优化器的控制混淆。对于普通应用，建议使用简单输入预设；阈值和历史长度的更改主要在困难的收敛情况下有用。"
 
 #: ../../source/contents/modelchemistries/MP2.md:470
 msgid ""
@@ -780,6 +846,10 @@ msgid ""
 "calculation, but it can be advantageous when the SCF orbitals provide a poor"
 " starting point for perturbation theory."
 msgstr ""
+"专用的 OO-MP2 变体与 `OO-RI-MP2` 不同，后者调用了 [Orbital Optimized MP2 "
+"Methods](sec:modelchemistries.mp2.optmethod) 中描述的常规轨道优化 RI-MP2 "
+"实现。这些模块是互斥的，上述针对 RIJKMP2 的 `%mp2` 控制项不能用于配置 `orca_mp2`。对于普通的 OO-MP2，轨道优化比单次 "
+"MP2 能量计算更昂贵，但当 SCF 轨道为微扰理论提供较差的起点时，它可能具有优势。"
 
 #: ../../source/contents/modelchemistries/MP2.md:480
 msgid "Calculating MP2 and RI-MP2 Energies"
@@ -801,6 +871,12 @@ msgid ""
 "MP2 exists in the "
 "literature.{cite}`szabo1989modern,mcweeny1992methods,cremer1998ency,saebo1989chem,head1988chem,lauderdale1991chem,knowles1991chem,pople1976int,krishnan1980chem,handy1985theor,weigend1998chem,weigend1997theor,feyereisen1993chem,bernholdt1996chem`"
 msgstr ""
+"可以对 RHF、UHF 或高自旋 ROHF 参考波函数进行常规或积分直接的 MP2 计算。MP3 功能并未作为 MP2 模块的一部分实现，但可以通过 "
+"MDCI 模块使用。解析梯度可用于常规 MP2 实现中的 RHF 和 UHF；专用的 [RIJKMP2 "
+"模块](sec:modelchemistries.mp2.rijkmp2) 额外支持高自旋 ROHF 解析梯度。解析 MP2 Hessian "
+"不可用。默认使用冻结芯近似。对于 RI-MP2，在非限制情形下，$\\langle\\hat{S}^2\\rangle$ 期望值按照 "
+"{cite}`Lochan2007` 计算。文献中对 MP2 "
+"已有全面的论述。{cite}`szabo1989modern,mcweeny1992methods,cremer1998ency,saebo1989chem,head1988chem,lauderdale1991chem,knowles1991chem,pople1976int,krishnan1980chem,handy1985theor,weigend1998chem,weigend1997theor,feyereisen1993chem,bernholdt1996chem`"
 
 #: ../../source/contents/modelchemistries/MP2.md:510
 msgid ""
@@ -842,6 +918,10 @@ msgid ""
 "appropriate Coulomb (\"/J\") or exchange fitting set (\"/JK\"), and secondly"
 " the correlation fitting set (\"/C\"), as shown in the example below."
 msgstr ""
+"一般地，在 `%mp2` 块中设置 `RI true` 即可开启 RI 近似。必须为相关计算指定合适的辅助基组（\"/C\"）。注意，如果使用 "
+"RIJCOSX 方法（{ref}`sec:essentials.ri.rijcosx` 一节）或 RI-JK "
+"方法（{ref}`sec:essentials.ri.rijk` 一节）来加速 SCF "
+"计算，则应指定两个基组：其一是合适的库仑（\"/J\"）或交换拟合基组（\"/JK\"），其二是相关拟合基组（\"/C\"），如下例所示。"
 
 #: ../../source/contents/modelchemistries/MP2.md:568
 #, python-brace-format
@@ -951,6 +1031,10 @@ msgid ""
 " large speedups in larger calculations, particularly if the basis sets are "
 "accurate."
 msgstr ""
+"使用 MP2、RI-MP2、SCS-MP2 和 RI-SCS-MP2 进行几何优化与任何 SCF 方法的操作过程相同。MP2 和 RI-MP2 "
+"尚不支持解析核 Hessian；振动频率可以通过解析梯度的数值微分来计算。此限制与下文描述的可用电场和磁场响应性质不同。RIJCOSX "
+"近似（{ref}`sec:essentials.ri.rijcosx` 一节）在 RI-MP2 中得到支持，因此也支持双杂化 DFT "
+"梯度计算（事实上，自 ORCA 5.0 起，它已成为双杂化 DFT 的默认设置）。这在较大规模的计算中带来了显著的速度提升，特别是当基组准确时。"
 
 #: ../../source/contents/modelchemistries/MP2.md:672
 msgid "This job results in:"
@@ -981,6 +1065,8 @@ msgid ""
 "convergence parameters: For vibrational frequencies at the MP2 or RI-MP2 "
 "level, use `NumFreq`, since analytical nuclear Hessians are not available."
 msgstr ""
+"几何梯度可以结合 RIJCOSX 方法通过 RI-MP2 计算。它们的调用方式与常规 SCF 波函数相同，例如执行具有紧收敛参数的几何优化：对于 MP2"
+" 或 RI-MP2 水平下的振动频率，请使用 `NumFreq`，因为解析核 Hessian 不可用。"
 
 #: ../../source/contents/modelchemistries/MP2.md:735
 msgid "RIJCOSX-RI-MP2 Gradients"
@@ -1019,9 +1105,9 @@ msgid ""
 "grid for the final iterations (default in ORCA 5), and a large grid to "
 "evaluate the energy more accurately after the iterations have converged."
 msgstr ""
-"用于在 Z 向量方程右端求值响应算符的网格（例如见方程 {eq}`eqn:82` 和 {eq}`eqn:RD-DHDFT`）可以用关键字 "
+"用于在 Z 向量方程右端计算响应算符的网格（例如见方程 {eq}`eqn:82` 和 {eq}`eqn:RD-DHDFT`）可以用关键字 "
 "`Z_GridX_RHS` 独立选择。注意，从 ORCA 5 开始，其用法与 `Z_GridX` 不同——选择的是 RIJCOSX SCF "
-"过程中所用三个网格之一：初始迭代用小网格，最终迭代用中等网格（ORCA 5 中的默认值），以及在迭代收敛后用于更精确求值能量的大网格。"
+"过程中所用三个网格之一：初始迭代用小网格，最终迭代用中等网格（ORCA 5 中的默认值），以及在迭代收敛后用于更精确计算能量的大网格。"
 
 #: ../../source/contents/modelchemistries/MP2.md:774
 msgid ""
@@ -1030,7 +1116,7 @@ msgid ""
 "three SCF grids), but one can override this by setting the angular (`GridX`)"
 " and radial (`IntAccX`) grids explicitly through:"
 msgstr ""
-"还有一个网格用于求值基函数导数。合适的参数通过 `! DefGridn`（在三个 SCF "
+"还有一个网格用于计算基函数导数。合适的参数通过 `! DefGridn`（在三个 SCF "
 "网格之外）选定，但也可以通过显式设置角向（`GridX`）和径向（`IntAccX`）网格来覆盖："
 
 #: ../../source/contents/modelchemistries/MP2.md:787
@@ -1045,6 +1131,8 @@ msgid ""
 "purpose, the appropriate MP2 density needs to be requested - otherwise the "
 "properties are calculated using the SCF density!"
 msgstr ""
+"常规 MP2 和 RI-MP2 实现可用于计算电学和磁学性质，如偶极矩、极化率、超精细耦合、g-张量或 NMR 化学屏蔽张量。为此，需要请求相应的 "
+"MP2 密度——否则性质将使用 SCF 密度计算！"
 
 #: ../../source/contents/modelchemistries/MP2.md:795
 msgid ""
@@ -1127,6 +1215,11 @@ msgid ""
 "refs {cite}`Stoychev2018RIMP2NMR,Tran2020RIMP2GIAO`. Consider the following "
 "input for a GIAO-RI-MP2 NMR shielding calculation:"
 msgstr ""
+"对于 RI-MP2（及双杂化泛函），电场响应（用于偶极极化率）、磁场响应（用于 NMR 屏蔽和 EPR $g$-张量）以及核-"
+"轨道响应（用于轨道超精细耦合贡献 $A_\\text{orb}$）可通过专用的响应实现获得。这些电子响应性质不应与解析核 Hessian 混淆，MP2 "
+"和 RI-MP2 尚不支持后者。响应实现全程使用 RI 近似（包括四中心外部贡献）并支持冻结芯轨道。该实现详见文献 "
+"{cite}`Stoychev2018RIMP2NMR,Tran2020RIMP2GIAO`。请考虑以下用于 GIAO-RI-MP2 NMR "
+"屏蔽计算的输入："
 
 #: ../../source/contents/modelchemistries/MP2.md:919
 msgid ""
@@ -1260,8 +1353,8 @@ msgid ""
 "comparable with or less than that of a Hartree-Fock calculation. However, "
 "for small and medium-sized molecules, RI-MP2 is even faster than DLPNO-MP2."
 msgstr ""
-"由于 DLPNO-MP2 使用辅助基组求值积分，随着阈值收紧，其能量系统地收敛到 RI-MP2。默认设置下 DLPNO-MP2 的计算量通常与 "
-"Hartree-Fock 计算相当或更少。但对中小分子，RI-MP2 甚至比 DLPNO-MP2 更快。"
+"由于 DLPNO-MP2 使用辅助基组计算积分，随着阈值收紧，其能量系统地收敛到 RI-MP2。默认设置下 DLPNO-MP2 的计算量通常与 "
+"Hartree-Fock 计算相当或更低。但对中小分子，RI-MP2 甚至比 DLPNO-MP2 更快。"
 
 #: ../../source/contents/modelchemistries/MP2.md:993
 msgid ""
@@ -1447,7 +1540,7 @@ msgid ""
 "calculation can be performed with the `! LoosePNO` keyword. For more details"
 " refer to table {numref}`tab:Settings-LMP2`."
 msgstr ""
-"相对正则 RI-MP2 的误差的最大部分由域（`TCutDO`）和 "
+"相对于正则 RI-MP2 的误差主要受域（`TCutDO`）和 "
 "PNO（`TCutPNO`）阈值控制，这些阈值对大多数应用应当足够。如果需要更高的精度（例如研究弱相互作用时），可以用 `! TightPNO` "
 "关键字启用更严格的截断判据。反之，用 `! LoosePNO` 关键字可以进行精度稍低但更快的计算。更多细节请参见 "
 "{numref}`tab:Settings-LMP2`。"
@@ -1483,7 +1576,7 @@ msgid ""
 "typically below $1\\,\\mu\\text{E}_\\text{h}$ and thus negligible."
 msgstr ""
 "通过忽略与低于 $F_\\text{Cut}=10^{-5}$ 的 Fock 矩阵元 $F_{ik}$ 和 $F_{kj}$ "
-"相关的项，可以显著加速残差的求值。该近似造成的误差通常低于 $1\\,\\mu\\text{E}_\\text{h}$，因而可以忽略。"
+"相关的项，可以显著加速残差的计算。该近似造成的误差通常低于 $1\\,\\mu\\text{E}_\\text{h}$，因而可以忽略。"
 
 #: ../../source/contents/modelchemistries/MP2.md:1113
 #, python-brace-format
@@ -1688,7 +1781,7 @@ msgstr "DLPNO-MP2 的精度设置。"
 
 #: ../../source/contents/modelchemistries/MP2.md:1242
 msgid "Setting"
-msgstr ""
+msgstr "设置"
 
 #: ../../source/contents/modelchemistries/MP2.md:1243
 #, python-brace-format
@@ -1698,20 +1791,20 @@ msgstr "$T_\\text{CutDO}$"
 #: ../../source/contents/modelchemistries/MP2.md:1244
 #, python-brace-format
 msgid "$T_\\text{CutPNO}$ (RHF)"
-msgstr ""
+msgstr "$T_\\text{CutPNO}$ (RHF)"
 
 #: ../../source/contents/modelchemistries/MP2.md:1245
 #, python-brace-format
 msgid "$T_\\text{CutPNO}$ (UHF)"
-msgstr ""
+msgstr "$T_\\text{CutPNO}$ (UHF)"
 
 #: ../../source/contents/modelchemistries/MP2.md:1246
 msgid "Localization"
-msgstr ""
+msgstr "定域化"
 
 #: ../../source/contents/modelchemistries/MP2.md:1247
 msgid "LoosePNO"
-msgstr ""
+msgstr "LoosePNO"
 
 #: ../../source/contents/modelchemistries/MP2.md:1248
 #, python-brace-format
@@ -1734,11 +1827,11 @@ msgstr "$10^{-8}$"
 #: ../../source/contents/modelchemistries/MP2.md:1261
 #: ../../source/contents/modelchemistries/MP2.md:1266
 msgid "AHFB"
-msgstr ""
+msgstr "AHFB"
 
 #: ../../source/contents/modelchemistries/MP2.md:1252
 msgid "NormalPNO"
-msgstr ""
+msgstr "NormalPNO"
 
 #: ../../source/contents/modelchemistries/MP2.md:1253
 #, python-brace-format
@@ -1753,7 +1846,7 @@ msgstr "$10^{-9}$"
 
 #: ../../source/contents/modelchemistries/MP2.md:1257
 msgid "TightPNO"
-msgstr ""
+msgstr "TightPNO"
 
 #: ../../source/contents/modelchemistries/MP2.md:1258
 #, python-brace-format
@@ -1768,7 +1861,7 @@ msgstr "$10^{-10}$"
 
 #: ../../source/contents/modelchemistries/MP2.md:1262
 msgid "VeryTightPNO"
-msgstr ""
+msgstr "VeryTightPNO"
 
 #: ../../source/contents/modelchemistries/MP2.md:1263
 #, python-brace-format
@@ -1877,9 +1970,9 @@ msgid ""
 "faster than \\\"regular\\\" Hartree-Fock with basis sets of triple zeta "
 "quality (or larger)."
 msgstr ""
-"RIJCOSX 可以大幅加速交换积分的求值。然而，网格设置需要格外小心。例如，网格不够大可能导致平面分子发生非平面畸变。ORCA 5 "
+"RIJCOSX 可以大幅加速交换积分的计算。然而，网格设置需要格外小心。例如，网格不够大可能导致平面分子发生非平面畸变。ORCA 5 "
 "中更新后的默认网格（`DefGrid2-3`）对于优化中性主族化合物应当足够精确。因此，我们推荐在一般使用中采用这些网格，但对更复杂的情形要进行仔细核查。即便使用这些网格，该计算也比三重"
-" ζ 质量（或更高）基组下的\\\"常规\\\" Hartree-Fock 快得多。"
+" ζ 质量（或更高）基组下的\"常规\" Hartree-Fock 快得多。"
 
 #: ../../source/contents/modelchemistries/MP2.md:1361
 msgid "Using RIJONX is also possible."
@@ -2154,9 +2247,7 @@ msgstr ""
 msgid ""
 "Smallest occupation number difference between PNOs and complementary PNOs. "
 "Absolute: 3.10e-10 Relative: 3.28e-02"
-msgstr ""
-"Smallest occupation number difference between PNOs and complementary PNOs. "
-"Absolute: 3.10e-10 Relative: 3.28e-02"
+msgstr "PNO 与互补 PNO 之间的最小占据数差异。绝对值（Absolute）：3.10e-10 相对值（Relative）：3.28e-02"
 
 #: ../../source/contents/modelchemistries/MP2.md:1587
 #, python-brace-format
@@ -2171,7 +2262,7 @@ msgid ""
 msgstr ""
 "我们发现，低于 $10^{-3}$ 的相对差异并不罕见，可能值得警惕。为使不稳定的方程正则化，施加一个等于 $T_\\text{CutPNO}$ 乘以 "
 "$T_\\text{ScalePNO\\_LShift}$ 的能级移动。对响应性质计算，默认设置了合理的 "
-"`TScalePNO_LShift=0.1`，但对梯度（或能量）计算则不设置，因为这些计算未发现受此问题困扰，因此适用与上文相同的考虑。"
+"`TScalePNO_LShift=0.1`，但对梯度（或能量）计算则不默认设置，因为尚未发现这些计算受此问题困扰，因此上述考量同样适用。"
 
 #: ../../source/contents/modelchemistries/MP2.md:1596
 msgid ""
@@ -2900,7 +2991,7 @@ msgid ""
 "MO basis. The AO basis matrix elements are given by:"
 msgstr ""
 "$L_{ai}^{\\beta }$ 有类似的方程。响应算符 $R^{\\alpha } \\left({ \\mathrm{\\mathbf{D}'}"
-" } \\right)$ 的矩阵元最好在 AO 基中求值，然后再变换到 MO 基。AO 基矩阵元由下式给出："
+" } \\right)$ 的矩阵元最好在 AO 基下计算，然后再变换到 MO 基。AO 基矩阵元由下式给出："
 
 #: ../../source/contents/modelchemistries/MP2.md:2070
 msgid ""
@@ -2968,7 +3059,7 @@ msgstr ""
 msgid ""
 "The $\\zeta$-gradient-parameters are evaluated as a mixture of PT2 "
 "difference densities and SCF densities. For example:"
-msgstr "$\\zeta$ 梯度参数按 PT2 差分密度与 SCF 密度的混合来求值。例如："
+msgstr "$\\zeta$ 梯度参数按 PT2 差分密度与 SCF 密度的混合来计算。例如："
 
 #: ../../source/contents/modelchemistries/MP2.md:2102
 msgid ""
@@ -3140,8 +3231,8 @@ msgid ""
 "+c_{PT} E_{\\text{PT2} }^{x}$. Both derivatives should be evaluated "
 "simultaneously in the interest of computational efficiency."
 msgstr ""
-"{eq}`eqn:61` 的最后一个导数当然是和 $E_{SCF}^{x} +c_{PT} E_{\\text{PT2} "
-"}^{x}$。为了计算效率，这两个导数应当同时求值。"
+"{eq}`eqn:61` 的最终导数当然是和 $E_{SCF}^{x} +c_{PT} E_{\\text{PT2} "
+"}^{x}$。为了计算效率，这两个导数应当同时计算。"
 
 #: ../../source/contents/modelchemistries/MP2.md:2188
 msgid ""
@@ -3244,6 +3335,10 @@ msgid ""
 "\\Psi_{\\text{HF} }\\right\\rangle$ is the reference energy. The quantities "
 "$\\mathbf{t}$ collectively denote the MP2 amplitudes."
 msgstr ""
+"$\\hat{{H} }$ 是 Møller 和 Plesset 提出的 0$^{th}$ 阶哈密顿量，$\\Psi_{0}$ "
+"是参考行列式，$\\Psi_{1}$ 是一阶波函数，而 $E_{0} =E_{\\text{HF} } "
+"=\\left\\langle\\Psi_{\\text{HF} } \\right|\\hat{{H} }\\left| "
+"\\Psi_{\\text{HF} }\\right\\rangle$ 是参考能量。各量 $\\mathbf{t}$ 统称 MP2 振幅。"
 
 #: ../../source/contents/modelchemistries/MP2.md:2254
 msgid ""
@@ -3776,6 +3871,11 @@ msgid ""
 "geometry optimizations, SCF is carried out only at the initial geometry; the"
 " optimized orbitals are reused to initialize each subsequent geometry step."
 msgstr ""
+"常规 OO-RI-MP2 方法是为 RHF 和 UHF 参考波函数实现的。解析梯度可用。独立的 [RIJK-OO-MP2 "
+"实现](sec:modelchemistries.mp2.rijkmp2) 也支持高自旋 ROHF，并提供 DIIS、BFGS/BDIIS 和 AH "
+"求解器选项。其在 `%mp2` 中额外的 `OOUse...` 和 `OO...` 轨道优化控制项是 `orca_rijkmp2` 特有的，**并未在 "
+"`orca_mp2` 中实现**。在 RIJK-OO-MP2 几何优化中，SCF "
+"仅在初始几何结构下进行；优化后的轨道被重用于初始化后续的每个几何结构步骤。"
 
 #: ../../source/contents/modelchemistries/MP2.md:2550
 msgid ""
@@ -3888,6 +3988,9 @@ msgid ""
 "RIJKMP2-specific orbital optimization controls in `%mp2` are not available "
 "in `orca_mp2`."
 msgstr ""
+"下方的简单输入关键字选择常规 `orca_mp2` 模块或专用的 `orca_rijkmp2` 模块。**对于给定的 MP2 "
+"计算，这两个模块是互斥的。** `RIJK-MP2`、`RIJK-SCS-MP2` 和 `RIJK-OO-MP2` 变体选择 "
+"`orca_rijkmp2`；RIJKMP2 特有的轨道优化控制项在 `%mp2` 中不可用于 `orca_mp2`。"
 
 #: ../../source/contents/modelchemistries/MP2.md:2613
 msgid "Simple input keywords selecting MP2 variants."
@@ -3917,7 +4020,7 @@ msgstr "`RIJK-MP2`, `RIJKMP2`"
 msgid ""
 "Dedicated [RIJKMP2 implementation](sec:modelchemistries.mp2.rijkmp2) for RI-"
 "JK-based MP2"
-msgstr ""
+msgstr "用于基于 RI-JK 的 MP2 的专用 [RIJKMP2 实现](sec:modelchemistries.mp2.rijkmp2)"
 
 #: ../../source/contents/modelchemistries/MP2.md:2624
 msgid "`RIJK-SCS-MP2`"
@@ -3925,7 +4028,7 @@ msgstr "`RIJK-SCS-MP2`"
 
 #: ../../source/contents/modelchemistries/MP2.md:2625
 msgid "Spin-component-scaled MP2 using the dedicated RIJKMP2 module"
-msgstr ""
+msgstr "使用专用 RIJKMP2 模块的自旋分量标度 MP2"
 
 #: ../../source/contents/modelchemistries/MP2.md:2626
 msgid "`DLPNO-MP2`"
@@ -3949,7 +4052,7 @@ msgstr "`SOS-MP2`"
 
 #: ../../source/contents/modelchemistries/MP2.md:2631
 msgid "Spin-opposite-scaled canonical MP2"
-msgstr "反自旋标度的正则 MP2"
+msgstr "自旋相反分量标度的正则 MP2"
 
 #: ../../source/contents/modelchemistries/MP2.md:2632
 msgid "`RI-SCS-MP2`"
@@ -3967,7 +4070,7 @@ msgstr "`RI-SOS-MP2`"
 #: ../../source/contents/modelchemistries/MP2.md:2635
 #: ../../source/contents/modelchemistries/MP2.md:2641
 msgid "Spin-opposite-scaled RI-MP2 (Aliases: `SOS-RI-MP2`, `SOS-RIMP2`)"
-msgstr "反自旋标度的 RI-MP2（别名：`SOS-RI-MP2`、`SOS-RIMP2`）"
+msgstr "自旋相反分量标度的 RI-MP2（别名：`SOS-RI-MP2`、`SOS-RIMP2`）"
 
 #: ../../source/contents/modelchemistries/MP2.md:2636
 msgid "`DLPNO-SCS-MP2`"
@@ -3983,7 +4086,7 @@ msgstr "`DLPNO-SOS-MP2`"
 
 #: ../../source/contents/modelchemistries/MP2.md:2639
 msgid "Spin-opposite-scaled DLPNO-MP2 (Alias: `SOS-DLPNO-MP2`)"
-msgstr "反自旋标度的 DLPNO-MP2（别名：`SOS-DLPNO-MP2`）"
+msgstr "自旋相反分量标度的 DLPNO-MP2（别名：`SOS-DLPNO-MP2`）"
 
 #: ../../source/contents/modelchemistries/MP2.md:2642
 msgid "`OO-RI-MP2`"
@@ -4011,25 +4114,25 @@ msgstr "`OO-RI-SOS-MP2`"
 msgid ""
 "Orbital-optimized spin-opposite-scaled RI-MP2 (Aliases: `OO-SOS-RI-MP2`, "
 "`OO-SOS-RIMP2`)"
-msgstr "轨道优化的相反自旋分量标度 RI-MP2（别名：`OO-SOS-RI-MP2`、`OO-SOS-RIMP2`）"
+msgstr "轨道优化的自旋相反分量标度 RI-MP2（别名：`OO-SOS-RI-MP2`、`OO-SOS-RIMP2`）"
 
 #: ../../source/contents/modelchemistries/MP2.md:2649
 msgid "Orbital-optimized RIJKMP2 with automatic DIIS/BFGS/BDIIS strategies"
-msgstr ""
+msgstr "具有自动 DIIS/BFGS/BDIIS 策略的轨道优化 RIJKMP2"
 
 #: ../../source/contents/modelchemistries/MP2.md:2651
 msgid "Orbital-optimized RIJKMP2 using DIIS only"
-msgstr ""
+msgstr "仅使用 DIIS 的轨道优化 RIJKMP2"
 
 #: ../../source/contents/modelchemistries/MP2.md:2653
 msgid "Orbital-optimized RIJKMP2 enabling DIIS, BFGS, and BDIIS"
-msgstr ""
+msgstr "启用 DIIS、BFGS 和 BDIIS 的轨道优化 RIJKMP2"
 
 #: ../../source/contents/modelchemistries/MP2.md:2655
 msgid ""
 "Orbital-optimized RIJKMP2 additionally enabling augmented-Hessian "
 "optimization"
-msgstr ""
+msgstr "额外启用增强 Hessian 优化的轨道优化 RIJKMP2"
 
 #: ../../source/contents/modelchemistries/MP2.md:2656
 msgid "`F12-MP2`"

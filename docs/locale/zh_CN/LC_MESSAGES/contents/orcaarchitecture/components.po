@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/contents/orcaarchitecture/components.md:2
 msgid "Components of ORCA"
-msgstr ""
+msgstr "ORCA 的组件"
 
 #: ../../source/contents/orcaarchitecture/components.md:7
 msgid "Program Components"
@@ -37,7 +37,7 @@ msgstr "ORCA 程序系统由多个相互独立的程序组成，这些程序在�
 
 #: ../../source/contents/orcaarchitecture/components.md:14
 msgid "Basic ORCA program components included in this release."
-msgstr ""
+msgstr "此版本包含的基本 ORCA 程序组件。"
 
 #: ../../source/contents/orcaarchitecture/components.md:18
 msgid "`orca`"
@@ -185,7 +185,7 @@ msgstr "`orca_guess`"
 
 #: ../../source/contents/orcaarchitecture/components.md:70
 msgid "Generation of an initial guess for SCF and CASSCF"
-msgstr ""
+msgstr "生成 SCF 和 CASSCF 的初猜"
 
 #: ../../source/contents/orcaarchitecture/components.md:72
 msgid "`orca_leanscf`"
@@ -193,7 +193,7 @@ msgstr "`orca_leanscf`"
 
 #: ../../source/contents/orcaarchitecture/components.md:73
 msgid "Self-consistent field program for HF and DFT"
-msgstr ""
+msgstr "用于 HF 和 DFT 的自洽场程序"
 
 #: ../../source/contents/orcaarchitecture/components.md:75
 msgid "`orca_lft`"
@@ -233,7 +233,7 @@ msgstr "`orca_mdci`"
 
 #: ../../source/contents/orcaarchitecture/components.md:88
 msgid "Matrix-driven correlation program: CI, CEPA, CPF, QCISD, CCSD(T)"
-msgstr ""
+msgstr "矩阵驱动的相关程序：CI、CEPA、CPF、QCISD、CCSD(T)"
 
 #: ../../source/contents/orcaarchitecture/components.md:90
 msgid "`orca_mm`"
@@ -241,7 +241,7 @@ msgstr "`orca_mm`"
 
 #: ../../source/contents/orcaarchitecture/components.md:91
 msgid "Classical force-field components"
-msgstr ""
+msgstr "经典力场组件"
 
 #: ../../source/contents/orcaarchitecture/components.md:93
 msgid "`orca_mp2`"
@@ -329,7 +329,7 @@ msgstr "`orca_rel`"
 
 #: ../../source/contents/orcaarchitecture/components.md:124
 msgid "(Quasi) relativistic corrections"
-msgstr ""
+msgstr "（准）相对论校正"
 
 #: ../../source/contents/orcaarchitecture/components.md:126
 msgid "`orca_rocis`"
@@ -353,7 +353,7 @@ msgstr "`orca_scfresp`"
 
 #: ../../source/contents/orcaarchitecture/components.md:133
 msgid "Self-consistent field response"
-msgstr ""
+msgstr "自洽场响应"
 
 #: ../../source/contents/orcaarchitecture/components.md:135
 msgid "`orca_startup`"

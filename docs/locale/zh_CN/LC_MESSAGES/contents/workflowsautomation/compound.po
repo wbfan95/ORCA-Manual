@@ -183,6 +183,7 @@ msgid ""
 "**For** *variable* **From** *startValue* **To** *endValue* **Do**\\ &nbsp; "
 "*directives*\\ **EndFor**"
 msgstr ""
+"**For** *变量* **From** *起始值* **To** *结束值* **Do** &nbsp; *指令* **EndFor**"
 
 #: ../../source/contents/workflowsautomation/compound.md:272
 #, python-brace-format
@@ -222,6 +223,8 @@ msgid ""
 "if (** *expression to evaluate* **) Then**\\ &nbsp; *directives*\\ "
 "**else**\\ &nbsp; *directives*\\ **EndIf**"
 msgstr ""
+"**if** (*待求值的表达式* **) Then** &nbsp; *指令* **else if (** *待求值的表达式* **) Then** "
+"&nbsp; *指令* **else** &nbsp; *指令* **EndIf**"
 
 #: ../../source/contents/workflowsautomation/compound.md:303
 #, python-brace-format
@@ -240,7 +243,7 @@ msgid ""
 "Next we have a command which is specific for compound and not a part of a "
 "normal programming language. This is the *Read_Geom* command. It's syntax "
 "is:"
-msgstr ""
+msgstr "接下来是一条 compound 特有的命令，它并不是普通编程语言的一部分。这就是 *Read_Geom* 命令。其语法为："
 
 #: ../../source/contents/workflowsautomation/compound.md:312
 msgid "**Read_Geom**(*integer value*);"
@@ -263,7 +266,7 @@ msgstr ""
 
 #: ../../source/contents/workflowsautomation/compound.md:321
 msgid "**New_Step** &nbsp; *Normal ORCA input* **Step_End**"
-msgstr ""
+msgstr "**New_Step** &nbsp; *普通 ORCA 输入* **Step_End**"
 
 #: ../../source/contents/workflowsautomation/compound.md:325
 msgid ""
@@ -333,6 +336,14 @@ msgid ""
 "*Read_Geom* command please refer to section "
 "{ref}`sec:workflowsautomation.compound_detailed.commands.read_geom`."
 msgstr ""
+"最后，再谈几点关于计算几何结构的说明。有 3 种方式可以为 *New_Step - Step_End* 计算提供几何结构。第一种是传统的 ORCA "
+"输入方式：与在所有 ORCA 输入中一样，可以给出坐标，或给出包含坐标的文件的名称。而在 *Compound* "
+"中，如果不传递任何关于计算几何结构的信息，*Compound* 会自动尝试读取上一次计算的几何结构。这是为 compound step "
+"提供几何结构的第二种（隐式）方式。然后是第三种方式，也就是上面示例中使用的方式，即 **Read_Geom** "
+"命令。该命令的语法为：**Read_Geom** (*Step 编号*); 当我们想把一个特定几何结构传给某个计算——该几何结构既未在 "
+"*New_Step - Step_End* 结构中显式给出，也不是来自上一步——时，就可以使用这条命令。此时只需在运行新计算之前传入我们感兴趣的 "
+"step 的编号。关于 *Read_Geom* 命令的更多细节，请参阅 "
+"{ref}`sec:workflowsautomation.compound_detailed.commands.read_geom` 一节。"
 
 #: ../../source/contents/workflowsautomation/compound.md:373
 msgid "Data manipulation"
@@ -366,6 +377,11 @@ msgid ""
 " *Read* command please refer to section "
 "{ref}`sec:workflowsautomation.compound_detailed.commands.propertyFile.readProperty`."
 msgstr ""
+"其中 *变量名* 是某个已定义变量的名称，*性质* 是 "
+"{ref}`sec:workflowsautomation.compound_detailed.knownProperties` "
+"表中所列已知性质之一，而 *step* 是我们所关注的计算对应的 step。关于 *Read* 命令的更多细节，请参阅 "
+"{ref}`sec:workflowsautomation.compound_detailed.commands.propertyFile.readProperty`"
+" 一节。"
 
 #: ../../source/contents/workflowsautomation/compound.md:430
 msgid ""

@@ -132,6 +132,9 @@ msgid ""
 "presently four fitting basis of increasing size called `!XFit/1` through "
 "`!XFit/4`."
 msgstr ""
+"函数 {A} 和 {B} "
+"是未收缩的交换辅助基函数。这些辅助基组最简单的选择是从库仑拟合基组导出，必要时可限制最大角动量。或者，程序可以提供目前四种尺寸递增的拟合基组之一，称为 "
+"`!XFit/1` 至 `!XFit/4`。"
 
 #: ../../source/contents/modelchemistries/analyticdft.md:43
 msgid ""
@@ -282,7 +285,7 @@ msgstr "**相关文献：**"
 
 #: ../../source/contents/modelchemistries/analyticdft.md:104
 msgid "Neese, F. 2026, in preparation"
-msgstr ""
+msgstr "Neese, F. 2026, in preparation"
 
 #: ../../source/contents/modelchemistries/analyticdft.md:107
 msgid "Basic Usage"
@@ -296,6 +299,9 @@ msgid ""
 "in {numref}`tab:modelchemistries.analyticdft.keywords.simple` and "
 "{numref}`tab:modelchemistries.analyticdft.keywords.block`."
 msgstr ""
+"可以通过 `!ADFT` 简单输入关键字请求 ADFT。更多选项可在 `%method` 块内设置。所有相关关键字均记录在 "
+"{numref}`tab:modelchemistries.analyticdft.keywords.simple` 和 "
+"{numref}`tab:modelchemistries.analyticdft.keywords.block` 中。"
 
 #: ../../source/contents/modelchemistries/analyticdft.md:124
 msgid ""
@@ -325,7 +331,7 @@ msgstr "关键字"
 
 #: ../../source/contents/modelchemistries/analyticdft.md:134
 msgid "Simple input keywords for ADFT."
-msgstr ""
+msgstr "ADFT 的简单输入关键字。"
 
 #: ../../source/contents/modelchemistries/analyticdft.md:138
 #: ../../source/contents/modelchemistries/analyticdft.md:166
@@ -343,7 +349,7 @@ msgstr "`ADFT`"
 
 #: ../../source/contents/modelchemistries/analyticdft.md:142
 msgid "Activates the ADFT approximation with default parameters"
-msgstr ""
+msgstr "使用默认参数激活 ADFT 近似"
 
 #: ../../source/contents/modelchemistries/analyticdft.md:143
 msgid "`ADFT(XAlpha)`"
@@ -351,7 +357,7 @@ msgstr "`ADFT(XAlpha)`"
 
 #: ../../source/contents/modelchemistries/analyticdft.md:144
 msgid "Activates ADFT with the X$\\alpha$ model"
-msgstr ""
+msgstr "使用 X$\\alpha$ 模型激活 ADFT"
 
 #: ../../source/contents/modelchemistries/analyticdft.md:145
 msgid "`ADFT(HF)`"
@@ -361,7 +367,7 @@ msgstr "`ADFT(HF)`"
 msgid ""
 "Activates ADFT with parameters optimized for Hartree–Fock (default "
 "parameterization for elements H–Kr)"
-msgstr ""
+msgstr "使用针对 Hartree–Fock 优化的参数激活 ADFT（H–Kr 元素的默认参数化）"
 
 #: ../../source/contents/modelchemistries/analyticdft.md:147
 msgid "`ADFT(CC)`"
@@ -371,7 +377,7 @@ msgstr "`ADFT(CC)`"
 msgid ""
 "Activates ADFT with parameters optimized for coupled-cluster calculations "
 "(default parameterization for elements H–Zn)"
-msgstr ""
+msgstr "使用针对耦合簇计算优化的参数激活 ADFT（H–Zn 元素的默认参数化）"
 
 #: ../../source/contents/modelchemistries/analyticdft.md:149
 msgid "`XFit/1`"
@@ -379,7 +385,7 @@ msgstr "`XFit/1`"
 
 #: ../../source/contents/modelchemistries/analyticdft.md:150
 msgid "Selects `XFit/1` fitting basis"
-msgstr ""
+msgstr "选择 `XFit/1` 拟合基组"
 
 #: ../../source/contents/modelchemistries/analyticdft.md:151
 msgid "`XFit/2`"
@@ -387,7 +393,7 @@ msgstr "`XFit/2`"
 
 #: ../../source/contents/modelchemistries/analyticdft.md:152
 msgid "Selects `XFit/2` fitting basis"
-msgstr ""
+msgstr "选择 `XFit/2` 拟合基组"
 
 #: ../../source/contents/modelchemistries/analyticdft.md:153
 msgid "`XFit/3`"
@@ -395,7 +401,7 @@ msgstr "`XFit/3`"
 
 #: ../../source/contents/modelchemistries/analyticdft.md:154
 msgid "Selects `XFit/3` fitting basis (recommended)"
-msgstr ""
+msgstr "选择 `XFit/3` 拟合基组（推荐）"
 
 #: ../../source/contents/modelchemistries/analyticdft.md:155
 msgid "`XFit/4`"
@@ -403,11 +409,11 @@ msgstr "`XFit/4`"
 
 #: ../../source/contents/modelchemistries/analyticdft.md:156
 msgid "Selects `XFit/4` fitting basis (recommended)"
-msgstr ""
+msgstr "选择 `XFit/4` 拟合基组（推荐）"
 
 #: ../../source/contents/modelchemistries/analyticdft.md:162
 msgid "`%method` block input keywords and options for ADFT."
-msgstr ""
+msgstr "ADFT 的 `%method` 块输入关键字与选项。"
 
 #: ../../source/contents/modelchemistries/analyticdft.md:167
 msgid "Option"
@@ -425,7 +431,7 @@ msgstr "`<real>`"
 msgid ""
 "Convergence tolerance for the Newton–Raphson equation solution (default: "
 "`1e-9`)"
-msgstr ""
+msgstr "Newton–Raphson 方程求解的收敛容差（默认：`1e-9`）"
 
 #: ../../source/contents/modelchemistries/analyticdft.md:173
 msgid "`ADFTNRMaxIter`"
@@ -439,7 +445,7 @@ msgstr "`<int>`"
 
 #: ../../source/contents/modelchemistries/analyticdft.md:175
 msgid "Maximum number of Newton–Raphson iterations (default: `15`)"
-msgstr ""
+msgstr "Newton–Raphson 迭代的最大次数（默认：`15`）"
 
 #: ../../source/contents/modelchemistries/analyticdft.md:176
 msgid "`ADFTLmaxAuxJ`"
@@ -447,7 +453,7 @@ msgstr "`ADFTLmaxAuxJ`"
 
 #: ../../source/contents/modelchemistries/analyticdft.md:178
 msgid "Maximum angular momentum allowed in the AUXJ basis (default: `3`)"
-msgstr ""
+msgstr "AUXJ 基组中允许的最大角动量（默认：`3`）"
 
 #: ../../source/contents/modelchemistries/analyticdft.md:179
 msgid "`ADFTLmaxAuxX`"
@@ -455,7 +461,7 @@ msgstr "`ADFTLmaxAuxX`"
 
 #: ../../source/contents/modelchemistries/analyticdft.md:181
 msgid "Maximum angular momentum allowed in the AUXX basis (default: `2`)"
-msgstr ""
+msgstr "AUXX 基组中允许的最大角动量（默认：`2`）"
 
 #: ../../source/contents/modelchemistries/analyticdft.md:182
 msgid "`ADFTXAlpha`"
@@ -467,4 +473,4 @@ msgstr "`[<element>] <value>`"
 
 #: ../../source/contents/modelchemistries/analyticdft.md:184
 msgid "Array containing element-specific $\\alpha$ values (e.g. `[36] 0.71337`)"
-msgstr ""
+msgstr "包含元素特定 $\\alpha$ 值的数组（例如 `[36] 0.71337`）"

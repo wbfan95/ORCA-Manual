@@ -35,7 +35,7 @@ msgstr ""
 
 #: ../../source/contents/orcaarchitecture/architecture.md:9
 msgid "The Structure of the ORCA Source Code"
-msgstr ""
+msgstr "ORCA 源代码的结构"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:11
 msgid "The source code of ORCA is broadly structured in three parts:"
@@ -63,10 +63,12 @@ msgid ""
 "maintainable and that there are no complex and unwanted interdependencies "
 "that would make it eventually impossible to exchange modules for new code."
 msgstr ""
+"ORCA 工具库中的代码被编译为一个库文件，随后与所有 ORCA "
+"模块链接。各个模块的代码可以使用库中的全部内容，但模块不应链接或使用主程序或其他任何模块的代码。这种代码组织方式可确保各模块保持可维护性，并且不会出现复杂而不必要的相互依赖——否则最终将无法把模块替换为新代码。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:20
 msgid "The Shell Structure of ORCA"
-msgstr ""
+msgstr "ORCA 的壳层结构"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:22
 msgid ""
@@ -78,7 +80,7 @@ msgstr "整个代码组织与信息流可以看作由壳层结构构成，其中
 
 #: ../../source/contents/orcaarchitecture/architecture.md:28
 msgid "ORCA's shell structure."
-msgstr ""
+msgstr "ORCA 的壳层结构。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:31
 msgid ""
@@ -90,6 +92,9 @@ msgid ""
 "all kinds of basis sets and kernels. Most of the SHARK code is independent "
 "of the remaining ORCA source-code infrastructure."
 msgstr ""
+"壳层的最底层由 SHARK "
+"积分程序包组成。这是程序的“引擎”，负责处理大部分计算密集型任务，以及本质上所有涉及基函数积分的部分。这包括计算所有单电子和双电子积分、形成 Fock "
+"矩阵和类 Fock 矩阵，以及使用各种基组和核函数执行积分变换。大部分 SHARK 代码独立于其余的 ORCA 源代码基础设施。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:33
 msgid ""
@@ -107,6 +112,11 @@ msgid ""
 "auxiliary basis sets, grids, integral approximations, solvation, relativity,"
 " point charges etc."
 msgstr ""
+"SHARK 之上的层是实际的 ORCA 源代码。ORCA "
+"通过接口与用户交互，并统筹计算的整个工作流。目前，它还执行计算密集型任务，例如在相关计算中形成、对角化和处理 Fock 算符，求解大型线性方程组，形成 "
+"σ 向量、密度等，以及类似的任务。ORCA 源代码通过一组小型驱动程序与 SHARK 交互。这些驱动程序既包含原生的 ORCA 数据结构，也包含 "
+"SHARK 基础设施。驱动程序调用原生的 SHARK 函数（ORCA 仅在少数地方直接调用 "
+"SHARK），最重要的是，驱动程序负责在近似的丛林中找到路径。这意味着它们处理必要的基组、辅助基组、网格、积分近似、溶剂化、相对论、点电荷等。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:35
 msgid ""
@@ -114,7 +124,7 @@ msgid ""
 "well-documented routines provides a highly transparent way of identifying "
 "and properly maintaining the functionality that is at the heart of the "
 "program."
-msgstr ""
+msgstr "将这些重要且极易出错的任务集中在一些文档完备的例程中，为识别并妥善维护程序的核心功能提供了一种高度透明的方式。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:37
 msgid ""
@@ -133,6 +143,11 @@ msgid ""
 "commercial branch, FAccTs develops the Weasel tool that is a powerful and "
 "highly reliable workflow organizer."
 msgstr ""
+"在 ORCA 软件层之上，有一些用于统筹工作流的工具。工作流通常由若干相互依赖的计算步骤组成，这些步骤随后被组合成一个有意义的化学结果。例如，人们可以用"
+" DFT 泛函优化几何结构，并在同一水平上计算零点能和热力学修正，随后进行耦合簇水平的单点计算，其中可能包含也可能不包含 MP2 "
+"水平的核相关修正或完全基组外推。此类任务以及许多其他任务（例如在分子测试集上运行一系列计算，或在给定的测试系统上排列泛函或基组等计算选项）都可以通过工作流工具来解决。在"
+" ORCA 内部，有非常强大的复合脚本语言来实现和组织此类任务。在商业分支中，FAccTs 开发了 Weasel "
+"工具，它是一个强大且高度可靠的工作流组织器。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:39
 msgid ""
@@ -146,10 +161,13 @@ msgid ""
 "We do not exclude the possibility that ORCA will feature its own GUI "
 "sometime down the road."
 msgstr ""
+"在最外层，可以设想一个图形用户界面（GUI），帮助构建分子并便于运行计算和分析结果。目前，ORCA 尚没有专用的 GUI。有许多免费和商业解决方案可以与"
+" ORCA 对接。`orca_2json` 接口以及 ORCA 生成的性质文件为这种对接提供了便利。我们希望这一接口的透明性能够激励 GUI 开发者为 "
+"ORCA 提供不断改进的图形界面。我们也不排除 ORCA 将来某天会拥有自己 GUI 的可能性。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:42
 msgid "The Main/Module Concept and the Calling Sequence"
-msgstr ""
+msgstr "主程序/模块概念与调用顺序"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:44
 msgid ""
@@ -160,6 +178,8 @@ msgid ""
 "the interaction with the user. The main program is, however, not supposed to"
 " carry out compute-intensive tasks or even parallelized tasks by itself."
 msgstr ""
+"在 ORCA 内部，代码遵循“主程序/模块”概念：主程序可以了解每个模块的一切信息，而模块则不允许了解主程序的任何信息。因此，主程序是统筹整个 ORCA"
+" 运行以及与用户交互的软件。不过，主程序本身不应执行计算密集型任务，更不应自行执行并行化任务。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:46
 msgid ""
@@ -172,6 +192,9 @@ msgid ""
 " inconsistent input keywords and take appropriate action (that can be "
 "changing some parameters or aborting the job)."
 msgstr ""
+"ORCA 计算始于读取和分析 ORCA 输入文件。输入的合理性由一个精细的“maincheck”例程检查。显然，ORCA "
+"各项功能的可能组合数量远远超出现实条件下所能检查的范围。不过，maincheck "
+"例程经过多年演化，已能够检测出最常见的无效或不一致输入关键字组合，并采取相应的措施（可以是修改某些参数或中止作业）。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:48
 msgid ""
@@ -180,6 +203,7 @@ msgid ""
 "SHARK integral package, which will then carry out the bulk of the "
 "computation-heavy tasks."
 msgstr ""
+"在完成 maincheck 之后，计算所用的基组和坐标便完全确定。此时就到了初始化 SHARK 积分程序包的时候，随后它将承担大部分计算量繁重的任务。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:50
 msgid ""
@@ -189,6 +213,8 @@ msgid ""
 " for direct SCF and possibly also the two-electron integrals for integral-"
 "conventional runs."
 msgstr ""
+"第一个被调用的模块是 `orca_startup`。该模块负责计算单电子积分，例如 HCORE 矩阵和重叠矩阵、RI 计算中的度量矩阵、直接 SCF "
+"的预筛选矩阵，以及在传统积分方式运行时可能需要的双电子积分。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:52
 msgid ""
@@ -201,6 +227,8 @@ msgid ""
 "different basis set but the number, nature, and ordering of atoms need to be"
 " consistent with the target system."
 msgstr ""
+"下一个下游模块是 `orca_guess` "
+"程序。该模块的任务是产生一组初始分子轨道，并从这些轨道产生初始密度矩阵。为此，有多种选项，其中最常见的是模型密度初猜（`PModel`）或从之前的计算中读取轨道（`MORead`）。在后一种情况下，计算可能采用不同的几何结构和/或不同的基组，但原子的数量、性质和排序需要与目标体系一致。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:54
 msgid ""
@@ -211,6 +239,9 @@ msgid ""
 "which is a centralized storage facility for densities that will also be left"
 " over after the calculation and can be accessed by the users."
 msgstr ""
+"在第三步中，程序分支进入 SCF 或 CASSCF 模块（`orca_leanscf` 或 "
+"`orca_casscf`）。这些模块产生收敛的轨道、自洽场能量以及单粒子密度矩阵。后者存储在 `DensityContainer` "
+"中，它是一个集中式的密度存储设施，在计算结束后仍会保留，可供用户访问。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:56
 msgid ""
@@ -219,6 +250,8 @@ msgid ""
 "are calculated by code that is integrated with `orca_casscf`. These "
 "calculate correlation energies and excited states among many other things."
 msgstr ""
+"计算的下一步是调用各种 post-SCF 程序，例如 `orca_mp2`、`orca_mdci` 或 `orca_autoci`。NEVPT2 和 "
+"CASPT2 由与 `orca_casscf` 集成在一起的代码计算。这些程序计算相关能、激发态以及许多其他内容。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:58
 msgid ""
@@ -228,10 +261,12 @@ msgid ""
 "the possible pathways, we will describe the calculation of molecular "
 "properties inside ORCA."
 msgstr ""
+"接下来程序还有许多不同的路径可走，例如几何优化、嵌入计算或分子动力学，这里仅举几例。与其逐一介绍每一种可能的路径，本章将描述 ORCA "
+"内部的分子性质计算。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:61
 msgid "The Calculation of Molecular Properties"
-msgstr ""
+msgstr "分子性质的计算"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:63
 msgid ""
@@ -239,7 +274,7 @@ msgid ""
 "strongly streamlined infrastructure that focuses on the commonalities in the"
 " calculated properties and that are independent of the underlying "
 "electronic-structure method used."
-msgstr ""
+msgstr "在分子性质的计算方面，ORCA 拥有一套相当独特且高度精简的基础设施，它专注于所计算性质的共性，且与所用的底层电子结构方法无关。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:65
 msgid ""
@@ -259,23 +294,23 @@ msgid ""
 "degenerate perturbation theory (QDPT). This amounts to diagonalizing the "
 "Hamiltonian containing external fields and relativistic corrections over a "
 "number of roots delivered by the underlying electronic-structure method."
-msgstr ""
+msgstr "QDPT 性质。这类性质由准简并微扰理论（QDPT）计算，也就是在底层电子结构方法给出的若干个根上，对角化包含外场和相对论校正的哈密顿量。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:69
 msgid ""
 "Excited-state properties. These are, at least at this point in time, "
 "transition moments between different electronic states of the system."
-msgstr ""
+msgstr "激发态性质：至少就目前而言，这类性质是体系不同电子态之间的跃迁矩。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:72
 msgid "Response Properties"
-msgstr ""
+msgstr "响应性质"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:74
 msgid ""
 "A large number of properties can be written as derivatives of the total "
 "energy. These are first-order properties:"
-msgstr ""
+msgstr "大量性质都可以写成总能量的导数。它们是一阶性质："
 
 #: ../../source/contents/orcaarchitecture/architecture.md:76
 #, python-brace-format
@@ -294,10 +329,12 @@ msgid ""
 "of interest (e.g. the dipole moment operator), and the basis set is "
 "$\\left\\{\\mu\\right\\}$."
 msgstr ""
+"其中，$P_{\\mu\\nu}^{\\pm}$ 是一阶电子（'+'）或自旋（'-'）密度，$\\widehat{h}_{M}$ "
+"是描述所关注性质的算符（例如偶极矩算符），基组为 $\\left\\{\\mu\\right\\}$。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:82
 msgid "Second-order properties are:"
-msgstr ""
+msgstr "二阶性质为："
 
 #: ../../source/contents/orcaarchitecture/architecture.md:84
 msgid ""
@@ -330,6 +367,7 @@ msgid ""
 "is a Hartree-Fock, DFT, MP2, coupled-cluster, CASSCF, or full-CI "
 "wavefunction."
 msgstr ""
+"需要指出的是，无论计算是哈特里-福克、DFT、MP2、耦合簇、CASSCF 还是完全 CI 波函数，响应性质的方程都*始终*可以化为这种形式。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:92
 msgid ""
@@ -340,6 +378,9 @@ msgid ""
 "This is used intensely throughout the actual calculation and left on disk as"
 " `BaseName.densities`, where it can be used for visualization."
 msgstr ""
+"鉴于这些性质方程具有相当的普适性，合乎逻辑的做法是建立一套基础设施，最大限度地利用这些共性。在 ORCA 中，所有密度和响应密度的中央存储位置是 "
+"`DensityContainer`。它在整个实际计算过程中被频繁使用，并以 `BaseName.densities` "
+"的形式保留在磁盘上，可用于可视化。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:94
 msgid ""
@@ -351,6 +392,9 @@ msgid ""
 "integrals and store them in another central storage container, the property-"
 "integral container."
 msgstr ""
+"就计算流程而言，主程序包含驱动该计算的全部逻辑。它首先驱动 SCF 计算，随后可能还有 post-SCF 计算。完成之后，SCF "
+"程序会收集关于后续需要哪些性质积分的信息，并调用性质积分程序 "
+"`orca_propint`，由它计算所需的积分，并存储到另一个中央存储容器（“性质积分容器”）中。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:96
 msgid ""
@@ -368,6 +412,12 @@ msgid ""
 "time. This leads to high efficiency gains, in particular for properties like"
 " NMR parameters where nucleus-dependent perturbations are required."
 msgstr ""
+"计算的下一步是主程序确定哪些性质需要响应密度。它收集这些微扰并调用响应模块。对于 SCF 波函数（HF 或 DFT），该模块就是 "
+"`orca_scfresp` "
+"程序。该程序将所请求的微扰划分为不同类型，如实对称、虚反对称、三重态等，然后同时对所有类型的微扰求解响应方程。这带来了巨大的效率提升，因为无论实际微扰是什么，耦合微扰"
+" SCF（CP-"
+"SCF）方程左端所需的积分都是相同的。因此，将同一类型的所有微扰归并在一起处理，比逐个处理这些微扰要高效得多。这会带来很高的效率提升，对于诸如 NMR "
+"参数这类需要随核而变的微扰的性质尤其如此。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:98
 msgid ""
@@ -377,13 +427,15 @@ msgid ""
 "were determined in the energy run and use them together with the property "
 "integrals in order to produce response densities."
 msgstr ""
+"对于其他一些电子结构方法（如 MP2、CASSCF 或 "
+"AutoCI），相应模块可以以“响应模式”运行：此时它们不再求解能量方程，而是读取能量计算中确定的振幅，并将其与性质积分相结合，从而产生响应密度。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:100
 msgid ""
 "The response densities are then stored in the density container too. At this"
 " point, one has everything that is required in order to calculate the actual"
 " properties, a task that is performed by `orca_prop`."
-msgstr ""
+msgstr "响应密度随后也存储在密度容器中。至此，计算实际性质所需的一切都已就绪——这项任务由 `orca_prop` 完成。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:102
 msgid ""
@@ -395,10 +447,13 @@ msgid ""
 "and have asked for the calculation of all three densities, `orca_prop` will "
 "calculate three dipole moments and print them right next to each other."
 msgstr ""
+"`orca_prop` "
+"程序的工作方式是遍历密度容器，寻找适合计算所请求性质的密度。一旦找到合适的密度（或未微扰密度与响应密度的组合），它就会计算该性质。例如，如果在同一次计算中进行了"
+" SCF、MP2 和 CCSD 计算并要求计算全部这三种密度，`orca_prop` 就会计算出三个偶极矩，并把它们紧挨着打印出来。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:108
 msgid "Modules in ORCA."
-msgstr ""
+msgstr "ORCA 中的模块。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:111
 msgid ""
@@ -418,18 +473,18 @@ msgid ""
 "The results of all property calculations are stored in the central property "
 "file that will be left after the calculation. Users interested in reading "
 "properties should read them from the property file or its JSON translation."
-msgstr ""
+msgstr "所有性质计算的结果都存储在计算结束后保留的中央性质文件中。需要读取性质的用户应从性质文件或其对应的 JSON 文件中读取。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:116
 msgid "QDPT Properties"
-msgstr ""
+msgstr "QDPT 性质"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:118
 msgid ""
 "Some properties are not calculated as energy derivatives but from quasi-"
 "degenerate perturbation theory. In this method one diagonalizes the QDPT "
 "matrix:"
-msgstr ""
+msgstr "有些性质不是作为能量的导数、而是通过准简并微扰理论来计算的。在这种方法中，需要对 QDPT 矩阵进行对角化："
 
 #: ../../source/contents/orcaarchitecture/architecture.md:120
 #, python-brace-format
@@ -451,6 +506,11 @@ msgid ""
 "$\\Psi_{I}^{SS}$) is calculated and the necessary matrix elements are "
 "generated using the Wigner-Eckart theorem."
 msgstr ""
+"其中 $\\left|\\Psi_{I}^{SM}\\right\\rangle$ 是给定方法的根，它们能够产生能量为 $E_{I}$ "
+"的激发态。例如，可以是 TD-DFT 根、CASSCF 根、经 NEVPT2 或 CASPT2 能量校正的 CASSCF 根、MRCI 根、EOM-"
+"CCSD 根等；$\\widehat{H}_{SOC}$ 是自旋轨道耦合（SOC）算符，$\\widehat{H}_{SS}$ 是电子-电子自旋-"
+"自旋耦合算符，$\\widehat{H}_{LB}$ 是分子 Zeeman 算符等。实际计算中只计算主分量 $M=S$（即 "
+"$\\Psi_{I}^{SS}$），所需的矩阵元利用 Wigner-Eckart 定理生成。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:126
 msgid ""
@@ -460,6 +520,7 @@ msgid ""
 "densities can be calculated that subsequently can be used to calculate "
 "magnetic properties or relativistic optical or magneto-optical spectra."
 msgstr ""
+"对角化产生复数值的相对论本征态，它们是非相对论或标量相对论本征态的线性组合。利用这些本征态，可以计算相对论密度或跃迁密度，进而用于计算磁性质或相对论光学光谱或磁光光谱。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:128
 msgid ""
@@ -469,16 +530,18 @@ msgid ""
 "with experimental data provided that the underlying electronic-structure "
 "method delivers reasonable results."
 msgstr ""
+"由于实践中只能计算有限数目的根，该流程显然存在截断误差。不过，结果表明，只要底层电子结构方法给出合理的结果，QDPT "
+"生成的性质往往与实验数据符合得相当好。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:130
 msgid ""
 "In ORCA, all QDPT properties are calculated in a consistent infrastructure "
 "and this also leads to consistent printing and reporting of the results."
-msgstr ""
+msgstr "在 ORCA 中，所有 QDPT 性质都在一套一致的基础设施中计算，这也使得结果的打印和报告保持一致。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:133
 msgid "Excited-State Properties"
-msgstr ""
+msgstr "激发态性质"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:135
 msgid ""
@@ -490,6 +553,9 @@ msgid ""
 "infrastructure, these transition moments are generated in a consistent "
 "manner throughout all modules of ORCA that can generate excited states."
 msgstr ""
+"与 QDPT "
+"基础设施密切相关的是“单光子光谱学”（[OPS](#sec:spectroscopyproperties.ops)）基础设施。该基础设施以一组跃迁密度为输入，统筹跃迁矩的计算。这些跃迁密度可能先前已存储在磁盘上，也可能是即时生成的。与"
+" QDPT 基础设施类似，这些跃迁矩在 ORCA 中所有能够产生激发态的模块里都以一致的方式生成。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:137
 msgid "The exact field/matter coupling Hamiltonian is:"
@@ -508,6 +574,8 @@ msgid ""
 "of the radiation, $\\mathbf{r}$ the electronic coordinate, and $t$ is the "
 "time."
 msgstr ""
+"其中 $\\mathbf{k}$ 是频率为 $\\omega$ 的辐射的波矢，$\\varepsilon$ 是它的偏振，$A_{0}$ "
+"是辐射的强度，$\\mathbf{r}$ 是电子坐标，$t$ 是时间。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:143
 msgid ""
@@ -517,6 +585,9 @@ msgid ""
 "be requested by setting the flag `DoFullSemiClassical = true` in the "
 "appropriate ORCA input block."
 msgstr ""
+"计算矩阵元 "
+"$\\left\\langle\\Psi_{I}^{SM}\\middle|\\sum_{i}{A(\\mathbf{r}_{i},t)}\\middle|\\Psi_{J}^{S'M'}\\right\\rangle$"
+" 相当于生成“精确”的场-物质跃迁矩。这可以通过在相应的 ORCA 输入块中设置标志 `DoFullSemiClassical = true` 来请求。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:145
 msgid ""
@@ -526,6 +597,7 @@ msgid ""
 "independent \"velocity\" form. They are related to the more familiar "
 "\"length\" form dipole matrix elements by:"
 msgstr ""
+"对余弦项作级数展开，便得到熟悉的电偶极、电四极、磁偶极等贡献。有趣的是，直接计算电偶极项得到的是规范无关的“速度”形式。它与更常见的“长度”形式偶极矩阵元通过下式相联系："
 
 #: ../../source/contents/orcaarchitecture/architecture.md:147
 #, python-brace-format
@@ -541,15 +613,16 @@ msgid ""
 "at hand satisfies certain conditions. In practice, they usually do not agree"
 " very well, even if large basis sets are used."
 msgstr ""
+"如果所用的电子结构方法满足一定条件，长度形式与速度形式跃迁矩的结果预期应在基组极限下相符。但在实际中，即使使用较大的基组，二者通常也符合得不太好。"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:153
 msgid ""
 "In order to generate electric length and velocity as well as higher-moment "
 "evaluations, you can use the keywords"
-msgstr ""
+msgstr "要生成电偶极的长度和速度形式以及更高阶矩的结果，可以使用关键字"
 
 #: ../../source/contents/orcaarchitecture/architecture.md:161
 msgid ""
 "in the appropriate ORCA input blocks that trigger the respective excited-"
 "state calculation."
-msgstr ""
+msgstr "并将它们放在触发相应激发态计算的适当 ORCA 输入块中。"

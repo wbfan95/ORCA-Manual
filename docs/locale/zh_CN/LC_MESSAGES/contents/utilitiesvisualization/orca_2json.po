@@ -29,11 +29,11 @@ msgid ""
 "This utility program supports the exchange of external ORCA data like "
 "geometry, orbitals and basisets but also of internal ORCA data like "
 "1-electron and 2-electron integals with other programs."
-msgstr ""
+msgstr "该实用程序支持与其他程序交换外部 ORCA 数据（如几何结构、轨道和基组）以及内部 ORCA 数据（如单电子和双电子积分）。"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:12
 msgid "Export ORCA data"
-msgstr ""
+msgstr "导出 ORCA 数据"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:14
 msgid ""
@@ -43,6 +43,8 @@ msgid ""
 "formats. For density information the `.densities` file must also be "
 "available. The program is called as a standalone via command line."
 msgstr ""
+"程序读取存储在 `.gbw` 文件或其他等价文件（如 `.uno`、`.mp2nat`、`.qro` 等）中的几何结构、基组、MO "
+"等信息，计算积分并以某种 JSON 标准输出格式导出。若要导出密度信息，还必须提供 `.densities` 文件。该程序作为独立程序通过命令行调用。"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:20
 msgid "**Syntax:**"
@@ -52,7 +54,7 @@ msgstr "**语法：**"
 msgid ""
 "The following ASCII and binary JSON-formats are available as command line "
 "options. It is possible to specify more than one format option."
-msgstr ""
+msgstr "以下 ASCII 和二进制 JSON 格式可作为命令行选项使用。可以指定多个格式选项。"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:40
 #, python-brace-format
@@ -71,6 +73,8 @@ msgid ""
 "For this one needs to use the '-gbw' option (see "
 "{ref}`sec:orca_2json.importData`)."
 msgstr ""
+"最后，orca_2json 还能够从 JSON 文件创建 .gbw 文件。为此需要使用 '-gbw' 选项（参见 "
+"{ref}`sec:orca_2json.importData`）。"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:53
 msgid "Automatic export from ORCA job"
@@ -80,7 +84,7 @@ msgstr "从 ORCA 作业自动导出"
 msgid ""
 "It is also possible to run `orca_2json` on the GBW file automatically at the"
 " end of an ORCA job using the input:"
-msgstr ""
+msgstr "也可以使用如下输入，在 ORCA 作业结束时自动对 GBW 文件运行 `orca_2json`："
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:62
 msgid ""
@@ -105,10 +109,14 @@ msgid ""
 "amount of data these are only available when explicitly requested in the "
 "configuration file."
 msgstr ""
+"JSON 文件中存储的数据可以进行更细粒度的配置。原子信息、几何结构和电荷等信息始终会写入输出文件（参见 "
+"{ref}`sec:orca_2json.availableinformation.basic`）。其他数据可通过 JSON "
+"格式配置文件中的关键字请求，该配置文件既可以针对每个 ORCA "
+"输出文件存在，也可以针对某个目录中的所有文件存在。如果没有这些配置文件，除密度和积分外的**所有**可用数据都会被存储。由于数据量巨大，密度和积分只有在配置文件中显式请求时才会提供。"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:78
 msgid "You can specify a basename-dependend configuration file"
-msgstr ""
+msgstr "可以指定一个基于文件基名的配置文件"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:84
 msgid "or a global file used for all requests in a directory."
@@ -160,6 +168,8 @@ msgid ""
 "and the output format should be ascii json and binary json. Specific density"
 " files can be chosen, e.g., via `\"Densities\": [\"scfr\"]`."
 msgstr ""
+"下面是一个包含大多数可用关键字的示例配置文件：其中除基组信息和所指定的积分外全部禁用；请求密度文件中存储的所有密度；输出格式设为 ASCII JSON "
+"和二进制 JSON。可以通过 `\"Densities\": [\"scfr\"]` 等方式选择特定的密度文件。"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:147
 msgid "Available information"
@@ -232,7 +242,7 @@ msgstr "基本信息"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:259
 msgid "Some basic information will always be written into the JSON-file as"
-msgstr ""
+msgstr "一些基本信息始终会以下列条目写入 JSON 文件："
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:261
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:824
@@ -333,7 +343,7 @@ msgstr "例如，使用下面这个把所有项都设为 false 的配置文件�
 msgid ""
 "will still produce a json file which for the case of a H2 molecule should "
 "look like:"
-msgstr ""
+msgstr "仍会生成一个 json 文件，对于 H₂ 分子，其内容应如下所示："
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:332
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:336
@@ -361,10 +371,13 @@ msgid ""
 " own `.RDM2` files. These files are removed by default at the end of a "
 "calculation. In order to keep them, please set"
 msgstr ""
+"自 ORCA 6.1.0 起，可以将 AutoCI 模块计算的 MO 基 2RDM 导出到 JSON。可用选项参见 [AutoCI "
+"关键字表](tab:modelchemistries.autoci.keywords.block)。2RDM 不存储在 `.densities` "
+"文件内，而是存储在各自的 `.RDM2` 文件中。这些文件在计算结束时默认会被删除。若要保留它们，请设置"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:351
 msgid "The following 2RDMs are available"
-msgstr ""
+msgstr "可用的 2RDM 如下"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:352
 #, python-brace-format
@@ -670,6 +683,9 @@ msgid ""
 "the relativistic version). In the case of SOMF, the SCF density from the "
 "density container is used."
 msgstr ""
+"SOC 积分采用 GBW 文件中所选的设置计算，相对论哈密顿量除外（相对论版本参见 "
+"{ref}`sec:orca_2json.availableinformation.electronintegrals.1elrelprop`）。在 "
+"SOMF 情形下，使用密度容器中的 SCF 密度。"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:469
 msgid "1-electron relativistic integrals"
@@ -1064,7 +1080,7 @@ msgstr "RI_IJKL"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:616
 msgid "RI 4-index Coulomb 0-external"
-msgstr "RI 4 指标 库仑 0 外轨道"
+msgstr "RI 4 指标库仑 0 外轨道"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:616
 msgid "RI_IJKA"
@@ -1072,7 +1088,7 @@ msgstr "RI_IJKA"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:616
 msgid "RI 4-index Coulomb 1-external"
-msgstr "RI 4 指标 库仑 1 外轨道"
+msgstr "RI 4 指标库仑 1 外轨道"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:616
 msgid "RI_IJAB"
@@ -1080,7 +1096,7 @@ msgstr "RI_IJAB"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:616
 msgid "RI 4-index Coulomb 2-external"
-msgstr "RI 4 指标 库仑 2 外轨道"
+msgstr "RI 4 指标库仑 2 外轨道"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:616
 msgid "RI_IABC"
@@ -1088,7 +1104,7 @@ msgstr "RI_IABC"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:616
 msgid "RI 4-index Coulomb 3-external"
-msgstr "RI 4 指标 库仑 3 外轨道"
+msgstr "RI 4 指标库仑 3 外轨道"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:616
 msgid "RI_ABCD"
@@ -1096,7 +1112,7 @@ msgstr "RI_ABCD"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:616
 msgid "RI 4-index Coulomb 4-external"
-msgstr "RI 4 指标 库仑 4 外轨道"
+msgstr "RI 4 指标库仑 4 外轨道"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:616
 msgid "RI_IKJL"
@@ -1104,7 +1120,7 @@ msgstr "RI_IKJL"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:616
 msgid "RI 4-index Exchange 0-external"
-msgstr "RI 4 指标 交换 0 外轨道"
+msgstr "RI 4 指标交换 0 外轨道"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:616
 msgid "RI_IKJA"
@@ -1112,7 +1128,7 @@ msgstr "RI_IKJA"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:616
 msgid "RI 4-index Exchange 1-external"
-msgstr "RI 4 指标 交换 1 外轨道"
+msgstr "RI 4 指标交换 1 外轨道"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:616
 msgid "RI_IAJB"
@@ -1120,7 +1136,7 @@ msgstr "RI_IAJB"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:616
 msgid "RI 4-index Exchange 2-external"
-msgstr "RI 4 指标 交换 2 外轨道"
+msgstr "RI 4 指标交换 2 外轨道"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:616
 msgid "RI_IBAC"
@@ -1128,7 +1144,7 @@ msgstr "RI_IBAC"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:616
 msgid "RI 4-index Exchange 3-external"
-msgstr "RI 4 指标 交换 3 外轨道"
+msgstr "RI 4 指标交换 3 外轨道"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:616
 msgid "RI_ACBD"
@@ -1136,7 +1152,7 @@ msgstr "RI_ACBD"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:616
 msgid "RI 4-index Exchange 4-external"
-msgstr "RI 4 指标 交换 4 外轨道"
+msgstr "RI 4 指标交换 4 外轨道"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:632
 msgid ""
@@ -1377,7 +1393,7 @@ msgstr "ubjson"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:778
 msgid "universal binary json format"
-msgstr ""
+msgstr "通用二进制 JSON 格式"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:778
 msgid "msgpck"
@@ -1401,7 +1417,7 @@ msgstr "分子轨道信息（true\\false）"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:807
 msgid "Import JSON data into ORCA"
-msgstr ""
+msgstr "将 JSON 数据导入 ORCA"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:809
 msgid ""
@@ -1410,12 +1426,14 @@ msgid ""
 "to be specified as an orbital file in the orca input. The program is called "
 "as a standalone via command line."
 msgstr ""
+"由 orca_2json 写出的 JSON 格式中存储的几何结构、基组和分子轨道等信息可用于创建新的 GBW 文件，以便在 ORCA "
+"输入中将其指定为轨道文件。该程序作为独立程序通过命令行调用。"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:821
 msgid ""
 "In order to create a functional gbw-file the following information must be "
 "provided:"
-msgstr ""
+msgstr "要创建一个可用的 GBW 文件，必须提供以下信息："
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:824
 msgid "Basis"
@@ -1445,7 +1463,7 @@ msgstr ""
 msgid ""
 "The following file (let's call it *filename.json*) is a json file for H_2 "
 "molecule with STO-3G basis set."
-msgstr ""
+msgstr "下面的文件（我们称之为 *filename.json*）是使用 STO-3G 基组的 H₂ 分子的 JSON 文件。"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:886
 msgid "running then the command"
@@ -1453,11 +1471,11 @@ msgstr "然后运行命令"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:892
 msgid "should create a gbw file that ORCA can read."
-msgstr ""
+msgstr "应会创建一个 ORCA 可以读取的 GBW 文件。"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:895
 msgid "Definition of the real solid harmonic Gaussian orbitals"
-msgstr ""
+msgstr "实球谐轨道的定义"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:897
 msgid ""
@@ -1466,6 +1484,7 @@ msgid ""
 "uses its own peculiar conventions for the arrangement and the phases of the "
 "individual components of the orbital shells."
 msgstr ""
+"当把实球谐轨道上的积分写入 JSON 文件时，这些轨道的精确定义就变得十分重要。对于轨道壳层各分量的排布与相位，ORCA 采用其自身特有的约定。"
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:902
 #, python-brace-format
@@ -1495,7 +1514,7 @@ msgid ""
 "$R_\\ell(r)$ is the common radial part of a shell with angular momentum "
 "$\\ell$ that consists of a specific basis set dependent linear combination "
 "of Gaussian primitives. It is normalized independently:"
-msgstr ""
+msgstr "$R_\\ell(r)$ 是角动量为 $\\ell$ 的壳层的公共径向部分，由依赖于具体基组的原子原始函数线性组合构成。它独立地归一化："
 
 #: ../../source/contents/utilitiesvisualization/orca_2json.md:916
 #, python-brace-format

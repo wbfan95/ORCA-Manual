@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/contents/structurereactivity/goat.md:4
 msgid "GOAT: Global Geometry Optimization and Ensemble Generator"
-msgstr ""
+msgstr "GOAT：全局几何优化与系综生成器"
 
 #: ../../source/contents/structurereactivity/goat.md:6
 #, python-brace-format
@@ -51,6 +51,9 @@ msgid ""
 "+ downhill), if no new global minimum was found between the two last global "
 "iterations."
 msgstr ""
+"其基本思想是从势能面（PES；{numref}`fig:structurereactivity.goat.pes` "
+"上的红球）上的某一点出发，首先到达最近的局部极小值（蓝球），然后从那里开始沿随机方向向“上坡”推进，直到越过势垒。接着找到一个新的极小值，并重新开始该过程，即再次进行上坡推进，随后进行优化。在经过若干次这样的"
+" GOAT 迭代（上坡 + 下坡）后，如果两次全局迭代之间没有发现新的全局极小值，则停止。"
 
 #: ../../source/contents/structurereactivity/goat.md:13
 msgid ""
@@ -101,7 +104,7 @@ msgstr ""
 
 #: ../../source/contents/structurereactivity/goat.md:23
 msgid "GOAT Simple Usage Example - Histidine"
-msgstr ""
+msgstr "GOAT 简单用法示例——组氨酸"
 
 #: ../../source/contents/structurereactivity/goat.md:25
 msgid "Let's start with a simple example, the amino acid histidine:"
@@ -129,6 +132,8 @@ msgid ""
 "needs to be a fast one because a lot of geometry optimizations need to be "
 "done. Here we will just use `GFN2` (or `!XTB`). What will happen next is:"
 msgstr ""
+"调用全局优化器的命令就是 `!GOAT`，就像使用 `!OPT` 一样，其选项可以照常在 `%goat` 块中给出。它可以与 ORCA "
+"中可用的任何方法搭配使用，但该方法必须足够快，因为需要完成大量几何优化。这里我们只使用 `GFN2`（或 `!XTB`）。接下来会发生的是："
 
 #: ../../source/contents/structurereactivity/goat.md:64
 msgid ""
@@ -166,7 +171,7 @@ msgstr "一旦两个全局步之间的差异可以忽略，它就会停止，收
 
 #: ../../source/contents/structurereactivity/goat.md:80
 msgid "Understanding the Output"
-msgstr ""
+msgstr "理解输出"
 
 #: ../../source/contents/structurereactivity/goat.md:82
 msgid "After the usual geometry optimization, the output looks like:"
@@ -182,6 +187,9 @@ msgid ""
 "end the filtering criteria used to differentiate conformers and rotamers is "
 "printed."
 msgstr ""
+"顶部是一些总体信息。这里最重要的是：共有 8 个工作进程和 1 个 CPU，这意味着每个工作进程要等前一个完成后才能运行。如果想加速，只需通过例如 "
+"`!PAL8` 增加 CPU 数量，各工作进程便会并行运行，速度可提升 8 倍。GOAT 还可以跨多节点运行，因此可以放心地通过 `%pal` "
+"使用任意数量的处理器。最后会打印用于区分构象异构体和旋转异构体的筛选判据。"
 
 #: ../../source/contents/structurereactivity/goat.md:121
 msgid ""
@@ -192,6 +200,9 @@ msgid ""
 "instead, since it is invariant to translations, rotations and the atom "
 "ordering, which changes quite often in these cases."
 msgstr ""
+"默认的筛选方法与 CREST 完全相同：原子位置的 RMSD，再加上转动常数（考虑其各向异性）。对于 [`GOAT-"
+"EXPLORE`](sec:structurereactivity.goat.explore)，默认的 RMSD "
+"度量则改为基于距离矩阵的本征值，因为它对平移、旋转和原子排序都不敏感，而原子排序在这类情况下经常改变。"
 
 #: ../../source/contents/structurereactivity/goat.md:123
 msgid "After that, the algorithm starts:"
@@ -214,6 +225,9 @@ msgid ""
 "the run by default, but can be kept by setting `KEEPWORKERDATA TRUE` under "
 "`%goat`."
 msgstr ""
+"输出文件的命名形式为 "
+"`BaseName.goat.globaliteration.workernumber.out`。默认情况下它们会在运行结束后被删除，但可以通过设置 "
+"`KEEPWORKERDATA TRUE`（位于 `%goat` 中）予以保留。"
 
 #: ../../source/contents/structurereactivity/goat.md:188
 #, python-brace-format
@@ -229,7 +243,7 @@ msgstr ""
 
 #: ../../source/contents/structurereactivity/goat.md:191
 msgid "The Final Ensemble"
-msgstr ""
+msgstr "最终系综"
 
 #: ../../source/contents/structurereactivity/goat.md:193
 msgid ""
@@ -265,6 +279,9 @@ msgid ""
 "criteria for different molecules in the ensemble. It can be turned off by "
 "setting `%GEOM EnforceStrictConvergence FALSE END`."
 msgstr ""
+"每当使用 `GOAT` 时，ORCA 优化器的 `EnforceStrictConvergence` 策略都会被设为 "
+"`true`。在此推荐这样做，以确保系综中各个分子采用相同的判据。可以通过设置 `%GEOM EnforceStrictConvergence "
+"FALSE END` 将其关闭。"
 
 #: ../../source/contents/structurereactivity/goat.md:234
 msgid ""
@@ -277,7 +294,7 @@ msgstr ""
 
 #: ../../source/contents/structurereactivity/goat.md:237
 msgid "GOAT-ENTROPY: Expanding Ensemble Completeness by Maximizing Entropy"
-msgstr ""
+msgstr "GOAT-ENTROPY：通过最大化熵来扩展系综完备性"
 
 #: ../../source/contents/structurereactivity/goat.md:239
 #, python-brace-format
@@ -394,10 +411,13 @@ msgid ""
 "be `CONFDEGEN 19683` and would give you the desired $\\Delta G_{\\rm conf}$ "
 "for that given ensemble."
 msgstr ""
+"找到最终系综之后，如果您知道每个构象异构体有多少个旋转异构体（假定数目恒定，如 *tert*-丁基的情形），就可以用 `READENSEMBLE "
+"\"ensemble.xyz\"` 读取该系综，并用 `ConfDegen` 设置简并度。在前面的例子中即为 `CONFDEGEN "
+"19683`，这样就能得到该系综所需的 $\\Delta G_{\\rm conf}$。"
 
 #: ../../source/contents/structurereactivity/goat.md:272
 msgid "Finding Rotamers Automatically"
-msgstr ""
+msgstr "自动寻找旋转异构体"
 
 #: ../../source/contents/structurereactivity/goat.md:274
 msgid ""
@@ -433,7 +453,7 @@ msgstr "请注意，在某些情况下（例如癸烷或长烷基链），不同
 #: ../../source/contents/structurereactivity/goat.md:281
 msgid ""
 "GOAT-EXPLORE: Global Minima of Atomic Clusters or Topology-Free PES Searches"
-msgstr ""
+msgstr "GOAT-EXPLORE：原子团簇的全局极小值或无拓扑 PES 搜索"
 
 #: ../../source/contents/structurereactivity/goat.md:283
 msgid ""
@@ -463,6 +483,11 @@ msgid ""
 "number of atoms. The searches using free topology are more demanding because"
 " there are many more degrees of freedom."
 msgstr ""
+"请注意，为了让算法有意义，每个工作进程必须满足一个最低优化次数。否则，在极限情况下，每个工作进程只做一次优化几乎等于什么都没有发生。这一最低次数为 "
+"`max(N, 15)`（常规 GOAT）和 `max(3N, 45)`（[`GOAT-"
+"EXPLORE`](sec:structurereactivity.goat.explore) 与 [`GOAT-"
+"REACT`](sec:structurereactivity.goat.react)，见下文），其中 N "
+"为原子数。采用自由拓扑的搜索要求更高，因为其自由度要多得多。"
 
 #: ../../source/contents/structurereactivity/goat.md:306
 msgid ""
@@ -486,7 +511,7 @@ msgstr "GFN1-xTB 势能面上 Au$_8$ 团簇的能量最低构象异构体。"
 
 #: ../../source/contents/structurereactivity/goat.md:342
 msgid "GOAT-REACT: An Algorithm for Automatic Reaction Pathway Exploration"
-msgstr ""
+msgstr "GOAT-REACT：自动反应路径探索算法"
 
 #: ../../source/contents/structurereactivity/goat.md:344
 msgid ""
@@ -531,13 +556,13 @@ msgid ""
 "`AutoWall` is set to `true` which means that an ellipsoid wall potential is"
 "  added using the maximum x,y,z dimensions of the molecule + 5 Angs as "
 "radii."
-msgstr ""
+msgstr "`AutoWall` 被设为 `true`，这意味着会添加一个椭球壁势，以分子的最大 x、y、z 尺寸加 5 Å 作为半径。"
 
 #: ../../source/contents/structurereactivity/goat.md:378
 msgid ""
 "Another important factor is the maximum topological difference "
 "(`MaxTopoDiff`), which is set to 8 by default, as printed on the output:"
-msgstr ""
+msgstr "另一个重要因素是最大拓扑差（`MaxTopoDiff`），默认设为 8，输出中会打印出来："
 
 #: ../../source/contents/structurereactivity/goat.md:389
 msgid ""
@@ -545,6 +570,7 @@ msgid ""
 "topological permutations between reactants and products, even simple systems"
 " such as this could lead to an enormous number of combinations."
 msgstr ""
+"`MaxTopoDiff` 是这里的一个关键概念。如果只是简单地搜索反应物与产物之间所有可能的拓扑排列，即使是这样简单的体系也会产生数量惊人的组合。"
 
 #: ../../source/contents/structurereactivity/goat.md:391
 msgid ""
@@ -610,7 +636,7 @@ msgstr "这里不建议使用 GFN-FF 之类的力场，因为力场本不应断�
 
 #: ../../source/contents/structurereactivity/goat.md:416
 msgid "Exploring Geometrical Diversity: The GOAT-DIVERSITY Option"
-msgstr ""
+msgstr "探索几何多样性：GOAT-DIVERSITY 选项"
 
 #: ../../source/contents/structurereactivity/goat.md:418
 msgid ""
@@ -663,7 +689,7 @@ msgstr "此外，如果设置了 `!NORMALOPT` 或 `!TIGHTOPT` 等常规优化选
 
 #: ../../source/contents/structurereactivity/goat.md:439
 msgid "Automated Coarse-Graining with GOAT-COARSE"
-msgstr ""
+msgstr "使用 GOAT-COARSE 的自动粗粒化"
 
 #: ../../source/contents/structurereactivity/goat.md:441
 #, python-brace-format
@@ -675,6 +701,9 @@ msgid ""
 " that is called `!GOAT-COARSE`. Important is that it will **not** define the"
 " fragments by itself, that is something you have to do."
 msgstr ""
+"对于大体系，现在还可以将 GOAT 与 "
+"`RIGIDBODYOPT`（{numref}`sec:structurereactivity.optimization.rigidbody`）以及[自动片段化](#sec:essentials.fragmentation.automatic)选项结合使用，以降低大体系的维度。控制这一功能的输入项只有一个，即"
+" `!GOAT-COARSE`。需要注意的是，它本身**不会**定义片段，这需要您自己完成。"
 
 #: ../../source/contents/structurereactivity/goat.md:443
 msgid ""
@@ -716,11 +745,11 @@ msgstr ""
 
 #: ../../source/contents/structurereactivity/goat.md:454
 msgid "Some General Observations"
-msgstr ""
+msgstr "一些总体说明"
 
 #: ../../source/contents/structurereactivity/goat.md:457
 msgid "Default Frozen Coordinates During Uphill Step"
-msgstr ""
+msgstr "上坡步中默认冻结的坐标"
 
 #: ../../source/contents/structurereactivity/goat.md:459
 msgid "During the uphill phase only, by default GOAT will freeze:"
@@ -759,7 +788,7 @@ msgstr ""
 msgid ""
 "These constraints are automatically lifted for `GOAT-EXPLORE` and can also "
 "be set to `false` with their specific keywords."
-msgstr ""
+msgstr "对于 `GOAT-EXPLORE`，这些约束会自动解除；也可以通过各自的关键字将其设为 `false`。"
 
 #: ../../source/contents/structurereactivity/goat.md:474
 msgid "Parallelization of GOAT"
@@ -785,10 +814,13 @@ msgid ""
 "changing that maximum number, because it will probably only make things "
 "slower, but it can be controlled inside the `%goat` block."
 msgstr ""
+"由于在 GOAT 开始之前通常有一个常规的初步优化步骤，而该步骤**不会**从大量核心中获益，因此核心数受 `MaxCoresOpt` "
+"标志限制，最大设为 32。之后，GOAT 会切换回使用所提供的全部核心。我们不建议更改这一最大值，因为那样很可能只会让事情变慢，不过它可以在 "
+"`%goat` 块中控制。"
 
 #: ../../source/contents/structurereactivity/goat.md:481
 msgid "Tips and Extra Details"
-msgstr ""
+msgstr "提示与更多细节"
 
 #: ../../source/contents/structurereactivity/goat.md:485
 msgid ""
@@ -862,6 +894,8 @@ msgid ""
 "topology you gave for amides (cis or trans) may change. If you want to "
 "freeze it, set `FreezeAmides` to `true`."
 msgstr ""
+"酰胺键的顺反构型默认**不会**被冻结，这意味着您为酰胺指定的输入拓扑（顺式或反式）可能会改变。如果要将其冻结，请将 `FreezeAmides` 设为"
+" `true`。"
 
 #: ../../source/contents/structurereactivity/goat.md:499
 msgid ""
@@ -873,7 +907,7 @@ msgstr "类似地，环外的双键也可能改变其拓扑（顺反构型）。
 msgid ""
 "For certain molecules, it might be interesting to limit the coordination "
 "number of certain atoms, in that case use `MaxCoordNumber`."
-msgstr ""
+msgstr "对于某些分子，限制特定原子的配位数可能很有意义，此时请使用 `MaxCoordNumber`。"
 
 #: ../../source/contents/structurereactivity/goat.md:503
 #, python-brace-format, python-format
@@ -884,6 +918,9 @@ msgid ""
 "potentials available (see "
 "{numref}`sec:structurereactivity.optimization.biaspot`)."
 msgstr ""
+"GOAT 会遵循 `%geom` "
+"块中对几何结构所做的设定，因此您可以使用所需的各种约束来实现其他类型的坐标冻结。它还可以与所有可用的任意偏势和壁势结合使用（参见 "
+"{numref}`sec:structurereactivity.optimization.biaspot`）。"
 
 #: ../../source/contents/structurereactivity/goat.md:505
 #, python-brace-format
@@ -895,12 +932,15 @@ msgid ""
 "react to that. This is useful for conformational searches on parts of a "
 "bigger system."
 msgstr ""
+"如果您只想让特定原子进行上坡推进，可以为 `UphillAtoms` "
+"提供一个列表。在这种情况下，{numref}`fig:structurereactivity.goat.pes` "
+"中所示的上坡力将仅施加于涉及这些原子的坐标上，而分子的其余部分仅会对该力做出反应。这对于大体系中部分结构的构象搜索非常有用。"
 
 #: ../../source/contents/structurereactivity/goat.md:507
 msgid ""
 "By default conformers up to 12.0 kcal/mol from the global minimum are "
 "included, this can be changed by setting `MaxEn`."
-msgstr ""
+msgstr "默认情况下，会纳入距全局极小值 12.0 kcal/mol 以内的构象异构体；可以通过设置 `MaxEn` 来更改。"
 
 #: ../../source/contents/structurereactivity/goat.md:513
 msgid "Keywords"
@@ -938,7 +978,7 @@ msgstr "`GOAT`"
 
 #: ../../source/contents/structurereactivity/goat.md:529
 msgid "Request a default [GOAT](sec:structurereactivity.goat) run"
-msgstr ""
+msgstr "请求一个默认的 [GOAT](sec:structurereactivity.goat) 运行"
 
 #: ../../source/contents/structurereactivity/goat.md:531
 msgid "`GOAT-ENTROPY`"
@@ -946,7 +986,7 @@ msgstr "`GOAT-ENTROPY`"
 
 #: ../../source/contents/structurereactivity/goat.md:532
 msgid "Request a [GOAT-ENTROPY](sec:structurereactivity.goat.entropy) run"
-msgstr ""
+msgstr "请求一个 [GOAT-ENTROPY](sec:structurereactivity.goat.entropy) 运行"
 
 #: ../../source/contents/structurereactivity/goat.md:534
 msgid "`GOAT-EXPLORE`"
@@ -954,7 +994,7 @@ msgstr "`GOAT-EXPLORE`"
 
 #: ../../source/contents/structurereactivity/goat.md:535
 msgid "Request a [GOAT-EXPLORE](sec:structurereactivity.goat.explore) run"
-msgstr ""
+msgstr "请求一个 [GOAT-EXPLORE](sec:structurereactivity.goat.explore) 运行"
 
 #: ../../source/contents/structurereactivity/goat.md:537
 msgid "`GOAT-REACT`"
@@ -962,7 +1002,7 @@ msgstr "`GOAT-REACT`"
 
 #: ../../source/contents/structurereactivity/goat.md:538
 msgid "Request a [GOAT-REACT](sec:structurereactivity.goat.react) run"
-msgstr ""
+msgstr "请求一个 [GOAT-REACT](sec:structurereactivity.goat.react) 运行"
 
 #: ../../source/contents/structurereactivity/goat.md:540
 msgid "`GOAT-DIVERSITY`"
@@ -970,7 +1010,7 @@ msgstr "`GOAT-DIVERSITY`"
 
 #: ../../source/contents/structurereactivity/goat.md:541
 msgid "Request a [GOAT-DIVERSITY](sec:structurereactivity.goat.diversity) run"
-msgstr ""
+msgstr "请求一个 [GOAT-DIVERSITY](sec:structurereactivity.goat.diversity) 运行"
 
 #: ../../source/contents/structurereactivity/goat.md:543
 msgid "`GOAT-COARSE`"
@@ -978,7 +1018,7 @@ msgstr "`GOAT-COARSE`"
 
 #: ../../source/contents/structurereactivity/goat.md:544
 msgid "Request a [GOAT-COARSE](sec:structurereactivity.goat.coarse) run"
-msgstr ""
+msgstr "请求一个 [GOAT-COARSE](sec:structurereactivity.goat.coarse) 运行"
 
 #: ../../source/contents/structurereactivity/goat.md:554
 #, python-format
@@ -1114,12 +1154,12 @@ msgstr "`12`"
 msgid ""
 "the maximum number of atoms per ring (default is 12). This quantity is used "
 "by the ring detector algorithm"
-msgstr ""
+msgstr "环中原子的最大数量（默认值为 12）。该量由环检测算法使用"
 
 #: ../../source/contents/structurereactivity/goat.md:590
 #, python-brace-format
 msgid "{cspan}`1` *Worker options:*"
-msgstr ""
+msgstr "{cspan}`1` *工作进程选项：*"
 
 #: ../../source/contents/structurereactivity/goat.md:591
 msgid "`NWorkers`"
@@ -1203,7 +1243,7 @@ msgstr ""
 #: ../../source/contents/structurereactivity/goat.md:609
 #, python-brace-format
 msgid "{cspan}`1` *Uphill step:*"
-msgstr ""
+msgstr "{cspan}`1` *上坡步：*"
 
 #: ../../source/contents/structurereactivity/goat.md:610
 msgid "`UphillAtoms`"
@@ -1234,6 +1274,8 @@ msgid ""
 "GFN1-xTB (`gfn1xtb`) or GFN0-xTB (`gfn0xtb`)are also valid options for the "
 "respective methods."
 msgstr ""
+"是否仅在上坡步中使用 GFN-FF（`gfnff`）？GFN2-xTB（`gfn2xtb`）、GFN1-xTB（`gfn1xtb`）或 "
+"GFN0-xTB（`gfn0xtb`）也是对应方法的有效选项。"
 
 #: ../../source/contents/structurereactivity/goat.md:616
 msgid "`MaxEnPerAtom`"
@@ -1252,7 +1294,7 @@ msgstr "上坡步中允许分子越过的能垒最大高度，以每原子 kcal/
 #: ../../source/contents/structurereactivity/goat.md:619
 #, python-brace-format
 msgid "{cspan}`1` *Filtering and screening:*"
-msgstr ""
+msgstr "{cspan}`1` *筛选与筛选：*"
 
 #: ../../source/contents/structurereactivity/goat.md:620
 msgid "`Align`"
@@ -1345,7 +1387,7 @@ msgstr "与共价半径之和相乘以定义基本化学键的乘数。"
 #: ../../source/contents/structurereactivity/goat.md:641
 #, python-brace-format
 msgid "{cspan}`1` *GOAT-ENTROPY:*"
-msgstr ""
+msgstr "{cspan}`1` *GOAT-ENTROPY：*"
 
 #: ../../source/contents/structurereactivity/goat.md:642
 msgid "`MaxEntropy`"
@@ -1396,7 +1438,7 @@ msgstr ""
 #: ../../source/contents/structurereactivity/goat.md:654
 #, python-brace-format
 msgid "{cspan}`1` *Free topology:*"
-msgstr ""
+msgstr "{cspan}`1` *自由拓扑：*"
 
 #: ../../source/contents/structurereactivity/goat.md:655
 msgid "`FreeHeteroAtoms`"
@@ -1442,7 +1484,7 @@ msgstr "其拓扑*可能*发生断裂的原子列表"
 msgid ""
 "{cspan}`1` *Freeze options (we don't recommend changing these unless you "
 "really need to!):*"
-msgstr ""
+msgstr "{cspan}`1` *冻结选项（除非确有需要，否则我们不建议更改！）：*"
 
 #: ../../source/contents/structurereactivity/goat.md:668
 msgid "`FreezeBonds`"
@@ -1497,7 +1539,7 @@ msgstr ""
 #: ../../source/contents/structurereactivity/goat.md:683
 #, python-brace-format
 msgid "{cspan}`1` *GOAT-REACT:*"
-msgstr ""
+msgstr "{cspan}`1` *GOAT-REACT：*"
 
 #: ../../source/contents/structurereactivity/goat.md:684
 msgid "`MaxTopoDiff`"
@@ -1529,4 +1571,4 @@ msgid ""
 "Define bond coordinates between these atoms to help GOAT-REACT to find "
 "respective reactions. Setting these does not guarantee a reaction and are "
 "not required for reactions to take place."
-msgstr ""
+msgstr "定义这些原子之间的键坐标，以帮助 GOAT-REACT 找到相应的反应。设置这些坐标并不能保证发生反应，且对于反应的发生并非必需。"

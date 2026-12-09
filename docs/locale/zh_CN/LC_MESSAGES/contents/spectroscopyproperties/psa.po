@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/contents/spectroscopyproperties/psa.md:4
 msgid "Polar Surface Area"
-msgstr ""
+msgstr "极性表面积"
 
 #: ../../source/contents/spectroscopyproperties/psa.md:6
 #, python-brace-format
@@ -35,6 +35,9 @@ msgid ""
 "around the molecule, and the surface associated to the polar atoms is added "
 "up. The resulting surface is the polar surface area."
 msgstr ""
+"极性表面积（PSA）定义为分子中极性原子的表面之和 "
+"{cite}`clark2011psa`。该量在药物发现和药物化学等领域非常重要，常被用作化学描述符。计算 PSA 有多种技术。在 ORCA "
+"中，我们采用所谓的 3D-PSA。在这种方法中，在分子周围构建一个空腔，并将与极性原子相关的表面相加。所得表面即为极性表面积。"
 
 #: ../../source/contents/spectroscopyproperties/psa.md:8
 #, python-brace-format
@@ -46,22 +49,26 @@ msgid ""
 "the radii). The calculation of the PSA can be requested via the `psa` "
 "subblock in the `%method` block:"
 msgstr ""
+"溶质周围的空腔使用 $\\approx 5.0$Å$^{-2}$ 的网格点密度进行离散化，每个原子的半径采用 ORCA 中 C-PCM "
+"高斯电荷方案所使用的半径（关于半径的更多详细信息，请参阅 "
+"{ref}`sec:essentials.solvationmodels.gaussian_charge` 节）。PSA 的计算可以通过 "
+"`%method` 块中的 `psa` 子块来请求："
 
 #: ../../source/contents/spectroscopyproperties/psa.md:18
 msgid "By default the PSA algorithm considers as polar:"
-msgstr ""
+msgstr "默认情况下，PSA 算法将以下原子视为极性原子："
 
 #: ../../source/contents/spectroscopyproperties/psa.md:20
 msgid "Oxygen atoms"
-msgstr ""
+msgstr "氧原子"
 
 #: ../../source/contents/spectroscopyproperties/psa.md:21
 msgid "Nitrogen atoms"
-msgstr ""
+msgstr "氮原子"
 
 #: ../../source/contents/spectroscopyproperties/psa.md:22
 msgid "Hydrogen atoms attached to 1. and 2."
-msgstr ""
+msgstr "连接在 1. 和 2. 上的氢原子"
 
 #: ../../source/contents/spectroscopyproperties/psa.md:24
 msgid ""
@@ -69,29 +76,29 @@ msgid ""
 " individual atoms to be considered as polar. For elements, one has to "
 "specify the atomic number. In the following example, all sulphur atoms are "
 "treated as polar:"
-msgstr ""
+msgstr "除了默认的极性原子外，用户还可以定义元素或单个原子作为极性原子。对于元素，必须指定原子序数。在下面的示例中，所有硫原子都被视为极性原子："
 
 #: ../../source/contents/spectroscopyproperties/psa.md:35
 msgid ""
 "For individual atoms, one has to specify the index of the atom (starting "
 "from 0 for the first atom):"
-msgstr ""
+msgstr "对于单个原子，必须指定原子的索引（从第一个原子的 0 开始）："
 
 #: ../../source/contents/spectroscopyproperties/psa.md:46
 msgid ""
 "The PSA-related data is printed then in the output file after the population"
 " analysis. For example, for the following input:"
-msgstr ""
+msgstr "与 PSA 相关的数据随后会在布居分析之后的输出文件中打印出来。例如，对于以下输入："
 
 #: ../../source/contents/spectroscopyproperties/psa.md:71
 msgid "the following block is printed in the ORCA output file:"
-msgstr ""
+msgstr "ORCA 输出文件中会打印以下内容块："
 
 #: ../../source/contents/spectroscopyproperties/psa.md:91
 msgid ""
 "where ORCA prints the PSA associated to the polar atoms in the molecule, as "
 "well as the total PSA."
-msgstr ""
+msgstr "其中 ORCA 打印出与分子中极性原子相关的 PSA，以及总 PSA。"
 
 #: ../../source/contents/spectroscopyproperties/psa.md:93
 msgid ""
@@ -100,12 +107,14 @@ msgid ""
 "polar atoms. This feature is requested via the flag `printnonpsa` in the "
 "`psa` subblock (false by default):"
 msgstr ""
+"用户还可以请求计算非极性表面积，即对应于非极性原子的分子表面积部分。此功能通过 `psa` 子块中的 `printnonpsa` 标志请求（默认为 "
+"false）："
 
 #: ../../source/contents/spectroscopyproperties/psa.md:105
 msgid ""
 "The output is also separated into atomic and total contributions. For the "
 "input example from above, ORCA prints:"
-msgstr ""
+msgstr "输出也被分为原子贡献和总贡献。对于上面的输入示例，ORCA 打印："
 
 #: ../../source/contents/spectroscopyproperties/psa.md:120
 msgid "Keywords"
@@ -115,7 +124,7 @@ msgstr "关键字"
 msgid ""
 "`%method` `psa` subblock input keywords for the polar surface area "
 "calculation."
-msgstr ""
+msgstr "用于极性表面积计算的 `%method` `psa` 子块输入关键字。"
 
 #: ../../source/contents/spectroscopyproperties/psa.md:129
 msgid "Keyword"
@@ -140,7 +149,7 @@ msgstr "`true`"
 
 #: ../../source/contents/spectroscopyproperties/psa.md:135
 msgid "Activate the PSA calculation"
-msgstr ""
+msgstr "激活 PSA 计算"
 
 #: ../../source/contents/spectroscopyproperties/psa.md:137
 msgid "`Elements`"
@@ -152,7 +161,7 @@ msgstr "`<atomic numbers>`"
 
 #: ../../source/contents/spectroscopyproperties/psa.md:139
 msgid "Additional elements to be treated as polar atoms"
-msgstr ""
+msgstr "要视为极性原子的额外元素"
 
 #: ../../source/contents/spectroscopyproperties/psa.md:141
 msgid "`Atoms`"
@@ -165,7 +174,7 @@ msgstr "`<atom indices>`"
 #: ../../source/contents/spectroscopyproperties/psa.md:143
 msgid ""
 "Additional individual atoms to be treated as polar atoms (starting from 0)"
-msgstr ""
+msgstr "要视为极性原子的额外单个原子（从 0 开始）"
 
 #: ../../source/contents/spectroscopyproperties/psa.md:145
 msgid "`PrintnonPSA`"
@@ -173,4 +182,4 @@ msgstr "`PrintnonPSA`"
 
 #: ../../source/contents/spectroscopyproperties/psa.md:147
 msgid "Calculate the non-polar surface area"
-msgstr ""
+msgstr "计算非极性表面积"

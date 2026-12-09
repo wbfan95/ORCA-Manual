@@ -44,7 +44,7 @@ jobs:
         run: sphinx-intl build -d docs/locale
 
       - name: Validate translation formatting (PO/MO/POT)
-        run: python tools/check_translation.py --allow-untranslated
+        run: python tools/check_translation.py
 
       - name: Build English HTML
         run: python -m sphinx -b html docs/source docs/_build/html -w docs/_build/warnings_en.txt
@@ -90,7 +90,7 @@ jobs:
           exit $fail
 
       - name: Post-build HTML translation checks
-        run: python tools/check_translation.py --allow-untranslated --html
+        run: python tools/check_translation.py --html
 
       - name: Assemble site (zh at root, en under /en/, .nojekyll)
         run: |

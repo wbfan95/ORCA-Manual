@@ -33,6 +33,8 @@ msgid ""
 "describing excited, ionized, and electron-attached states based on singles "
 "and doubles excitations within the coupled-cluster framework."
 msgstr ""
+"前面介绍的许多方法都基于单激发框架。若要更精确地处理，还应考虑双激发。运动方程（EOM）CCSD 方法（以及与之密切相关的线性响应 CC "
+"方法家族）提供了一种在耦合簇框架内基于单激发和双激发来描述激发态、电离态和电子附着态的精确途径。"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:11
 msgid "Theory"
@@ -64,6 +66,10 @@ msgid ""
 "($\\mathcal{R}$). In principle, this is done by building the Hamiltonian and"
 " diagonalizing it in order to obtain energy expectation values."
 msgstr ""
+"即通过线性激发算符 $\\mathcal{R}$ 作用于耦合簇基态波函数 $\\Psi_{CC}$ 而得到。在激发能问题中，$\\mathcal{R}$"
+" 是粒子数守恒算符；但对电离或电子附着问题并非如此，此时 $\\mathcal{R}$ 分别是净湮灭算符或净产生算符。基态耦合簇 T 振幅由 CCSD "
+"计算得到，我们的任务是求出 $\\mathcal{R}$。请注意，由于 CC "
+"哈密顿量是非对称的，计算性质时还需要左解（$\\mathcal{L}$）。不过，对于激发能、电离能或电子附着能的计算，只要求得右解（$\\mathcal{R}$）即可。原则上，这可以通过构造哈密顿量并将其对角化以获得能量期望值来实现。"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:21
 msgid ""
@@ -86,7 +92,7 @@ msgstr "计算 σ 向量 $\\sigma=HC$。"
 #: ../../source/contents/spectroscopyproperties/eom.md:27
 #, python-brace-format
 msgid "Build the model Hamiltonian $\\mathcal{H}=C^T\\sigma$."
-msgstr ""
+msgstr "构建模型哈密顿量 $\\mathcal{H}=C^T\\sigma$。"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:29
 #, python-brace-format
@@ -96,7 +102,7 @@ msgstr "对角化 $\\mathcal{H}$：$\\mathcal{E=U}^T\\mathcal{HU}$。"
 #: ../../source/contents/spectroscopyproperties/eom.md:31
 #, python-brace-format
 msgid "Compute the Ritz vectors $X=C\\mathcal{U}$."
-msgstr ""
+msgstr "计算 Ritz 向量 $X=C\\mathcal{U}$。"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:33
 #, python-brace-format
@@ -104,28 +110,30 @@ msgid ""
 "Compute the residuals $R=X\\mathcal{E}-\\sigma\\mathcal{U}$ and check "
 "convergence. If converged, pass $X,\\mathcal{E}$ as the solutions."
 msgstr ""
+"计算残差 $R=X\\mathcal{E}-\\sigma\\mathcal{U}$，并检查收敛性。若已收敛，则将 $X,\\mathcal{E}$ "
+"作为解输出。"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:35
 msgid ""
 "Apply preconditioning, $T=MR$, using one of the possible choices for the "
 "preconditioner $M$."
-msgstr ""
+msgstr "应用预条件 $T=MR$，使用预条件子 $M$ 的一种可能选择。"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:37
 msgid ""
 "Check whether adding new trial vectors would exceed the maximum number of "
 "trial vectors:"
-msgstr ""
+msgstr "检查添加新试探向量是否会超过试探向量的最大数目："
 
 #: ../../source/contents/spectroscopyproperties/eom.md:39
 msgid "If not, add $T$ to $C$ and orthonormalize the combined set."
-msgstr ""
+msgstr "若未超过，则将 $T$ 加入 $C$，并对合并后的向量组进行正交归一化。"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:41
 msgid ""
 "If so, set $X$ as $C$ and orthonormalize it if $H$ is nonsymmetric; then add"
 " $T$ and orthonormalize."
-msgstr ""
+msgstr "若已超过，则将 $X$ 设为 $C$（若 $H$ 非对称则需正交归一化）；然后加入 $T$ 并进行正交归一化。"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:43
 msgid ""
@@ -143,6 +151,9 @@ msgid ""
 "as it has the cost of EOM-CCSD(2), but its accuracy is comparable to "
 "canonical EOM-CCSD."
 msgstr ""
+"也可以使用标度更低的 EOM-CCSD 版本，它依赖于对耦合簇相似变换哈密顿量的微扰截断。目前只有二阶截断版本（CCSD(2) "
+"近似）可用于闭壳层分子（RHF）。不过，更好的选择是基于 PNO 的实现，因为它的计算成本与 EOM-CCSD(2) 相当，而精度却可与正则 EOM-"
+"CCSD 相媲美。"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:48
 msgid "Initial Guess"
@@ -178,6 +189,18 @@ msgid ""
 " is quite general and in principle, ionization or excitation processes from "
 "any occupied orbital can be specified using this keyword."
 msgstr ""
+"目前 RHF EOM 实现中的初始猜测是构造一个特定维数的 CIS 哈密顿量并将其对角化。各根根据哈密顿量对角元的能量高低顺序被预先挑选。在 UHF "
+"情形下，初始猜测由 UHF CIS 计算的解构造而来。初始猜测中的根数按如下方式确定：若 `NDav` 小于等于 20，则为 EOM "
+"所需根数（`NRoots`）的 20 倍；否则设为 `NDav` 与 EOM 根数之积。若参数 `NInits` 大于零，则初始猜测的根数将设为该参数与"
+" `NRoots` 的乘积。根数的最大可能值即完整 CIS 维数（RHF 为 $N_O N_V$，UHF 为 $N_{O_{\\alpha} "
+"}N_{V_{\\alpha} } + N_{O_{\\beta} }N_{V_{\\beta} "
+"}$）。在增加初始猜测向量数目时应记住，这相当于对维数越来越大的矩阵进行对角化。例如，若 `NRoots` 为 10，则默认在初始猜测中考虑 200 "
+"个根（除非超过 CIS 空间的大小）；若将 `NInits` 设为 100，则初始猜测中将有 1000 个根。在某些情况下，用 EOM "
+"算出的根可能不是最低的那些根，其中一些可能被某些更容易求得的较高根所取代。此时，增大 `NRoots` 或 `NInits` "
+"可能有助于收敛到正确的根。将 `FollowCIS` 设为 true 可使程序跟随初始 CIS "
+"猜测；当我们希望从内价层轨道或芯轨道电离或激发时，这是必需的。在 RHF 实现中，除将 `DoCore` 和 `FollowCIS` 设为 true "
+"之外，还可以用关键字 `CoreHole` 指定发生电离或激发的芯轨道。`CoreHole` "
+"关键字相当通用，原则上可以用它指定来自任意占据轨道的电离或激发过程。"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:53
 msgid "Hamiltonian Construction"
@@ -200,6 +223,12 @@ msgid ""
 "sigma vectors is $2N_R$. For further details on convergence, see "
 "{ref}`sec:spectroscopyproperties.eom.theory.conv` below."
 msgstr ""
+"哈密顿量的构建从调用 σ 向量程序开始。在闭壳层代码中，逻辑变量 `UseEOMOptS` 和 `UseEOMOptD` 分别选择用于计算单激发和双激发"
+" σ 向量的程序。若为 true，则使用采用缀饰积分的优化 σ 向量程序。此项不应更改，该选项主要用于调试目的。若设为 "
+"false，则会改用自动生成的、慢得多的串行代码。在开壳层 UHF 实现中，优化的 σ 向量程序是用 ORCA "
+"自动代码生成环境（AGE）{cite}`krupicka2017ORCA_AGE` 生成的。在每个早期迭代中会确定 $N_R$ 个 σ "
+"向量，重启情形除外——此时 σ 向量的数目为 $2N_R$。有关收敛的更多细节，请参见下文 "
+"{ref}`sec:spectroscopyproperties.eom.theory.conv`。"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:57
 #, python-brace-format
@@ -218,6 +247,12 @@ msgid ""
 "settings of `KCOpt` and can be controlled by the keyword `DoCOSXEOM`. The "
 "default grid settings for EOM are `GridX 1` and `IntAccX 2.68`."
 msgstr ""
+"σ 向量构建中最耗时的部分是外交换贡献的形成，它可以通过 CC 关键字 `KCOpt` 来控制。目前与 RHF EOM "
+"实现兼容的选项有三个：`KC_MO`、`KC_AOX` 和 `KC_AOBLAS`，而 UHF EOM 代码中只有 `KC_AOX` "
+"可用。外交换项可以用 COSX 最有效地处理，在闭壳层情形下，这使外交换项平均提速 10 倍，并使整个 EOM 计算提速 3 倍，同时存储成本也大幅降低"
+" {cite}`Dutta2016COSX`。由此引入的误差低于 1 meV，比该方法 {cite}`Dutta2016COSX` 本身的误差限小 "
+"200 倍。对于 `KCOpt` 的 `KC_AOX` 和 `KC_AOBLAS` 设置，均会使用 COSX，并可用关键字 `DoCOSXEOM` "
+"控制。EOM 的默认网格设置为 `GridX 1` 和 `IntAccX 2.68`。"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:59
 #, python-brace-format
@@ -251,6 +286,7 @@ msgid ""
 "warning will be given if this happens; however, it may be harmless if it "
 "occurs only in an isolated iteration."
 msgstr ""
+"哈密顿量构建完成后，会调用一个非对称特征值求解器。在这种情况下，可能会出现复数特征值。实际上，这种情况很少见，且通常意味着存在某种问题。如果发生这种情况，程序会给出警告；但如果它仅出现在孤立的迭代中，则可能是无害的。"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:66
 msgid ""
@@ -270,7 +306,7 @@ msgstr ""
 
 #: ../../source/contents/spectroscopyproperties/eom.md:69
 msgid "Convergence, Restart, Preconditioning, and Subspace Expansion"
-msgstr ""
+msgstr "收敛、重启、预条件与子空间扩展"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:71
 msgid ""
@@ -295,6 +331,12 @@ msgid ""
 "in order to obtain converged results. A value of `DTol` of 1e-5 is almost "
 "always sufficient to obtain well-converged energies."
 msgstr ""
+"一旦满足基于残差平方范数的判据，即认为已收敛。该判据由 `CheckEachRoot` 关键字决定。若其为 "
+"true（默认），则分别检查每个根的残差平方范数的收敛情况。这是因为不同根的收敛速度不同。某个根一旦收敛，就不再为它生成新的试探向量。这意味着 EOM "
+"迭代会逐渐变快（直到重启）。可以关闭按根检查收敛，但不推荐。此时检查的是所有残差平方范数的最大值是否收敛，且由于任何迭代中都不移除向量，所有迭代的耗时大致相同。然而，这一做法在数值上可能不稳定，因为某些根的残差可能会变得非常接近于零，而试图生成与它们正交的新向量可能导致数值上的灾难。简而言之，推荐的做法是将"
+" `CheckEachRoot` 和 `RootHoming` 都设为 true。若 `CheckEachRoot` 为 false，则 "
+"`RootHoming` 也应设为 false，因为当 `NDav` 太小时它可能引起问题。为了得到收敛的结果，Davidson "
+"方法中残差的收敛阈值可以比基态 CC 残差阈值更大。也就是说，`DTol` 取 1e-5 几乎总是足以获得收敛良好的能量。"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:73
 msgid ""
@@ -389,6 +431,9 @@ msgid ""
 "required), while 4 or higher triggers additional (and very verbose) "
 "information from other subroutines as well."
 msgstr ""
+"预条件步骤之后，所得向量与之前的试探向量组正交化，并在彼此之间正交归一化。由于试探向量一经生成就不再改变（除非发生重启），正交归一化只需生成重叠矩阵的新元素即可。求逆（及其他除法步骤）的数值阈值由参数"
+" `OTol` 控制。最后，打印信息的多少可通过 `PrintLevel` 关键字控制。若未设置或等于 2，则只打印基本的迭代信息；若设为 "
+"3，则打印详细的迭代信息（若需要各步的计时结果，推荐此设置）；若设为 4 或更高，还会触发来自其他子程序的额外（且非常冗长）的信息。"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:91
 msgid ""
@@ -401,7 +446,7 @@ msgstr ""
 
 #: ../../source/contents/spectroscopyproperties/eom.md:94
 msgid "Properties in the RHF EOM Implementation"
-msgstr ""
+msgstr "RHF EOM 实现中的性质"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:96
 msgid ""
@@ -410,6 +455,8 @@ msgid ""
 "expectation value, as proposed by Stanton and Bartlett. The right and left "
 "transition densities are defined as"
 msgstr ""
+"目前的 RHF EOM 实现能计算的唯一性质是跃迁矩。它按照 Stanton 和 Bartlett 的建议，作为类 CI "
+"期望值来计算。右跃迁密度和左跃迁密度定义为"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:98
 msgid ""
@@ -435,6 +482,8 @@ msgid ""
 " have been obtained, the left and right transition densities are constructed"
 " and the oscillator strength is calculated using the following formula"
 msgstr ""
+"在上式中，$\\Lambda$ 对应基态左向量，只需求解一次；而 $L$ "
+"是左向量，需要针对每个根分别求解。得到右向量和左向量之后，即可构造左、右跃迁密度，并用下式计算振子强度"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:108
 #, python-brace-format
@@ -476,12 +525,15 @@ msgid ""
 "ionization potentials, and electron affinities, respectively. Currently, the"
 " following simple input keywords are available:"
 msgstr ""
+"EOM-CCSD 程序是 ORCA 程序包中 `orca_mdci` "
+"模块的一部分。在设置了相应标志和根数之后，它会在耦合簇计算成功完成后被调用。下面的章节将介绍 EOM 程序的总体流程和输入参数。对于 RHF 或 UHF"
+" 参考，可分别用 EE-、IP- 和 EA-EOM-CCSD 方法计算激发能、电离势和电子亲和能。目前可用的简单输入关键字如下："
 
 #: ../../source/contents/spectroscopyproperties/eom.md:126
 msgid ""
 "The simplest way to perform an EOM calculation is to use the `EOM-CCSD` "
 "keyword together with the desired number of roots:"
-msgstr ""
+msgstr "进行 EOM 计算的最简单方式是使用 `EOM-CCSD` 关键字，并指定所需的根数："
 
 #: ../../source/contents/spectroscopyproperties/eom.md:143
 msgid ""
@@ -504,6 +556,11 @@ msgid ""
 "specified on input. A simple example of the input for a UHF IP-EOM-CCSD "
 "calculation for the removal of an $\\alpha$ electron is given below."
 msgstr ""
+"IP 和 EA 版本可分别用关键字 `IP-EOM-CCSD` 和 `EA-EOM-CCSD` 调用。对于开壳层体系（UHF 参考波函数），IP/EA-"
+"EOM-CCSD 计算需要一个额外的关键字，即：在 `%mdci` 块中将 `DoAlpha` 关键字设为 true 可请求涉及移除/附着 "
+"$\\alpha$ 电子的 IP/EA 计算，而将 `DoBeta` 关键字设为 true 则选择移除/附着 $\\beta$ 电子的 IP/EA "
+"计算。注意 `DoAlpha` 和 `DoBeta` 不能同时为 true，并且若输入中未指定关键字，计算默认采用 `DoAlpha` 为 true "
+"的设置。下面给出一个移除 $\\alpha$ 电子的 UHF IP-EOM-CCSD 计算的简单输入示例。"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:233
 msgid "Capabilities"
@@ -527,6 +584,12 @@ msgid ""
 "state transition moments are also available for the closed-shell "
 "implementation of EE-EOM-CCSD."
 msgstr ""
+"目前，EOM 程序能够对闭壳层或开壳层体系（分别采用 RHF 或 UHF "
+"参考波函数）进行激发态、电离态和电子附着态计算。它既可用于串行计算，也可用于并行计算。该方法可在回变换 PNO 和 DLPNO "
+"框架下使用，从而能够计算大分子——参见 {ref}`sec:spectroscopyproperties.dleom` 一节和 "
+"{ref}`sec:spectroscopyproperties.excitedstates.dlpnoeom` 一节。在闭壳层情形（RHF）下，可在 "
+"`%mdci` 块中将 `CCSD2` 关键字设为 true 来调用标度更低的版本。后者是常规 EOM-CCSD "
+"的二阶近似。目前提供的最有用的信息是激发能、电离势或电子亲和能列表。对于闭壳层实现的 EE-EOM-CCSD，还可以得到基态到激发态的跃迁矩。"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:238
 msgid "Memory Management"
@@ -547,6 +610,9 @@ msgid ""
 "residual vectors, 2. Ritz vectors, 3. three-external integrals, 4. sigma "
 "vectors, and 5. state (trial) vectors, as seen in the example below:"
 msgstr ""
+"来自耦合簇程序的最重要数据是基态能量与波函数以及分子积分。这些积分随后被用于创建“缀饰”积分容器；由于这些缀饰量在计算过程中不变，因而可以对 EOM "
+"方程进行高效因式分解。其中大部分会被写入磁盘，但带三个外标的积分容器可能是例外。若有足够的内存，该容器和求解器文件可以驻留内存。程序按重要性顺序依次尝试为这些文件分配内存，无法驻留内存的部分则写入磁盘。分配顺序如下：1."
+" 残差向量；2. Ritz 向量；3. 三外标积分；4. σ 向量；5. 态（试探）向量，如下例所示："
 
 #: ../../source/contents/spectroscopyproperties/eom.md:256
 msgid ""
@@ -574,6 +640,11 @@ msgid ""
 "amount of it. It is advisable to use `KCOpt KC_AOBLAS`, as it has the lowest"
 " memory requirements."
 msgstr ""
+"为了估计所需内存量，应记住：在闭壳层情形下，残差向量和 Ritz 向量的内存需求正比于 $N_RN_PN_V^2$，三外标积分正比于 "
+"$N_RN_ON_V^3$，σ 向量和试探向量正比于 $N_DN_RN_PN_V^2$，其中 $N_O$ 和 $N_V$ "
+"分别是占据轨道和虚轨道的数目，$N_P=\\frac{N_O(N_O+1) }{2}$ 是占据对的数目，$N_R$ 是根数，$N_D$ "
+"是约化空间的最大规模。关键字 `NRoots` 设置 $N_R$，而 `NDav` 决定 "
+"$N_D$。所幸，据我们的经验，最需要驻留在内存中的贡献，恰恰也是所需内存最少的。建议使用 `KCOpt KC_AOBLAS`，因为它的内存需求最低。"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:260
 msgid ""
@@ -594,10 +665,22 @@ msgid ""
 "}(N_{O_{\\beta} }-1) }{2}$ are the number of alpha and beta occupied pairs, "
 "respectively."
 msgstr ""
+"注意，在 UHF EE-EOM-CCSD 实现中，残差向量和 Ritz 向量的内存需求正比于 $N_R(N_{P_{\\alpha} "
+"}N_{V_{\\alpha} }^2 + N_{P_{\\beta} }N_{V_{\\beta} }^2 + N_{O_{\\alpha} "
+"}N_{O_{\\beta} }N_{V_{\\alpha} }N_{V_{\\beta} })$，三外标积分正比于 "
+"$N_R(N_{O_{\\alpha} }N_{V_{\\alpha} }^2 + N_{O_{\\beta} }N_{V_{\\beta} }^2 +"
+" N_{O_{\\alpha} }N_{V_{\\alpha} }N_{V_{\\beta} }^2 + N_{O_{\\beta} "
+"}N_{V_{\\beta} }N_{V_{\\alpha} }^2)$，σ 向量和试探向量的内存需求正比于 "
+"$N_DN_R(N_{P_{\\alpha} }N_{V_{\\alpha} }^2 + N_{P_{\\beta} }N_{V_{\\beta} "
+"}^2 + N_{O_{\\alpha} }N_{O_{\\beta} }N_{V_{\\alpha} }N_{V_{\\beta} })$，其中 "
+"$N_{O_{\\alpha} }$、$N_{O_{\\beta} }$、$N_{V_{\\alpha} }$ 和 $N_{V_{\\beta} }$ "
+"分别是 α 占据、β 占据、α 虚和 β 虚轨道的数目，而 $N_{P_{\\alpha} }=\\frac{N_{O_{\\alpha} "
+"}(N_{O_{\\alpha} }-1) }{2}$ 和 $N_{P_{\\beta} }=\\frac{N_{O_{\\beta} "
+"}(N_{O_{\\beta} }-1) }{2}$ 分别是 α 和 β 占据对的数目。"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:263
 msgid "Tips and Tricks for EOM-CC Calculations"
-msgstr ""
+msgstr "EOM-CC 计算的一些技巧"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:265
 #, python-brace-format
@@ -609,6 +692,9 @@ msgid ""
 "KC_AOBLAS` (note that `KC_AOX` is the only option available for `KCOpt` in "
 "the UHF implementation)."
 msgstr ""
+"COSX 近似能在几乎不损失精度的情况下显著节省内存、磁盘空间和计算时间{cite}`Dutta2016COSX`。因此，大规模计算的首选设置应包含 "
+"`DoCOSXEOM true`、`DoAOX3e true` 和 `KCOpt KC_AOBLAS`（注意在 UHF 实现中 `KCOpt` 只有 "
+"`KC_AOX` 可选）。"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:267
 msgid ""
@@ -626,6 +712,12 @@ msgid ""
 "`NRootsPerBatch true` and is intermediate between the multi-root and single-"
 "root solvers in terms of stability and convergence."
 msgstr ""
+"ORCA 中的 EOM-CC 代码有三种版本的 Davidson "
+"求解器。默认的是多根求解器，它将所有根一起优化。它收敛最快，更适合只关心大分子的少数几个根的情形。然而，若需要的根超过 10 "
+"个，多根求解器可能遇到数值问题。此时可以通过设置 `DoRootwise true` "
+"来启用按根求解器。单根求解器非常稳定，在需要大量根时应使用它，但其收敛速度比多根求解器慢。在 RHF "
+"实现中还有分批求解器，它将总根数中的一部分一起优化。通过设置 `NRootsPerBatch true` "
+"可以启用它，其稳定性和收敛性介于多根与单根求解器之间。"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:269
 msgid ""
@@ -637,6 +729,9 @@ msgid ""
 "value larger than 200 can make the calculation prohibitively costly, "
 "especially in terms of memory."
 msgstr ""
+"若 EOM 迭代在 50 个循环内未收敛，可以尝试通过将 `%mdci` 块中的 `MaxIter` 设为更大的值来增加迭代次数。也可以尝试通过增大 "
+"`NDav` 值来增加 Davidson 求解器中 Krylov 空间的维数，这通常有助于加速收敛。不过，将 `NDav` 设为大于 200 "
+"的值会使计算成本高得难以承受，尤其是在内存方面。"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:271
 msgid ""
@@ -644,6 +739,7 @@ msgid ""
 " (ground state CCSD convergence) generally yield sufficiently converged "
 "energies, and are suitable for most purposes."
 msgstr ""
+"`DTol 1e-5`（Davidson 收敛）和 `STol 1e-7`（基态 CCSD 收敛）的收敛阈值通常能得到充分收敛的能量，适用于大多数用途。"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:273
 msgid ""
@@ -654,6 +750,9 @@ msgid ""
 "Koopmans-type IP and EA states, they can be obtained by setting `FollowCIS` "
 "to true. This will follow the initial guess provided by the Fock operators."
 msgstr ""
+"常规 Davidson 求解器通常会给出能量最低的解。当请求大量根时，对于 EOM-CC 的 IP 和 EA "
+"变体，这一过程也可能给出以双激发为主的根（即所谓的卫星态）。如果关注的是低能的 Koopmans 型 IP 和 EA 态，可以通过将 "
+"`FollowCIS` 设为 true 来获得。这将跟随由 Fock 算符提供的初始猜测。"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:278
 msgid "Keywords"
@@ -669,6 +768,11 @@ msgid ""
 "{numref}`tab:spectroscopyproperties.eom.keywords.uhfmdciblock`, "
 "respectively."
 msgstr ""
+"与 EOM-CC 相关的简单输入关键字汇总于 "
+"{numref}`tab:spectroscopyproperties.eom.keywords.simple`。与 RHF 和 UHF EOM-CC "
+"相关的 `%mdci` 块关键字分别汇总于 "
+"{numref}`tab:spectroscopyproperties.eom.keywords.rhfmdciblock` 和 "
+"{numref}`tab:spectroscopyproperties.eom.keywords.uhfmdciblock`。"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:285
 msgid "Simple input keywords for EOM-CC."
@@ -692,7 +796,7 @@ msgstr "`EOM-CCSD`"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:292
 msgid "Same as `EE-EOM-CCSD`."
-msgstr ""
+msgstr "与 `EE-EOM-CCSD` 相同。"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:293
 msgid "`EE-EOM-CCSD`"
@@ -700,7 +804,7 @@ msgstr "`EE-EOM-CCSD`"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:294
 msgid "EOM-CC for electronically excited states."
-msgstr ""
+msgstr "用于电子激发态的 EOM-CC。"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:295
 msgid "`IP-EOM-CCSD`"
@@ -708,7 +812,7 @@ msgstr "`IP-EOM-CCSD`"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:296
 msgid "IP version."
-msgstr ""
+msgstr "IP 版本。"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:297
 msgid "`EA-EOM-CCSD`"
@@ -716,13 +820,13 @@ msgstr "`EA-EOM-CCSD`"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:298
 msgid "EA version."
-msgstr ""
+msgstr "EA 版本。"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:305
 msgid ""
 "`%mdci` block input keywords for RHF EOM-CC with defaults if not mentioned "
 "else."
-msgstr ""
+msgstr "`%mdci` 块中用于 RHF EOM-CC 的输入关键字（括号内为默认值）。"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:309
 #: ../../source/contents/spectroscopyproperties/eom.md:415
@@ -803,7 +907,7 @@ msgstr "`20`"
 #: ../../source/contents/spectroscopyproperties/eom.md:322
 #: ../../source/contents/spectroscopyproperties/eom.md:428
 msgid "Max. size of reduced space (i.e. 20×`NRoots`)"
-msgstr ""
+msgstr "约化空间的最大规模（即 20×`NRoots`）"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:323
 msgid "`CCSD2`"
@@ -1089,7 +1193,7 @@ msgstr "内存总量"
 msgid ""
 "`%mdci` block input keywords for UHF EOM-CC with defaults if not mentioned "
 "else."
-msgstr ""
+msgstr "`%mdci` 块中用于 UHF EOM-CC 的输入关键字（括号内为默认值）。"
 
 #: ../../source/contents/spectroscopyproperties/eom.md:420
 msgid "`DoAlpha`"

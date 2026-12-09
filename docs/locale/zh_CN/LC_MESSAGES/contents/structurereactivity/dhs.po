@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/contents/structurereactivity/dhs.md:4
 msgid "Dewar–Healy–Stewart Method"
-msgstr ""
+msgstr "Dewar–Healy–Stewart 方法"
 
 #: ../../source/contents/structurereactivity/dhs.md:5
 msgid "Theory"
@@ -38,13 +38,16 @@ msgid ""
 " a chemical reaction starting from optimized reactant and product "
 "geometries."
 msgstr ""
+"Dewar、Healy 和 Stewart (DHS) {cite}`Stewart1983` 引入了一种替代 "
+"[NEB](#sec:structurereactivity.neb) 方法的方案，用于估计一阶鞍点的几何结构。与 NEB 类似，DHS "
+"方法是一种双端方法，旨在从优化的反应物和产物几何结构出发，定位化学反应的过渡态。"
 
 #: ../../source/contents/structurereactivity/dhs.md:9
 msgid ""
 "In the DHS method, both endpoint structures are progressively brought closer"
 " together while a constrained geometry optimization is performed, such that "
 "they “bracket” the first-order saddle point."
-msgstr ""
+msgstr "在 DHS 方法中，两个端点结构会逐渐靠近，同时进行约束几何优化，使得它们能够“夹住”一阶鞍点。"
 
 #: ../../source/contents/structurereactivity/dhs.md:11
 #, python-brace-format
@@ -53,13 +56,15 @@ msgid ""
 "procedure. The calculation begins with two initial geometries: RB (reactant "
 "branch) and PB (product branch). Each DHS iteration consists of two stages:"
 msgstr ""
+"{numref}`fig:dhs-ex` 展示了 DHS 过程的原始表述。计算从两个初始几何结构开始：RB（反应物分支）和 PB（产物分支）。每个 "
+"DHS 迭代包含两个阶段："
 
 #: ../../source/contents/structurereactivity/dhs.md:13
 msgid ""
 "I. Geometry distortion:     The structure with lower energy (RB in this "
 "example) is displaced toward the higher-energy structure (PB), generating a "
 "new geometry denoted as RB1′."
-msgstr ""
+msgstr "I. 几何畸变：能量较低的结构（本例中为 RB）向能量较高的结构（PB）移动，生成一个新的几何结构，记为 RB1′。"
 
 #: ../../source/contents/structurereactivity/dhs.md:16
 msgid ""
@@ -68,6 +73,7 @@ msgid ""
 "pair of structures (PB–RB1), which serves as the starting point for the next"
 " DHS iteration."
 msgstr ""
+"II. 约束优化：畸变后的几何结构（RB1′）在与 PB 距离固定的约束下进行优化，产生一对新的结构（PB–RB1），作为下一次 DHS 迭代的起点。"
 
 #: ../../source/contents/structurereactivity/dhs.md:22
 msgid ""
@@ -76,6 +82,7 @@ msgid ""
 "during the iterative process, starting from the initial reactant (RB) and "
 "product (PB) geometries."
 msgstr ""
+"二维势能面上 DHS 过程的示意图。面板 I–IV 显示了从初始反应物 (RB) 和产物 (PB) 几何结构开始，在迭代过程中生成的连续组态。"
 
 #: ../../source/contents/structurereactivity/dhs.md:26
 #, python-brace-format
@@ -85,13 +92,15 @@ msgid ""
 "({numref}`fig:dhs-ex`, III), RB1 generates RB2, while in the third DHS step "
 "({numref}`fig:dhs-ex`, IV), PB (now lower in energy than RB2) generates PB1."
 msgstr ""
+"通过对能量较低的结构进行畸变和枢轴优化，重复此过程。例如，在第二个 DHS 步骤（{numref}`fig:dhs-ex`，III）中，RB1 生成 "
+"RB2；而在第三个 DHS 步骤（{numref}`fig:dhs-ex`，IV）中，PB（此时能量低于 RB2）生成 PB1。"
 
 #: ../../source/contents/structurereactivity/dhs.md:28
 msgid ""
 "After several iterations, the two geometries—one from the reactant branch "
 "and one from the product branch—approach each other and eventually “bracket”"
 " the first-order saddle point."
-msgstr ""
+msgstr "经过几次迭代后，两个几何结构——一个来自反应物分支，另一个来自产物分支——相互靠近，最终“夹住”了一阶鞍点。"
 
 #: ../../source/contents/structurereactivity/dhs.md:30
 msgid ""
@@ -102,6 +111,8 @@ msgid ""
 "constrained geometry optimization at every step, which involves multiple "
 "gradient evaluations and can be computationally expensive."
 msgstr ""
+"与 NEB 相比，DHS 表述的主要优点在于它仅需两个几何结构即可估计过渡态。此外，每次迭代仅需评估一个结构的能量和梯度。然而，原始的 DHS "
+"表述要求在每一步进行完整的约束几何优化，这涉及多次梯度评估，计算开销可能很大。"
 
 #: ../../source/contents/structurereactivity/dhs.md:32
 #, python-brace-format
@@ -114,21 +125,23 @@ msgid ""
 "(LQA) of the potential energy surface, with multiple microiterations "
 "performed within an LQA trust region."
 msgstr ""
+"在 ORCA 中，通过使用改进的 DHS 方案解决了这一局限性。距离缩减步骤使用像点依赖对势 (IDPP) 方法 {cite}`IDPP2014` "
+"而非线性插值来执行。此外，不再进行完整的约束优化，而是基于势能面的局部二次近似 (LQA) 执行单个弛豫步骤，并在 LQA 信赖域内执行多次微迭代。"
 
 #: ../../source/contents/structurereactivity/dhs.md:34
 msgid ""
 "As a result, the number of energy and gradient evaluations per DHS iteration"
 " is significantly reduced, improving the overall efficiency of the "
 "algorithm."
-msgstr ""
+msgstr "因此，每个 DHS 迭代的能量和梯度评估次数显著减少，提高了算法的整体效率。"
 
 #: ../../source/contents/structurereactivity/dhs.md:39
 msgid "Optimizations using the Dewar-Healy-Stewart Method"
-msgstr ""
+msgstr "使用 Dewar-Healy-Stewart 方法进行优化"
 
 #: ../../source/contents/structurereactivity/dhs.md:42
 msgid "Standard DHS Usage"
-msgstr ""
+msgstr "标准 DHS 用法"
 
 #: ../../source/contents/structurereactivity/dhs.md:44
 #, python-format
@@ -137,13 +150,13 @@ msgid ""
 "of the reactant and product states. One structure is provided through the "
 "standard input coordinates, while the other is specified using the `%dhs` "
 "block."
-msgstr ""
+msgstr "最简单的 DHS 计算与 NEB 类似，仅需反应物和产物状态的几何结构。一个结构通过标准输入坐标提供，另一个则使用 `%dhs` 块指定。"
 
 #: ../../source/contents/structurereactivity/dhs.md:57
 msgid ""
 "At the start of a DHS calculation, a header is printed summarizing all "
 "parameters and options used in the setup."
-msgstr ""
+msgstr "在 DHS 计算开始时，会打印一个摘要，汇总设置中使用的所有参数和选项。"
 
 #: ../../source/contents/structurereactivity/dhs.md:94
 msgid ""
@@ -151,14 +164,14 @@ msgid ""
 "reactant and product geometries to determine which structure has the lower "
 "energy. This lower-energy structure is then selected as the one to be "
 "distorted in the first DHS step."
-msgstr ""
+msgstr "随后，对反应物和产物几何结构进行单点能量计算，以确定哪个结构的能量较低。该低能量结构随后被选为第一个 DHS 步骤中进行畸变的对象。"
 
 #: ../../source/contents/structurereactivity/dhs.md:96
 msgid ""
 "At each step of the DHS procedure, the energies of both the reactant branch "
 "and product branch geometries are reported, along with the distance and the "
 "RMSD between the two geometries."
-msgstr ""
+msgstr "在 DHS 过程的每一步，都会报告反应物分支和产物分支几何结构的能量，以及两个几何结构之间的距离和 RMSD。"
 
 #: ../../source/contents/structurereactivity/dhs.md:157
 msgid ""
@@ -173,12 +186,19 @@ msgid ""
 "selected as the best candidate for the first-order saddle point and stored "
 "in the `_DHS_TS.xyz` file."
 msgstr ""
+"如上面的输出所示，DHS 采用了两个步长和两个收敛阈值。当反应物和产物分支几何结构之间的间距超过 `StepThresh`（或请求时的 "
+"`RMSDStepThresh`）时，每个 DHS 步骤会将几何结构之间的距离减小一个 `Stepsize` 值（默认值：0.40 "
+"bohr）。一旦距离降至 `StepThresh` 以下，算法将切换到 `FineStepsize` 长度（默认值：0.05 "
+"bohr），并持续应用直到达到最终收敛阈值 `ConvThresh`（或请求时的 "
+"`RMSDConvThresh`）。此时，能量较高的几何结构被选为一阶鞍点的最佳候选者，并存储在 `_DHS_TS.xyz` 文件中。"
 
 #: ../../source/contents/structurereactivity/dhs.md:176
 msgid ""
 "Additionally, the files `_reactant_ev_trj.xyz` and `_product_ev_trj.xyz` "
 "store the geometries of the reactant and product branches at each DHS step."
 msgstr ""
+"此外，文件 `_reactant_ev_trj.xyz` 和 `_product_ev_trj.xyz` 存储了每个 DHS "
+"步骤中反应物和产物分支的几何结构。"
 
 #: ../../source/contents/structurereactivity/dhs.md:180
 msgid ""
@@ -186,7 +206,7 @@ msgid ""
 "starting a calculation from poorly converged structures may lead to the "
 "algorithm moving only one branch, effectively driving it toward the other "
 "structure."
-msgstr ""
+msgstr "DHS 的移动准则取决于每个几何结构的能量。因此，从收敛不良的结构开始计算可能导致算法仅移动一个分支，实际上将其推向另一个结构。"
 
 #: ../../source/contents/structurereactivity/dhs.md:182
 msgid ""
@@ -197,10 +217,12 @@ msgid ""
 "saddle-point candidate depends on the effectiveness of the relaxation steps "
 "in bringing the geometries sufficiently close to the minimum energy path."
 msgstr ""
+"DHS 的收敛判据是根据像点之间的距离来定义的。因此，如果总位移（DHS 步骤数 × "
+"步长）超过了结构之间的初始间距，则始终会达到收敛准则。然而，一阶鞍点候选者的质量取决于弛豫步骤在使几何结构足够接近最小能量路径方面的有效性。"
 
 #: ../../source/contents/structurereactivity/dhs.md:187
 msgid "Transition-State Optimization Using DHS"
-msgstr ""
+msgstr "使用 DHS 进行过渡态优化"
 
 #: ../../source/contents/structurereactivity/dhs.md:189
 msgid ""
@@ -210,6 +232,8 @@ msgid ""
 " is automatically performed starting from the DHS first-order saddle-point "
 "candidate."
 msgstr ""
+"与 NEB 一样，DHS 可以结合 `!DHS-TS` 关键字进行过渡态优化。在这种情况下，标准 DHS 计算完成后，会自动计算初始 "
+"Hessian，并从 DHS 一阶鞍点候选者开始执行过渡态优化。"
 
 #: ../../source/contents/structurereactivity/dhs.md:212
 #, python-format
@@ -218,6 +242,8 @@ msgid ""
 "from the `%geom` block as explained in [Transition State "
 "Searches](#sec:structurereactivity.optimization.transitionstate)."
 msgstr ""
+"如 [过渡态搜索](#sec:structurereactivity.optimization.transitionstate) 中所述，可以直接从 "
+"`%geom` 块请求对 TS 优化的额外修改。"
 
 #: ../../source/contents/structurereactivity/dhs.md:218
 msgid "Summary of Keywords"

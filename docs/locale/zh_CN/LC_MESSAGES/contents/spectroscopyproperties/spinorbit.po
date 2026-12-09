@@ -48,12 +48,15 @@ msgid ""
 " in the `%rel` block. There is no single `SOCFlags` tuple representing this "
 "automatic selection."
 msgstr ""
+"默认情况下，SOMF 积分近似遵循用于构建 SCF Fock 矩阵的近似，除非显式选择了不同的 SOC 算符。例如，RIJK SCF 计算使用 "
+"RIJK-SOMF，RIJCOSX 使用 RIJCOSX-SOMF，而 RIJONX 使用 RIJONX-SOMF。这些选择可以通过显式的 SOC "
+"简单输入关键字或通过在 `%rel` 块中设置 `SOCFlags` 来覆盖。没有单一的 `SOCFlags` 元组代表这种自动选择。"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:20
 msgid ""
 "For example, the fully analytical SOMF operator can be selected explicitly "
 "using the following input:"
-msgstr ""
+msgstr "例如，可以使用以下输入显式选择完全解析的 SOMF 算符："
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:30
 #, python-brace-format, python-format
@@ -65,13 +68,17 @@ msgid ""
 "{numref}`tab:spectroscopyproperties.soc.keywords.block`. The SOC operators "
 "are described in more detail in {cite}`neese2005jchemphys`."
 msgstr ""
+"这等同于简单输入关键字 `SOMF`。可用的简单输入关键字及其等价的 `%rel` 设置列在 "
+"{numref}`tab:spectroscopyproperties.soc.keywords.simple` 中，各个 `%rel` 块选项记录在 "
+"{numref}`tab:spectroscopyproperties.soc.keywords.block` 中。SOC 算符在 "
+"{cite}`neese2005jchemphys` 中有更详细的描述。"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:37
 #, python-brace-format
 msgid ""
 "More details on the (deprecated) AMFI-A approach which uses pre-calculated "
 "atomic densities can be found in {cite}`ganyushin2013jcp`."
-msgstr ""
+msgstr "关于使用预计算原子密度的（已弃用）AMFI-A 方法的更多细节可以在 {cite}`ganyushin2013jcp` 中找到。"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:39
 msgid "The Breit-Pauli spin-orbit coupling operator is given by:"
@@ -294,10 +301,16 @@ msgid ""
 "operator if the sign of the DFT exchange term is simply reversed! This is "
 "accessed by `Flag 3 = 2`."
 msgstr ""
+"交换项同时包含来自自旋-自身轨道相互作用和自旋-其他轨道相互作用的贡献。在通过 `Flag 3 = 3` "
+"启用的平均场近似中，这两者都被考虑在内。在这里，单中心近似比对库仑项的情形好得多，因为积分和密度矩阵元都是短程的。与库仑项相结合，这给出一个非常精确且廉价的"
+" SOC 算符。更完整的交换处理方法描述如下。DFT-Veff 算符的缺点是没有处理交换中的自旋-其他轨道部分，这会带来显著误差（此外，相对于 "
+"HF，局域 DFT 会把来自自旋-同轨道相互作用的交换贡献低估约 10%，但这并不是误差的主要来源）。然而，有趣的是，在 SOMF "
+"算符的精确解析求值中，自旋-其他轨道相互作用恰好是自旋-自身轨道相互作用的 -2 倍。因此，在 DFT 框架下，只需把 DFT "
+"交换项的符号简单地反过来，就能得到一个 *好得多* 的 SOC 算符！这可通过 `Flag 3 = 2` 来实现。"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:167
 msgid "Integral Approximations for SOMF"
-msgstr ""
+msgstr "SOMF 的积分近似"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:169
 msgid ""
@@ -307,26 +320,28 @@ msgid ""
 " different integral approximations. The following implementations use the "
 "same integral strategies as the SCF calculation:"
 msgstr ""
+"SOMF 近似将双电子自旋轨道相互作用简化为依赖于密度矩阵的有效单电子算符。剩余的类库仑和类交换贡献可以使用不同的积分近似进行求值。以下实现使用了与 "
+"SCF 计算相同的积分策略："
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:175
 msgid ""
 "**`RIJK-SOMF`** uses resolution of the identity for both the Coulomb-like "
 "contribution (RI-J) and the exchange-like contribution (RI-K)."
-msgstr ""
+msgstr "**`RIJK-SOMF`** 对类库仑贡献（RI-J）和类交换贡献（RI-K）均使用恒等算符分解。"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:177
 msgid ""
 "**`RIJCOSX-SOMF`** combines RI-J for the Coulomb-like contribution with the "
 "chain-of-spheres (COSX) seminumerical approximation for the exchange-like "
 "contribution."
-msgstr ""
+msgstr "**`RIJCOSX-SOMF`** 将类库仑贡献的 RI-J 与类交换贡献的球链（COSX）半数值近似相结合。"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:180
 msgid ""
 "**`RIJONX-SOMF`** uses RI-J for the Coulomb-like contribution and evaluates "
 "the exchange-like contribution analytically, without the RI-K or COSX "
 "approximation."
-msgstr ""
+msgstr "**`RIJONX-SOMF`** 对类库仑贡献使用 RI-J，并解析地求值类交换贡献，而不使用 RI-K 或 COSX 近似。"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:184
 msgid ""
@@ -336,6 +351,8 @@ msgid ""
 "exchange analytically, whereas `RI-SOMF(1X)` uses RI-J together with the "
 "one-center exchange approximation."
 msgstr ""
+"这些方法在其各自的积分近似内保留了完整的交换贡献，而不是像 `RI-SOMF(1X)` 那样将其限制为单中心积分。作为比较，`SOMF` "
+"解析地求值库仑和交换项，而 `RI-SOMF(1X)` 使用 RI-J 结合单中心交换近似。"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:190
 #, python-format
@@ -349,6 +366,10 @@ msgid ""
 " example, `RIJK-SOMF`) or by setting the four `SOCFlags` explicitly in "
 "`%rel`."
 msgstr ""
+"**自动选择。** 除非用户请求特定的 SOC 算符，否则 ORCA 会根据 SCF 积分处理方式自动选择相应的 SOMF 积分近似。因此，使用 "
+"`RIJK`、`RIJCOSX` 或 `RIJONX` 的 SCF 计算会分别选择 `RIJK-SOMF`、`RIJCOSX-SOMF` 或 "
+"`RIJONX-SOMF`。完全解析的交换和库仑对应于 `SOMF`。该选择可以通过相应的简单输入关键字（例如 `RIJK-SOMF`）或通过在 "
+"`%rel` 中显式设置四个 `SOCFlags` 来覆盖。"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:199
 #, python-brace-format, python-format
@@ -360,6 +381,9 @@ msgid ""
 "equivalent `%rel` settings are collected in "
 "{numref}`tab:spectroscopyproperties.soc.keywords.simple`."
 msgstr ""
+"所有基于 RI 的变体都需要适当的辅助基组来处理库仑贡献，`RIJK-SOMF` 还需要适用于 RI-K 的辅助基组。如果 SCF "
+"计算尚未提供所需的辅助基组，则必须单独提供。可用的关键字及其等价的 `%rel` 设置汇总在 "
+"{numref}`tab:spectroscopyproperties.soc.keywords.simple` 中。"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:207
 msgid "Exclusion of Atomic Centers"
@@ -426,7 +450,7 @@ msgstr "关键字"
 msgid ""
 "Simple input keywords for selecting the SOC operator and their equivalent "
 "`%rel` block settings."
-msgstr ""
+msgstr "用于选择 SOC 算符的简单输入关键字及其等价的 `%rel` 块设置。"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:276
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:377
@@ -473,7 +497,7 @@ msgstr "`1`"
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:286
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:392
 msgid "Effective nuclear charge approximation"
-msgstr ""
+msgstr "有效核电荷近似"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:288
 msgid "`SOMF`"
@@ -522,7 +546,7 @@ msgstr "`4`"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:292
 msgid "Fully analytical Coulomb and exchange contributions"
-msgstr ""
+msgstr "完全解析的库仑和交换贡献"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:294
 msgid "`RIJONX-SOMF`"
@@ -535,7 +559,7 @@ msgstr "`1,3,4,0`"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:298
 msgid "RI-J Coulomb and fully analytical exchange contributions"
-msgstr ""
+msgstr "RI-J 库仑和完全解析的交换贡献"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:300
 msgid "`RIJK-SOMF`"
@@ -547,7 +571,7 @@ msgstr "`1,3,5,0`"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:304
 msgid "RI-J Coulomb and RI-K exchange contributions"
-msgstr ""
+msgstr "RI-J 库仑和 RI-K 交换贡献"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:306
 msgid "`RIJCOSX-SOMF`"
@@ -559,7 +583,7 @@ msgstr "`1,3,6,0`"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:310
 msgid "RI-J Coulomb and COSX exchange contributions"
-msgstr ""
+msgstr "RI-J 库仑和 COSX 交换贡献"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:312
 msgid "`SOMF(1X)`"
@@ -571,7 +595,7 @@ msgstr "`1,2,3,0`"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:316
 msgid "Seminumerical Coulomb and one-center exchange contributions"
-msgstr ""
+msgstr "半数值库仑和单中心交换贡献"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:318
 msgid "`RI-SOMF`"
@@ -584,7 +608,7 @@ msgstr "`1,3,3,0`"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:322
 msgid "Alias for `RI-SOMF(1X)`"
-msgstr ""
+msgstr "`RI-SOMF(1X)` 的别名"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:324
 msgid "`RI-SOMF(1X)`"
@@ -592,7 +616,7 @@ msgstr "`RI-SOMF(1X)`"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:328
 msgid "RI-J Coulomb and one-center exchange contributions"
-msgstr ""
+msgstr "RI-J 库仑和单中心交换贡献"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:330
 msgid "`SOMF(4X)`"
@@ -604,7 +628,7 @@ msgstr "`1,2,4,0`"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:334
 msgid "Seminumerical Coulomb and fully analytical exchange contributions"
-msgstr ""
+msgstr "半数值库仑和完全解析的交换贡献"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:336
 msgid "`RI-SOMF(4X)`"
@@ -614,7 +638,7 @@ msgstr "`RI-SOMF(4X)`"
 msgid ""
 "RI-J Coulomb and fully analytical exchange contributions; equivalent to "
 "`RIJONX-SOMF`"
-msgstr ""
+msgstr "RI-J 库仑和完全解析的交换贡献；等同于 `RIJONX-SOMF`"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:343
 msgid "`VEFF-SOC`"
@@ -628,7 +652,7 @@ msgstr "`1,3,1,1`"
 msgid ""
 "Effective potential with RI-J Coulomb, local X-alpha exchange and local DFT "
 "correlation contributions"
-msgstr ""
+msgstr "具有 RI-J 库仑、局域 X-alpha 交换和局域 DFT 相关贡献的有效势"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:350
 msgid "`VEFF(-2X)-SOC`"
@@ -642,7 +666,7 @@ msgstr "`1,3,2,1`"
 msgid ""
 "Effective potential as in `VEFF-SOC`, but with the sign of the local "
 "exchange contribution reversed"
-msgstr ""
+msgstr "与 `VEFF-SOC` 相同的有效势，但局域交换贡献的符号相反"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:357
 msgid "`AMFI`"
@@ -654,7 +678,7 @@ msgstr "`1,4,3,0`"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:361
 msgid "Atomic mean-field approximation with one-center integrals"
-msgstr ""
+msgstr "具有单中心积分的原子平均场近似"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:365
 #, python-brace-format
@@ -664,13 +688,15 @@ msgid ""
 "calculation. See {ref}`sec:spectroscopyproperties.soc.intapproxsomf` for "
 "details."
 msgstr ""
+"如果未显式选择 SOC 算符，则根据 SCF 计算中使用的积分处理方式自动选择 SOMF 积分近似。详情请参阅 "
+"{ref}`sec:spectroscopyproperties.soc.intapproxsomf`。"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:373
 #, python-format
 msgid ""
 "`%rel` block keywords relevant to the construction of the spin-orbit "
 "coupling operator."
-msgstr ""
+msgstr "与构建自旋轨道耦合算符相关的 `%rel` 块关键字。"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:378
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:571
@@ -680,12 +706,12 @@ msgstr "选项"
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:379
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:572
 msgid "Suboption"
-msgstr ""
+msgstr "子选项"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:382
 #, python-brace-format
 msgid "{cspan}`3` **SOC Operator Selection**"
-msgstr ""
+msgstr "{cspan}`3` **SOC 算符选择**"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:385
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:427
@@ -697,7 +723,7 @@ msgstr "`0`"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:387
 msgid "No spin-orbit coupling operator"
-msgstr ""
+msgstr "无自旋轨道耦合算符"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:395
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:452
@@ -708,17 +734,17 @@ msgstr "`2`"
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:397
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:407
 msgid "Deprecated"
-msgstr ""
+msgstr "已弃用"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:402
 msgid "Default: mean-field/effective potential operator"
-msgstr ""
+msgstr "默认：平均场/有效势算符"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:409
 #, python-brace-format
 msgid ""
 "{cspan}`3` **Construction of the Mean-Field/Effective Potential Operator**"
-msgstr ""
+msgstr "{cspan}`3` **平均场/有效势算符的构建**"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:414
 msgid ""
@@ -727,80 +753,82 @@ msgid ""
 "contributions, respectively. Only operative for `SOCType 3`. If not "
 "explicitly set, the integral approximation is selected automatically."
 msgstr ""
+"完全解析 SOMF 算符的设置示例。分别指定单电子、库仑、交换和相关贡献的处理方式。仅对 `SOCType 3` "
+"有效。如果未显式设置，则自动选择积分近似。"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:421
 msgid "Flag 1"
-msgstr ""
+msgstr "Flag 1"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:423
 msgid "*One-electron contribution*"
-msgstr ""
+msgstr "*单电子贡献*"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:428
 msgid "Neglect the one-electron contribution"
-msgstr ""
+msgstr "忽略单电子贡献"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:433
 msgid "Include the one-electron contribution"
-msgstr ""
+msgstr "包含单电子贡献"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:436
 msgid "Flag 2"
-msgstr ""
+msgstr "Flag 2"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:438
 msgid "*Coulomb contribution*"
-msgstr ""
+msgstr "*库仑贡献*"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:443
 msgid "Neglect the Coulomb contribution"
-msgstr ""
+msgstr "忽略库仑贡献"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:448
 msgid "Fully numerical evaluation (not recommended)"
-msgstr ""
+msgstr "完全数值求值（不推荐）"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:453
 msgid "Seminumerical evaluation"
-msgstr ""
+msgstr "半数值求值"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:458
 msgid "Resolution-of-the-identity approximation (RI-J)"
-msgstr ""
+msgstr "恒等算符分解近似（RI-J）"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:463
 msgid "Fully analytical evaluation"
-msgstr ""
+msgstr "完全解析求值"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:466
 msgid "Flag 3"
-msgstr ""
+msgstr "Flag 3"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:468
 msgid "*Exchange contribution*"
-msgstr ""
+msgstr "*交换贡献*"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:473
 msgid "Neglect the exchange contribution"
-msgstr ""
+msgstr "忽略交换贡献"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:478
 msgid "Local X-alpha exchange approximation"
-msgstr ""
+msgstr "局域 X-alpha 交换近似"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:483
 msgid "Local X-alpha exchange approximation with reversed sign"
-msgstr ""
+msgstr "符号相反的局域 X-alpha 交换近似"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:488
 msgid ""
 "Analytical one-center exchange integrals, including the spin-other-orbit "
 "interaction"
-msgstr ""
+msgstr "解析单中心交换积分，包括自旋-其他轨道相互作用"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:494
 msgid "Fully analytical exchange integrals"
-msgstr ""
+msgstr "完全解析交换积分"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:498
 msgid "`5`"
@@ -808,7 +836,7 @@ msgstr "`5`"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:499
 msgid "Resolution-of-the-identity approximation for exchange (RI-K)"
-msgstr ""
+msgstr "交换的恒等算符分解近似（RI-K）"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:504
 msgid "`6`"
@@ -816,23 +844,23 @@ msgstr "`6`"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:505
 msgid "Chain-of-spheres approximation for exchange (COSX)"
-msgstr ""
+msgstr "交换的球链近似（COSX）"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:508
 msgid "Flag 4"
-msgstr ""
+msgstr "Flag 4"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:510
 msgid "*Correlation contribution*"
-msgstr ""
+msgstr "*相关贡献*"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:515
 msgid "Neglect local DFT correlation"
-msgstr ""
+msgstr "忽略局域 DFT 相关"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:520
 msgid "Include local DFT correlation using VWN5"
-msgstr ""
+msgstr "使用 VWN5 包含局域 DFT 相关"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:522
 msgid "`Xalpha`"
@@ -846,25 +874,25 @@ msgstr "`0.7`"
 msgid ""
 "Default X-alpha parameter for the local exchange approximation (`SOCFlags` "
 "Flag 3 = `1` or `2`)"
-msgstr ""
+msgstr "用于局域交换近似的默认 X-α 参数（`SOCFlags` 标志 3 = `1` 或 `2`）"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:531
 msgid ""
 "Default: maximum number of atomic centers included in the integrals. Values "
 "other than `4` are not fully consistently implemented; it is recommended to "
 "retain `4` for general SOMF calculations."
-msgstr ""
+msgstr "默认值：积分中包含的最大原子中心数。除 `4` 以外的值未完全一致地实现；建议在一般 SOMF 计算中保留 `4`。"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:538
 msgid ""
 "Restrict the integrals to one-center contributions, as in the AMFI "
 "approximation"
-msgstr ""
+msgstr "将积分限制为单中心贡献，类似于 AMFI 近似"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:541
 #, python-brace-format
 msgid "{cspan}`3` **Effective Nuclear Charges**"
-msgstr ""
+msgstr "{cspan}`3` **有效核电荷**"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:543
 msgid "`Zeff[Z]`"
@@ -879,12 +907,12 @@ msgid ""
 "Example value for the effective nuclear charge of the element with atomic "
 "number `Z`. Operative for `SOCType 1`. For example, `Zeff[26] 0.0` sets the "
 "effective nuclear charge of iron to zero."
-msgstr ""
+msgstr "原子序数为 `Z` 的元素的有效核电荷示例值。适用于 `SOCType 1`。例如，`Zeff[26] 0.0` 将铁的有效核电荷设为零。"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:551
 #, python-brace-format
 msgid "{cspan}`3` **Exclusion of Atomic Centers**"
-msgstr ""
+msgstr "{cspan}`3` **原子中心排除**"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:553
 msgid "`SOCOff`"
@@ -899,17 +927,17 @@ msgid ""
 "Example list of atomic indices for which SOC contributions are excluded. "
 "Atomic indices are zero-based. Applicable to SOC operators that support "
 "decomposition into individual atomic-center contributions."
-msgstr ""
+msgstr "排除 SOC 贡献的原子索引列表示例。原子索引从零开始。适用于支持分解为单个原子中心贡献的 SOC 算符。"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:566
 #, python-format
 msgid "`%casscf` block keywords relevant to spin-orbit coupling calculations."
-msgstr ""
+msgstr "与自旋轨道耦合计算相关的 `%casscf` 模块关键字。"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:575
 #, python-brace-format
 msgid "{cspan}`3` **Relativistic Settings - rel Subblock**"
-msgstr ""
+msgstr "{cspan}`3` **相对论设置 - rel 子模块**"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:577
 msgid "`rel` ... `end`"
@@ -917,7 +945,7 @@ msgstr "`rel` ... `end`"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:580
 msgid "Open and close the relativistic settings subblock"
-msgstr ""
+msgstr "打开和关闭相对论设置子模块"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:583
 msgid "`DoSOC`"
@@ -929,4 +957,4 @@ msgstr "`true`"
 
 #: ../../source/contents/spectroscopyproperties/spinorbit.md:585
 msgid "Enable spin-orbit coupling calculations"
-msgstr ""
+msgstr "启用自旋轨道耦合计算"

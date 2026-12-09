@@ -34,6 +34,8 @@ msgid ""
 "achieve convergence. For the different ways to describe the SCF state, see "
 "Section {ref}`sec:modelchemistries.hftype`."
 msgstr ""
+"自洽场近似描述了每个电子在所有其他电子的平均场中的运动。它是许多量子化学计算的起点。自洽场方程以迭代方式求解，本章主要关注如何实现收敛。关于描述 SCF"
+" 态的不同方法，请参阅第 {ref}`sec:modelchemistries.hftype` 节。"
 
 #: ../../source/contents/essentials/scf.md:8
 msgid ""
@@ -41,6 +43,8 @@ msgid ""
 "calculations. The cost of a Hartree--Fock or Kohn--Sham calculation is "
 "usually dominated by repeated density, Fock-matrix and orbital-update steps."
 msgstr ""
+"SCF 收敛是电子结构计算中的一个核心实际问题。Hartree--Fock 或 Kohn--Sham 计算的成本通常由重复的密度、Fock "
+"矩阵和轨道更新步骤所主导。"
 
 #: ../../source/contents/essentials/scf.md:10
 msgid ""
@@ -51,6 +55,8 @@ msgid ""
 "shell systems. In this case, the experience of the user can greatly help the"
 " program to reach a satisfactory convergence."
 msgstr ""
+"SCF "
+"方程高度非线性，求解它们是一项复杂的工作。大多数合理的化学结构和基组使用开箱即用的算法即可良好收敛。然而，在不寻常的成键情况或复杂的开壳层体系中可能会遇到收敛问题。在这种情况下，用户的经验可以极大地帮助程序达到令人满意的收敛。"
 
 #: ../../source/contents/essentials/scf.md:12
 msgid ""
@@ -62,10 +68,13 @@ msgid ""
 "increasing the number of SCF iterations to hundreds or thousands of "
 "iterations is commonly not the answer and rarely leads to a happy place."
 msgstr ""
+"虽然 ORCA "
+"拥有复杂的机制来引导计算尽可能快速且安全地收敛，但过于激进的收敛加速器可能会收敛到错误的态、发生振荡，或者在轨道尚未达到定态时产生形式上很小的能量变化。因此，我们建议关注收敛过程——将"
+" SCF 迭代次数增加到数百或数千次通常不是解决办法，也极少能带来理想的结果。"
 
 #: ../../source/contents/essentials/scf.md:14
 msgid "ORCA provides two powerful and complementary SCF solver families:"
-msgstr ""
+msgstr "ORCA 提供了两个强大且互补的 SCF 求解器系列："
 
 #: ../../source/contents/essentials/scf.md:16
 msgid ""
@@ -77,6 +86,9 @@ msgid ""
 "of some extra CPU time). LeanSCF is optimized for low memory usage and "
 "robust convergence"
 msgstr ""
+"**LeanSCF** 是稳健的生产级 SCF 驱动程序，自 ORCA 6.0 "
+"进行重大重构以来，它一直作为默认求解器表现良好。它包含了传统的全局化和局部加速方法：阻尼、能级移动、AO-DIIS、SOSCF 和 TRAH。TRAH "
+"是全局收敛性最强的算法，能得到高度收敛的波函数（但通常以牺牲一些额外的 CPU 时间为代价）。LeanSCF 针对低内存占用和稳健收敛进行了优化。"
 
 #: ../../source/contents/essentials/scf.md:17
 msgid ""
@@ -90,6 +102,10 @@ msgid ""
 "Raphson related steps that lead to highly converged wavefunctions. SmartSCF "
 "has a similar but slightly higher memory footprint than LeanSCF"
 msgstr ""
+"**SmartSCF** 是一种复杂的 SCF 求解器，在大多数情况下优于 LeanSCF。SmartSCF "
+"引入了一套分层的、相互关联的收敛加速算法，并配备了复杂的监控机制，在 SCF 出现收敛问题时会启动回退策略。其核心是自适应 DIIS "
+"求解器，在大多数情况下它能非常快速且平滑地收敛。其收敛末期可以通过准牛顿法或增广 Hessian/Newton-Raphson "
+"相关步骤进行加速，从而得到高度收敛的波函数。SmartSCF 的内存占用与 LeanSCF 相似，但略高。"
 
 #: ../../source/contents/essentials/scf.md:19
 msgid ""
@@ -99,6 +115,8 @@ msgid ""
 "centered and by default regards a calculation as converged only when the "
 "maximum orbital-gradient component is below the requested threshold."
 msgstr ""
+"两种求解器都试图减小 SCF 残差，但它们强调的诊断指标不同。LeanSCF 历史上监测密度变化、能量变化和 DIIS 误差。SmartSCF "
+"则刻意更侧重于轨道梯度，默认情况下仅当最大轨道梯度分量低于请求的阈值时，才认为计算已收敛。"
 
 #: ../../source/contents/essentials/scf.md:21
 msgid ""
@@ -114,6 +132,10 @@ msgid ""
 " global minimum (see below), it is designed to be globally convergent and "
 "guide the calculation to a local minimum."
 msgstr ""
+"这两种求解器在 SCF 过程允许的“自由度”上也存在差异。LeanSCF 相当宽松，它不会拒绝导致局部能量上升或振荡的步骤。不过，LeanSCF "
+"在防止疯狂和发散的步骤方面相当严格。另一方面，SmartSCF 会严密监控 SCF "
+"收敛轨迹，并在遇到困难时采取措施进一步降低能量或梯度。这意味着对于从较差初始猜测开始的计算，SmartSCF 更倾向于保持在初始猜测的电子构型上，而 "
+"LeanSCF 很可能会找到能量更低的解。虽然 TRAH 不保证能找到全局极小值（见下文），但它被设计为全局收敛，并引导计算走向局部极小值。"
 
 #: ../../source/contents/essentials/scf.md:23
 #, python-brace-format
@@ -123,6 +145,8 @@ msgid ""
 "relevant variations of the determinant. For example, for a closed-shell wave"
 " function, the orbital gradient is:"
 msgstr ""
+"对于正交化的分子轨道系数矩阵 $C$，占据（索引 $i$）--虚（索引 $a$）轨道旋转参数 $x_{ai}$ "
+"描述了行列式的相关变分。例如，对于闭壳层波函数，轨道梯度为："
 
 #: ../../source/contents/essentials/scf.md:25
 #, python-brace-format
@@ -137,20 +161,22 @@ msgid ""
 "appropriate Fock operator vanishes and this is a necessary and sufficient "
 "condition for a SCF solution."
 msgstr ""
+"在当前的 MO 基下，其中 $F_{ai}$ 是 Hartree--Fock 或 Kohn--Sham 算符。在定态 SCF 解处，相应 Fock "
+"算符的占据--虚轨道块消失，这是 SCF 解的必要且充分条件。"
 
 #: ../../source/contents/essentials/scf.md:31
 msgid "The AO-DIIS error in 'commutator DIIS' is the commutator residual"
-msgstr ""
+msgstr "“对易子 DIIS”中的 AO-DIIS 误差是对易子残差"
 
 #: ../../source/contents/essentials/scf.md:33
 msgid "  R = F P S - S P F,"
-msgstr ""
+msgstr "  R = F P S - S P F,"
 
 #: ../../source/contents/essentials/scf.md:37
 msgid ""
 "where $F$ is the AO Fock matrix, $P$ is the AO density matrix and $S$ is the"
 " AO overlap matrix. This commutator must vanish for a valid SCF solution."
-msgstr ""
+msgstr "其中 $F$ 是 AO Fock 矩阵，$P$ 是 AO 密度矩阵，$S$ 是 AO 重叠矩阵。对于有效的 SCF 解，该对易子必须消失。"
 
 #: ../../source/contents/essentials/scf.md:40
 msgid ""
@@ -165,14 +191,18 @@ msgid ""
 "consider using ORCA's sophisticated generalized ROHF machinery in such "
 "cases."
 msgstr ""
+"对于开壳层计算，特别是金属配合物，不仅要检查最终的 SCF 收敛信息，还要检查电子结构。不要自动将 $\\langle S^2\\rangle$ 与 "
+"$S(S+1)$ "
+"的高偏差视为坏的波函数或“高自旋污染”。查看非限制性对应轨道重叠和自旋布居是非常有价值的，因为它们揭示了变分原理试图描述的自旋耦合情况超出了 UHF "
+"波函数的描述范围。在这种情况下，您可以考虑使用 ORCA 复杂的广义 ROHF 机制。"
 
 #: ../../source/contents/essentials/scf.md:44
 msgid "LeanSCF"
-msgstr ""
+msgstr "LeanSCF"
 
 #: ../../source/contents/essentials/scf.md:47
 msgid "Damping and Level Shifting"
-msgstr ""
+msgstr "阻尼与能级移动"
 
 #: ../../source/contents/essentials/scf.md:49
 msgid ""
@@ -182,14 +212,16 @@ msgid ""
 " the traditional LeanSCF opening game and are mostly useful before DIIS, MO-"
 "DIIS or SOSCF enter their effective convergence region."
 msgstr ""
+"阻尼和能级移动是开局阶段的稳定化手段。它们在接近收敛时并不追求速度，但可以在密度远离自洽时防止剧烈振荡。它们是传统 LeanSCF 开局的一部分，主要在"
+" DIIS、MO-DIIS 或 SOSCF 进入其有效收敛区域之前发挥作用。"
 
 #: ../../source/contents/essentials/scf.md:52
 msgid "Damping"
-msgstr ""
+msgstr "阻尼"
 
 #: ../../source/contents/essentials/scf.md:54
 msgid "Damping mixes the newly generated density with the previous density:"
-msgstr ""
+msgstr "阻尼将新生成的密度与之前的密度进行混合："
 
 #: ../../source/contents/essentials/scf.md:56
 msgid ""
@@ -205,6 +237,8 @@ msgid ""
 "make the SCF more conservative. Damping is turned off once the DIIS error is"
 " below `DampErr`."
 msgstr ""
+"其中 $0 \\le \\alpha < 1$ 是阻尼因子。较大的 $\\alpha$ 值使 SCF 更加保守。一旦 DIIS 误差低于 "
+"`DampErr`，阻尼就会关闭。"
 
 #: ../../source/contents/essentials/scf.md:63
 #: ../../source/contents/essentials/scf.md:125
@@ -215,7 +249,7 @@ msgstr ""
 #: ../../source/contents/essentials/scf.md:1280
 #: ../../source/contents/essentials/scf.md:1340
 msgid "Simple keywords:"
-msgstr ""
+msgstr "简单关键字："
 
 #: ../../source/contents/essentials/scf.md:70
 #, python-format
@@ -227,6 +261,10 @@ msgid ""
 "usually clearer to choose the desired solver explicitly, for example with "
 "`SmartSCF`, `SmartSCF(AH)`, `TRAH`, or a specific `%scf` block."
 msgstr ""
+"较旧的便捷关键字 `SlowConv`、`VerySlowConv`、`NormalConv` 和 `EasyConv` "
+"为了兼容性仍然存在，但应被视为**遗留预设**。它们会同时改变多个阻尼、能级移动、DIIS "
+"以及有时是响应求解器的默认值。对于新的输入文件，通常更明确的做法是显式选择所需的求解器，例如使用 "
+"`SmartSCF`、`SmartSCF(AH)`、`TRAH` 或特定的 `%scf` 块。"
 
 #: ../../source/contents/essentials/scf.md:72
 #: ../../source/contents/essentials/scf.md:132
@@ -237,11 +275,11 @@ msgstr ""
 #: ../../source/contents/essentials/scf.md:752
 #: ../../source/contents/essentials/scf.md:797
 msgid "Input block variables and defaults:"
-msgstr ""
+msgstr "输入块变量和默认值："
 
 #: ../../source/contents/essentials/scf.md:77
 msgid "LeanSCF damping options."
-msgstr ""
+msgstr "LeanSCF 阻尼选项。"
 
 #: ../../source/contents/essentials/scf.md:81
 #: ../../source/contents/essentials/scf.md:141
@@ -324,7 +362,7 @@ msgstr "`true`"
 
 #: ../../source/contents/essentials/scf.md:86
 msgid "Enables static damping."
-msgstr ""
+msgstr "启用静态阻尼。"
 
 #: ../../source/contents/essentials/scf.md:87
 msgid "`DampFac`"
@@ -336,7 +374,7 @@ msgstr "`0.7`"
 
 #: ../../source/contents/essentials/scf.md:89
 msgid "Fraction of the old density mixed into the new density."
-msgstr ""
+msgstr "混合到新密度中的旧密度比例。"
 
 #: ../../source/contents/essentials/scf.md:90
 msgid "`DampErr`"
@@ -351,7 +389,7 @@ msgstr "`0.1`"
 
 #: ../../source/contents/essentials/scf.md:92
 msgid "DIIS-error threshold below which damping is turned off."
-msgstr ""
+msgstr "关闭阻尼的 DIIS 误差阈值。"
 
 #: ../../source/contents/essentials/scf.md:93
 msgid "`DampMin`"
@@ -367,7 +405,7 @@ msgstr "`0.0`"
 msgid ""
 "Minimum allowed damping factor for algorithms that adjust the damping "
 "factor."
-msgstr ""
+msgstr "对于调整阻尼因子的算法，允许的最小阻尼因子。"
 
 #: ../../source/contents/essentials/scf.md:96
 msgid "`DampMax`"
@@ -381,7 +419,7 @@ msgstr "`0.98`"
 msgid ""
 "Maximum allowed damping factor for algorithms that adjust the damping "
 "factor."
-msgstr ""
+msgstr "对于调整阻尼因子的算法，允许的最大阻尼因子。"
 
 #: ../../source/contents/essentials/scf.md:101
 #: ../../source/contents/essentials/scf.md:158
@@ -401,6 +439,7 @@ msgid ""
 " can prevent state flipping in early iterations. In simple perturbative "
 "language the first-order mixing is controlled by denominators of the form"
 msgstr ""
+"能级移动在对角化步骤中提高虚轨道能量。这抑制了过度的占据--虚轨道混合，并能防止早期迭代中的态翻转。用简单的微扰语言来说，一阶混合由以下形式的分母控制"
 
 #: ../../source/contents/essentials/scf.md:119
 msgid "  x_{ai}^{(1)} \\approx -\\frac{F_{ai}}{\\epsilon_a-\\epsilon_i+\\Delta},"
@@ -411,11 +450,11 @@ msgid ""
 "where $\\Delta$ is the level shift. Analogously, the program may transform "
 "the Fock matrix into the MO basis and shifts the virtual diagonal block by "
 "the level shift prior to diagonalization."
-msgstr ""
+msgstr "其中 $\\Delta$ 是能级移动量。类似地，程序可以将 Fock 矩阵变换到 MO 基下，并在对角化之前将虚轨道对角块移动该能级移动量。"
 
 #: ../../source/contents/essentials/scf.md:137
 msgid "LeanSCF level-shift options."
-msgstr ""
+msgstr "LeanSCF 能级移动选项。"
 
 #: ../../source/contents/essentials/scf.md:144
 msgid "`CNVShift`"
@@ -423,7 +462,7 @@ msgstr "`CNVShift`"
 
 #: ../../source/contents/essentials/scf.md:146
 msgid "Enables level shifting."
-msgstr ""
+msgstr "启用能级移动。"
 
 #: ../../source/contents/essentials/scf.md:147
 msgid "`LevelShift` / `LShift`"
@@ -431,11 +470,11 @@ msgstr "`LevelShift` / `LShift`"
 
 #: ../../source/contents/essentials/scf.md:148
 msgid "`0.25` Eh"
-msgstr ""
+msgstr "`0.25` Eh"
 
 #: ../../source/contents/essentials/scf.md:149
 msgid "Shift applied to the virtual orbital block during stabilization."
-msgstr ""
+msgstr "稳定化期间应用于虚轨道块的移动量。"
 
 #: ../../source/contents/essentials/scf.md:150
 msgid "`ShiftErr`"
@@ -447,7 +486,7 @@ msgstr "`0.001`"
 
 #: ../../source/contents/essentials/scf.md:152
 msgid "DIIS-error threshold below which level shifting is turned off."
-msgstr ""
+msgstr "关闭能级移动的 DIIS 误差阈值。"
 
 #: ../../source/contents/essentials/scf.md:153
 msgid "`SCFMinAllowedGap`"
@@ -455,24 +494,24 @@ msgstr "`SCFMinAllowedGap`"
 
 #: ../../source/contents/essentials/scf.md:154
 msgid "`0.1` Eh"
-msgstr ""
+msgstr "`0.1` Eh"
 
 #: ../../source/contents/essentials/scf.md:155
 msgid ""
 "Minimum allowed HOMO--LUMO gap before conservative fallback behavior is "
 "triggered."
-msgstr ""
+msgstr "触发保守回退行为前允许的最小 HOMO--LUMO 能隙。"
 
 #: ../../source/contents/essentials/scf.md:170
 msgid "DIIS and SOSCF"
-msgstr ""
+msgstr "DIIS 和 SOSCF"
 
 #: ../../source/contents/essentials/scf.md:172
 msgid ""
 "LeanSCF contains two closely related DIIS families. In ORCA terminology it "
 "is useful to distinguish them by the space in which extrapolation is "
 "performed:"
-msgstr ""
+msgstr "LeanSCF 包含两个密切相关的 DIIS 系列。在 ORCA 术语中，根据执行外推的空间来区分它们是很有用的："
 
 #: ../../source/contents/essentials/scf.md:174
 msgid ""
@@ -480,6 +519,7 @@ msgid ""
 "default. It extrapolates AO Fock matrices and minimizes an AO commutator "
 "residual."
 msgstr ""
+"**AO-DIIS** 是标准的 Pulay 对易子 DIIS 算法，也是当前的默认设置。它对外推 AO Fock 矩阵并最小化 AO 对易子残差。"
 
 #: ../../source/contents/essentials/scf.md:175
 msgid ""
@@ -487,6 +527,7 @@ msgid ""
 "rotations or rotation angles. It is therefore a DIIS algorithm in the "
 "orbital-optimization variables themselves."
 msgstr ""
+"**MO-DIIS**（在 ORCA 中历史上称为 **KDIIS**）对外推轨道旋转或旋转角度。因此，它是针对轨道优化变量本身的 DIIS 算法。"
 
 #: ../../source/contents/essentials/scf.md:177
 msgid ""
@@ -496,17 +537,19 @@ msgid ""
 "is a powerful and clean alternative and performs best once the orbital-"
 "rotation picture is well behaved."
 msgstr ""
+"两者都是严肃且有用的 SCF 收敛算法。AO-DIIS 成为默认设置主要是因为当初始密度远离自洽时，其开局阶段通常更具包容性。MO-DIIS/KDIIS"
+" 是一种强大且简洁的替代方案，一旦轨道旋转图像表现良好，它就能发挥最佳效果。"
 
 #: ../../source/contents/essentials/scf.md:180
 msgid "AO-DIIS: Commutator DIIS"
-msgstr ""
+msgstr "AO-DIIS：对易子 DIIS"
 
 #: ../../source/contents/essentials/scf.md:182
 msgid ""
 "Direct inversion in the iterative subspace (DIIS) constructs a linear "
 "combination of previous Fock matrices such that the residual norm is "
 "minimized:"
-msgstr ""
+msgstr "迭代子空间直接求逆 (DIIS) 构建先前 Fock 矩阵的线性组合，使得残差范数最小化："
 
 #: ../../source/contents/essentials/scf.md:184
 msgid "  F_{\\mathrm{DIIS}} = \\sum_i c_i F_i, \\qquad \\sum_i c_i = 1."
@@ -514,11 +557,11 @@ msgstr "  F_{\\mathrm{DIIS}} = \\sum_i c_i F_i, \\qquad \\sum_i c_i = 1."
 
 #: ../../source/contents/essentials/scf.md:188
 msgid "The residual used by AO-DIIS is the AO commutator"
-msgstr ""
+msgstr "AO-DIIS 使用的残差是 AO 对易子"
 
 #: ../../source/contents/essentials/scf.md:190
 msgid "  R = F P S - S P F."
-msgstr ""
+msgstr "  R = F P S - S P F."
 
 #: ../../source/contents/essentials/scf.md:194
 msgid ""
@@ -527,6 +570,8 @@ msgid ""
 "favors the lowest-energy vector and helps when the DIIS equations become "
 "nearly linearly dependent. The default value is 1.05."
 msgstr ""
+"一旦 SCF 足够接近，使得残差表现为近似线性，DIIS 就非常高效且稳健。系数偏置参数 `DIISBfac` 偏向于能量最低的向量，并在 DIIS "
+"方程变得几乎线性相关时提供帮助。默认值为 1.05。"
 
 #: ../../source/contents/essentials/scf.md:196
 msgid ""
@@ -538,10 +583,13 @@ msgid ""
 "maximum number of cycles after which DIIS starts irrespective of the error "
 "value."
 msgstr ""
+"`DIISMaxEq` 的值是记忆旧 Fock 矩阵的最大数量。5--7 的值通常很好。如果标准 DIIS "
+"未能实现收敛，尝试调整此参数是值得的。DIIS 的启动由 `DIISStart` 控制，其默认值为 0.2。控制 DIIS 启动的另一种方法是 "
+"`DIISMaxIt`，它设置了无论误差值如何，DIIS 启动前的最大循环次数。"
 
 #: ../../source/contents/essentials/scf.md:212
 msgid "LeanSCF AO-DIIS options."
-msgstr ""
+msgstr "LeanSCF AO-DIIS 选项。"
 
 #: ../../source/contents/essentials/scf.md:219
 #: ../../source/contents/essentials/scf.md:301
@@ -550,7 +598,7 @@ msgstr "`CNVDIIS`"
 
 #: ../../source/contents/essentials/scf.md:221
 msgid "Enables AO-DIIS."
-msgstr ""
+msgstr "启用 AO-DIIS。"
 
 #: ../../source/contents/essentials/scf.md:222
 #: ../../source/contents/essentials/scf.md:316
@@ -564,7 +612,7 @@ msgstr "`0.2`"
 
 #: ../../source/contents/essentials/scf.md:224
 msgid "DIIS-error threshold for starting DIIS."
-msgstr ""
+msgstr "启动 DIIS 的 DIIS 误差阈值。"
 
 #: ../../source/contents/essentials/scf.md:225
 msgid "`DIISMaxIt`"
@@ -578,7 +626,7 @@ msgstr "`12`"
 msgid ""
 "Latest iteration at which DIIS is started even if `DIISStart` was not "
 "reached."
-msgstr ""
+msgstr "即使未达到 `DIISStart`，启动 DIIS 的最晚迭代次数。"
 
 #: ../../source/contents/essentials/scf.md:228
 #: ../../source/contents/essentials/scf.md:313
@@ -593,7 +641,7 @@ msgstr "`5`"
 #: ../../source/contents/essentials/scf.md:230
 msgid ""
 "Maximum number of stored DIIS equations/Fock matrices used by ordinary DIIS."
-msgstr ""
+msgstr "普通 DIIS 使用的存储 DIIS 方程/Fock 矩阵的最大数量。"
 
 #: ../../source/contents/essentials/scf.md:231
 msgid "`DIISBfac`"
@@ -606,7 +654,7 @@ msgstr "`1.05`"
 
 #: ../../source/contents/essentials/scf.md:233
 msgid "Bias factor in favor of the lowest-energy DIIS vector."
-msgstr ""
+msgstr "偏向能量最低 DIIS 向量的偏置因子。"
 
 #: ../../source/contents/essentials/scf.md:234
 msgid "`DIISMaxC`"
@@ -619,7 +667,7 @@ msgstr "`10.0`"
 
 #: ../../source/contents/essentials/scf.md:236
 msgid "Maximum allowed DIIS coefficient magnitude."
-msgstr ""
+msgstr "允许的最大 DIIS 系数大小。"
 
 #: ../../source/contents/essentials/scf.md:237
 msgid "`DIISAdaptive`"
@@ -639,7 +687,7 @@ msgstr "`false`"
 
 #: ../../source/contents/essentials/scf.md:239
 msgid "Enables adaptive DIIS selection when requested."
-msgstr ""
+msgstr "在请求时启用自适应 DIIS 选择。"
 
 #: ../../source/contents/essentials/scf.md:242
 msgid ""
@@ -649,11 +697,14 @@ msgid ""
 "tighter convergence than the default DIIS. It may, however, get 'trapped' in"
 " unproductive plateaus when the starting orbitals are bad."
 msgstr ""
+"`! ADIIS` 设置 `DIISAdaptive=true` 并将 `DIISMaxEq` 增加到 15。这是一种更灵活的 AO-DIIS "
+"策略，当普通的固定历史 DIIS 太僵化时非常有用。AO-DIIS 通常比默认 DIIS "
+"导致更规则、更平滑和更紧密的收敛。然而，当初始轨道较差时，它可能会“陷入”非生产性的平台。"
 
 #: ../../source/contents/essentials/scf.md:259
 #: ../../source/contents/essentials/scf.md:1063
 msgid "MO-DIIS / KDIIS"
-msgstr ""
+msgstr "MO-DIIS / KDIIS"
 
 #: ../../source/contents/essentials/scf.md:261
 msgid ""
@@ -661,6 +712,8 @@ msgid ""
 "to orbital rotations rather than to AO Fock matrices. The SCF wave function "
 "is updated through an orbital rotation,"
 msgstr ""
+"MO-DIIS（在 ORCA 中历史上称为 KDIIS）将 DIIS 思想直接应用于轨道旋转，而非 AO Fock 矩阵。SCF "
+"波函数通过轨道旋转进行更新，"
 
 #: ../../source/contents/essentials/scf.md:263
 msgid "  C_{\\mathrm{new}} = C\\,U(x),"
@@ -670,7 +723,7 @@ msgstr "  C_{\\mathrm{new}} = C\\,U(x),"
 msgid ""
 "where $x$ denotes the nonredundant rotation-angle parameters. The goal is to"
 " drive the orbital gradient"
-msgstr ""
+msgstr "其中 $x$ 表示非冗余的旋转角参数。其目标是通过在这些旋转变量的空间中进行外推，将轨道梯度驱动至零。"
 
 #: ../../source/contents/essentials/scf.md:269
 #, python-brace-format
@@ -682,7 +735,7 @@ msgid ""
 "to zero by extrapolating in the space of these rotation variables. This "
 "makes MO-DIIS closely related to the orbital-optimization viewpoint of SCF "
 "convergence and to SOSCF-type methods."
-msgstr ""
+msgstr "这使得 MO-DIIS 与 SCF 收敛的轨道优化视角以及 SOSCF 类方法密切相关。"
 
 #: ../../source/contents/essentials/scf.md:275
 msgid ""
@@ -691,18 +744,20 @@ msgid ""
 "DIIS tends to have a more robust early phase when the initial density and "
 "orbital ordering are still poor."
 msgstr ""
+"在许多情况下，MO-DIIS 优于 AO-DIIS，特别是在建立了合理的轨道框架之后。它不是默认设置，主要是因为当初始密度和轨道排序较差时，AO-"
+"DIIS 在早期阶段往往更稳健。"
 
 #: ../../source/contents/essentials/scf.md:286
 msgid "Important defaults set by the `! KDIIS` simple keyword include:"
-msgstr ""
+msgstr "由 `! KDIIS` 简单关键字设置的重要默认值包括："
 
 #: ../../source/contents/essentials/scf.md:291
 msgid "Main MO-DIIS/KDIIS settings selected by the simple keyword."
-msgstr ""
+msgstr "由简单关键字选择的主要 MO-DIIS/KDIIS 设置。"
 
 #: ../../source/contents/essentials/scf.md:296
 msgid "Value set by `! KDIIS`"
-msgstr ""
+msgstr "由 `! KDIIS` 设置的值"
 
 #: ../../source/contents/essentials/scf.md:298
 msgid "`CNVKDIIS`"
@@ -710,11 +765,11 @@ msgstr "`CNVKDIIS`"
 
 #: ../../source/contents/essentials/scf.md:300
 msgid "Enables MO-DIIS/KDIIS."
-msgstr ""
+msgstr "启用 MO-DIIS/KDIIS。"
 
 #: ../../source/contents/essentials/scf.md:303
 msgid "Disables AO-DIIS in favor of MO-DIIS."
-msgstr ""
+msgstr "禁用 AO-DIIS，转而使用 MO-DIIS。"
 
 #: ../../source/contents/essentials/scf.md:304
 #: ../../source/contents/essentials/scf.md:365
@@ -725,7 +780,7 @@ msgstr "`CNVSOSCF`"
 msgid ""
 "Keeps the calculation in the MO-DIIS algorithm rather than switching to "
 "SOSCF."
-msgstr ""
+msgstr "保持计算在 MO-DIIS 算法中，而不是切换到 SOSCF。"
 
 #: ../../source/contents/essentials/scf.md:307
 msgid "`CNVShift`, `CNVDamp`"
@@ -737,7 +792,7 @@ msgstr "`false`, `false`"
 
 #: ../../source/contents/essentials/scf.md:309
 msgid "Turns off the ordinary AO-DIIS opening-game stabilizers."
-msgstr ""
+msgstr "关闭常规的 AO-DIIS 开局稳定器。"
 
 #: ../../source/contents/essentials/scf.md:310
 msgid "`LevelShift`"
@@ -745,11 +800,11 @@ msgstr "`LevelShift`"
 
 #: ../../source/contents/essentials/scf.md:312
 msgid "Conservative orbital-energy shift for the MO-DIIS route."
-msgstr ""
+msgstr "用于 MO-DIIS 路径的保守轨道能量移动。"
 
 #: ../../source/contents/essentials/scf.md:315
 msgid "Number of DIIS equations."
-msgstr ""
+msgstr "DIIS 方程的数量。"
 
 #: ../../source/contents/essentials/scf.md:317
 #: ../../source/contents/essentials/scf.md:722
@@ -758,7 +813,7 @@ msgstr "`1.0`"
 
 #: ../../source/contents/essentials/scf.md:318
 msgid "Startup threshold."
-msgstr ""
+msgstr "启动阈值。"
 
 #: ../../source/contents/essentials/scf.md:319
 msgid "`KDIISTransformation`"
@@ -770,7 +825,7 @@ msgstr "`Cayley`"
 
 #: ../../source/contents/essentials/scf.md:321
 msgid "Orbital-update transformation."
-msgstr ""
+msgstr "轨道更新变换。"
 
 #: ../../source/contents/essentials/scf.md:322
 msgid "`KDIISInitialDamping`"
@@ -782,17 +837,19 @@ msgstr "`1`"
 
 #: ../../source/contents/essentials/scf.md:324
 msgid "Initial damping for the MO-DIIS route."
-msgstr ""
+msgstr "MO-DIIS 路径的初始阻尼。"
 
 #: ../../source/contents/essentials/scf.md:327
 msgid ""
 "`! NoKDIIS` or `! NoMODIIS` restores the ordinary LeanSCF AO-DIIS/SOSCF "
 "defaults. MO-DIIS is available for RHF, UHF and CASSCF wave functions."
 msgstr ""
+"`! NoKDIIS` 或 `! NoMODIIS` 会恢复常规的 LeanSCF AO-DIIS/SOSCF 默认设置。MO-DIIS 可用于 "
+"RHF、UHF 和 CASSCF 波函数。"
 
 #: ../../source/contents/essentials/scf.md:330
 msgid "SOSCF"
-msgstr ""
+msgstr "SOSCF"
 
 #: ../../source/contents/essentials/scf.md:332
 msgid ""
@@ -801,10 +858,12 @@ msgid ""
 "Hessian and then uses a quasi-Newton update, usually L-BFGS in current ORCA "
 "defaults, to improve this inverse Hessian as iterations accumulate."
 msgstr ""
+"SOSCF 是 SCF 过程的一种近似二次收敛（拟牛顿）变体。它计算轨道 Hessian 逆矩阵的初始猜测，然后使用拟牛顿更新（在当前 ORCA "
+"默认设置中通常为 L-BFGS）随着迭代的累积来改进该逆 Hessian 矩阵。"
 
 #: ../../source/contents/essentials/scf.md:334
 msgid "The basic local step taken by SOSCF is:"
-msgstr ""
+msgstr "SOSCF 采取的基本局部步骤为："
 
 #: ../../source/contents/essentials/scf.md:336
 #, python-brace-format
@@ -824,14 +883,18 @@ msgid ""
 "find a stationary point. By default it is engaged after the AO-DIIS "
 "procedure has established some initial convergence."
 msgstr ""
+"随着 Hessian 逆矩阵的改进，计算进入超线性或近二次收敛区域。其缺点是 SOSCF "
+"是一种局部方法。如果在轨道梯度仍然很大时调用它，二次模型可能很差，导致过程发散。因此，SOSCF 最适用于消除缓慢的 DIIS 尾部，例如当 DIIS "
+"在误差约为 $10^{-3}$ 或 $10^{-4}$ 时停滞时。然而，ORCA 中的 SOSCF "
+"是一种稳健的收敛算法。它偶尔可能会振荡，但几乎总是能找到驻点。默认情况下，它在 AO-DIIS 过程建立了一些初始收敛后启用。"
 
 #: ../../source/contents/essentials/scf.md:358
 msgid "LeanSCF SOSCF options."
-msgstr ""
+msgstr "LeanSCF SOSCF 选项。"
 
 #: ../../source/contents/essentials/scf.md:367
 msgid "Enables SOSCF availability."
-msgstr ""
+msgstr "启用 SOSCF 可用性。"
 
 #: ../../source/contents/essentials/scf.md:368
 msgid "`AutoSOSCF`"
@@ -839,7 +902,7 @@ msgstr "`AutoSOSCF`"
 
 #: ../../source/contents/essentials/scf.md:370
 msgid "Allows LeanSCF to start SOSCF automatically when appropriate."
-msgstr ""
+msgstr "允许 LeanSCF 在适当的时候自动启动 SOSCF。"
 
 #: ../../source/contents/essentials/scf.md:371
 msgid "`SOSCFStart`"
@@ -851,7 +914,7 @@ msgstr "`0.0033`"
 
 #: ../../source/contents/essentials/scf.md:373
 msgid "Gradient/DIIS-error threshold for starting SOSCF."
-msgstr ""
+msgstr "启动 SOSCF 的梯度/DIIS 误差阈值。"
 
 #: ../../source/contents/essentials/scf.md:374
 msgid "`SOSCFMaxIt`"
@@ -863,7 +926,7 @@ msgstr "`150`"
 
 #: ../../source/contents/essentials/scf.md:376
 msgid "Latest iteration at which SOSCF may start."
-msgstr ""
+msgstr "SOSCF 可以启动的最晚迭代次数。"
 
 #: ../../source/contents/essentials/scf.md:377
 msgid "`SOSCFMaxStep`"
@@ -871,7 +934,7 @@ msgstr "`SOSCFMaxStep`"
 
 #: ../../source/contents/essentials/scf.md:379
 msgid "Maximum SOSCF orbital step."
-msgstr ""
+msgstr "最大 SOSCF 轨道步长。"
 
 #: ../../source/contents/essentials/scf.md:380
 msgid "`SOSCFHessUp`"
@@ -885,7 +948,7 @@ msgstr "`LBFGS`"
 msgid ""
 "Hessian-update formula.  Simple keywords can select `LBFGS`, `LSR1`, "
 "`LPowell` or `LBofill`."
-msgstr ""
+msgstr "Hessian 更新公式。简单关键字可以选择 `LBFGS`、`LSR1`、`LPowell` 或 `LBofill`。"
 
 #: ../../source/contents/essentials/scf.md:383
 msgid "`RobustSOSCF`"
@@ -893,7 +956,7 @@ msgstr "`RobustSOSCF`"
 
 #: ../../source/contents/essentials/scf.md:385
 msgid "Enables robust positive-definite safeguards."
-msgstr ""
+msgstr "启用稳健的正定性保护措施。"
 
 #: ../../source/contents/essentials/scf.md:386
 msgid "`SOSCFBlockDiag`"
@@ -901,13 +964,13 @@ msgstr "`SOSCFBlockDiag`"
 
 #: ../../source/contents/essentials/scf.md:388
 msgid "Uses block-diagonal preconditioning/startup where applicable."
-msgstr ""
+msgstr "在适用时使用块对角预处理/启动。"
 
 #: ../../source/contents/essentials/scf.md:391
 msgid ""
 "For difficult transition-metal calculations, a conservative `SOSCFStart` "
 "such as `1e-3` or smaller is often safer than starting SOSCF too early."
-msgstr ""
+msgstr "对于困难的过渡金属计算，保守的 `SOSCFStart`（例如 `1e-3` 或更小）通常比过早启动 SOSCF 更安全。"
 
 #: ../../source/contents/essentials/scf.md:396
 msgid "TRAH"
@@ -928,10 +991,15 @@ msgid ""
 "convergence is desired and is more important than the time taken to "
 "solution."
 msgstr ""
+"**信任域增广 Hessian (TRAH)** SCF 方法是最稳健的 LeanSCF 收敛机制。它专为 DIIS、MO-DIIS 或 SOSCF "
+"无法提供可靠进展的困难情况而设计。它利用电子 Hessian 的信息，并通过信任半径控制轨道步长。TRAH "
+"对于开壳层体系、过渡金属配合物以及具有复杂电子结构的情况特别有用。其稳健性的代价是，在大多数表现良好的 SCF 情况中，TRAH "
+"达到收敛所需的挂钟时间会稍长（通常不到两倍），但通常比一阶方法收敛得更紧密。因此，如果需要稳健、紧密的收敛，且其重要性高于计算时间，TRAH "
+"是首选方法。"
 
 #: ../../source/contents/essentials/scf.md:400
 msgid "The TRAH-SCF procedure can be activated manually:"
-msgstr ""
+msgstr "TRAH-SCF 过程可以手动激活："
 
 #: ../../source/contents/essentials/scf.md:406
 #, python-format
@@ -946,6 +1014,10 @@ msgid ""
 " `AutoTRAHTol`, the ordinary SCF is stopped and TRAH is initiated from the "
 "current orbitals."
 msgstr ""
+"或者可以通过 `%scf` 块中的 `AutoTRAH true` 自动触发，该选项默认启用。简单输入关键字 `! TRAH` 从一开始就启动 "
+"TRAH，并禁用常规的 DIIS/SOSCF 收敛器。自动模式监控电子梯度范数的收敛行为。在经过最少次数的 SCF 迭代 `AutoTRAHIter` "
+"后，算法会在对数尺度上分析最后 `AutoTRAHNInter` 个梯度范数值。如果根据 `AutoTRAHTol` "
+"判断拟合的收敛速度太慢，则会停止常规 SCF，并从当前轨道开始启动 TRAH。"
 
 #: ../../source/contents/essentials/scf.md:408
 msgid ""
@@ -953,6 +1025,8 @@ msgid ""
 "when necessary, while avoiding unnecessary overhead for easy calculations. "
 "The keyword `! NoTRAH` disables the automatic TRAH fallback."
 msgstr ""
+"这种机制允许 ORCA 仅在必要时切换到更稳健的 TRAH 机制，同时避免了简单计算的不必要开销。关键字 `! NoTRAH` 禁用自动 TRAH "
+"回退。"
 
 #: ../../source/contents/essentials/scf.md:410
 msgid "To disable automatic activation:"
@@ -969,6 +1043,8 @@ msgid ""
 "fails to converge can be treated with TRAH, steadily reducing the gradient "
 "norm below $10^{-6}$:"
 msgstr ""
+"例如，对于 DIIS 无法收敛的高自旋 $\\mathrm{Rh}_{12}^+$ 团簇，可以使用 TRAH 处理，将梯度范数稳步降低到 "
+"$10^{-6}$ 以下："
 
 #: ../../source/contents/essentials/scf.md:427
 #, python-brace-format
@@ -982,11 +1058,11 @@ msgstr ""
 
 #: ../../source/contents/essentials/scf.md:432
 msgid "Practical Notes on TRAH"
-msgstr ""
+msgstr "关于 TRAH 的实用说明"
 
 #: ../../source/contents/essentials/scf.md:434
 msgid "Near the solution, TRAH can achieve quadratic convergence."
-msgstr ""
+msgstr "在接近解时，TRAH 可以实现二次收敛。"
 
 #: ../../source/contents/essentials/scf.md:435
 msgid ""
@@ -995,19 +1071,20 @@ msgid ""
 " `MaxIter` or tighten numerical thresholds such as grid and integral "
 "accuracy."
 msgstr ""
+"在精确算术且不存在数值噪声的情况下，信任域公式旨在取得可靠的进展。如果仍然无法收敛，请增加 `MaxIter` 或收紧数值阈值，例如网格和积分精度。"
 
 #: ../../source/contents/essentials/scf.md:436
 msgid ""
 "Some functionals lack ORCA-native kernels. For such cases, LibXC versions of"
 " the functional may be needed for TRAH support."
-msgstr ""
+msgstr "某些泛函缺乏 ORCA 原生内核。对于此类情况，TRAH 支持可能需要使用 LibXC 版本的泛函。"
 
 #: ../../source/contents/essentials/scf.md:437
 msgid ""
 "TRAH is a robust convergence algorithm, not a substitute for a chemically "
 "meaningful starting occupation. For difficult open-shell cases, the "
 "electronic state and orbital occupations should still be inspected."
-msgstr ""
+msgstr "TRAH 是一种稳健的收敛算法，不能替代具有化学意义的初始占据数。对于困难的开壳层情况，仍应检查电子态和轨道占据数。"
 
 #: ../../source/contents/essentials/scf.md:441
 msgid "Theory"
@@ -1017,7 +1094,7 @@ msgstr "理论"
 msgid ""
 "TRAH builds a quadratic model of the SCF energy as a function of orbital "
 "rotations $x$:"
-msgstr ""
+msgstr "TRAH 构建以轨道旋转 $x$ 为变量的 SCF 能量二次模型："
 
 #: ../../source/contents/essentials/scf.md:445
 #, python-brace-format
@@ -1028,7 +1105,7 @@ msgstr "E(x) = E_0 + g^T x + \\frac{1}{2}x^T H x, \\qquad \\|x\\| \\le h."
 msgid ""
 "Minimizing this model under the trust-region constraint leads to level-"
 "shifted Newton equations,"
-msgstr ""
+msgstr "在信任域约束下最小化该模型，得到带能级移动的 Newton 方程，"
 
 #: ../../source/contents/essentials/scf.md:451
 msgid "  (H-\\mu I)x = -g."
@@ -1038,7 +1115,7 @@ msgstr "  (H-\\mu I)x = -g."
 msgid ""
 "Instead of solving these equations directly, TRAH solves the scaled "
 "augmented-Hessian eigenvalue problem"
-msgstr ""
+msgstr "TRAH 不直接求解这些方程，而是求解标度后的增广 Hessian 特征值问题"
 
 #: ../../source/contents/essentials/scf.md:457
 #, python-brace-format
@@ -1079,10 +1156,12 @@ msgid ""
 " trust-region constraint. In the near-quadratic region TRAH may switch to a "
 "Newton-like mode,"
 msgstr ""
+"Davidson 算法用于迭代对角化，直到试探步的残差范数低于 `TolFacMicro * ||g||`，但不低于 "
+"`MinTolMicro`。标度因子 $\\alpha$ 被调整以满足信任域约束。在近二次区域，TRAH 可能会切换到类牛顿模式，"
 
 #: ../../source/contents/essentials/scf.md:475
 msgid "  Hx = -g."
-msgstr ""
+msgstr "  Hx = -g。"
 
 #: ../../source/contents/essentials/scf.md:480
 msgid "Performance and Implementation Details"
@@ -1092,60 +1171,61 @@ msgstr "性能与实现细节"
 msgid ""
 "TRAH is MPI-parallel and supports large molecules using AO-based Fock and "
 "sigma-vector operations."
-msgstr ""
+msgstr "TRAH 是 MPI 并行的，并使用基于 AO 的 Fock 和 σ 向量运算支持大分子。"
 
 #: ../../source/contents/essentials/scf.md:483
 msgid ""
 "It supports `RIJ`, `RIJONX`, `RIJK`, and `RIJCOSX` and is compatible with "
 "solvation models such as C-PCM and SMD."
-msgstr ""
+msgstr "它支持 `RIJ`、`RIJONX`、`RIJK` 和 `RIJCOSX`，并与 C-PCM 和 SMD 等溶剂化模型兼容。"
 
 #: ../../source/contents/essentials/scf.md:484
 msgid ""
 "It is implemented for RHF/RKS and UHF/UKS. ROHF/ROKS are not generally "
 "supported by the LeanSCF TRAH implementation."
-msgstr ""
+msgstr "它针对 RHF/RKS 和 UHF/UKS 进行了实现。LeanSCF TRAH 实现通常不支持 ROHF/ROKS。"
 
 #: ../../source/contents/essentials/scf.md:485
 msgid ""
 "Similar to CP-SCF and TD-DFT, gradient and Hessian operations use AO-basis "
 "sigma vectors for efficiency."
-msgstr ""
+msgstr "与 CP-SCF 和 TD-DFT 类似，梯度和 Hessian 运算使用 AO 基 σ 向量以提高效率。"
 
 #: ../../source/contents/essentials/scf.md:487
 msgid ""
 "Grid parameters that can speed up TRAH response-like steps are controlled "
 "through the response-grid variables, for example:"
-msgstr ""
+msgstr "可以加速 TRAH 响应类步骤的网格参数通过响应网格变量进行控制，例如："
 
 #: ../../source/contents/essentials/scf.md:498
 msgid ""
 "These grids are significantly smaller than the SCF COSX and XC grids which "
 "leads to the fortunate situation that the micro-iterations are a fair bit "
 "faster than the macro-iterations for these contributions."
-msgstr ""
+msgstr "这些网格明显小于 SCF COSX 和 XC 网格，这导致了一个有利的情况，即对于这些贡献，微迭代比宏迭代快得多。"
 
 #: ../../source/contents/essentials/scf.md:501
 msgid "Active Orbital Window"
-msgstr ""
+msgstr "活性轨道窗口"
 
 #: ../../source/contents/essentials/scf.md:503
 msgid ""
 "TRAH also allows you to optimize only those orbitals that lie inside an "
 "active MO window by specifying the first internal and last virtual MO:"
-msgstr ""
+msgstr "TRAH 还允许您通过指定第一个内部 MO 和最后一个虚轨道 MO，仅优化位于活性 MO 窗口内的那些轨道："
 
 #: ../../source/contents/essentials/scf.md:510
 msgid ""
 "All other orbitals are then set by orbitals given by the [initial "
 "guess](sec:essentials.initialguess)."
-msgstr ""
+msgstr "所有其他轨道则由 [初始猜测](sec:essentials.initialguess) 给出的轨道设定。"
 
 #: ../../source/contents/essentials/scf.md:512
 msgid ""
 "Note that [unrestricted SCF](sec:modelchemistries.hftype) calculations take "
 "the same window for both alpha and beta MOs."
 msgstr ""
+"请注意，[非限制性 SCF](sec:modelchemistries.hftype) 计算对 alpha 和 beta MO 采用相同的窗口。"
 
 #: ../../source/contents/essentials/scf.md:515
 msgid "Keywords"
@@ -1153,7 +1233,7 @@ msgstr "关键字"
 
 #: ../../source/contents/essentials/scf.md:535
 msgid "AutoTRAH options."
-msgstr ""
+msgstr "AutoTRAH 选项。"
 
 #: ../../source/contents/essentials/scf.md:542
 msgid "`AutoTRAH`"
@@ -1161,7 +1241,7 @@ msgstr "`AutoTRAH`"
 
 #: ../../source/contents/essentials/scf.md:544
 msgid "Enables automatic TRAH fallback."
-msgstr ""
+msgstr "启用自动 TRAH 回退。"
 
 #: ../../source/contents/essentials/scf.md:545
 msgid "`AutoTRAHTol`"
@@ -1173,7 +1253,7 @@ msgstr "`1.125`"
 
 #: ../../source/contents/essentials/scf.md:547
 msgid "Log-slope criterion for insufficient gradient decrease."
-msgstr ""
+msgstr "梯度下降不足的对数斜率准则。"
 
 #: ../../source/contents/essentials/scf.md:548
 msgid "`AutoTRAHIter`"
@@ -1187,7 +1267,7 @@ msgstr "`50`"
 
 #: ../../source/contents/essentials/scf.md:550
 msgid "First iteration at which AutoTRAH monitoring may trigger."
-msgstr ""
+msgstr "AutoTRAH 监控可能触发的第一次迭代。"
 
 #: ../../source/contents/essentials/scf.md:551
 msgid "`AutoTRAHNInter`"
@@ -1199,7 +1279,7 @@ msgstr "`10`"
 
 #: ../../source/contents/essentials/scf.md:553
 msgid "Number of iterations used for the convergence-rate fit."
-msgstr ""
+msgstr "用于收敛速率拟合的迭代次数。"
 
 #: ../../source/contents/essentials/scf.md:554
 #: ../../source/contents/essentials/scf.md:630
@@ -1212,7 +1292,7 @@ msgstr "`10000`"
 
 #: ../../source/contents/essentials/scf.md:556
 msgid "Iteration at which TRAH is force-started."
-msgstr ""
+msgstr "强制启动 TRAH 的迭代步数。"
 
 #: ../../source/contents/essentials/scf.md:557
 msgid "`TRAHStart` / `StartGrad`"
@@ -1224,12 +1304,12 @@ msgstr "`1e-16`"
 
 #: ../../source/contents/essentials/scf.md:559
 msgid "Gradient threshold for AutoTRAH start."
-msgstr ""
+msgstr "自动启动 AutoTRAH 的梯度阈值。"
 
 #: ../../source/contents/essentials/scf.md:565
 #, python-format
 msgid "Main `%scf trah ... end` options."
-msgstr ""
+msgstr "主要的 `%scf trah ... end` 选项。"
 
 #: ../../source/contents/essentials/scf.md:572
 msgid "`MaxRed`"
@@ -1243,7 +1323,7 @@ msgstr "`24`"
 msgid ""
 "Maximum number of Davidson microiterations / maximum reduced-space "
 "dimension."
-msgstr ""
+msgstr "Davidson 微迭代的最大次数 / 缩减空间的最大维度。"
 
 #: ../../source/contents/essentials/scf.md:575
 msgid "`MaxRej` / `MaxReject`"
@@ -1254,11 +1334,11 @@ msgstr "`MaxRej` / `MaxReject`"
 #: ../../source/contents/essentials/scf.md:603
 #: ../../source/contents/essentials/scf.md:615
 msgid "implementation default"
-msgstr ""
+msgstr "实现默认值"
 
 #: ../../source/contents/essentials/scf.md:577
 msgid "Maximum number of rejected macro steps."
-msgstr ""
+msgstr "拒绝宏迭代步数的最大次数。"
 
 #: ../../source/contents/essentials/scf.md:578
 msgid "`NStart`"
@@ -1270,7 +1350,7 @@ msgstr "`2`"
 
 #: ../../source/contents/essentials/scf.md:580
 msgid "Number of Davidson start vectors.  At least two are recommended."
-msgstr ""
+msgstr "Davidson 起始向量的数量。建议至少使用两个。"
 
 #: ../../source/contents/essentials/scf.md:581
 msgid "`TolFacMicro`"
@@ -1280,7 +1360,7 @@ msgstr "`TolFacMicro`"
 msgid ""
 "Microiteration convergence factor; target is approximately `TolFacMicro * "
 "||G||`."
-msgstr ""
+msgstr "微迭代收敛因子；目标约为 `TolFacMicro * ||G||`。"
 
 #: ../../source/contents/essentials/scf.md:584
 msgid "`MinTolMicro`"
@@ -1293,7 +1373,7 @@ msgstr "`1e-2`"
 
 #: ../../source/contents/essentials/scf.md:586
 msgid "Minimum accuracy of the microiterations."
-msgstr ""
+msgstr "微迭代的最低精度。"
 
 #: ../../source/contents/essentials/scf.md:587
 msgid "`QuadRegionStart`"
@@ -1305,7 +1385,7 @@ msgstr "`1e-4`"
 
 #: ../../source/contents/essentials/scf.md:589
 msgid "Start Newton--Raphson behavior when `||G||` is below this value."
-msgstr ""
+msgstr "当 `||G||` 低于此值时开始执行 Newton--Raphson 行为。"
 
 #: ../../source/contents/essentials/scf.md:590
 msgid "`TRadius`"
@@ -1317,7 +1397,7 @@ msgstr "`0.4`"
 
 #: ../../source/contents/essentials/scf.md:592
 msgid "Initial trust radius."
-msgstr ""
+msgstr "初始信任半径。"
 
 #: ../../source/contents/essentials/scf.md:593
 msgid "`HessRoot`"
@@ -1325,7 +1405,7 @@ msgstr "`HessRoot`"
 
 #: ../../source/contents/essentials/scf.md:595
 msgid "Augmented-Hessian root to follow."
-msgstr ""
+msgstr "要追踪的增广 Hessian 根。"
 
 #: ../../source/contents/essentials/scf.md:596
 msgid "`AlphaMin`, `AlphaMax`"
@@ -1337,7 +1417,7 @@ msgstr "`0.1`, `1000.0`"
 
 #: ../../source/contents/essentials/scf.md:598
 msgid "Lower and upper bounds of the gradient-scaling parameter."
-msgstr ""
+msgstr "梯度标度参数的下限和上限。"
 
 #: ../../source/contents/essentials/scf.md:599
 msgid "`QCAlg`"
@@ -1349,7 +1429,7 @@ msgstr "`AH`"
 
 #: ../../source/contents/essentials/scf.md:601
 msgid "Quadratic-convergence algorithm, `AH` or `NR`."
-msgstr ""
+msgstr "二次收敛算法，`AH` 或 `NR`。"
 
 #: ../../source/contents/essentials/scf.md:602
 msgid "`StepLenAlg`"
@@ -1357,7 +1437,7 @@ msgstr "`StepLenAlg`"
 
 #: ../../source/contents/essentials/scf.md:604
 msgid "Trust-step length algorithm, `Bisection` or `Brent`."
-msgstr ""
+msgstr "信任步长算法，`Bisection` 或 `Brent`。"
 
 #: ../../source/contents/essentials/scf.md:605
 msgid "`Randomize`"
@@ -1365,7 +1445,7 @@ msgstr "`Randomize`"
 
 #: ../../source/contents/essentials/scf.md:607
 msgid "Adds white noise to Davidson start vectors."
-msgstr ""
+msgstr "向 Davidson 起始向量添加白噪声。"
 
 #: ../../source/contents/essentials/scf.md:608
 msgid "`PseudoRand`"
@@ -1373,7 +1453,7 @@ msgstr "`PseudoRand`"
 
 #: ../../source/contents/essentials/scf.md:610
 msgid "Uses pseudo-random numbers for reproducibility."
-msgstr ""
+msgstr "使用伪随机数以保证可重复性。"
 
 #: ../../source/contents/essentials/scf.md:611
 msgid "`MaxNoise`"
@@ -1381,7 +1461,7 @@ msgstr "`MaxNoise`"
 
 #: ../../source/contents/essentials/scf.md:613
 msgid "Maximum random-number magnitude."
-msgstr ""
+msgstr "随机数的最大幅值。"
 
 #: ../../source/contents/essentials/scf.md:614
 msgid "`TRAHX`"
@@ -1389,7 +1469,7 @@ msgstr "`TRAHX`"
 
 #: ../../source/contents/essentials/scf.md:616
 msgid "Uses COSX-like machinery in the TRAH microiterations when applicable."
-msgstr ""
+msgstr "在适用时，在 TRAH 微迭代中使用类似 COSX 的机制。"
 
 #: ../../source/contents/essentials/scf.md:617
 msgid "`OrbUpdate`"
@@ -1401,7 +1481,7 @@ msgstr "`Taylor`"
 
 #: ../../source/contents/essentials/scf.md:619
 msgid "Orbital update algorithm, `Taylor` or `Cayley`."
-msgstr ""
+msgstr "轨道更新算法，`Taylor` 或 `Cayley`。"
 
 #: ../../source/contents/essentials/scf.md:620
 msgid "`InactiveMOs`"
@@ -1413,7 +1493,7 @@ msgstr "`Canonical`"
 
 #: ../../source/contents/essentials/scf.md:622
 msgid "Treatment of inactive MOs, `Canonical` or `NotSet`."
-msgstr ""
+msgstr "非活性 MO 的处理方式，`Canonical` 或 `NotSet`。"
 
 #: ../../source/contents/essentials/scf.md:623
 msgid "`Precond`"
@@ -1425,7 +1505,7 @@ msgstr "`Diag`"
 
 #: ../../source/contents/essentials/scf.md:625
 msgid "Preconditioner type, `Diag`, `Full` or `None`."
-msgstr ""
+msgstr "预条件子类型，`Diag`、`Full` 或 `None`。"
 
 #: ../../source/contents/essentials/scf.md:626
 msgid "`PreconMaxRed`"
@@ -1437,7 +1517,7 @@ msgstr "`250`"
 
 #: ../../source/contents/essentials/scf.md:628
 msgid "Maximum dimension of the full Hessian used for preconditioning."
-msgstr ""
+msgstr "用于预条件的完整 Hessian 的最大维度。"
 
 #: ../../source/contents/essentials/scf.md:629
 msgid "`StartIter`"
@@ -1446,7 +1526,7 @@ msgstr "`StartIter`"
 #: ../../source/contents/essentials/scf.md:631
 #, python-format
 msgid "Force-start iteration as accepted inside the `%scf trah` block."
-msgstr ""
+msgstr "在 `%scf trah` 块内接受的强制启动迭代。"
 
 #: ../../source/contents/essentials/scf.md:632
 msgid "`StartGrad`"
@@ -1460,11 +1540,11 @@ msgstr "`AutoTRAHStart`"
 #, python-format
 msgid ""
 "Force-start gradient threshold as accepted inside the `%scf trah` block."
-msgstr ""
+msgstr "在 `%scf trah` 块内接受的强制启动梯度阈值。"
 
 #: ../../source/contents/essentials/scf.md:637
 msgid "A compact example is:"
-msgstr ""
+msgstr "一个简洁的示例如下："
 
 #: ../../source/contents/essentials/scf.md:665
 msgid ""
@@ -1473,27 +1553,29 @@ msgid ""
 "advantageous for large molecules or DFT calculations. For the full "
 "preconditioner, RI and an auxiliary `/C` basis must be available."
 msgstr ""
+"`Precond = Full` 对一部分重要的 MO 对使用精确的 Hessian，从而改善小型 RHF/UHF 体系的收敛性。对于大型分子或 DFT"
+" 计算，它不一定具有优势。对于完整预条件子，必须提供 RI 和辅助 `/C` 基组。"
 
 #: ../../source/contents/essentials/scf.md:669
 msgid "Special Features"
-msgstr ""
+msgstr "特殊功能"
 
 #: ../../source/contents/essentials/scf.md:671
 msgid ""
 "The following features are tied to the LeanSCF infrastructure. They are "
 "listed here because they influence SCF convergence and orbital occupations, "
 "even though they are not themselves general-purpose convergence algorithms."
-msgstr ""
+msgstr "以下功能与 LeanSCF 基础设施相关联。尽管它们本身不是通用的收敛算法，但由于它们会影响 SCF 收敛和轨道占据，因此在此列出。"
 
 #: ../../source/contents/essentials/scf.md:676
 msgid "Finite Temperature SCF Calculations"
-msgstr ""
+msgstr "有限温度 SCF 计算"
 
 #: ../../source/contents/essentials/scf.md:679
 #: ../../source/contents/essentials/scf.md:739
 #: ../../source/contents/essentials/scf.md:781
 msgid "This feature only works with LeanSCF."
-msgstr ""
+msgstr "此功能仅适用于 LeanSCF。"
 
 #: ../../source/contents/essentials/scf.md:682
 msgid ""
@@ -1504,10 +1586,11 @@ msgid ""
 "orbitals. The chemical potential is determined by the condition that the "
 "total number of electrons remains correct."
 msgstr ""
+"有限电子温度可用于对体系轨道应用类似费米的占据数展宽。这可能有助于在极小能隙或近金属体系中实现收敛。通过展宽，电子根据费米统计分布在可用轨道中。化学势由总电子数保持不变的条件确定。"
 
 #: ../../source/contents/essentials/scf.md:684
 msgid "The occupations are"
-msgstr ""
+msgstr "占据数为"
 
 #: ../../source/contents/essentials/scf.md:686
 #, python-brace-format
@@ -1518,11 +1601,11 @@ msgstr "  n_p = \\frac{1}{1+\\exp[(\\epsilon_p-\\mu)/(k_B T)]},"
 msgid ""
 "where $\\mu$ is the chemical potential. Gradients can be computed in the "
 "presence of occupation-number smearing."
-msgstr ""
+msgstr "其中 $\\mu$ 是化学势。可以在存在占据数展宽的情况下计算梯度。"
 
 #: ../../source/contents/essentials/scf.md:705
 msgid "Finite-temperature SCF options."
-msgstr ""
+msgstr "有限温度 SCF 选项。"
 
 #: ../../source/contents/essentials/scf.md:712
 msgid "`SmearTemp`"
@@ -1530,7 +1613,7 @@ msgstr "`SmearTemp`"
 
 #: ../../source/contents/essentials/scf.md:714
 msgid "Electronic smearing temperature in Kelvin.  Zero disables smearing."
-msgstr ""
+msgstr "电子展宽温度（单位：开尔文）。零值表示禁用展宽。"
 
 #: ../../source/contents/essentials/scf.md:715
 msgid "`SmearTempMin`"
@@ -1538,7 +1621,7 @@ msgstr "`SmearTempMin`"
 
 #: ../../source/contents/essentials/scf.md:717
 msgid "Minimum smearing temperature used when annealing is active."
-msgstr ""
+msgstr "退火激活时使用的最低展宽温度。"
 
 #: ../../source/contents/essentials/scf.md:718
 msgid "`DoAnnealing`"
@@ -1546,7 +1629,7 @@ msgstr "`DoAnnealing`"
 
 #: ../../source/contents/essentials/scf.md:720
 msgid "Enables cooling of the electronic temperature during the SCF."
-msgstr ""
+msgstr "启用 SCF 过程中的电子温度冷却。"
 
 #: ../../source/contents/essentials/scf.md:721
 msgid "`AnnealThresh`"
@@ -1554,7 +1637,7 @@ msgstr "`AnnealThresh`"
 
 #: ../../source/contents/essentials/scf.md:723
 msgid "Energy threshold for beginning the cooling process."
-msgstr ""
+msgstr "开始冷却过程的能量阈值。"
 
 #: ../../source/contents/essentials/scf.md:724
 msgid "`ReduceEThresh`"
@@ -1562,13 +1645,13 @@ msgstr "`ReduceEThresh`"
 
 #: ../../source/contents/essentials/scf.md:726
 msgid "Reduces the cooling threshold during the SCF."
-msgstr ""
+msgstr "在 SCF 过程中降低冷却阈值。"
 
 #: ../../source/contents/essentials/scf.md:730
 msgid ""
 "Finite-temperature SCF, fractional occupation numbers and FOD analysis "
 "cannot be used together with SOSCF methods."
-msgstr ""
+msgstr "有限温度 SCF、分数占据数和 FOD 分析不能与 SOSCF 方法同时使用。"
 
 #: ../../source/contents/essentials/scf.md:736
 msgid "Fractional Occupation Numbers"
@@ -1585,14 +1668,16 @@ msgid ""
 "and averages the occupation numbers among them. Currently the criterion for "
 "degenerate orbitals is $10^{-3}$ Eh."
 msgstr ""
+"目前仅提供了分数占据数的一个基础实现。它旨在处理 UHF/UKS 计算中的轨道简并态。它主要是为了避免在轨道简并的分子和原子的 DFT "
+"计算中出现对称性破缺。程序会检查初始猜测轨道的轨道能量，找出简并组并在组内对占据数取平均。目前简并轨道的判据是 $10^{-3}$ Eh。"
 
 #: ../../source/contents/essentials/scf.md:744
 msgid "The fractional occupation option is invoked by:"
-msgstr ""
+msgstr "分数占据选项通过以下方式调用："
 
 #: ../../source/contents/essentials/scf.md:757
 msgid "Fractional-occupation options."
-msgstr ""
+msgstr "分数占据选项。"
 
 #: ../../source/contents/essentials/scf.md:764
 #: ../../source/contents/essentials/scf.md:2098
@@ -1602,7 +1687,7 @@ msgstr "`FracOcc`"
 #: ../../source/contents/essentials/scf.md:766
 msgid ""
 "Enables automatic fractional occupations for degenerate UHF/UKS orbitals."
-msgstr ""
+msgstr "为简并的 UHF/UKS 轨道启用自动分数占据。"
 
 #: ../../source/contents/essentials/scf.md:769
 msgid ""
@@ -1612,6 +1697,7 @@ msgid ""
 " The fractionally occupied orbitals should be checked to ensure they are "
 "actually the intended ones."
 msgstr ""
+"分数占据数的能力远超程序目前实现的范围，未来的版本可能会更多地利用它们。程序在每次使用分数占据数时都会打印警告。应检查分数占据的轨道，以确保它们确实是预期的轨道。"
 
 #: ../../source/contents/essentials/scf.md:772
 msgid ""
@@ -1619,10 +1705,11 @@ msgid ""
 " energies for the initial guess orbitals. The program will then average over"
 " all orbitals, which is usually meaningless."
 msgstr ""
+"使用 `GuessMode = CMatrix` 会引起问题，因为初始猜测轨道没有轨道能量。程序随后会对所有轨道取平均，这通常是没有意义的。"
 
 #: ../../source/contents/essentials/scf.md:778
 msgid "Local SCF Method"
-msgstr ""
+msgstr "局部 SCF 方法"
 
 #: ../../source/contents/essentials/scf.md:784
 #, python-brace-format
@@ -1633,6 +1720,9 @@ msgid ""
 "fulfill the orthogonality requirements. The LSCF method may be applied to "
 "unrestricted Hartree--Fock or DFT calculations."
 msgstr ""
+"由 X. Assfeld 和 J.-L. Rivail {cite}`LSCF` 开发的局部 SCF (LSCF) "
+"方法允许在保持选定轨道冻结（即不变）的同时优化单行列式波函数，同时所有轨道仍满足正交性要求。LSCF 方法可应用于非限制性 Hartree--Fock "
+"或 DFT 计算。"
 
 #: ../../source/contents/essentials/scf.md:786
 #, python-format
@@ -1644,6 +1734,8 @@ msgid ""
 "Intervals are used to define the selection, and one may use up to five "
 "intervals."
 msgstr ""
+"LSCF 方法的使用包括根据计算的初猜轨道选择在 SCF 过程中冻结的轨道集。该选择通过 `%scf` 块中的 `LSCFalpha` 和/或 "
+"`LSCFbeta` 关键字分别针对 alpha 和 beta 轨道完成。区间用于定义选择，最多可以使用五个区间。"
 
 #: ../../source/contents/essentials/scf.md:788
 msgid ""
@@ -1651,10 +1743,12 @@ msgid ""
 " orbital 4, and orbitals 10--12. Similarly, `LSCFbeta 0,3,5,5` freezes beta "
 "orbitals 0--3 and orbital 5."
 msgstr ""
+"在下面的示例中，`LSCFalpha 0,1,4,4,10,12` 冻结了 alpha 轨道 0--1、轨道 4 以及轨道 10--"
+"12。类似地，`LSCFbeta 0,3,5,5` 冻结了 beta 轨道 0--3 和轨道 5。"
 
 #: ../../source/contents/essentials/scf.md:802
 msgid "Local-SCF options."
-msgstr ""
+msgstr "局部 SCF 选项。"
 
 #: ../../source/contents/essentials/scf.md:809
 msgid "`LSCFalpha`"
@@ -1663,11 +1757,11 @@ msgstr "`LSCFalpha`"
 #: ../../source/contents/essentials/scf.md:810
 #: ../../source/contents/essentials/scf.md:813
 msgid "`0` followed by `-1`"
-msgstr ""
+msgstr "`0` 后跟 `-1`"
 
 #: ../../source/contents/essentials/scf.md:811
 msgid "Alpha-orbital intervals to freeze."
-msgstr ""
+msgstr "要冻结的 alpha 轨道区间。"
 
 #: ../../source/contents/essentials/scf.md:812
 msgid "`LSCFbeta`"
@@ -1675,7 +1769,7 @@ msgstr "`LSCFbeta`"
 
 #: ../../source/contents/essentials/scf.md:814
 msgid "Beta-orbital intervals to freeze."
-msgstr ""
+msgstr "要冻结的 beta 轨道区间。"
 
 #: ../../source/contents/essentials/scf.md:817
 msgid ""
@@ -1687,10 +1781,12 @@ msgid ""
 "1000 Eh. Thus occupied frozen orbitals are sorted at the beginning of the "
 "orbital distribution and virtual frozen orbitals at the end."
 msgstr ""
+"冻结轨道的能量没有意义，因为它们不是 Fock 算符的本征函数。在 LSCF 过程中，占据的冻结轨道的能量被人为定义为初始猜测轨道中最低占据轨道能量减去"
+" 1000 Eh。对于虚拟冻结轨道，能量定义为最高虚拟轨道能量加上 1000 Eh。因此，占据的冻结轨道在轨道分布的开头排序，而虚拟冻结轨道在末尾排序。"
 
 #: ../../source/contents/essentials/scf.md:820
 msgid "Delta-SCF and MOM-Related Calculations"
-msgstr ""
+msgstr "Delta-SCF 和 MOM 相关计算"
 
 #: ../../source/contents/essentials/scf.md:822
 msgid ""
@@ -1702,6 +1798,10 @@ msgid ""
 "minimum allowed gap. It also selects an SOSCF Hessian update suitable for "
 "the constrained/excited-state optimization."
 msgstr ""
+"Delta-SCF 是一种占据控制的 SCF 过程，而不是通用的收敛加速器。在此提及是因为它改变了推荐的收敛策略。简单的关键字 `! DeltaSCF`"
+" 激活 Delta-SCF 机制，禁用自动 "
+"TRAH，默认移除能级移动，并通过设置非常宽松的最小允许能隙来允许负能隙或极小能隙。它还选择了一种适用于约束/激发态优化的 SOSCF Hessian "
+"更新。"
 
 #: ../../source/contents/essentials/scf.md:824
 #, python-brace-format, python-format
@@ -1713,17 +1813,21 @@ msgid ""
 "the excited-state/Delta-SCF material elsewhere in "
 "{numref}`sec:spectroscopyproperties.deltascf`."
 msgstr ""
+"相关的 `%scf` 变量包括 "
+"`DeltaSCF`、`DoMOM`、`PMOM`、`AverageOcc`、`KeepInitialRef`、`SetAlpha`、`SetBeta`、`RemoveAlpha`、`RemoveBeta`、`IonizeAlpha`、`IonizeBeta`"
+" 以及相应的占据约束。详细的 Delta-SCF 输入约定记录在 "
+"{numref}`sec:spectroscopyproperties.deltascf` 的激发态/Delta-SCF 材料中。"
 
 #: ../../source/contents/essentials/scf.md:826
 msgid ""
 "Here the main practical point is that Delta-SCF changes the state-following "
 "problem: convergence of the SCF equations and preservation of the intended "
 "occupation pattern must both be checked."
-msgstr ""
+msgstr "此处主要的实际意义在于 Delta-SCF 改变了态追踪问题：必须同时检查 SCF 方程的收敛性和预期占据模式的保持情况。"
 
 #: ../../source/contents/essentials/scf.md:831
 msgid "SmartSCF"
-msgstr ""
+msgstr "SmartSCF"
 
 #: ../../source/contents/essentials/scf.md:833
 msgid ""
@@ -1734,6 +1838,9 @@ msgid ""
 "various layers can therefore be combined without mixing their histories with"
 " the corresponding LeanSCF machinery."
 msgstr ""
+"SmartSCF 是一个自适应 SCF 驱动程序，包含多层求解器，每一层都受到监控并拥有各自的故障排除机制。SmartSCF 使用与 LeanSCF "
+"相同的能量、密度和 Fock 矩阵机制，但它拥有独立的 AO-DIIS、MO-DIIS/KDIIS、BFGS/BDIIS 和 AH/NR "
+"优化器。因此，它的各个层可以在不与其对应的 LeanSCF 机制混合历史记录的情况下进行组合。"
 
 #: ../../source/contents/essentials/scf.md:835
 msgid ""
@@ -1746,10 +1853,14 @@ msgid ""
 "SmartSCF opening steps, but they do not select a LeanSCF converger inside "
 "SmartSCF."
 msgstr ""
+"SmartSCF 求解器选择策略完全取自下文描述的 `Smart*` 字段。特别是，SmartSCF **不会**继承 LeanSCF 的求解器选择标志"
+" `CNVDIIS`、`CNVSOSCF`、`CNVTRAH`、`CNVNRSCF`、`AutoTRAH`、`SOSCFStart` 或 "
+"`NRSCFStart`。普通的阻尼和能级移动控制有所不同：`CNVDamp`、`DampFac`、`CNVShift` 和 `LevelShift` "
+"可能仍会为 SmartSCF 的开启步骤提供数值稳定参数，但它们不会在 SmartSCF 内部选择 LeanSCF 收敛器。"
 
 #: ../../source/contents/essentials/scf.md:838
 msgid "Simple Input Presets"
-msgstr ""
+msgstr "简单输入预设"
 
 #: ../../source/contents/essentials/scf.md:840
 #, python-format
@@ -1760,22 +1871,24 @@ msgid ""
 "combinations it is clearer to select one simple preset and then override "
 "individual controls in `%scf`."
 msgstr ""
+"这些简单关键字是预设项：每一个在处理 `%scf` 块之前都会写入一组完整或部分的 `Smart*` 字段。因此，它们并不等同于仅设置 "
+"`CNVSmartSCF=true`。对于自定义组合，更清晰的做法是选择一个简单预设，然后在 `%scf` 中覆盖个别控制项。"
 
 #: ../../source/contents/essentials/scf.md:845
 msgid "SmartSCF simple-input presets."
-msgstr ""
+msgstr "SmartSCF 简单输入预设。"
 
 #: ../../source/contents/essentials/scf.md:849
 msgid "Simple keyword"
-msgstr ""
+msgstr "简单关键字"
 
 #: ../../source/contents/essentials/scf.md:850
 msgid "Effective SmartSCF route"
-msgstr ""
+msgstr "有效的 SmartSCF 路径"
 
 #: ../../source/contents/essentials/scf.md:851
 msgid "Important preset values"
-msgstr ""
+msgstr "重要的预设值"
 
 #: ../../source/contents/essentials/scf.md:852
 msgid "`SmartSCF`, `SmartSCF(DIIS)`, `SmartSCF(AODIIS)`"
@@ -1783,13 +1896,13 @@ msgstr "`SmartSCF`, `SmartSCF(DIIS)`, `SmartSCF(AODIIS)`"
 
 #: ../../source/contents/essentials/scf.md:853
 msgid "Full-diagonalization opening followed by adaptive AO-DIIS."
-msgstr ""
+msgstr "全对角化开启，随后进行自适应 AO-DIIS。"
 
 #: ../../source/contents/essentials/scf.md:854
 msgid ""
 "Enables `SmartDIIS` and `SmartAODIIS`; disables MO-DIIS, BFGS, BDIIS and "
 "AH/NR."
-msgstr ""
+msgstr "启用 `SmartDIIS` 和 `SmartAODIIS`；禁用 MO-DIIS、BFGS、BDIIS 和 AH/NR。"
 
 #: ../../source/contents/essentials/scf.md:856
 msgid "`SmartSCF(MODIIS)`, `SmartSCF(KDIIS)`, `SmartSCF(MO-DIIS)`"
@@ -1797,7 +1910,7 @@ msgstr "`SmartSCF(MODIIS)`, `SmartSCF(KDIIS)`, `SmartSCF(MO-DIIS)`"
 
 #: ../../source/contents/essentials/scf.md:857
 msgid "Mixed AO-DIIS and MO-DIIS/KDIIS."
-msgstr ""
+msgstr "混合 AO-DIIS 和 MO-DIIS/KDIIS。"
 
 #: ../../source/contents/essentials/scf.md:858
 msgid ""
@@ -1805,6 +1918,8 @@ msgid ""
 "BFGS, BDIIS and AH/NR. AO-DIIS remains available as the opening solver and "
 "fallback."
 msgstr ""
+"同时启用 AO-DIIS 和 MO-DIIS；MO-DIIS 从 AO-DIIS 接管。禁用 BFGS、BDIIS 和 AH/NR。AO-DIIS "
+"仍作为开启求解器和后备方案可用。"
 
 #: ../../source/contents/essentials/scf.md:860
 #: ../../source/contents/essentials/scf.md:2065
@@ -1814,11 +1929,11 @@ msgstr "`SmartSCF(BFGS)`"
 #: ../../source/contents/essentials/scf.md:861
 #: ../../source/contents/essentials/scf.md:865
 msgid "AO-DIIS followed by BFGS with BDIIS acceleration."
-msgstr ""
+msgstr "AO-DIIS 随后进行带有 BDIIS 加速的 BFGS。"
 
 #: ../../source/contents/essentials/scf.md:862
 msgid "Disables MO-DIIS and AH/NR; sets `SmartBFGSStart=1e-4`."
-msgstr ""
+msgstr "禁用 MO-DIIS 和 AH/NR；设置 `SmartBFGSStart=1e-4`。"
 
 #: ../../source/contents/essentials/scf.md:863
 msgid ""
@@ -1830,7 +1945,7 @@ msgstr ""
 
 #: ../../source/contents/essentials/scf.md:866
 msgid "Equivalent to `SmartSCF(BFGS)` in the current implementation."
-msgstr ""
+msgstr "在当前实现中等同于 `SmartSCF(BFGS)`。"
 
 #: ../../source/contents/essentials/scf.md:867
 msgid ""
@@ -1844,11 +1959,11 @@ msgstr ""
 msgid ""
 "Initial opening step, then explicit MO-DIIS/KDIIS, followed by BFGS with "
 "BDIIS acceleration."
-msgstr ""
+msgstr "初始开启步骤，然后是显式的 MO-DIIS/KDIIS，随后是带有 BDIIS 加速的 BFGS。"
 
 #: ../../source/contents/essentials/scf.md:872
 msgid "Disables AO-DIIS and AH/NR; sets `SmartBFGSStart=1e-4`."
-msgstr ""
+msgstr "禁用 AO-DIIS 和 AH/NR；设置 `SmartBFGSStart=1e-4`。"
 
 #: ../../source/contents/essentials/scf.md:873
 #: ../../source/contents/essentials/scf.md:2071
@@ -1857,11 +1972,11 @@ msgstr "`SmartSCF(AUTO)`"
 
 #: ../../source/contents/essentials/scf.md:874
 msgid "AO-DIIS, MO-DIIS/KDIIS and BFGS/BDIIS, with automatic AH fallback."
-msgstr ""
+msgstr "AO-DIIS、MO-DIIS/KDIIS 和 BFGS/BDIIS，带有自动 AH 后备。"
 
 #: ../../source/contents/essentials/scf.md:875
 msgid "Sets `SmartSecondOrderMode=1`; this mode is experimental."
-msgstr ""
+msgstr "设置 `SmartSecondOrderMode=1`；此模式为实验性。"
 
 #: ../../source/contents/essentials/scf.md:876
 #: ../../source/contents/essentials/scf.md:2073
@@ -1870,13 +1985,15 @@ msgstr "`SmartSCF(AH)`"
 
 #: ../../source/contents/essentials/scf.md:877
 msgid "AO-DIIS followed by an explicit augmented-Hessian finalizer."
-msgstr ""
+msgstr "AO-DIIS 随后进行显式的增强 Hessian 终结器。"
 
 #: ../../source/contents/essentials/scf.md:878
 msgid ""
 "Disables MO-DIIS, BFGS and BDIIS; sets `SmartSecondOrderMode=2` and "
 "`SmartSOStart=3.33e-4`."
 msgstr ""
+"禁用 MO-DIIS、BFGS 和 BDIIS；设置 `SmartSecondOrderMode=2` 和 "
+"`SmartSOStart=3.33e-4`。"
 
 #: ../../source/contents/essentials/scf.md:880
 #: ../../source/contents/essentials/scf.md:2075
@@ -1886,13 +2003,13 @@ msgstr "`SmartSCF(NR)`"
 #: ../../source/contents/essentials/scf.md:881
 msgid ""
 "AO-DIIS and MO-DIIS/KDIIS followed by an explicit Newton--Raphson finalizer."
-msgstr ""
+msgstr "AO-DIIS 和 MO-DIIS/KDIIS 随后进行显式的 Newton--Raphson 终结器。"
 
 #: ../../source/contents/essentials/scf.md:883
 msgid ""
 "Disables BFGS and BDIIS; sets `SmartSecondOrderMode=3` and "
 "`SmartSOStart=3.33e-4`."
-msgstr ""
+msgstr "禁用 BFGS 和 BDIIS；设置 `SmartSecondOrderMode=3` 和 `SmartSOStart=3.33e-4`。"
 
 #: ../../source/contents/essentials/scf.md:885
 #: ../../source/contents/essentials/scf.md:2077
@@ -1901,7 +2018,7 @@ msgstr "`LeanSCFStart`"
 
 #: ../../source/contents/essentials/scf.md:886
 msgid "Start in LeanSCF and hand the current orbitals to SmartSCF."
-msgstr ""
+msgstr "在 LeanSCF 中启动并将当前轨道移交给 SmartSCF。"
 
 #: ../../source/contents/essentials/scf.md:887
 msgid ""
@@ -1910,6 +2027,8 @@ msgid ""
 "fields; with otherwise untouched block defaults, BFGS/BDIIS remain enabled "
 "and the second-order mode is off."
 msgstr ""
+"设置 `SmartHandover=true`、`SmartHandoverThresh=3.33e-2` 并启用 AO-DIIS 和 MO-"
+"DIIS。它不会重置当前的 BFGS、BDIIS 或二阶字段；在其他块默认值未触动的情况下，BFGS/BDIIS 保持启用，二阶模式处于关闭状态。"
 
 #: ../../source/contents/essentials/scf.md:891
 #: ../../source/contents/essentials/scf.md:2079
@@ -1919,7 +2038,7 @@ msgstr "`Lean2AH`"
 #: ../../source/contents/essentials/scf.md:892
 msgid ""
 "Start in LeanSCF and hand over directly to the pure SmartSCF AH finalizer."
-msgstr ""
+msgstr "在 LeanSCF 中启动并直接移交给纯 SmartSCF AH 终结器。"
 
 #: ../../source/contents/essentials/scf.md:894
 msgid ""
@@ -1927,6 +2046,8 @@ msgid ""
 "`SmartSecondOrderMode=2`; disables all SmartSCF DIIS, MO-DIIS, BFGS and "
 "BDIIS stages."
 msgstr ""
+"使用 `SmartHandoverThresh=1e-4`、`SmartSOStart=5e-4` 和 "
+"`SmartSecondOrderMode=2`；禁用所有 SmartSCF DIIS、MO-DIIS、BFGS 和 BDIIS 阶段。"
 
 #: ../../source/contents/essentials/scf.md:897
 #: ../../source/contents/essentials/scf.md:2081
@@ -1936,15 +2057,15 @@ msgstr "`NoSmartSCF`"
 #: ../../source/contents/essentials/scf.md:898
 #: ../../source/contents/essentials/scf.md:2082
 msgid "Disable SmartSCF."
-msgstr ""
+msgstr "禁用 SmartSCF。"
 
 #: ../../source/contents/essentials/scf.md:899
 msgid "Return solver selection to the ordinary LeanSCF machinery."
-msgstr ""
+msgstr "将求解器选择返回给普通的 LeanSCF 机制。"
 
 #: ../../source/contents/essentials/scf.md:903
 msgid "The raw block"
-msgstr ""
+msgstr "原始块"
 
 #: ../../source/contents/essentials/scf.md:911
 #, python-format
@@ -1954,18 +2075,20 @@ msgid ""
 " AO-DIIS, MO-DIIS, BFGS and BDIIS, with no AH/NR mode. Use the stage-"
 "selection flags explicitly when constructing a solver in `%scf`."
 msgstr ""
+"不应用 `! SmartSCF` 预设。所有未指定的 SmartSCF 字段保留其用户可见的默认值。因此，上述原始块启用了 AO-DIIS、MO-"
+"DIIS、BFGS 和 BDIIS，且没有 AH/NR 模式。在 `%scf` 中构建求解器时，请显式使用阶段选择标志。"
 
 #: ../../source/contents/essentials/scf.md:915
 msgid "SmartSCF Stage Selection"
-msgstr ""
+msgstr "SmartSCF 阶段选择"
 
 #: ../../source/contents/essentials/scf.md:920
 msgid "Canonical SmartSCF stage-selection options."
-msgstr ""
+msgstr "规范的 SmartSCF 阶段选择选项。"
 
 #: ../../source/contents/essentials/scf.md:925
 msgid "User-facing default"
-msgstr ""
+msgstr "用户可见的默认值"
 
 #: ../../source/contents/essentials/scf.md:927
 msgid "`CNVSmartSCF`"
@@ -1973,7 +2096,7 @@ msgstr "`CNVSmartSCF`"
 
 #: ../../source/contents/essentials/scf.md:929
 msgid "Enables the SmartSCF driver."
-msgstr ""
+msgstr "启用 SmartSCF 驱动程序。"
 
 #: ../../source/contents/essentials/scf.md:930
 msgid "`SmartDIIS`"
@@ -1985,6 +2108,8 @@ msgid ""
 "false, both `SmartAODIIS` and `SmartMODIIS` are disabled irrespective of "
 "their individual values."
 msgstr ""
+"SmartSCF 一阶 DIIS 系列的全局许可标志。如果为 false，则无论其各自的值如何，`SmartAODIIS` 和 "
+"`SmartMODIIS` 均被禁用。"
 
 #: ../../source/contents/essentials/scf.md:935
 #: ../../source/contents/essentials/scf.md:966
@@ -1993,7 +2118,7 @@ msgstr "`SmartAODIIS`"
 
 #: ../../source/contents/essentials/scf.md:937
 msgid "Enables AO-Fock/commutator DIIS when `SmartDIIS=true`."
-msgstr ""
+msgstr "当 `SmartDIIS=true` 时启用 AO-Fock/对易子 DIIS。"
 
 #: ../../source/contents/essentials/scf.md:938
 #: ../../source/contents/essentials/scf.md:968
@@ -2002,7 +2127,7 @@ msgstr "`SmartMODIIS`"
 
 #: ../../source/contents/essentials/scf.md:940
 msgid "Enables orbital-rotation MO-DIIS/KDIIS when `SmartDIIS=true`."
-msgstr ""
+msgstr "当 `SmartDIIS=true` 时启用轨道旋转 MO-DIIS/KDIIS。"
 
 #: ../../source/contents/essentials/scf.md:941
 msgid "`SmartBFGS`"
@@ -2012,7 +2137,7 @@ msgstr "`SmartBFGS`"
 msgid ""
 "Enables the SmartSCF BFGS/SOSCF layer.  Explicit AH or NR mode disables BFGS"
 " during the option transfer even if this flag is true."
-msgstr ""
+msgstr "启用 SmartSCF BFGS/SOSCF 层。即使此标志为 true，显式的 AH 或 NR 模式也会在选项传递期间禁用 BFGS。"
 
 #: ../../source/contents/essentials/scf.md:945
 #: ../../source/contents/essentials/scf.md:970
@@ -2023,7 +2148,7 @@ msgstr "`SmartBDIIS`"
 msgid ""
 "Enables DIIS acceleration of BFGS/SOSCF steps.  It is effective only when "
 "BFGS itself is active."
-msgstr ""
+msgstr "启用 BFGS/SOSCF 步骤的 DIIS 加速。它仅在 BFGS 本身处于活动状态时有效。"
 
 #: ../../source/contents/essentials/scf.md:949
 msgid "`SmartSecondOrderMode` / `SmartSOMode`"
@@ -2038,28 +2163,28 @@ msgstr "`0`"
 msgid ""
 "Selects no second-order solver (`0`), automatic AH (`1`), explicit AH (`2`) "
 "or explicit NR (`3`)."
-msgstr ""
+msgstr "选择无二阶求解器 (`0`)、自动 AH (`1`)、显式 AH (`2`) 或显式 NR (`3`)。"
 
 #: ../../source/contents/essentials/scf.md:955
 msgid ""
 "The canonical names above are recommended in new input files. The accepted "
 "compatibility aliases are:"
-msgstr ""
+msgstr "建议在新的输入文件中使用上述规范名称。接受的兼容性别名为："
 
 #: ../../source/contents/essentials/scf.md:960
 msgid "SmartSCF solver-selection aliases."
-msgstr ""
+msgstr "SmartSCF 求解器选择别名。"
 
 #: ../../source/contents/essentials/scf.md:964
 #: ../../source/contents/essentials/scf.md:1086
 #: ../../source/contents/essentials/scf.md:1295
 #: ../../source/contents/essentials/scf.md:1354
 msgid "Canonical option"
-msgstr ""
+msgstr "规范选项"
 
 #: ../../source/contents/essentials/scf.md:965
 msgid "Accepted aliases"
-msgstr ""
+msgstr "接受的别名"
 
 #: ../../source/contents/essentials/scf.md:967
 msgid "`SmartAODIISSCF`"
@@ -2084,15 +2209,15 @@ msgstr "`SmartSOMode`"
 
 #: ../../source/contents/essentials/scf.md:977
 msgid "SmartSCF Opening Game and AO-DIIS"
-msgstr ""
+msgstr "SmartSCF 开启阶段和 AO-DIIS"
 
 #: ../../source/contents/essentials/scf.md:979
 msgid "SmartSCF AO-DIIS uses the AO commutator residual"
-msgstr ""
+msgstr "SmartSCF AO-DIIS 使用 AO 对易子残差"
 
 #: ../../source/contents/essentials/scf.md:981
 msgid "  R=FPS-SPF,"
-msgstr ""
+msgstr "  R=FPS-SPF,"
 
 #: ../../source/contents/essentials/scf.md:985
 msgid ""
@@ -2101,6 +2226,8 @@ msgid ""
 "diagonalization steps (`FDMP` and `FDII`). The orbital mixing in these steps"
 " is protected by the first-order coefficient condition"
 msgstr ""
+"但将普通的 Pulay 外推法置于显式的开启和监控策略中。粗略的开启阶段可以使用阻尼或无阻尼的全对角化步骤 (`FDMP` 和 "
+"`FDII`)。这些步骤中的轨道混合受到一阶系数条件的保护"
 
 #: ../../source/contents/essentials/scf.md:987
 msgid ""
@@ -2117,10 +2244,12 @@ msgid ""
 "level shift $\\Delta$ when necessary so that excessive occupied--virtual "
 "mixing and orbital flipping are avoided."
 msgstr ""
+"其中 `SmartMax1stOrderCoeff` 提供 $c_{\\max}$。SmartSCF 在必要时调整能级移动 "
+"$\\Delta$，以避免过度的占据-虚轨道混合和轨道翻转。"
 
 #: ../../source/contents/essentials/scf.md:997
 msgid "SmartSCF AO-DIIS, monitoring and opening controls."
-msgstr ""
+msgstr "SmartSCF AO-DIIS、监控和开启控制。"
 
 #: ../../source/contents/essentials/scf.md:1004
 msgid "`SmartDIISMaxEq` / `SmartDIISMaxDim`"
@@ -2134,7 +2263,7 @@ msgstr "`15`"
 msgid ""
 "Maximum number of AO-DIIS equations used in one extrapolation. The internal "
 "stored history is allocated as twice this value."
-msgstr ""
+msgstr "单次外推中使用的 AO-DIIS 方程的最大数量。内部存储的历史记录分配为该值的两倍。"
 
 #: ../../source/contents/essentials/scf.md:1008
 msgid "`SmartDIISBFac`"
@@ -2145,7 +2274,7 @@ msgid ""
 "Bias factor in favor of the lowest-energy Pulay vector.  This is an alias "
 "for the common low-level `DIISBfac` field; it is not stored separately for "
 "SmartSCF."
-msgstr ""
+msgstr "偏向最低能量 Pulay 向量的偏差因子。这是通用低级 `DIISBfac` 字段的别名；它不会为 SmartSCF 单独存储。"
 
 #: ../../source/contents/essentials/scf.md:1013
 msgid "`SmartDIISMaxC`"
@@ -2156,7 +2285,7 @@ msgid ""
 "Maximum allowed Pulay coefficient magnitude.  This is an alias for the "
 "common low-level `DIISMaxC` field and is also used as the MO-DIIS maximum "
 "coefficient."
-msgstr ""
+msgstr "允许的最大 Pulay 系数幅值。这是通用低级 `DIISMaxC` 字段的别名，也用作 MO-DIIS 最大系数。"
 
 #: ../../source/contents/essentials/scf.md:1018
 msgid "`SmartMax1stOrderCoeff`"
@@ -2166,7 +2295,7 @@ msgstr "`SmartMax1stOrderCoeff`"
 msgid ""
 "Maximum first-order occupied--virtual coefficient used by the automatic "
 "level-shift safeguards in opening and MO-DIIS steps."
-msgstr ""
+msgstr "自动能级移动保护机制在开启和 MO-DIIS 步骤中使用的最大一阶占据-虚轨道系数。"
 
 #: ../../source/contents/essentials/scf.md:1022
 msgid "`SmartMonitor`"
@@ -2176,7 +2305,7 @@ msgstr "`SmartMonitor`"
 msgid ""
 "Enables SmartSCF convergence monitoring, policy changes and status "
 "diagnostics."
-msgstr ""
+msgstr "启用 SmartSCF 收敛监控、策略更改和状态诊断。"
 
 #: ../../source/contents/essentials/scf.md:1026
 msgid "`SmartResetFreq` / `SmartDirectResetFreq`"
@@ -2192,6 +2321,7 @@ msgid ""
 "of `1` disables incremental updating and requests a full build every cycle."
 "  Values below `1` are reset to `1`."
 msgstr ""
+"增量/直接序列中完整 Fock 重建的频率。值为 `1` 将禁用增量更新，并请求每个循环进行一次完整构建。小于 `1` 的值将被重置为 `1`。"
 
 #: ../../source/contents/essentials/scf.md:1031
 msgid "`SmartConvCheckMode`"
@@ -2207,24 +2337,24 @@ msgstr "`Gradient`"
 msgid ""
 "Selects the SmartSCF convergence criteria.  The thresholds are the ordinary "
 "`%scf` values `TolE`, `TolErr` and `TolG`."
-msgstr ""
+msgstr "选择 SmartSCF 收敛判据。阈值为普通的 `%scf` 值 `TolE`、`TolErr` 和 `TolG`。"
 
 #: ../../source/contents/essentials/scf.md:1037
 msgid "The SmartSCF convergence modes have the following meanings:"
-msgstr ""
+msgstr "SmartSCF 收敛模式具有以下含义："
 
 #: ../../source/contents/essentials/scf.md:1042
 msgid "SmartSCF convergence-check modes."
-msgstr ""
+msgstr "SmartSCF 收敛检查模式。"
 
 #: ../../source/contents/essentials/scf.md:1046
 #: ../../source/contents/essentials/scf.md:1259
 msgid "Mode"
-msgstr ""
+msgstr "模式"
 
 #: ../../source/contents/essentials/scf.md:1047
 msgid "Required criteria"
-msgstr ""
+msgstr "所需准则"
 
 #: ../../source/contents/essentials/scf.md:1048
 msgid "`All`"
@@ -2232,7 +2362,7 @@ msgstr "`All`"
 
 #: ../../source/contents/essentials/scf.md:1049
 msgid "Energy change, AO-DIIS error and orbital gradient."
-msgstr ""
+msgstr "能量变化、AO-DIIS 误差和轨道梯度。"
 
 #: ../../source/contents/essentials/scf.md:1050
 msgid "`Energy`"
@@ -2240,11 +2370,11 @@ msgstr "`Energy`"
 
 #: ../../source/contents/essentials/scf.md:1051
 msgid "Energy change only."
-msgstr ""
+msgstr "仅能量变化。"
 
 #: ../../source/contents/essentials/scf.md:1053
 msgid "Orbital gradient only; this is the production default."
-msgstr ""
+msgstr "仅轨道梯度；这是生产环境的默认设置。"
 
 #: ../../source/contents/essentials/scf.md:1054
 msgid "`Sloppy`"
@@ -2252,7 +2382,7 @@ msgstr "`Sloppy`"
 
 #: ../../source/contents/essentials/scf.md:1055
 msgid "Energy change and orbital gradient."
-msgstr ""
+msgstr "能量变化和轨道梯度。"
 
 #: ../../source/contents/essentials/scf.md:1058
 msgid ""
@@ -2261,12 +2391,14 @@ msgid ""
 "choice because a small energy change alone does not prove that the orbitals "
 "are stationary."
 msgstr ""
+"某些 LeanSCF 路径使用的单电子能量收敛检查未被 SmartSCF "
+"启用。推荐选择默认的梯度中心模式，因为仅凭小的能量变化并不能证明轨道已达到平稳状态。"
 
 #: ../../source/contents/essentials/scf.md:1065
 msgid ""
 "MO-DIIS, historically called KDIIS in ORCA, extrapolates orbital rotations "
 "rather than AO Fock matrices. The wavefunction is updated as"
-msgstr ""
+msgstr "MO-DIIS（在 ORCA 中历史上称为 KDIIS）外推的是轨道旋转而非 AO Fock 矩阵。波函数更新方式为"
 
 #: ../../source/contents/essentials/scf.md:1067
 msgid "  C_{\\mathrm{new}}=C\\,U(x),"
@@ -2277,7 +2409,7 @@ msgid ""
 "and the Pulay vectors are constructed in the common-reference orbital-"
 "rotation coordinates $x$. Safety checks are applied to the incremental "
 "predictor displacement"
-msgstr ""
+msgstr "且 Pulay 向量是在公共参考轨道旋转坐标 $x$ 中构建的。安全检查应用于增量预测位移"
 
 #: ../../source/contents/essentials/scf.md:1073
 msgid "  \\Delta x=x_{\\mathrm{DIIS}}-x_{\\mathrm{current}},"
@@ -2289,16 +2421,18 @@ msgid ""
 "DIIS/MO-DIIS policy, AO-DIIS remains available as an opening solver and "
 "fallback if an MO-DIIS proposal is rejected."
 msgstr ""
+"而非绝对公共参考坐标。在常规的混合 AO-DIIS/MO-DIIS 策略中，AO-DIIS 仍然作为初始求解器，并在 MO-DIIS "
+"建议被拒绝时作为回退方案。"
 
 #: ../../source/contents/essentials/scf.md:1082
 msgid "SmartSCF MO-DIIS/KDIIS controls."
-msgstr ""
+msgstr "SmartSCF MO-DIIS/KDIIS 控制。"
 
 #: ../../source/contents/essentials/scf.md:1088
 #: ../../source/contents/essentials/scf.md:1297
 #: ../../source/contents/essentials/scf.md:1356
 msgid "Meaning and accepted aliases"
-msgstr ""
+msgstr "含义及接受的别名"
 
 #: ../../source/contents/essentials/scf.md:1089
 msgid "`SmartMODIISMaxEq`"
@@ -2313,6 +2447,7 @@ msgid ""
 "Maximum MO-DIIS history length.  Aliases: `SmartKDIISMaxEq`, "
 "`SmartMODIISMaxDim`, `SmartKDIISMaxDim`."
 msgstr ""
+"最大 MO-DIIS 历史长度。别名：`SmartKDIISMaxEq`，`SmartMODIISMaxDim`，`SmartKDIISMaxDim`。"
 
 #: ../../source/contents/essentials/scf.md:1093
 msgid "`SmartMODIISMinEq`"
@@ -2330,6 +2465,8 @@ msgid ""
 "Minimum number of vectors before ordinary MO-DIIS extrapolation. Aliases: "
 "`SmartKDIISMinEq`, `SmartMODIISMinDim`, `SmartKDIISMinDim`."
 msgstr ""
+"普通 MO-DIIS "
+"外推前的最小向量数。别名：`SmartKDIISMinEq`，`SmartMODIISMinDim`，`SmartKDIISMinDim`。"
 
 #: ../../source/contents/essentials/scf.md:1098
 msgid "`SmartMODIISStartIter`"
@@ -2339,7 +2476,7 @@ msgstr "`SmartMODIISStartIter`"
 msgid ""
 "Earliest macroiteration at which MO-DIIS may start.  Alias: "
 "`SmartKDIISStartIter`."
-msgstr ""
+msgstr "MO-DIIS 可能开始的最早宏迭代次数。别名：`SmartKDIISStartIter`。"
 
 #: ../../source/contents/essentials/scf.md:1102
 msgid "`SmartMODIISCollect`"
@@ -2354,7 +2491,7 @@ msgstr "`3.33e-2`"
 msgid ""
 "Begin collecting MO-DIIS vectors when either the DIIS-error or orbital-"
 "gradient trigger enters this region.  Alias: `SmartKDIISCollect`."
-msgstr ""
+msgstr "当 DIIS 误差或轨道梯度触发器进入此区域时，开始收集 MO-DIIS 向量。别名：`SmartKDIISCollect`。"
 
 #: ../../source/contents/essentials/scf.md:1107
 msgid "`SmartMODIISStart`"
@@ -2368,7 +2505,7 @@ msgstr "`1.0e-2`"
 msgid ""
 "Allow MO-DIIS proposals when either the DIIS-error or orbital-gradient "
 "trigger enters this region.  Alias: `SmartKDIISStart`."
-msgstr ""
+msgstr "当 DIIS 误差或轨道梯度触发器进入此区域时，允许 MO-DIIS 建议。别名：`SmartKDIISStart`。"
 
 #: ../../source/contents/essentials/scf.md:1112
 msgid "`SmartMODIISSemiCanon`"
@@ -2380,6 +2517,7 @@ msgid ""
 "coordinates.  Aliases: `SmartKDIISSemiCanon`, `SmartMODIISSemiCanonical`, "
 "`SmartKDIISSemiCanonical`."
 msgstr ""
+"为公共参考旋转坐标建立半正则启动规范。别名：`SmartKDIISSemiCanon`，`SmartMODIISSemiCanonical`，`SmartKDIISSemiCanonical`。"
 
 #: ../../source/contents/essentials/scf.md:1117
 msgid "`SmartMODIISAdaptive`"
@@ -2390,6 +2528,8 @@ msgid ""
 "Enables adaptive removal of unproductive or nearly dependent Pulay vectors."
 "  Aliases: `SmartKDIISAdaptive`, `SmartMODIISAdapt`, `SmartKDIISAdapt`."
 msgstr ""
+"启用对非生产性或近乎相关的 Pulay "
+"向量的自适应移除。别名：`SmartKDIISAdaptive`，`SmartMODIISAdapt`，`SmartKDIISAdapt`。"
 
 #: ../../source/contents/essentials/scf.md:1124
 msgid ""
@@ -2401,6 +2541,9 @@ msgid ""
 "`SCFMinAllowedGap` supplies a denominator floor for pathological zero or "
 "very small gaps."
 msgstr ""
+"收集和启动使用**或**策略：相应的 DIIS 误差或梯度阈值满足其一即可；无需两者同时满足。常规生产设置使用 Kollmar "
+"$\\theta$-plus 更新步长、自动能级移动和自适应向量丢弃。`SmartMax1stOrderCoeff` 控制主要分量上限，而 "
+"`SCFMinAllowedGap` 为病态零间隙或极小间隙提供分母下限。"
 
 #: ../../source/contents/essentials/scf.md:1126
 msgid ""
@@ -2415,10 +2558,15 @@ msgid ""
 " selects this route; `SmartSCF(MODIIS)` does not, because that preset "
 "deliberately keeps AO-DIIS enabled."
 msgstr ""
+"通过 `SmartMODIIS=true` 配合 `SmartAODIIS=false` 选择显式 MO-DIIS "
+"开启。在这种特殊情况下，传输例程会刻意覆盖普通的 MO-DIIS 启动阈值：第一次宏迭代仍会生成一个物理 FDMP/全对角化点，单点 Kollmar "
+"更新可从下一次迭代开始。因此，`SmartMODIISStartIter`、`SmartMODIISMinEq`、`SmartMODIISCollect`"
+" 和 `SmartMODIISStart` 在此显式开启模式下不保留其常规含义。组合关键字 `SmartSCF(MODIIS-BFGS)` "
+"系列选择了此路径；`SmartSCF(MODIIS)` 则不然，因为该预设刻意保持 AO-DIIS 启用。"
 
 #: ../../source/contents/essentials/scf.md:1129
 msgid "BFGS/SOSCF and BDIIS"
-msgstr ""
+msgstr "BFGS/SOSCF 和 BDIIS"
 
 #: ../../source/contents/essentials/scf.md:1131
 msgid ""
@@ -2426,6 +2574,7 @@ msgid ""
 " in LeanSCF. It begins collecting step/gradient pairs before it is allowed "
 "to take step control,"
 msgstr ""
+"SmartSCF BFGS 层是一种局部拟牛顿加速器，与 LeanSCF 中的 SOSCF 类似。它在被允许取得步长控制权之前就开始收集步长/梯度对，"
 
 #: ../../source/contents/essentials/scf.md:1133
 #, python-brace-format
@@ -2438,6 +2587,8 @@ msgid ""
 "Hessian. This separation between **collection** and **start** gives the "
 "local Hessian model time to mature before BFGS is trusted."
 msgstr ""
+"并利用这些割线对来改进近似的逆轨道 Hessian 矩阵。这种**收集**与**启动**之间的分离，使得局部 Hessian 模型在被 BFGS "
+"信任之前有时间成熟。"
 
 #: ../../source/contents/essentials/scf.md:1139
 msgid ""
@@ -2447,10 +2598,12 @@ msgid ""
 "mode has suppressed BFGS. It often significantly improves the stability and "
 "convergence rate of BFGS."
 msgstr ""
+"BDIIS 是 BFGS/SOSCF 步长的独立加速器，其中 DIIS 用于外推 BFGS 提出的步长。`SmartBDIIS` 本身不会开启 "
+"BFGS；它仅在 `SmartBFGS=true` 且没有显式 AH/NR 模式抑制 BFGS 时有效。它通常能显著提高 BFGS 的稳定性和收敛速度。"
 
 #: ../../source/contents/essentials/scf.md:1144
 msgid "SmartSCF BFGS/BDIIS controls."
-msgstr ""
+msgstr "SmartSCF BFGS/BDIIS 控制。"
 
 #: ../../source/contents/essentials/scf.md:1151
 msgid "`SmartBFGSCollect`"
@@ -2464,7 +2617,7 @@ msgstr "`3.33e-3`"
 msgid ""
 "Orbital-gradient threshold for collecting BFGS secant information. The "
 "transferred DIIS-error collection threshold is three times this value."
-msgstr ""
+msgstr "用于收集 BFGS 割线信息的轨道梯度阈值。传输的 DIIS 误差收集阈值是该值的 3 倍。"
 
 #: ../../source/contents/essentials/scf.md:1156
 msgid "`SmartBFGSStart` / `SmartSOSCFStart`"
@@ -2478,7 +2631,7 @@ msgstr "`1.0e-4`"
 msgid ""
 "Value transferred to both the BFGS gradient and DIIS-error launch "
 "thresholds."
-msgstr ""
+msgstr "传输到 BFGS 梯度和 DIIS 误差启动阈值的值。"
 
 #: ../../source/contents/essentials/scf.md:1160
 msgid "`SmartSubMatrixBFGS`"
@@ -2489,7 +2642,7 @@ msgid ""
 "Initializes the BFGS inverse-Hessian model from an explicit active occupied"
 "--virtual Hessian submatrix when the required RI infrastructure is "
 "available."
-msgstr ""
+msgstr "当所需的 RI 基础设施可用时，从显式的活性占据--虚轨道 Hessian 子矩阵初始化 BFGS 逆 Hessian 模型。"
 
 #: ../../source/contents/essentials/scf.md:1165
 #: ../../source/contents/essentials/scf.md:1316
@@ -2503,7 +2656,7 @@ msgstr "`20`"
 
 #: ../../source/contents/essentials/scf.md:1167
 msgid "Maximum number of occupied orbitals in the active-submatrix window."
-msgstr ""
+msgstr "活性子矩阵窗口中的最大占据轨道数。"
 
 #: ../../source/contents/essentials/scf.md:1168
 #: ../../source/contents/essentials/scf.md:1319
@@ -2512,7 +2665,7 @@ msgstr "`SmartSubMatrixNvirt`"
 
 #: ../../source/contents/essentials/scf.md:1170
 msgid "Maximum number of virtual orbitals in the active-submatrix window."
-msgstr ""
+msgstr "活性子矩阵窗口中的最大虚轨道数。"
 
 #: ../../source/contents/essentials/scf.md:1171
 msgid "`SmartMaxBFGSLineSearches`"
@@ -2523,6 +2676,8 @@ msgid ""
 "Maximum number of BFGS escape/troubleshooting line searches. Aliases: "
 "`SmartMaxBFGSLineSearch`, `SmartBFGSMaxLS`, `SmartBFGSMaxLineSearch`."
 msgstr ""
+"最大 BFGS "
+"逃逸/故障排除线搜索次数。别名：`SmartMaxBFGSLineSearch`，`SmartBFGSMaxLS`，`SmartBFGSMaxLineSearch`。"
 
 #: ../../source/contents/essentials/scf.md:1176
 msgid "`SmartCampKing`"
@@ -2530,7 +2685,7 @@ msgstr "`SmartCampKing`"
 
 #: ../../source/contents/essentials/scf.md:1178
 msgid "Enables the Camp--King troubleshooting step."
-msgstr ""
+msgstr "启用 Camp--King 故障排除步骤。"
 
 #: ../../source/contents/essentials/scf.md:1181
 #, python-format
@@ -2543,10 +2698,13 @@ msgid ""
 "`SmartSubMatrixNvirt`, or disable `SmartSubMatrixBFGS`, if this startup is "
 "too demanding."
 msgstr ""
+"传输的生产设置使用 15 个向量的 BFGS 历史、最小为 2 的历史、最早为 3 的启动迭代以及 15 的 BDIIS "
+"历史。这些低级维度目前是固定的，没有单独的 `%scf` 关键字。活性子矩阵模型可能需要显著的临时 RI 变换。如果此启动过程要求过高，请减小 "
+"`SmartSubMatrixNocc` 和 `SmartSubMatrixNvirt`，或禁用 `SmartSubMatrixBFGS`。"
 
 #: ../../source/contents/essentials/scf.md:1184
 msgid "BFGS Probation, Repair, and First-Order Relaunch"
-msgstr ""
+msgstr "BFGS 试用、修复和一阶重启"
 
 #: ../../source/contents/essentials/scf.md:1186
 msgid ""
@@ -2556,6 +2714,8 @@ msgid ""
 "reliable. Only after BFGS has survived probation does the standard mixed "
 "policy retire AO-DIIS."
 msgstr ""
+"BFGS 刻意处于试用期，因为它比 DIIS 的鲁棒性显著更差。在其初始步骤中，SmartSCF "
+"保留足够的一阶状态，以便在拟牛顿模型不可靠时返回到可用的 DIIS 路径。只有在 BFGS 度过试用期后，标准的混合策略才会停用 AO-DIIS。"
 
 #: ../../source/contents/essentials/scf.md:1188
 msgid ""
@@ -2569,20 +2729,24 @@ msgid ""
 "AO-DIIS relaunch; in an explicit MO-DIIS opening there may be no AO-DIIS "
 "stage to relaunch."
 msgstr ""
+"BFGS 或 BDIIS 建议受步长控制和局部线搜索保护。如果建议提高了梯度范数，SmartSCF "
+"会恢复步长前的轨道，扫描更短的步长，并仅接受满足局部改进策略的点。重复失败会减小允许的 BFGS 步长。如果达到线搜索限制，BFGS 将在剩余的 SCF"
+" 中被禁用，控制权返回给可用的第一阶求解器。在标准的 AO-DIIS/BFGS 预设中，这意味着显式的 AO-DIIS 重启；在显式 MO-DIIS "
+"开启中，可能没有 AO-DIIS 阶段可供重启。"
 
 #: ../../source/contents/essentials/scf.md:1190
 msgid "Typical diagnostics include"
-msgstr ""
+msgstr "典型的诊断包括"
 
 #: ../../source/contents/essentials/scf.md:1197
 msgid ""
 "This behavior is intentional: BFGS is a powerful local accelerator, but it "
 "is not allowed to trap the calculation if its local Hessian model is wrong."
-msgstr ""
+msgstr "这种行为是有意的：BFGS 是一种强大的局部加速器，但如果其局部 Hessian 模型错误，则不允许它困住计算。"
 
 #: ../../source/contents/essentials/scf.md:1200
 msgid "Camp--King Rescue Step"
-msgstr ""
+msgstr "Camp--King 救援步骤"
 
 #: ../../source/contents/essentials/scf.md:1202
 msgid ""
@@ -2591,6 +2755,8 @@ msgid ""
 "toward the orbitals obtained by diagonalizing the current Fock matrix. "
 "SmartSCF constructs a Cayley rotation path"
 msgstr ""
+"`SmartCampKing` 选项启用了一个突破平稳点的救援步骤。Camp--King 构建沿着一条受控路径，从当前轨道向通过对角化当前 Fock "
+"矩阵获得的轨道移动。SmartSCF 构建了一条 Cayley 旋转路径"
 
 #: ../../source/contents/essentials/scf.md:1204
 msgid "  C(\\alpha)=C_0\\,U(\\alpha K), \\qquad 0\\leq\\alpha\\leq1,"
@@ -2601,7 +2767,7 @@ msgid ""
 "where $K$ connects the two orbital frames. The full endpoint is tested "
 "first. If it is not useful, shorter points are scanned and only an improving"
 " point is accepted. Otherwise the original orbitals are restored."
-msgstr ""
+msgstr "其中 $K$ 连接了两个轨道框架。首先测试完整的终点。如果它没有用，则扫描更短的点，仅接受一个改进点。否则，恢复原始轨道。"
 
 #: ../../source/contents/essentials/scf.md:1210
 msgid ""
@@ -2610,10 +2776,12 @@ msgid ""
 " is rebuilt. If the rescue is not useful, SmartSCF may return control to the"
 " caller rather than apply the same unproductive repair repeatedly."
 msgstr ""
+"Camp--King 是一种救援策略，而非正常的收敛算法。它可以在重启的 DIIS 序列停滞后或在重建局部 BFGS "
+"模型之前使用。如果救援没有用，SmartSCF 可能会将控制权返回给调用者，而不是重复应用相同的无效修复。"
 
 #: ../../source/contents/essentials/scf.md:1213
 msgid "Augmented-Hessian and Newton--Raphson Finalizers"
-msgstr ""
+msgstr "增广 Hessian 和 Newton--Raphson 终结器"
 
 #: ../../source/contents/essentials/scf.md:1215
 msgid ""
@@ -2624,10 +2792,13 @@ msgid ""
 "long DIIS tail and produce a tightly stationary wavefunction. AH is normally"
 " preferred over pure NR."
 msgstr ""
+"SmartSCF 将增广 Hessian (AH) 和 Newton--Raphson (NR) 步骤实现为局部收敛终结器。与 LeanSCF TRAH"
+" 不同，这些方法并非旨在作为全局收敛的启动求解器。它们在近二次尾部启动，此时一个成功的 AH 或 NR 宏步骤可以消除长的 DIIS "
+"尾部并产生高度收敛的定态波函数。通常 AH 优于纯 NR。"
 
 #: ../../source/contents/essentials/scf.md:1217
 msgid "The AH finalizer solves the local augmented eigenvalue problem"
-msgstr ""
+msgstr "AH 终结器求解局部增广特征值问题"
 
 #: ../../source/contents/essentials/scf.md:1219
 #, python-brace-format
@@ -2662,11 +2833,11 @@ msgstr ""
 
 #: ../../source/contents/essentials/scf.md:1235
 msgid "whereas NR solves the projected response equation"
-msgstr ""
+msgstr "而 NR 求解投影响应方程"
 
 #: ../../source/contents/essentials/scf.md:1237
 msgid "  Hx=-g."
-msgstr ""
+msgstr "  Hx=-g。"
 
 #: ../../source/contents/essentials/scf.md:1241
 msgid ""
@@ -2675,26 +2846,28 @@ msgid ""
 "eigenpairs supply the startup vector and block preconditioner. Output such "
 "as"
 msgstr ""
+"两者均实现为 Krylov 微求解器。SmartSCF 可以在小的占据/虚轨道窗口中构建显式的 Hessian "
+"子矩阵。其特征对提供启动向量和块预条件子。诸如"
 
 #: ../../source/contents/essentials/scf.md:1247
 msgid "reports whether the local model is positive and well conditioned."
-msgstr ""
+msgstr "的输出报告了局部模型是否为正定且条件良好。"
 
 #: ../../source/contents/essentials/scf.md:1250
 msgid "Second-Order Mode Selection"
-msgstr ""
+msgstr "二阶模式选择"
 
 #: ../../source/contents/essentials/scf.md:1255
 msgid "SmartSCF second-order modes and accepted values."
-msgstr ""
+msgstr "SmartSCF 二阶模式及接受的值。"
 
 #: ../../source/contents/essentials/scf.md:1260
 msgid "Accepted values"
-msgstr ""
+msgstr "接受的值"
 
 #: ../../source/contents/essentials/scf.md:1262
 msgid "No second order"
-msgstr ""
+msgstr "无二阶"
 
 #: ../../source/contents/essentials/scf.md:1263
 msgid "`0`, `Off`, `None`, `No`, `SmartSOOff`"
@@ -2702,11 +2875,11 @@ msgstr "`0`, `Off`, `None`, `No`, `SmartSOOff`"
 
 #: ../../source/contents/essentials/scf.md:1264
 msgid "Do not launch AH or NR."
-msgstr ""
+msgstr "不启动 AH 或 NR。"
 
 #: ../../source/contents/essentials/scf.md:1265
 msgid "Automatic AH"
-msgstr ""
+msgstr "自动 AH"
 
 #: ../../source/contents/essentials/scf.md:1266
 msgid "`1`, `Auto`, `SmartSOAuto`"
@@ -2714,11 +2887,11 @@ msgstr "`1`, `Auto`, `SmartSOAuto`"
 
 #: ../../source/contents/essentials/scf.md:1267
 msgid "Enable experimental automatic AH fallback.  BFGS remains available."
-msgstr ""
+msgstr "启用实验性的自动 AH 回退。BFGS 仍然可用。"
 
 #: ../../source/contents/essentials/scf.md:1268
 msgid "Explicit AH"
-msgstr ""
+msgstr "显式 AH"
 
 #: ../../source/contents/essentials/scf.md:1269
 msgid "`2`, `AH`, `SmartSOAH`, `SmartSOTRAH`"
@@ -2726,11 +2899,11 @@ msgstr "`2`, `AH`, `SmartSOAH`, `SmartSOTRAH`"
 
 #: ../../source/contents/essentials/scf.md:1270
 msgid "Enable the explicit AH finalizer and suppress BFGS."
-msgstr ""
+msgstr "启用显式 AH 终结器并抑制 BFGS。"
 
 #: ../../source/contents/essentials/scf.md:1271
 msgid "Explicit NR"
-msgstr ""
+msgstr "显式 NR"
 
 #: ../../source/contents/essentials/scf.md:1272
 msgid "`3`, `NR`, `NRSCF`, `SmartSONR`, `SmartSONRSCF`"
@@ -2738,7 +2911,7 @@ msgstr "`3`, `NR`, `NRSCF`, `SmartSONR`, `SmartSONRSCF`"
 
 #: ../../source/contents/essentials/scf.md:1273
 msgid "Enable the explicit NR finalizer and suppress BFGS."
-msgstr ""
+msgstr "启用显式 NR 终结器并抑制 BFGS。"
 
 #: ../../source/contents/essentials/scf.md:1277
 #, python-format
@@ -2749,14 +2922,17 @@ msgid ""
 "interfere with the separate `%scf trah... end` input block. Use `AH` in new "
 "SmartSCF input files."
 msgstr ""
+"`SmartSOTRAH` 和 `SmartTRAHStart` 是 SmartSCF 历史上的 AH 终结器别名。它们**不**选择 LeanSCF "
+"TRAH。`SmartSecondOrderMode` 故意不接受裸值 `TRAH`，因为它会干扰单独的 `%scf trah... end` "
+"输入块。在新的 SmartSCF 输入文件中请使用 `AH`。"
 
 #: ../../source/contents/essentials/scf.md:1291
 msgid "SmartSCF AH/NR controls."
-msgstr ""
+msgstr "SmartSCF AH/NR 控制。"
 
 #: ../../source/contents/essentials/scf.md:1300
 msgid "Selects the mode listed above.  Alias: `SmartSOMode`."
-msgstr ""
+msgstr "选择上述模式。别名：`SmartSOMode`。"
 
 #: ../../source/contents/essentials/scf.md:1301
 msgid "`SmartSOStart`"
@@ -2772,6 +2948,8 @@ msgid ""
 "AH/NR.  Aliases: `SmartAHStart`, `SmartNRStart`, `SmartTRAHStart`, "
 "`SmartNRSCFStart`."
 msgstr ""
+"传递给 AH/NR 的 DIIS "
+"误差和梯度启动阈值的值。别名：`SmartAHStart`、`SmartNRStart`、`SmartTRAHStart`、`SmartNRSCFStart`。"
 
 #: ../../source/contents/essentials/scf.md:1306
 msgid "`SmartTrustRadius`"
@@ -2783,7 +2961,7 @@ msgstr "`5.0e-3`"
 
 #: ../../source/contents/essentials/scf.md:1308
 msgid "Initial trust radius for AH/NR trial steps."
-msgstr ""
+msgstr "AH/NR 试探步的初始信任半径。"
 
 #: ../../source/contents/essentials/scf.md:1309
 msgid "`SmartMaxSOSteps`"
@@ -2793,7 +2971,7 @@ msgstr "`SmartMaxSOSteps`"
 msgid ""
 "Maximum number of unproductive second-order macrosteps before the finalizer "
 "is abandoned.  Alias: `SmartMaxAHSteps`."
-msgstr ""
+msgstr "在放弃终结器之前，无效二阶宏步的最大次数。别名：`SmartMaxAHSteps`。"
 
 #: ../../source/contents/essentials/scf.md:1313
 msgid "`SmartSubMatrixSO`"
@@ -2801,15 +2979,15 @@ msgstr "`SmartSubMatrixSO`"
 
 #: ../../source/contents/essentials/scf.md:1315
 msgid "Enables active-submatrix startup and preconditioning for AH/NR."
-msgstr ""
+msgstr "启用 AH/NR 的活性子矩阵启动和预条件处理。"
 
 #: ../../source/contents/essentials/scf.md:1318
 msgid "Maximum number of occupied orbitals in the shared active window."
-msgstr ""
+msgstr "共享活性窗口中的最大占据轨道数。"
 
 #: ../../source/contents/essentials/scf.md:1321
 msgid "Maximum number of virtual orbitals in the shared active window."
-msgstr ""
+msgstr "共享活性窗口中的最大虚轨道数。"
 
 #: ../../source/contents/essentials/scf.md:1324
 msgid ""
@@ -2818,10 +2996,12 @@ msgid ""
 "`! Lean2AH` uses `5e-4` so that the handed-over point enters the finalizer "
 "reliably."
 msgstr ""
+"通用块默认值为 `SmartSOStart=5e-4`。显式简单关键字 `! SmartSCF(AH)` 和 `! SmartSCF(NR)` "
+"会将其覆盖为 `3.33e-4`；`! Lean2AH` 使用 `5e-4`，以便移交点能可靠地进入终结器。"
 
 #: ../../source/contents/essentials/scf.md:1327
 msgid "Second-Order Fallback and Second Chances"
-msgstr ""
+msgstr "二阶回退与第二次机会"
 
 #: ../../source/contents/essentials/scf.md:1329
 msgid ""
@@ -2833,6 +3013,9 @@ msgid ""
 "are restored and the rejected point never becomes the starting point of the "
 "next macroiteration."
 msgstr ""
+"AH 和 NR 是局部“终结器”。如果它们表现正常，它们会将可能很长的 DIIS 或 BFGS 尾部缩短为一到两次宏迭代，并提供紧密的 SCF "
+"收敛。然而，在二次区域之外，AH 或 NR 步可能是灾难性的。因此，在试探步之前，SmartSCF "
+"会保存回滚轨道。如果试探点被拒绝，则恢复保存的轨道，且被拒绝的点永远不会成为下一次宏迭代的起点。"
 
 #: ../../source/contents/essentials/scf.md:1331
 msgid ""
@@ -2842,6 +3025,9 @@ msgid ""
 "magnitude. If the second attempt also fails, AH/NR is disabled for the "
 "remainder of that SCF and the first-order path continues."
 msgstr ""
+"在仍有可用一阶求解器的混合模式中，失败的 AH/NR "
+"尝试会返回到该求解器。标准策略是在将其启动阈值降低一个数量级后，给终结器第二次机会。如果第二次尝试也失败，则在剩余的 SCF 过程中禁用 "
+"AH/NR，并继续执行一阶路径。"
 
 #: ../../source/contents/essentials/scf.md:1333
 msgid ""
@@ -2851,10 +3037,12 @@ msgid ""
 "diagonalization or damping step that would destroy the handed-over local "
 "point."
 msgstr ""
+"对于纯移交终结器模式（如 `! Lean2AH`），SmartSCF DIIS、MO-DIIS 和 BFGS 层被有意禁用。因此，被拒绝的 AH "
+"步会将控制权返回给调用者，而不是采取会破坏已移交局部点的回退全对角化或阻尼步。"
 
 #: ../../source/contents/essentials/scf.md:1336
 msgid "LeanSCF to SmartSCF Handover"
-msgstr ""
+msgstr "LeanSCF 到 SmartSCF 的移交"
 
 #: ../../source/contents/essentials/scf.md:1338
 msgid ""
@@ -2863,10 +3051,12 @@ msgid ""
 "wavefunction is locally reasonable. The two drivers share the physical "
 "orbital state but keep separate histories and temporary optimizer data."
 msgstr ""
+"对于困难的计算，让 LeanSCF 执行粗略的开局，仅在波函数局部合理时将所得轨道移交给 SmartSCF "
+"是有用的。这两个驱动程序共享物理轨道状态，但保持各自独立的历程和临时优化器数据。"
 
 #: ../../source/contents/essentials/scf.md:1350
 msgid "LeanSCF-to-SmartSCF handover options."
-msgstr ""
+msgstr "LeanSCF 到 SmartSCF 的移交选项。"
 
 #: ../../source/contents/essentials/scf.md:1357
 msgid "`SmartHandover`"
@@ -2876,7 +3066,7 @@ msgstr "`SmartHandover`"
 msgid ""
 "Start with LeanSCF and enter SmartSCF when the handover criterion is "
 "satisfied.  Alias: `Lean2Smart`."
-msgstr ""
+msgstr "从 LeanSCF 开始，并在满足移交准则时进入 SmartSCF。别名：`Lean2Smart`。"
 
 #: ../../source/contents/essentials/scf.md:1361
 msgid "`SmartHandoverThresh`"
@@ -2886,7 +3076,7 @@ msgstr "`SmartHandoverThresh`"
 msgid ""
 "Handover threshold.  The LeanSCF DIIS error or SOSCF maximum orbital "
 "gradient may satisfy it.  Alias: `Lean2SmartThresh`."
-msgstr ""
+msgstr "移交阈值。LeanSCF DIIS 误差或 SOSCF 最大轨道梯度可以满足该阈值。别名：`Lean2SmartThresh`。"
 
 #: ../../source/contents/essentials/scf.md:1367
 msgid ""
@@ -2896,6 +3086,10 @@ msgid ""
 "`SmartSecondOrderMode`; their current block/default values therefore remain "
 "in force."
 msgstr ""
+"`! LeanSCFStart` 设置 "
+"`CNVSmartSCF=true`、`SmartHandover=true`、`SmartHandoverThresh=3.33e-2`，并同时启用 "
+"SmartSCF AO-DIIS 和 MO-DIIS。它不会显式覆盖 `SmartBFGS`、`SmartBDIIS` 或 "
+"`SmartSecondOrderMode`；因此它们当前的块/默认值保持有效。"
 
 #: ../../source/contents/essentials/scf.md:1369
 msgid ""
@@ -2904,14 +3098,17 @@ msgid ""
 "`SmartSOStart=5e-4`, and disables SmartSCF AO-DIIS, MO-DIIS, BFGS and BDIIS "
 "so that AH receives the handover point directly."
 msgstr ""
+"`! Lean2AH` 是一个刻意设计的纯终结器预设。它设置 "
+"`SmartHandoverThresh=1e-4`、`SmartSecondOrderMode=2` 和 "
+"`SmartSOStart=5e-4`，并禁用 SmartSCF AO-DIIS、MO-DIIS、BFGS 和 BDIIS，以便 AH 直接接收移交点。"
 
 #: ../../source/contents/essentials/scf.md:1371
 msgid "When the handover is triggered, ORCA prints messages of the form"
-msgstr ""
+msgstr "当触发移交时，ORCA 会打印如下形式的消息"
 
 #: ../../source/contents/essentials/scf.md:1379
 msgid "SmartSCF to LeanSCF Troubleshooting"
-msgstr ""
+msgstr "SmartSCF 到 LeanSCF 的故障排除"
 
 #: ../../source/contents/essentials/scf.md:1381
 msgid ""
@@ -2923,215 +3120,223 @@ msgid ""
 " step, does SmartSCF deliberately give control back to the caller. This is a"
 " controlled continuation, not necessarily a numerical failure."
 msgstr ""
+"SmartSCF 包含几种内部修复机制。大多数机制不会离开 SmartSCF：它们重置历程、恢复回滚轨道、重建局部模型、执行 Camp--King "
+"救援、在反复拒绝后停用 MO-DIIS 或 BFGS，或者从 AH/NR "
+"返回到可用的第一阶求解器。只有当这些修复用尽，或者纯终结器拒绝其试探步时，SmartSCF "
+"才会刻意将控制权交还给调用者。这是一种受控的延续，不一定是数值失败。"
 
 #: ../../source/contents/essentials/scf.md:1383
 msgid "Typical messages are"
-msgstr ""
+msgstr "典型的消息是"
 
 #: ../../source/contents/essentials/scf.md:1391
 msgid ""
 "The restart point is the best accepted SmartSCF orbital state. LeanSCF, "
 "SOSCF or TRAH can continue from that point using their own histories."
-msgstr ""
+msgstr "重启点是最佳的已接受 SmartSCF 轨道状态。LeanSCF、SOSCF 或 TRAH 可以使用它们自己的历程从该点继续。"
 
 #: ../../source/contents/essentials/scf.md:1394
 msgid "Internal SmartSCF Repair Mechanisms"
-msgstr ""
+msgstr "内部 SmartSCF 修复机制"
 
 #: ../../source/contents/essentials/scf.md:1399
 msgid "SmartSCF fallback and repair policies."
-msgstr ""
+msgstr "SmartSCF 回退与修复策略。"
 
 #: ../../source/contents/essentials/scf.md:1403
 msgid "Situation"
-msgstr ""
+msgstr "情况"
 
 #: ../../source/contents/essentials/scf.md:1404
 msgid "Diagnostic symptom"
-msgstr ""
+msgstr "诊断症状"
 
 #: ../../source/contents/essentials/scf.md:1405
 msgid "SmartSCF action"
-msgstr ""
+msgstr "SmartSCF 操作"
 
 #: ../../source/contents/essentials/scf.md:1406
 msgid "Rough opening game"
-msgstr ""
+msgstr "粗略开局"
 
 #: ../../source/contents/essentials/scf.md:1407
 msgid "Large DIIS error or orbital gradient."
-msgstr ""
+msgstr "较大的 DIIS 误差或轨道梯度。"
 
 #: ../../source/contents/essentials/scf.md:1408
 msgid ""
 "Use physical full-diagonalization opening steps with damping, level shifting"
 " and the `SmartMax1stOrderCoeff` bound before a DIIS proposal is trusted."
-msgstr ""
+msgstr "在信任 DIIS 建议之前，使用带有阻尼、能级移动和 `SmartMax1stOrderCoeff` 约束的物理全对角化开局步。"
 
 #: ../../source/contents/essentials/scf.md:1411
 msgid "Incremental Fock safety"
-msgstr ""
+msgstr "增量 Fock 安全性"
 
 #: ../../source/contents/essentials/scf.md:1412
 msgid "Long direct/incremental sequence."
-msgstr ""
+msgstr "较长的直接/增量序列。"
 
 #: ../../source/contents/essentials/scf.md:1413
 msgid ""
 "Force a full Fock build according to `SmartResetFreq`, and after handover or"
 " major policy resets."
-msgstr ""
+msgstr "根据 `SmartResetFreq` 强制进行全 Fock 构建，并在移交或重大策略重置后执行。"
 
 #: ../../source/contents/essentials/scf.md:1415
 msgid "AO-DIIS plateau"
-msgstr ""
+msgstr "AO-DIIS 平台期"
 
 #: ../../source/contents/essentials/scf.md:1416
 msgid "AO-DIIS no longer decreases the residual usefully."
-msgstr ""
+msgstr "AO-DIIS 不再有效地减小残差。"
 
 #: ../../source/contents/essentials/scf.md:1417
 msgid ""
 "Reset the AO-DIIS history and relaunch it from the current accepted "
 "orbitals."
-msgstr ""
+msgstr "重置 AO-DIIS 历程并从当前已接受的轨道重新启动它。"
 
 #: ../../source/contents/essentials/scf.md:1419
 msgid "MO-DIIS rejection"
-msgstr ""
+msgstr "MO-DIIS 拒绝"
 
 #: ../../source/contents/essentials/scf.md:1420
 msgid "Repeated unsafe or unproductive MO-DIIS proposals."
-msgstr ""
+msgstr "重复的不安全或非生产性 MO-DIIS 建议。"
 
 #: ../../source/contents/essentials/scf.md:1421
 msgid ""
 "Drop adaptive history vectors; after repeated rejection, retire MO-DIIS and "
 "continue with another enabled first-order stage."
-msgstr ""
+msgstr "丢弃自适应历程向量；在反复拒绝后，停用 MO-DIIS 并继续使用另一个已启用的第一阶阶段。"
 
 #: ../../source/contents/essentials/scf.md:1423
 msgid "Relaunched DIIS still stalls"
-msgstr ""
+msgstr "重新启动的 DIIS 仍然停滞"
 
 #: ../../source/contents/essentials/scf.md:1424
 msgid "A fresh first-order history remains unproductive."
-msgstr ""
+msgstr "全新的第一阶历程仍然没有成效。"
 
 #: ../../source/contents/essentials/scf.md:1425
 msgid ""
 "Try one Camp--King rescue if `SmartCampKing=true`; otherwise return control "
 "to the caller."
-msgstr ""
+msgstr "如果 `SmartCampKing=true`，尝试一次 Camp--King 救援；否则将控制权返回给调用者。"
 
 #: ../../source/contents/essentials/scf.md:1427
 msgid "BFGS probation"
-msgstr ""
+msgstr "BFGS 试用期"
 
 #: ../../source/contents/essentials/scf.md:1428
 msgid "BFGS has started but has not yet proved reliable."
-msgstr ""
+msgstr "BFGS 已启动但尚未证明可靠。"
 
 #: ../../source/contents/essentials/scf.md:1429
 msgid ""
 "Preserve first-order fallback state and retire AO-DIIS only after accepted "
 "local steps in the standard mixed route."
-msgstr ""
+msgstr "保留第一阶回退状态，仅在标准混合路径中接受局部步后才停用 AO-DIIS。"
 
 #: ../../source/contents/essentials/scf.md:1431
 msgid "Bad BFGS or BDIIS step"
-msgstr ""
+msgstr "错误的 BFGS 或 BDIIS 步"
 
 #: ../../source/contents/essentials/scf.md:1432
 msgid "The gradient increases or repeated shortening is required."
-msgstr ""
+msgstr "梯度增加或需要重复缩短步长。"
 
 #: ../../source/contents/essentials/scf.md:1433
 msgid ""
 "Restore rollback orbitals, line-search along the proposed step, reduce the "
 "admissible BFGS step and retire BDIIS if necessary."
-msgstr ""
+msgstr "恢复回滚轨道，沿建议步长进行线搜索，减小可接受的 BFGS 步长，并在必要时停用 BDIIS。"
 
 #: ../../source/contents/essentials/scf.md:1435
 msgid "BFGS model failure"
-msgstr ""
+msgstr "BFGS 模型失败"
 
 #: ../../source/contents/essentials/scf.md:1436
 msgid "The line-search limit is reached or the local model is unproductive."
-msgstr ""
+msgstr "达到线搜索极限或局部模型无成效。"
 
 #: ../../source/contents/essentials/scf.md:1437
 msgid ""
 "Disable BFGS for the rest of the SCF and return to an available first-order "
 "solver; normally AO-DIIS in the standard BFGS preset."
-msgstr ""
+msgstr "在剩余的 SCF 过程中禁用 BFGS 并返回到可用的第一阶求解器；通常是标准 BFGS 预设中的 AO-DIIS。"
 
 #: ../../source/contents/essentials/scf.md:1439
 msgid "Catastrophic local BFGS step"
-msgstr ""
+msgstr "灾难性的局部 BFGS 步"
 
 #: ../../source/contents/essentials/scf.md:1440
 msgid ""
 "A high-gradient local step causes both a large energy rise and a large "
 "gradient increase."
-msgstr ""
+msgstr "高梯度的局部步导致能量大幅上升且梯度大幅增加。"
 
 #: ../../source/contents/essentials/scf.md:1442
 msgid ""
 "Optionally try Camp--King, rebuild the BFGS/H0 model at the repaired point, "
 "retire BDIIS and protect subsequent pure BFGS steps."
-msgstr ""
+msgstr "可选择尝试 Camp--King，在修复点重建 BFGS/H0 模型，停用 BDIIS 并保护后续的纯 BFGS 步骤。"
 
 #: ../../source/contents/essentials/scf.md:1444
 msgid "Rejected AH/NR step"
-msgstr ""
+msgstr "拒绝了 AH/NR 步骤"
 
 #: ../../source/contents/essentials/scf.md:1445
 msgid "The local second-order trial is not accepted."
-msgstr ""
+msgstr "局部二阶试验未被接受。"
 
 #: ../../source/contents/essentials/scf.md:1446
 msgid ""
 "Restore rollback orbitals.  In mixed mode, return to a first-order solver "
 "and try AH/NR once more at a threshold lower by one order of magnitude."
-msgstr ""
+msgstr "恢复回滚轨道。在混合模式下，返回一阶求解器，并在阈值降低一个数量级的情况下再次尝试 AH/NR。"
 
 #: ../../source/contents/essentials/scf.md:1449
 msgid "Second AH/NR failure"
-msgstr ""
+msgstr "第二次 AH/NR 失败"
 
 #: ../../source/contents/essentials/scf.md:1450
 msgid "The second local launch also fails."
-msgstr ""
+msgstr "第二次局部启动也失败了。"
 
 #: ../../source/contents/essentials/scf.md:1451
 msgid ""
 "Disable AH/NR for the remainder of the SCF and continue with an available "
 "first-order solver."
-msgstr ""
+msgstr "在剩余的 SCF 过程中禁用 AH/NR，并继续使用可用的一阶求解器。"
 
 #: ../../source/contents/essentials/scf.md:1455
 msgid "Practical troubleshooting choices:"
-msgstr ""
+msgstr "实际故障排除选项："
 
 #: ../../source/contents/essentials/scf.md:1457
 msgid ""
 "If `SmartSCF(BFGS)` stalls, compare with `SmartSCF(DIIS)` or ordinary "
 "LeanSCF/SOSCF to determine whether the local BFGS model is the issue."
 msgstr ""
+"如果 `SmartSCF(BFGS)` 停滞，请与 `SmartSCF(DIIS)` 或普通的 LeanSCF/SOSCF 进行比较，以确定局部 "
+"BFGS 模型是否是问题所在。"
 
 #: ../../source/contents/essentials/scf.md:1458
 msgid ""
 "If `SmartSCF(AH)` rejects steps, lower `SmartSOStart` so that AH starts "
 "later, or use `Lean2AH` so that LeanSCF prepares a cleaner handover point."
 msgstr ""
+"如果 `SmartSCF(AH)` 拒绝步骤，请降低 `SmartSOStart` 以便 AH 启动得更晚，或者使用 `Lean2AH` 以便 "
+"LeanSCF 准备一个更干净的交接点。"
 
 #: ../../source/contents/essentials/scf.md:1459
 msgid ""
 "If the wavefunction is far from a minimum or the active-submatrix spectrum "
 "contains important negative modes, use LeanSCF/TRAH rather than forcing a "
 "local AH/NR finalizer."
-msgstr ""
+msgstr "如果波函数远离极小值，或者活性子矩阵光谱包含重要的负模式，请使用 LeanSCF/TRAH，而不是强制使用局部 AH/NR 终结器。"
 
 #: ../../source/contents/essentials/scf.md:1460
 msgid ""
@@ -3139,17 +3344,19 @@ msgid ""
 "`SmartSubMatrixNocc` and `SmartSubMatrixNvirt`, or disable the corresponding"
 " submatrix guess."
 msgstr ""
+"如果活性子矩阵变换对内存要求过高，请减小 `SmartSubMatrixNocc` 和 "
+"`SmartSubMatrixNvirt`，或者禁用相应的子矩阵猜测。"
 
 #: ../../source/contents/essentials/scf.md:1461
 msgid ""
 "A convergence accelerator locates a stationary determinant; it does not "
 "establish that the determinant represents the chemically correct or stable "
 "electronic state."
-msgstr ""
+msgstr "收敛加速器定位的是一个驻点行列式；它并不能确定该行列式代表的是化学上正确或稳定的电子态。"
 
 #: ../../source/contents/essentials/scf.md:1464
 msgid "Comparison of Solvers"
-msgstr ""
+msgstr "求解器比较"
 
 #: ../../source/contents/essentials/scf.md:1466
 msgid ""
@@ -3159,6 +3366,8 @@ msgid ""
 "Counting sigma builds is important because TRAH and AH/NR may perform "
 "several inner microiterations per macroiteration."
 msgstr ""
+"以下示例比较了收敛到 `VeryTightSCF` 的计算求解器。收敛图使用最大轨道梯度范数作为纵轴，并计算 Fock 或 sigma "
+"构建次数作为横轴。计算 sigma 构建次数很重要，因为 TRAH 和 AH/NR 在每次宏迭代中可能会执行多次内部微迭代。"
 
 #: ../../source/contents/essentials/scf.md:1468
 msgid ""
@@ -3175,12 +3384,18 @@ msgid ""
 "less efficient here than SmartSCF(DIIS) or SmartSCF(BFGS). All solvers "
 "converge to the same energy to within pico-Hartree accuracy."
 msgstr ""
+"第一个测试是青霉素（一种相当普通的有机分子）上表现良好的闭壳层 B3LYP 计算。在此示例中，SmartSCF(DIIS) 和 "
+"SmartSCF(BFGS) 几乎相同，并在 13 次 SCF 迭代中收敛到所需的最大轨道梯度阈值。LeanSCF(DIIS/SOSCF) "
+"需要更多步骤并显示出特征性的振荡行为，在 17 次 SCF 循环后完成。TRAH 在仅几次宏迭代后就已经高度收敛，但这些宏迭代包含许多 sigma "
+"构建，因此墙上时间更长。SmartSCF(AH) 在最后一步增强 Hessian 步骤中紧密收敛，但该步骤包含多次 AH "
+"微迭代。因此，SmartSCF(AH) 在此处的效率略低于 SmartSCF(DIIS) 或 SmartSCF(BFGS)。所有求解器在 pico-"
+"Hartree 精度范围内收敛到相同的能量。"
 
 #: ../../source/contents/essentials/scf.md:1474
 msgid ""
 "SCF convergence and timing comparison for a closed-shell "
 "B3LYP/RIJCOSX/def2-SVP calculation on penicillin."
-msgstr ""
+msgstr "青霉素上闭壳层 B3LYP/RIJCOSX/def2-SVP 计算的 SCF 收敛和计时比较。"
 
 #: ../../source/contents/essentials/scf.md:1477
 msgid ""
@@ -3193,12 +3408,15 @@ msgid ""
 " of sigma builds. Again, all convergers reach essentially the same final "
 "energy."
 msgstr ""
+"第二个示例是双咪唑配位的低自旋铁血红素基团。这种情况要求更高，因为低自旋 $d^5$ 构型几乎是轨道简并的。尽管如此，所有 ORCA "
+"收敛器都达到了目标。SmartSCF 一阶算法再次需要最少的 Fock 构建和最短的挂钟时间。LeanSCF 收敛紧密但有些不规则，而 TRAH "
+"收敛非常紧密，但 sigma 构建次数较多。同样，所有收敛器最终都达到了基本相同的能量。"
 
 #: ../../source/contents/essentials/scf.md:1483
 msgid ""
 "SCF convergence and timing comparison for a low-spin ferric heme model with "
 "two imidazole ligands."
-msgstr ""
+msgstr "具有两个咪唑配体的低自旋铁血红素模型的 SCF 收敛和计时比较。"
 
 #: ../../source/contents/essentials/scf.md:1486
 msgid ""
@@ -3209,6 +3427,9 @@ msgid ""
 "deliberately difficult single-determinant calculation is useful as a stress "
 "test for the recovery behavior of the SCF algorithms."
 msgstr ""
+"最后一个示例是二茂铁阳离子。从闭壳层二茂铁中移除一个电子会产生一个轨道简并的 $^2E$ 态，该态具有 Jahn--Teller "
+"活性。更合适的处理方法是使用 CAS(2,2) 描述或对简并双重态进行 $g$-ROHF 处理。在这里，故意设置的困难单行列式计算可用作 SCF "
+"算法恢复行为的压力测试。"
 
 #: ../../source/contents/essentials/scf.md:1488
 msgid ""
@@ -3222,6 +3443,10 @@ msgid ""
 "AH launch with a threshold lower by one order of magnitude. This illustrates"
 " the role of the second-chance AH policy."
 msgstr ""
+"LeanSCF(DIIS/SOSCF) 和 TRAH 都很吃力，但最终收敛了。SmartSCF(BFGS) 检测到局部 BFGS "
+"模型没有成效，执行了修复尝试，并最终将控制权交还给 AO-DIIS，从而完成了收敛。因此，拟牛顿法在轨道梯度空间中采取了更剧烈的路径，而 TRAH "
+"进行得更规则，但使用了许多微迭代。SmartSCF(AH) 最初启动过早，拒绝了 AH 步骤，返回到 AO-DIIS，并在稍后以低一个数量级的阈值启动 "
+"AH 后成功。这说明了二次机会 AH 策略的作用。"
 
 #: ../../source/contents/essentials/scf.md:1490
 msgid ""
@@ -3234,16 +3459,19 @@ msgid ""
 "a solver can efficiently locate a stationary point, but the electronic state"
 " must still be checked."
 msgstr ""
+"在这个病态示例中，SmartSCF 计算收敛到一个后来被发现不稳定的 SCF 解，而稳定性分析重收敛返回到相同的更高能量解。LeanSCF 和 TRAH"
+" "
+"路径找到了更好的解，尽管并非没有遇到实质性的收敛困难。因此，此示例也提醒我们，收敛加速和稳定性分析回答的是不同的问题：求解器可以有效地定位驻点，但必须检查电子态。"
 
 #: ../../source/contents/essentials/scf.md:1496
 msgid ""
 "SCF convergence and timing comparison for the ferricenium ion, a "
 "deliberately difficult orbitally degenerate test case."
-msgstr ""
+msgstr "二茂铁阳离子的 SCF 收敛和计时比较，这是一个故意设置的困难轨道简并测试用例。"
 
 #: ../../source/contents/essentials/scf.md:1501
 msgid "Table of Convergence Tolerances"
-msgstr ""
+msgstr "收敛容差表"
 
 #: ../../source/contents/essentials/scf.md:1503
 #, python-format
@@ -3252,14 +3480,16 @@ msgid ""
 "converged. ORCA provides compound convergence keywords, either as simple "
 "input keywords such as `! TightSCF` or in the `%scf` block:"
 msgstr ""
+"在讨论求解器选择之前，定义什么是收敛很重要。ORCA 提供复合收敛关键字，既可以作为简单的输入关键字（如 `! TightSCF`），也可以在 "
+"`%scf` 块中提供："
 
 #: ../../source/contents/essentials/scf.md:1511
 msgid "The core scalar tolerances are:"
-msgstr ""
+msgstr "核心标量容差为："
 
 #: ../../source/contents/essentials/scf.md:1516
 msgid "Basic SCF convergence variables."
-msgstr ""
+msgstr "基本 SCF 收敛变量。"
 
 #: ../../source/contents/essentials/scf.md:1520
 #: ../../source/contents/essentials/scf.md:1553
@@ -3269,7 +3499,7 @@ msgstr "变量"
 
 #: ../../source/contents/essentials/scf.md:1522
 msgid "Normal default"
-msgstr ""
+msgstr "正常默认值"
 
 #: ../../source/contents/essentials/scf.md:1523
 #: ../../source/contents/essentials/scf.md:1558
@@ -3285,7 +3515,7 @@ msgstr "`TolE`"
 
 #: ../../source/contents/essentials/scf.md:1524
 msgid "Energy change between iterations."
-msgstr ""
+msgstr "迭代间的能量变化。"
 
 #: ../../source/contents/essentials/scf.md:1525
 #: ../../source/contents/essentials/scf.md:1528
@@ -3307,7 +3537,7 @@ msgstr "`TolRMSP`"
 
 #: ../../source/contents/essentials/scf.md:1527
 msgid "RMS density change."
-msgstr ""
+msgstr "RMS 密度变化。"
 
 #: ../../source/contents/essentials/scf.md:1529
 #: ../../source/contents/essentials/scf.md:1560
@@ -3323,7 +3553,7 @@ msgstr "`TolMAXP`"
 
 #: ../../source/contents/essentials/scf.md:1530
 msgid "Maximum density change."
-msgstr ""
+msgstr "最大密度变化。"
 
 #: ../../source/contents/essentials/scf.md:1531
 msgid "`1e-5`"
@@ -3343,7 +3573,7 @@ msgstr "`TolErr`"
 
 #: ../../source/contents/essentials/scf.md:1533
 msgid "DIIS error threshold."
-msgstr ""
+msgstr "DIIS 误差阈值。"
 
 #: ../../source/contents/essentials/scf.md:1535
 #: ../../source/contents/essentials/scf.md:1572
@@ -3359,7 +3589,7 @@ msgstr "`TolG`"
 
 #: ../../source/contents/essentials/scf.md:1536
 msgid "Orbital-gradient threshold."
-msgstr ""
+msgstr "轨道梯度阈值。"
 
 #: ../../source/contents/essentials/scf.md:1537
 #: ../../source/contents/essentials/scf.md:1540
@@ -3380,7 +3610,7 @@ msgstr "`TolX`"
 
 #: ../../source/contents/essentials/scf.md:1539
 msgid "Maximum orbital-rotation threshold."
-msgstr ""
+msgstr "最大轨道旋转阈值。"
 
 #: ../../source/contents/essentials/scf.md:1541
 #: ../../source/contents/essentials/scf.md:1604
@@ -3394,7 +3624,7 @@ msgstr "`ConvCheckMode`"
 
 #: ../../source/contents/essentials/scf.md:1542
 msgid "Which convergence criteria are required."
-msgstr ""
+msgstr "需要哪些收敛判据。"
 
 #: ../../source/contents/essentials/scf.md:1543
 msgid "`EnergyCheck`"
@@ -3535,6 +3765,8 @@ msgid ""
 "{cspan}`1` *Normal* (`!NormalSCF`/`Convergence "
 "Normal`/`!MediumSCF`/`Convergence Medium`)"
 msgstr ""
+"{cspan}`1` *Normal*（`!NormalSCF`/`Convergence "
+"Normal`/`!MediumSCF`/`Convergence Medium`）"
 
 #: ../../source/contents/essentials/scf.md:1605
 #: ../../source/contents/essentials/scf.md:1630
@@ -3646,7 +3878,7 @@ msgstr "2e-6"
 #: ../../source/contents/essentials/scf.md:1702
 #, python-brace-format
 msgid "{cspan}`1` *ExtraTight* (`!ExtraTightSCF`/`Convergence ExtraTight`)"
-msgstr ""
+msgstr "{cspan}`1` *ExtraTight*（`!ExtraTightSCF`/`Convergence ExtraTight`）"
 
 #: ../../source/contents/essentials/scf.md:1715
 #: ../../source/contents/essentials/scf.md:1719
@@ -3699,7 +3931,7 @@ msgstr "输入块"
 #: ../../source/contents/essentials/scf.md:1764
 #, python-brace-format
 msgid "{cspan}`2` *Sloppy* (`!SloppySCF`/`Convergence Sloppy`)"
-msgstr ""
+msgstr "{cspan}`2` *Sloppy*（`!SloppySCF`/`Convergence Sloppy`）"
 
 #: ../../source/contents/essentials/scf.md:1765
 #: ../../source/contents/essentials/scf.md:1788
@@ -3859,7 +4091,7 @@ msgstr "`cis`"
 #: ../../source/contents/essentials/scf.md:1787
 #, python-brace-format
 msgid "{cspan}`2` *Loose* (`!LooseSCF`/`Convergence Loose`)"
-msgstr ""
+msgstr "{cspan}`2` *Loose*（`!LooseSCF`/`Convergence Loose`）"
 
 #: ../../source/contents/essentials/scf.md:1797
 #: ../../source/contents/essentials/scf.md:1823
@@ -3877,6 +4109,8 @@ msgid ""
 "{cspan}`2` *Normal* (`!NormalSCF`/`Convergence "
 "Normal`/`!MediumSCF`/`Convergence Medium`)"
 msgstr ""
+"{cspan}`2` *Normal*（`!NormalSCF`/`Convergence "
+"Normal`/`!MediumSCF`/`Convergence Medium`）"
 
 #: ../../source/contents/essentials/scf.md:1816
 msgid "1.0e-3"
@@ -3900,7 +4134,7 @@ msgstr "2.5e-5"
 #: ../../source/contents/essentials/scf.md:1839
 #, python-brace-format
 msgid "{cspan}`2` *Strong* (`!StrongSCF`/`Convergence Strong`)"
-msgstr ""
+msgstr "{cspan}`2` *Strong*（`!StrongSCF`/`Convergence Strong`）"
 
 #: ../../source/contents/essentials/scf.md:1842
 msgid "5.00e-4"
@@ -3925,7 +4159,7 @@ msgstr "6.66e-7"
 #: ../../source/contents/essentials/scf.md:1865
 #, python-brace-format
 msgid "{cspan}`2` *Tight* (`!TightSCF`/`Convergence Tight`)"
-msgstr ""
+msgstr "{cspan}`2` *Tight*（`!TightSCF`/`Convergence Tight`）"
 
 #: ../../source/contents/essentials/scf.md:1868
 msgid "2.5e-4"
@@ -3945,7 +4179,7 @@ msgstr "2.5e-7"
 #: ../../source/contents/essentials/scf.md:1891
 #, python-brace-format
 msgid "{cspan}`2` *VeryTight* (`!VeryTightSCF`/`Convergence VeryTight`)"
-msgstr ""
+msgstr "{cspan}`2` *VeryTight*（`!VeryTightSCF`/`Convergence VeryTight`）"
 
 #: ../../source/contents/essentials/scf.md:1897
 msgid "1.0e-8"
@@ -3984,7 +4218,7 @@ msgstr "`D5Thresh`"
 #: ../../source/contents/essentials/scf.md:1926
 #, python-brace-format
 msgid "{cspan}`2` *ExtraTight* (`!ExtraTightSCF`/`Convergence ExtraTight`)"
-msgstr ""
+msgstr "{cspan}`2` *ExtraTight*（`!ExtraTightSCF`/`Convergence ExtraTight`）"
 
 #: ../../source/contents/essentials/scf.md:1929
 msgid "2.5e-6"
@@ -4004,7 +4238,7 @@ msgstr "2.5e-9"
 #: ../../source/contents/essentials/scf.md:1961
 #, python-brace-format
 msgid "{cspan}`2` *Extreme* (`!ExtremeSCF`/`Convergence Extreme`)"
-msgstr ""
+msgstr "{cspan}`2` *Extreme*（`!ExtremeSCF`/`Convergence Extreme`）"
 
 #: ../../source/contents/essentials/scf.md:1964
 #: ../../source/contents/essentials/scf.md:1970
@@ -4038,6 +4272,9 @@ msgid ""
 "are not adjusted! Hence, it is recommended to use the keywords given above "
 "instead."
 msgstr ""
+"还有一组附加的收敛关键字 `!SCFCONV<n>` 或 `%scf Convergence SCFCONV<n> end`，其中 $n$ = 6--"
+"12（例如 `!SCFCONV8`），它将 `TolE` 设为 $10^{-n}$，并把上面列出的*大多数*其他容差设为相应的数值。但是，有些容差（如 "
+"`Z_Tol`、`TolRMSP` 和 `TolMAXP`）并不会被调整！因此，建议改用上面给出的关键字。"
 
 #: ../../source/contents/essentials/scf.md:2002
 msgid ""
@@ -4056,6 +4293,12 @@ msgid ""
 "the density may not be converged to the number of significant figures "
 "requested by `TolMAXP` and `TolRMSP`."
 msgstr ""
+"若 "
+"`ConvCheckMode=0`，则*所有*收敛判据都必须满足，程序才会认定计算已收敛，这是相当严格的判据。在该模式下，程序还有一些机制：即使某一条收敛判据未满足、但其他判据超额达标，也能判定计算已收敛。`ConvCheckMode=1`"
+" 表示满足一条判据即可。这相当危险，因此务必确保没有任何判据过弱，否则结果将不可靠。默认的 `ConvCheckMode=2` 是一种中等严格程度的检查"
+"---"
+"程序检查总能量和单电子能量的变化。如果总能量与单电子能量之比保持恒定，则自洽场不再波动，可以认为计算已收敛。如果重叠矩阵存在很小的本征值，密度可能无法收敛到"
+" `TolMAXP` 和 `TolRMSP` 所要求的有效数字位数。"
 
 #: ../../source/contents/essentials/scf.md:2004
 msgid ""
@@ -4064,6 +4307,8 @@ msgid ""
 "methods, Excited States runs and Broken Symmetry calculations. You can "
 "overwrite this default behavior by setting `ConvForced=0`."
 msgstr ""
+"`ConvForced` 是一个标志，用于防止在未收敛的波函数上进行耗时的计算。对于 Post-HF 方法、激发态运行和对称破缺计算，其默认值为 "
+"`ConvForced=1`。可以通过设置 `ConvForced=0` 覆盖这一默认行为。"
 
 #: ../../source/contents/essentials/scf.md:2006
 msgid ""
@@ -4080,6 +4325,9 @@ msgid ""
 " and many related tolerances, but not all secondary thresholds are adjusted."
 " The named compound keys above are recommended instead."
 msgstr ""
+"还有一组附加的收敛关键字 `!SCFCONV<n>` 或 `%scf Convergence SCFCONV<n> end`，其中 "
+"$n=6\\ldots12$。它们将 `TolE = 10^{-n}` "
+"以及许多相关容差设为相应数值，但并非所有次要阈值都会被调整。建议改用上面提到的命名复合关键字。"
 
 #: ../../source/contents/essentials/scf.md:2010
 msgid ""
@@ -4088,6 +4336,8 @@ msgid ""
 " is set automatically for post-HF, excited-state, broken-symmetry and "
 "property calculations where non-converged orbitals would be unsafe."
 msgstr ""
+"`ConvForced` 防止在未收敛的波函数上执行昂贵的后 SCF 计算。它默认为依赖于方法的行为，并针对后 "
+"HF、激发态、对称破缺和属性计算自动设置，在这些计算中，未收敛的轨道是不安全的。"
 
 #: ../../source/contents/essentials/scf.md:2015
 msgid "Tips and Tricks"
@@ -4102,6 +4352,9 @@ msgid ""
 "For very difficult open-shell cases, TRAH is the safest globally convergent "
 "algorithm in case the other convergers are struggling."
 msgstr ""
+"**从正确的求解器系列开始。** 对于大多数普通情况，SmartSCF(DIIS)（等同于 "
+"SmartSCF）是最有效的选择，并且结合二阶终结器（SmartSCF(AH)）可以得到高度收敛的波函数。然而，LeanSCF DIIS/SOSCF "
+"是一个强大的默认设置。对于非常困难的开壳层情况，如果其他收敛器遇到困难，TRAH 是最安全的全局收敛算法。"
 
 #: ../../source/contents/essentials/scf.md:2019
 msgid ""
@@ -4118,6 +4371,9 @@ msgid ""
 "troubleshooting that experienced computational chemists have learned to deal"
 " with."
 msgstr ""
+"**不要仅仅增加迭代次数。** 默认的 125 次 SCF 迭代是非常慷慨的。在 50-60 次迭代内无法收敛的计算，极不可能在 100、200、500"
+" 或 1000 "
+"次迭代中收敛。更好的策略是诊断收敛问题并为轨道提供更好的猜测。例如，对于自由基，从相关的闭壳层轨道开始（这几乎总是能平稳收敛）；对于近轨道简并系统，从具有简单、非简并基态的附近离子开始。对于由于弥散函数而处于数值稳定性边缘的计算，首先在没有弥散函数的情况下收敛计算。这就是经验丰富的计算化学家学会处理的那种故障排除。"
 
 #: ../../source/contents/essentials/scf.md:2021
 msgid ""
@@ -4126,6 +4382,8 @@ msgid ""
 "the local basin they may reject steps or hand control back to a more global "
 "solver."
 msgstr ""
+"**不要过早启动局部二阶求解器。** SOSCF、SmartSCF(BFGS)、AH 和 NR "
+"是局部方法。如果它们在远离局部盆地的地方启动，它们可能会拒绝步骤或将控制权交还给更全局的求解器。"
 
 #: ../../source/contents/essentials/scf.md:2023
 msgid ""
@@ -4133,6 +4391,8 @@ msgid ""
 "but has a long tail, use `! Lean2AH` or `SmartHandover` to let LeanSCF "
 "prepare the wavefunction and SmartSCF(AH) finish it."
 msgstr ""
+"**对混合行为使用交接。** 如果 LeanSCF 稳定了开局但有很长的尾部，请使用 `! Lean2AH` 或 `SmartHandover` 让 "
+"LeanSCF 准备波函数，并由 SmartSCF(AH) 完成它。"
 
 #: ../../source/contents/essentials/scf.md:2025
 msgid ""
@@ -4140,6 +4400,8 @@ msgid ""
 "problematic, or the SmartSCF active-submatrix spectrum reports negative "
 "modes, use TRAH rather than forcing a local finalizer."
 msgstr ""
+"**对于真正粗糙的情况使用 TRAH。** 如果 DIIS 振荡、能隙有问题，或者 SmartSCF 活性子矩阵光谱报告了负模式，请使用 TRAH "
+"而不是强制使用局部终结器。"
 
 #: ../../source/contents/essentials/scf.md:2027
 msgid ""
@@ -4147,6 +4409,8 @@ msgid ""
 "use `Print[P_GuessOrb]`, `Rotate`, broken-symmetry tools or stability "
 "analysis to prepare a better initial state."
 msgstr ""
+"**检查轨道。** 如果计算收敛到错误的态，请使用 "
+"`Print[P_GuessOrb]`、`Rotate`、对称破缺工具或稳定性分析来准备更好的初始态。"
 
 #: ../../source/contents/essentials/scf.md:2029
 msgid ""
@@ -4154,6 +4418,7 @@ msgid ""
 "enough if the orbital gradient or DIIS error is still large. This is "
 "especially important for SmartSCF and for response/property calculations."
 msgstr ""
+"**不要依赖仅能量收敛。** 如果轨道梯度或 DIIS 误差仍然很大，小的能量变化是不够的。这对于 SmartSCF 以及响应/属性计算尤为重要。"
 
 #: ../../source/contents/essentials/scf.md:2031
 msgid ""
@@ -4161,14 +4426,16 @@ msgid ""
 "help near-degenerate UHF/UKS cases but is a LeanSCF feature and should not "
 "be mixed with local SOSCF-style optimizers."
 msgstr ""
+"**仅在适用的情况下使用有限温度。** 展宽（Smearing）可以在近简并的 UHF/UKS 情况中提供帮助，但它是 LeanSCF "
+"的功能，不应与局部的 SOSCF 式优化器混合使用。"
 
 #: ../../source/contents/essentials/scf.md:2034
 msgid "Keyword Reference"
-msgstr ""
+msgstr "关键字参考"
 
 #: ../../source/contents/essentials/scf.md:2039
 msgid "Simple input keywords for SCF convergence and solver selection."
-msgstr ""
+msgstr "用于 SCF 收敛和求解器选择的简单输入关键字。"
 
 #: ../../source/contents/essentials/scf.md:2043
 msgid "Keyword"
@@ -4181,7 +4448,7 @@ msgstr "说明"
 #: ../../source/contents/essentials/scf.md:2045
 #, python-brace-format
 msgid "{cspan}`1` *LeanSCF globalizers and local accelerators*"
-msgstr ""
+msgstr "{cspan}`1` *LeanSCF 全局化与局部加速器*"
 
 #: ../../source/contents/essentials/scf.md:2046
 msgid "`DIIS` / `NoDIIS`"
@@ -4189,7 +4456,7 @@ msgstr "`DIIS` / `NoDIIS`"
 
 #: ../../source/contents/essentials/scf.md:2047
 msgid "Enable or disable LeanSCF AO-DIIS."
-msgstr ""
+msgstr "启用或禁用 LeanSCF AO-DIIS。"
 
 #: ../../source/contents/essentials/scf.md:2048
 msgid "`ADIIS` / `NoADIIS`"
@@ -4197,7 +4464,7 @@ msgstr "`ADIIS` / `NoADIIS`"
 
 #: ../../source/contents/essentials/scf.md:2049
 msgid "Enable adaptive/new DIIS settings or restore ordinary DIIS settings."
-msgstr ""
+msgstr "启用自适应/新 DIIS 设置或恢复常规 DIIS 设置。"
 
 #: ../../source/contents/essentials/scf.md:2050
 msgid "`KDIIS` / `MODIIS` / `NoKDIIS` / `NoMODIIS`"
@@ -4205,7 +4472,7 @@ msgstr "`KDIIS` / `MODIIS` / `NoKDIIS` / `NoMODIIS`"
 
 #: ../../source/contents/essentials/scf.md:2051
 msgid "Enable or disable MO-DIIS, i.e. rotation-angle DIIS."
-msgstr ""
+msgstr "启用或禁用 MO-DIIS，即旋转角度 DIIS。"
 
 #: ../../source/contents/essentials/scf.md:2052
 msgid "`SOSCF` / `NoSOSCF`"
@@ -4213,7 +4480,7 @@ msgstr "`SOSCF` / `NoSOSCF`"
 
 #: ../../source/contents/essentials/scf.md:2053
 msgid "Enable or disable SOSCF availability."
-msgstr ""
+msgstr "启用或禁用 SOSCF 可用性。"
 
 #: ../../source/contents/essentials/scf.md:2054
 msgid "`TRAH` / `NoTRAH`"
@@ -4221,7 +4488,7 @@ msgstr "`TRAH` / `NoTRAH`"
 
 #: ../../source/contents/essentials/scf.md:2055
 msgid "Run TRAH or disable automatic TRAH fallback."
-msgstr ""
+msgstr "运行 TRAH 或禁用自动 TRAH 回退。"
 
 #: ../../source/contents/essentials/scf.md:2056
 msgid "`Damp` / `NoDamp`"
@@ -4229,7 +4496,7 @@ msgstr "`Damp` / `NoDamp`"
 
 #: ../../source/contents/essentials/scf.md:2057
 msgid "Enable or disable damping."
-msgstr ""
+msgstr "启用或禁用阻尼。"
 
 #: ../../source/contents/essentials/scf.md:2058
 msgid "`LShift` / `NoLShift`"
@@ -4237,12 +4504,12 @@ msgstr "`LShift` / `NoLShift`"
 
 #: ../../source/contents/essentials/scf.md:2059
 msgid "Enable or disable level shifting."
-msgstr ""
+msgstr "启用或禁用能级移动。"
 
 #: ../../source/contents/essentials/scf.md:2060
 #, python-brace-format
 msgid "{cspan}`1` *SmartSCF*"
-msgstr ""
+msgstr "{cspan}`1` *SmartSCF*"
 
 #: ../../source/contents/essentials/scf.md:2061
 msgid "`SmartSCF` / `SmartSCF(DIIS)` / `SmartSCF(AODIIS)`"
@@ -4252,7 +4519,7 @@ msgstr "`SmartSCF` / `SmartSCF(DIIS)` / `SmartSCF(AODIIS)`"
 msgid ""
 "Full-diagonalization opening followed by SmartSCF AO-DIIS; MO-DIIS, BFGS and"
 " AH/NR are disabled."
-msgstr ""
+msgstr "先进行全对角化开启，随后使用 SmartSCF AO-DIIS；MO-DIIS、BFGS 和 AH/NR 被禁用。"
 
 #: ../../source/contents/essentials/scf.md:2063
 msgid "`SmartSCF(MODIIS)` / `SmartSCF(KDIIS)` / `SmartSCF(MO-DIIS)`"
@@ -4260,11 +4527,11 @@ msgstr "`SmartSCF(MODIIS)` / `SmartSCF(KDIIS)` / `SmartSCF(MO-DIIS)`"
 
 #: ../../source/contents/essentials/scf.md:2064
 msgid "Enable the mixed SmartSCF AO-DIIS and MO-DIIS/KDIIS first-order route."
-msgstr ""
+msgstr "启用混合 SmartSCF AO-DIIS 和 MO-DIIS/KDIIS 一阶路径。"
 
 #: ../../source/contents/essentials/scf.md:2066
 msgid "Enable SmartSCF AO-DIIS followed by BFGS with BDIIS step acceleration."
-msgstr ""
+msgstr "启用 SmartSCF AO-DIIS，随后进行带有 BDIIS 步长加速的 BFGS。"
 
 #: ../../source/contents/essentials/scf.md:2067
 msgid ""
@@ -4276,7 +4543,7 @@ msgstr ""
 
 #: ../../source/contents/essentials/scf.md:2068
 msgid "Explicit aliases for the current AO-DIIS--BFGS/BDIIS route."
-msgstr ""
+msgstr "当前 AO-DIIS--BFGS/BDIIS 路径的显式别名。"
 
 #: ../../source/contents/essentials/scf.md:2069
 msgid ""
@@ -4292,38 +4559,39 @@ msgstr ""
 msgid ""
 "Use an explicit MO-DIIS/KDIIS opening after the first physical point, "
 "followed by BFGS/BDIIS; AO-DIIS is disabled."
-msgstr ""
+msgstr "在第一个物理点后使用显式 MO-DIIS/KDIIS 开启，随后进行 BFGS/BDIIS；AO-DIIS 被禁用。"
 
 #: ../../source/contents/essentials/scf.md:2072
 msgid ""
 "Enable AO-DIIS, MO-DIIS, BFGS/BDIIS and experimental automatic AH fallback."
-msgstr ""
+msgstr "启用 AO-DIIS、MO-DIIS、BFGS/BDIIS 和实验性自动 AH 回退。"
 
 #: ../../source/contents/essentials/scf.md:2074
 msgid "Enable SmartSCF AO-DIIS followed by the explicit AH finalizer."
-msgstr ""
+msgstr "启用 SmartSCF AO-DIIS，随后进行显式 AH 终结。"
 
 #: ../../source/contents/essentials/scf.md:2076
 msgid ""
 "Enable SmartSCF AO-DIIS and MO-DIIS followed by the explicit Newton--Raphson"
 " finalizer."
-msgstr ""
+msgstr "启用 SmartSCF AO-DIIS 和 MO-DIIS，随后进行显式 Newton--Raphson 终结。"
 
 #: ../../source/contents/essentials/scf.md:2078
 msgid ""
 "Start with LeanSCF and hand over to SmartSCF; enables AO-DIIS and MO-DIIS "
 "but leaves current BFGS/BDIIS and second-order fields unchanged."
 msgstr ""
+"以 LeanSCF 开始并移交给 SmartSCF；启用 AO-DIIS 和 MO-DIIS，但保持当前的 BFGS/BDIIS 和二阶场不变。"
 
 #: ../../source/contents/essentials/scf.md:2080
 msgid ""
 "Start with LeanSCF and hand over directly to the pure SmartSCF AH finalizer."
-msgstr ""
+msgstr "以 LeanSCF 开始并直接移交给纯 SmartSCF AH 终结。"
 
 #: ../../source/contents/essentials/scf.md:2083
 #, python-brace-format
 msgid "{cspan}`1` *Solver parameter presets*"
-msgstr ""
+msgstr "{cspan}`1` *求解器参数预设*"
 
 #: ../../source/contents/essentials/scf.md:2084
 msgid "`EasyConv`"
@@ -4333,7 +4601,7 @@ msgstr "`EasyConv`"
 msgid ""
 "Legacy convenience preset; assumes easy convergence and changes damping/DIIS"
 " settings."
-msgstr ""
+msgstr "传统的便利预设；假定容易收敛并更改阻尼/DIIS 设置。"
 
 #: ../../source/contents/essentials/scf.md:2086
 msgid "`NormalConv`"
@@ -4341,7 +4609,7 @@ msgstr "`NormalConv`"
 
 #: ../../source/contents/essentials/scf.md:2087
 msgid "Legacy convenience preset for ordinary convergence-control defaults."
-msgstr ""
+msgstr "用于常规收敛控制默认值的传统便利预设。"
 
 #: ../../source/contents/essentials/scf.md:2088
 msgid "`SlowConv`"
@@ -4351,7 +4619,7 @@ msgstr "`SlowConv`"
 msgid ""
 "Legacy convenience preset for more conservative damping and a longer "
 "convergence path."
-msgstr ""
+msgstr "用于更保守的阻尼和更长收敛路径的传统便利预设。"
 
 #: ../../source/contents/essentials/scf.md:2090
 msgid "`VerySlowConv`"
@@ -4361,7 +4629,7 @@ msgstr "`VerySlowConv`"
 msgid ""
 "Legacy convenience preset with stronger damping and conservative settings "
 "for difficult cases."
-msgstr ""
+msgstr "具有更强阻尼和针对困难情况的保守设置的传统便利预设。"
 
 #: ../../source/contents/essentials/scf.md:2092
 msgid "`SCFCONV<n>`"
@@ -4372,12 +4640,12 @@ msgstr "`SCFCONV<n>`"
 msgid ""
 "Sets `TolE=10^{-n}` and many related tolerances; named convergence keys are "
 "preferred."
-msgstr ""
+msgstr "设置 `TolE=10^{-n}` 及许多相关阈值；推荐使用命名收敛键。"
 
 #: ../../source/contents/essentials/scf.md:2094
 #, python-brace-format
 msgid "{cspan}`1` *Convergence thresholds*"
-msgstr ""
+msgstr "{cspan}`1` *收敛阈值*"
 
 #: ../../source/contents/essentials/scf.md:2095
 msgid ""
@@ -4389,16 +4657,16 @@ msgstr ""
 
 #: ../../source/contents/essentials/scf.md:2096
 msgid "Select compound convergence thresholds."
-msgstr ""
+msgstr "选择复合收敛阈值。"
 
 #: ../../source/contents/essentials/scf.md:2097
 #, python-brace-format
 msgid "{cspan}`1` *Special LeanSCF features*"
-msgstr ""
+msgstr "{cspan}`1` *LeanSCF 特殊功能*"
 
 #: ../../source/contents/essentials/scf.md:2099
 msgid "Enable fractional occupations."
-msgstr ""
+msgstr "启用分数占据。"
 
 #: ../../source/contents/essentials/scf.md:2100
 msgid "`Smear` / `NoSmear`"
@@ -4406,7 +4674,7 @@ msgstr "`Smear` / `NoSmear`"
 
 #: ../../source/contents/essentials/scf.md:2101
 msgid "Enable or disable electronic-temperature smearing."
-msgstr ""
+msgstr "启用或禁用电子温度展宽。"
 
 #: ../../source/contents/essentials/scf.md:2102
 msgid "`FOD`"
@@ -4416,7 +4684,7 @@ msgstr "`FOD`"
 msgid ""
 "Perform [FOD analysis](sec:spectroscopyproperties.fod) with default "
 "settings."
-msgstr ""
+msgstr "使用默认设置执行 [FOD 分析](sec:spectroscopyproperties.fod)。"
 
 #: ../../source/contents/essentials/scf.md:2104
 msgid "`DeltaSCF`"
@@ -4424,7 +4692,7 @@ msgstr "`DeltaSCF`"
 
 #: ../../source/contents/essentials/scf.md:2105
 msgid "Enable Delta-SCF/MOM-style occupation control."
-msgstr ""
+msgstr "启用 Delta-SCF/MOM 风格的占据控制。"
 
 #: ../../source/contents/essentials/scf.md:2106
 msgid "`LSCFalpha`, `LSCFbeta`"
@@ -4432,4 +4700,4 @@ msgstr "`LSCFalpha`, `LSCFbeta`"
 
 #: ../../source/contents/essentials/scf.md:2107
 msgid "Select alpha/beta orbital intervals for the Local-SCF method."
-msgstr ""
+msgstr "为 Local-SCF 方法选择 α/β 轨道区间。"

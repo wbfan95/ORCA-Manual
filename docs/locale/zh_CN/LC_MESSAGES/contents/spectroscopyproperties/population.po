@@ -241,6 +241,10 @@ msgid ""
 "analysis](sec:spectroscopyproperties.fod)), only the Mulliken reduced "
 "orbital charges based on $\\rho^{FOD}$ will be printed."
 msgstr ""
+"请注意，对于 [有限温度 HF 或 KS-"
+"DFT](sec:essentials.scf.leanscf.specialfeatures.finitetemp) 计算（`SmearTemp` "
+"$>$ 0 K、分数占据数或 [FOD 分析](sec:spectroscopyproperties.fod)），只打印基于 $\\rho^{FOD}$"
+" 的 Mulliken 约化轨道电荷。"
 
 #: ../../source/contents/spectroscopyproperties/population.md:143
 msgid "Löwdin Population Analysis"
@@ -1361,6 +1365,9 @@ msgid ""
 "nitrogen atoms local exist in high-spin states (S=3/2). Consider the "
 "following test job:"
 msgstr ""
+"局域自旋功能的使用非常简单。所需做的只是将分子划分为 "
+"[片段](#sec:essentials.fragmentation)。其余步骤会自动完成。例如，考虑处于解离极限的两个氮原子。虽然总自旋态为 "
+"S=0，但两个氮原子局域上处于高自旋态（S=3/2）。考虑以下测试任务："
 
 #: ../../source/contents/spectroscopyproperties/population.md:908
 msgid "and the output:"

@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/contents/essentials/numericalintegration.md:4
 msgid "Numerical Integration Grids"
-msgstr ""
+msgstr "数值积分网格"
 
 #: ../../source/contents/essentials/numericalintegration.md:6
 msgid ""
@@ -33,6 +33,8 @@ msgid ""
 " for that atom, and is composed of an angular and a radial part, that are "
 "defined separately."
 msgstr ""
+"许多量子化学方法（如常规 DFT）都利用预定义网格上的数值积分。通常，这些网格是通过 Becke "
+"的方法将一组原子网格组装成分子网格而构建的。每个单独的原子网格都是基于该原子的优化参数构建的，并由分别定义的角向部分和径向部分组成。"
 
 #: ../../source/contents/essentials/numericalintegration.md:8
 #, python-brace-format
@@ -48,12 +50,16 @@ msgid ""
 "[COSX](sec:essentials.ri.rijcosx) and DFT grids have overall different "
 "requirements, which is why these were optimized separately."
 msgstr ""
+"从 5.0 版本开始，ORCA 对数值积分中使用的求积方案采用了新的方案，即 "
+"[DEFGRIDs](sec:essentials.numericalintegration.defgrid)。它基于与旧网格相同的通用思想，不同之处在于我们使用了机器学习方法，并结合一些最终的人工优化，为周期表中最高至第"
+" 6 行的所有原子找到了最优参数，第 7 行则由此外推得到。更多细节请参阅参考文献 {cite}`Helmich-Paris2021a`。我们还意识到 "
+"[COSX](sec:essentials.ri.rijcosx) 和 DFT 网格在整体上有不同的要求，因此它们是分别进行优化的。"
 
 #: ../../source/contents/essentials/numericalintegration.md:10
 msgid ""
 "The underlying concepts and the construction of the DEFGRIDs are described "
 "in the following sections."
-msgstr ""
+msgstr "以下章节描述了 DEFGRIDs 的基本概念和构建方法。"
 
 #: ../../source/contents/essentials/numericalintegration.md:13
 #, python-brace-format
@@ -62,10 +68,12 @@ msgid ""
 "the SCAN functionals are more sensitive to the choice of the numerical "
 "integration grid than others.{cite}`lehtola2022numstab`."
 msgstr ""
+"某些 DFT 泛函，如 Minnesota 型泛函（M06-2X、M06...）或 SCAN 泛函，比其他泛函对数值积分网格的选择更为敏感 "
+"{cite}`lehtola2022numstab`。"
 
 #: ../../source/contents/essentials/numericalintegration.md:19
 msgid "Angular Grid"
-msgstr ""
+msgstr "角向网格"
 
 #: ../../source/contents/essentials/numericalintegration.md:21
 #, python-brace-format
@@ -82,6 +90,11 @@ msgid ""
 "are in general less efficient than the Lebedev ones, but are useful if one "
 "needs to construct extremely large grids for specific applications."
 msgstr ""
+"角向网格决定了映射球对称性的网格点数量。最常用的角向网格方案是第 n 阶 Lebedev 网格，可以通过 `%method` 块使用 "
+"`AngularGrid` 变量进行控制。未修剪的 `AngularGrid` 对应于下文所示的相应 Lebedev 网格。请注意，可以通过 "
+"`AngularGrid 0` 选择 Treutler 和 Ahlrich {cite}`treutler1994chem` 建议的更简单的 "
+"Gauss-Legendre 角向网格。对于该网格，默认情况下 $\\theta$ 点的数量定义为 $0.4 n_r$，且选择 $\\phi$ "
+"点的数量以避免在极点附近过于密集。Gauss-Legendre 网格通常不如 Lebedev 网格高效，但在需要为特定应用构建超大网格时非常有用。"
 
 #: ../../source/contents/essentials/numericalintegration.md:24
 #, python-brace-format
@@ -92,22 +105,25 @@ msgid ""
 " angluar grid scheme as described in "
 "{numref}`sec:essentials.numericalintegration.gridpruning`."
 msgstr ""
+"默认情况下，ORCA 利用所谓的网格修剪（grid-pruning）来提高所用网格的效率。因此，默认情况下，每当在 ORCA 中选择 "
+"`AngularGrid` 标志时，该数字将指代 "
+"{numref}`sec:essentials.numericalintegration.gridpruning` 中描述的相应角向网格方案。"
 
 #: ../../source/contents/essentials/numericalintegration.md:41
 msgid ""
 "For COSX, the angular grids can be defined via the `AngularGridX` flag, "
 "followed by a list of employed angular grids."
-msgstr ""
+msgstr "对于 COSX，角向网格可以通过 `AngularGridX` 标志定义，后跟所用角向网格的列表。"
 
 #: ../../source/contents/essentials/numericalintegration.md:55
 msgid "Radial Grid"
-msgstr ""
+msgstr "径向网格"
 
 #: ../../source/contents/essentials/numericalintegration.md:57
 msgid ""
 "The number of radial grid points ($n_r$) for a given atom is defined using "
 "the equation first defined by Krack and Köster:"
-msgstr ""
+msgstr "给定原子的径向网格点数（$n_r$）使用 Krack 和 Köster 最早定义的公式确定："
 
 #: ../../source/contents/essentials/numericalintegration.md:59
 msgid "n_r = (15 \\times \\varepsilon - 40) + b \\times ROW"
@@ -120,6 +136,8 @@ msgid ""
 "its original formulation, $b$ was set to $5$, but here it is now optimized "
 "and varies slightly depending on the `AngularGrid` schemes shown above."
 msgstr ""
+"其中 $\\varepsilon$ 在 ORCA 中称为该网格的 `IntAcc`，$b$ 为任意数值，`ROW` "
+"指该原子在周期表中所在的行。在原始表述中，$b$ 设为 $5$，而这里它现已经过优化，并随上文所示的各种 `AngularGrid` 方案略有变化。"
 
 #: ../../source/contents/essentials/numericalintegration.md:72
 msgid ""
@@ -127,20 +145,22 @@ msgid ""
 "$15$ radial points to the atomic grids, as in the previous grid scheme. "
 "These `IntAcc` values were optimized for each angular grid:"
 msgstr ""
+"需要注意的重要一点是，与之前的网格方案一样，`IntAcc` 每增加 $1$，原子网格就会增加 $15$ 个径向点。这些 `IntAcc` "
+"值是针对每个角向网格优化的："
 
 #: ../../source/contents/essentials/numericalintegration.md:77
 msgid ""
 "Optimized `IntAcc` parameters for the exchange-correlation and COSX grids."
-msgstr ""
+msgstr "交换相关网格与 COSX 网格的优化 `IntAcc` 参数。"
 
 #: ../../source/contents/essentials/numericalintegration.md:81
 #: ../../source/contents/essentials/numericalintegration.md:149
 msgid "AngularGrid"
-msgstr ""
+msgstr "AngularGrid"
 
 #: ../../source/contents/essentials/numericalintegration.md:82
 msgid "XC"
-msgstr ""
+msgstr "XC"
 
 #: ../../source/contents/essentials/numericalintegration.md:83
 msgid "COSX"
@@ -228,6 +248,8 @@ msgid ""
 "then defined from a Gauss-Chebyshev quadrature using the so-called M3 "
 "mapping from Treutler and Ahlrich:"
 msgstr ""
+"在确定径向点数 $n_r$ 之后，实际的径向网格由 Gauss-Chebyshev 求积结合 Treutler 和 Ahlrich 提出的所谓 M3 "
+"映射来定义："
 
 #: ../../source/contents/essentials/numericalintegration.md:117
 #, python-brace-format
@@ -245,11 +267,11 @@ msgstr "其中 $-1 \\le x \\le 1$，网格中心（$x=0$）与 $\\xi$ 的值重�
 msgid ""
 "For COSX, the radial grid points can be controlled via the `IntAccX` flag "
 "followed by a list."
-msgstr ""
+msgstr "对于 COSX，径向网格点可以通过 `IntAccX` 标志后跟一个列表来控制。"
 
 #: ../../source/contents/essentials/numericalintegration.md:138
 msgid "Grid Pruning"
-msgstr ""
+msgstr "网格修剪"
 
 #: ../../source/contents/essentials/numericalintegration.md:140
 msgid ""
@@ -259,6 +281,8 @@ msgid ""
 "ORCA will split the atomic grids into five regions represented by Lebedev "
 "grids with the following number of points:"
 msgstr ""
+"大多数方案不是在整个原子上使用单一的角向网格，而是应用所谓的网格修剪，以减少最重要区域之外的网格点数量。ORCA "
+"中最基本的修剪会将原子网格分为五个区域，分别由具有以下点数的 Lebedev 网格表示："
 
 #: ../../source/contents/essentials/numericalintegration.md:145
 msgid ""
@@ -268,23 +292,23 @@ msgstr "ORCA 中使用的不同角向网格方案。数字表示所使用的 Leb
 
 #: ../../source/contents/essentials/numericalintegration.md:150
 msgid "Region 1"
-msgstr ""
+msgstr "区域 1"
 
 #: ../../source/contents/essentials/numericalintegration.md:151
 msgid "Region 2"
-msgstr ""
+msgstr "区域 2"
 
 #: ../../source/contents/essentials/numericalintegration.md:152
 msgid "Region 3"
-msgstr ""
+msgstr "区域 3"
 
 #: ../../source/contents/essentials/numericalintegration.md:153
 msgid "Region 4"
-msgstr ""
+msgstr "区域 4"
 
 #: ../../source/contents/essentials/numericalintegration.md:154
 msgid "Region 5"
-msgstr ""
+msgstr "区域 5"
 
 #: ../../source/contents/essentials/numericalintegration.md:157
 #: ../../source/contents/essentials/numericalintegration.md:164
@@ -363,14 +387,17 @@ msgid ""
 "accordingly. This can increase the grids in these cases by 10-20%, but gives"
 " significantly better results."
 msgstr ""
+"这些区域之间的理想截断值经过了优化，并针对所有原子进行了定义。尽管上述基本网格修剪通过减少原子核附近和远离成键区域的网格点数量提高了相应网格的效率，但如果基组在原子核附近具有极化函数或弥散高斯函数，这可能不是最优的。因此，ORCA"
+" 默认采用自适应修剪方案，该方案会自动针对此类问题改进网格。自适应修剪通过分析位置算符的期望值 $\\langle \\hat r \\rangle$ "
+"来检测核极化、弥散函数和陡峭的基组轨道，并相应地修正网格。在这些情况下，这可能会使网格增加 10-20%，但能提供明显更好的结果。"
 
 #: ../../source/contents/essentials/numericalintegration.md:209
 msgid "The grid pruning can be controlled via the `%method` block."
-msgstr ""
+msgstr "网格修剪可以通过 `%method` 块进行控制。"
 
 #: ../../source/contents/essentials/numericalintegration.md:228
 msgid "Further Options"
-msgstr ""
+msgstr "更多选项"
 
 #: ../../source/contents/essentials/numericalintegration.md:230
 msgid ""
@@ -379,6 +406,7 @@ msgid ""
 "according to the system and method specific requirements, manual changes to "
 "the grid are typically not required."
 msgstr ""
+"还有一些进一步的选项可以修改默认网格选项。然而，由于 ORCA 的自适应网格调整会根据系统和方法特定的要求负责修改网格，因此通常不需要手动更改网格。"
 
 #: ../../source/contents/essentials/numericalintegration.md:235
 msgid "`SpecialGrid`"
@@ -392,40 +420,42 @@ msgid ""
 "increase the radial integration accuracy for a few atoms while maintaining "
 "the chosen grid for all others."
 msgstr ""
+"有时，您可能希望为一些需要特殊处理的原子提高积分精度，而不必普遍增大网格。ORCA 提供了一种基本的 `SpecialGrid` "
+"机制，可以为少数几个原子提高径向积分精度，同时对其余所有原子保持所选网格不变。"
 
 #: ../../source/contents/essentials/numericalintegration.md:253
 msgid ""
 "Starting from ORCA 5.0 it is not necessary to use this option anymore unless"
 " you have very specific reasons. The basis set is considered during the grid"
 " construction and that is automatically extended if needed."
-msgstr ""
+msgstr "从 ORCA 5.0 开始，除非有非常特殊的理由，否则不再需要使用该选项。网格构建时会考虑基组，并在需要时自动扩展。"
 
 #: ../../source/contents/essentials/numericalintegration.md:259
 msgid "Method Specific Grid Control"
-msgstr ""
+msgstr "方法特定的网格控制"
 
 #: ../../source/contents/essentials/numericalintegration.md:261
 msgid ""
 "For some methods like TD-DFT, CP-SCF, or Hessian calculations, the grids are"
 " controlled in their respective input blocks or via specific keywords."
-msgstr ""
+msgstr "对于 TD-DFT、CP-SCF 或 Hessian 计算等某些方法，网格是在各自的输入块中或通过特定关键字进行控制的。"
 
 #: ../../source/contents/essentials/numericalintegration.md:264
 msgid "Grid Options for TD-DFT and CIS"
-msgstr ""
+msgstr "TD-DFT 和 CIS 的网格选项"
 
 #: ../../source/contents/essentials/numericalintegration.md:266
 msgid ""
 "The grids used in CIS or TD-DFT can be changed in their respective blocks:"
-msgstr ""
+msgstr "CIS 或 TD-DFT 所用的网格可以在各自的块中更改："
 
 #: ../../source/contents/essentials/numericalintegration.md:281
 msgid "Grid Options for CP-SCF"
-msgstr ""
+msgstr "CP-SCF 的网格选项"
 
 #: ../../source/contents/essentials/numericalintegration.md:283
 msgid "The CP-SCF grids are changed in the `%method` block:"
-msgstr ""
+msgstr "CP-SCF 网格在 `%method` 块中更改："
 
 #: ../../source/contents/essentials/numericalintegration.md:299
 msgid ""
@@ -434,10 +464,12 @@ msgid ""
 "chosen, rather than an `AngularGrid` scheme. The default is to use the "
 "second COSX grid."
 msgstr ""
+"`Z_GridX_RHS` 仅用于 MP2，此处数字的含义有所不同。它指的是将选用 SCF 中所用的哪一个 COSX 网格，而不是 "
+"`AngularGrid` 方案。默认使用第二个 COSX 网格。"
 
 #: ../../source/contents/essentials/numericalintegration.md:303
 msgid "Grid Options for Hessians"
-msgstr ""
+msgstr "Hessian 的网格选项"
 
 #: ../../source/contents/essentials/numericalintegration.md:305
 msgid ""
@@ -446,6 +478,8 @@ msgid ""
 "derivative terms, we found that it is better to have a slightly higher XC "
 "grid here. The COSX grid can be changed freely:"
 msgstr ""
+"用于计算 Hessian 中 DFT 项的 XC 网格会自动选为比 SCF 网格高一个级别。由于存在二阶导数项，我们发现这里的 XC "
+"网格略高一些更好。COSX 网格则可以自由更改："
 
 #: ../../source/contents/essentials/numericalintegration.md:313
 #, python-brace-format
@@ -458,14 +492,14 @@ msgstr ""
 
 #: ../../source/contents/essentials/numericalintegration.md:316
 msgid "Grid Options for Non-local Functionals"
-msgstr ""
+msgstr "非局域泛函的网格选项"
 
 #: ../../source/contents/essentials/numericalintegration.md:318
 msgid ""
 "The default non-local grid (for VV10 and alike) is defined by `AngularGrid "
 "2`, and is not recommended to be changed. In any case, these can be altered "
 "by using:"
-msgstr ""
+msgstr "默认的非局域网格（用于 VV10 及类似泛函）由 `AngularGrid 2` 定义，不建议更改。无论如何，仍可通过如下方式修改："
 
 #: ../../source/contents/essentials/numericalintegration.md:334
 msgid "The DEFGRIDs"
@@ -489,6 +523,13 @@ msgid ""
 "with drastically increased computational cost and was implemented as a "
 "reference option."
 msgstr ""
+"DEFGRIDs 代表了 ORCA 中可用的最新网格方案，其巨大优势在于比旧方案显著更准确、更稳健，同时保持了相同的网格点数量 "
+"{cite}`Helmich-Paris2021a`。基于对能量、几何结构、频率、激发能和性质的全面测试，开发了三种新的 DEFGRID "
+"选项：`!DEFGRID1`、`!DEFGRID2` 和 `!DEFGRID3`。这些网格方案将自动修正计算中使用的所有网格。DEFGRID1 "
+"的表现本质上与 ORCA 5.0 之前的默认值相同，但更稳健。DEFGRID2 是 ORCA "
+"中的默认设置，预计在各类应用中都能产生足够小的误差。DEFGRID3 "
+"是一种更重、高质量的网格设置，如果将超大网格视为参考，它已接近极限。`!REFGRID` "
+"将创建一个非常紧密、基本收敛的网格，计算成本大幅增加，作为参考选项实现。"
 
 #: ../../source/contents/essentials/numericalintegration.md:339
 msgid ""
@@ -496,6 +537,8 @@ msgid ""
 " for the COSX instead of the default. These numbers can be smaller here and "
 "we exploit this to increase the overall speed."
 msgstr ""
+"TD-DFT 和 CP-SCF 的 `IntAcc` 为 XC 3.467、COSX "
+"3.067，而非默认值。这里可以取较小的数值，我们利用这一点来提升整体速度。"
 
 #: ../../source/contents/essentials/numericalintegration.md:342
 #, python-brace-format
@@ -506,37 +549,40 @@ msgid ""
 "grid scheme, with the third COSX grid being used to update the energy after "
 "the SCF converges and for the gradients."
 msgstr ""
+"从 {numref}`tab:essentials.numericalintegration.defgrid` 可以看出，例如，默认的 SCF XC "
+"网格现在由 `AngularGrid 4` 定义（最后没有额外的最终积分）。默认的 COSX 使用 1,2,3 网格方案，第三个 COSX 网格用于在 "
+"SCF 收敛后更新能量以及用于梯度计算。"
 
 #: ../../source/contents/essentials/numericalintegration.md:348
 msgid ""
 "Detailed grid settings for `DEFGRID1`, `DEFGRID2`, `DEFGRID3`, and "
 "`REFGRID`."
-msgstr ""
+msgstr "`DEFGRID1`、`DEFGRID2`、`DEFGRID3` 和 `REFGRID` 的详细网格设置。"
 
 #: ../../source/contents/essentials/numericalintegration.md:352
 msgid "Setting"
-msgstr ""
+msgstr "设置"
 
 #: ../../source/contents/essentials/numericalintegration.md:353
 msgid "DEFGRID1"
-msgstr ""
+msgstr "DEFGRID1"
 
 #: ../../source/contents/essentials/numericalintegration.md:354
 msgid "DEFGRID2"
-msgstr ""
+msgstr "DEFGRID2"
 
 #: ../../source/contents/essentials/numericalintegration.md:355
 msgid "DEFGRID3"
-msgstr ""
+msgstr "DEFGRID3"
 
 #: ../../source/contents/essentials/numericalintegration.md:356
 msgid "REFGRID"
-msgstr ""
+msgstr "REFGRID"
 
 #: ../../source/contents/essentials/numericalintegration.md:358
 #, python-brace-format
 msgid "{cspan}`4` **SCF:**"
-msgstr ""
+msgstr "{cspan}`4` **SCF：**"
 
 #: ../../source/contents/essentials/numericalintegration.md:360
 #: ../../source/contents/essentials/numericalintegration.md:588
@@ -674,7 +720,7 @@ msgstr "`10,10,10,10,10`"
 #: ../../source/contents/essentials/numericalintegration.md:396
 #, python-brace-format
 msgid "{cspan}`4` **Non-Local:**"
-msgstr ""
+msgstr "{cspan}`4` **非局域：**"
 
 #: ../../source/contents/essentials/numericalintegration.md:398
 msgid "`VdWGridPruning`"
@@ -722,7 +768,7 @@ msgstr "`VdwIntAcc`"
 #: ../../source/contents/essentials/numericalintegration.md:416
 #, python-brace-format
 msgid "{cspan}`4` **TD-DFT & CIS:**"
-msgstr ""
+msgstr "{cspan}`4` **TD-DFT & CIS：**"
 
 #: ../../source/contents/essentials/numericalintegration.md:418
 #: ../../source/contents/essentials/numericalintegration.md:702
@@ -761,7 +807,7 @@ msgstr "`3.467`"
 #: ../../source/contents/essentials/numericalintegration.md:442
 #, python-brace-format
 msgid "{cspan}`4` **CP-SCF:**"
-msgstr ""
+msgstr "{cspan}`4` **CP-SCF：**"
 
 #: ../../source/contents/essentials/numericalintegration.md:444
 #: ../../source/contents/essentials/numericalintegration.md:634
@@ -790,7 +836,7 @@ msgstr "`Z_IntAccXC`"
 #: ../../source/contents/essentials/numericalintegration.md:474
 #, python-brace-format
 msgid "{cspan}`4` **Hessian:**"
-msgstr ""
+msgstr "{cspan}`4` **Hessian：**"
 
 #: ../../source/contents/essentials/numericalintegration.md:476
 #: ../../source/contents/essentials/numericalintegration.md:673
@@ -824,6 +870,9 @@ msgid ""
 "also benchmarked geometries, excitation energies and frequencies, and all "
 "errors are systematically low."
 msgstr ""
+"总体而言，默认网格的误差相当小，对大多数应用来说是合理的。使用默认的 `!DEFGRID2` 针对 GMTKN55 测试集进行基准测试后，我们发现 "
+"DFT 相对于参考网格的误差约为 $0.01 \\pm 0.03$ kcal/mol，COSX 相对于解析积分的误差为 $0.05 \\pm 0.10$"
+" kcal/mol。我们还对几何结构、激发能和频率进行了基准测试，所有误差都系统性偏低。"
 
 #: ../../source/contents/essentials/numericalintegration.md:490
 msgid "However, there might still be cases where an improved grid is needed:"
@@ -859,6 +908,8 @@ msgid ""
 " size close to previous ORCA-version defaults, but still with increased "
 "accuracy."
 msgstr ""
+"需要时，`!DEFGRID3` 非常大且保守——它的设计就是为了覆盖几乎所有这些情况。相比之下，`!DEFGRID1` 给出的网格大小接近以前 ORCA"
+" 版本的默认值，但精度仍有所提高。"
 
 #: ../../source/contents/essentials/numericalintegration.md:501
 msgid "Keywords"
@@ -866,7 +917,7 @@ msgstr "关键字"
 
 #: ../../source/contents/essentials/numericalintegration.md:506
 msgid "Simple input keywords for numerical integration grids."
-msgstr ""
+msgstr "数值积分网格的简单输入关键字。"
 
 #: ../../source/contents/essentials/numericalintegration.md:510
 #: ../../source/contents/essentials/numericalintegration.md:530
@@ -888,7 +939,7 @@ msgstr "`DEFGRID1`"
 
 #: ../../source/contents/essentials/numericalintegration.md:514
 msgid "Select the DEFGRID1 grid scheme"
-msgstr ""
+msgstr "选择 DEFGRID1 网格方案"
 
 #: ../../source/contents/essentials/numericalintegration.md:516
 msgid "`DEFGRID2`"
@@ -896,7 +947,7 @@ msgstr "`DEFGRID2`"
 
 #: ../../source/contents/essentials/numericalintegration.md:517
 msgid "Select the DEFGRID2 grid scheme (default)"
-msgstr ""
+msgstr "选择 DEFGRID2 网格方案（默认）"
 
 #: ../../source/contents/essentials/numericalintegration.md:519
 msgid "`DEFGRID3`"
@@ -904,11 +955,11 @@ msgstr "`DEFGRID3`"
 
 #: ../../source/contents/essentials/numericalintegration.md:520
 msgid "Select the DEFGRID3 grid scheme"
-msgstr ""
+msgstr "选择 DEFGRID3 网格方案"
 
 #: ../../source/contents/essentials/numericalintegration.md:526
 msgid "`%method` block input keywords for numerical integration grids."
-msgstr ""
+msgstr "用于数值积分网格的 `%method` 块输入关键字。"
 
 #: ../../source/contents/essentials/numericalintegration.md:531
 #: ../../source/contents/essentials/numericalintegration.md:670
@@ -919,7 +970,7 @@ msgstr "选项"
 #: ../../source/contents/essentials/numericalintegration.md:534
 #, python-brace-format
 msgid "{cspan}`2` **XC grids (`%method`):**"
-msgstr ""
+msgstr "{cspan}`2` **XC 网格 (`%method`):**"
 
 #: ../../source/contents/essentials/numericalintegration.md:537
 msgid "`0`"
@@ -927,23 +978,23 @@ msgstr "`0`"
 
 #: ../../source/contents/essentials/numericalintegration.md:538
 msgid "Use the simple Gauss-Legendre angular grid"
-msgstr ""
+msgstr "使用简单的 Gauss-Legendre 角向网格"
 
 #: ../../source/contents/essentials/numericalintegration.md:542
 msgid "Use angular-grid scheme 1, Lebedev50"
-msgstr ""
+msgstr "使用角向网格方案 1，Lebedev50"
 
 #: ../../source/contents/essentials/numericalintegration.md:546
 msgid "Use angular-grid scheme 2, Lebedev110"
-msgstr ""
+msgstr "使用角向网格方案 2，Lebedev110"
 
 #: ../../source/contents/essentials/numericalintegration.md:550
 msgid "Use angular-grid scheme 3, Lebedev194"
-msgstr ""
+msgstr "使用角向网格方案 3，Lebedev194"
 
 #: ../../source/contents/essentials/numericalintegration.md:554
 msgid "Use angular-grid scheme 4, Lebedev302"
-msgstr ""
+msgstr "使用角向网格方案 4，Lebedev302"
 
 #: ../../source/contents/essentials/numericalintegration.md:557
 msgid "`5`"
@@ -951,15 +1002,15 @@ msgstr "`5`"
 
 #: ../../source/contents/essentials/numericalintegration.md:558
 msgid "Use angular-grid scheme 5, Lebedev434"
-msgstr ""
+msgstr "使用角向网格方案 5，Lebedev434"
 
 #: ../../source/contents/essentials/numericalintegration.md:562
 msgid "Use angular-grid scheme 6, Lebedev590"
-msgstr ""
+msgstr "使用角向网格方案 6，Lebedev590"
 
 #: ../../source/contents/essentials/numericalintegration.md:566
 msgid "Use angular-grid scheme 7, Lebedev770"
-msgstr ""
+msgstr "使用角向网格方案 7，Lebedev770"
 
 #: ../../source/contents/essentials/numericalintegration.md:569
 #: ../../source/contents/essentials/numericalintegration.md:649
@@ -968,12 +1019,12 @@ msgstr "`5.0`"
 
 #: ../../source/contents/essentials/numericalintegration.md:570
 msgid "Controls the number of radial points"
-msgstr ""
+msgstr "控制径向点数量"
 
 #: ../../source/contents/essentials/numericalintegration.md:572
 #, python-brace-format
 msgid "{cspan}`2` **COSX grids:**"
-msgstr ""
+msgstr "{cspan}`2` **COSX 网格:**"
 
 #: ../../source/contents/essentials/numericalintegration.md:575
 msgid "`1,1,2,4,5`"
@@ -983,7 +1034,7 @@ msgstr "`1,1,2,4,5`"
 msgid ""
 "Define the COSX angular-grid schemes. First three are used in SCF, fourth in"
 " MP2 gradient and fifth for MP2 2nd derivatives"
-msgstr ""
+msgstr "定义 COSX 角向网格方案。前三个用于 SCF，第四个用于 MP2 梯度，第五个用于 MP2 二阶导数"
 
 #: ../../source/contents/essentials/numericalintegration.md:579
 msgid "`3.56,-1,4.5`"
@@ -991,12 +1042,12 @@ msgstr "`3.56,-1,4.5`"
 
 #: ../../source/contents/essentials/numericalintegration.md:580
 msgid "Define the COSX IntAcc values. With `-1`, the default value is used."
-msgstr ""
+msgstr "定义 COSX IntAcc 值。若设为 `-1`，则使用默认值。"
 
 #: ../../source/contents/essentials/numericalintegration.md:582
 #, python-brace-format
 msgid "{cspan}`2` **General:**"
-msgstr ""
+msgstr "{cspan}`2` **常规:**"
 
 #: ../../source/contents/essentials/numericalintegration.md:584
 msgid "`NThetaMax`"
@@ -1008,11 +1059,11 @@ msgstr "`0.4`"
 
 #: ../../source/contents/essentials/numericalintegration.md:586
 msgid "Multiplier for $n_r$ when `AngularGrid = 0`"
-msgstr ""
+msgstr "当 `AngularGrid = 0` 时 $n_r$ 的乘数"
 
 #: ../../source/contents/essentials/numericalintegration.md:590
 msgid "Use adaptive grid pruning (default)"
-msgstr ""
+msgstr "使用自适应网格修剪（默认）"
 
 #: ../../source/contents/essentials/numericalintegration.md:593
 msgid "`OldPruning`"
@@ -1020,11 +1071,11 @@ msgstr "`OldPruning`"
 
 #: ../../source/contents/essentials/numericalintegration.md:594
 msgid "Use the old grid pruning scheme"
-msgstr ""
+msgstr "使用旧版网格修剪方案"
 
 #: ../../source/contents/essentials/numericalintegration.md:598
 msgid "Deactivate grid pruning"
-msgstr ""
+msgstr "停用网格修剪"
 
 #: ../../source/contents/essentials/numericalintegration.md:601
 msgid "`true`/`false`"
@@ -1032,7 +1083,7 @@ msgstr "`true`/`false`"
 
 #: ../../source/contents/essentials/numericalintegration.md:602
 msgid "Reduce grids for H and He by one unit. Default = `true` (recommended)"
-msgstr ""
+msgstr "将 H 和 He 的网格减少一个单位。默认值 = `true`（推荐）"
 
 #: ../../source/contents/essentials/numericalintegration.md:604
 msgid "`BFCut`"
@@ -1044,7 +1095,7 @@ msgstr "`1e-10`"
 
 #: ../../source/contents/essentials/numericalintegration.md:606
 msgid "Basis-function cutoff. Adjusted according to convergence tolerances"
-msgstr ""
+msgstr "基函数截断。根据收敛容差进行调整"
 
 #: ../../source/contents/essentials/numericalintegration.md:608
 msgid "`WeightCut`"
@@ -1056,7 +1107,7 @@ msgstr "`1e-14`"
 
 #: ../../source/contents/essentials/numericalintegration.md:610
 msgid "Grid-weight cutoff"
-msgstr ""
+msgstr "网格权重截断"
 
 #: ../../source/contents/essentials/numericalintegration.md:612
 msgid "`SpecialGridAtoms`"
@@ -1074,6 +1125,8 @@ msgid ""
 "`IntAcc = an`. For `in < 0`, only the specific n'th atom will have its "
 "`IntAcc` value changed to `an`."
 msgstr ""
+"定义哪些原子采用特殊的径向网格设置。最多允许 64 个指派。对于 `in = 0`，不进行任何更改。对于 `in > 0`，原子序数等于 `in` "
+"的所有原子的网格将被更改为 `IntAcc = an`。对于 `in < 0`，仅第 n 个特定原子的 `IntAcc` 值会被更改为 `an`。"
 
 #: ../../source/contents/essentials/numericalintegration.md:616
 msgid "`SpecialGridIntAcc`"
@@ -1085,12 +1138,12 @@ msgstr "`a1, a2, a3,...,an`"
 
 #: ../../source/contents/essentials/numericalintegration.md:618
 msgid "Define the corresponding special IntAcc values"
-msgstr ""
+msgstr "定义相应的特殊 IntAcc 值"
 
 #: ../../source/contents/essentials/numericalintegration.md:620
 #, python-brace-format
 msgid "{cspan}`2` **CP-SCF:**"
-msgstr ""
+msgstr "{cspan}`2` **CP-SCF:**"
 
 #: ../../source/contents/essentials/numericalintegration.md:623
 msgid "`3.467>`"
@@ -1098,7 +1151,7 @@ msgstr "`3.467>`"
 
 #: ../../source/contents/essentials/numericalintegration.md:624
 msgid "XC IntAcc for CP-SCF"
-msgstr ""
+msgstr "CP-SCF 的 XC IntAcc"
 
 #: ../../source/contents/essentials/numericalintegration.md:626
 msgid "`Z_GridXC`"
@@ -1106,7 +1159,7 @@ msgstr "`Z_GridXC`"
 
 #: ../../source/contents/essentials/numericalintegration.md:628
 msgid "XC angular grid for CP-SCF"
-msgstr ""
+msgstr "CP-SCF 的 XC 角向网格"
 
 #: ../../source/contents/essentials/numericalintegration.md:631
 #: ../../source/contents/essentials/numericalintegration.md:699
@@ -1115,28 +1168,28 @@ msgstr "`3.076`"
 
 #: ../../source/contents/essentials/numericalintegration.md:632
 msgid "COSX IntAcc for CP-SCF"
-msgstr ""
+msgstr "CP-SCF 的 COSX IntAcc"
 
 #: ../../source/contents/essentials/numericalintegration.md:636
 msgid "COSX angular grid for CP-SCF"
-msgstr ""
+msgstr "CP-SCF 的 COSX 角向网格"
 
 #: ../../source/contents/essentials/numericalintegration.md:640
 msgid "Select which SCF COSX grid is used on the RHS in MP2-related cases"
-msgstr ""
+msgstr "选择在 MP2 相关情形中右侧（RHS）使用的 SCF COSX 网格"
 
 #: ../../source/contents/essentials/numericalintegration.md:642
 #, python-brace-format
 msgid "{cspan}`2` **Non-Local Methods:**"
-msgstr ""
+msgstr "{cspan}`2` **非局域方法:**"
 
 #: ../../source/contents/essentials/numericalintegration.md:646
 msgid "Angular-grid scheme for non-local functionals"
-msgstr ""
+msgstr "非局域泛函的角向网格方案"
 
 #: ../../source/contents/essentials/numericalintegration.md:650
 msgid "Radial-grid accuracy for non-local functionals"
-msgstr ""
+msgstr "非局域泛函的径向网格精度"
 
 #: ../../source/contents/essentials/numericalintegration.md:652
 msgid "`VdwGridPruning`"
@@ -1144,7 +1197,7 @@ msgstr "`VdwGridPruning`"
 
 #: ../../source/contents/essentials/numericalintegration.md:654
 msgid "Adaptive pruning for the non-local grid (default)"
-msgstr ""
+msgstr "非局域网格的自适应修剪（默认）"
 
 #: ../../source/contents/essentials/numericalintegration.md:656
 msgid "`VdwDistTCut`"
@@ -1152,12 +1205,12 @@ msgstr "`VdwDistTCut`"
 
 #: ../../source/contents/essentials/numericalintegration.md:658
 msgid "Cutoff distance between non-local grid points in angstroem"
-msgstr ""
+msgstr "非局域网格点之间的截断距离（单位为埃）"
 
 #: ../../source/contents/essentials/numericalintegration.md:665
 #, python-format
 msgid "`%freq` block input keywords for Hessian COSX grids."
-msgstr ""
+msgstr "用于 Hessian COSX 网格的 `%freq` 块输入关键字。"
 
 #: ../../source/contents/essentials/numericalintegration.md:674
 msgid "`2,2,2,2`"
@@ -1165,30 +1218,30 @@ msgstr "`2,2,2,2`"
 
 #: ../../source/contents/essentials/numericalintegration.md:675
 msgid "Define the COSX grids used in the Hessian"
-msgstr ""
+msgstr "定义 Hessian 中使用的 COSX 网格"
 
 #: ../../source/contents/essentials/numericalintegration.md:682
 #, python-format
 msgid ""
 "`%tddft` and `%cis` block input keywords for numerical integration grids."
-msgstr ""
+msgstr "用于数值积分网格的 `%tddft` 和 `%cis` 块输入关键字。"
 
 #: ../../source/contents/essentials/numericalintegration.md:692
 #, python-format
 msgid "XC IntAcc for `%tddft` or `%cis`"
-msgstr ""
+msgstr "`%tddft` 或 `%cis` 的 XC IntAcc"
 
 #: ../../source/contents/essentials/numericalintegration.md:696
 #, python-format
 msgid "XC angular grid for `%tddft` or `%cis`"
-msgstr ""
+msgstr "`%tddft` 或 `%cis` 的 XC 角向网格"
 
 #: ../../source/contents/essentials/numericalintegration.md:700
 #, python-format
 msgid "COSX IntAcc for `%tddft` or `%cis`"
-msgstr ""
+msgstr "`%tddft` 或 `%cis` 的 COSX IntAcc"
 
 #: ../../source/contents/essentials/numericalintegration.md:704
 #, python-format
 msgid "COSX angular grid for `%tddft` or `%cis`"
-msgstr ""
+msgstr "`%tddft` 或 `%cis` 的 COSX 角向网格"

@@ -44,6 +44,12 @@ msgid ""
 " EMSL library, and the input format in ORCA is closely related to the "
 "\"GAMESS-US\" format."
 msgstr ""
+"ORCA "
+"提供了大量原生实现的[轨道基组](sec:essentials.basisset.builtin)和[辅助基组](sec:essentials.basisset.aux)，以及各种可与它们组合使用的[有效芯势（ECP）](sec:essentials.basisset.ecps)。在全电子轨道基组选项中，包括[广义和部分广义收缩基组家族](sec:essentials.basisset.builtin.garc)，它们为非相对论和标量相对论计算提供了系统性的基组。为配合"
+" [ZORA、DKH 或 X2C "
+"等标量相对论方法](sec:essentials.relativistic)使用，还提供了专门的[相对论基组](sec:essentials.basisset.builtin.rel)。此外，其他基组可以[从外部文件读入](sec:essentials.basisset.file)。大多数内置基组和"
+" ECP 取自 Basis Set Exchange{cite}`bse2019` 或其前身 EMSL 库，ORCA 的输入格式与“GAMESS-"
+"US”格式密切相关。"
 
 #: ../../source/contents/essentials/basisset.md:10
 msgid "Basic Usage"
@@ -72,6 +78,9 @@ msgid ""
 "case the `def2-ECP`. The explicit control of the ECPs is described in "
 "{numref}`sec:essentials.basisset.ecps`."
 msgstr ""
+"某些基组（如 [Karlsruhe def2](sec:essentials.basisset.builtin.def2)）默认对重元素使用 "
+"[ECP](sec:essentials.basisset.ecps)，本例中为 `def2-ECP`。对 ECP 的显式控制见 "
+"{numref}`sec:essentials.basisset.ecps`。"
 
 #: ../../source/contents/essentials/basisset.md:22
 msgid ""
@@ -79,6 +88,8 @@ msgid ""
 "of-the-identity (RI)](sec:essentials.ri) can be defined in the same way. In "
 "this example, Weigend's universal `def2/J` auxiliary basis is used."
 msgstr ""
+"[恒等算符分解（RI）](sec:essentials.ri)所需的[辅助基组](sec:essentials.basisset.aux)可以用同样的方式定义。在本例中，使用了"
+" Weigend 的通用 `def2/J` 辅助基组。"
 
 #: ../../source/contents/essentials/basisset.md:29
 msgid ""
@@ -89,6 +100,9 @@ msgid ""
 " specified. In scalar relativistic calculations, the default is `SARC/J` "
 "instead."
 msgstr ""
+"请注意，许多计算默认启用 RI（例如[杂化 DFT](sec:modelchemistries.dft.hybriddft) 的 "
+"[RIJCOSX](sec:essentials.ri.rijcosx)）。因此，若无其他指定，`def2/J` "
+"辅助基组也会被默认自动调用。在标量相对论计算中，默认则改为 `SARC/J`。"
 
 #: ../../source/contents/essentials/basisset.md:33
 msgid ""
@@ -101,12 +115,15 @@ msgid ""
 "[RIJDX/RIJONX](sec:essentials.ri.rijonx), and "
 "[RIJCOSX](sec:essentials.ri.rijcosx) approximations."
 msgstr ""
+"`AuxJ` 是 "
+"[RI-J](sec:essentials.ri.rij)、[RIJDX/RIJONX](sec:essentials.ri.rijonx) 和 "
+"[RIJCOSX](sec:essentials.ri.rijcosx) 近似所用的库仑拟合基组。"
 
 #: ../../source/contents/essentials/basisset.md:35
 msgid ""
 "`AuxJK` is the Coulomb- and exchange-fitting basis used for [RI-"
 "JK](sec:essentials.ri.rijk)."
-msgstr ""
+msgstr "`AuxJK` 是 [RI-JK](sec:essentials.ri.rijk) 所用的库仑与交换拟合基组。"
 
 #: ../../source/contents/essentials/basisset.md:36
 msgid ""
@@ -119,6 +136,12 @@ msgid ""
 "allow RI intermediates to be reused in analytical gradients. The fitting "
 "basis must nevertheless be adequate for the correlation calculation."
 msgstr ""
+"`AuxC` 用于 SCF 后动力学电子相关方法中的 RI 积分生成步骤，例如 [RI-"
+"MP2](sec:modelchemistries.mp2.ri)、[RIJK-"
+"MP2](sec:modelchemistries.mp2)、[DLPNO-MP2](sec:modelchemistries.mp2.dlpno) 和"
+" [DLPNO-CC](sec:modelchemistries.mdci.localcorrelation)。在 RIJK-MP2 中，会检查 "
+"`AuxC` 和 `AuxJK` 是否相同；使用相同的合适拟合基组可以使 RI "
+"中间量在解析梯度计算中得以复用。尽管如此，拟合基组必须足以满足相关计算的要求。"
 
 #: ../../source/contents/essentials/basisset.md:38
 msgid ""
@@ -127,6 +150,9 @@ msgid ""
 "orbital basis](sec:essentials.basisset.builtin.f12) (and possibly `AuxC`), "
 "for example:"
 msgstr ""
+"最后，[F12 "
+"方法](sec:modelchemistries.mdci.expcorrelation)除了[专用轨道基组](sec:essentials.basisset.builtin.f12)（可能还有"
+" `AuxC`）之外，还需要互补辅助基组（`CABS`），例如："
 
 #: ../../source/contents/essentials/basisset.md:44
 msgid ""
@@ -156,6 +182,7 @@ msgid ""
 "[atoms](sec:essentials.basisset.atom), or even to [structural "
 "fragments](sec:essentials.basisset.fragments)."
 msgstr ""
+"一般来说，基组可以[指定给特定元素](sec:essentials.basisset.element)、指定给单个[原子](sec:essentials.basisset.atom)，甚至指定给[结构片段](sec:essentials.basisset.fragments)。"
 
 #: ../../source/contents/essentials/basisset.md:76
 msgid ""
@@ -196,6 +223,10 @@ msgid ""
 "entries and invoked by default if the basis is selected in the simple input "
 "or via the `basis` keyword in the `%basis` block."
 msgstr ""
+"下文将概述原生实现的各类基组家族，例如 [Karlsruhe "
+"def2](sec:essentials.basisset.builtin.def2)、[相关一致](sec:essentials.basisset.builtin.cc)以及[广义和部分广义收缩全电子](sec:essentials.basisset.builtin.garc)基组，并列出各自覆盖的元素。如果重元素需要"
+" [ECP](sec:essentials.basisset.ecps)，会在相应的表条目中注明；只要在简单输入中或通过 `%basis` 块中的 "
+"`basis` 关键字选择了该基组，ECP 就会默认被调用。"
 
 #: ../../source/contents/essentials/basisset.md:93
 msgid "Pople Basis Sets"
@@ -1346,6 +1377,10 @@ msgid ""
 "recontracted variants are discussed in "
 "{numref}`sec:essentials.basisset.builtin.rel.def2`."
 msgstr ""
+"Karlsruhe def2 家族的价层极化基组对元素 **H-Kr** 为全电子，对元素 **Rb-Rn** 则自动载入 Stuttgart-"
+"Dresden [有效芯势](sec:essentials.basisset.ecps)。可用的 Karlsruhe def2 基组列表见 "
+"{numref}`tab:essentials.basisset.builtin.def2`。经相对论重新收缩的变体见 "
+"{numref}`sec:essentials.basisset.builtin.rel.def2`。"
 
 #: ../../source/contents/essentials/basisset.md:507
 msgid "Available Karlsruhe def2 basis sets."
@@ -1614,6 +1649,12 @@ msgid ""
 "Karlsruhe dhf basis sets is given in "
 "{numref}`tab:essentials.basisset.builtin.dhf`."
 msgstr ""
+"这些基组由 def2-XVP 基组衍生而来，对 5s、6s、4d、5d 元素以及碘做了少量修改{cite}`Weigend2010-dhf-"
+"XVP`。它们针对修订版 Dirac-Fock ECP（`dhf-ECP`）进行优化，而非 Wood--Boring 型 "
+"ECP（`def2-ECP`）。对 H--Kr 元素，这些基组与相应的 "
+"[def2-XVP](sec:essentials.basisset.builtin.def2) 基组等价。也有用于二分量方法的版本，例如 `dhf-"
+"TZVP-2c`，**但此类方法目前尚未在 ORCA 中实现**。可用的 Karlsruhe dhf 基组列表见 "
+"{numref}`tab:essentials.basisset.builtin.dhf`。"
 
 #: ../../source/contents/essentials/basisset.md:608
 msgid "Available dhf basis sets."
@@ -2151,7 +2192,7 @@ msgstr "添加弥散函数的 `pcX-4`"
 
 #: ../../source/contents/essentials/basisset.md:917
 msgid "Property-Energy Consistent Basis Sets"
-msgstr ""
+msgstr "性质-能量一致基组"
 
 #: ../../source/contents/essentials/basisset.md:919
 #, python-brace-format
@@ -2164,10 +2205,15 @@ msgid ""
 "rusakova2023pecs_p, rusakova2023pecj_se, rusakova2022pecj_si_p, "
 "rusakova2025augpecs_p`"
 msgstr ""
+"由 Rusakova 等人优化的针对核磁共振（NMR）性质的性质-能量一致基组。可用的 PEC 基组列表见 "
+"{numref}`tab:essentials.basisset.builtin.pec`。在 ORCA 中，实现了参考文献 "
+"{cite}`rusakova2025augpecs` 中的 pecS-n 变体。{cite}`rusakova2021pecj, "
+"rusakova2022pecs,rusakova2025augpecs, rusakova2023pecs_p, "
+"rusakova2023pecj_se, rusakova2022pecj_si_p, rusakova2025augpecs_p`"
 
 #: ../../source/contents/essentials/basisset.md:924
 msgid "Available Property-Energy Consistent Basis Sets."
-msgstr ""
+msgstr "可用的性质-能量一致基组。"
 
 #: ../../source/contents/essentials/basisset.md:934
 msgid "`pecS-1`"
@@ -2178,13 +2224,13 @@ msgstr "`pecS-1`"
 #: ../../source/contents/essentials/basisset.md:944
 #: ../../source/contents/essentials/basisset.md:948
 msgid "H, C, N, O, P"
-msgstr ""
+msgstr "H, C, N, O, P"
 
 #: ../../source/contents/essentials/basisset.md:937
 #: ../../source/contents/essentials/basisset.md:941
 #, python-brace-format
 msgid "Modified versions for C, N, O{cite}`rusakova2025augpecs`"
-msgstr ""
+msgstr "C、N、O 的修改版本{cite}`rusakova2025augpecs`"
 
 #: ../../source/contents/essentials/basisset.md:938
 msgid "`pecS-2`"
@@ -2192,7 +2238,7 @@ msgstr "`pecS-2`"
 
 #: ../../source/contents/essentials/basisset.md:942
 msgid "*Augmented variants:*"
-msgstr ""
+msgstr "*增广变体：*"
 
 #: ../../source/contents/essentials/basisset.md:943
 msgid "`aug-pecS-1`"
@@ -2209,7 +2255,7 @@ msgstr "`pecJ-1`"
 #: ../../source/contents/essentials/basisset.md:953
 #: ../../source/contents/essentials/basisset.md:957
 msgid "H, C, N, F, Si, P, Se"
-msgstr ""
+msgstr "H, C, N, F, Si, P, Se"
 
 #: ../../source/contents/essentials/basisset.md:956
 msgid "`pecJ-2`"
@@ -2228,6 +2274,9 @@ msgid ""
 "available HGBS basis sets is given in "
 "{numref}`tab:essentials.basisset.builtin.hgbs`."
 msgstr ""
+"Lehtola "
+"的类氢高斯基组（HGBS）基于模拟真实原子与分子的单电子模型体系构建，是可广泛迁移的精确基组。{cite}`lehtola2020hgbs` 可用 "
+"HGBS 基组列表见 {numref}`tab:essentials.basisset.builtin.hgbs`。"
 
 #: ../../source/contents/essentials/basisset.md:969
 msgid "Naming convention of HGBS basis sets"
@@ -2445,7 +2494,7 @@ msgstr ""
 
 #: ../../source/contents/essentials/basisset.md:1111
 msgid "List of available Partridge basis sets."
-msgstr ""
+msgstr "可用 Partridge 基组列表。"
 
 #: ../../source/contents/essentials/basisset.md:1119
 msgid "`Partridge-1`"
@@ -2497,6 +2546,12 @@ msgid ""
 "ORCA**. A list of availble CRENB basis sets is given in "
 "{numref}`tab:essentials.basisset.builtin.crenb`."
 msgstr ""
+"Christiansen-Ross-Ermler-Nash-"
+"Bursten（CRENB）基组与[有效芯势](sec:essentials.basisset.ecps)可用于大多数元素。{cite}`pacios1985crenbla,"
+" hurley1986crenblb, lajohn1987crenblc, ross1990crenbld, ross1994crenble, "
+"ermler1991crenblf, nash1997crenblg` 请注意，尽管这些 ECP "
+"最初是为自旋轨道耦合（SOC）相互作用而设计的，**ORCA 目前尚未实现使用 ECP 的 SOC 计算**。可用 CRENB 基组列表见 "
+"{numref}`tab:essentials.basisset.builtin.crenb`。"
 
 #: ../../source/contents/essentials/basisset.md:1147
 msgid "List of available CRENB basis sets."
@@ -2633,6 +2688,10 @@ msgid ""
 "{numref}`tab:essentials.basisset.builtin.cc`. Relativistic variants are "
 "discussed in {numref}`sec:essentials.basisset.builtin.rel.cc`."
 msgstr ""
+"相关一致基组由 Dunning "
+"及其合作者开创，此后已发展出众多变体。它们是与相关波函数方法结合使用时最常用的基组之一，尤其适合用于[基组外推](sec:modelchemistries.mdci.basissetextrapolation)。可用相关一致基组列表见"
+" {numref}`tab:essentials.basisset.builtin.cc`。相对论变体在 "
+"{numref}`sec:essentials.basisset.builtin.rel.cc` 中讨论。"
 
 #: ../../source/contents/essentials/basisset.md:1213
 msgid "List of available correlation-consistent basis sets."
@@ -2652,7 +2711,7 @@ msgstr "`cc-pVTZ`"
 
 #: ../../source/contents/essentials/basisset.md:1226
 msgid "H--Kr, Y, Ag, Au"
-msgstr ""
+msgstr "H--Kr, Y, Ag, Au"
 
 #: ../../source/contents/essentials/basisset.md:1228
 msgid "Dunning correlation-consistent polarized triple-$\\zeta$"
@@ -3349,7 +3408,7 @@ msgstr ""
 
 #: ../../source/contents/essentials/basisset.md:1548
 msgid "SIGMA Basis Sets"
-msgstr ""
+msgstr "SIGMA 基组"
 
 #: ../../source/contents/essentials/basisset.md:1550
 #, python-brace-format
@@ -3364,10 +3423,15 @@ msgid ""
 "SIGMA basis sets may be combined with the corresponding Dunning auxiliary "
 "basis sets. Alternatively, `AutoAux` can be used."
 msgstr ""
+"de la Vega 等人提出的序列改进高斯型轨道（SIGMA）基组。原始基组标记为 SIGMA2 "
+"((a)$\\sigma$XZ2)，{cite}`delavega2023sigma, delavega2025sigma3rdrow` "
+"而精简变体标记为 SIGMA0 ((a)$\\sigma$XZ0)。{cite}`delavega2025reducedsigma` 所有可用的 "
+"SIGMA 基组列表见 {numref}`tab:essentials.basisset.builtin.sigma`。对于 RI 计算，SIGMA "
+"基组可以与相应的 Dunning 辅助基组结合使用。或者，也可以使用 `AutoAux`。"
 
 #: ../../source/contents/essentials/basisset.md:1556
 msgid "List of available SIGMA basis sets."
-msgstr ""
+msgstr "可用 SIGMA 基组列表。"
 
 #: ../../source/contents/essentials/basisset.md:1564
 msgid "`SIGMADZ2`"
@@ -3392,7 +3456,7 @@ msgstr "`AUG-SIGMADZ2`"
 #: ../../source/contents/essentials/basisset.md:1608
 #: ../../source/contents/essentials/basisset.md:1612
 msgid "Augmented by diffuse functions"
-msgstr ""
+msgstr "由弥散函数增广"
 
 #: ../../source/contents/essentials/basisset.md:1580
 msgid "`AUG-SIGMATZ2`"
@@ -3405,7 +3469,7 @@ msgstr "`AUG-SIGMAQZ2`"
 #: ../../source/contents/essentials/basisset.md:1588
 #, python-brace-format
 msgid "{cspan}`3` *Reduced Variants:*"
-msgstr ""
+msgstr "{cspan}`3` *精简变体：*"
 
 #: ../../source/contents/essentials/basisset.md:1589
 msgid "`SIGMADZ0`"
@@ -3445,6 +3509,10 @@ msgid ""
 "{numref}`tab:essentials.basisset.aux.cabs` for the required complementary "
 "auxiliary basis sets (CABS)."
 msgstr ""
+"用于 [F12 计算](sec:modelchemistries.mdci.expcorrelation) 的专用轨道基组（比常规的 D、T、Q-ζ "
+"基组更大！）。可用 F12 基组的列表见 "
+"{numref}`tab:essentials.basisset.builtin.f12`。所需的互补辅助基组（CABS）见 "
+"{numref}`tab:essentials.basisset.aux.cabs`。"
 
 #: ../../source/contents/essentials/basisset.md:1625
 msgid "F12 basis sets."
@@ -3531,6 +3599,11 @@ msgid ""
 "systematically constructed ANO and partially generally contracted families "
 "are described in {ref}`sec:essentials.basisset.builtin.garc`."
 msgstr ""
+"原子自然轨道是一类特殊的基组。它们由一组正交归一的轨道表示，这些轨道对球对称的相关原子密度进行对角化。其核心思想是将尽可能多的信息放入每个基函数中，从而在给定的基函数数量下获得尽可能好的结果。这对于相关计算尤为重要，因为此时基函数数量比原始函数数量更受关注。经典的"
+" ANO-pVnZ 基组基于 cc-pV6Z（或缺失时使用 pc-4）原始函数。{cite}`neese2011jctc` "
+"这些基组非常精确，并且在收缩基函数数量相近的情况下，比 cc-pV$n$Z 对应基组能更快地逼近基组极限，代价是原始函数集大得多。经典的 ANO "
+"基组列表见 {numref}`tab:essentials.basisset.builtin.ano`。更经济、系统构建的 ANO 和部分广义收缩家族在"
+" {ref}`sec:essentials.basisset.builtin.garc` 中描述。"
 
 #: ../../source/contents/essentials/basisset.md:1684
 msgid ""
@@ -3539,12 +3612,14 @@ msgid ""
 " fact, aug-ANO-pVnZ $=$ ANO-pV($n+1$)Z with the highest angular momentum "
 "polarization function deleted."
 msgstr ""
+"**aug-ANO-pVnZ：**用 *spd*、*spdf*、*spdfg* 极化函数集进行完全增广。开销几乎与高一级的基组相当。实际上，aug-"
+"ANO-pVnZ $=$ 去除最高角动量极化函数后的 ANO-pV($n+1$)Z。"
 
 #: ../../source/contents/essentials/basisset.md:1685
 msgid ""
 "**saug-ANO-pVnZ:** augmentation with a single set of *sp* functions. Greatly"
 " enhances the accuracy of the SCF energies but not for correlation energies."
-msgstr ""
+msgstr "**saug-ANO-pVnZ：**用一组 sp 函数进行增广。可显著提高 SCF 能量的精度，但对相关能量则不然。"
 
 #: ../../source/contents/essentials/basisset.md:1691
 msgid "Available atomic natural orbital (ANO) basis sets."
@@ -3677,6 +3752,12 @@ msgid ""
 "set, system size, and hardware; `RIJK/CONV` is especially worth considering "
 "for small and medium-sized calculations."
 msgstr ""
+"ANO "
+"基组是广义收缩的：在给定的角动量内，一个大的原始函数集贡献给多个收缩函数。如果没有合适的积分算法，由此产生的原始积分会使直接计算变得昂贵。SHARK "
+"积分程序提供了用于广义收缩的算法，包括能恢复筛选优势的部分广义收缩策略。特别是，**常规（内存内）RI-JK "
+"实现（`RIJK/CONV`）**是高效执行 ANO 计算的一种有吸引力的方式：库仑和交换积分使用三中心 RI "
+"积分而不是显式的四中心交换积分来评估，并且优化的矩阵收缩可以有效地处理广义收缩。因此，基于 ANO 的 SCF "
+"计算和几何优化无需依赖存储四中心积分。与其他交换算法一样，最佳性能取决于基组、体系大小和硬件；`RIJK/CONV` 特别值得在中小型计算中考虑。"
 
 #: ../../source/contents/essentials/basisset.md:1763
 msgid ""
@@ -3687,12 +3768,15 @@ msgid ""
 "geometry optimizations, a suitable RI-JK treatment should be considered; the"
 " best choice can depend on the calculation."
 msgstr ""
+"前表中的经典 ANO-pVnZ 基组使用了特别庞大的原始函数集。对于原始积分成本至关重要的计算，更紧凑的 [GARC、PARC、adef2 和 EP-"
+"VnZ 家族](sec:essentials.basisset.builtin.garc) 通常更可取。对于几何优化，应考虑合适的 RI-JK "
+"处理；最佳选择可能取决于具体的计算。"
 
 #: ../../source/contents/essentials/basisset.md:1765
 msgid ""
 "The following example illustrates a calculation using a classical ANO basis "
 "and stored four-index integrals:"
-msgstr ""
+msgstr "以下示例说明了使用经典 ANO 基组和存储四中心积分的计算："
 
 #: ../../source/contents/essentials/basisset.md:1780
 msgid "This yields:"
@@ -3711,6 +3795,9 @@ msgid ""
 "results. Also, ANO values extrapolate very well (see section "
 "{ref}`sec:modelchemistries.mdci.basissetextrapolation`)"
 msgstr ""
+"因此，基于 ANO 的 SCF 能量约低 8.5 mEh，相关能约低 6.4 mEh，优于同等大小的 cc 基组。通常，ANO 结果比 cc "
+"结果更接近基组极限。此外，ANO 数值的外推效果也很好（参见 "
+"{ref}`sec:modelchemistries.mdci.basissetextrapolation`）"
 
 #: ../../source/contents/essentials/basisset.md:1798
 msgid ""
@@ -3721,6 +3808,8 @@ msgid ""
 "requirement to use conventional integral storage for SCF, RI-MP2, or other "
 "RI-based methods."
 msgstr ""
+"在这个常规 CCSD(T) 示例中，四中心积分被存储以供复用。这对于相关步骤可能是有利的，但原始积分的成本和存储需求增长迅速。该示例并不意味着 ANO "
+"计算存在一般性的大小限制，也不意味着 SCF、RI-MP2 或其他基于 RI 的方法必须使用常规积分存储。"
 
 #: ../../source/contents/essentials/basisset.md:1800
 msgid ""
@@ -3737,6 +3826,8 @@ msgid ""
 "generation and reconstruct the four-index representation for the selected "
 "correlation algorithm. This is available through the `RI-AO` keyword:"
 msgstr ""
+"这提供了一种高效的 SCF 参考，对于正则 RI-MP2 计算也很有吸引力。对于随后需要四中心积分的相关方法，另一种选择是使用 RI "
+"进行积分生成，并为选定的相关算法重建四中心表示。这可以通过 `RI-AO` 关键字实现："
 
 #: ../../source/contents/essentials/basisset.md:1812
 msgid ""
@@ -3746,6 +3837,8 @@ msgid ""
 "available. The RI approximation introduces an error of less than 0.1 mEh in "
 "the example."
 msgstr ""
+"在此特定示例中，可以使用 AO-CCSD(T) 或 MO-CCSD(T)。重构并存储四中心积分会保留相关的存储成本；当 RI "
+"相关算法可用时，它可以避免这种存储。在该示例中，RI 近似引入的误差小于 0.1 mEh。"
 
 #: ../../source/contents/essentials/basisset.md:1815
 msgid ""
@@ -3755,12 +3848,14 @@ msgid ""
 "RIJK-MP2, where distinct fitting bases are permitted and, when identical, "
 "may offer additional opportunities for reuse."
 msgstr ""
+"对于基于 RI 的四中心积分变换，必须一致地使用拟合基组和变换设置。这不应与 RI-JK 和 RIJK-MP2 支持的独立 `AuxJK` 和 "
+"`AuxC` 插槽混淆，在后者中允许使用不同的拟合基组，且当它们相同时，可能提供额外的重用机会。"
 
 #: ../../source/contents/essentials/basisset.md:1821
 msgid ""
 "ORCA-Specific Generally and Partially Generally Contracted All-Electron "
 "Basis Sets for Relativistic and Nonrelativistic Applications"
-msgstr ""
+msgstr "用于相对论和非相对论应用的 ORCA 专用广义收缩和部分广义收缩全电子基组"
 
 #: ../../source/contents/essentials/basisset.md:1823
 msgid ""
@@ -3774,6 +3869,8 @@ msgid ""
 "(ANOs) throughout, whereas others retain general contractions only for the "
 "essential part and employ uncontracted polarization functions."
 msgstr ""
+"ORCA "
+"提供了一系列相关的全电子基组家族，它们将基组质量的系统性提升与适用于高效积分评估的收缩方式相结合。核心区别在于芯层和价层函数的**基本空间**与描述电子分布变化及动态电子相关所需的**极化空间**。这些家族在构建和收缩这两个空间的方式上有所不同。特别是，有些家族全程使用原子自然轨道（ANO），而另一些家族仅对基本部分保留广义收缩，并采用未收缩的极化函数。"
 
 #: ../../source/contents/essentials/basisset.md:1825
 msgid ""
@@ -3786,6 +3883,11 @@ msgid ""
 "elements**, subject to the availability of the individual basis-set variant."
 " The ccano and acc families cover the lighter elements through Kr."
 msgstr ""
+"主要家族提供双 zeta、三 zeta 和四 zeta（DZ、TZ、QZ）质量，并带有选定的单 "
+"zeta（SZ）变体。针对非相对论（`NR`）和标量相对论（`DKH`、`X2C` 和 "
+"`ZORA`）哈密顿量提供了收缩方案。它们是**全电子**基组，因此不会用 ECP 替换芯层电子。主要的 GARC、PARC、adef2 和 EP-"
+"VnZ 家族涵盖了从 H 到 Rn 的元素（**不包括 f 区元素**），具体取决于各个基组变体的可用性。ccano 和 acc 家族涵盖了从 H 到 "
+"Kr 的较轻元素。"
 
 #: ../../source/contents/essentials/basisset.md:1827
 #, python-brace-format
@@ -3798,6 +3900,9 @@ msgid ""
 "not literal input strings. Use the actual basis-set name, such as `EP-"
 "VTZ-X2C`."
 msgstr ""
+"{numref}`tab:essentials.basisset.builtin.garc` 中的命名模式总结了这些家族。此处 `n` "
+"表示基数（D、T、Q 或 S，视可用情况而定），`<ham>` 表示哈密顿量后缀。可选的芯层极化和弥散修饰以 `<c>` 或 `<cp>` 和 "
+"`<D>` 示意性地标出。这些是**描述命名模式的占位符**，而非字面输入字符串。请使用实际的基组名称，例如 `EP-VTZ-X2C`。"
 
 #: ../../source/contents/essentials/basisset.md:1830
 msgid ""
@@ -3810,16 +3915,18 @@ msgid ""
 "valence basis without the required core-polarization functions should not be"
 " assumed to provide a balanced description."
 msgstr ""
+"弥散和芯层极化扩展**并非普遍可用**。在多个家族中，这些额外函数仅适用于周期表的部分元素，通常止于 Kr，即使未增强的基组延伸至 "
+"Rn。可用性也取决于基数。父基组的存在并不意味着相应的弥散或芯层极化变体一定存在。对于芯层相关，不应假定没有所需芯层极化函数的标准价层基组能提供平衡的描述。"
 
 #: ../../source/contents/essentials/basisset.md:1836
 msgid ""
 "Generally and partially generally contracted all-electron basis-set "
 "families."
-msgstr ""
+msgstr "广义收缩和部分广义收缩全电子基组家族。"
 
 #: ../../source/contents/essentials/basisset.md:1840
 msgid "Family / naming pattern"
-msgstr ""
+msgstr "家族 / 命名模式"
 
 #: ../../source/contents/essentials/basisset.md:1841
 #: ../../source/contents/essentials/basisset.md:2786
@@ -3832,7 +3939,7 @@ msgstr "元素"
 
 #: ../../source/contents/essentials/basisset.md:1842
 msgid "Construction and principal use"
-msgstr ""
+msgstr "构建与主要用途"
 
 #: ../../source/contents/essentials/basisset.md:1843
 msgid "`GARC-ANO(n)-<ham>`"
@@ -3844,13 +3951,13 @@ msgstr "`GARC-ANO(n)-<ham>`"
 #: ../../source/contents/essentials/basisset.md:1853
 #: ../../source/contents/essentials/basisset.md:1856
 msgid "H--Rn (excluding the f-block)"
-msgstr ""
+msgstr "H--Rn（不包括 f 区）"
 
 #: ../../source/contents/essentials/basisset.md:1845
 msgid ""
 "Extensive primitive spaces and full general contraction; high-accuracy ANO "
 "references."
-msgstr ""
+msgstr "广泛的原始函数空间和完全广义收缩；高精度 ANO 参考。"
 
 #: ../../source/contents/essentials/basisset.md:1846
 msgid "`GARC-nZ-<ham>`"
@@ -3860,7 +3967,7 @@ msgstr "`GARC-nZ-<ham>`"
 msgid ""
 "Compact, fully generally contracted ANOs with cardinality-adapted primitive "
 "sets."
-msgstr ""
+msgstr "紧凑、完全广义收缩的 ANO，具有基数适配的原始函数集。"
 
 #: ../../source/contents/essentials/basisset.md:1849
 msgid "`PARC-<cp>nZVP<D>-<ham>`"
@@ -3870,7 +3977,7 @@ msgstr "`PARC-<cp>nZVP<D>-<ham>`"
 msgid ""
 "GARC-like generally contracted essential functions with extended, "
 "uncontracted polarization functions."
-msgstr ""
+msgstr "具有 GARC 风格广义收缩的基本函数，以及扩展的、未收缩的极化函数。"
 
 #: ../../source/contents/essentials/basisset.md:1852
 msgid "`adef2-<cp>nZVP<D>-<ham>`"
@@ -3880,7 +3987,7 @@ msgstr "`adef2-<cp>nZVP<D>-<ham>`"
 msgid ""
 "Recontracted def2-type essential space with the parent def2 polarization "
 "pattern."
-msgstr ""
+msgstr "重新收缩的 def2 型基本空间，带有父代 def2 极化模式。"
 
 #: ../../source/contents/essentials/basisset.md:1855
 msgid "`<c>EP-VnZ<D>-<ham>`"
@@ -3890,7 +3997,7 @@ msgstr "`<c>EP-VnZ<D>-<ham>`"
 msgid ""
 "adef2 essential space combined with extended PARC-type polarization; "
 "balanced SCF and correlation quality."
-msgstr ""
+msgstr "adef2 基本空间结合扩展的 PARC 型极化；平衡的自洽场和相关质量。"
 
 #: ../../source/contents/essentials/basisset.md:1858
 msgid "`ccano-nZ-<ham>`"
@@ -3900,7 +4007,7 @@ msgstr "`ccano-nZ-<ham>`"
 msgid ""
 "Fully generally contracted ANOs based on correlation-consistent primitive "
 "sets."
-msgstr ""
+msgstr "基于相关一致原始函数集的完全广义收缩 ANO。"
 
 #: ../../source/contents/essentials/basisset.md:1861
 msgid "`<aug>-acc-<pwC>VnZ-<ham>`"
@@ -3910,11 +4017,11 @@ msgstr "`<aug>-acc-<pwC>VnZ-<ham>`"
 msgid ""
 "Generally contracted ANO essential space with polarization and optional "
 "extensions from the parent correlation-consistent basis sets."
-msgstr ""
+msgstr "具有来自父代相关一致基组的极化和可选扩展的广义收缩 ANO 基本空间。"
 
 #: ../../source/contents/essentials/basisset.md:1866
 msgid "GARC-ANO and GARC-nZ"
-msgstr ""
+msgstr "GARC-ANO 和 GARC-nZ"
 
 #: ../../source/contents/essentials/basisset.md:1868
 msgid ""
@@ -3926,6 +4033,9 @@ msgid ""
 "space can also be computationally demanding, particularly when explicit "
 "four-index integrals are generated."
 msgstr ""
+"**GARC-ANO** 家族使用广泛的原始函数集，为 ANO 收缩提供近乎饱和的起始空间：H--Kr 使用 cc-pV5Z 原始函数，较重元素使用 "
+"ANO-RCC "
+"型原始函数。这使得这些基组适用于高精度参考计算，并用于评估更经济的收缩方式的质量。巨大的原始函数空间在计算上也可能要求很高，特别是在生成显式四中心积分时。"
 
 #: ../../source/contents/essentials/basisset.md:1870
 msgid ""
@@ -3938,10 +4048,13 @@ msgid ""
 "choice for correlated wavefunction calculations where the number of "
 "contracted basis functions is the main cost factor."
 msgstr ""
+"**GARC-nZ** 家族遵循相同的 ANO 理念，但大幅减少了原始函数集。对于给定的基数，它寻求更高质量底层原始基组的灵活性，而不保留 GARC-"
+"ANO 中非常大的原始函数展开。原始函数集基于清理后的 def2 和全电子 x2c "
+"家族，并在适用时使用更高基数的原始函数。因此，对于以收缩基函数数量为主要成本因素的相关波函数计算，GARC-nZ 是一个有吸引力的选择。"
 
 #: ../../source/contents/essentials/basisset.md:1872
 msgid "PARC: extended polarization with a GARC essential space"
-msgstr ""
+msgstr "PARC：具有 GARC 基本空间的扩展极化"
 
 #: ../../source/contents/essentials/basisset.md:1874
 msgid ""
@@ -3954,17 +4067,19 @@ msgid ""
 "in conventional basis sets of the same cardinality, but this additional "
 "flexibility improves the balance between SCF and correlation energies."
 msgstr ""
+"在 **PARC** 中，芯层和价层（基本）部分遵循 GARC "
+"构建，但极化函数由单独的未收缩高斯函数表示。它们的径向指数和角动量组成旨在跨越准确自洽场描述所需的极化空间以及电子相关所需的极化空间。由此产生的极化空间可能比相同基数的传统基组更大且径向更灵活，但这种额外的灵活性改善了自洽场能量与相关能量之间的平衡。"
 
 #: ../../source/contents/essentials/basisset.md:1876
 msgid ""
 "The optional diffuse and core-polarization extensions are intended for "
 "applications that require them; their availability is element- and "
 "cardinality-dependent, as noted above."
-msgstr ""
+msgstr "可选的弥散和芯层极化扩展旨在用于需要它们的应用程序；如上所述，它们的可用性取决于元素和基数。"
 
 #: ../../source/contents/essentials/basisset.md:1878
 msgid "adef2: economical all-electron recontractions"
-msgstr ""
+msgstr "adef2：经济的全电子重新收缩"
 
 #: ../../source/contents/essentials/basisset.md:1880
 msgid ""
@@ -3977,10 +4092,13 @@ msgid ""
 "polarized PARC and EP-VnZ families, adef2 is generally the more economical "
 "option at a given cardinal number."
 msgstr ""
+"**adef2** 家族保留了相应 def2 基组的原始函数集和极化函数，同时对基本芯层和价层空间使用广义收缩函数。它旨在重现 def2 "
+"家族良好的精度和计算成本，同时为非相对论和标量相对论哈密顿量提供一致的**全电子**收缩。与极化程度更高的 PARC 和 EP-VnZ "
+"家族相比，adef2 在给定基数下通常是更经济的选择。"
 
 #: ../../source/contents/essentials/basisset.md:1882
 msgid "EP-VnZ: balancing SCF and correlation accuracy"
-msgstr ""
+msgstr "EP-VnZ：平衡自洽场和相关精度"
 
 #: ../../source/contents/essentials/basisset.md:1884
 msgid ""
@@ -3993,6 +4111,9 @@ msgid ""
 "therefore aims for a useful compromise between computational cost and "
 "systematic accuracy."
 msgstr ""
+"**EP-VnZ**（*扩展极化*）家族结合了 adef2 基本空间与为 PARC "
+"开发的更灵活、未收缩的极化空间。其动机在于观察到，对于分子计算，ANO 基本空间并不一定优于适当重新收缩的 def2 "
+"基本空间，而改进的极化空间既有利于自洽场能量，也有利于电子相关的处理。因此，EP-VnZ 旨在计算成本与系统精度之间达成有用的折衷。"
 
 #: ../../source/contents/essentials/basisset.md:1886
 msgid ""
@@ -4004,10 +4125,13 @@ msgid ""
 "electrons are correlated; the unaugmented EP-VnZ basis sets are not "
 "automatically core-valence correlation bases."
 msgstr ""
+"`EP-VDZ`、`EP-VTZ` 和 `EP-VQZ` 系列提供了依次更大的极化空间和不断提高的基组质量。相应的 adef2 "
+"基组是有用的低成本替代方案。在可用时，弥散（`D`）变体可能适用于阴离子、弥散密度和响应性质。当芯层电子被相关时，应考虑芯层极化扩展；未增强的 EP-"
+"VnZ 基组并非自动成为芯层-价层相关基组。"
 
 #: ../../source/contents/essentials/basisset.md:1888
 msgid "ccano and acc families"
-msgstr ""
+msgstr "ccano 和 acc 家族"
 
 #: ../../source/contents/essentials/basisset.md:1890
 msgid ""
@@ -4017,6 +4141,9 @@ msgid ""
 " hierarchy and offers a useful comparison with GARC basis sets built from "
 "def2-derived primitives."
 msgstr ""
+"**ccano-nZ** 家族探索了由相关一致原始函数构建的完全广义收缩 "
+"ANO，这些原始函数通常取自更高一级的基数。它保留了与相关一致层级的紧密联系，并提供了与由 def2 派生原始函数构建的 GARC "
+"基组进行比较的有用途径。"
 
 #: ../../source/contents/essentials/basisset.md:1892
 msgid ""
@@ -4028,10 +4155,13 @@ msgid ""
 "contrast to fully generally contracted ccano, this is a **partially "
 "generally contracted** construction."
 msgstr ""
+"**acc-pVnZ** 家族则以 ANO "
+"形式重新收缩相应相关一致基组的*基本*部分，保留父基组的极化函数作为独立函数。在已实现的情况下，弥散函数和芯层极化函数可以从各自的增强型或芯层-"
+"价层相关一致家族中提供。与完全广义收缩的 ccano 相比，这是一种**部分广义收缩**的构建方式。"
 
 #: ../../source/contents/essentials/basisset.md:1894
 msgid "Choosing a basis set and auxiliary basis"
-msgstr ""
+msgstr "选择基组和辅助基组"
 
 #: ../../source/contents/essentials/basisset.md:1896
 #, python-brace-format
@@ -4046,12 +4176,16 @@ msgid ""
 "practical advice on the use of general contractions, including `RIJK/CONV`, "
 "is given in {ref}`sec:essentials.basisset.builtin.ano.efficient`."
 msgstr ""
+"对于具有一致哈密顿量覆盖的高效全电子计算，**adef2** 是一个有用的经济起点。当需要对自洽场和相关能量进行更平衡的描述时，**EP-VnZ** "
+"特别有吸引力。**GARC-nZ** 和 **GARC-ANO** 强调 ANO 构建，而 **PARC** 和 **acc** "
+"提供了部分广义收缩的替代方案。这些家族的相对性能取决于计算、所需的精度和积分算法；关于广义收缩（包括 `RIJK/CONV`）使用的实用建议，请参见 "
+"{ref}`sec:essentials.basisset.builtin.ano.efficient`。"
 
 #: ../../source/contents/essentials/basisset.md:1898
 msgid ""
 "For scalar-relativistic calculations, the orbital basis and Hamiltonian "
 "should be chosen consistently. For example:"
-msgstr ""
+msgstr "对于标量相对论计算，应一致地选择轨道基组和哈密顿量。例如："
 
 #: ../../source/contents/essentials/basisset.md:1909
 msgid ""
@@ -4064,6 +4198,10 @@ msgid ""
 "sufficiently accurate identical `AuxC` and `AuxJK` basis can permit the "
 "reuse of RI intermediates in analytical gradients."
 msgstr ""
+"`AutoAux` 关键字为所选轨道基组生成辅助拟合基组。并非这些家族的每个成员都存在专用的优化 `AuxJ`、`AuxJK` 或 `AuxC` "
+"拟合集。当使用 RI-JK 或相关方法时，拟合基组应足够大以满足预期的精度，并且可以通过 `!PrintBasis` 检查实际的基组选择。对于 "
+"[RIJK-MP2](sec:modelchemistries.mp2)，使用足够准确且相同的 `AuxC` 和 `AuxJK` "
+"基组可以允许在解析梯度中重用 RI 中间量。"
 
 #: ../../source/contents/essentials/basisset.md:1914
 msgid "Miscellaneous and Specialized Basis Sets"
@@ -4256,14 +4394,14 @@ msgstr "H--La, Hf--Rn"
 
 #: ../../source/contents/essentials/basisset.md:2009
 msgid "`q-vSZP-ECP` (Li--La, Hf--Rn)"
-msgstr ""
+msgstr "`q-vSZP-ECP` (Li--La, Hf--Rn)"
 
 #: ../../source/contents/essentials/basisset.md:2010
 #, python-brace-format
 msgid ""
 "Polarized, minimal Gaussian basis set by Grimme et al. Non-adaptive "
 "variant.{cite}`grimme2026qvszp`"
-msgstr ""
+msgstr "由 Grimme 等人提出的极化最小高斯基组。非自适应变体。{cite}`grimme2026qvszp`"
 
 #: ../../source/contents/essentials/basisset.md:2011
 msgid "`def2-mSVP`"
@@ -4326,7 +4464,7 @@ msgstr "`MP-SVP`"
 msgid ""
 "def2-SVP basis set modified for MP calculations by Adamo and co-"
 "workers.{cite}`adamo2025mpsvp`"
-msgstr ""
+msgstr "由 Adamo 及其同事修改用于 MP 计算的 def2-SVP 基组。{cite}`adamo2025mpsvp`"
 
 #: ../../source/contents/essentials/basisset.md:2031
 msgid "`DH-SVPD`"
@@ -4339,6 +4477,8 @@ msgid ""
 "hybrid](sec:modelchemistries.dft.doublehybriddft) calculations of weak non-"
 "covalent systems by Adamo and co-workers.{cite}`adamo2019dhsvpd`"
 msgstr ""
+"由 Adamo 及其同事修改用于弱非共价体系 [双杂化](sec:modelchemistries.dft.doublehybriddft) 计算的 "
+"def2-SVPD 基组。{cite}`adamo2019dhsvpd`"
 
 #: ../../source/contents/essentials/basisset.md:2035
 msgid "`lcecp-0-SV(P)`"
@@ -4360,7 +4500,7 @@ msgstr "La--Yb"
 #: ../../source/contents/essentials/basisset.md:2053
 #: ../../source/contents/essentials/basisset.md:2057
 msgid "`lcecp-0` (La--Yb)"
-msgstr ""
+msgstr "`lcecp-0` (La--Yb)"
 
 #: ../../source/contents/essentials/basisset.md:2038
 #: ../../source/contents/essentials/basisset.md:2062
@@ -4369,7 +4509,7 @@ msgstr ""
 msgid ""
 "Large-core ECP basis sets for the lanthanides by Weigend and co-"
 "workers.{cite}`weigend2026lcecp`"
-msgstr ""
+msgstr "由 Weigend 及其同事提出的镧系元素大芯 ECP 基组。{cite}`weigend2026lcecp`"
 
 #: ../../source/contents/essentials/basisset.md:2039
 msgid "`lcecp-0-SVP`"
@@ -4420,7 +4560,7 @@ msgstr "La--Lu"
 #: ../../source/contents/essentials/basisset.md:2077
 #: ../../source/contents/essentials/basisset.md:2081
 msgid "`lcecp-1` (La--Lu)"
-msgstr ""
+msgstr "`lcecp-1` (La--Lu)"
 
 #: ../../source/contents/essentials/basisset.md:2063
 msgid "`lcecp-1-SVP`"
@@ -4453,7 +4593,7 @@ msgstr "`lcecp-2-SV(P)`"
 #: ../../source/contents/essentials/basisset.md:2100
 #: ../../source/contents/essentials/basisset.md:2104
 msgid "Ce--Nd, Tb--Dy"
-msgstr ""
+msgstr "Ce--Nd, Tb--Dy"
 
 #: ../../source/contents/essentials/basisset.md:2085
 #: ../../source/contents/essentials/basisset.md:2089
@@ -4462,7 +4602,7 @@ msgstr ""
 #: ../../source/contents/essentials/basisset.md:2101
 #: ../../source/contents/essentials/basisset.md:2105
 msgid "`lcecp-2` (Ce--Nd, Tb--Dy)"
-msgstr ""
+msgstr "`lcecp-2` (Ce--Nd, Tb--Dy)"
 
 #: ../../source/contents/essentials/basisset.md:2087
 msgid "`lcecp-2-SVP`"
@@ -4506,6 +4646,14 @@ msgid ""
 "auxiliary basis options like `SARC/J` or `AutoAux` can be found in "
 "{numref}`sec:essentials.basisset.aux`."
 msgstr ""
+"采用 "
+"[DKH](sec:essentials.relativistic.dkh)、[ZORA](sec:essentials.relativistic.zora)"
+" 或 [X2C](sec:essentials.relativistic.x2c) 方法的标量相对论计算通常需要专门优化或重新收缩的基组——详见 "
+"{ref}`sec:essentials.relativistic.basissets`。ORCA 为此类计算提供了多种合适的基组，例如重新收缩的 "
+"[Karlsruhe](sec:essentials.basisset.builtin.rel.def2)、[SARC](sec:essentials.basisset.builtin.rel.sarc)"
+" 和 [SARC2](sec:essentials.basisset.builtin.rel.sarc2) "
+"基组，以及多种优化的全电子[相关一致](sec:essentials.basisset.builtin.rel.cc)基组。合适的辅助基组选项（如 "
+"`SARC/J` 或 `AutoAux`）可在 {numref}`sec:essentials.basisset.aux` 中找到。"
 
 #: ../../source/contents/essentials/basisset.md:2129
 msgid "Recontracted Ahlrichs Basis Sets"
@@ -4520,6 +4668,9 @@ msgid ""
 " {ref}`sec:essentials.basisset.builtin.ahlrichs` for the origin of the "
 "legacy definitions with the prefix \"`old-`\"."
 msgstr ""
+"原有 Ahlrichs 基组的各种可用相对论重新收缩变体列表见 "
+"{numref}`tab:essentials.basisset.builtin.rel.ahlrichs`。带“`old-`”前缀的旧版定义的出处请参见"
+" {ref}`sec:essentials.basisset.builtin.ahlrichs` 一节。"
 
 #: ../../source/contents/essentials/basisset.md:2136
 msgid ""
@@ -5000,6 +5151,10 @@ msgid ""
 "implemented in *ORCA***). A list of available basis sets of this family is "
 "given in {numref}`tab:essentials.basisset.builtin.rel.karlsruhex2c`."
 msgstr ""
+"对于使用 X2C 哈密顿量的计算，有覆盖至 Rn 的全电子基组可用。{cite}`Weigend2017-x2c-XVP` “-s”变体（如 "
+"`x2c-TZVPall-s`）为 NMR 屏蔽计算添加了额外的紧致函数。{cite}`Weigend2019-x2c-XVP-s` “-2c”变体（如"
+" `x2c-TZVPall-2c`）面向包含自旋轨道耦合的二分量计算（**请注意，*ORCA* 中尚未实现二分量计算**）。该系列可用基组的列表见 "
+"{numref}`tab:essentials.basisset.builtin.rel.karlsruhex2c`。"
 
 #: ../../source/contents/essentials/basisset.md:2464
 msgid ""
@@ -5144,6 +5299,8 @@ msgid ""
 "DKH3 Hamiltonian and finite nucleus are given in "
 "{numref}`tab:essentials.basisset.builtin.rel.sapporo`."
 msgstr ""
+"针对 DKH3 哈密顿量和有限核优化的 [Sapporo 基组](sec:essentials.basisset.builtin.sapporo) "
+"相对论变体的列表见 {numref}`tab:essentials.basisset.builtin.rel.sapporo`。"
 
 #: ../../source/contents/essentials/basisset.md:2573
 msgid "Relativistic Sapporo basis sets. RH = relativistic Hamiltonian."
@@ -5206,7 +5363,7 @@ msgstr "相对论相关一致基组。RH = 相对论哈密顿量。"
 #: ../../source/contents/essentials/basisset.md:2615
 #, python-brace-format
 msgid "{cspan}`3` *DKH*"
-msgstr ""
+msgstr "{cspan}`3` *DKH*"
 
 #: ../../source/contents/essentials/basisset.md:2617
 msgid "`cc-pVDZ-DK`"
@@ -5240,7 +5397,7 @@ msgstr "`cc-pVDZ-DK3`"
 
 #: ../../source/contents/essentials/basisset.md:2634
 msgid "Cs--Lu, Fr--Lr"
-msgstr ""
+msgstr "Cs--Lu, Fr--Lr"
 
 #: ../../source/contents/essentials/basisset.md:2636
 msgid "For use with 3rd-order DKH"
@@ -5253,7 +5410,7 @@ msgstr "`cc-pVTZ-DK3`"
 #: ../../source/contents/essentials/basisset.md:2638
 #: ../../source/contents/essentials/basisset.md:2642
 msgid "In--Xe, Cs--Lu, Tl--Rn, Fr--Lr"
-msgstr ""
+msgstr "In--Xe, Cs--Lu, Tl--Rn, Fr--Lr"
 
 #: ../../source/contents/essentials/basisset.md:2641
 msgid "`cc-pVQZ-DK3`"
@@ -5411,7 +5568,7 @@ msgstr "添加弥散函数的 `cc-pwCV5Z-DK`，对 H 和 He 等于 `aug-cc-pV5Z-
 #: ../../source/contents/essentials/basisset.md:2706
 #, python-brace-format
 msgid "{cspan}`3` *X2C*"
-msgstr ""
+msgstr "{cspan}`3` *X2C*"
 
 #: ../../source/contents/essentials/basisset.md:2708
 msgid "`cc-pVDZ-X2C`"
@@ -5421,13 +5578,13 @@ msgstr "`cc-pVDZ-X2C`"
 #: ../../source/contents/essentials/basisset.md:2713
 #: ../../source/contents/essentials/basisset.md:2717
 msgid "K, Ca, Rb, Sr, Cs, Ba, Fr, Ra, La-Lu, Ac-Lr"
-msgstr ""
+msgstr "K, Ca, Rb, Sr, Cs, Ba, Fr, Ra, La-Lu, Ac-Lr"
 
 #: ../../source/contents/essentials/basisset.md:2711
 #: ../../source/contents/essentials/basisset.md:2715
 #: ../../source/contents/essentials/basisset.md:2719
 msgid "For use with X2C"
-msgstr ""
+msgstr "用于 X2C"
 
 #: ../../source/contents/essentials/basisset.md:2712
 msgid "`cc-pVTZ-X2C`"
@@ -5514,6 +5671,12 @@ msgid ""
 "Auxiliary basis sets can further be read from external files as described in"
 " {numref}`sec:essentials.basisset.file`."
 msgstr ""
+"[恒等算符分解（RI）](sec:essentials.ri) 技术可用于加速多种类型的计算。任何 RI 方法除了所选的 "
+"[轨道基组](sec:essentials.basisset.builtin) 之外，还需要定义一个合理的辅助基组。ORCA 为 "
+"[`AuxJ`](tab:essentials.basisset.aux.auxj)、[`AuxJK`](tab:essentials.basisset.aux.auxjk)、[`AuxC`](tab:essentials.basisset.aux.auxc)"
+" 和 [`CABS`](tab:essentials.basisset.aux.cabs) 提供了多种内置辅助基组选项，并提供一种称为 "
+"[AutoAux](sec:essentials.basisset.aux.autoaux) 的辅助基组自动生成方法。此外，辅助基组还可以按 "
+"{numref}`sec:essentials.basisset.file` 所述从外部文件读取。"
 
 #: ../../source/contents/essentials/basisset.md:2768
 msgid ""
@@ -5521,6 +5684,8 @@ msgid ""
 "to correctly assign them, is [explained "
 "above](par:essentials.basisset.basicusage.aux)."
 msgstr ""
+"`AuxJ`、`AuxJK`、`AuxC` 和 `CABS` "
+"之间的区别以及如何正确指定它们，已在[上文](par:essentials.basisset.basicusage.aux)中说明。"
 
 #: ../../source/contents/essentials/basisset.md:2774
 msgid "Coulomb-fitting auxiliary basis sets (`AuxJ`)"
@@ -5534,6 +5699,9 @@ msgid ""
 "[RI-J](sec:essentials.ri.rij), [RIJDX/RIJONX](sec:essentials.ri.rijonx), and"
 " [RIJCOSX](sec:essentials.ri.rijcosx) approximations."
 msgstr ""
+"{numref}`tab:essentials.basisset.aux.auxj` 中列出的辅助基组适用于 "
+"[RI-J](sec:essentials.ri.rij)、[RIJDX/RIJONX](sec:essentials.ri.rijonx) 和 "
+"[RIJCOSX](sec:essentials.ri.rijcosx) 近似。"
 
 #: ../../source/contents/essentials/basisset.md:2781
 msgid "Available Coulomb-fitting auxiliary basis sets."
@@ -5559,6 +5727,9 @@ msgid ""
 "[def](sec:essentials.basisset.builtin.ahlrichs) type basis sets. Assumes the"
 " use of ECPs beyond Kr (do not use with DKH/ZORA/X2C)."
 msgstr ""
+"Weigend 的“通用”库仑拟合基组，适用于所有 [def2](sec:essentials.basisset.builtin.def2) 和 "
+"[def](sec:essentials.basisset.builtin.ahlrichs) 类型基组。假定 Kr 之后的元素使用 ECP（请勿与 "
+"DKH/ZORA/X2C 一起使用）。"
 
 #: ../../source/contents/essentials/basisset.md:2791
 msgid "`def2-mTZVP/J`"
@@ -5577,6 +5748,8 @@ msgid ""
 "Weigend's Coulomb-fitting basis for the all-electron "
 "[x2c-XVPall](sec:essentials.basisset.builtin.rel.karlsruhex2c) basis sets"
 msgstr ""
+"Weigend 面向全电子 [x2c-XVPall](sec:essentials.basisset.builtin.rel.karlsruhex2c)"
+" 基组的库仑拟合基组"
 
 #: ../../source/contents/essentials/basisset.md:2801
 msgid "`SARC/J`"
@@ -5596,6 +5769,9 @@ msgid ""
 "the [SARC](sec:essentials.basisset.builtin.rel.sarc) basis sets for the "
 "heavier elements."
 msgstr ""
+"面向全电子计算的通用库仑拟合基组。由直至 Kr 的去收缩 def2/J 以及我们自己为元素周期表其余部分提供的辅助基组组成。适用于在 DKH 或 "
+"ZORA 计算中与 [重新收缩的全电子 def2 版本](sec:essentials.basisset.builtin.rel.def2) 基组（直至"
+" Kr）以及用于较重元素的 [SARC](sec:essentials.basisset.builtin.rel.sarc) 基组配合使用。"
 
 #: ../../source/contents/essentials/basisset.md:2809
 msgid "Coulomb- and exchange-fitting auxiliary basis sets (`AuxJK`)"
@@ -5611,6 +5787,10 @@ msgid ""
 "[RIJCOSX](sec:essentials.ri.rijcosx), but in that case they must be assigned"
 " to `AuxJ` via the `%basis` block."
 msgstr ""
+"{numref}`tab:essentials.basisset.aux.auxjk` 中列出的辅助基组针对 [RI-"
+"JK](sec:essentials.ri.rijk) 近似优化。它们可以安全地用于 "
+"[RI-J](sec:essentials.ri.rij)、[RIJDX/RIJONX](sec:essentials.ri.rijonx) 或 "
+"[RIJCOSX](sec:essentials.ri.rijcosx)，但此时必须通过 `%basis` 块将它们指定为 `AuxJ`。"
 
 #: ../../source/contents/essentials/basisset.md:2816
 msgid "Available Coulomb- and exchange-fitting auxiliary basis sets."
@@ -5624,7 +5804,7 @@ msgstr "`def2/JK`"
 msgid ""
 "Coulomb+Exchange fitting for all "
 "[def2](sec:essentials.basisset.builtin.def2) basis sets"
-msgstr ""
+msgstr "用于所有 [def2](sec:essentials.basisset.builtin.def2) 基组的库仑+交换拟合"
 
 #: ../../source/contents/essentials/basisset.md:2827
 msgid "`def2/JKsmall`"
@@ -6172,6 +6352,13 @@ msgid ""
 "large.{cite}`autoaux` The available settings for `AutoAux` are given in "
 "{numref}`tab:essentials.basisset.keywords.block` with their default values."
 msgstr ""
+"如果所选的轨道基组没有可用的辅助基组，ORCA 可以使用关键字 `AutoAux` 自动生成一个。其指定方式与其他任何拟合基组相同：作为 "
+"`%basis` 块中 `AuxJ/AuxJK/AuxC` 变量的取值，或作为简单输入行中的一个独立关键字（此时三个 Aux "
+"槽位都会填入相同的拟合基组）。`AutoAux` 也可以指定给单个元素或原子——参见 "
+"{ref}`sec:essentials.basisset.element` 节和 "
+"{ref}`sec:essentials.basisset.atom` "
+"节。生成的基组可用于库仑、交换和相关拟合，精度与经优化的辅助基组相当，代价是规模最大可达后者的两倍。{cite}`autoaux` `AutoAux` "
+"的可用设置及其默认值见 {numref}`tab:essentials.basisset.keywords.block`。"
 
 #: ../../source/contents/essentials/basisset.md:3057
 msgid ""
@@ -6194,10 +6381,14 @@ msgid ""
 "An alternative, automatic solution is also implemented -- see "
 "section {ref}`sec:essentials.basisset.lindep-pcd`."
 msgstr ""
+"请注意，如果轨道基组包含弥散函数（例如 aug-cc-pVXZ 系列基组），AutoAux 拟合基组可能包含（近）线性相关。此时，库仑度规的 "
+"Cholesky 分解将会失败，程序很可能崩溃。可以使用 `!PrintBasis` 打印出有问题的辅助基组，并手动删除弥散程度最大的 s 和/或 p "
+"函数，这通常即可解决问题。程序还实现了另一种自动解决方案——参见 {ref}`sec:essentials.basisset.lindep-pcd` "
+"节。"
 
 #: ../../source/contents/essentials/basisset.md:3064
 msgid "Automatic Augmentation of Auxiliary Basis Sets"
-msgstr ""
+msgstr "辅助基组的自动生成"
 
 #: ../../source/contents/essentials/basisset.md:3066
 msgid ""
@@ -6212,6 +6403,10 @@ msgid ""
 "changed using `!CheckAuxDiffuse(L)`, where `L` is the requested maximum "
 "angular momentum."
 msgstr ""
+"如果轨道基组包含弥散函数，AutoAux "
+"可能会导致辅助基组出现线性相关。同时，默认的辅助基组对于增强型轨道基组而言可能并非最优。提高结果质量的另一种方法是向现有辅助基组添加弥散函数。ORCA "
+"提供了一种自动执行此操作的程序，可通过简单输入关键字 `!CheckAuxDiffuse` 请求。默认情况下，将添加最大角动量为 2 "
+"的辅助基函数。这可以通过 `!CheckAuxDiffuse(L)` 进行更改，其中 `L` 是所请求的最大角动量。"
 
 #: ../../source/contents/essentials/basisset.md:3069
 msgid "Effective Core Potentials"
@@ -6279,10 +6474,18 @@ msgid ""
 "al.{cite}`flores2006comput`. The integral evaluation used in ORCA is "
 "described below."
 msgstr ""
+"最大角动量 $L$ 一般定义为 $l_{\\text{max} }^{\\text{atom} } + 1$。计算 ECP 积分所需的参数 "
+"$n_{kl}$、$\\alpha_{kl}$ 和 $d_{kl}$ 已由多位作者发表，其中包括著名的 Los "
+"Alamos（LANL）{cite}`hay1985chem` 与 Stuttgart--"
+"Dresden（SD）{cite}`fuentealba1982chem,szentpaly1982chem,fuentealba1983phys,stoll1984chem,fuentealba1985phys,dolg1987chem,igel1988mol,dolg1989chem,schwerdtfeger1989chem,dolg1989theor,andrae1990theor,kaupp1991chem,kuechle1991mol,dolg1991chem,dolg1992chem,bergner1993mol,dolg1993phys,dolg1993theor,haeussermann1993mol,kuechle1994chem,nicklass1995chem,leininger1996chem,leininger1996chemlett,leininger1997chem,schautz1998theor,wang1998theor,metz2000chem,metz2000theor,martin2001chem,cao2001chem,stoll2002comput,cao2002molec,peterson2003chem,petersonEtAl2003chem,figgen2005chem,lim2005chem,peterson2005theor,yang2005theor,lim2006chem,peterson2006phys,peterson2007chem,moritz2007theor,moritz2008theor,huelsen2009theor,figgen2009chem,weigand2009theor`"
+" 参数组。视 ECP 的具体参数化方式而定，可以在原本非相对论的计算中以半经验方式包含相对论效应。将 $U^{\\text{core} }$ "
+"引入电子哈密顿量会产生两类 ECP 积分：由最大角动量势 $U_L$ "
+"引起的局域（type-1）积分，以及由投影势项导致的半局域（type-2）积分。Flores-Moreno "
+"等人{cite}`flores2006comput` 发表了这些积分的早期实现方案。ORCA 中这些积分的计算方案如下所述。"
 
 #: ../../source/contents/essentials/basisset.md:3084
 msgid "ECP Integral Evaluation and Derivatives"
-msgstr ""
+msgstr "ECP 积分计算与导数"
 
 #: ../../source/contents/essentials/basisset.md:3086
 msgid ""
@@ -6292,29 +6495,31 @@ msgid ""
 "implementation supplies the ECP integrals and derivatives required for "
 "several response and property calculations:"
 msgstr ""
+"ORCA 使用专用的解析 ECP 积分实现（`ECPINT`）来处理有效芯势的局域和半局域部分。除了 ECP "
+"对单电子哈密顿量的贡献外，该实现还提供多种响应和性质计算所需的 ECP 积分及其导数："
 
 #: ../../source/contents/essentials/basisset.md:3092
 msgid ""
 "ECP matrix elements for SCF energies and other calculations using ECPs;"
-msgstr ""
+msgstr "用于 SCF 能量及其他使用 ECP 计算的 ECP 矩阵元；"
 
 #: ../../source/contents/essentials/basisset.md:3093
 msgid ""
 "first nuclear derivatives, both for analytic gradients and for the geometric"
 " CP-SCF right-hand side;"
-msgstr ""
+msgstr "一阶核导数，用于解析梯度及几何 CP-SCF 右端项；"
 
 #: ../../source/contents/essentials/basisset.md:3095
 msgid ""
 "explicit second nuclear derivatives of the ECP operator, needed in analytic "
 "SCF Hessian calculations;"
-msgstr ""
+msgstr "ECP 算符的显式二阶核导数，用于解析 SCF Hessian 矩阵计算；"
 
 #: ../../source/contents/essentials/basisset.md:3097
 msgid ""
 "first magnetic-field derivatives with GIAOs, as required for magnetic "
 "response calculations;"
-msgstr ""
+msgstr "使用 GIAO 的一阶磁场导数，用于磁响应计算；"
 
 #: ../../source/contents/essentials/basisset.md:3099
 #, python-brace-format
@@ -6323,6 +6528,8 @@ msgid ""
 "operator, as required for the electronic magnetizability "
 "({ref}`sec:spectroscopyproperties.nmr.magnetizability`)."
 msgstr ""
+"依赖 GIAO 的 ECP "
+"算符的显式二阶磁场导数，用于电子磁化率（{ref}`sec:spectroscopyproperties.nmr.magnetizability`）。"
 
 #: ../../source/contents/essentials/basisset.md:3103
 msgid ""
@@ -6334,19 +6541,21 @@ msgid ""
 "integrals efficiently and can provide substantial performance improvements, "
 "particularly for derivative and magnetic-response tasks."
 msgstr ""
+"显式 ECP Hessian 贡献是在固定密度下计算的；相应的密度弛豫属于响应方程。因此，这些 ECP 导数的可用性本身并**不**意味着解析 "
+"Hessian 矩阵可用于所有相关方法。该实现旨在高效计算不同的 ECP 积分，并能显著提升性能，特别是在导数和磁响应任务中。"
 
 #: ../../source/contents/essentials/basisset.md:3111
 msgid ""
 "These routines concern the scalar (spin-independent) ECP operator and do not"
 " imply that spin--orbit ECP contributions are available."
-msgstr ""
+msgstr "这些例程涉及标量（自旋无关）ECP 算符，并不意味着自旋-轨道 ECP 贡献可用。"
 
 #: ../../source/contents/essentials/basisset.md:3114
 msgid ""
 "The choice of an ECP and its associated orbital basis set is unchanged. The "
 "ECP integral implementation is selected automatically; no additional input "
 "keyword is required."
-msgstr ""
+msgstr "ECP 及其关联轨道基组的选择保持不变。ECP 积分实现会自动选择；无需额外的输入关键字。"
 
 #: ../../source/contents/essentials/basisset.md:3118
 #, python-brace-format
@@ -6355,6 +6564,8 @@ msgid ""
 "accessible in ORCA through the internal ECP library (see "
 "{numref}`tab:essentials.basisset.ecps` for a listing of keywords)."
 msgstr ""
+"ORCA 通过内部 ECP 库提供了一系列可直接使用的 ECP 参数及相应基组（关键字列表见 "
+"{numref}`tab:essentials.basisset.ecps`）。"
 
 #: ../../source/contents/essentials/basisset.md:3123
 msgid ""
@@ -6404,6 +6615,8 @@ msgid ""
 "{rspan}`1` Karlsruhe def basis sets:\\ def-SV(P), def-SVP, def-TZVP, def-"
 "TZVPP, ma-def-TZVP\\ MINIX"
 msgstr ""
+"{rspan}`1` Karlsruhe def 基组：def-SV(P)、def-SVP、def-TZVP、def-TZVPP、ma-def-TZVP"
+" MINIX"
 
 #: ../../source/contents/essentials/basisset.md:3138
 #: ../../source/contents/essentials/basisset.md:3151
@@ -6454,6 +6667,8 @@ msgid ""
 "{rspan}`3` Karlsruhe def2 basis sets:\\ def2-SVP, def2-TZVP, etc.\\ "
 "def2-SVPD, def2-TZVPD, etc.\\ ma-def2-SVP, ma-def2-TZVP, etc."
 msgstr ""
+"{rspan}`3` Karlsruhe def2 基组：def2-SVP、def2-TZVP 等。def2-SVPD、def2-TZVPD 等。ma-"
+"def2-SVP、ma-def2-TZVP 等。"
 
 #: ../../source/contents/essentials/basisset.md:3147
 #: ../../source/contents/essentials/basisset.md:3164
@@ -6515,6 +6730,9 @@ msgid ""
 "pV$n$Z-PP, cc-pCV$n$Z-PP, aug-cc-pCV$n$Z-PP, cc-pwCV$n$Z-PP, aug-cc-"
 "pwCV$n$Z-PP ($n=$ D, T, Q, 5) cc-pV$n$Z-PP ($n=$ D, T, Q)"
 msgstr ""
+"{rspan}`5` 相关一致基组：cc-pV$n$Z-PP、aug-cc-pV$n$Z-PP、cc-pCV$n$Z-PP、aug-cc-"
+"pCV$n$Z-PP、cc-pwCV$n$Z-PP、aug-cc-pwCV$n$Z-PP（$n=$ D、T、Q、5）cc-pV$n$Z-PP（$n=$ "
+"D、T、Q）"
 
 #: ../../source/contents/essentials/basisset.md:3163
 msgid "Sr--Xe"
@@ -6542,7 +6760,7 @@ msgstr "Na--Cu"
 msgid ""
 "{rspan}`7` LANL basis sets:\\ LANL2DZ, LANL2TZ, LANL2TZ(f), LANL08, "
 "LANL08(f)"
-msgstr ""
+msgstr "{rspan}`7` LANL 基组：LANL2DZ、LANL2TZ、LANL2TZ(f)、LANL08、LANL08(f)"
 
 #: ../../source/contents/essentials/basisset.md:3178
 #: ../../source/contents/essentials/basisset.md:3223
@@ -6632,7 +6850,7 @@ msgstr "B--Mg"
 #: ../../source/contents/essentials/basisset.md:3204
 #, python-brace-format
 msgid "{rspan}`5` vDZP\\ *uniquely compiled for the use with vDZP*"
-msgstr ""
+msgstr "{rspan}`5` vDZP *专为与 vDZP 配套使用而编制*"
 
 #: ../../source/contents/essentials/basisset.md:3207
 #: ../../source/contents/essentials/basisset.md:3243
@@ -6664,7 +6882,7 @@ msgstr "Li--Ne"
 #: ../../source/contents/essentials/basisset.md:3220
 #, python-brace-format
 msgid "{rspan}`8` q$^{avg}$-vSZPs"
-msgstr ""
+msgstr "{rspan}`8` q$^{avg}$-vSZPs"
 
 #: ../../source/contents/essentials/basisset.md:3224
 #: ../../source/contents/essentials/basisset.md:3419
@@ -6763,7 +6981,7 @@ msgstr "La"
 #: ../../source/contents/essentials/basisset.md:3264
 #, python-brace-format
 msgid "{rspan}`13` Weigend lcecp-0-XVP basis sets"
-msgstr ""
+msgstr "{rspan}`13` Weigend lcecp-0-XVP 基组"
 
 #: ../../source/contents/essentials/basisset.md:3265
 #: ../../source/contents/essentials/basisset.md:3298
@@ -6900,7 +7118,7 @@ msgstr "{rspan}`14` `lcecp-1`"
 #: ../../source/contents/essentials/basisset.md:3295
 #, python-brace-format
 msgid "{rspan}`14` Weigend lcecp-1-XVP basis sets"
-msgstr ""
+msgstr "{rspan}`14` Weigend lcecp-1-XVP 基组"
 
 #: ../../source/contents/essentials/basisset.md:3323
 msgid "Lu"
@@ -6914,7 +7132,7 @@ msgstr "{rspan}`4` `lcecp-2`"
 #: ../../source/contents/essentials/basisset.md:3328
 #, python-brace-format
 msgid "{rspan}`4` Weigend lcecp-2-XVP basis sets"
-msgstr ""
+msgstr "{rspan}`4` Weigend lcecp-2-XVP 基组"
 
 #: ../../source/contents/essentials/basisset.md:3338
 #, python-brace-format
@@ -7120,6 +7338,8 @@ msgid ""
 "`def2-ECP`. For others, see the respective [basis set table "
 "entries](sec:essentials.basisset.builtin)."
 msgstr ""
+"请求某些基组时会自动指定与之匹配的 ECP（使用 `NewGTO` 关键字时除外）：例如，“def2”基组使用 "
+"`def2-ECP`。其他基组请参见相应的[基组表条目](sec:essentials.basisset.builtin)。"
 
 #: ../../source/contents/essentials/basisset.md:3438
 msgid ""
@@ -7212,6 +7432,10 @@ msgid ""
 "arbitrary angular momentum with respect to the ECP and therefore use "
 "recontractions of the original parameter sets)."
 msgstr ""
+"以钒的 SD(10,MDF) 为例。该名称表示一个 Stuttgart--Dresden 类型的 ECP，它替代 10 "
+"个芯电子，并衍生自对中性原子的相对论计算。它由角动量为 s、p、d 和 f 的 4 个壳层组成。请注意，f 壳层的展开系数为 "
+"0.0，因此对该有效芯势完全没有贡献。这是所有 SD 势的典型情况（但对于 TURBOMOLE 这类在 ECP "
+"方面不支持任意角动量的程序包而言可能有所不同，因此它们使用对原始参数组重新收缩后的版本）。"
 
 #: ../../source/contents/essentials/basisset.md:3539
 msgid "ECPs and Ghost Atoms"
@@ -7225,6 +7449,8 @@ msgid ""
 "atoms by default. If that is somehow needed, please add `GhostECP true` "
 "under the `%basis` block."
 msgstr ""
+"当输入中定义了幽灵原子时（参见 {ref}`sec:essentials.coordinates.special` "
+"节），默认情况下**不会**为这些原子添加 ECP。如果确有此类需要，请在 `%basis` 块下添加 `GhostECP true`。"
 
 #: ../../source/contents/essentials/basisset.md:3551
 msgid "ECP Embedding"
@@ -7278,6 +7504,9 @@ msgid ""
 "primitives in the first line to indicate that the basis function exponents "
 "should be scaled."
 msgstr ""
+"为简单和一致起见，输入格式与[基组文件](sec:essentials.basisset.file)中使用的格式相同。在此格式中，第一行包含要添加壳层的角动量——可以是整数，也可以是标签（s、p、d、f、g、h、i、k）——以及原始函数的数目。随后每个原始函数各占一行，内容为：(a)"
+" 原始函数的编号（1、2、3、...）；(b) 原始函数的指数；(c) 收缩系数（未归一化）。还可以在第一行中原始函数数目之后加入 `SCALE X` "
+"语句，以指示基函数指数应进行缩放。"
 
 #: ../../source/contents/essentials/basisset.md:3591
 msgid "ORCA always uses spherical harmonic Gaussian functions."
@@ -7297,6 +7526,8 @@ msgid ""
 "confusion, shells with angular momentum 8 can only be specified with a "
 "number, and not with the label \"l\"."
 msgstr ""
+"在其他程序中，s 与 p 的组合壳层有时被标记为 \"L-shells\"。`NewGTO` 格式不支持这种写法；为避免混淆，角动量为 8 "
+"的壳层只能用数字指定，而不能用标签 \"l\" 指定。"
 
 #: ../../source/contents/essentials/basisset.md:3596
 msgid ""
@@ -7317,6 +7548,8 @@ msgid ""
 "you must use `NewECP` or `DelECP` (see section "
 "{ref}`sec:essentials.basisset.ecps`)."
 msgstr ""
+"在此示例中，6-31G 基组被指定给氧原子，此外还向氧原子基组添加了一个指数为 0.4 的极化函数。请注意，`NewGTO` 关键字不会更改给定元素的 "
+"ECP——您必须使用 `NewECP` 或 `DelECP`（参见 {ref}`sec:essentials.basisset.ecps` 节）。"
 
 #: ../../source/contents/essentials/basisset.md:3610
 msgid ""
@@ -7429,6 +7662,15 @@ msgid ""
 "(which is not desired), therefore AutoAux must be requested again for the "
 "fragment. An example is given below:"
 msgstr ""
+"在多层次或 QM/QM 计算中，为不同的[片段](sec:essentials.fragmentation)指派不同的基组可能会带来便利。这可以通过 "
+"`%basis` 输入块中的关键字 `FragBasis`、`FragAuxJ`、`FragAuxJK`、`FragAuxC`、`FragCABS` 和"
+" `FragECP` 来完成，其后接片段编号（编号从 1 开始！）以及 ORCA 库中的标准基组或 ECP（见 "
+"{numref}`sec:essentials.basisset.builtin` 和 "
+"{numref}`tab:essentials.basisset.ecps`）。请注意，与 `NewGTO` 关键字不同，`FragBasis` "
+"还会在适用的情况下更改 "
+"ECP。片段基组会覆盖全局或按元素（{numref}`sec:essentials.basisset.element`）的设定，但仍可被针对单个原子的设定（{numref}`sec:essentials.basisset.atom`）所覆盖。如果为某个片段请求了"
+" AutoAux，则会为每个原子实际选用的轨道基组生成辅助基组，即使该基组在坐标部分中被更改。但是，如果 AutoAux "
+"是针对某个元素或在简单输入中请求的，辅助基组会在指派片段基组之前生成（这并非所期望的），因此必须再次为该片段请求 AutoAux。下面给出一个示例："
 
 #: ../../source/contents/essentials/basisset.md:3718
 #, python-brace-format
@@ -7477,6 +7719,9 @@ msgid ""
 "of what this format looks like here is a part of the `3-21GSP` basis of "
 "Buenker and coworkers {cite}`mitin1996chem,mitin1997comp`:"
 msgstr ""
+"需要提醒的是：在 Windows 下，目录赋值中的反斜杠必须写两遍才能被正确理解！其格式为 Basis Set "
+"Exchange{cite}`bse2019` 中 “GAMESS-US” 所用的格式。为展示这种格式的外观，下面给出 Buenker 等人的 "
+"`3-21GSP` 基组的一部分 {cite}`mitin1996chem,mitin1997comp`："
 
 #: ../../source/contents/essentials/basisset.md:3769
 #, python-brace-format
@@ -7496,7 +7741,7 @@ msgid ""
 "To avoid confusion with combined *s*- and *p*-shells, shells with angular "
 "momentum 8 can only be specified with a number, and not with the label "
 "\"l\"."
-msgstr ""
+msgstr "为避免与 s 和 p 的组合壳层混淆，角动量为 8 的壳层只能用数字指定，而不能用标签 “l” 指定。"
 
 #: ../../source/contents/essentials/basisset.md:3779
 msgid "Linear Dependence"
@@ -7586,6 +7831,10 @@ msgid ""
 " number. If the cutoffs are already tighter than that, for instance when "
 "using `!VeryTightSCF`, than nothing will happen."
 msgstr ""
+"从 ORCA6 开始，新增了一个名为 DiffSThresh 的关键字，用于在发现重叠矩阵的小本征值时控制积分截断参数 `Thresh` 和 "
+"`TCut` 的自动收紧。我们发现这在某些使用弥散基组的计算中十分重要：当上文所示的最小本征值（Smallest "
+"eigenvalue）低于该数值时，这些参数会被设为最小值 `Thresh=1e-12` 和 "
+"`TCut=1e-13`。如果截断参数已经比这更紧，例如使用 `!VeryTightSCF` 时，则不会发生任何变化。"
 
 #: ../../source/contents/essentials/basisset.md:3815
 msgid ""
@@ -7646,6 +7895,13 @@ msgid ""
 "[NEVPT2](sec:modelchemistries.nevpt2)), require the calculation of Coulomb "
 "and exchange integrals."
 msgstr ""
+"ORCA "
+"提供了多种方法，并配有大量与之搭配的[轨道](sec:essentials.basisset.builtin)和[辅助](sec:essentials.basisset.aux)基组可供选择。纯（GGA"
+" 或 meta-GGA）[DFT](sec:modelchemistries.dft) 泛函只需要计算库仑积分，而[杂化 "
+"DFT](sec:modelchemistries.dft.hybriddft)、HF（进而包括所有 post-HF 电子相关方法，例如 "
+"[MP2](sec:modelchemistries.mp2) 和[耦合簇](sec:modelchemistries.mdci)），以及 "
+"[CASSCF](sec:modelchemistries.casscf)（和 "
+"[NEVPT2](sec:modelchemistries.nevpt2)）则需要计算库仑积分和交换积分。"
 
 #: ../../source/contents/essentials/basisset.md:3837
 msgid "An orbital basis set (`<basis>`) is always needed for these methods."
@@ -7658,12 +7914,17 @@ msgid ""
 "[RIJCOSX](sec:essentials.ri.rijcosx)), `AuxJ` is needed (usually `<basis>/J`"
 " or `def2/J`)."
 msgstr ""
+"如果对库仑积分使用 "
+"RI（[RI-J](sec:essentials.ri.rij)、[RIJDX/RIJONX](sec:essentials.ri.rijonx)、[RIJCOSX](sec:essentials.ri.rijcosx)），则需要"
+" `AuxJ`（通常为 `<basis>/J` 或 `def2/J`）。"
 
 #: ../../source/contents/essentials/basisset.md:3839
 msgid ""
 "If RI is also used for exchange integrals ([RI-JK](sec:essentials.ri.rijk)),"
 " `AuxJK` is needed instead (usually `<basis>/JK` or `def2/JK`)."
 msgstr ""
+"如果对交换积分也使用 RI（[RI-JK](sec:essentials.ri.rijk)），则需要改用 `AuxJK`（通常为 "
+"`<basis>/JK` 或 `def2/JK`）。"
 
 #: ../../source/contents/essentials/basisset.md:3840
 msgid ""
@@ -7676,6 +7937,12 @@ msgid ""
 "same fitting basis when it is accurate enough for correlation, allowing "
 "reuse of intermediates during analytical gradient calculations."
 msgstr ""
+"如果 RI 用于 post-SCF 相关方法中的积分生成，例如 [RI-MP2](sec:modelchemistries.mp2.ri)（包括[双杂化"
+" DFT](sec:modelchemistries.dft.doublehybriddft)）、[RIJK-"
+"MP2](sec:modelchemistries.mp2)、[DLPNO-MP2](sec:modelchemistries.mp2.dlpno) 和"
+" [DLPNO-CC](sec:modelchemistries.mdci.localcorrelation)，则还需要 `AuxC`（通常为 "
+"`<basis>/C`）。在 RIJK-MP2 中，当拟合基组对于相关能计算足够精确时，`AuxJK` 和 `AuxC` "
+"可以使用相同的拟合基组，从而允许在解析梯度计算中复用中间量。"
 
 #: ../../source/contents/essentials/basisset.md:3841
 msgid ""
@@ -7694,6 +7961,7 @@ msgid ""
 "methods and approximations is given in "
 "{numref}`tab:essentials.basisset.methods`."
 msgstr ""
+"{numref}`tab:essentials.basisset.methods` 中针对一份非详尽的方法与近似列表给出了辅助基组需求的概述。"
 
 #: ../../source/contents/essentials/basisset.md:3848
 #: ../../source/contents/essentials/basisset.md:3981
@@ -7706,7 +7974,7 @@ msgstr "方法"
 
 #: ../../source/contents/essentials/basisset.md:3853
 msgid "Approximation"
-msgstr ""
+msgstr "近似"
 
 #: ../../source/contents/essentials/basisset.md:3854
 msgid "Basis sets"
@@ -7720,7 +7988,7 @@ msgstr "HF"
 
 #: ../../source/contents/essentials/basisset.md:3857
 msgid "NoRI (default)"
-msgstr ""
+msgstr "NoRI（默认）"
 
 #: ../../source/contents/essentials/basisset.md:3858
 #: ../../source/contents/essentials/basisset.md:3874
@@ -7733,7 +8001,7 @@ msgstr "`<basis>`"
 
 #: ../../source/contents/essentials/basisset.md:3861
 msgid "RIJONX or RIJCOSX"
-msgstr ""
+msgstr "RIJONX 或 RIJCOSX"
 
 #: ../../source/contents/essentials/basisset.md:3862
 #: ../../source/contents/essentials/basisset.md:3870
@@ -7756,25 +8024,25 @@ msgstr "`<basis>` + `<basis>/JK`"
 
 #: ../../source/contents/essentials/basisset.md:3868
 msgid "pure DFT"
-msgstr ""
+msgstr "纯 DFT"
 
 #: ../../source/contents/essentials/basisset.md:3869
 msgid "RI (default)"
-msgstr ""
+msgstr "RI（默认）"
 
 #: ../../source/contents/essentials/basisset.md:3872
 #: ../../source/contents/essentials/basisset.md:3876
 #: ../../source/contents/essentials/basisset.md:3880
 msgid "hybrid DFT"
-msgstr ""
+msgstr "杂化 DFT"
 
 #: ../../source/contents/essentials/basisset.md:3873
 msgid "NoRI"
-msgstr ""
+msgstr "NoRI"
 
 #: ../../source/contents/essentials/basisset.md:3877
 msgid "RIJCOSX (default)"
-msgstr ""
+msgstr "RIJCOSX（默认）"
 
 #: ../../source/contents/essentials/basisset.md:3884
 #: ../../source/contents/essentials/basisset.md:3888
@@ -7796,11 +8064,11 @@ msgstr "`<basis>` + `<basis>/J` + `<basis>/C`"
 #: ../../source/contents/essentials/basisset.md:3897
 #: ../../source/contents/essentials/basisset.md:3901
 msgid "TrafoStep RI"
-msgstr ""
+msgstr "TrafoStep RI"
 
 #: ../../source/contents/essentials/basisset.md:3898
 msgid "`<basis>` + `<basis>/JK` or `<basis>/C`"
-msgstr ""
+msgstr "`<basis>` + `<basis>/JK` 或 `<basis>/C`"
 
 #: ../../source/contents/essentials/basisset.md:3900
 msgid "NEVPT2-F12"
@@ -7808,7 +8076,7 @@ msgstr "NEVPT2-F12"
 
 #: ../../source/contents/essentials/basisset.md:3902
 msgid "`<basis>-F12` + `<basis>-F12-CABS` + `<basis>/JK` or `<basis>/C`"
-msgstr ""
+msgstr "`<basis>-F12` + `<basis>-F12-CABS` + `<basis>/JK` 或 `<basis>/C`"
 
 #: ../../source/contents/essentials/basisset.md:3904
 msgid "TDDFT"
@@ -7832,7 +8100,7 @@ msgstr "`<basis>` + `<basis>/C`"
 
 #: ../../source/contents/essentials/basisset.md:3917
 msgid "RI-JK reference (conventional MP2 module)"
-msgstr ""
+msgstr "RI-JK 参考（常规 MP2 模块）"
 
 #: ../../source/contents/essentials/basisset.md:3918
 msgid "`<basis>` + `<basis>/C` + `<basis>/JK`"
@@ -7844,13 +8112,13 @@ msgstr "RIJK-MP2"
 
 #: ../../source/contents/essentials/basisset.md:3921
 msgid "RI-JK reference (dedicated RIJK-MP2 module)"
-msgstr ""
+msgstr "RI-JK 参考（专用 RIJK-MP2 模块）"
 
 #: ../../source/contents/essentials/basisset.md:3922
 msgid ""
 "`<basis>` + `AuxJK` + `AuxC` (may be the same sufficiently accurate fitting "
 "basis)"
-msgstr ""
+msgstr "`<basis>` + `AuxJK` + `AuxC`（可以是相同的足够精确的拟合基组）"
 
 #: ../../source/contents/essentials/basisset.md:3924
 msgid "F12-MP2"
@@ -7891,7 +8159,7 @@ msgstr "CCSD"
 
 #: ../../source/contents/essentials/basisset.md:3948
 msgid "RI-CCSD"
-msgstr ""
+msgstr "RI-CCSD"
 
 #: ../../source/contents/essentials/basisset.md:3952
 #: ../../source/contents/essentials/basisset.md:3956
@@ -7928,7 +8196,7 @@ msgstr "`<BasisName>`"
 msgid ""
 "Assign the respective [orbial basis set](sec:essentials.basisset.builtin) to"
 " all elements"
-msgstr ""
+msgstr "为所有元素指派相应的[轨道基组](sec:essentials.basisset.builtin)"
 
 #: ../../source/contents/essentials/basisset.md:3991
 msgid "`<AUXJName>`"
@@ -7938,7 +8206,7 @@ msgstr "`<AUXJName>`"
 msgid ""
 "Assign the respective [`AuxJ` basis set](sec:essentials.basisset.aux.auxj) "
 "to all elements"
-msgstr ""
+msgstr "为所有元素指派相应的 [`AuxJ` 基组](sec:essentials.basisset.aux.auxj)"
 
 #: ../../source/contents/essentials/basisset.md:3994
 msgid "`<AUXJKName>`"
@@ -7948,7 +8216,7 @@ msgstr "`<AUXJKName>`"
 msgid ""
 "Assign the respective [`AuxJK` basis set](sec:essentials.basisset.aux.auxjk)"
 " to all elements"
-msgstr ""
+msgstr "为所有元素指派相应的 [`AuxJK` 基组](sec:essentials.basisset.aux.auxjk)"
 
 #: ../../source/contents/essentials/basisset.md:3997
 msgid "`<AUXCName>`"
@@ -7958,7 +8226,7 @@ msgstr "`<AUXCName>`"
 msgid ""
 "Assign the respective [`AuxJC` basis set](sec:essentials.basisset.aux.auxc) "
 "to all elements"
-msgstr ""
+msgstr "为所有元素指派相应的 [`AuxJC` 基组](sec:essentials.basisset.aux.auxc)"
 
 #: ../../source/contents/essentials/basisset.md:4000
 msgid "`<CABSName>`"
@@ -7968,7 +8236,7 @@ msgstr "`<CABSName>`"
 msgid ""
 "Assign the respective [`CABS`](sec:essentials.basisset.aux.cabs) to all "
 "elements"
-msgstr ""
+msgstr "为所有元素指派相应的 [`CABS`](sec:essentials.basisset.aux.cabs)"
 
 #: ../../source/contents/essentials/basisset.md:4003
 msgid "`AutoAux`"
@@ -7980,6 +8248,7 @@ msgid ""
 "Automatically generate AuxJ, AuxJK, and AuxC auxiliary basis sets (see "
 "{numref}`sec:essentials.basisset.aux.autoaux`)"
 msgstr ""
+"自动生成 AuxJ、AuxJK 和 AuxC 辅助基组（见 {numref}`sec:essentials.basisset.aux.autoaux`）"
 
 #: ../../source/contents/essentials/basisset.md:4006
 msgid "`CheckAuxDiffuse`"
@@ -7989,7 +8258,7 @@ msgstr "`CheckAuxDiffuse`"
 msgid ""
 "Augment auxiliary basis if diffuse functions are detected in orbital basis "
 "(maximum angular momentum 2)"
-msgstr ""
+msgstr "若在轨道基组中检测到弥散函数，则增强辅助基组（最大角动量 2）"
 
 #: ../../source/contents/essentials/basisset.md:4009
 msgid "`CheckAuxDiffuse(L)`"
@@ -7999,7 +8268,7 @@ msgstr "`CheckAuxDiffuse(L)`"
 msgid ""
 "Augment auxiliary basis if diffuse functions are detected in orbital basis "
 "(maximum angular momentum `L`)"
-msgstr ""
+msgstr "若在轨道基组中检测到弥散函数，则增强辅助基组（最大角动量 `L`）"
 
 #: ../../source/contents/essentials/basisset.md:4012
 msgid "`<ECPName>`"
@@ -8007,7 +8276,7 @@ msgstr "`<ECPName>`"
 
 #: ../../source/contents/essentials/basisset.md:4013
 msgid "Assign the respective ECP to all elements for which it is defined"
-msgstr ""
+msgstr "为所有定义了 ECP 的元素指派相应的 ECP"
 
 #: ../../source/contents/essentials/basisset.md:4015
 msgid "`NoECP`"
@@ -8015,7 +8284,7 @@ msgstr "`NoECP`"
 
 #: ../../source/contents/essentials/basisset.md:4016
 msgid "Remove the default ECP"
-msgstr ""
+msgstr "移除默认 ECP"
 
 #: ../../source/contents/essentials/basisset.md:4018
 #: ../../source/contents/essentials/basisset.md:4081
@@ -8024,7 +8293,7 @@ msgstr "`Decontract`"
 
 #: ../../source/contents/essentials/basisset.md:4019
 msgid "Decontract all (orbital and auxiliary) basis sets"
-msgstr ""
+msgstr "去收缩所有（轨道和辅助）基组"
 
 #: ../../source/contents/essentials/basisset.md:4021
 #: ../../source/contents/essentials/basisset.md:4084
@@ -8033,7 +8302,7 @@ msgstr "`DecontractBas`"
 
 #: ../../source/contents/essentials/basisset.md:4022
 msgid "Decontract the orbital basis sets"
-msgstr ""
+msgstr "去收缩轨道基组"
 
 #: ../../source/contents/essentials/basisset.md:4024
 msgid "`NoDecontractBas`"
@@ -8041,7 +8310,7 @@ msgstr "`NoDecontractBas`"
 
 #: ../../source/contents/essentials/basisset.md:4025
 msgid "Do not decontract the basis set"
-msgstr ""
+msgstr "不对基组进行去收缩"
 
 #: ../../source/contents/essentials/basisset.md:4027
 #: ../../source/contents/essentials/basisset.md:4087
@@ -8050,7 +8319,7 @@ msgstr "`DecontractAuxJ`"
 
 #: ../../source/contents/essentials/basisset.md:4028
 msgid "Decontract the AuxJ basis set"
-msgstr ""
+msgstr "去收缩 AuxJ 基组"
 
 #: ../../source/contents/essentials/basisset.md:4030
 msgid "`NoDecontractAuxJ`"
@@ -8058,7 +8327,7 @@ msgstr "`NoDecontractAuxJ`"
 
 #: ../../source/contents/essentials/basisset.md:4031
 msgid "Do not decontract the AuxJ basis"
-msgstr ""
+msgstr "不对 AuxJ 基组进行去收缩"
 
 #: ../../source/contents/essentials/basisset.md:4033
 #: ../../source/contents/essentials/basisset.md:4090
@@ -8067,7 +8336,7 @@ msgstr "`DecontractAuxJK`"
 
 #: ../../source/contents/essentials/basisset.md:4034
 msgid "Decontract the AuxJK basis set"
-msgstr ""
+msgstr "去收缩 AuxJK 基组"
 
 #: ../../source/contents/essentials/basisset.md:4036
 msgid "`NoDecontractAuxJK`"
@@ -8075,7 +8344,7 @@ msgstr "`NoDecontractAuxJK`"
 
 #: ../../source/contents/essentials/basisset.md:4037
 msgid "Do not decontract the AuxJK basis"
-msgstr ""
+msgstr "不对 AuxJK 基组进行去收缩"
 
 #: ../../source/contents/essentials/basisset.md:4039
 #: ../../source/contents/essentials/basisset.md:4093
@@ -8084,7 +8353,7 @@ msgstr "`DecontractAuxC`"
 
 #: ../../source/contents/essentials/basisset.md:4040
 msgid "Decontract the AuxC basis set"
-msgstr ""
+msgstr "去收缩 AuxC 基组"
 
 #: ../../source/contents/essentials/basisset.md:4042
 msgid "`NoDecontractAuxC`"
@@ -8092,7 +8361,7 @@ msgstr "`NoDecontractAuxC`"
 
 #: ../../source/contents/essentials/basisset.md:4043
 msgid "Do not decontract the AuxC basis"
-msgstr ""
+msgstr "不对 AuxC 基组进行去收缩"
 
 #: ../../source/contents/essentials/basisset.md:4049
 msgid "`%basis` block input keywords for basis sets and ECPs."
@@ -8809,7 +9078,7 @@ msgstr "`AutoAuxF[7]`"
 #: ../../source/contents/essentials/basisset.md:4250
 #: ../../source/contents/essentials/basisset.md:4283
 msgid "Same for the k-shell"
-msgstr ""
+msgstr "k 壳层同理"
 
 #: ../../source/contents/essentials/basisset.md:4251
 msgid "`AutoAuxF[8]`"
@@ -8818,7 +9087,7 @@ msgstr "`AutoAuxF[8]`"
 #: ../../source/contents/essentials/basisset.md:4253
 #: ../../source/contents/essentials/basisset.md:4286
 msgid "Same for the l-shell"
-msgstr ""
+msgstr "l 壳层同理"
 
 #: ../../source/contents/essentials/basisset.md:4254
 msgid "`AutoAuxF[9]`"
@@ -8827,7 +9096,7 @@ msgstr "`AutoAuxF[9]`"
 #: ../../source/contents/essentials/basisset.md:4256
 #: ../../source/contents/essentials/basisset.md:4289
 msgid "Same for the m-shell"
-msgstr ""
+msgstr "m 壳层同理"
 
 #: ../../source/contents/essentials/basisset.md:4257
 msgid "`AutoAuxF[10]`"
@@ -8836,7 +9105,7 @@ msgstr "`AutoAuxF[10]`"
 #: ../../source/contents/essentials/basisset.md:4259
 #: ../../source/contents/essentials/basisset.md:4292
 msgid "Same for the n-shell"
-msgstr ""
+msgstr "n 壳层同理"
 
 #: ../../source/contents/essentials/basisset.md:4260
 msgid "`AutoAuxB[0]`"

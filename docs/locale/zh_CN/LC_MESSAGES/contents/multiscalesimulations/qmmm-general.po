@@ -194,6 +194,9 @@ msgid ""
 "an automated buildup  of the QM region with miminal user input see "
 "[here](sec:multiscalesimulations.qmmm-regions-automated)."
 msgstr ""
+"**QM 原子**：用户可以直接定义 QM 区域，也可以通过 pdb 文件中的标志来定义。参见 "
+"{ref}`sec:multiscalesimulations.qmmm-regions`。关于以最少用户输入自动构建 QM 区域的方法，请参见 "
+"[此处](sec:multiscalesimulations.qmmm-regions-automated)。"
 
 #: ../../source/contents/multiscalesimulations/qmmm-general.md:80
 msgid ""
@@ -785,7 +788,7 @@ msgstr ""
 
 #: ../../source/contents/multiscalesimulations/qmmm-general.md:363
 msgid "ORCA writes `.pdb` files as:"
-msgstr ""
+msgstr "ORCA 写入 `.pdb` 文件的格式如下："
 
 #: ../../source/contents/multiscalesimulations/qmmm-general.md:365
 msgid "atoms 1-99,999 in decimal numbers"
@@ -798,6 +801,8 @@ msgid ""
 "This depends on the number of atoms the system has or the format set up in "
 "the input file (see {ref}`sec:essentials.coordinates.readfromexternal`)."
 msgstr ""
+"对于 100,000 及以上的原子，使用十六进制、hybrid36 或回绕格式。这取决于体系的原子数或输入文件中设置的格式（参见 "
+"{ref}`sec:essentials.coordinates.readfromexternal`）。"
 
 #: ../../source/contents/multiscalesimulations/qmmm-general.md:371
 msgid ""
@@ -806,6 +811,8 @@ msgid ""
 "when choosing this index in the ORCA input file. Note also, that in the PDB "
 "file,  counting starts from 1, while in ORCA counting starts from zero."
 msgstr ""
+"例如，如果要选择十六进制空间中的原子索引（索引大于 100,000），在 ORCA "
+"输入文件中选择该索引时，需将十六进制数转换为十进制数。另请注意，PDB 文件中的计数从 1 开始，而 ORCA 中的计数从零开始。"
 
 #: ../../source/contents/multiscalesimulations/qmmm-general.md:378
 msgid ""

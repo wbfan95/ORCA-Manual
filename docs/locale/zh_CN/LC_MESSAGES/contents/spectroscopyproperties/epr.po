@@ -55,6 +55,11 @@ msgid ""
 "convention for EPR can be found in "
 "{ref}`sec:spectroscopyproperties.properties.eprnmrconv`."
 msgstr ""
+"可以请求。各性质通过解析导数/响应理论方法求值。基于 CC 的解析响应方法请参见 "
+"{ref}`sec:modelchemistries.autoci.autociresp`。若要利用准简并微扰理论计算自旋哈密顿参数，用户可能会对 "
+"{ref}`sec:spectroscopyproperties.qdpt_magnetic_properties` 感兴趣。eprnmr "
+"模块全部可用关键字的完整列表见 {ref}`sec:spectroscopyproperties.properties.eprnmr`。EPR "
+"的笛卡尔指标约定见 {ref}`sec:spectroscopyproperties.properties.eprnmrconv`。"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:24
 msgid "The g-Tensor"
@@ -68,6 +73,8 @@ msgid ""
 "electron MP2 (or RI-MP2) and double-hybrid DFT, and AUTOCI coupled-cluster "
 "methods (CC2, CCSD, CCSD(T) and CC3)."
 msgstr ""
+"g 张量决定了 EPR 光谱中信号的位置。它可以作为能量的二阶导数来计算，ORCA 中对 SCF 方法（HF 和 DFT）、CASSCF、全电子 "
+"MP2（或 RI-MP2）与双杂化 DFT，以及 AUTOCI 耦合簇方法（CC2、CCSD、CCSD(T) 和 CC3）均按此方式实现了其计算。"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:34
 #: ../../source/contents/spectroscopyproperties/epr.md:375
@@ -184,6 +191,8 @@ msgid ""
 "with a two-particle density response; this contribution cannot be "
 "represented by the one-particle expression alone."
 msgstr ""
+"在耦合簇水平上，微扰密度由相应的 CC 响应方程得到。方程 {eq}`eqn:252` 描述了与有效单电子 SOC 算符的收缩。显式双电子 SOC "
+"处理额外将双电子 SOC 积分与双粒子密度响应进行收缩；这一贡献不能仅由单粒子表达式来表示。"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:94
 msgid ""
@@ -218,6 +227,9 @@ msgid ""
 "retained here to specify the operator used for the example output; it is "
 "**not** necessary for an ordinary g-tensor calculation."
 msgstr ""
+"最简单的方法是在如上所示的简单输入行中调用 g 张量性质。它也可以在 `%eprnmr` 块中通过 `gtensor true` 指定。显式 "
+"`SOMF(1X)` 关键字选择自旋轨道平均场（SOMF）算符的单中心交换近似。此处保留该关键字是为了指定示例输出所使用的算符；对于普通的 g "
+"张量计算，它**不是**必需的。"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:121
 #, python-brace-format, python-format
@@ -231,6 +243,10 @@ msgid ""
 "SOC keyword or with `SOCFlags` in `%rel`; see "
 "{ref}`sec:spectroscopyproperties.soc`."
 msgstr ""
+"当未指定 SOC 算符时，SOMF 积分近似遵循 SCF Fock 矩阵构建中所使用的近似。因此，`RIJK`、`RIJCOSX` 和 `RIJONX`"
+" 分别选择 `RIJK-SOMF`、`RIJCOSX-SOMF` 和 `RIJONX-SOMF`。这些近似处理了类库仑和类交换的 SOMF 项，而 "
+"`SOMF(1X)` 将类交换部分限制为单中心积分。自动选择可以通过显式的 SOC 关键字或 `%rel` 中的 `SOCFlags` 来覆盖；参见 "
+"{ref}`sec:spectroscopyproperties.soc`。"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:130
 msgid ""
@@ -266,6 +282,9 @@ msgid ""
 "For the available SOMF operators and the corresponding auxiliary-basis "
 "requirements, see {ref}`sec:spectroscopyproperties.soc`."
 msgstr ""
+"SOMF 积分近似的选择默认遵循 SCF 积分近似。具体而言，可以使用 `RIJK-SOMF`、`RIJCOSX-SOMF` 和 `RIJONX-"
+"SOMF`，且该选择可以被显式覆盖。关于可用的 SOMF 算符及相应的辅助基组要求，参见 "
+"{ref}`sec:spectroscopyproperties.soc`。"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:179
 msgid "Gauge origin treatment"
@@ -279,6 +298,8 @@ msgid ""
 " sets. Gauge-including atomic orbitals (GIAOs) remove this arbitrary origin "
 "dependence from the magnetic response."
 msgstr ""
+"精确的 g "
+"张量与磁规范原点无关。在近似的公共规范原点计算中，结果可能会显示出对其位置的人为依赖，特别是在使用小轨道基组时。规范包含原子轨道（GIAOs）消除了磁响应中这种任意的原点依赖性。"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:187
 msgid ""
@@ -288,6 +309,9 @@ msgid ""
 "GIAOs can instead be selected explicitly with `Ori GIAO`. The default choice"
 " described here concerns the g-tensor, not NMR shieldings."
 msgstr ""
+"**g 张量计算的默认规范原点是自旋密度的几何中心**（`Ori "
+"CenterOfSpinDens`）。这种公共原点选择对于局域化的自旋密度通常是合理的，但并非严格的规范无关。GIAOs 可以通过 `Ori GIAO`"
+" 显式选择。此处描述的默认选择涉及 g 张量，而非 NMR 屏蔽。"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:193
 msgid ""
@@ -296,6 +320,8 @@ msgid ""
 "CASSCF linear response does not presently support GIAOs; it requires a "
 "common gauge origin."
 msgstr ""
+"GIAOs 可用于 SCF 和 RI-MP2 水平，以及 AUTOCI CC2、CCSD、CCSD(T) 和 CC3，但受限于下文讨论的 SOC "
+"算符限制。CASSCF 线性响应目前不支持 GIAOs；它需要一个公共规范原点。"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:199
 msgid "Method for EPR g-Tensor"
@@ -322,7 +348,7 @@ msgstr "&check;"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:201
 msgid "[RI-MP2](sec:modelchemistries.mp2.rimp2.response)"
-msgstr ""
+msgstr "[RI-MP2](sec:modelchemistries.mp2.rimp2.response)"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:202
 msgid "[CASSCF](sec:spectroscopyproperties.casscfresp)"
@@ -330,7 +356,7 @@ msgstr "[CASSCF](sec:spectroscopyproperties.casscfresp)"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:203
 msgid "[CC2, CCSD, CCSD(T), CC3](sec:modelchemistries.autoci.autociresp)"
-msgstr ""
+msgstr "[CC2, CCSD, CCSD(T), CC3](sec:modelchemistries.autoci.autociresp)"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:206
 msgid ""
@@ -339,6 +365,8 @@ msgid ""
 "common gauge origin. The recommended CC g-tensor protocol below also uses a "
 "common gauge origin, with SOMF."
 msgstr ""
+"对于 AUTOCI，GIAO 条目指的是有效的单电子 SOC 处理。显式双电子 SOC（`%autoci SOC2 "
+"true`）仅支持公共规范原点。下文推荐的 CC g 张量方案也使用公共规范原点，并配合 SOMF 使用。"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:211
 #, python-brace-format, python-format
@@ -363,6 +391,15 @@ msgid ""
 "need to be evaluated fully analytically, which is also the default when CC-"
 "NMR/EPR is requested."
 msgstr ""
+"当选择 GIAO 形式时，GIAO 单电子积分默认进行解析求值，而双电子 GIAO 积分的处理通常遵循 SCF 近似。`%eprnmr` 中可用的 "
+"`giao_1el` 和 `giao_2el` 选项列于 "
+"{ref}`sec:spectroscopyproperties.properties.eprnmr`。对于 SCF 水平的 g 张量，CP-SCF "
+"响应方程也可以使用通过 `RITrafo(CPSCF)` 或 `RI4IndexMO(CPSCF)` 选择的 RI 变换 MO 积分，如 "
+"{ref}`sec:essentials.cpscf.ritrafo` 所述。这些开关控制响应积分的表示，与 GIAO "
+"积分近似是分开的。关于计算时间，对于小体系，例如苯基自由基（41 个电子），`rijk` 近似非常适合用于 SCF 过程以及 GIAO "
+"双电子积分。对于更大的体系，例如叶绿素自由基（473 个电子），`rijcosx` "
+"近似极大地减少了计算时间。标准网格设置（`DefGrid2`）在许多情况下已足够，但要求特别高的计算可能需要 `DefGrid3`。注意，对于当前 "
+"CC-NMR/EPR 的实现，`giao_1el` 和 `giao_2el` 都需要完全解析求值，这也是请求 CC-NMR/EPR 时的默认设置。"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:231
 #, python-format
@@ -375,16 +412,18 @@ msgid ""
 "dependence on the common origin or compare against a GIAO calculation. For "
 "example:"
 msgstr ""
+"当在分子中物理上合适的区域选择公共规范原点时，通常能提供合理的 g 张量。自旋密度的几何中心是默认选择，但可以通过 `%eprnmr` 中的 `Ori`"
+" 请求其他公共原点。对于量级在几百 ppm 的小 g 偏移，或者当自旋密度在空间上延伸时，建议检查对公共原点的依赖性或与 GIAO 计算进行比较。例如："
 
 #: ../../source/contents/spectroscopyproperties/epr.md:249
 msgid ""
 "In this example, the RIJK SCF approximation also selects `RIJK-SOMF` "
 "automatically, unless a different SOC operator is explicitly requested."
-msgstr ""
+msgstr "在此示例中，RIJK SCF 近似也会自动选择 `RIJK-SOMF`，除非显式请求了不同的 SOC 算符。"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:253
 msgid "Coupled-cluster g-tensors"
-msgstr ""
+msgstr "耦合簇 g 张量"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:255
 msgid ""
@@ -392,6 +431,7 @@ msgid ""
 "common gauge origin at the spin-density center, and the SOMF operator. The "
 "following input specifies these choices explicitly:"
 msgstr ""
+"推荐的方案是使用 UHF 参考态的轨道非弛豫 CCSD，将公共规范原点置于自旋密度中心，并使用 SOMF 算符。以下输入显式指定了这些选择："
 
 #: ../../source/contents/spectroscopyproperties/epr.md:280
 msgid ""
@@ -400,6 +440,8 @@ msgid ""
 "still solved. `Ori CenterOfSpinDens` selects a common gauge origin; it does "
 "not invoke GIAOs."
 msgstr ""
+"`Density Unrelaxed` 在相关响应计算中保持参考轨道固定。振幅和乘子响应方程仍会被求解。`Ori CenterOfSpinDens` "
+"选择一个公共规范原点；它不会调用 GIAOs。"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:285
 msgid ""
@@ -408,6 +450,8 @@ msgid ""
 "Breit–Pauli SOC contributions. The explicit two-electron treatment is "
 "requested with"
 msgstr ""
+"除了有效核电荷、SOMF(1X) 和 SOMF 近似外，AUTOCI 还可以评估显式的单电子和双电子 Breit–Pauli SOC "
+"贡献。显式双电子处理通过以下方式请求："
 
 #: ../../source/contents/spectroscopyproperties/epr.md:296
 #, python-format
@@ -417,6 +461,8 @@ msgid ""
 "electron contributions to the GIAO terms for the SOMF operator. The "
 "recommended SOMF calculation above does not request `SOC2 true`."
 msgstr ""
+"此选项需要一个公共规范原点，且不能与 `Ori GIAO` 一起使用。它与 `%eprnmr do_giao_soc2el` 不同，后者控制 SOMF "
+"算符的 GIAO 项的双电子贡献。上述推荐的 SOMF 计算不请求 `SOC2 true`。"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:302
 #, python-format
@@ -427,6 +473,8 @@ msgid ""
 " solver. This setting controls the CC response equations, separately from "
 "the CPSCF solver selected in `%eprnmr`."
 msgstr ""
+"g 张量包括相对论质量校正、规范校正和轨道-塞曼/SOC 响应。对于困难的 UHF 响应计算，`%autoci` 中的 `RespSolver "
+"GMRES` 为默认的 Pople 求解器提供了替代方案。此设置控制 CC 响应方程，与 `%eprnmr` 中选择的 CPSCF 求解器是分开的。"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:308
 msgid "Keywords"
@@ -491,7 +539,7 @@ msgstr "`GIAO`"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:336
 msgid "Use the GIAO formalism (must be requested explicitly for g-tensors)"
-msgstr ""
+msgstr "使用 GIAO 形式（必须为 g 张量显式请求）"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:338
 msgid "`CenterOfElCharge`"
@@ -516,7 +564,7 @@ msgstr "`CenterOfSpinDens`"
 #: ../../source/contents/spectroscopyproperties/epr.md:345
 msgid ""
 "Common gauge origin at center of spin density (**default for g-tensors**)"
-msgstr ""
+msgstr "自旋密度中心的公共规范原点（**g 张量的默认值**）"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:347
 msgid "`CenterOfMass`"
@@ -605,6 +653,10 @@ msgid ""
 "\\alpha^2 g_{e} g_{N} \\beta_{e} \\beta_{N}$ is commonly used and has the "
 "dimensions MHz bohr$^{3}$ in ORCA."
 msgstr ""
+"其中，$\\left\\langle { S_{z} } \\right\\rangle$ 是总自旋 z 分量的期望值，$g_{e}$ 和 "
+"$g_{N}$ 分别是电子和核的 g 因子，$\\beta_{e}$ 和 $\\beta_{N}$ 分别是电子和核磁子。$\\rho \\left({ "
+"\\vec{{R} }_{N} } \\right)$ 是原子核处的自旋密度。比例因子 $P_{N} = \\alpha^2 g_{e} g_{N} "
+"\\beta_{e} \\beta_{N}$ 被普遍使用，在 ORCA 中其量纲为 MHz bohr$^{3}$。"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:402
 msgid ""
@@ -645,6 +697,8 @@ msgid ""
 "response methods. For an effective one-electron SOC operator, the "
 "contribution can be written as:"
 msgstr ""
+"二阶**自旋轨道**贡献，它作为自旋轨道耦合算符与核轨道耦合算符之间的交叉项出现。它需要求解耦合微扰方程，因此计算量更大。这是使用 "
+"SCF、CASSCF、MP2 或 CC 响应方法完成的。对于有效单电子 SOC 算符，该贡献可以写为："
 
 #: ../../source/contents/spectroscopyproperties/epr.md:424
 msgid ""
@@ -661,7 +715,7 @@ msgid ""
 "At the (CAS)SCF level, the derivative of the spin density is computed by "
 "solving the coupled-perturbed SCF equations with respect to the nucleus-"
 "orbit coupling (NOC) perturbation, which is represented by the operator"
-msgstr ""
+msgstr "在 (CAS)SCF 水平上，自旋密度的导数通过针对核轨道耦合（NOC）微扰求解耦合微扰 SCF 方程而得到，该微扰由如下算符表示"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:433
 msgid ""
@@ -686,6 +740,9 @@ msgid ""
 "above). This is formulated as the response to the triplet SOC operator,  "
 "whose $m_l = 0$ component contracts with the NOC operator:"
 msgstr ""
+"从 ORCA 7 开始，该项也可（对于 SCF 方法）使用所谓的“$S^{(0)}$”微扰（在输出中写为 "
+"`SOC0`）来获得。这利用波函数对仅三个全局微扰的响应（相比于上述传统 `NucOrb` 处理中的 $3N$ "
+"个微扰），高效地计算了所有请求核的自旋轨道贡献。这被表述为对三重态 SOC 算符的响应，其 $m_l = 0$ 分量与 NOC 算符收缩："
 
 #: ../../source/contents/spectroscopyproperties/epr.md:446
 msgid ""
@@ -701,7 +758,7 @@ msgstr ""
 msgid ""
 "This is on by default for SCF, though the conventional approach can be "
 "requested."
-msgstr ""
+msgstr "这在 SCF 中是默认开启的，尽管也可以请求传统方法。"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:454
 #, python-brace-format
@@ -729,7 +786,7 @@ msgstr ""
 
 #: ../../source/contents/spectroscopyproperties/epr.md:467
 msgid "Coupled-cluster hyperfine couplings"
-msgstr ""
+msgstr "耦合簇超精细耦合"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:469
 msgid ""
@@ -740,12 +797,15 @@ msgid ""
 "first two are first-order properties, whereas `aorb` requires a response "
 "calculation."
 msgstr ""
+"对于基于 UHF 的 CC2、CCSD、CCSD(T)、CC3 和 CCSDT，AUTOCI "
+"提供来自自旋密度的费米接触项和自旋偶极项贡献。自旋轨道贡献可用于 CC2、CCSD、CCSD(T) 和 CC3。这些贡献分别由 "
+"`aiso`、`adip` 和 `aorb` 选择。前两者是一阶性质，而 `aorb` 需要响应计算。"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:476
 msgid ""
 "The following example requests these three contributions with an orbital-"
 "relaxed CCSD treatment:"
-msgstr ""
+msgstr "以下示例请求了这三种贡献，并使用了轨道弛豫的 CCSD 处理："
 
 #: ../../source/contents/spectroscopyproperties/epr.md:501
 #, python-format
@@ -945,6 +1005,11 @@ msgid ""
 "integration are relatively modest -- on the order of 3%. This is, however, "
 "still significant if you are a little puristic."
 msgstr ""
+"**请记住，如果添加了非常陡峭的函数，而您的计算又使用 "
+"DFT，就*必须*增大积分网格的大小！否则结果将不准确。**在某种程度上，程序现在会在检测到陡峭函数时自动调整网格。如果还需要进一步提高积分精度，可以通过增大"
+" `Method` 块中的 `IntAcc` 来全局增大径向网格尺寸，或者只对个别原子提高积分精度，后一种方式开销更小。更多细节见 "
+"{ref}`sec:essentials.numericalintegration` "
+"一节。在本例中，芯区更大的基组和更精确的积分所带来的变化相对有限——约为 3%。不过，如果您较为严苛，这仍然是显著的。"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:729
 msgid "Hyperfine Coupling Keywords"
@@ -967,7 +1032,7 @@ msgid ""
 "`%eprnmr` block: possible tweaks for the diamagnetic gauge correction. "
 "Unless you have a special reason, it is unlikely that you need to use these "
 "settings."
-msgstr ""
+msgstr "`%eprnmr` 块：抗磁规范校正的可用微调项。除非有特殊原因，您一般不需要使用这些设置。"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:770
 msgid "`hfcgaugecorrection_zeff`"
@@ -1231,7 +1296,7 @@ msgstr ""
 msgid ""
 "The SOC approaches discussed above apply to HF, DFT and hybrid DFT. The "
 "AUTOCI spin-spin contribution is described below."
-msgstr ""
+msgstr "上述讨论的 SOC 方法适用于 HF、DFT 和杂化 DFT。AUTOCI 自旋-自旋贡献描述如下。"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:938
 #, python-brace-format
@@ -1244,6 +1309,9 @@ msgid ""
 "allows the calculation of the SS term with a restricted spin density "
 "obtained from the singly occupied unrestricted natural orbitals."
 msgstr ""
+"在 SCF 水平上，DSS 部分是一个涉及体系自旋密度的期望值。在细致的校准工作 {cite}`sinnecker2006` 中发现，非限制自旋 DFT"
+" 方法的行为有些不规则，而从开壳层自旋限制 DFT "
+"得到的数值要准确得多。因此，“UNO”选项允许使用由单占据的非限制性自然轨道（UNO）得到的限制性自旋密度来计算 SS 项。"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:946
 #, python-brace-format
@@ -1265,7 +1333,7 @@ msgstr "在使用 (DLPNO-/LPNO-)CCSD 等相关波函数方法计算 D 张量时�
 
 #: ../../source/contents/spectroscopyproperties/epr.md:959
 msgid "Coupled-cluster spin-spin zero-field splitting"
-msgstr ""
+msgstr "耦合簇自旋-自旋零场分裂"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:961
 msgid ""
@@ -1274,12 +1342,15 @@ msgid ""
 "obtained from a two-particle density. The spin-orbit contribution "
 "$D^{\\mathrm{SOC}}$ is not provided by this AUTOCI implementation."
 msgstr ""
+"ORCA 7 为基于 UHF 的 CC2、CCSD、CCSD(T)、CC3 和 CCSDT 提供了电子自旋-自旋贡献 "
+"$D^{\\mathrm{SS}}$。这是一个从双粒子密度得到的一阶性质。此 AUTOCI 实现不提供自旋轨道贡献 "
+"$D^{\\mathrm{SOC}}$。"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:967
 msgid ""
 "For a reference with $M_S=S$ and $S\\geq1$, the tensor is evaluated by "
 "contracting spin-dipolar integrals with the AO quintet density:"
-msgstr ""
+msgstr "对于 $M_S=S$ 且 $S\\geq1$ 的参考态，该张量通过将自旋偶极积分与 AO 五重态密度收缩来求值："
 
 #: ../../source/contents/spectroscopyproperties/epr.md:970
 msgid ""
@@ -1309,10 +1380,16 @@ msgid ""
 " name refers to the five components of a rank-two spin tensor; it does not "
 "require a quintet electronic state."
 msgstr ""
+"此处 $K,L=x,y,z$，$g_e$ 是自由电子 g 因子，$\\alpha$ 是精细结构常数。空间积分 "
+"$d^{\\mathrm{SS},KL}_{\\mu\\nu\\kappa\\lambda}$ 使用化学家的 $(11|22)$ 指标顺序以及核 "
+"$(r_{12}^2\\delta_{KL}-3r_{12,K}r_{12,L})/r_{12}^5$。五重态密度 $q$ 是双粒子密度的二阶自旋缩并 "
+"$2s_{1z}s_{2z}-s_{1x}s_{2x}-s_{1y}s_{2y}$，并变换到 AO 基下。上述前因子使用了裸四算符矩阵元 "
+"$\\langle a^\\dagger a^\\dagger a a\\rangle$ 的归一化，且不包含 $1/2$ "
+"因子。该名称指代二阶自旋张量的五个分量；它并不要求电子态为五重态。"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:991
 msgid "An orbital-relaxed CCSD example for triplet O$_2$ is:"
-msgstr ""
+msgstr "一个针对三重态 O$_2$ 的轨道弛豫 CCSD 示例如下："
 
 #: ../../source/contents/spectroscopyproperties/epr.md:1011
 msgid ""
@@ -1321,6 +1398,8 @@ msgid ""
 "`DSS direct` and `DSS uno` options do not evaluate this correlated two-"
 "particle density."
 msgstr ""
+"`QuintetDensity Relaxed` 请求轨道弛豫的五重态密度，而 `DSS quintet` 选择其与自旋-自旋积分的缩并。SCF 的 "
+"`DSS direct` 和 `DSS uno` 选项不会计算这种相关双粒子密度。"
 
 #: ../../source/contents/spectroscopyproperties/epr.md:1017
 msgid "Detailed theory of the coupled-perturbed formulation"

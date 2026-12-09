@@ -31,6 +31,8 @@ msgid ""
 "multireference coupled cluster (FSMRCC) method. The method is similar to "
 "STEOM-CCSD, but much more flexible in terms of formulation."
 msgstr ""
+"将单激发空间与双激发及更高激发空间解耦的另一种方法是使用所谓的 Fock 空间多参考耦合簇（FSMRCC）方法。该方法与 STEOM-CCSD "
+"类似，但在表述形式上灵活得多。"
 
 #: ../../source/contents/spectroscopyproperties/ihfsmr.md:8
 #, python-brace-format
@@ -49,6 +51,11 @@ msgid ""
 "parametrized such that it generates the exact wave function when acting on "
 "the model space. The valence universal wave operator $\\Omega$ has the form"
 msgstr ""
+"FSMRCC 最初基于有效哈密顿量（EH）。EH 理论的基本思想是从总本征值谱中获得哈密顿算符的某些特定本征值。为此，整个组态空间被投影算符 "
+"$P_{M}$ 和 $Q_{M}$ 分别划分为模型空间和外空间（见 "
+"{numref}`fig:spectroscopyproperties.ihfsmrcc.modelspace`）。对 EH "
+"作对角化处理了来自模型空间组态之间相互作用的非动态相关；另一方面，动态相关则源于模型空间组态与外空间组态之间的相互作用。这种相互作用通过一个普适波算符 "
+"$\\Omega$ 引入，对该算符进行参数化，使它作用在模型空间上时能生成精确波函数。价普适波算符 $\\Omega$ 的形式为"
 
 #: ../../source/contents/spectroscopyproperties/ihfsmr.md:10
 msgid ""
@@ -85,6 +92,10 @@ msgid ""
 " single-reference coupled cluster $\\hat{T}$ operator. The EH for the "
 "$(p,h)$ valence system can be defined as"
 msgstr ""
+"簇算符 $\\tilde{S}^{\\left( k,l \\right)}$ 除了产生空穴和粒子之外，还能恰好湮灭 k 个活性粒子和 l "
+"个活性空穴。$\\tilde{S}^{\\left( p,h \\right)}$ 包含所有较低扇区的 Fock 空间算符 "
+"$\\tilde{S}^{\\left( k,l \\right)}$。$\\tilde{S}^{\\left( 0,0 \\right)}$ "
+"等价于标准单参考耦合簇的 $\\hat{T}$ 算符。$(p,h)$ 价体系的 EH 可定义为"
 
 #: ../../source/contents/spectroscopyproperties/ihfsmr.md:24
 #, python-brace-format
@@ -102,6 +113,8 @@ msgid ""
 " above definition for the EH is seldom used. Instead, the Block-Lindgren "
 "approach is generally used for solving the equations, which is defined by"
 msgstr ""
+"然而，$\\Omega^{-1}$ 并非在所有情况下都有良好定义，因此上述 EH 定义很少使用。通常改用 Block-Lindgren "
+"方法求解方程，其定义为"
 
 #: ../../source/contents/spectroscopyproperties/ihfsmr.md:31
 #, python-brace-format
@@ -146,6 +159,10 @@ msgid ""
 "main space obtained through EH theory. The IH for the singly excited-state "
 "sector $(1,1)$ is defined as"
 msgstr ""
+"当模型空间与外空间在能量上没有很好地分开时，该方法会遇到收敛问题，这通常称为侵入态问题。在中间哈密顿量（IH）表述中，组态空间被划分为三个子空间，即主空间（M）、中间空间（I）和外空间（O）（见"
+" {numref}`fig:spectroscopyproperties.ihfsmrcc.modelspace`），其投影算符分别为 "
+"$P_{M}$、$P_{I}$ 和 $Q_{O}$。中间空间充当模型空间与外空间之间的缓冲。对 IH 进行对角化时，其中一个本征值子集对应于通过 EH "
+"理论得到的主空间。单激发态扇区 $(1,1)$ 的 IH 定义为"
 
 #: ../../source/contents/spectroscopyproperties/ihfsmr.md:50
 #, python-brace-format
@@ -179,6 +196,8 @@ msgid ""
 "corresponding to active holes and active particles. The total procedure can "
 "be described as follows:"
 msgstr ""
+"$S^{\\left( 1,0 \\right)}$ 和 $S^{\\left( 0,1 \\right)}$ 分别从收敛的 EOMIP-CCSD 和 "
+"EOMEA-CCSD 计算中提取，做法是对适当选取的、对应于活性空穴和活性粒子的本征向量施加中间归一化。整个流程可描述如下："
 
 #: ../../source/contents/spectroscopyproperties/ihfsmr.md:64
 msgid "solve the ground state coupled cluster equations"
@@ -218,6 +237,9 @@ msgid ""
 "are similar to STEOM-CCSD as described in "
 "{ref}`sec:spectroscopyproperties.steom`."
 msgstr ""
+"STEOM-CCSD 可用的自动活性空间选择方案以及所有加速选项（包括 bt-PNO 和 COSX）同样适用于 IH-FSMR-CCSD。控制 IH-"
+"FSMR-CCSD 的所有关键字与 {ref}`sec:spectroscopyproperties.steom` 中所述 STEOM-CCSD "
+"的关键字类似。"
 
 #: ../../source/contents/spectroscopyproperties/ihfsmr.md:79
 msgid "No UHF variant of IH-FSMR-CCSD is currently available."
@@ -231,11 +253,11 @@ msgstr "基本用法"
 msgid ""
 "The IH-FSMR-CCSD method can be invoked via the `!IH-FSMR-CCSD` simple input "
 "keyword."
-msgstr ""
+msgstr "IH-FSMR-CCSD 方法可通过 `!IH-FSMR-CCSD` 简单输入关键字调用。"
 
 #: ../../source/contents/spectroscopyproperties/ihfsmr.md:90
 msgid "Other options can be accessed via the `%mdci` block."
-msgstr ""
+msgstr "其他选项可通过 `%mdci` 块访问。"
 
 #: ../../source/contents/spectroscopyproperties/ihfsmr.md:102
 msgid "Properties"
@@ -283,6 +305,8 @@ msgid ""
 "the modified Hartree--Fock orbitals. In the non-equilibrium regime, one can "
 "simply write the perturbative correction as"
 msgstr ""
+"CPCM 校正通过修正后的 Hartree-Fock 轨道直接进入 $H_{I}^{\\left( 1,1 "
+"\\right)}$。在非平衡情形下，微扰校正可以简单地写为"
 
 #: ../../source/contents/spectroscopyproperties/ihfsmr.md:125
 #, python-brace-format
@@ -314,7 +338,7 @@ msgstr "对上述输入，得到如下输出："
 msgid ""
 "The perturbative correction only changes the transition energies and neither"
 " the wave function nor the transition moments."
-msgstr ""
+msgstr "该微扰校正只改变跃迁能，既不改变波函数，也不改变跃迁矩。"
 
 #: ../../source/contents/spectroscopyproperties/ihfsmr.md:180
 msgid "Keywords"
@@ -322,7 +346,7 @@ msgstr "关键字"
 
 #: ../../source/contents/spectroscopyproperties/ihfsmr.md:185
 msgid "Simple input keyword for the IH-FSMR-CCSD method."
-msgstr ""
+msgstr "IH-FSMR-CCSD 方法的简单输入关键字。"
 
 #: ../../source/contents/spectroscopyproperties/ihfsmr.md:189
 #: ../../source/contents/spectroscopyproperties/ihfsmr.md:206
@@ -340,7 +364,7 @@ msgstr "`IH-FSMR-CCSD`"
 
 #: ../../source/contents/spectroscopyproperties/ihfsmr.md:193
 msgid "Request an IH-FSMR-CCSD excited-state calculation."
-msgstr ""
+msgstr "请求进行 IH-FSMR-CCSD 激发态计算。"
 
 #: ../../source/contents/spectroscopyproperties/ihfsmr.md:195
 msgid "`CPCM(<solvent>)`"
@@ -349,11 +373,11 @@ msgstr "`CPCM(<solvent>)`"
 #: ../../source/contents/spectroscopyproperties/ihfsmr.md:196
 msgid ""
 "Apply CPCM solvation. Requires setting `DoSolv true` in the `%mdci` block."
-msgstr ""
+msgstr "应用 CPCM 溶剂化模型。需要在 `%mdci` 块中设置 `DoSolv true`。"
 
 #: ../../source/contents/spectroscopyproperties/ihfsmr.md:202
 msgid "`%mdci` block input keywords for the IH-FSMR-CCSD method."
-msgstr ""
+msgstr "IH-FSMR-CCSD 方法的 `%mdci` 块输入关键字。"
 
 #: ../../source/contents/spectroscopyproperties/ihfsmr.md:207
 msgid "Options"
@@ -369,7 +393,7 @@ msgstr "`8`"
 
 #: ../../source/contents/spectroscopyproperties/ihfsmr.md:212
 msgid "Request eight excited-state roots."
-msgstr ""
+msgstr "请求八个激发态根。"
 
 #: ../../source/contents/spectroscopyproperties/ihfsmr.md:213
 msgid "`DoSolv`"
@@ -381,7 +405,7 @@ msgstr "`true`"
 
 #: ../../source/contents/spectroscopyproperties/ihfsmr.md:215
 msgid "Enable the perturbative solvation correction."
-msgstr ""
+msgstr "启用微扰溶剂化校正。"
 
 #: ../../source/contents/spectroscopyproperties/ihfsmr.md:216
 msgid "`DTol`"
@@ -393,4 +417,4 @@ msgstr "`1e-10`"
 
 #: ../../source/contents/spectroscopyproperties/ihfsmr.md:218
 msgid "Set the tolerance used in the example calculation."
-msgstr ""
+msgstr "设置示例计算中使用的容差。"

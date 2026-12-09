@@ -22,14 +22,14 @@ msgstr ""
 
 #: ../../source/contents/modelchemistries/ropt2.md:5
 msgid "Restricted Open-Shell Perturbation Theory - CSF-ROPT2"
-msgstr ""
+msgstr "限制性开壳层微扰理论 - CSF-ROPT2"
 
 #: ../../source/contents/modelchemistries/ropt2.md:6
 msgid ""
 "In this section, we discuss the second order Restricted Open-Shell "
 "Perturbation Theory (CSF-ROPT2) and its implementation  in the `orca_mp2` "
 "module."
-msgstr ""
+msgstr "在本节中，我们将讨论二阶限制性开壳层微扰理论（CSF-ROPT2）及其在 `orca_mp2` 模块中的实现。"
 
 #: ../../source/contents/modelchemistries/ropt2.md:10
 msgid "Theory"
@@ -44,12 +44,15 @@ msgid ""
 "cheap alternative to recover the dynamic correlation missing in the ROHF "
 "wave function."
 msgstr ""
+"二阶限制性开壳层微扰理论（ROPT2）方法是一种微扰理论方案，可应用于通过 [CSF-ROHF "
+"方法](sec:modelchemistries.hftype.rohf) "
+"获得的任意组态态函数（CSF）波函数。它是一种计算成本较低的替代方案，用于恢复 ROHF 波函数中缺失的动态相关。"
 
 #: ../../source/contents/modelchemistries/ropt2.md:15
 msgid ""
 "The method uses the Dyall Hamiltonian, which is divided into an active and "
 "an inactive part:"
-msgstr ""
+msgstr "该方法使用 Dyall 哈密顿量，将其分为活性部分和非活性部分："
 
 #: ../../source/contents/modelchemistries/ropt2.md:18
 #, python-brace-format
@@ -93,6 +96,8 @@ msgid ""
 "$\\hat{E}^{p}_{q}$ is the singlet excitation operator. The $F^{C}_{pq}$ "
 "operator is given as:"
 msgstr ""
+"在上述公式中，$h_pq$ 是单电子积分，$(pq|rs)$ 是双电子积分，$\\delta_{pq}$ 是 Kronecker "
+"delta，$\\hat{E}^{p}_{q}$ 是单重激发算符。$F^{C}_{pq}$ 算符定义如下："
 
 #: ../../source/contents/modelchemistries/ropt2.md:37
 msgid ""
@@ -107,7 +112,7 @@ msgstr ""
 #: ../../source/contents/modelchemistries/ropt2.md:41
 #, python-brace-format
 msgid "And $h_{eff}$ is defined as:"
-msgstr ""
+msgstr "且 $h_{eff}$ 定义为："
 
 #: ../../source/contents/modelchemistries/ropt2.md:43
 #, python-brace-format
@@ -118,7 +123,7 @@ msgstr "h_{eff} = h_{tu} + \\sum_{i}^{DOMOs} [2(tu|ii) - (ti|ui)]"
 msgid ""
 "The zeroth-order Hamiltonian is then defined as a partition of the Dyall "
 "Hamiltonian:"
-msgstr ""
+msgstr "零阶哈密顿量随后被定义为 Dyall 哈密顿量的一种划分："
 
 #: ../../source/contents/modelchemistries/ropt2.md:49
 msgid ""
@@ -137,6 +142,9 @@ msgid ""
 " by the SOMOs of the reference CSF-ROHF and $\\hat{P}_{S_{l}^{(k)}}$ is the "
 "projector onto the perturber space $S_{l}^{(k)}$"
 msgstr ""
+"其中 $\\hat{P}_{ROHF}$ 是投影到 CSF-ROHF 空间的投影算符，$\\hat{P}_{CAS-1}$ 是投影到由参考 CSF-"
+"ROHF 的 SOMO 所张成的互补 CAS 空间的投影算符，而 $\\hat{P}_{S_{l}^{(k)}}$ 是投影到微扰空间 "
+"$S_{l}^{(k)}$ 的投影算符。"
 
 #: ../../source/contents/modelchemistries/ropt2.md:56
 #, python-brace-format
@@ -144,7 +152,7 @@ msgid ""
 "The first-order corrected wavefunction is expanded in terms of the perturber"
 " functions of the diferent $S_{l}^{(k)}$ spaces. The second-order energy "
 "correction is given by:"
-msgstr ""
+msgstr "一阶校正波函数按不同 $S_{l}^{(k)}$ 空间的微扰函数展开。二阶能量校正由下式给出："
 
 #: ../../source/contents/modelchemistries/ropt2.md:58
 msgid ""
@@ -165,19 +173,22 @@ msgid ""
 "$\\hat{H_{0}}$ within a given perturber space. The different spaces are "
 "defined in {numref}`tab:modelchemistries.ropt2.perturbers`."
 msgstr ""
+"不同微扰空间的微扰函数 $\\left|\\Psi_{\\mu}^{(k)} \\right\\rangle$ 是通过在给定微扰空间内对 "
+"$\\hat{H_{0}}$ 进行对角化获得的。不同空间定义在 "
+"{numref}`tab:modelchemistries.ropt2.perturbers` 中。"
 
 #: ../../source/contents/modelchemistries/ropt2.md:66
 msgid ""
 "Definition of the perturber functions for each of the peturbation classes."
-msgstr ""
+msgstr "每种微扰类别的微扰函数定义。"
 
 #: ../../source/contents/modelchemistries/ropt2.md:68
 msgid "Subspaces"
-msgstr ""
+msgstr "子空间"
 
 #: ../../source/contents/modelchemistries/ropt2.md:69
 msgid "Perturber Operator"
-msgstr ""
+msgstr "微扰算符"
 
 #: ../../source/contents/modelchemistries/ropt2.md:70
 #, python-brace-format
@@ -240,6 +251,8 @@ msgid ""
 "$\\hat{V}_{ia}^{(0)} = \\hat{E}^{i}_{a}\\hat{E}^{u}_{v}$ <br> "
 "$\\hat{V}_{ia}^{(0)'} = \\hat{E}^{i}_{t}\\hat{E}^{u}_{a}$"
 msgstr ""
+"$\\hat{V}_{ia}^{(0)} = \\hat{E}^{i}_{a}\\hat{E}^{u}_{v}$ <br> "
+"$\\hat{V}_{ia}^{(0)'} = \\hat{E}^{i}_{t}\\hat{E}^{u}_{a}$"
 
 #: ../../source/contents/modelchemistries/ropt2.md:83
 #, python-brace-format
@@ -268,6 +281,8 @@ msgid ""
 "matrix in the space of singly a doubly excited CSFs of the CAS space is "
 "diagonalized. The correction is then:"
 msgstr ""
+"属于互补 CAS 空间的 CSF 所贡献的能量校正通过组态相互作用方法获得，即对 CAS 空间内单、双激发 CSF 空间中的 CI "
+"矩阵进行对角化。校正结果为："
 
 #: ../../source/contents/modelchemistries/ropt2.md:92
 #, python-brace-format
@@ -282,16 +297,18 @@ msgid ""
 "default threshold of 90% composition for the selection of the eigenvector, "
 "this value can be changed via the `CISDThresh` keyword."
 msgstr ""
+"$E_{CISD}$ 是其组成中 $\\left|\\Psi^{(0)} \\right\\rangle$ "
+"百分比最大的特征向量的能量。程序对特征向量的选择有一个默认的 90% 组成阈值，该值可以通过 `CISDThresh` 关键字进行更改。"
 
 #: ../../source/contents/modelchemistries/ropt2.md:99
 msgid ""
 "The user can also request the use of the CISD density in the ROPT2 "
 "procedure. This is achieved by setting the `CISDdens` keyword to `true`."
-msgstr ""
+msgstr "用户还可以请求在 ROPT2 过程中使用 CISD 密度。这可以通过将 `CISDdens` 关键字设置为 `true` 来实现。"
 
 #: ../../source/contents/modelchemistries/ropt2.md:101
 msgid "The final CSF-ROPT2 energy expressions are:"
-msgstr ""
+msgstr "最终的 CSF-ROPT2 能量表达式为："
 
 #: ../../source/contents/modelchemistries/ropt2.md:103
 #, python-brace-format
@@ -304,7 +321,7 @@ msgstr ""
 
 #: ../../source/contents/modelchemistries/ropt2.md:107
 msgid "and, when requesting the use of the CISD density:"
-msgstr ""
+msgstr "以及当请求使用 CISD 密度时："
 
 #: ../../source/contents/modelchemistries/ropt2.md:109
 #, python-brace-format
@@ -328,6 +345,9 @@ msgid ""
 "which can be represented by the branching diagrams shown in "
 "{numref}`ropt2fig:fedimer`."
 msgstr ""
+"在此，我们展示了一个关于 "
+"[Fe<sub>2</sub>S<sub>2</sub>(SCH<sub>3</sub>)<sub>4</sub>]<sup>2-</sup> 铁二聚体"
+" $S = 5$ 和 $S = 0$ 态的计算示例，其可以通过 {numref}`ropt2fig:fedimer` 中显示的分支图来表示。"
 
 #: ../../source/contents/modelchemistries/ropt2.md:122
 msgid ""
@@ -337,25 +357,27 @@ msgid ""
 "dimer. c) Branching diagram representing the CSF of the S = 0 state of the "
 "dimer."
 msgstr ""
+"a) [Fe<sub>2</sub>S<sub>2</sub>(SCH<sub>3</sub>)<sub>4</sub>]<sup>2-</sup> "
+"二聚体的分子结构。b) 表示二聚体 S = 5 态 CSF 的分支图。c) 表示二聚体 S = 0 态 CSF 的分支图。"
 
 #: ../../source/contents/modelchemistries/ropt2.md:125
 msgid ""
 "The CSF-ROPT2 can be requested via the `!CSF-ROPT2` simple imput keyword:"
-msgstr ""
+msgstr "可以通过 `!CSF-ROPT2` 简单输入关键字请求 CSF-ROPT2："
 
 #: ../../source/contents/modelchemistries/ropt2.md:139
 msgid ""
 "The final total CSF-ROPT2 energy as well as the contributions of each "
 "perturber subspace are giving in the output as:"
-msgstr ""
+msgstr "最终的 CSF-ROPT2 总能量以及各微扰子空间的贡献在输出中给出如下："
 
 #: ../../source/contents/modelchemistries/ropt2.md:164
 msgid "For the $S = 0$ state:"
-msgstr ""
+msgstr "对于 $S = 0$ 态："
 
 #: ../../source/contents/modelchemistries/ropt2.md:178
 msgid "The output also prints the CISD correction:"
-msgstr ""
+msgstr "输出还会打印 CISD 校正："
 
 #: ../../source/contents/modelchemistries/ropt2.md:206
 msgid "Keywords"
@@ -363,7 +385,7 @@ msgstr "关键字"
 
 #: ../../source/contents/modelchemistries/ropt2.md:210
 msgid "Simple input keyword selecting the CSF-ROPT2."
-msgstr ""
+msgstr "选择 CSF-ROPT2 的简单输入关键字。"
 
 #: ../../source/contents/modelchemistries/ropt2.md:212
 #: ../../source/contents/modelchemistries/ropt2.md:222
@@ -383,11 +405,11 @@ msgstr "`CSF-ROPT2`"
 msgid ""
 "Activates the CSF-ROPT2 procedure. By default the RI approximation is set to"
 " `true`"
-msgstr ""
+msgstr "启用 CSF-ROPT2 流程。默认情况下，RI 近似设置为 `true`。"
 
 #: ../../source/contents/modelchemistries/ropt2.md:220
 msgid "`%mp2` block input keywords that affect the CSF-ROPT2 method."
-msgstr ""
+msgstr "影响 CSF-ROPT2 方法的 `%mp2` 块输入关键字。"
 
 #: ../../source/contents/modelchemistries/ropt2.md:223
 msgid "Options"
@@ -406,7 +428,7 @@ msgstr "`true`"
 msgid ""
 "Sets the resolution of the identity approximation [RI](sec:essentials.ri) "
 "for the two-electron integrals transformation step. (default: `true`)."
-msgstr ""
+msgstr "为双电子积分变换步骤设置恒等算符分解近似 [RI](sec:essentials.ri)。（默认值：`true`）。"
 
 #: ../../source/contents/modelchemistries/ropt2.md:228
 msgid "`CISDdens`"
@@ -416,7 +438,7 @@ msgstr "`CISDdens`"
 msgid ""
 "Sets the use of the CISD density for the perturbation theory procedure. "
 "Triggers the CSF-ROPT2[CISD] method. (default:`false`)."
-msgstr ""
+msgstr "设置在微扰理论过程中使用 CISD 密度，从而启用 CSF-ROPT2[CISD] 方法。（默认值：`false`）。"
 
 #: ../../source/contents/modelchemistries/ropt2.md:231
 msgid "`CISDThresh`"
@@ -430,7 +452,7 @@ msgstr "`0.95`"
 msgid ""
 "Sets the treshold for the selection of the CISD vector used in the internal "
 "correlation step of the CSF-ROPT2 procedure. (default:`0.90`)."
-msgstr ""
+msgstr "设置在 CSF-ROPT2 过程的内部相关步骤中用于选择 CISD 向量的阈值。（默认值：`0.90`）。"
 
 #: ../../source/contents/modelchemistries/ropt2.md:234
 msgid "`DoCEPA`"
@@ -446,3 +468,4 @@ msgid ""
 "ROPT2 procedure. Cannot be used together with `CISDdens` = `true`. (default:"
 " `false`)."
 msgstr ""
+"在 CSF-ROPT2 流程的内部相关步骤中启用 CEPA(0)。不能与 `CISDdens` = `true` 同时使用。（默认值：`false`）。"

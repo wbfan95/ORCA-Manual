@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/contents/quickstartguide/hellowater.md:2
 msgid "Hello Water! Your First ORCA Calculation"
-msgstr ""
+msgstr "你好，水！你的第一个 ORCA 计算"
 
 #: ../../source/contents/quickstartguide/hellowater.md:4
 msgid ""
@@ -33,6 +33,10 @@ msgid ""
 "set](sec:essentials.basisset). We will use the following `hellowater.inp` "
 "ORCA input file:"
 msgstr ""
+"在[正确设置 ORCA](sec:quickstartguide.installation) 之后，你就可以准备用 ORCA "
+"执行第一次计算了！这里，我们将示例性地使用[哈特里-福克（Hartree-Fock）理论](sec:essentials.hartreefock)和 "
+"def2-SVP [基组](sec:essentials.basisset)来计算一个水分子的能量。我们将使用以下 `hellowater.inp` "
+"ORCA 输入文件："
 
 #: ../../source/contents/quickstartguide/hellowater.md:17
 msgid "The input usually has the `.inp` extension, but `.txt` is also ok."

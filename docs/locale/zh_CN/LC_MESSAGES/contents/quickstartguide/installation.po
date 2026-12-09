@@ -35,6 +35,8 @@ msgid ""
 "be downloaded from the [ORCA forum](https://orcaforum.kofo.mpg.de/filebase/)"
 " (registration required)."
 msgstr ""
+"ORCA 可用于 Linux、MacOS 和 Windows。相应的安装程序可从 [ORCA "
+"论坛](https://orcaforum.kofo.mpg.de/filebase/) 下载（需注册）。"
 
 #: ../../source/contents/quickstartguide/installation.md:16
 msgid ""
@@ -145,7 +147,7 @@ msgstr "请注意，环境变量的更改只对新打开的命令行窗口生效
 
 #: ../../source/contents/quickstartguide/installation.md:74
 msgid "How do I Install the xtb Module?"
-msgstr ""
+msgstr "如何安装 xtb 模块？"
 
 #: ../../source/contents/quickstartguide/installation.md:76
 msgid ""
@@ -169,3 +171,7 @@ msgid ""
 "On Windows you have to set the `XTBEXE` variable to point to the xtb "
 "executable itself."
 msgstr ""
+"如需更新或使用其他 xtb 版本，请从 Grimme 实验室的仓库 [Grimme lab's "
+"repository](https://github.com/grimme-lab/xtb/releases/tag/) 下载所需的 xtb 版本；在 "
+"Linux 上，请将 xtb 二进制文件复制到 orca 目录中并将其重命名为 `otool_xtb`。在 Windows 上，则必须设置 "
+"`XTBEXE` 变量，使其指向 xtb 可执行文件本身。"

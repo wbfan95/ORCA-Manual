@@ -7,7 +7,9 @@ Supports:
   optional thinking budget, and usageMetadata accounting.
 - Google Cloud Translation API v2 (`--backend google-v2`) with HTML span protection for
   all `po_workflow._mask` tokens.
-- Strict protected-markup `token_multiset` parity validation before saving .po files.
+- Disjoint 4-group partitioning (`--group g1..g4`), prefix filtering (`--po-prefix`),
+  JSONL logging of rejected/missing entries (`--rejected-out`), and strict
+  protected-markup `token_multiset` parity validation before saving .po files.
 """
 
 from __future__ import annotations
@@ -36,6 +38,35 @@ LOCALE = ROOT / "docs" / "locale" / "zh_CN" / "LC_MESSAGES"
 GLOSSARY_LLM_PATH = ROOT / "docs" / "terms" / "glossary_llm.json"
 FUZZY_TM_PATH = ROOT / "docs" / "locale" / "fuzzy_tm.jsonl"
 ENV_PATH = ROOT / ".env"
+DEFAULT_GEMINI_MODEL = "gemini-3.1-flash-lite-preview"
+RETRY_BACKOFF_SECONDS = (10.0, 20.0, 40.0, 60.0, 60.0, 60.0)
+
+# Exact 4 disjoint groups covering 100% of all 148 .po files under LC_MESSAGES.
+GROUP_SPECS: dict[str, tuple[str, ...]] = {
+    "g1": (
+        "index.po",
+        "bibliography.po",
+        "html_versions.po",
+        "contents/preface/",
+        "contents/quickstartguide/",
+        "contents/essentials/",
+    ),
+    "g2": (
+        "contents/modelchemistries/",
+        "contents/moleculardynamics/",
+        "contents/multiscalesimulations/",
+    ),
+    "g3": (
+        "contents/spectroscopyproperties/",
+        "contents/structurereactivity/",
+    ),
+    "g4": (
+        "contents/utilitiesvisualization/",
+        "contents/workflowsautomation/",
+        "contents/orcaarchitecture/",
+        "contents/appendix/",
+    ),
+}
 
 SYSTEM_PROMPT = (
     "You are an expert computational chemist and technical translator translating the ORCA 7.0 "
@@ -44,13 +75,18 @@ SYSTEM_PROMPT = (
     "1. Preserve ALL protected tokens verbatim character-for-character: inline code `...`, "
     "fenced code blocks ```...```, Sphinx roles {ref}`...`/{doc}`...`/{numref}`...`/{cite}`...`/{eq}`...`, "
     "inline/display math $...$/$$...$$, URLs, markdown link targets ](...), ORCA keywords (!B3LYP, %scf, etc.), "
-    "numbers, and units.\n"
+    "numbers, and units. Never rewrite split math like 10$^{-12}$ into $10^{-12}$; keep $^{-12}$ verbatim.\n"
     "2. Follow the provided glossary strictly; use `notes` for context disambiguation "
     "(e.g., operator: 算符 in quantum mechanics vs 运算符 in programming/input syntax).\n"
-    "3. Keep `kind=orcaname` program/module names in English (ORCA, SURFF, MOIST, GOAT, SHARK, etc.).\n"
-    "4. Use Chinese full-width punctuation (，。：；（）“”——) in Chinese prose and insert a single "
-    "half-width space between Chinese characters and Latin letters/digits.\n"
-    "5. Do not add explanations or extra text. Return strictly JSON matching the schema."
+    "3. Distinguish key domain terms accurately: `diabatic` = 透热态 (NOT 双原子); `impropers` = 非正常二面角 "
+    "(NOT 非键项); `anti-Hermitian` = 反厄米; `bin-sort` = 分箱排序; `centroid` = 几何中心 (in geometry "
+    "optimization); `spin-opposite-scaled` = 自旋相反分量标度.\n"
+    "4. Keep `kind=orcaname` program/module names in English (ORCA, SURFF, MOIST, GOAT, SHARK, etc.).\n"
+    "5. Preserve exact comparative/negation polarity (e.g., `harm less` = 误差更小, NOT 损害更大).\n"
+    "6. Use Chinese full-width punctuation (，。：；（）“”——) in Chinese prose, insert a single "
+    "half-width space between Chinese characters and Latin letters/digits, and NEVER insert spaces "
+    "between two Chinese characters (write 标准泛函, not 标准 泛函), even if a Fuzzy TM hint has them.\n"
+    "7. Do not add explanations or extra text. Return strictly JSON matching the schema."
 )
 
 _SPAN_PLACEHOLDER_RE = re.compile(
@@ -58,6 +94,39 @@ _SPAN_PLACEHOLDER_RE = re.compile(
     flags=re.DOTALL | re.IGNORECASE,
 )
 _PRINTF_PLACEHOLDER_RE = re.compile(r"%\([A-Za-z0-9_]+\)[sdfr]|%[sd]")
+
+
+def _matches_group_spec(rel: str, spec: str) -> bool:
+    if spec.endswith("/"):
+        return rel.startswith(spec)
+    return rel == spec
+
+
+def partition_all_po_files(locale_dir: Path = LOCALE) -> dict[str, list[str]]:
+    """Partition all .po files into g1..g4 and assert 100% coverage with 0 overlap."""
+    all_rels = sorted(str(p.relative_to(locale_dir)).replace("\\", "/") for p in locale_dir.rglob("*.po"))
+    partitioned: dict[str, list[str]] = {g: [] for g in GROUP_SPECS}
+    for rel in all_rels:
+        matched_groups = [
+            g for g, specs in GROUP_SPECS.items()
+            if any(_matches_group_spec(rel, spec) for spec in specs)
+        ]
+        assert len(matched_groups) == 1, f"Group partition error for {rel}: matched={matched_groups}"
+        partitioned[matched_groups[0]].append(rel)
+
+    union_set = set()
+    for g, files in partitioned.items():
+        g_set = set(files)
+        assert len(g_set) == len(files), f"Duplicate files in group {g}"
+        assert not (union_set & g_set), f"Overlap detected in group {g}"
+        union_set |= g_set
+
+    assert len(union_set) == len(all_rels), (
+        f"Group partition covers {len(union_set)} of {len(all_rels)} .po files"
+    )
+    if locale_dir == LOCALE and len(all_rels) == 148:
+        assert len(union_set) == 148
+    return partitioned
 
 
 def load_api_key_from_env(env_names: tuple[str, ...] = ("GOOGLE_CLOUD_KEY", "GEMINI_API_KEY")) -> str | None:
@@ -83,6 +152,10 @@ def load_api_key_from_env(env_names: tuple[str, ...] = ("GOOGLE_CLOUD_KEY", "GEM
         if env_name in env_map:
             return env_map[env_name]
     return None
+
+
+def default_gemini_model() -> str:
+    return load_api_key_from_env(("GEMINI_MODEL",)) or DEFAULT_GEMINI_MODEL
 
 
 def resolve_api_key(backend: str, api_key_env: str | None = None) -> str:
@@ -161,13 +234,51 @@ def match_batch_glossary(batch_items: list[dict], glossary: list[dict], limit: i
     return matched
 
 
-def collect_untranslated(po_arg: str | None) -> list[tuple[Path, str, list[polib.POEntry]]]:
+def resolve_target_po_files(
+    po_arg: str | None = None,
+    po_prefix: str | None = None,
+    group: str | None = None,
+) -> list[Path]:
+    """Resolve target .po files from --po, --po-prefix, --group, or all files."""
+    selectors = [
+        name for name, val in (("--po", po_arg), ("--po-prefix", po_prefix), ("--group", group)) if val
+    ]
+    if len(selectors) > 1:
+        raise RuntimeError(f"Options {', '.join(selectors)} cannot be combined; specify at most one selector.")
+
+    partitioned = partition_all_po_files(LOCALE)
+
     if po_arg:
         rels = [p.strip().replace("\\", "/") for p in po_arg.split(",") if p.strip()]
         files = [LOCALE / rel for rel in rels]
-    else:
-        files = sorted(LOCALE.rglob("*.po"))
+        for path in files:
+            if not path.exists():
+                raise FileNotFoundError(f"PO file not found: {path}")
+        return files
 
+    if group:
+        return [LOCALE / rel for rel in partitioned[group]]
+
+    if po_prefix:
+        prefixes = [p.strip().replace("\\", "/").lstrip("./") for p in po_prefix.split(",") if p.strip()]
+        all_rels = sorted(rel for files in partitioned.values() for rel in files)
+        matched = [
+            LOCALE / rel for rel in all_rels
+            if any(rel == pref or rel.startswith(pref) for pref in prefixes)
+        ]
+        if not matched:
+            raise FileNotFoundError(f"No .po files matched --po-prefix={po_prefix!r}")
+        return matched
+
+    return [LOCALE / rel for files in partitioned.values() for rel in files]
+
+
+def collect_untranslated(
+    po_arg: str | None,
+    po_prefix: str | None = None,
+    group: str | None = None,
+) -> tuple[list[tuple[Path, str, list[polib.POEntry]]], int]:
+    files = resolve_target_po_files(po_arg=po_arg, po_prefix=po_prefix, group=group)
     work_files = []
     for path in files:
         if not path.exists():
@@ -177,7 +288,7 @@ def collect_untranslated(po_arg: str | None) -> list[tuple[Path, str, list[polib
         pending = [e for e in po if not e.obsolete and (not e.msgstr.strip() or e.fuzzy)]
         if pending:
             work_files.append((path, rel, pending))
-    return work_files
+    return work_files, len(files)
 
 
 def build_batches(
@@ -377,11 +488,23 @@ def _extract_usage(data: dict) -> dict[str, int]:
     }
 
 
+def _retry_wait_seconds(attempt: int, resp: requests.Response | None = None) -> float:
+    base = RETRY_BACKOFF_SECONDS[min(attempt, len(RETRY_BACKOFF_SECONDS) - 1)]
+    if resp is not None:
+        retry_after = resp.headers.get("Retry-After")
+        if retry_after:
+            try:
+                return min(max(float(retry_after), base), 120.0)
+            except ValueError:
+                pass
+    return base
+
+
 def call_gemini(
     api_key: str,
     model: str,
     user_prompt: str,
-    max_retries: int = 4,
+    max_retries: int = 6,
     thinking_budget: int | None = None,
 ) -> tuple[dict[str, str], dict[str, int]]:
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
@@ -419,9 +542,15 @@ def call_gemini(
         "generationConfig": gen_config,
     }
 
-    delay = 2.0
     for attempt in range(max_retries + 1):
-        resp = requests.post(url, headers=headers, json=body, timeout=120)
+        try:
+            resp = requests.post(url, headers=headers, json=body, timeout=180)
+        except requests.RequestException as exc:
+            if attempt < max_retries:
+                time.sleep(_retry_wait_seconds(attempt))
+                continue
+            raise RuntimeError(f"Gemini API network error after {max_retries + 1} attempts: {type(exc).__name__}") from exc
+
         if resp.status_code == 200:
             data = resp.json()
             text = (
@@ -441,10 +570,7 @@ def call_gemini(
             )
 
         if resp.status_code in (429, 500, 502, 503, 504) and attempt < max_retries:
-            retry_after = resp.headers.get("Retry-After")
-            wait_s = float(retry_after) if retry_after and retry_after.isdigit() else delay
-            time.sleep(min(wait_s, 60.0))
-            delay *= 2.0
+            time.sleep(_retry_wait_seconds(attempt, resp))
             continue
 
         # Never echo headers or API keys in error output
@@ -457,7 +583,7 @@ def call_gemini(
 def call_google_v2(
     api_key: str,
     batch_items: list[dict],
-    max_retries: int = 4,
+    max_retries: int = 6,
 ) -> dict[str, str]:
     url = "https://translation.googleapis.com/language/translate/v2"
     headers = {
@@ -472,9 +598,17 @@ def call_google_v2(
         "format": "html",
     }
 
-    delay = 2.0
     for attempt in range(max_retries + 1):
-        resp = requests.post(url, headers=headers, json=body, timeout=120)
+        try:
+            resp = requests.post(url, headers=headers, json=body, timeout=120)
+        except requests.RequestException as exc:
+            if attempt < max_retries:
+                time.sleep(_retry_wait_seconds(attempt))
+                continue
+            raise RuntimeError(
+                f"Cloud Translation v2 network error after {max_retries + 1} attempts: {type(exc).__name__}"
+            ) from exc
+
         if resp.status_code == 200:
             data = resp.json()
             rows = data.get("data", {}).get("translations", [])
@@ -488,10 +622,7 @@ def call_google_v2(
             return out
 
         if resp.status_code in (429, 500, 502, 503, 504) and attempt < max_retries:
-            retry_after = resp.headers.get("Retry-After")
-            wait_s = float(retry_after) if retry_after and retry_after.isdigit() else delay
-            time.sleep(min(wait_s, 60.0))
-            delay *= 2.0
+            time.sleep(_retry_wait_seconds(attempt, resp))
             continue
 
         err_snippet = (resp.text or "")[:300]
@@ -500,11 +631,23 @@ def call_google_v2(
     raise RuntimeError("Cloud Translation v2 request exhausted retries.")
 
 
+def _append_rejected_record(rejected_path: Path | None, record: dict) -> None:
+    if rejected_path is None:
+        return
+    rejected_path.parent.mkdir(parents=True, exist_ok=True)
+    with rejected_path.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+
 def run(args: argparse.Namespace) -> int:
     if args.batch_size < 1 or args.max_chars < 1:
         raise RuntimeError("--batch-size and --max-chars must both be positive integers.")
 
-    work_files = collect_untranslated(args.po)
+    work_files, selected_po_files = collect_untranslated(
+        args.po,
+        po_prefix=args.po_prefix,
+        group=args.group,
+    )
     glossary = load_glossary_llm() if args.backend == "gemini" else []
     fuzzy_tm = load_fuzzy_tm() if (args.backend == "gemini" and args.use_fuzzy_tm) else None
 
@@ -512,6 +655,7 @@ def run(args: argparse.Namespace) -> int:
     if args.max_batches is not None:
         batches = batches[: args.max_batches]
 
+    selected_entries = sum(len(b) for _p, _rel, b in batches)
     est_input_tokens = 0
     tm_hit_entries = 0
     html_payload_chars = 0
@@ -537,7 +681,10 @@ def run(args: argparse.Namespace) -> int:
         summary: dict = {
             "backend": args.backend,
             "model": args.model if args.backend == "gemini" else None,
+            "group": args.group,
+            "po_prefix": args.po_prefix,
             "use_fuzzy_tm": bool(args.use_fuzzy_tm) if args.backend == "gemini" else False,
+            "selected_po_files": selected_po_files,
             "files_with_untranslated": len(work_files),
             "untranslated_entries": total_entries,
             "untranslated_chars": total_chars,
@@ -556,11 +703,14 @@ def run(args: argparse.Namespace) -> int:
         return 0
 
     api_key = resolve_api_key(args.backend, args.api_key_env)
+    rejected_path = Path(args.rejected_out) if args.rejected_out else None
 
     applied = 0
     rejected_parity = 0
     missing_from_resp = 0
     requests_sent = 0
+    processed_entries = 0
+    total_batches = len(batches)
     usage_totals = {
         "promptTokenCount": 0,
         "candidatesTokenCount": 0,
@@ -572,6 +722,7 @@ def run(args: argparse.Namespace) -> int:
     for po_path, po_rel, batch_items in batches:
         by_file.setdefault(po_path, []).append((po_rel, batch_items))
 
+    batch_idx = 0
     for po_path, file_batches in by_file.items():
         po = polib.pofile(str(po_path))
         entry_map = {
@@ -582,10 +733,12 @@ def run(args: argparse.Namespace) -> int:
         dirty = False
         try:
             for po_rel, batch_items in file_batches:
+                batch_idx += 1
                 if args.rpm_delay > 0 and requests_sent > 0:
                     time.sleep(args.rpm_delay)
                 requests_sent += 1
 
+                batch_tokens: int | str = "n/a"
                 if args.backend == "gemini":
                     prompt, _ = build_batch_payload(batch_items, glossary, fuzzy_tm)
                     trans_map, usage = call_gemini(
@@ -594,27 +747,69 @@ def run(args: argparse.Namespace) -> int:
                         prompt,
                         thinking_budget=args.thinking_budget,
                     )
+                    batch_tokens = usage.get("totalTokenCount", 0)
                     for k in usage_totals:
                         usage_totals[k] += usage.get(k, 0)
                 else:
                     trans_map = call_google_v2(api_key, batch_items)
 
+                batch_applied = 0
+                batch_rejected = 0
                 for it in batch_items:
                     eid = it["id"]
                     msgstr = trans_map.get(eid, "")
                     if not msgstr or not msgstr.strip():
                         missing_from_resp += 1
+                        batch_rejected += 1
+                        _append_rejected_record(
+                            rejected_path,
+                            {
+                                "id": eid,
+                                "po": po_rel,
+                                "msgctxt": it["msgctxt"],
+                                "msgid": it["msgid"],
+                                "raw_msgstr": msgstr,
+                                "reason": "missing_from_response",
+                            },
+                        )
                         continue
                     if token_multiset(it["msgid"]) != token_multiset(msgstr):
                         rejected_parity += 1
+                        batch_rejected += 1
                         print(f"[WARN] token_multiset mismatch in {po_rel} ({eid}); skipped.", file=sys.stderr)
+                        _append_rejected_record(
+                            rejected_path,
+                            {
+                                "id": eid,
+                                "po": po_rel,
+                                "msgctxt": it["msgctxt"],
+                                "msgid": it["msgid"],
+                                "raw_msgstr": msgstr,
+                                "reason": "token_multiset_mismatch",
+                            },
+                        )
                         continue
                     target_entry = entry_map.get(eid)
                     if target_entry is not None:
                         target_entry.msgstr = msgstr
                         target_entry.fuzzy = False
                         applied += 1
+                        batch_applied += 1
                         dirty = True
+
+                processed_entries += len(batch_items)
+                print(
+                    f"[batch {batch_idx}/{total_batches}] {po_rel}: "
+                    f"applied={batch_applied}, rejected={batch_rejected}, tokens={batch_tokens}",
+                    flush=True,
+                )
+        except RuntimeError as exc:
+            remaining_batches = max(0, total_batches - (batch_idx - 1))
+            remaining_entries = max(0, selected_entries - processed_entries)
+            raise RuntimeError(
+                f"{exc} | Saved prior progress: applied={applied}, rejected={rejected_parity + missing_from_resp}, "
+                f"remaining_batches={remaining_batches}, remaining_entries={remaining_entries}"
+            ) from exc
         finally:
             if dirty:
                 po.save(str(po_path))
@@ -622,6 +817,8 @@ def run(args: argparse.Namespace) -> int:
     result = {
         "backend": args.backend,
         "model": args.model if args.backend == "gemini" else None,
+        "group": args.group,
+        "po_prefix": args.po_prefix,
         "requests_sent": requests_sent,
         "applied": applied,
         "rejected_parity": rejected_parity,
@@ -632,24 +829,20 @@ def run(args: argparse.Namespace) -> int:
     return 0
 
 
-DEFAULT_GEMINI_MODEL = "gemini-3.1-flash-lite-preview"
-
-
-def default_gemini_model() -> str:
-    return load_api_key_from_env(("GEMINI_MODEL",)) or DEFAULT_GEMINI_MODEL
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description="Translate untranslated ORCA 7.0 .po entries via Gemini or Google Translate v2")
     parser.add_argument("--backend", choices=["gemini", "google-v2"], default="gemini")
     parser.add_argument("--model", default=default_gemini_model())
     parser.add_argument("--api-key-env", default=None, help="Override environment variable name for API key lookup")
     parser.add_argument("--po", default=None, help="Single (or comma-separated) .po path relative to LC_MESSAGES")
+    parser.add_argument("--po-prefix", default=None, help="Comma-separated relative directory/file prefixes under LC_MESSAGES")
+    parser.add_argument("--group", choices=["g1", "g2", "g3", "g4"], default=None, help="Translate one of the 4 disjoint .po groups")
     parser.add_argument("--batch-size", type=int, default=40)
     parser.add_argument("--max-chars", type=int, default=6000)
     parser.add_argument("--max-batches", type=int, default=None)
     parser.add_argument("--rpm-delay", type=float, default=0.0, help="Seconds to sleep between API requests")
     parser.add_argument("--thinking-budget", type=int, default=None, help="Optional Gemini thinkingBudget")
+    parser.add_argument("--rejected-out", default=None, help="JSONL path to append rejected/missing entries")
     parser.add_argument("--use-fuzzy-tm", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()

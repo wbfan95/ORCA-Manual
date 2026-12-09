@@ -140,7 +140,7 @@ msgstr "半经验方法（`AM1`、`PM3`）"
 
 #: ../../source/contents/multiscalesimulations/qmmm-molecules.md:68
 msgid "Extended Tight-Binding (`XTB0`, `XTB1`, `XTB` (or `XTB2`), `g-xTB`)"
-msgstr ""
+msgstr "扩展紧束缚方法（`XTB0`、`XTB1`、`XTB`（或 `XTB2`）、`g-xTB`）"
 
 #: ../../source/contents/multiscalesimulations/qmmm-molecules.md:70
 msgid "Composite methods (`HF-3c`, `PBEh-3c`, `r2SCAN-3c`)"
@@ -162,11 +162,11 @@ msgstr "通过简单关键字为 QM/QM2 和 QM/QM2/MM 方法提供的 QM2 选项
 
 #: ../../source/contents/multiscalesimulations/qmmm-molecules.md:83
 msgid "QM/QM2"
-msgstr ""
+msgstr "QM/QM2"
 
 #: ../../source/contents/multiscalesimulations/qmmm-molecules.md:84
 msgid "QM/QM2/MM"
-msgstr ""
+msgstr "QM/QM2/MM"
 
 #: ../../source/contents/multiscalesimulations/qmmm-molecules.md:85
 msgid "`!QM/XTB`"
@@ -258,6 +258,9 @@ msgid ""
 "not provide all features available for the other xTB methods, such as "
 "solvation."
 msgstr ""
+"g-xTB 目前处于实验阶段，且只能通过其专用二进制文件运行，该文件可从 Grimme 课题组的 [GitHub "
+"仓库](https://github.com/grimme-lab/g-xtb) 获取。因此，必须将 `otool_xtb` "
+"替换为相应的二进制文件，或者相应地设置 `XTBEXE` 环境变量。请注意，此实验版本并未提供其他 xTB 方法所具备的所有功能，例如溶剂化效应。"
 
 #: ../../source/contents/multiscalesimulations/qmmm-molecules.md:111
 msgid "Users can define their own low-level methods in the following way"

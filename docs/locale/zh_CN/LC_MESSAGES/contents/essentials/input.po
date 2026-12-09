@@ -22,22 +22,22 @@ msgstr ""
 
 #: ../../source/contents/essentials/input.md:4
 msgid "The Input File"
-msgstr ""
+msgstr "输入文件"
 
 #: ../../source/contents/essentials/input.md:7
 msgid "General Structure"
-msgstr ""
+msgstr "基本结构"
 
 #: ../../source/contents/essentials/input.md:8
 msgid ""
 "In general, the input file is a free-format ASCII file and can contain:"
-msgstr ""
+msgstr "一般来说，输入文件是自由格式的 ASCII 文件，可以包含："
 
 #: ../../source/contents/essentials/input.md:10
 msgid ""
 "one or more [\"simple\" keyword lines](sec:essentials.input.keywordlines) "
 "that start with a `!` character,"
-msgstr ""
+msgstr "一行或多行以 `!` 字符开头的[“简单”关键字行](sec:essentials.input.keywordlines)，"
 
 #: ../../source/contents/essentials/input.md:11
 msgid ""
@@ -45,6 +45,8 @@ msgid ""
 "`%` sign and `end` that provide finer control over specific aspects of the "
 "calculation,"
 msgstr ""
+"一个或多个由 `%` 符号与 `end` "
+"括起来的[输入块](sec:essentials.input.blocks)，用于对计算的特定方面进行更精细的控制，"
 
 #: ../../source/contents/essentials/input.md:12
 #, python-format
@@ -53,6 +55,8 @@ msgid ""
 "charge, and spin multiplicity for the system, either with a `%coords` block,"
 " or more usually enclosed within two `*` symbols."
 msgstr ""
+"体系的[坐标](sec:essentials.coordinates)、总电荷和自旋多重度，既可以用 `%coords` 块给出，更常见的是写在两个 "
+"`*` 符号之间。"
 
 #: ../../source/contents/essentials/input.md:14
 msgid ""
@@ -62,13 +66,13 @@ msgstr "下面是一个包含全部三种输入元素的简单输入文件示例
 
 #: ../../source/contents/essentials/input.md:29
 msgid "Comments in the file start with a `#`. For example:"
-msgstr ""
+msgstr "文件中的注释以 `#` 开头。例如："
 
 #: ../../source/contents/essentials/input.md:35
 msgid ""
 "Comments can also be closed by a second `#`, as in the example below where "
 "`TolE` and `TolMaxP` are two variables that can be user specified:"
-msgstr ""
+msgstr "注释也可以用第二个 `#` 结束。如下例所示，其中 `TolE` 和 `TolMaxP` 是两个可由用户指定的变量："
 
 #: ../../source/contents/essentials/input.md:41
 msgid ""
@@ -88,13 +92,15 @@ msgid ""
 "cOMmBINAtiON are allowed. An exception is file names (e.g. for `%MOInp` or "
 "`*XYZFile`), which are case-sensitive on Unix-like OSs."
 msgstr ""
+"ORCA 输入**不**区分大小写。UPPER CASE、lower case 或 aNy cOMmBINAtiON 均可。文件名（例如通过 "
+"`%MOInp` 或 `*XYZFile` 给出的文件名）是例外，在类 Unix 操作系统上区分大小写。"
 
 #: ../../source/contents/essentials/input.md:45
 #, python-brace-format
 msgid ""
 "In general, the order of the simple keywords and input blocks is not "
 "important — see {ref}`sec:essentials.input.order` for the finer details."
-msgstr ""
+msgstr "一般来说，简单关键字和输入块的顺序并不重要——细节请参见 {ref}`sec:essentials.input.order`。"
 
 #: ../../source/contents/essentials/input.md:49
 msgid "Input Blocks"
@@ -104,7 +110,7 @@ msgstr "输入块"
 msgid ""
 "Input blocks start with `%`, followed by the block name, and end with `end`."
 " For example:"
-msgstr ""
+msgstr "输入块以 `%` 开头，后接块名，并以 `end` 结束。例如："
 
 #: ../../source/contents/essentials/input.md:59
 #, python-brace-format
@@ -116,6 +122,9 @@ msgid ""
 "simple keywords described in {numref}`tab:essentials.input.keywordlines`. "
 "Variable assignments within blocks have the following general structure:"
 msgstr ""
+"{numref}`tab:essentials.input.blocks` "
+"给出了可用输入块的列表。输入文件中*不*必须有块，但如果希望对程序行为进行细致控制，则*可以*使用块。否则，大多数任务都可以通过 "
+"{numref}`tab:essentials.input.keywordlines` 中描述的简单关键字来定义。块内的变量赋值具有如下的一般结构："
 
 #: ../../source/contents/essentials/input.md:67
 msgid ""
@@ -139,6 +148,10 @@ msgid ""
 "`Array[3]`. The third line assigns `Value1` to `Array[0]` and `Value2` to "
 "`Array[1]`."
 msgstr ""
+"在 ORCA 中，数组的索引总是从 0 开始（这是因为 ORCA 是 C++ 程序）。示例中的第一行将值 `Value1` 赋给 "
+"`Array[1]`，即该数组的*第二个*成员。第二行将 `Value1` 赋给 `Array[1]`、`Value2` 赋给 "
+"`Array[2]`、`Value3` 赋给 `Array[3]`。第三行将 `Value1` 赋给 `Array[0]`、`Value2` 赋给 "
+"`Array[1]`。"
 
 #: ../../source/contents/essentials/input.md:81
 msgid "Strings (such as filenames) must be enclosed in quotes. For example:"
@@ -150,13 +163,15 @@ msgid ""
 "`MYFILE.GBW` and `MyFile.gbw` are different files). Under Windows the file "
 "names are not case sensitive."
 msgstr ""
+"请注意，类 Unix 系统上的文件名区分大小写（即 `MYFILE.GBW` 和 `MyFile.gbw` 是不同的文件）。在 Windows "
+"下，文件名不区分大小写。"
 
 #: ../../source/contents/essentials/input.md:91
 msgid ""
 "Some input block keywords either open a nested sub-block, which must be "
 "closed with an additional `end`, or have a specific syntax different from "
 "the simple variable assignment described above. For example:"
-msgstr ""
+msgstr "有些输入块关键字要么会打开一个嵌套的子块（必须用额外的 `end` 关闭），要么具有与上述简单变量赋值不同的特定语法。例如："
 
 #: ../../source/contents/essentials/input.md:116
 #, python-brace-format
@@ -165,6 +180,8 @@ msgid ""
 " not closed with `end`. These are listed in "
 "{numref}`tab:essentials.input.simpleblocks`. For example:"
 msgstr ""
+"最后，还有一些输入“块”只设置单个变量，且不以 `end` 结束。这些块列于 "
+"{numref}`tab:essentials.input.simpleblocks`。例如："
 
 #: ../../source/contents/essentials/input.md:124
 msgid "Input Priority and Processing Order"
@@ -180,7 +197,7 @@ msgstr "在更复杂的计算中，输入可能变得相当复杂。因此，值
 msgid ""
 "First, all the simple input lines (starting with `!`) are collected into a "
 "single string."
-msgstr ""
+msgstr "首先，所有简单输入行（以 `!` 开头）被收集为一个字符串。"
 
 #: ../../source/contents/essentials/input.md:129
 msgid ""
@@ -194,6 +211,8 @@ msgid ""
 "def2-SVP def2-TZVP`) are given, the latter takes priority. The same applies "
 "to auxiliary basis sets of the same type (e.g. `! def2/J SARC/J`)."
 msgstr ""
+"基组是一个例外：如果给出两个不同的轨道基组（例如 `! def2-SVP def2-TZVP`），则后者优先。同一类型的辅助基组亦然（例如 `! "
+"def2/J SARC/J`）。"
 
 #: ../../source/contents/essentials/input.md:131
 msgid ""
@@ -203,6 +222,7 @@ msgid ""
 "\"specific\" keyword should take precedence over a more \"general\" one) but"
 " it is difficult to foresee every combination of options."
 msgstr ""
+"有些简单输入关键字会设置多个内部变量。因此，一个关键字可能覆盖另一个关键字所设置的选项。我们已尽量以合理的方式处理大多数这类情况（例如，较“具体”的关键字应优先于较“一般”的关键字），但很难预见所有选项组合。"
 
 #: ../../source/contents/essentials/input.md:132
 msgid ""
@@ -250,6 +270,10 @@ msgid ""
 "of all generated files will start with `job1`, regardless of the name of the"
 " input file:"
 msgstr ""
+"ORCA 会生成许多输出文件，以及大量临时文件；后者会在成功运行结束时被删除。为避免文件名冲突，所有生成的文件都以相同的前缀即 "
+"*BaseName*（文件基名）开头。BaseName 通常由输入文件的名称去掉扩展名推断得到，也就是说，用 `MyJob.inp` 运行 ORCA "
+"会创建 `MyJob.gbw`、`MyJob.properties.txt` 等。也可以使用 `%Base` 变量显式设置 "
+"BaseName。在下面的示例中，所有生成文件的名称都将以 `job1` 开头，而与输入文件的名称无关："
 
 #: ../../source/contents/essentials/input.md:173
 msgid "Jobs with Multiple Steps"
@@ -262,6 +286,8 @@ msgid ""
 "Please use the [compound](sec:workflowsautomation.compound) feature of ORCA "
 "for tasks like this — it is safer and by far more powerful."
 msgstr ""
+"`$new_job` 功能已弃用。使用 `$new_job` 可能导致结果异常，并使后续计算出现奇怪的行为。对于此类任务，请使用 ORCA 的 "
+"[compound](sec:workflowsautomation.compound) 功能——它更安全，而且功能强大得多！"
 
 #: ../../source/contents/essentials/input.md:179
 msgid ""
@@ -275,30 +301,30 @@ msgstr "ORCA 支持包含多个作业的输入文件。此功能旨在简化对�
 msgid ""
 "calculation of a molecular property using different theoretical methods "
 "and/or basis sets for one molecule,"
-msgstr ""
+msgstr "对一个分子使用不同的理论方法和/或基组计算某种分子性质，"
 
 #: ../../source/contents/essentials/input.md:182
 msgid "calculations on a series of molecules with identical settings,"
-msgstr ""
+msgstr "用相同的设置对一系列分子进行计算，"
 
 #: ../../source/contents/essentials/input.md:183
 msgid ""
 "geometry optimization followed by more accurate single points and perhaps "
 "property calculations,"
-msgstr ""
+msgstr "先进行几何优化，随后进行更精确的单点计算，或许还有性质计算，"
 
 #: ../../source/contents/essentials/input.md:184
 msgid ""
 "crude calculations to provide good starting orbitals that may then be used "
 "for subsequent calculations with larger basis sets."
-msgstr ""
+msgstr "以粗略的计算提供良好的初始轨道，供后续使用更大基组的计算使用。"
 
 #: ../../source/contents/essentials/input.md:186
 msgid ""
 "For example, consider the following job that in the first step computes the "
 "g-tensor of BO at the LDA level, and in the second step using the BP86 "
 "functional."
-msgstr ""
+msgstr "例如，考虑下面这个作业：第一步在 LDA 水平下计算 BO 的 g 张量，第二步则使用 BP86 泛函。"
 
 #: ../../source/contents/essentials/input.md:214
 msgid ""
@@ -311,6 +337,9 @@ msgid ""
 " job as input. If you do not want this you have to overwrite this default by"
 " specifying your desired guess explicitly."
 msgstr ""
+"使用 `$new_job` "
+"功能时，实际作业的所有计算标志都会从上一个作业传递过来，用户只需输入设置的变更即可。因此，如果你为某次计算开启了某些标志，而下一次计算不需要，则必须自行将其关闭（例如"
+" RI 近似的使用）。此外，默认情况下，新作业会采用旧作业的轨道作为输入。如果你不希望这样，则必须通过显式指定所需的初始猜测来覆盖此默认设置。"
 
 #: ../../source/contents/essentials/input.md:217
 msgid "List of Input Blocks"
@@ -325,6 +354,9 @@ msgid ""
 "lists are also given in the table. The list of \"blocks\" which are not "
 "closed with `end` is given in {numref}`tab:essentials.input.simpleblocks`."
 msgstr ""
+"{numref}`tab:essentials.input.blocks` "
+"列出了已知的输入块名称以及可接受的同义词/别名。各块中定义的关键字列于手册的相应章节，表中同时给出了指向这些列表的引用。不以 `end` "
+"结束的“块”的列表见 {numref}`tab:essentials.input.simpleblocks`。"
 
 #: ../../source/contents/essentials/input.md:224
 msgid "Input block keywords. Synonyms are given in parentheses."
@@ -358,7 +390,7 @@ msgstr "`basis`"
 #: ../../source/contents/essentials/input.md:236
 #, python-brace-format
 msgid "Basis sets ({numref}`tab:essentials.basisset.keywords.block`)"
-msgstr ""
+msgstr "基组（{numref}`tab:essentials.basisset.keywords.block`）"
 
 #: ../../source/contents/essentials/input.md:238
 msgid "`casresp`"
@@ -489,7 +521,7 @@ msgstr "`eda`"
 #: ../../source/contents/essentials/input.md:272
 #, python-brace-format
 msgid "({numref}`tab:spectroscopyproperties.nocv.keywords.block`)"
-msgstr ""
+msgstr "（{numref}`tab:spectroscopyproperties.nocv.keywords.block`）"
 
 #: ../../source/contents/essentials/input.md:274
 msgid "`elprop`"
@@ -499,7 +531,7 @@ msgstr "`elprop`"
 #, python-brace-format
 msgid ""
 "Electric properties ({numref}`sec:spectroscopyproperties.elprop.keywords`)"
-msgstr ""
+msgstr "电学性质（{numref}`sec:spectroscopyproperties.elprop.keywords`）"
 
 #: ../../source/contents/essentials/input.md:277
 msgid "`eprnmr`"
@@ -515,6 +547,8 @@ msgid ""
 "{numref}`tab:spectroscopyproperties.epr.d.keywords.block`, Mössbauer: "
 "{numref}`tab:spectroscopyproperties.moessbauer.keywords.block`)"
 msgstr ""
+"EPR 和 NMR 性质（{numref}`sec:spectroscopyproperties.properties.eprnmr`；g "
+"张量：{numref}`tab:spectroscopyproperties.epr.g.keywords.block`，HFC：{numref}`tab:spectroscopyproperties.epr.hyperfine.keywords.block`，ZFS：{numref}`tab:spectroscopyproperties.epr.d.keywords.block`，Mössbauer：{numref}`tab:spectroscopyproperties.moessbauer.keywords.block`）"
 
 #: ../../source/contents/essentials/input.md:280
 msgid "`esd`"
@@ -525,7 +559,7 @@ msgstr "`esd`"
 msgid ""
 "Excited-state dynamics "
 "({numref}`sec:spectroscopyproperties.esd.keywordlist`)"
-msgstr ""
+msgstr "激发态动力学（{numref}`sec:spectroscopyproperties.esd.keywordlist`）"
 
 #: ../../source/contents/essentials/input.md:283
 msgid "`frag`"
@@ -536,7 +570,7 @@ msgstr "`frag`"
 msgid ""
 "Automatic fragmentation procedure "
 "({numref}`tab:essentials.fragmentation.keywords.block`)"
-msgstr ""
+msgstr "自动片段化流程（{numref}`tab:essentials.fragmentation.keywords.block`）"
 
 #: ../../source/contents/essentials/input.md:286
 msgid "`freq`"
@@ -593,7 +627,7 @@ msgstr "`irc`"
 msgid ""
 "Intrinsic reaction coordinate calculations "
 "({numref}`tab:structurereactivity.irc.keywordlist`)"
-msgstr ""
+msgstr "内禀反应坐标计算（{numref}`tab:structurereactivity.irc.keywordlist`）"
 
 #: ../../source/contents/essentials/input.md:301
 msgid "`lft`"
@@ -651,6 +685,11 @@ msgid ""
 "{numref}`sec:spectroscopyproperties.led.ad.keywords`, HFLD: "
 "{numref}`tab:spectroscopyproperties.hfld.keywords.block`)"
 msgstr ""
+"单参考相关方法（{numref}`sec:modelchemistries.mdci.keywords`；RHF EOM-"
+"CC：{numref}`tab:spectroscopyproperties.eom.keywords.rhfmdciblock`，UHF EOM-"
+"CC：{numref}`tab:spectroscopyproperties.eom.keywords.uhfmdciblock`，STEOM-"
+"CC：{numref}`sec:spectroscopyproperties.steom.general`，MR-EOM-"
+"CC：{numref}`sec:modelchemistries.mreom.details`，LED：{numref}`sec:spectroscopyproperties.led.features`，ADLD/ADEX：{numref}`sec:spectroscopyproperties.led.ad.keywords`，HFLD：{numref}`tab:spectroscopyproperties.hfld.keywords.block`）"
 
 #: ../../source/contents/essentials/input.md:316
 msgid "`mecp`"
@@ -661,7 +700,7 @@ msgstr "`mecp`"
 msgid ""
 "Minimum-energy crossing-points optimization "
 "({numref}`sec:structurereactivity.mecp.keywords`)"
-msgstr ""
+msgstr "最低能量交叉点优化（{numref}`sec:structurereactivity.mecp.keywords`）"
 
 #: ../../source/contents/essentials/input.md:319
 #: ../../source/contents/essentials/input.md:481
@@ -687,17 +726,17 @@ msgstr "运行类型与方法类别：{numref}`tab:essentials.basics.keywords.bl
 #: ../../source/contents/essentials/input.md:322
 #, python-brace-format
 msgid "RI/COSX: {numref}`tab:essentials.ri.keywords.block`"
-msgstr ""
+msgstr "RI/COSX：{numref}`tab:essentials.ri.keywords.block`"
 
 #: ../../source/contents/essentials/input.md:323
 #, python-brace-format
 msgid "Grids: {numref}`sec:essentials.numericalintegration.keywords`"
-msgstr ""
+msgstr "网格：{numref}`sec:essentials.numericalintegration.keywords`"
 
 #: ../../source/contents/essentials/input.md:324
 #, python-brace-format
 msgid "CP-SCF: {numref}`sec:essentials.cpscf.keywords`"
-msgstr ""
+msgstr "CP-SCF：{numref}`sec:essentials.cpscf.keywords`"
 
 #: ../../source/contents/essentials/input.md:325
 #, python-brace-format
@@ -794,7 +833,7 @@ msgstr "`mm`"
 msgid ""
 "Molecular-mechanics force-fields ({numref}`sec:modelchemistries.mm-"
 "keywords`)"
-msgstr ""
+msgstr "分子力学力场（{numref}`sec:modelchemistries.mm-keywords`）"
 
 #: ../../source/contents/essentials/input.md:342
 #: ../../source/contents/essentials/input.md:562
@@ -807,6 +846,8 @@ msgid ""
 "MOIST implicit solvation and pressure models "
 "({numref}`sec:essentials.solvationmodels.moist.keywords.block`)"
 msgstr ""
+"MOIST "
+"隐式溶剂化和压力模型（{numref}`sec:essentials.solvationmodels.moist.keywords.block`）"
 
 #: ../../source/contents/essentials/input.md:345
 #: ../../source/contents/essentials/input.md:516
@@ -825,6 +866,11 @@ msgid ""
 "{numref}`sec:modelchemistries.mp2.regularized`, CSF-ROPT2: "
 "{numref}`tab:modelchemistries.ropt2.keywords.block`)"
 msgstr ""
+"MP2 "
+"计算（{numref}`sec:modelchemistries.mp2.standard`；DLPNO：{numref}`sec:modelchemistries.mp2.dlpno`，DLPNO/梯度：{numref}`sec:modelchemistries.mp2.dlpnograd`，DLPNO/响应：{numref}`sec:modelchemistries.mp2.dlpnoresp`，DLPNO/多层级：{numref}`sec:modelchemistries.mp2.multilevel`，OO-"
+"RI-"
+"MP2：{numref}`sec:modelchemistries.mp2.optmethod.usage`，正则化：{numref}`sec:modelchemistries.mp2.regularized`，CSF-"
+"ROPT2：{numref}`tab:modelchemistries.ropt2.keywords.block`）"
 
 #: ../../source/contents/essentials/input.md:348
 msgid "`mrcc`"
@@ -857,6 +903,7 @@ msgid ""
 "Normal-mode trajectory/scan "
 "({numref}`sec:spectroscopyproperties.tddft.scan.normalSurfaceScan`)"
 msgstr ""
+"简正振动模式轨迹/扫描（{numref}`sec:spectroscopyproperties.tddft.scan.normalSurfaceScan`）"
 
 #: ../../source/contents/essentials/input.md:357
 msgid "`nbo`"
@@ -877,6 +924,7 @@ msgid ""
 "Parameters for NDO-based semiempirical methods "
 "({numref}`tab:modelchemistries.semiempirical.ndo.paras`)"
 msgstr ""
+"基于 NDO 的半经验方法的参数（{numref}`tab:modelchemistries.semiempirical.ndo.paras`）"
 
 #: ../../source/contents/essentials/input.md:363
 #: ../../source/contents/essentials/input.md:586
@@ -896,7 +944,7 @@ msgstr "`numgrad`"
 #, python-brace-format
 msgid ""
 "Numerical gradients ({numref}`sec:essentials.numericalgradients.numgrads`)"
-msgstr ""
+msgstr "数值梯度（{numref}`sec:essentials.numericalgradients.numgrads`）"
 
 #: ../../source/contents/essentials/input.md:369
 #: ../../source/contents/essentials/input.md:578
@@ -1010,6 +1058,11 @@ msgid ""
 "guess: {numref}`sec:essentials.initialguess`, rotate MOs: "
 "{numref}`sec:essentials.initialguess.changes`)"
 msgstr ""
+"SCF 流程设置（{numref}`sec:essentials.scf`；TRAH-"
+"SCF：{numref}`sec:essentials.scf.leanscf.trah.keywords`，AVAS：{numref}`sec:modelchemistries.casscf.avas`，ROHF：{numref}`sec:modelchemistries.hftype.rohf`，原生"
+" "
+"xTB：{numref}`tab:modelchemistries.semiempirical.nativextb.keywords.scfblock`，$\\Delta$SCF：{numref}`tab:spectroscopyproperties.deltascf.options.scfblock`，初始猜测：{numref}`sec:essentials.initialguess`，旋转"
+" MO：{numref}`sec:essentials.initialguess.changes`）"
 
 #: ../../source/contents/essentials/input.md:396
 msgid "`shark`"
@@ -1041,6 +1094,7 @@ msgid ""
 "Spatial symmetry recognition "
 "({numref}`tab:essentials.symmetry.input_block_options.symmetry_block`)"
 msgstr ""
+"空间对称性识别（{numref}`tab:essentials.symmetry.input_block_options.symmetry_block`）"
 
 #: ../../source/contents/essentials/input.md:405
 msgid "`vpt2`"
@@ -1094,7 +1148,7 @@ msgstr "`\"<BaseName>\"`"
 msgid ""
 "Base name for the files created by the job "
 "({numref}`sec:essentials.input.basename`)"
-msgstr ""
+msgstr "作业所创建文件的基名（{numref}`sec:essentials.input.basename`）"
 
 #: ../../source/contents/essentials/input.md:429
 msgid "`CCLib`"
@@ -1127,7 +1181,7 @@ msgstr "`\"<string>\"`"
 msgid ""
 "**Deprecated.** Identifier for job to summarize computed energies "
 "({numref}`sec:essentials.counterpoise.bbcp`)"
-msgstr ""
+msgstr "**已弃用。**用于汇总所计算能量的作业标识符（{numref}`sec:essentials.counterpoise.bbcp`）"
 
 #: ../../source/contents/essentials/input.md:437
 msgid "`LJCoefficients`"
@@ -1155,7 +1209,7 @@ msgstr "`4096`"
 msgid ""
 "Maximum heap memory to use in MB, default: 4096 MB "
 "({numref}`sec:essentials.memory`)"
-msgstr ""
+msgstr "可使用的最大堆内存（单位：MB），默认：4096 MB（{numref}`sec:essentials.memory`）"
 
 #: ../../source/contents/essentials/input.md:445
 msgid "`MOInp`"
@@ -1196,6 +1250,9 @@ msgid ""
 "(although that is common practice) — see also "
 "{ref}`sec:essentials.input.order`."
 msgstr ""
+"可以在一行中给出若干关键字，为通常分属不同输入块的某些变量赋值。这种“简单输入”的语法是面向行的。关键字行以 `!` "
+"符号开头，可以包含任意多个以空格分隔的关键字。输入文件可以包含任意多个关键字行，且它们不必位于文件开头（尽管这是常见做法）——另请参见 "
+"{ref}`sec:essentials.input.order`。"
 
 #: ../../source/contents/essentials/input.md:465
 #, python-brace-format
@@ -1207,6 +1264,9 @@ msgid ""
 "consult the documentation for the respective block — see "
 "{numref}`tab:essentials.input.blocks`."
 msgstr ""
+"大多数简单输入关键字都在手册的相关章节中说明。{numref}`tab:essentials.input.keywordlines` "
+"按主题给出了对这些章节的引用。由于简单关键字通常与一个或多个输入块中的变量相关，因此查阅相应块的文档也很有帮助——参见 "
+"{numref}`tab:essentials.input.blocks`。"
 
 #: ../../source/contents/essentials/input.md:470
 msgid ""
@@ -1224,7 +1284,7 @@ msgstr "参考"
 
 #: ../../source/contents/essentials/input.md:477
 msgid "Input Block"
-msgstr ""
+msgstr "输入块"
 
 #: ../../source/contents/essentials/input.md:479
 msgid "Run types and method classes"
@@ -1262,7 +1322,7 @@ msgstr "GGA：{numref}`tab:modelchemistries.dft.gga`"
 #, python-brace-format
 msgid ""
 "global hybrid: {numref}`tab:modelchemistries.dft.hybriddft.globalhybrids`"
-msgstr ""
+msgstr "全局杂化：{numref}`tab:modelchemistries.dft.hybriddft.globalhybrids`"
 
 #: ../../source/contents/essentials/input.md:491
 #, python-brace-format
@@ -1285,6 +1345,7 @@ msgid ""
 "range-separated double-hybrid: "
 "{numref}`tab:modelchemistries.dft.doublehybriddft.rangeseparateddoublehybrids`"
 msgstr ""
+"范围分离双杂化：{numref}`tab:modelchemistries.dft.doublehybriddft.rangeseparateddoublehybrids`"
 
 #: ../../source/contents/essentials/input.md:494
 #, python-brace-format
@@ -1321,7 +1382,7 @@ msgstr "{numref}`tab:modelchemistries.3cmethods.keywords.simple`"
 
 #: ../../source/contents/essentials/input.md:506
 msgid "NDO-based semiempirical methods"
-msgstr ""
+msgstr "基于 NDO 的半经验方法"
 
 #: ../../source/contents/essentials/input.md:507
 #, python-brace-format
@@ -1340,7 +1401,7 @@ msgstr ""
 
 #: ../../source/contents/essentials/input.md:514
 msgid "Second-order Møller--Plesset perturbation theory"
-msgstr ""
+msgstr "二阶 Møller-Plesset 微扰理论"
 
 #: ../../source/contents/essentials/input.md:515
 #, python-brace-format
@@ -1390,7 +1451,7 @@ msgstr "经由基于波函数的相关方法得到的激发态"
 #: ../../source/contents/essentials/input.md:535
 #, python-brace-format
 msgid "EOM-CC: {numref}`tab:spectroscopyproperties.eom.keywords.simple`"
-msgstr ""
+msgstr "EOM-CC：{numref}`tab:spectroscopyproperties.eom.keywords.simple`"
 
 #: ../../source/contents/essentials/input.md:536
 #, python-brace-format
@@ -1449,7 +1510,7 @@ msgstr "{numref}`table:list-solvents`"
 
 #: ../../source/contents/essentials/input.md:560
 msgid "Implicit solvation and pressure models (MOIST)"
-msgstr ""
+msgstr "隐式溶剂化和压力模型 (MOIST)"
 
 #: ../../source/contents/essentials/input.md:561
 #, python-brace-format

@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/contents/modelchemistries/hftype.md:4
 msgid "Wavefunction Types: RHF/RKS, UHF/UKS, ROHF/ROKS, and More"
-msgstr ""
+msgstr "波函数类型：RHF/RKS、UHF/UKS、ROHF/ROKS 等"
 
 #: ../../source/contents/modelchemistries/hftype.md:6
 #, python-brace-format, python-format
@@ -35,6 +35,9 @@ msgid ""
 "will lead to a spin-restricted closed-shell type computation "
 "{cite}`szabo1989modern`, whereas `UHF` does a spin-unrestricted calculation."
 msgstr ""
+"控制所要计算的波函数类型的基本变量是 `%scf` 输入块中的变量 `HFTyp`。如果没有为 `HFTyp` "
+"指定任何值，程序将检查输入中给出的自旋多重度：对于自旋多重度为 1 的闭壳层分子，假定为 RHF/RKS；对于自旋多重度大于 1 的开壳层分子，则调用 "
+"UHF/UKS。`RHF` 将给出自旋限制的闭壳层型计算 {cite}`szabo1989modern`，而 `UHF` 进行的是自旋非限制计算。"
 
 #: ../../source/contents/modelchemistries/hftype.md:8
 msgid ""
@@ -43,6 +46,8 @@ msgid ""
 "only operative for high-spin states that have $n$ unpaired electrons and "
 "$S=n/2$. `UKS` wavefunctions will not be spin-purified."
 msgstr ""
+"对于 DFT 计算，`RKS`、`UKS` 和 `ROKS` 可分别用作 `RHF`、`UHF` 和 `ROHF` 的同义词。限制性开壳层 DFT "
+"方法（`ROKS`）只对具有 $n$ 个未配对电子且 $S=n/2$ 的高自旋态有效。`UKS` 波函数不会做自旋纯化。"
 
 #: ../../source/contents/modelchemistries/hftype.md:19
 #, python-brace-format
@@ -57,6 +62,10 @@ msgid ""
 "the wavefunctions from such calculations. The calculation is set up in the "
 "following way:"
 msgstr ""
+"在某些情况下，用户可能想用 RHF/RKS 处理开壳层体系，以得到“半电子”型波函数 "
+"{cite}`dewar1968am`。注意：总能量未经校正。有时这类半电子计算能给出可接受的收敛，所得轨道可用作 ROHF、UHF 或 MRCI "
+"计算的输入。对于过渡金属配合物要特别注意：RHF/RKS 轨道与 ROHF 或 UHF "
+"轨道差别很大，因此不建议过度解读这类计算得到的波函数。该计算按如下方式设置："
 
 #: ../../source/contents/modelchemistries/hftype.md:29
 msgid "ROHF Options"
@@ -72,6 +81,8 @@ msgid ""
 "\"simple\" cases are well recognized, but sometimes a little help from the "
 "user is needed."
 msgstr ""
+"对于 ROHF 计算 "
+"{cite}`mcweeny1974mol,brobowicz1977methods,carbo1978general,binkley1974mol,edwards1987theor,muller1994chem,kollmar1996chem,kollmar1997int,bofill1998comp`，程序会尝试根据初始猜测轨道及其能量来判断存在何种开壳层情形。大多数“简单”情形都能被很好地识别，但有时也需要用户稍加帮助。"
 
 #: ../../source/contents/modelchemistries/hftype.md:33
 msgid ""
@@ -80,6 +91,8 @@ msgid ""
 "resulting in the highest multiplicity possible. The user can request this "
 "case as follows:"
 msgstr ""
+"最简单的 ROHF 情形是 `HighSpin` "
+"情形，其中开壳层中所有未配对电子都以铁磁方式耦合（彼此平行），从而得到可能的最大自旋多重度。用户可按如下方式请求该情形："
 
 #: ../../source/contents/modelchemistries/hftype.md:43
 #, python-brace-format
@@ -92,6 +105,9 @@ msgid ""
 "and the orbitals resulting from such calculations will be very convenient as"
 " input for CI calculations."
 msgstr ""
+"ROHF 代码还有一个非常强大的功能，它源自 Mike Zerner 的见解 "
+"{cite}`stavrev1997int,zerner1989int`。它可以对给定组态的*所有*态（`CAHF`）取平均，或对给定组态中*给定自旋的所有态*（`SAHF`）取平均。特别是，`SAHF`"
+" 功能使用户能够方便地处理大多数简并的高对称情形，由此类计算得到的轨道作为 CI 计算的输入也非常方便。"
 
 #: ../../source/contents/modelchemistries/hftype.md:56
 #, python-brace-format
@@ -102,6 +118,9 @@ msgid ""
 "electrons and the last two one electron. The input for a SAHF calculation is"
 " identical; just replace `CAHF` with `SAHF`."
 msgstr ""
+"下面的假想例子可以表示八面体 d$^{3}$ "
+"过渡金属配合物的一个激发态。此例中有五个开壳层轨道：前三个开壳层轨道含两个电子，最后两个含一个电子。SAHF 计算的输入与之完全相同，只需把 "
+"`CAHF` 换成 `SAHF`。"
 
 #: ../../source/contents/modelchemistries/hftype.md:68
 #, python-brace-format
@@ -122,7 +141,7 @@ msgstr "用户可以给出一个特定的耦合情况。"
 msgid ""
 "Or the user can give how many orbitals there are per shell, where each open "
 "shell will couple with antiparallel spin with the previous one."
-msgstr ""
+msgstr "或者用户可以给出每个壳层有多少个轨道，此时每个开壳层都与前一个开壳层以自旋反平行的方式耦合。"
 
 #: ../../source/contents/modelchemistries/hftype.md:90
 msgid ""
@@ -136,6 +155,10 @@ msgid ""
 "grouped together in sequence. From this, one can run a CSF-ROHF calculation "
 "for the antiferromagnetic CSF as shown below:"
 msgstr ""
+"作为例子，可以设想一个 Fe(III) 二聚体，其中每个中心都是局域高自旋，但彼此之间以反铁磁方式耦合。为了得到该体系的 ROHF "
+"解，首先需要一组初始猜测轨道。猜测轨道可以取自 UHF 计算的 QRO、高自旋 ROHF 计算，甚至 SAHF 或 "
+"CAHF。无论采用哪种方法，这些轨道都需要定域化，并按每个铁的 3d 轨道集合依次归组的方式排序。在此基础上，即可针对反铁磁 CSF 运行 CSF-"
+"ROHF 计算，如下所示："
 
 #: ../../source/contents/modelchemistries/hftype.md:108
 msgid ""
@@ -144,6 +167,8 @@ msgid ""
 "detected, these orbitals will be rotated out of the open shell defined in "
 "the ROHF method, and the calculation will run normally:"
 msgstr ""
+"当调用 `User_CSF` 情形时，CSF-ROHF 流程能够识别 CSF 定义中的双占据轨道和虚轨道。一旦检测到，这些轨道就会被旋转出 ROHF "
+"方法中定义的开壳层，计算将正常运行："
 
 #: ../../source/contents/modelchemistries/hftype.md:120
 msgid ""
@@ -152,6 +177,8 @@ msgid ""
 " in three orbitals, it gives two operators with vector-coupling coefficients"
 " $a=1$ and $b=2$ (Zerner convention)."
 msgstr ""
+"用户也可以通过 `ROHFOp Case User` 关键字直接输入 ROHF "
+"变量。例如，对于三个轨道中含三个电子的高自旋情形，它给出两个算符，其向量耦合系数为 $a=1$ 和 $b=2$（Zerner 约定）。"
 
 #: ../../source/contents/modelchemistries/hftype.md:136
 msgid ""
@@ -162,6 +189,8 @@ msgid ""
 "these choices may turn a divergent or slowly converging ROHF calculation "
 "into a successful calculation."
 msgstr ""
+"ROHF 理论的一个棘手之处在于 Fock 算符的定义带有一定的任意性。不同的选择给出相同的波函数，但收敛性质不同，且可能因体系而异。因此 ORCA "
+"允许用户选择所需的变体。尝试这些不同的选择，也许能把一个发散或收敛缓慢的 ROHF 计算变成一次成功的计算。"
 
 #: ../../source/contents/modelchemistries/hftype.md:138
 msgid ""
@@ -173,6 +202,9 @@ msgid ""
 "desired state. However, it decreases the chances of large, uncontrolled "
 "steps."
 msgstr ""
+"`ROHF_Restrict` 是另一个可能有用的功能。如果怀疑 ROHF 计算不收敛是因为一个开壳层轨道和一个闭壳层轨道来回翻转，可以尝试选择 "
+"`ROHF_Restrict true` "
+"来避免这种行为。当然，这不能保证一定有效，也不能保证体系保持在所期望的态，但它可以降低出现大的、不受控步长的几率。"
 
 #: ../../source/contents/modelchemistries/hftype.md:166
 msgid "UHF Natural Orbitals"
@@ -196,10 +228,14 @@ msgid ""
 "the geometry, basis set, and the UNO orbitals. It could be used, for "
 "example, to start a ROHF calculation."
 msgstr ""
+"{ref}`sec:spectroscopyproperties.pop` 一节的输出部分介绍了 UNO 的多种打印选项。UNO 也可以绘图，参见 "
+"{ref}`sec:utilities.plots` 一节中的说明。通常，程序会存储一个 `BaseName.uno` 文件，其中 `BaseName`"
+" 默认是去掉 `.inp` 后缀的输入文件名。相应地，gbw 文件名为 `BaseName.gbw`。`.uno` 文件是一个普通的 gbw "
+"文件，包含几何结构、基组和 UNO 轨道。例如，可以用它来启动 ROHF 计算。"
 
 #: ../../source/contents/modelchemistries/hftype.md:182
 msgid "UNO, UCO, and QRO Input"
-msgstr ""
+msgstr "UNO、UCO 和 QRO 的输入"
 
 #: ../../source/contents/modelchemistries/hftype.md:184
 msgid ""
@@ -212,17 +248,20 @@ msgid ""
 "system. Below, an example of the input and a section of the output is "
 "provided."
 msgstr ""
+"对于开壳层体系的计算，我们建议在输入行中使用关键字 `! UNO` 和 `! "
+"UCO`。这将生成准限制性分子轨道（`QRO`）、非限制性自然自旋轨道（`UNSO`）、非限制性自然轨道（`UNO`）和非限制性对应轨道（`UCO`）。此外，它还会在输出中打印"
+" UCO 重叠，这可以提供关于体系中自旋耦合的非常清晰的信息。下面提供了一个输入示例和部分输出。"
 
 #: ../../source/contents/modelchemistries/hftype.md:190
 msgid "The UCO-overlap section in the output will look like:"
-msgstr ""
+msgstr "输出中的 UCO 重叠部分如下所示："
 
 #: ../../source/contents/modelchemistries/hftype.md:211
 msgid ""
 "The overlap that corresponds to a value usually less than 0.85 denotes a "
 "spin-coupled pair, whereas values close to 1.00 and 0.00 refer to the doubly"
 " occupied and singly occupied orbitals, respectively."
-msgstr ""
+msgstr "重叠值通常小于 0.85 时表示一个自旋耦合对；而接近 1.00 和 0.00 的值分别对应双占据轨道和单占据轨道。"
 
 #: ../../source/contents/modelchemistries/hftype.md:214
 msgid "Keywords"
@@ -230,7 +269,7 @@ msgstr "关键字"
 
 #: ../../source/contents/modelchemistries/hftype.md:219
 msgid "Simple input keywords relevant to wavefunction-type control."
-msgstr ""
+msgstr "与波函数类型控制相关的简单输入关键字。"
 
 #: ../../source/contents/modelchemistries/hftype.md:223
 #: ../../source/contents/modelchemistries/hftype.md:244
@@ -248,7 +287,7 @@ msgstr "`AllowRHF`"
 
 #: ../../source/contents/modelchemistries/hftype.md:227
 msgid "Allow RHF/RKS calculations for open-shell systems"
-msgstr ""
+msgstr "允许对开壳层体系进行 RHF/RKS 计算"
 
 #: ../../source/contents/modelchemistries/hftype.md:229
 msgid "`UNO`"
@@ -257,7 +296,7 @@ msgstr "`UNO`"
 #: ../../source/contents/modelchemistries/hftype.md:230
 #: ../../source/contents/modelchemistries/hftype.md:272
 msgid "Generate UHF natural orbitals"
-msgstr ""
+msgstr "生成 UHF 自然轨道"
 
 #: ../../source/contents/modelchemistries/hftype.md:232
 msgid "`UCO`"
@@ -267,13 +306,13 @@ msgstr "`UCO`"
 msgid ""
 "Generate unrestricted corresponding orbitals and related open-shell analysis"
 " files"
-msgstr ""
+msgstr "生成非限制性对应轨道及相关的开壳层分析文件"
 
 #: ../../source/contents/modelchemistries/hftype.md:240
 #, python-format
 msgid ""
 "`%scf` block keywords relevant to wavefunction-type selection and analysis."
-msgstr ""
+msgstr "与波函数类型选择和分析相关的 `%scf` 块关键字。"
 
 #: ../../source/contents/modelchemistries/hftype.md:245
 msgid "Option"
@@ -281,7 +320,7 @@ msgstr "选项"
 
 #: ../../source/contents/modelchemistries/hftype.md:246
 msgid "Suboption"
-msgstr ""
+msgstr "子选项"
 
 #: ../../source/contents/modelchemistries/hftype.md:249
 msgid "`HFTyp`"
@@ -293,7 +332,7 @@ msgstr "`RHF`"
 
 #: ../../source/contents/modelchemistries/hftype.md:252
 msgid "Select restricted wavefunction type"
-msgstr ""
+msgstr "选择限制性波函数类型"
 
 #: ../../source/contents/modelchemistries/hftype.md:255
 msgid "`UHF`"
@@ -301,7 +340,7 @@ msgstr "`UHF`"
 
 #: ../../source/contents/modelchemistries/hftype.md:257
 msgid "Select unrestricted wavefunction type"
-msgstr ""
+msgstr "选择非限制性波函数类型"
 
 #: ../../source/contents/modelchemistries/hftype.md:260
 msgid "`ROHF`"
@@ -309,7 +348,7 @@ msgstr "`ROHF`"
 
 #: ../../source/contents/modelchemistries/hftype.md:262
 msgid "Select restricted open-shell wavefunction type"
-msgstr ""
+msgstr "选择限制性开壳层波函数类型"
 
 #: ../../source/contents/modelchemistries/hftype.md:265
 msgid "`CASSCF`"
@@ -317,7 +356,7 @@ msgstr "`CASSCF`"
 
 #: ../../source/contents/modelchemistries/hftype.md:267
 msgid "Select CASSCF wavefunction type"
-msgstr ""
+msgstr "选择 CASSCF 波函数类型"
 
 #: ../../source/contents/modelchemistries/hftype.md:269
 msgid "`UHFNO`"
@@ -338,7 +377,7 @@ msgstr "`HighSpin`"
 
 #: ../../source/contents/modelchemistries/hftype.md:277
 msgid "Select the high-spin ROHF treatment"
-msgstr ""
+msgstr "选择高自旋 ROHF 处理"
 
 #: ../../source/contents/modelchemistries/hftype.md:280
 msgid "`CAHF`"
@@ -346,7 +385,7 @@ msgstr "`CAHF`"
 
 #: ../../source/contents/modelchemistries/hftype.md:282
 msgid "Select the configuration-averaged HF treatment"
-msgstr ""
+msgstr "选择组态平均 HF 处理"
 
 #: ../../source/contents/modelchemistries/hftype.md:285
 msgid "`SAHF`"
@@ -354,7 +393,7 @@ msgstr "`SAHF`"
 
 #: ../../source/contents/modelchemistries/hftype.md:287
 msgid "Select the spin-averaged HF treatment"
-msgstr ""
+msgstr "选择自旋平均 HF 处理"
 
 #: ../../source/contents/modelchemistries/hftype.md:290
 msgid "`User_CSF`"
@@ -362,7 +401,7 @@ msgstr "`User_CSF`"
 
 #: ../../source/contents/modelchemistries/hftype.md:292
 msgid "Select the user-defined CSF-ROHF treatment"
-msgstr ""
+msgstr "选择用户定义的 CSF-ROHF 处理"
 
 #: ../../source/contents/modelchemistries/hftype.md:295
 msgid "`AF_CSF`"
@@ -370,7 +409,7 @@ msgstr "`AF_CSF`"
 
 #: ../../source/contents/modelchemistries/hftype.md:297
 msgid "Select the antiferromagnetically coupled CSF-ROHF treatment"
-msgstr ""
+msgstr "选择反铁磁耦合 CSF-ROHF 处理"
 
 #: ../../source/contents/modelchemistries/hftype.md:299
 msgid "`ROHF_NEl[1]`"
@@ -382,7 +421,7 @@ msgstr "`4`"
 
 #: ../../source/contents/modelchemistries/hftype.md:302
 msgid "Number of electrons in the open shell in the `HighSpin` example"
-msgstr ""
+msgstr "`HighSpin` 示例中开壳层的电子数"
 
 #: ../../source/contents/modelchemistries/hftype.md:305
 msgid "`1,1`"
@@ -390,7 +429,7 @@ msgstr "`1,1`"
 
 #: ../../source/contents/modelchemistries/hftype.md:307
 msgid "Number of electrons in each open shell in the CAHF/SAHF example"
-msgstr ""
+msgstr "CAHF/SAHF 示例中每个开壳层的电子数"
 
 #: ../../source/contents/modelchemistries/hftype.md:310
 #: ../../source/contents/modelchemistries/hftype.md:320
@@ -401,7 +440,7 @@ msgstr "`2,1`"
 #, python-brace-format
 msgid ""
 "Number of electrons in each open shell in the octahedral d$^{3}$ example"
-msgstr ""
+msgstr "八面体 d$^{3}$ 示例中每个开壳层的电子数"
 
 #: ../../source/contents/modelchemistries/hftype.md:314
 msgid "`ROHF_NumOp`"
@@ -415,7 +454,7 @@ msgstr "`3`"
 
 #: ../../source/contents/modelchemistries/hftype.md:317
 msgid "Number of ROHF operators in the CAHF/SAHF examples"
-msgstr ""
+msgstr "CAHF/SAHF 示例中的 ROHF 算符数量"
 
 #: ../../source/contents/modelchemistries/hftype.md:319
 msgid "`ROHF_NOrb[1]`"
@@ -423,7 +462,7 @@ msgstr "`ROHF_NOrb[1]`"
 
 #: ../../source/contents/modelchemistries/hftype.md:322
 msgid "Number of orbitals in each open shell in the CAHF/SAHF example"
-msgstr ""
+msgstr "CAHF/SAHF 示例中每个开壳层的轨道数"
 
 #: ../../source/contents/modelchemistries/hftype.md:325
 msgid "`3,2`"
@@ -433,7 +472,7 @@ msgstr "`3,2`"
 #, python-brace-format
 msgid ""
 "Number of orbitals in each open shell in the octahedral d$^{3}$ example"
-msgstr ""
+msgstr "八面体 d$^{3}$ 示例中每个开壳层的轨道数"
 
 #: ../../source/contents/modelchemistries/hftype.md:329
 msgid "`ROHF_Ref`"
@@ -448,7 +487,7 @@ msgstr "`{1 1 -1 -1} end`"
 msgid ""
 "User-specified CSF reference for a 2-open-shell antiferromagnetically "
 "coupled state"
-msgstr ""
+msgstr "针对 2-开壳层反铁磁耦合态的用户指定 CSF 参考"
 
 #: ../../source/contents/modelchemistries/hftype.md:335
 #, python-brace-format
@@ -459,7 +498,7 @@ msgstr "`{1 1 1 1 1 -1 -1 -1 -1 -1} end`"
 msgid ""
 "User-specified CSF reference for two 5-orbital open shells coupled "
 "antiparallel"
-msgstr ""
+msgstr "针对两个 5-轨道开壳层反平行耦合的用户指定 CSF 参考"
 
 #: ../../source/contents/modelchemistries/hftype.md:340
 #, python-brace-format
@@ -468,7 +507,7 @@ msgstr "`{1 1 2 1 -1 -1 0 -1} end`"
 
 #: ../../source/contents/modelchemistries/hftype.md:342
 msgid "User-specified CSF reference with DOMO and VMO recognition"
-msgstr ""
+msgstr "带有 DOMO 和 VMO 识别的用户指定 CSF 参考"
 
 #: ../../source/contents/modelchemistries/hftype.md:344
 msgid "`ROHF_AFOrbs`"
@@ -480,7 +519,7 @@ msgstr "`2,2`"
 
 #: ../../source/contents/modelchemistries/hftype.md:347
 msgid "Antiparallel-coupled shell partitioning example"
-msgstr ""
+msgstr "反平行耦合壳层划分示例"
 
 #: ../../source/contents/modelchemistries/hftype.md:350
 msgid "`5,5`"
@@ -488,7 +527,7 @@ msgstr "`5,5`"
 
 #: ../../source/contents/modelchemistries/hftype.md:352
 msgid "Antiparallel-coupled shell partitioning for two 5-orbital open shells"
-msgstr ""
+msgstr "针对两个 5-轨道开壳层的反平行耦合壳层划分"
 
 #: ../../source/contents/modelchemistries/hftype.md:354
 msgid "`ROHF_Mode`"
@@ -500,7 +539,7 @@ msgstr "`0`"
 
 #: ../../source/contents/modelchemistries/hftype.md:357
 msgid "Construct the Fock operator according to Pulay (default)"
-msgstr ""
+msgstr "根据 Pulay 构建 Fock 算符（默认）"
 
 #: ../../source/contents/modelchemistries/hftype.md:360
 #: ../../source/contents/modelchemistries/hftype.md:408
@@ -509,7 +548,7 @@ msgstr "`1`"
 
 #: ../../source/contents/modelchemistries/hftype.md:362
 msgid "Construct the Fock operator as in the GAMESS program"
-msgstr ""
+msgstr "按照 GAMESS 程序构建 Fock 算符"
 
 #: ../../source/contents/modelchemistries/hftype.md:365
 #: ../../source/contents/modelchemistries/hftype.md:393
@@ -520,7 +559,7 @@ msgstr "`2`"
 
 #: ../../source/contents/modelchemistries/hftype.md:367
 msgid "Construct the Fock operator according to Kollmar"
-msgstr ""
+msgstr "根据 Kollmar 构建 Fock 算符"
 
 #: ../../source/contents/modelchemistries/hftype.md:369
 msgid "`ROHF_Restrict`"
@@ -534,16 +573,16 @@ msgstr "`false`"
 #: ../../source/contents/modelchemistries/hftype.md:372
 msgid ""
 "Restrict orbital interchanges and off-diagonal elements; default is `false`"
-msgstr ""
+msgstr "限制轨道交换和非对角元；默认值为 `false`"
 
 #: ../../source/contents/modelchemistries/hftype.md:377
 msgid "Enable restriction of orbital interchanges and off-diagonal elements"
-msgstr ""
+msgstr "启用对轨道交换和非对角元的限制"
 
 #: ../../source/contents/modelchemistries/hftype.md:379
 #, python-brace-format
 msgid "{cspan}`3` **ROHF Operator Settings - ROHFOp Subblock**"
-msgstr ""
+msgstr "{cspan}`3` **ROHF 算符设置 - ROHFOp 子块**"
 
 #: ../../source/contents/modelchemistries/hftype.md:381
 msgid "`ROHFOp` ... `end`"
@@ -551,7 +590,7 @@ msgstr "`ROHFOp` ... `end`"
 
 #: ../../source/contents/modelchemistries/hftype.md:384
 msgid "Open and close the ROHF operators subblock"
-msgstr ""
+msgstr "打开和关闭 ROHF 算符子块"
 
 #: ../../source/contents/modelchemistries/hftype.md:387
 msgid "`Case`"
@@ -563,7 +602,7 @@ msgstr "`User`"
 
 #: ../../source/contents/modelchemistries/hftype.md:389
 msgid "Manually define ROHF operators and coupling parameters"
-msgstr ""
+msgstr "手动定义 ROHF 算符和耦合参数"
 
 #: ../../source/contents/modelchemistries/hftype.md:392
 msgid "`NOp`"
@@ -571,7 +610,7 @@ msgstr "`NOp`"
 
 #: ../../source/contents/modelchemistries/hftype.md:394
 msgid "Number of operators in the manual `ROHFOp` example"
-msgstr ""
+msgstr "手动 `ROHFOp` 示例中的算符数量"
 
 #: ../../source/contents/modelchemistries/hftype.md:397
 msgid "`NOrb[1]`"
@@ -579,7 +618,7 @@ msgstr "`NOrb[1]`"
 
 #: ../../source/contents/modelchemistries/hftype.md:399
 msgid "Number of open-shell orbitals in the manual `ROHFOp` example"
-msgstr ""
+msgstr "手动 `ROHFOp` 示例中的开壳层轨道数量"
 
 #: ../../source/contents/modelchemistries/hftype.md:402
 msgid "`NEl[1]`"
@@ -587,7 +626,7 @@ msgstr "`NEl[1]`"
 
 #: ../../source/contents/modelchemistries/hftype.md:404
 msgid "Number of open-shell electrons in the manual `ROHFOp` example"
-msgstr ""
+msgstr "手动 `ROHFOp` 示例中的开壳层电子数量"
 
 #: ../../source/contents/modelchemistries/hftype.md:407
 msgid "`A[1,1]`"
@@ -595,7 +634,7 @@ msgstr "`A[1,1]`"
 
 #: ../../source/contents/modelchemistries/hftype.md:409
 msgid "Coulomb vector in the open shell in the manual `ROHFOp` example"
-msgstr ""
+msgstr "手动 `ROHFOp` 示例中开壳层的库仑向量"
 
 #: ../../source/contents/modelchemistries/hftype.md:412
 msgid "`B[1,1]`"
@@ -603,7 +642,7 @@ msgstr "`B[1,1]`"
 
 #: ../../source/contents/modelchemistries/hftype.md:414
 msgid "Exchange vector in the open shell in the manual `ROHFOp` example"
-msgstr ""
+msgstr "手动 `ROHFOp` 示例中开壳层的交换向量"
 
 #: ../../source/contents/modelchemistries/hftype.md:417
 msgid "`Mode`"
@@ -611,7 +650,7 @@ msgstr "`Mode`"
 
 #: ../../source/contents/modelchemistries/hftype.md:419
 msgid "Use the Kollmar operator in the manual `ROHFOp` example"
-msgstr ""
+msgstr "在手动 `ROHFOp` 示例中使用 Kollmar 算符"
 
 #: ../../source/contents/modelchemistries/hftype.md:422
 msgid "`Restrict`"
@@ -619,4 +658,4 @@ msgstr "`Restrict`"
 
 #: ../../source/contents/modelchemistries/hftype.md:424
 msgid "Do not restrict in the manual `ROHFOp` example"
-msgstr ""
+msgstr "在手动 `ROHFOp` 示例中不进行限制"

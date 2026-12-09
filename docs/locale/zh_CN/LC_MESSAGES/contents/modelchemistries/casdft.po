@@ -165,7 +165,7 @@ msgstr ""
 
 #: ../../source/contents/modelchemistries/casdft.md:58
 msgid "In ORCA 6.1 the following MCPDFT functionals are available:"
-msgstr ""
+msgstr "在 ORCA 6.1 中，可使用以下 MCPDFT 泛函："
 
 #: ../../source/contents/modelchemistries/casdft.md:61
 msgid "List of available MCPDFT functionals."
@@ -316,6 +316,10 @@ msgid ""
 "invoked by adding the desired functional to the standard "
 "[CASSCF](sec:modelchemistries.casscf) input."
 msgstr ""
+"在 ORCA 6.1 中，CASDFT 方法 [MCPDFT](sec:modelchemistries.casdft.general.mcpdft) "
+"和 [srDFT](sec:modelchemistries.casdft.general.srdft) 实现于 [TRAH-"
+"CASSCF](sec:modelchemistries.casscf.basic.trah) 模块中。只需在标准 "
+"[CASSCF](sec:modelchemistries.casscf) 输入中加入所需的泛函即可调用它们。"
 
 #: ../../source/contents/modelchemistries/casdft.md:147
 #, python-brace-format
@@ -328,7 +332,7 @@ msgstr "例如，对乙烯进行态平均 CASDFT 计算，活性空间中包含 
 msgid ""
 "Note that the [RIJK](sec:essentials.ri.rijk) approximation is not yet "
 "available for CASDFT."
-msgstr ""
+msgstr "请注意，[RIJK](sec:essentials.ri.rijk) 近似目前尚不可用于 CASDFT。"
 
 #: ../../source/contents/modelchemistries/casdft.md:179
 msgid ""
@@ -343,6 +347,8 @@ msgid ""
 "approximations are **not activated by default**. If desired, they must be "
 "explicitly given in the ORCA input file:"
 msgstr ""
+"与单参考 [DFT](sec:modelchemistries.dft) 不同，[RIJ](sec:essentials.ri.rij) 和 "
+"[RIJCOSX](sec:essentials.ri.rijcosx) 近似**默认不启用**。如果需要，必须在 ORCA 输入文件中显式指定："
 
 #: ../../source/contents/modelchemistries/casdft.md:209
 msgid "Excited States"
@@ -385,7 +391,7 @@ msgstr "(b)"
 msgid ""
 "Three lowest potential energy curves of ethylene twist calculated with "
 "various srLDA methods."
-msgstr ""
+msgstr "使用各种 srLDA 方法计算得到的乙烯扭转的三条最低势能曲线。"
 
 #: ../../source/contents/modelchemistries/casdft.md:229
 #, python-brace-format

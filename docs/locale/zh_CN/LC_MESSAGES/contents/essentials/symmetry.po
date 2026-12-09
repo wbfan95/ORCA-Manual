@@ -33,6 +33,8 @@ msgid ""
 "molecule, cleans up the coordinates and produces symmetry-adapted molecular "
 "orbitals."
 msgstr ""
+"在发展的绝大部分时间里，ORCA 并没有利用分子对称性。从 2.8 版（2010 年 9 月发布）开始，至少有了有限度的利用。应要求（例如使用简单关键字"
+" `UseSym`，见下文），程序会识别点群、对分子进行取向、清理坐标并生成对称性匹配的分子轨道。"
 
 #: ../../source/contents/essentials/symmetry.md:14
 #, python-brace-format
@@ -43,6 +45,8 @@ msgid ""
 "are currently supported. Here the use of symmetry helps to control the "
 "calculation and the interpretation of the results."
 msgstr ""
+"仅在几何结构清理时会考虑完整的点群。对于所有其他目的，例如构建对称性匹配的分子轨道和/或描述电子态，目前仅支持 $D_{2h}$ "
+"及其子群。在此，利用对称性有助于控制计算并解释结果。"
 
 #: ../../source/contents/essentials/symmetry.md:21
 msgid "Getting started"
@@ -180,6 +184,12 @@ msgid ""
 "(see the diagram in "
 "{numref}`fig:essentials.symmetry.getting_started.symthresh`):"
 msgstr ""
+"然而，如果把 `SymThresh` 进一步增大到 $t=0.5$ 原子单位，点群识别算法就会失效（结果是打印出一些奇怪的警告），报告的点群降为 "
+"C$_i$（其中反演中心是唯一的非平凡对称元素）。这是因为反演中心很容易检测，而这属于早期检查之一。点群识别失效的原因可以解释如下。在点群识别过程中，对称性模块当然并不知道给定的输入几何结构是精确的，因此它会像对待任何其他输入结构一样对待它。`SymThresh`"
+" 取 $t=0.5$ 玻尔半径意味着，未知的精确原子位置位于以输入原子位置为中心、半径为 $t=0.5$ 原子单位的球体内。两个相邻氟原子之间的输入距离"
+" $a=\\sqrt{2}\\,r$ 约为 $a\\approx 2.21$ &#x212B; $\\approx 4.17$ a. "
+"u.，因此它们未知的精确距离 $d$ 可能在如下区间内变化（参见 "
+"{numref}`fig:essentials.symmetry.getting_started.symthresh` 中的示意图）："
 
 #: ../../source/contents/essentials/symmetry.md:150
 #, python-brace-format
@@ -255,6 +265,8 @@ msgid ""
 " input block. In this case the point group of the molecule is actually "
 "frozen during the entire optimization."
 msgstr ""
+"默认情况下，在几何优化的每一步更新几何结构后，都会重新从头确定点群。可以通过在 `%Symmetry` 输入块中设置选项 `SymRelaxOpt "
+"false` 来关闭此行为。在这种情况下，分子的点群在整个优化过程中实际上是被冻结的。"
 
 #: ../../source/contents/essentials/symmetry.md:191
 msgid ""
@@ -284,7 +296,7 @@ msgstr "`true`"
 
 #: ../../source/contents/essentials/symmetry.md:196
 msgid "Symmetry may increase but not decrease."
-msgstr ""
+msgstr "对称性可以增加，但不能减少。"
 
 #: ../../source/contents/essentials/symmetry.md:197
 #: ../../source/contents/essentials/symmetry.md:198
@@ -294,22 +306,22 @@ msgstr "`false`"
 
 #: ../../source/contents/essentials/symmetry.md:197
 msgid "Symmetry may change freely."
-msgstr ""
+msgstr "对称性可以自由改变。"
 
 #: ../../source/contents/essentials/symmetry.md:198
 msgid "Symmetry will be frozen."
-msgstr ""
+msgstr "对称性将被冻结。"
 
 #: ../../source/contents/essentials/symmetry.md:199
 msgid "Setting not recommended."
-msgstr ""
+msgstr "不建议采用该设置。"
 
 #: ../../source/contents/essentials/symmetry.md:201
 msgid ""
 "Setting both switches `false` would allow the point group to change during "
 "the optimization but at the same time, a change would be impossible to "
 "detect. Therefore this setting is strongly discouraged."
-msgstr ""
+msgstr "将两个开关都设置为 `false` 将允许点群在优化过程中改变，但同时，这种改变将无法被检测到。因此，强烈不建议使用此设置。"
 
 #: ../../source/contents/essentials/symmetry.md:206
 msgid "Default alignment of the symmetry elements with the coordinate system"
@@ -430,40 +442,42 @@ msgid ""
 "elements of the reduced point group (the largest common subgroup of "
 "$D_{2h}$) are aligned with the coordinate system."
 msgstr ""
+"{numref}`tab:essentials.symmetry.default_alignment.point_groups_and_subgroups`"
+" 概述了所有点群，以及约化点群（$D_{2h}$ 的最大公共子群）的对称元素与坐标系的对齐方式。"
 
 #: ../../source/contents/essentials/symmetry.md:268
 msgid ""
 "Point groups and their corresponding subgroups suitable for electronic-"
 "structure calculations."
-msgstr ""
+msgstr "适用于电子结构计算的点群及相应子群。"
 
 #: ../../source/contents/essentials/symmetry.md:271
 msgid "Full"
-msgstr ""
+msgstr "完全"
 
 #: ../../source/contents/essentials/symmetry.md:272
 msgid "Index"
-msgstr ""
+msgstr "索引"
 
 #: ../../source/contents/essentials/symmetry.md:273
 msgid "Unique"
-msgstr ""
+msgstr "唯一"
 
 #: ../../source/contents/essentials/symmetry.md:274
 msgid "Consistent"
-msgstr ""
+msgstr "一致"
 
 #: ../../source/contents/essentials/symmetry.md:275
 msgid "Chosen"
-msgstr ""
+msgstr "已选择"
 
 #: ../../source/contents/essentials/symmetry.md:276
 msgid "Alignment"
-msgstr ""
+msgstr "对齐"
 
 #: ../../source/contents/essentials/symmetry.md:277
 msgid "point"
-msgstr ""
+msgstr "点"
 
 #: ../../source/contents/essentials/symmetry.md:278
 msgid "$n$"
@@ -471,31 +485,31 @@ msgstr "$n$"
 
 #: ../../source/contents/essentials/symmetry.md:279
 msgid "center[^inversioncenter]"
-msgstr ""
+msgstr "唯一中心[^inversioncenter]"
 
 #: ../../source/contents/essentials/symmetry.md:280
 msgid "with planar"
-msgstr ""
+msgstr "与平面"
 
 #: ../../source/contents/essentials/symmetry.md:281
 msgid "subgroup"
-msgstr ""
+msgstr "子群"
 
 #: ../../source/contents/essentials/symmetry.md:282
 msgid "of the"
-msgstr ""
+msgstr "的"
 
 #: ../../source/contents/essentials/symmetry.md:283
 msgid "group"
-msgstr ""
+msgstr "群"
 
 #: ../../source/contents/essentials/symmetry.md:286
 msgid "molecule[^column]"
-msgstr ""
+msgstr "分子[^column]"
 
 #: ../../source/contents/essentials/symmetry.md:288
 msgid "subgroup[^nextcolumn]"
-msgstr ""
+msgstr "子群[^nextcolumn]"
 
 #: ../../source/contents/essentials/symmetry.md:289
 #: ../../source/contents/essentials/symmetry.md:293
@@ -756,7 +770,7 @@ msgstr "$K_h$"
 #: ../../source/contents/essentials/symmetry.md:466
 #, python-brace-format
 msgid "Irreducible representations of $D_{2h}$ and its subgroups"
-msgstr ""
+msgstr "$D_{2h}$ 及其子群的不可约表示"
 
 #: ../../source/contents/essentials/symmetry.md:468
 #, python-brace-format
@@ -772,6 +786,12 @@ msgid ""
 "{cite}`mulliken1955sym` are followed. This approach is in line with the "
 "recommendations by the IUPAC {cite}`schutte1997sym`."
 msgstr ""
+"{numref}`tab:essentials.symmetry.irreps_of_d2h.species_table_c2v`、{numref}`tab:essentials.symmetry.irreps_of_d2h.species_table_d2`"
+" 和 {numref}`tab:essentials.symmetry.irreps_of_d2h.species_table_d2h` 列出了 "
+"ORCA "
+"中支持用于电子结构计算的点群的不可约表示（也称为种类）及其对应的特征标，以及这些不可约表示的乘积表。在数据依赖于对称元素与坐标系对齐方式的情况下，遵循 "
+"Mulliken 的建议 {cite}`mulliken1955sym`。这一做法与 IUPAC 的建议 {cite}`schutte1997sym` "
+"一致。"
 
 #: ../../source/contents/essentials/symmetry.md:480
 #, python-brace-format
@@ -822,6 +842,8 @@ msgid ""
 "mirror planes from the species table for $D_{2h}$ (see "
 "{numref}`tab:essentials.symmetry.irreps_of_d2h.species_table_d2h`)."
 msgstr ""
+"点群 $D_2$ 的种类表与种类乘积表。$D_2$ 的种类表是从 $D_{2h}$ 的种类表（见 "
+"{numref}`tab:essentials.symmetry.irreps_of_d2h.species_table_d2h`）中去掉反演中心和镜面而得到的。"
 
 #: ../../source/contents/essentials/symmetry.md:505
 msgid ""
@@ -911,7 +933,7 @@ msgstr ""
 
 #: ../../source/contents/essentials/symmetry.md:553
 msgid "ORCA and MOLPRO"
-msgstr ""
+msgstr "ORCA 与 MOLPRO"
 
 #: ../../source/contents/essentials/symmetry.md:555
 #, python-brace-format
@@ -922,11 +944,13 @@ msgid ""
 "the orbital irreps and demonstrate that the conventions used by both "
 "programs are exactly identical in all cases."
 msgstr ""
+"由于一些人工智能声称 MOLPRO 在点群 $C_{2v}$、$D_2$ 和 $D_{2h}$ 的不可约表示上使用了与 ORCA "
+"不同的约定，我们对轨道不可约表示进行了详细比较，并证明了这两个程序所使用的约定在所有情况下都是完全一致的。"
 
 #: ../../source/contents/essentials/symmetry.md:562
 #, python-brace-format
 msgid "Point group $D_{2h}$"
-msgstr ""
+msgstr "点群 $D_{2h}$"
 
 #: ../../source/contents/essentials/symmetry.md:564
 #, python-brace-format
@@ -941,10 +965,14 @@ msgid ""
 "the coordinate axes of the molecule is consistent with a cyclic permutation "
 "of the axes 1, 2, and 3."
 msgstr ""
+"我们以乙烯为例说明点群为 $D_{2h}$ 的分子。在 "
+"{numref}`tab:essentials.symmetry.orca_and_molpro.d2h.ethene_orientation_x_xy`"
+" 所示的使用 cc-pVDZ 基组的限制性哈特里-福克计算中，C=C 键与 $x$ 轴对齐，H 原子位于 $xy$ 平面上。可以验证，分子绕 $x$ "
+"轴旋转会交换不可约表示中的轴 1 和轴 2（因为轴 3 对应于 $x$ 轴），并且分子坐标轴的循环置换与轴 1、2 和 3 的循环置换是一致的。"
 
 #: ../../source/contents/essentials/symmetry.md:575
 msgid "Ethene, C atoms on the $x$ axis, H atoms in the $xy$ plane."
-msgstr ""
+msgstr "乙烯，C 原子位于 $x$ 轴上，H 原子位于 $xy$ 平面上。"
 
 #: ../../source/contents/essentials/symmetry.md:577
 msgid ""
@@ -990,7 +1018,7 @@ msgstr ""
 
 #: ../../source/contents/essentials/symmetry.md:605
 msgid "Point group $D_2$"
-msgstr ""
+msgstr "点群 $D_2$"
 
 #: ../../source/contents/essentials/symmetry.md:607
 #, python-brace-format
@@ -1004,10 +1032,13 @@ msgid ""
 "cyclic permutation of the coordinate axes of the molecule is consistent with"
 " a cyclic permutation of the axes 1, 2, and 3."
 msgstr ""
+"我们将乙烯分子的 H--C=C--H 二面角扭转 5 度，将点群降为 $D_2$。RHF/cc-pVDZ 计算的结果如 "
+"{numref}`tab:essentials.symmetry.orca_and_molpro.d2.twisted_ethene_x_xy` "
+"所示。与前一个例子一样，分子绕 $x$ 轴旋转会交换不可约表示中的轴 1 和轴 2，并且分子坐标轴的循环置换与轴 1、2 和 3 的循环置换是一致的。"
 
 #: ../../source/contents/essentials/symmetry.md:616
 msgid "Twisted ethene, C atoms on the $x$ axis, H atoms near the $xy$ plane."
-msgstr ""
+msgstr "扭转的乙烯，C 原子位于 $x$ 轴上，H 原子靠近 $xy$ 平面。"
 
 #: ../../source/contents/essentials/symmetry.md:618
 msgid ""
@@ -1048,7 +1079,7 @@ msgstr ""
 #: ../../source/contents/essentials/symmetry.md:644
 #, python-brace-format
 msgid "Point group $C_{2v}$"
-msgstr ""
+msgstr "点群 $C_{2v}$"
 
 #: ../../source/contents/essentials/symmetry.md:646
 #, python-brace-format
@@ -1061,11 +1092,15 @@ msgid ""
 "$B_1$ and $B_2$ and a cyclic permutation of the coordinate axes of the "
 "molecule has no effect."
 msgstr ""
+"以甲醛为例说明点群 $C_{2v}$。C=O 键与 $z$ 轴对齐，分子平面与 $z$ 轴重合（按表中坐标位于 xz 平面内）。RHF/cc-pVDZ "
+"计算的结果如 "
+"{numref}`tab:essentials.symmetry.orca_and_molpro.c2v.formaldehyde_z_xz` 所示。绕"
+" $z$ 轴旋转会交换不可约表示 $B_1$ 和 $B_2$，且分子坐标轴的循环置换没有影响。"
 
 #: ../../source/contents/essentials/symmetry.md:655
 msgid ""
 "Formaldehyde, C=O bond on the $z$ axis, molecular plane in the $xz$ plane."
-msgstr ""
+msgstr "甲醛，C=O 键位于 $z$ 轴上，分子平面位于 $xz$ 平面上。"
 
 #: ../../source/contents/essentials/symmetry.md:657
 msgid ""
@@ -1116,6 +1151,9 @@ msgid ""
 "`%Method` input block for backward compatibility. This use is deprecated and"
 " not recommended in new input files, however."
 msgstr ""
+"{numref}`tab:essentials.symmetry.input_block_options.symmetry_block` 列出了 "
+"`%Symmetry`（或 `%Sym`）输入块中的可用选项。为了向后兼容，选项 `SymThresh` 和 `SymRelax` 也可以在 "
+"`%Method` 输入块中访问。不过，这种用法已被弃用，不建议在新的输入文件中使用。"
 
 #: ../../source/contents/essentials/symmetry.md:693
 msgid "List of options in the `%Symmetry` (`%Sym`) input block"
@@ -1259,6 +1297,8 @@ msgid ""
 "will be imposed at every step no matter how far the distances between the "
 "current and the ideal structure exceed `SymThresh`."
 msgstr ""
+"指示在几何优化的每一步中是否从头确定点群。值为 `True` 将允许点群以任意方式改变。否则，无论当前结构与理想结构之间的距离超过 "
+"`SymThresh` 多远，初始点群都将在每一步中被强制执行。"
 
 #: ../../source/contents/essentials/symmetry.md:747
 msgid "`CleanUpCoords`"

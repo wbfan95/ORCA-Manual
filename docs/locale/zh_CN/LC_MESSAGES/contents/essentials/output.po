@@ -35,6 +35,9 @@ msgid ""
 "array. Specifying `Print` after `PrintLevel` can be used to modify these "
 "defaults."
 msgstr ""
+"ORCA 提供了多种选项来控制打印输出的数量。这一点尤为重要，因为某些方法和协议可能会产生极其庞大的输出和数据。通过 `%output` 模块中的 "
+"`PrintLevel` 和 `Print[<option>]` 关键字可以对输出进行常规控制。`PrintLevel` "
+"可用于选择打印数组的某些默认设置。在 `PrintLevel` 之后指定 `Print` 可用于修改这些默认值。"
 
 #: ../../source/contents/essentials/output.md:20
 msgid "Print Options"
@@ -48,6 +51,10 @@ msgid ""
 "toggled by each `PrintLevel` can be found in "
 "{numref}`tab:essentials.output.printoptions.printleveldefaults`."
 msgstr ""
+"`PrintLevel` 和 `Print` 的详细选项列表见表 "
+"{numref}`tab:essentials.output.printoptions.options`。每个 `PrintLevel` "
+"所切换的选项列表可在 {numref}`tab:essentials.output.printoptions.printleveldefaults` "
+"中找到。"
 
 #: ../../source/contents/essentials/output.md:27
 #, python-format
@@ -78,7 +85,7 @@ msgstr "`nothing`"
 
 #: ../../source/contents/essentials/output.md:38
 msgid "Deactivates output printing"
-msgstr ""
+msgstr "停用输出打印"
 
 #: ../../source/contents/essentials/output.md:41
 #: ../../source/contents/essentials/output.md:391
@@ -87,7 +94,7 @@ msgstr "`mini`"
 
 #: ../../source/contents/essentials/output.md:42
 msgid "Sets print level to mini"
-msgstr ""
+msgstr "将打印级别设置为 mini"
 
 #: ../../source/contents/essentials/output.md:45
 #: ../../source/contents/essentials/output.md:407
@@ -96,7 +103,7 @@ msgstr "`small`"
 
 #: ../../source/contents/essentials/output.md:46
 msgid "Sets print level to small"
-msgstr ""
+msgstr "将打印级别设置为 small"
 
 #: ../../source/contents/essentials/output.md:49
 #: ../../source/contents/essentials/output.md:467
@@ -105,7 +112,7 @@ msgstr "`normal`"
 
 #: ../../source/contents/essentials/output.md:50
 msgid "Sets print level to normal (default)"
-msgstr ""
+msgstr "将打印级别设置为 normal（默认）"
 
 #: ../../source/contents/essentials/output.md:53
 #: ../../source/contents/essentials/output.md:495
@@ -114,7 +121,7 @@ msgstr "`maxi`"
 
 #: ../../source/contents/essentials/output.md:54
 msgid "Sets print level to maxi"
-msgstr ""
+msgstr "将打印级别设置为 maxi"
 
 #: ../../source/contents/essentials/output.md:57
 msgid "`large`"
@@ -122,7 +129,7 @@ msgstr "`large`"
 
 #: ../../source/contents/essentials/output.md:58
 msgid "Sets print level to large"
-msgstr ""
+msgstr "将打印级别设置为 large"
 
 #: ../../source/contents/essentials/output.md:61
 #: ../../source/contents/essentials/output.md:543
@@ -131,7 +138,7 @@ msgstr "`huge`"
 
 #: ../../source/contents/essentials/output.md:62
 msgid "Sets print level to huge"
-msgstr ""
+msgstr "将打印级别设置为 huge"
 
 #: ../../source/contents/essentials/output.md:65
 #: ../../source/contents/essentials/output.md:579
@@ -140,7 +147,7 @@ msgstr "`debug`"
 
 #: ../../source/contents/essentials/output.md:66
 msgid "Sets print level to debug"
-msgstr ""
+msgstr "将打印级别设置为 debug"
 
 #: ../../source/contents/essentials/output.md:68
 msgid "`Print[ <option> ]`"
@@ -153,7 +160,7 @@ msgstr "`P_InputFile`"
 
 #: ../../source/contents/essentials/output.md:70
 msgid "Echo the input file"
-msgstr ""
+msgstr "回显输入文件"
 
 #: ../../source/contents/essentials/output.md:73
 #: ../../source/contents/essentials/output.md:396
@@ -162,7 +169,7 @@ msgstr "`P_Cartesian`"
 
 #: ../../source/contents/essentials/output.md:74
 msgid "Print the cartesian coordinates"
-msgstr ""
+msgstr "打印笛卡尔坐标"
 
 #: ../../source/contents/essentials/output.md:77
 #: ../../source/contents/essentials/output.md:472
@@ -171,7 +178,7 @@ msgstr "`P_Internal`"
 
 #: ../../source/contents/essentials/output.md:78
 msgid "Print the internal coordinates"
-msgstr ""
+msgstr "打印内坐标"
 
 #: ../../source/contents/essentials/output.md:81
 #: ../../source/contents/essentials/output.md:520
@@ -180,11 +187,11 @@ msgstr "`P_Basis`"
 
 #: ../../source/contents/essentials/output.md:82
 msgid "`=1:` Print the basis-set information"
-msgstr ""
+msgstr "`=1:` 打印基组信息"
 
 #: ../../source/contents/essentials/output.md:86
 msgid "`=2:` Also print the primitives in input format"
-msgstr ""
+msgstr "`=2:` 同时以输入格式打印基函数"
 
 #: ../../source/contents/essentials/output.md:89
 #: ../../source/contents/essentials/output.md:548
@@ -193,7 +200,7 @@ msgstr "`P_OneElec`"
 
 #: ../../source/contents/essentials/output.md:90
 msgid "Print the one-electron matrix"
-msgstr ""
+msgstr "打印单电子矩阵"
 
 #: ../../source/contents/essentials/output.md:93
 #: ../../source/contents/essentials/output.md:552
@@ -202,7 +209,7 @@ msgstr "`P_Overlap`"
 
 #: ../../source/contents/essentials/output.md:94
 msgid "Print the overlap matrix"
-msgstr ""
+msgstr "打印重叠矩阵"
 
 #: ../../source/contents/essentials/output.md:97
 msgid "`P_KinEn`"
@@ -210,7 +217,7 @@ msgstr "`P_KinEn`"
 
 #: ../../source/contents/essentials/output.md:98
 msgid "Print the kinetic-energy matrix"
-msgstr ""
+msgstr "打印动能矩阵"
 
 #: ../../source/contents/essentials/output.md:101
 #: ../../source/contents/essentials/output.md:556
@@ -220,7 +227,7 @@ msgstr "`P_S12`"
 #: ../../source/contents/essentials/output.md:102
 #, python-brace-format
 msgid "Print the S$^{-1/2}$ matrix"
-msgstr ""
+msgstr "打印 S$^{-1/2}$ 矩阵"
 
 #: ../../source/contents/essentials/output.md:105
 #: ../../source/contents/essentials/output.md:504
@@ -229,7 +236,7 @@ msgstr "`P_GuessOrb`"
 
 #: ../../source/contents/essentials/output.md:106
 msgid "Print the initial-guess orbitals"
-msgstr ""
+msgstr "打印初始猜测轨道"
 
 #: ../../source/contents/essentials/output.md:109
 #: ../../source/contents/essentials/output.md:392
@@ -239,11 +246,11 @@ msgstr "`P_OrbEn`"
 
 #: ../../source/contents/essentials/output.md:110
 msgid "`=1:` Print orbital energies up to LUMO+9"
-msgstr ""
+msgstr "`=1:` 打印轨道能量至 LUMO+9"
 
 #: ../../source/contents/essentials/output.md:114
 msgid "`=2:` Print all orbital energies"
-msgstr ""
+msgstr "`=2:` 打印所有轨道能量"
 
 #: ../../source/contents/essentials/output.md:117
 #: ../../source/contents/essentials/output.md:508
@@ -252,7 +259,7 @@ msgstr "`P_MOs`"
 
 #: ../../source/contents/essentials/output.md:118
 msgid "Print the MO coefficients on convergence"
-msgstr ""
+msgstr "在收敛时打印分子轨道系数"
 
 #: ../../source/contents/essentials/output.md:121
 #: ../../source/contents/essentials/output.md:512
@@ -261,7 +268,7 @@ msgstr "`P_Density`"
 
 #: ../../source/contents/essentials/output.md:122
 msgid "Print the converged electron density"
-msgstr ""
+msgstr "打印收敛后的电子密度"
 
 #: ../../source/contents/essentials/output.md:125
 #: ../../source/contents/essentials/output.md:516
@@ -270,7 +277,7 @@ msgstr "`P_SpinDensity`"
 
 #: ../../source/contents/essentials/output.md:126
 msgid "Print the converged spin density"
-msgstr ""
+msgstr "打印收敛后的自旋密度"
 
 #: ../../source/contents/essentials/output.md:129
 #: ../../source/contents/essentials/output.md:572
@@ -279,7 +286,7 @@ msgstr "`P_EHTDetails`"
 
 #: ../../source/contents/essentials/output.md:130
 msgid "Print initial-guess extended-Hückel details"
-msgstr ""
+msgstr "打印初始猜测的扩展 Hückel 细节"
 
 #: ../../source/contents/essentials/output.md:133
 #: ../../source/contents/essentials/output.md:412
@@ -288,7 +295,7 @@ msgstr "`P_SCFInfo`"
 
 #: ../../source/contents/essentials/output.md:134
 msgid "Print the SCF input flags"
-msgstr ""
+msgstr "打印 SCF 输入标志"
 
 #: ../../source/contents/essentials/output.md:137
 msgid "`P_SCFMemInfo`"
@@ -296,7 +303,7 @@ msgstr "`P_SCFMemInfo`"
 
 #: ../../source/contents/essentials/output.md:138
 msgid "Print the estimated SCF memory requirements"
-msgstr ""
+msgstr "打印估计的 SCF 内存需求"
 
 #: ../../source/contents/essentials/output.md:141
 #: ../../source/contents/essentials/output.md:404
@@ -306,15 +313,15 @@ msgstr "`P_SCFIterInfo`"
 
 #: ../../source/contents/essentials/output.md:142
 msgid "`=1:` Print short iteration information"
-msgstr ""
+msgstr "`=1:` 打印简短的迭代信息"
 
 #: ../../source/contents/essentials/output.md:146
 msgid "`=2:` Print longer iteration information"
-msgstr ""
+msgstr "`=2:` 打印较长的迭代信息"
 
 #: ../../source/contents/essentials/output.md:150
 msgid "`=3:` In a direct SCF also print integral progress"
-msgstr ""
+msgstr "`=3:` 在直接 SCF 中同时打印积分进度"
 
 #: ../../source/contents/essentials/output.md:153
 msgid "`P_Fockian`"
@@ -322,7 +329,7 @@ msgstr "`P_Fockian`"
 
 #: ../../source/contents/essentials/output.md:154
 msgid "Print the Fockian matrix"
-msgstr ""
+msgstr "打印 Fock 算符矩阵"
 
 #: ../../source/contents/essentials/output.md:157
 msgid "`P_DIISMat`"
@@ -330,7 +337,7 @@ msgstr "`P_DIISMat`"
 
 #: ../../source/contents/essentials/output.md:158
 msgid "Print the DIIS matrix"
-msgstr ""
+msgstr "打印 DIIS 矩阵"
 
 #: ../../source/contents/essentials/output.md:161
 msgid "`P_DIISError`"
@@ -338,7 +345,7 @@ msgstr "`P_DIISError`"
 
 #: ../../source/contents/essentials/output.md:162
 msgid "Print the DIIS error"
-msgstr ""
+msgstr "打印 DIIS 误差"
 
 #: ../../source/contents/essentials/output.md:165
 msgid "`P_Iter_P`"
@@ -346,7 +353,7 @@ msgstr "`P_Iter_P`"
 
 #: ../../source/contents/essentials/output.md:166
 msgid "Print density"
-msgstr ""
+msgstr "打印密度"
 
 #: ../../source/contents/essentials/output.md:169
 msgid "`P_Iter_C`"
@@ -355,7 +362,7 @@ msgstr "`P_Iter_C`"
 #: ../../source/contents/essentials/output.md:170
 #: ../../source/contents/essentials/output.md:621
 msgid "Print MO coefficients"
-msgstr ""
+msgstr "打印分子轨道系数"
 
 #: ../../source/contents/essentials/output.md:173
 msgid "`P_Iter_F`"
@@ -363,7 +370,7 @@ msgstr "`P_Iter_F`"
 
 #: ../../source/contents/essentials/output.md:174
 msgid "Print Fock matrix"
-msgstr ""
+msgstr "打印 Fock 矩阵"
 
 #: ../../source/contents/essentials/output.md:177
 #: ../../source/contents/essentials/output.md:416
@@ -372,7 +379,7 @@ msgstr "`P_Mayer`"
 
 #: ../../source/contents/essentials/output.md:178
 msgid "Print Mayer population analysis (default = on)"
-msgstr ""
+msgstr "打印 Mayer 布居分析（默认 = 开启）"
 
 #: ../../source/contents/essentials/output.md:181
 msgid "`P_NatPop`"
@@ -381,7 +388,7 @@ msgstr "`P_NatPop`"
 #: ../../source/contents/essentials/output.md:182
 #: ../../source/contents/essentials/output.md:186
 msgid "Print Natural population analysis (default = off)"
-msgstr ""
+msgstr "打印自然布居分析（默认 = 关闭）"
 
 #: ../../source/contents/essentials/output.md:185
 #: ../../source/contents/essentials/output.md:293
@@ -394,7 +401,7 @@ msgstr "`P_Hirshfeld`"
 
 #: ../../source/contents/essentials/output.md:190
 msgid "Print Hirshfeld population analysis (default = off)"
-msgstr ""
+msgstr "打印 Hirshfeld 布居分析（默认 = 关闭）"
 
 #: ../../source/contents/essentials/output.md:193
 msgid "`P_MBIS`"
@@ -402,7 +409,7 @@ msgstr "`P_MBIS`"
 
 #: ../../source/contents/essentials/output.md:194
 msgid "Print MBIS population analysis (default = off)"
-msgstr ""
+msgstr "打印 MBIS 布居分析（默认 = 关闭）"
 
 #: ../../source/contents/essentials/output.md:197
 msgid "`P_Mulliken`"
@@ -410,7 +417,7 @@ msgstr "`P_Mulliken`"
 
 #: ../../source/contents/essentials/output.md:198
 msgid "Print Mulliken population analysis (default = on)"
-msgstr ""
+msgstr "打印 Mulliken 布居分析（默认 = 开启）"
 
 #: ../../source/contents/essentials/output.md:201
 #: ../../source/contents/essentials/output.md:424
@@ -419,7 +426,7 @@ msgstr "`P_AtCharges_M`"
 
 #: ../../source/contents/essentials/output.md:202
 msgid "Print Mulliken atomic charges"
-msgstr ""
+msgstr "打印 Mulliken 原子电荷"
 
 #: ../../source/contents/essentials/output.md:205
 #: ../../source/contents/essentials/output.md:532
@@ -428,7 +435,7 @@ msgstr "`P_OrbCharges_M`"
 
 #: ../../source/contents/essentials/output.md:206
 msgid "Print Mulliken orbital charges"
-msgstr ""
+msgstr "打印 Mulliken 轨道电荷"
 
 #: ../../source/contents/essentials/output.md:209
 #: ../../source/contents/essentials/output.md:448
@@ -437,7 +444,7 @@ msgstr "`P_FragCharges_M`"
 
 #: ../../source/contents/essentials/output.md:210
 msgid "Print Mulliken fragment charges"
-msgstr ""
+msgstr "打印 Mulliken 片段电荷"
 
 #: ../../source/contents/essentials/output.md:213
 #: ../../source/contents/essentials/output.md:452
@@ -446,7 +453,7 @@ msgstr "`P_FragBondOrder_M`"
 
 #: ../../source/contents/essentials/output.md:214
 msgid "Print Mulliken fragment bond orders"
-msgstr ""
+msgstr "打印 Mulliken 片段键级"
 
 #: ../../source/contents/essentials/output.md:217
 #: ../../source/contents/essentials/output.md:480
@@ -455,7 +462,7 @@ msgstr "`P_BondOrder_M`"
 
 #: ../../source/contents/essentials/output.md:218
 msgid "Print Mulliken bond orders"
-msgstr ""
+msgstr "打印 Mulliken 键级"
 
 #: ../../source/contents/essentials/output.md:221
 #: ../../source/contents/essentials/output.md:428
@@ -464,7 +471,7 @@ msgstr "`P_ReducedOrbPop_M`"
 
 #: ../../source/contents/essentials/output.md:222
 msgid "Print Mulliken reduced orbital charges"
-msgstr ""
+msgstr "打印 Mulliken 简化轨道电荷"
 
 #: ../../source/contents/essentials/output.md:225
 msgid "`P_FragPopMO_M`"
@@ -472,7 +479,7 @@ msgstr "`P_FragPopMO_M`"
 
 #: ../../source/contents/essentials/output.md:226
 msgid "Print Mulliken fragment population for each MO"
-msgstr ""
+msgstr "打印每个分子轨道的 Mulliken 片段布居"
 
 #: ../../source/contents/essentials/output.md:229
 msgid "`P_FragOvlMO_M`"
@@ -480,7 +487,7 @@ msgstr "`P_FragOvlMO_M`"
 
 #: ../../source/contents/essentials/output.md:230
 msgid "Print Mulliken overlap populations per fragment pair"
-msgstr ""
+msgstr "打印每个片段对的 Mulliken 重叠布居"
 
 #: ../../source/contents/essentials/output.md:233
 #: ../../source/contents/essentials/output.md:560
@@ -489,7 +496,7 @@ msgstr "`P_AtPopMO_M`"
 
 #: ../../source/contents/essentials/output.md:234
 msgid "Print Mulliken atomic charges in each MO"
-msgstr ""
+msgstr "打印每个分子轨道中的 Mulliken 原子电荷"
 
 #: ../../source/contents/essentials/output.md:237
 #: ../../source/contents/essentials/output.md:528
@@ -499,7 +506,7 @@ msgstr "`P_OrbPopMO_M`"
 
 #: ../../source/contents/essentials/output.md:238
 msgid "Print Mulliken orbital population for each MO"
-msgstr ""
+msgstr "打印每个分子轨道的 Mulliken 轨道布居"
 
 #: ../../source/contents/essentials/output.md:241
 msgid "`P_ReducedOrbPopMO_M`"
@@ -507,7 +514,7 @@ msgstr "`P_ReducedOrbPopMO_M`"
 
 #: ../../source/contents/essentials/output.md:242
 msgid "Print Mulliken reduced orbital population for each MO"
-msgstr ""
+msgstr "打印每个分子轨道的 Mulliken 简化轨道布居"
 
 #: ../../source/contents/essentials/output.md:245
 #: ../../source/contents/essentials/output.md:432
@@ -516,7 +523,7 @@ msgstr "`P_Loewdin`"
 
 #: ../../source/contents/essentials/output.md:246
 msgid "Print Loewdin population analysis (default = on)"
-msgstr ""
+msgstr "打印 Loewdin 布居分析（默认 = 开启）"
 
 #: ../../source/contents/essentials/output.md:249
 #: ../../source/contents/essentials/output.md:436
@@ -525,7 +532,7 @@ msgstr "`P_AtCharges_L`"
 
 #: ../../source/contents/essentials/output.md:250
 msgid "Print Loewdin atomic charges"
-msgstr ""
+msgstr "打印 Loewdin 原子电荷"
 
 #: ../../source/contents/essentials/output.md:253
 msgid "`P_OrbCharges_L`"
@@ -533,7 +540,7 @@ msgstr "`P_OrbCharges_L`"
 
 #: ../../source/contents/essentials/output.md:254
 msgid "Print Loewdin orbital charges"
-msgstr ""
+msgstr "打印 Loewdin 轨道电荷"
 
 #: ../../source/contents/essentials/output.md:257
 #: ../../source/contents/essentials/output.md:456
@@ -542,7 +549,7 @@ msgstr "`P_FragCharges_L`"
 
 #: ../../source/contents/essentials/output.md:258
 msgid "Print Loewdin fragment charges"
-msgstr ""
+msgstr "打印 Loewdin 片段电荷"
 
 #: ../../source/contents/essentials/output.md:261
 #: ../../source/contents/essentials/output.md:460
@@ -551,7 +558,7 @@ msgstr "`P_FragBondOrder_L`"
 
 #: ../../source/contents/essentials/output.md:262
 msgid "Print Loewdin fragment bond orders"
-msgstr ""
+msgstr "打印 Loewdin 片段键级"
 
 #: ../../source/contents/essentials/output.md:265
 #: ../../source/contents/essentials/output.md:476
@@ -560,7 +567,7 @@ msgstr "`P_BondOrder_L`"
 
 #: ../../source/contents/essentials/output.md:266
 msgid "Print Loewdin bond orders"
-msgstr ""
+msgstr "打印 Loewdin 键级"
 
 #: ../../source/contents/essentials/output.md:269
 #: ../../source/contents/essentials/output.md:440
@@ -569,7 +576,7 @@ msgstr "`P_ReducedOrbPop_L`"
 
 #: ../../source/contents/essentials/output.md:270
 msgid "Print Loewdin reduced orbital charges"
-msgstr ""
+msgstr "打印 Loewdin 简化轨道电荷"
 
 #: ../../source/contents/essentials/output.md:273
 #: ../../source/contents/essentials/output.md:484
@@ -578,7 +585,7 @@ msgstr "`P_FragPopMO_L`"
 
 #: ../../source/contents/essentials/output.md:274
 msgid "Print Loewdin fragment population for each MO"
-msgstr ""
+msgstr "打印每个 MO 的 Loewdin 片段布居"
 
 #: ../../source/contents/essentials/output.md:277
 msgid "`P_FragOvlMO_L`"
@@ -586,7 +593,7 @@ msgstr "`P_FragOvlMO_L`"
 
 #: ../../source/contents/essentials/output.md:278
 msgid "Print Loewdin overlap populations per fragment pair"
-msgstr ""
+msgstr "打印每个片段对的 Loewdin 重叠布居"
 
 #: ../../source/contents/essentials/output.md:281
 #: ../../source/contents/essentials/output.md:568
@@ -595,7 +602,7 @@ msgstr "`P_AtPopMO_L`"
 
 #: ../../source/contents/essentials/output.md:282
 msgid "Print Loewdin atomic charges in each MO"
-msgstr ""
+msgstr "打印每个 MO 的 Loewdin 原子电荷"
 
 #: ../../source/contents/essentials/output.md:285
 msgid "`P_OrbPopMO_L`"
@@ -603,7 +610,7 @@ msgstr "`P_OrbPopMO_L`"
 
 #: ../../source/contents/essentials/output.md:286
 msgid "Print Loewdin orbital population for each MO"
-msgstr ""
+msgstr "打印每个 MO 的 Loewdin 轨道布居"
 
 #: ../../source/contents/essentials/output.md:289
 #: ../../source/contents/essentials/output.md:488
@@ -612,11 +619,11 @@ msgstr "`P_ReducedOrbPopMO_L`"
 
 #: ../../source/contents/essentials/output.md:290
 msgid "Print Loewdin reduced orbital population for each MO"
-msgstr ""
+msgstr "打印每个 MO 的 Loewdin 约化轨道布居"
 
 #: ../../source/contents/essentials/output.md:294
 msgid "Natural population analysis"
-msgstr ""
+msgstr "自然布居分析"
 
 #: ../../source/contents/essentials/output.md:297
 #: ../../source/contents/essentials/output.md:444
@@ -625,7 +632,7 @@ msgstr "`P_Fragments`"
 
 #: ../../source/contents/essentials/output.md:298
 msgid "Print fragment information"
-msgstr ""
+msgstr "打印片段信息"
 
 #: ../../source/contents/essentials/output.md:301
 msgid "`P_GUESSPOP`"
@@ -633,7 +640,7 @@ msgstr "`P_GUESSPOP`"
 
 #: ../../source/contents/essentials/output.md:302
 msgid "Print initial-guess populations"
-msgstr ""
+msgstr "打印初始猜测布居"
 
 #: ../../source/contents/essentials/output.md:305
 msgid "`P_UNO_FragPopMO_M`"
@@ -641,7 +648,7 @@ msgstr "`P_UNO_FragPopMO_M`"
 
 #: ../../source/contents/essentials/output.md:306
 msgid "Print Mulliken fragment population per UNO"
-msgstr ""
+msgstr "打印每个 UNO 的 Mulliken 片段布居"
 
 #: ../../source/contents/essentials/output.md:309
 msgid "`P_UNO_OrbPopMO_M`"
@@ -649,7 +656,7 @@ msgstr "`P_UNO_OrbPopMO_M`"
 
 #: ../../source/contents/essentials/output.md:310
 msgid "Print Mulliken orbital population per UNO"
-msgstr ""
+msgstr "打印每个 UNO 的 Mulliken 轨道布居"
 
 #: ../../source/contents/essentials/output.md:313
 msgid "`P_UNO_AtPopMO_M`"
@@ -657,7 +664,7 @@ msgstr "`P_UNO_AtPopMO_M`"
 
 #: ../../source/contents/essentials/output.md:314
 msgid "Print Mulliken atomic charges per UNO"
-msgstr ""
+msgstr "打印每个 UNO 的 Mulliken 原子电荷"
 
 #: ../../source/contents/essentials/output.md:317
 msgid "`P_UNO_ReducedOrbPopMO_M`"
@@ -665,7 +672,7 @@ msgstr "`P_UNO_ReducedOrbPopMO_M`"
 
 #: ../../source/contents/essentials/output.md:318
 msgid "Print Mulliken reduced orbital population per UNO"
-msgstr ""
+msgstr "打印每个 UNO 的 Mulliken 约化轨道布居"
 
 #: ../../source/contents/essentials/output.md:321
 msgid "`P_UNO_FragPopMO_L`"
@@ -673,7 +680,7 @@ msgstr "`P_UNO_FragPopMO_L`"
 
 #: ../../source/contents/essentials/output.md:322
 msgid "Print Loewdin fragment population per UNO"
-msgstr ""
+msgstr "打印每个 UNO 的 Loewdin 片段布居"
 
 #: ../../source/contents/essentials/output.md:325
 msgid "`P_UNO_OrbPopMO_L`"
@@ -681,7 +688,7 @@ msgstr "`P_UNO_OrbPopMO_L`"
 
 #: ../../source/contents/essentials/output.md:326
 msgid "Print Loewdin orbital population per UNO"
-msgstr ""
+msgstr "打印每个 UNO 的 Loewdin 轨道布居"
 
 #: ../../source/contents/essentials/output.md:329
 msgid "`P_UNO_AtPopMO_L`"
@@ -689,7 +696,7 @@ msgstr "`P_UNO_AtPopMO_L`"
 
 #: ../../source/contents/essentials/output.md:330
 msgid "Print Loewdin atomic charges per UNO"
-msgstr ""
+msgstr "打印每个 UNO 的 Loewdin 原子电荷"
 
 #: ../../source/contents/essentials/output.md:333
 msgid "`P_UNO_ReducedOrbPopMO_L`"
@@ -697,7 +704,7 @@ msgstr "`P_UNO_ReducedOrbPopMO_L`"
 
 #: ../../source/contents/essentials/output.md:334
 msgid "Print Loewdin reduced orbital population per UNO"
-msgstr ""
+msgstr "打印每个 UNO 的 Loewdin 约化轨道布居"
 
 #: ../../source/contents/essentials/output.md:337
 msgid "`P_UNO_OccNum`"
@@ -705,7 +712,7 @@ msgstr "`P_UNO_OccNum`"
 
 #: ../../source/contents/essentials/output.md:338
 msgid "Print occupation numbers per UNO"
-msgstr ""
+msgstr "打印每个 UNO 的占据数"
 
 #: ../../source/contents/essentials/output.md:341
 msgid "`P_AtomExpVal`"
@@ -713,7 +720,7 @@ msgstr "`P_AtomExpVal`"
 
 #: ../../source/contents/essentials/output.md:342
 msgid "Print atomic expectation values"
-msgstr ""
+msgstr "打印原子期望值"
 
 #: ../../source/contents/essentials/output.md:345
 msgid "`P_AtomBasis`"
@@ -721,7 +728,7 @@ msgstr "`P_AtomBasis`"
 
 #: ../../source/contents/essentials/output.md:346
 msgid "Print atomic basis"
-msgstr ""
+msgstr "打印原子基组"
 
 #: ../../source/contents/essentials/output.md:349
 msgid "`P_AtomDensFit`"
@@ -729,7 +736,7 @@ msgstr "`P_AtomDensFit`"
 
 #: ../../source/contents/essentials/output.md:350
 msgid "Print electron-density fit"
-msgstr ""
+msgstr "打印电子密度拟合"
 
 #: ../../source/contents/essentials/output.md:353
 msgid "`P_Symmetry`"
@@ -737,7 +744,7 @@ msgstr "`P_Symmetry`"
 
 #: ../../source/contents/essentials/output.md:354
 msgid "Symmetry basic information"
-msgstr ""
+msgstr "对称性基本信息"
 
 #: ../../source/contents/essentials/output.md:357
 msgid "`P_Sym_Salc`"
@@ -745,7 +752,7 @@ msgstr "`P_Sym_Salc`"
 
 #: ../../source/contents/essentials/output.md:358
 msgid "Symmetry process printing"
-msgstr ""
+msgstr "对称性处理过程打印"
 
 #: ../../source/contents/essentials/output.md:361
 msgid "`P_SCFSTABANA`"
@@ -753,7 +760,7 @@ msgstr "`P_SCFSTABANA`"
 
 #: ../../source/contents/essentials/output.md:362
 msgid "Progress, convergence, and results of SCF stability analysis"
-msgstr ""
+msgstr "SCF 稳定性分析的进度、收敛情况和结果"
 
 #: ../../source/contents/essentials/output.md:365
 #: ../../source/contents/essentials/output.md:464
@@ -763,7 +770,7 @@ msgstr "`P_DFTD`"
 
 #: ../../source/contents/essentials/output.md:366
 msgid "Print info on Grimme's dispersion correction"
-msgstr ""
+msgstr "打印关于 Grimme 色散校正的信息"
 
 #: ../../source/contents/essentials/output.md:369
 #: ../../source/contents/essentials/output.md:540
@@ -773,7 +780,7 @@ msgstr "`P_DFTD_GRAD`"
 
 #: ../../source/contents/essentials/output.md:370
 msgid "Print gradient info on Grimme's dispersion correction"
-msgstr ""
+msgstr "打印关于 Grimme 色散校正的梯度信息"
 
 #: ../../source/contents/essentials/output.md:373
 msgid "`P_G1EL2EL`"
@@ -781,11 +788,11 @@ msgstr "`P_G1EL2EL`"
 
 #: ../../source/contents/essentials/output.md:374
 msgid "Print one- and two-electron contributions to the g-tensor"
-msgstr ""
+msgstr "打印 g 张量的单电子和双电子贡献"
 
 #: ../../source/contents/essentials/output.md:378
 msgid "The various choices for `PrintLevel` have the following defaults:"
-msgstr ""
+msgstr "`PrintLevel` 的各种取值具有如下默认设置："
 
 #: ../../source/contents/essentials/output.md:383
 msgid "Default print options invoked by the respective `PrintLevel`."
@@ -793,11 +800,11 @@ msgstr "各 `PrintLevel` 所调用的默认打印选项。"
 
 #: ../../source/contents/essentials/output.md:387
 msgid "PrintLevel"
-msgstr ""
+msgstr "PrintLevel"
 
 #: ../../source/contents/essentials/output.md:388
 msgid "Print options included"
-msgstr ""
+msgstr "包含的打印选项"
 
 #: ../../source/contents/essentials/output.md:393
 #: ../../source/contents/essentials/output.md:397
@@ -846,7 +853,7 @@ msgstr "`= 1`"
 #: ../../source/contents/essentials/output.md:496
 #: ../../source/contents/essentials/output.md:544
 msgid "all the previous plus"
-msgstr ""
+msgstr "所有先前内容加上"
 
 #: ../../source/contents/essentials/output.md:420
 msgid "`P_MULLIKEN`"
@@ -865,7 +872,7 @@ msgstr "`P_FragOVLMO_M`"
 
 #: ../../source/contents/essentials/output.md:580
 msgid "Prints everything"
-msgstr ""
+msgstr "打印所有内容"
 
 #: ../../source/contents/essentials/output.md:588
 msgid "Simple Input Keywords"
@@ -887,7 +894,7 @@ msgstr "用于特定输出控制的简单输入关键字。"
 
 #: ../../source/contents/essentials/output.md:600
 msgid "Print options toggled"
-msgstr ""
+msgstr "切换打印选项"
 
 #: ../../source/contents/essentials/output.md:603
 msgid "`MiniPrint`"
@@ -899,7 +906,7 @@ msgstr "`PrintLevel mini`"
 
 #: ../../source/contents/essentials/output.md:605
 msgid "Activates print level mini"
-msgstr ""
+msgstr "激活 mini 打印级别"
 
 #: ../../source/contents/essentials/output.md:607
 msgid "`SmallPrint`"
@@ -911,7 +918,7 @@ msgstr "`PrintLevel small`"
 
 #: ../../source/contents/essentials/output.md:609
 msgid "Activates print level small (default)"
-msgstr ""
+msgstr "激活 small 打印级别（默认）"
 
 #: ../../source/contents/essentials/output.md:611
 msgid "`NormalPrint`"
@@ -923,7 +930,7 @@ msgstr "`PrintLevel normal`"
 
 #: ../../source/contents/essentials/output.md:613
 msgid "Activates print level normal"
-msgstr ""
+msgstr "激活 normal 打印级别"
 
 #: ../../source/contents/essentials/output.md:615
 msgid "`LargePrint`"
@@ -935,7 +942,7 @@ msgstr "`PrintLevel large`"
 
 #: ../../source/contents/essentials/output.md:617
 msgid "Activates print level large"
-msgstr ""
+msgstr "激活 large 打印级别"
 
 #: ../../source/contents/essentials/output.md:619
 msgid "`PrintMOs`"
@@ -951,7 +958,7 @@ msgstr "`NoPrintMOs`"
 
 #: ../../source/contents/essentials/output.md:625
 msgid "Suppress printing of MO coefficients"
-msgstr ""
+msgstr "禁止打印 MO 系数"
 
 #: ../../source/contents/essentials/output.md:627
 msgid "`PrintBasis`"
@@ -963,7 +970,7 @@ msgstr "`Print[ p_basis ]`"
 
 #: ../../source/contents/essentials/output.md:629
 msgid "Print the basis set in input format"
-msgstr ""
+msgstr "以输入格式打印基组"
 
 #: ../../source/contents/essentials/output.md:631
 msgid "`PrintGap`"
@@ -975,7 +982,7 @@ msgstr "`Print[ p_homolumogap ]`"
 
 #: ../../source/contents/essentials/output.md:633
 msgid "Print the HOMO/LUMO gap in each SCF iteration"
-msgstr ""
+msgstr "在每次 SCF 迭代中打印 HOMO/LUMO 能隙"
 
 #: ../../source/contents/essentials/output.md:635
 msgid "`ReducedPop`"
@@ -983,7 +990,7 @@ msgstr "`ReducedPop`"
 
 #: ../../source/contents/essentials/output.md:637
 msgid "Print Loewdin reduced orbital population per MO"
-msgstr ""
+msgstr "打印每个 MO 的 Loewdin 约化轨道布居"
 
 #: ../../source/contents/essentials/output.md:639
 msgid "`NoReducedPop`"
@@ -991,7 +998,7 @@ msgstr "`NoReducedPop`"
 
 #: ../../source/contents/essentials/output.md:641
 msgid "Deactivate printing of Loewdin reduced orbital population per MO"
-msgstr ""
+msgstr "取消打印每个 MO 的 Loewdin 约化轨道布居"
 
 #: ../../source/contents/essentials/output.md:643
 msgid "`AIM`"
@@ -999,7 +1006,7 @@ msgstr "`AIM`"
 
 #: ../../source/contents/essentials/output.md:645
 msgid "Produce a WFN file"
-msgstr ""
+msgstr "生成 WFN 文件"
 
 #: ../../source/contents/essentials/output.md:647
 msgid "`XYZFILE`"
@@ -1007,7 +1014,7 @@ msgstr "`XYZFILE`"
 
 #: ../../source/contents/essentials/output.md:649
 msgid "Produce an XYZ coordinate file"
-msgstr ""
+msgstr "生成 XYZ 坐标文件"
 
 #: ../../source/contents/essentials/output.md:651
 msgid "`PDBFILE`"
@@ -1015,7 +1022,7 @@ msgstr "`PDBFILE`"
 
 #: ../../source/contents/essentials/output.md:653
 msgid "Produce a PDB file"
-msgstr ""
+msgstr "生成 PDB 文件"
 
 #: ../../source/contents/essentials/output.md:655
 msgid "`UNO`"
@@ -1023,7 +1030,7 @@ msgstr "`UNO`"
 
 #: ../../source/contents/essentials/output.md:657
 msgid "Produce a [UHF natural orbitals](sec:modelchemistries.hftype.uhfno)"
-msgstr ""
+msgstr "生成 [UHF 自然轨道](sec:modelchemistries.hftype.uhfno)"
 
 #: ../../source/contents/essentials/output.md:659
 msgid "`NoPropFile`"
@@ -1031,7 +1038,7 @@ msgstr "`NoPropFile`"
 
 #: ../../source/contents/essentials/output.md:661
 msgid "Do not write to the [property file](sec:property_file.detailed)"
-msgstr ""
+msgstr "不写入 [性质文件](sec:property_file.detailed)"
 
 #: ../../source/contents/essentials/output.md:663
 msgid "`KeepTransDensity`"
@@ -1039,4 +1046,4 @@ msgstr "`KeepTransDensity`"
 
 #: ../../source/contents/essentials/output.md:665
 msgid "Keep the transition-density matrices on disk"
-msgstr ""
+msgstr "将跃迁密度矩阵保留在磁盘上"

@@ -89,7 +89,7 @@ msgstr ""
 
 #: ../../source/contents/essentials/shark.md:19
 msgid "Integral Algorithm"
-msgstr ""
+msgstr "积分算法"
 
 #: ../../source/contents/essentials/shark.md:21
 msgid ""
@@ -321,13 +321,13 @@ msgid ""
 "each other. For example, the E matrices can be calculated at the beginning "
 "of the calculation and reused whenever needed. Their storage is "
 "unproblematic."
-msgstr ""
+msgstr "积分被因式分解，使各步骤可以彼此独立地执行。例如，E 矩阵可以在计算开始时算好，并在需要时重复使用。它们的存储不成问题。"
 
 #: ../../source/contents/essentials/shark.md:105
 msgid ""
 "Matrix multiplications lead to extremely efficient formation of the target "
 "integrals and drive the hardware at peak performance."
-msgstr ""
+msgstr "矩阵乘法使目标积分的构建极其高效，并使硬件运行在峰值性能上。"
 
 #: ../../source/contents/essentials/shark.md:107
 msgid ""
@@ -359,7 +359,7 @@ msgstr "还有大量技术细节本手册不会描述，本手册只想给出该
 
 #: ../../source/contents/essentials/shark.md:116
 msgid "Libint"
-msgstr ""
+msgstr "Libint"
 
 #: ../../source/contents/essentials/shark.md:118
 msgid ""
@@ -372,6 +372,9 @@ msgid ""
 " than one implementation, the program can select an efficient route. The "
 "reason for this hybrid approach is the following:"
 msgstr ""
+"SHARK 和 libint2 积分库被集成到一个通用的积分评估环境中。仅在一种实现中可用的积分类型会在该实现中进行评估（例如，libint 中的 "
+"F12 积分，以及 SHARK 中专门的 GIAO、自旋-轨道和自旋-自旋积分）。SHARK "
+"还提供原生的电子排斥积分导数，包括二阶几何导数。对于在多种实现中都可用的积分类型，程序可以选择一条高效的路径。采用这种混合方法的原因如下："
 
 #: ../../source/contents/essentials/shark.md:120
 msgid ""
@@ -390,10 +393,15 @@ msgid ""
 "hand coding. These integrals perform best with libint and consequently, the "
 "program will, by default, select libint to perform such integral batches."
 msgstr ""
+"SHARK 积分算法在较高角动量函数（$l>2$，特别是 $f$- 和 $g$- "
+"函数）上表现最佳，此时矩阵乘法的高效率带来非常大的计算收益。例如，涉及四个 $f$- 或 $g$- 函数的积分比传统积分算法执行得快得多（最高可达 5 "
+"倍）。然而，对于低角动量，矩阵乘法会带来额外开销，而且众所周知 McMurchie-Davidson 算法并非 FLOP "
+"计数效率最高的算法。在某种程度上，可以通过为低角动量使用性能极为出色的高度精简例程来解决这一问题。但对于中间角动量，矩阵乘法的效率尚未显现，而这些积分又因过于复杂而难以手写代码，因此存在性能损失。这些积分用"
+" libint 处理效果最好，因此程序默认会选择 libint 来执行这类积分批次。"
 
 #: ../../source/contents/essentials/shark.md:123
 msgid "Native and Obara--Saika Integral Engines"
-msgstr ""
+msgstr "原生与 Obara--Saika 积分引擎"
 
 #: ../../source/contents/essentials/shark.md:125
 msgid ""
@@ -405,11 +413,14 @@ msgid ""
 "implementation benefits from its matrix-based formulation for higher angular"
 " momenta. Neither algorithm is uniformly faster for every shell quartet."
 msgstr ""
+"为了评估电子排斥积分，SHARK 提供了基于 McMurchie--Davidson 的原生实现，以及基于 Obara--Saika "
+"递推关系的实现。这些算法具有互补的性能特征。通常，Obara--Saika 对于涉及低角动量的壳层四重组具有吸引力，而原生 SHARK "
+"实现则受益于其针对高角动量的矩阵化公式。对于每一个壳层四重组，没有哪种算法是统一更快的。"
 
 #: ../../source/contents/essentials/shark.md:133
 #, python-format
 msgid "The integral engine is selected in the `%shark` block:"
-msgstr ""
+msgstr "积分引擎在 `%shark` 模块中选择："
 
 #: ../../source/contents/essentials/shark.md:141
 msgid ""
@@ -422,6 +433,9 @@ msgid ""
 "shells. This selection is performed within the integral loop and does not "
 "require the user to select algorithms for individual integrals."
 msgstr ""
+"使用 `IntEngine Native`（默认值）时，SHARK 对支持的批次使用其成熟的原生积分核。**`IntEngine ObaraSaika`"
+" 不会强制对每个积分批次都使用 Obara--Saika 算法。** 相反，它会激活一种自动混合模式。对于每种支持的壳层四重组类型，SHARK "
+"会根据壳层的角动量，使用内部定义的决策表来选择原生实现或 Obara--Saika 实现。此选择在积分循环内执行，不需要用户为单个积分选择算法。"
 
 #: ../../source/contents/essentials/shark.md:150
 msgid ""
@@ -434,6 +448,10 @@ msgid ""
 "setting remains a sound choice, while `ObaraSaika` is an alternative worth "
 "testing for computationally demanding calculations with explicit integrals."
 msgstr ""
+"Obara--Saika "
+"混合模式可以提高计算效率，在这些计算中，电子排斥积分的显式生成是计算成本的重要组成部分。性能优势取决于基组、其壳层的角动量分布以及正在执行的任务。特别是，更快的"
+" SCF 积分评估并不意味着在所有情况下都有更快的解析梯度。默认的 `Native` 设置仍然是一个稳妥的选择，而 `ObaraSaika` "
+"是一个值得在计算要求高且包含显式积分的计算中进行测试的替代方案。"
 
 #: ../../source/contents/essentials/shark.md:159
 msgid ""
@@ -441,10 +459,12 @@ msgid ""
 "SHARK. It is distinct from the `FockFlag` setting, which controls the "
 "selection between SHARK and libint implementations where both are available."
 msgstr ""
+"这种 **Native/Obara--Saika** 的选择涉及 SHARK *内部* 的积分评估。它与 `FockFlag` 设置不同，后者控制在 "
+"SHARK 和 libint 实现均可用时，两者之间的选择。"
 
 #: ../../source/contents/essentials/shark.md:164
 msgid "Basis Set Types"
-msgstr ""
+msgstr "基组类型"
 
 #: ../../source/contents/essentials/shark.md:166
 #, python-brace-format
@@ -552,6 +572,12 @@ msgid ""
 "that does not contain any redundancies and hence drives SHARK or libint at "
 "peak performance."
 msgstr ""
+"非常典型地，在一个基函数收缩中出现的 ${{\\phi _k} }$ 绝不会出现在任何其他基函数中。这种形式的典型基组是 Karlsruhe 组的 "
+"\"def2\" 基组。大多数积分包都能轻松处理它们，SHARK 和 libint "
+"在这种情况下都很高效。当广义收缩与分段收缩相结合时，会遇到第三类基组。这类基组的例子是相关一致 (cc) "
+"基组。我们将此类基组称为“部分广义收缩”。在此类基组中，部分基函数是广义收缩的（例如，主族元素中的 s- 和 p- "
+"函数），而其他基函数（例如极化函数、弥散函数、核相关函数）则不是广义收缩的。鉴于其复杂的结构，很难充分利用此类基组。在 ORCA 5 "
+"中，提供了特殊的代码，将基组转换为不包含任何冗余的中间基组，从而使 SHARK 或 libint 达到峰值性能。"
 
 #: ../../source/contents/essentials/shark.md:197
 msgid ""
@@ -578,10 +604,14 @@ msgid ""
 "than the original orbital basis, certain limited performance penalties can "
 "arise in some job types."
 msgstr ""
+"在评估不同积分算法的效率与精度时，很明显，如果分段基组构建良好，它们能带来尽可能高的效率。对于此类基组，作为任何直接积分算法关键步骤的预筛选表现最佳。通过广义收缩基组可以达到尽可能高的精度（按基函数计）。然而，在这里预筛选变得相当低效，因为它只能在原子/角动量组合的层面进行，而不是在单个壳层四重组的层面。因此，一旦给定的原子/角动量组合导致任何不可忽略的积分，该组合的所有积分都需要计算。这会在传统的直接积分算法中产生相当大的开销。然而，旨在利用广义收缩的算法（包括传统的"
+" RI-JK 交换）可以大幅减少这种惩罚，因此广义收缩基组对于 SCF "
+"计算和几何优化也可以是实用的。相对效率仍然取决于基组、系统大小和积分算法。当后续的相关计算占据总时间的主导地位时，广义收缩特别有吸引力。对于部分广义收缩，我们的算法在"
+" SCF 计算中的表现几乎与分段收缩一样高效。然而，由于中间基组比原始轨道基组大，在某些作业类型中可能会出现一定的性能损失。"
 
 #: ../../source/contents/essentials/shark.md:200
 msgid "Task Drivers"
-msgstr ""
+msgstr "任务驱动器"
 
 #: ../../source/contents/essentials/shark.md:202
 msgid ""
@@ -621,7 +651,7 @@ msgstr "关键字"
 
 #: ../../source/contents/essentials/shark.md:212
 msgid "Simple input keywords for SHARK."
-msgstr ""
+msgstr "SHARK 的简单输入关键字。"
 
 #: ../../source/contents/essentials/shark.md:216
 #: ../../source/contents/essentials/shark.md:238
@@ -639,7 +669,7 @@ msgstr "`UseShark`"
 
 #: ../../source/contents/essentials/shark.md:220
 msgid "Activates SHARK (default)"
-msgstr ""
+msgstr "激活 SHARK（默认）"
 
 #: ../../source/contents/essentials/shark.md:222
 msgid "`NoUseShark`"
@@ -649,7 +679,7 @@ msgstr "`NoUseShark`"
 msgid ""
 "Obsolete legacy switch. SHARK cannot be disabled for calculations that "
 "require molecular integrals."
-msgstr ""
+msgstr "过时的遗留开关。对于需要分子积分的计算，无法禁用 SHARK。"
 
 #: ../../source/contents/essentials/shark.md:226
 msgid ""
@@ -658,11 +688,13 @@ msgid ""
 " `NoUseShark` must not be used to attempt to select a legacy integral "
 "implementation."
 msgstr ""
+"SHARK 是 ORCA 使用的积分基础设施。以前的非 SHARK 积分代码不再可用于分子积分计算，因此不得使用 `NoUseShark` "
+"来尝试选择遗留的积分实现。"
 
 #: ../../source/contents/essentials/shark.md:234
 #, python-format
 msgid "`%shark` block input keywords and options."
-msgstr ""
+msgstr "`%shark` 模块输入关键字和选项。"
 
 #: ../../source/contents/essentials/shark.md:239
 msgid "Option"
@@ -678,7 +710,7 @@ msgstr "`Native`"
 
 #: ../../source/contents/essentials/shark.md:244
 msgid "Native SHARK integral engine (default)."
-msgstr ""
+msgstr "原生 SHARK 积分引擎（默认）。"
 
 #: ../../source/contents/essentials/shark.md:247
 msgid "`ObaraSaika`"
@@ -691,6 +723,8 @@ msgid ""
 "kernels for supported integral batches; see "
 "{ref}`sec:essentials.shark.intengine`."
 msgstr ""
+"在原生 SHARK 和 Obara--Saika 积分核之间针对支持的积分批次进行自动混合选择；参见 "
+"{ref}`sec:essentials.shark.intengine`。"
 
 #: ../../source/contents/essentials/shark.md:250
 msgid "`UseGeneralContraction`"
@@ -705,7 +739,7 @@ msgid ""
 "Turns the general contraction algorithm on or off. Normally this should not "
 "be set manually since the program determines the contraction case "
 "automatically."
-msgstr ""
+msgstr "开启或关闭广义收缩算法。通常不应手动设置，因为程序会自动确定收缩情况。"
 
 #: ../../source/contents/essentials/shark.md:254
 msgid "`Printlevel`"
@@ -718,7 +752,7 @@ msgstr "`0`"
 
 #: ../../source/contents/essentials/shark.md:256
 msgid "Suppress SHARK output"
-msgstr ""
+msgstr "抑制 SHARK 输出"
 
 #: ../../source/contents/essentials/shark.md:259
 #: ../../source/contents/essentials/shark.md:279
@@ -727,7 +761,7 @@ msgstr "`1`"
 
 #: ../../source/contents/essentials/shark.md:260
 msgid "Default amount of output"
-msgstr ""
+msgstr "默认输出量"
 
 #: ../../source/contents/essentials/shark.md:263
 msgid "`2`"
@@ -735,7 +769,7 @@ msgstr "`2`"
 
 #: ../../source/contents/essentials/shark.md:264
 msgid "Increased output level"
-msgstr ""
+msgstr "增加输出级别"
 
 #: ../../source/contents/essentials/shark.md:267
 msgid "`>2`"
@@ -745,7 +779,7 @@ msgstr "`>2`"
 msgid ""
 "Debug-level printing (not recommended; produces very large amounts of "
 "output)"
-msgstr ""
+msgstr "调试级打印（不推荐；会产生非常大量的输出）"
 
 #: ../../source/contents/essentials/shark.md:270
 msgid "`PartialGCFlag`"
@@ -758,15 +792,15 @@ msgstr "`-1`"
 #: ../../source/contents/essentials/shark.md:272
 msgid ""
 "Let the program decide whether to use partial general contraction (PGC)"
-msgstr ""
+msgstr "让程序决定是否使用部分广义收缩 (PGC)"
 
 #: ../../source/contents/essentials/shark.md:276
 msgid "Do not use PGC"
-msgstr ""
+msgstr "不使用 PGC"
 
 #: ../../source/contents/essentials/shark.md:280
 msgid "Enforce PGC (even for ANO basis sets)"
-msgstr ""
+msgstr "强制使用 PGC（即使对于 ANO 基组）"
 
 #: ../../source/contents/essentials/shark.md:282
 msgid "`FockFlag`"
@@ -778,7 +812,7 @@ msgstr "`SHARK_libint_hybrid`"
 
 #: ../../source/contents/essentials/shark.md:284
 msgid "Default: hybrid mode using both SHARK and libint"
-msgstr ""
+msgstr "默认：使用 SHARK 和 libint 的混合模式"
 
 #: ../../source/contents/essentials/shark.md:287
 msgid "`force_shark`"
@@ -786,7 +820,7 @@ msgstr "`force_shark`"
 
 #: ../../source/contents/essentials/shark.md:288
 msgid "Force SHARK implementation where possible"
-msgstr ""
+msgstr "尽可能强制使用 SHARK 实现"
 
 #: ../../source/contents/essentials/shark.md:291
 msgid "`force_libint`"
@@ -794,7 +828,7 @@ msgstr "`force_libint`"
 
 #: ../../source/contents/essentials/shark.md:292
 msgid "Force libint implementation where possible"
-msgstr ""
+msgstr "尽可能强制使用 libint 实现"
 
 #: ../../source/contents/essentials/shark.md:294
 msgid "`RIJFlag`"
@@ -806,7 +840,7 @@ msgstr "`RIJ_Auto`"
 
 #: ../../source/contents/essentials/shark.md:296
 msgid "Default: program automatically chooses the best algorithm"
-msgstr ""
+msgstr "默认：程序自动选择最佳算法"
 
 #: ../../source/contents/essentials/shark.md:299
 msgid "`Split_rij`"
@@ -814,7 +848,7 @@ msgstr "`Split_rij`"
 
 #: ../../source/contents/essentials/shark.md:300
 msgid "SHARK Split-RI-J algorithm"
-msgstr ""
+msgstr "SHARK Split-RI-J 算法"
 
 #: ../../source/contents/essentials/shark.md:303
 msgid "`Split_rij_2003`"
@@ -824,7 +858,7 @@ msgstr "`Split_rij_2003`"
 msgid ""
 "Highly efficient re-implementation of the original 2003 algorithm (most "
 "commonly used)"
-msgstr ""
+msgstr "对 2003 年原始算法的高效重新实现（最常用）"
 
 #: ../../source/contents/essentials/shark.md:307
 msgid "`rij_regular`"
@@ -832,4 +866,4 @@ msgstr "`rij_regular`"
 
 #: ../../source/contents/essentials/shark.md:308
 msgid "Traditional three-center integral evaluation (not recommended)"
-msgstr ""
+msgstr "传统三中心积分评估（不推荐）"

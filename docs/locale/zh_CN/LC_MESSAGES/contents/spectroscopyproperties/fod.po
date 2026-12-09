@@ -46,6 +46,15 @@ msgid ""
 "<sec:essentials.scf.leanscf.specialfeatures.fracocc>` are determined from "
 "the Fermi distribution (\"Fermi smearing\")."
 msgstr ""
+"许多近似量子化学（QC）方法对具有显著静态电子相关（SEC）的体系不能给出可靠结果，而且往往难以预测所研究的体系是否存在 SEC。现有的标量 SEC "
+"诊断方法（例如 $T_1$ 诊断）不能提供 SEC 在分子中位置的信息。此外，往往必须先进行相当昂贵的计算（例如 "
+"CCSD），才能基于单一数值判断结果的可靠性。具有强 SEC "
+"的分子体系（例如共价键断裂、双自由基、开壳层过渡金属配合物）的通常特征是前线轨道之间的能隙很小，因而其电子波函数中存在许多同等重要的行列式。Hansen"
+" 和 Grimme 提出的分数占据数加权密度（FOD）分析正是利用了这一发现。{cite}`hansen2015` FOD 分析基于有限温度 KS-"
+"DFT（{ref}`finite-temperature KS-DFT "
+"<sec:essentials.scf.leanscf.specialfeatures.finitetemp>`），其中的分数占据数（{ref}`fractional"
+" occupation numbers <sec:essentials.scf.leanscf.specialfeatures.fracocc>`）由 "
+"Fermi 分布（“Fermi 展宽”）确定。"
 
 #: ../../source/contents/spectroscopyproperties/fod.md:8
 msgid "f_i=\\frac{1}{e^{(\\varepsilon_i-E_F)/kT_{el} }+1}"
@@ -73,6 +82,9 @@ msgid ""
 "the KS-SCF equations self-consistently while minimizing the *free* "
 "electronic energy)."
 msgstr ""
+"（当能级低于 $E_F$ 时，$\\delta_1$ 和 $\\delta_2$ 为 1；当能级高于 $E_F$ 时，二者分别为 0 和 "
+"$-1$）。$f_i$ 表示分数占据数（$0 \\leq f_i \\leq "
+"1$；对所有电子单粒子能级求和，这些能级通过自洽求解使*自由*电子能量最小的 KS-SCF 方程得到）。"
 
 #: ../../source/contents/spectroscopyproperties/fod.md:20
 #, python-brace-format
@@ -88,6 +100,11 @@ msgid ""
 "a subsequent computational study of the systems in question. Based on our "
 "experience, the following rules of thumb can be derived:"
 msgstr ""
+"$\\rho^{FOD}(r)$ 可以按预先定义的等值面数值绘图（参见 "
+"{ref}`sec:spectroscopyproperties.fod.plot` 一节）。将 $\\rho^{FOD}$ "
+"在全空间积分可额外得到一个单一的尺寸广延数值，记为 $N_{FOD}$，它与其他标量 SEC 诊断方法相关性良好，可用于对分子中的 SEC "
+"效应进行全局定量。因此，FOD "
+"分析和图形是识别分子中“热”（强相关）电子并为后续计算研究选择合适近似量子化学方法的一种经济而稳健的途径。根据我们的经验，可以得出以下经验规则："
 
 #: ../../source/contents/spectroscopyproperties/fod.md:22
 #, python-brace-format
@@ -120,6 +137,8 @@ msgid ""
 "We recommend to always combine the FOD analysis with more sophisticated "
 "multi-reference diagnostics."
 msgstr ""
+"尽管 FOD 直观且易于使用，它并不是判断多参考（MR）特征的 100% 可靠诊断手段，只能作为初步指示。我们建议始终将 FOD "
+"分析与更精细的多参考诊断方法结合使用。"
 
 #: ../../source/contents/spectroscopyproperties/fod.md:31
 #, python-brace-format
@@ -129,6 +148,9 @@ msgid ""
 "alternative to get the information of the FOD plot (cf. "
 "{ref}`sec:spectroscopyproperties.fod.example`)."
 msgstr ""
+"基于 $\\rho^{FOD}(r)$ 的 Mulliken 约化轨道电荷（参见 "
+"{ref}`sec:spectroscopyproperties.pop.mulliken`）提供了一种快速获取 FOD 图信息的替代途径（参见 "
+"{ref}`sec:spectroscopyproperties.fod.example`）。"
 
 #: ../../source/contents/spectroscopyproperties/fod.md:35
 msgid "Basic Usage"
@@ -139,7 +161,7 @@ msgid ""
 "The FOD analysis is a very efficient and practicable tool to get information"
 " about the amount and localization of SEC in the system in question and can "
 "be invoked via the `! FOD` simple input keyword."
-msgstr ""
+msgstr "FOD 分析是一种非常高效且实用的工具，可提供所研究体系中 SEC 的数量和定域信息，通过 `! FOD` 简单输入关键字即可调用。"
 
 #: ../../source/contents/spectroscopyproperties/fod.md:42
 #, python-brace-format
@@ -151,6 +173,10 @@ msgid ""
 " the general `basename.densities` container (for plotting the FOD, see "
 "{ref}`sec:spectroscopyproperties.fod.plot`)."
 msgstr ""
+"这将以默认的 TPSS/def2-TZVP（`TightSCF`）水平进行分析，选择该水平是因为它快速而稳健。除标准分析输出（参见 "
+"{ref}`sec:spectroscopyproperties.fod.example`）之外，$\\rho^{FOD}$ 还存储在 "
+"`basename.scfp_fod` 文件中，该文件包含在通用的 `basename.densities` 容器内（FOD 绘图参见 "
+"{ref}`sec:spectroscopyproperties.fod.plot`）。"
 
 #: ../../source/contents/spectroscopyproperties/fod.md:44
 #, python-format
@@ -167,6 +193,9 @@ msgid ""
 "<sec:modelchemistries.dft.hybriddft>`). The following (empirical) function "
 "of the optimal electronic temperature $T_{el}$ on $a_x$"
 msgstr ""
+"$\\rho^{FOD}$（和 $N_{FOD}$）强烈依赖于轨道能隙，而轨道能隙本身与非局域 Fock 交换的掺入量 $a_x$ "
+"近似呈线性关系（参见杂化 DFT 一节 {ref}`hybrid DFT "
+"<sec:modelchemistries.dft.hybriddft>`）。最优电子温度 $T_{el}$ 随 $a_x$ 变化的如下（经验）函数"
 
 #: ../../source/contents/spectroscopyproperties/fod.md:57
 #, python-brace-format
@@ -201,6 +230,7 @@ msgid ""
 "The FOD analysis will always be printed (including Mulliken reduced orbital "
 "charges based on $\\rho^{FOD}$) if `SmearTemp` $>$ 0 K."
 msgstr ""
+"如果 `SmearTemp` $>$ 0 K，则始终会打印 FOD 分析（包括基于 $\\rho^{FOD}$ 的 Mulliken 约化轨道电荷）。"
 
 #: ../../source/contents/spectroscopyproperties/fod.md:68
 #, python-brace-format
@@ -215,6 +245,7 @@ msgid ""
 "The FOD analysis may also be useful for finding a suitable active space for,"
 " e.g., {ref}`CASSCF <sec:modelchemistries.casscf>` calculations."
 msgstr ""
+"FOD 分析也可用于为例如 {ref}`CASSCF <sec:modelchemistries.casscf>` 计算寻找合适的活性空间。"
 
 #: ../../source/contents/spectroscopyproperties/fod.md:73
 msgid "FOD Plots"
@@ -234,6 +265,11 @@ msgid ""
 "polyenes) or the total charge density for an ideal 'metal' with complete "
 "orbital degeneracy in simple cases."
 msgstr ""
+"分数占据数加权电子密度（$\\rho^{FOD}$，参见 "
+"{ref}`sec:spectroscopyproperties.fod`）可以在三维中按预先定义的等值面数值绘制。经过大量测试，该默认值被设为 "
+"$\\sigma=0.005$ e/Bohr$^{3}$。为了便于不同体系之间的比较，此值应保持固定（在关键情形下，也可以用更小的 "
+"$\\sigma=0.002$ e/Bohr$^{3}$ 绘制 FOD 图进行比较）。FOD "
+"在全空间严格为正，在简单情形下类似于轨道密度（例如大多烯中的 $\\pi$ 形状）或具有完全轨道简并的理想“金属”的总电荷密度。"
 
 #: ../../source/contents/spectroscopyproperties/fod.md:77
 #, python-brace-format
@@ -243,6 +279,8 @@ msgid ""
 "generated `basename.scfp_fod` density stored in the `basename.densities` "
 "container."
 msgstr ""
+"基本上，$\\rho^{FOD}$ 可以利用 [`orca_plot`](sec:utilities.plot) 工具程序，通过存储在 "
+"`basename.densities` 容器中的 `basename.scfp_fod` 密度文件，类比电子密度进行绘图。"
 
 #: ../../source/contents/spectroscopyproperties/fod.md:79
 msgid "To do so call `orca_plot` in interactive mode via"
@@ -250,13 +288,15 @@ msgstr "为此，通过以下方式以交互模式调用 `orca_plot`"
 
 #: ../../source/contents/spectroscopyproperties/fod.md:84
 msgid "The interface then shows various plot options."
-msgstr ""
+msgstr "此时界面将显示各种绘图选项。"
 
 #: ../../source/contents/spectroscopyproperties/fod.md:112
 msgid ""
 "To check all available densities in the `basename.densities` container, one "
 "can use the `9 - List all available densities` option."
 msgstr ""
+"要查看 `basename.densities` 容器中所有可用的密度，可以使用 `9 - List all available densities` "
+"选项。"
 
 #: ../../source/contents/spectroscopyproperties/fod.md:126
 #, python-brace-format
@@ -265,6 +305,9 @@ msgid ""
 "that can be visualized with many external programs like ChimeraX or "
 "Chemcraft (cf. {ref}`Graphical User Interfaces <sec:quickstartguide.gui>`)."
 msgstr ""
+"创建 FOD 图最通用的方法是生成一个 `.cube` 文件，该文件可以用 ChimeraX 或 Chemcraft "
+"等许多外部程序进行可视化（参见图形用户界面一节 {ref}`Graphical User Interfaces "
+"<sec:quickstartguide.gui>`）。"
 
 #: ../../source/contents/spectroscopyproperties/fod.md:128
 msgid "To do so we use the following subsequent user inputs to `orca_plot`:"
@@ -278,6 +321,8 @@ msgid ""
 "grid resolution settings (i.e., 120 × 120 × 120 resolution) are used for "
 "publication purposes."
 msgstr ""
+"请注意，生成的 `.cube` 文件可能非常大，对于较大的分子，用 `orca_plot` "
+"生成它们可能需要相当长的时间。如果为出版目的使用精细网格分辨率设置（即 120 × 120 × 120 分辨率）生成高质量图形，情况尤其如此。"
 
 #: ../../source/contents/spectroscopyproperties/fod.md:145
 #, python-brace-format
@@ -287,6 +332,8 @@ msgid ""
 "ORCA's `basename.gbw` and electron density files by simply using the "
 "`basename.scfp_fod` file instead of the `basename.scfp` file."
 msgstr ""
+"也可以用其他能够读取 ORCA `basename.gbw` 文件和电子密度文件的程序从 $\\rho^{FOD}$ 生成 `*.cube` "
+"文件（与电子密度图类似），只需用 `basename.scfp_fod` 文件代替 `basename.scfp` 文件即可。"
 
 #: ../../source/contents/spectroscopyproperties/fod.md:147
 #, python-brace-format
@@ -298,6 +345,9 @@ msgid ""
 " in line with various studies on the multi-reference character of this "
 "complex."
 msgstr ""
+"下面展示了 Ni(bis-dithiolene) 的一个 FOD "
+"图示例（{numref}`fig:spectroscopyproperties.fod.plot.nibdt`）。它由 ChimeraX 和 "
+"`orca_plot` 生成的 `.cube` 文件制作，清楚地显示金属中心及相邻配体上存在强 FOD。这一观察与关于该配合物多参考特征的多项研究一致。"
 
 #: ../../source/contents/spectroscopyproperties/fod.md:153
 #, python-brace-format
@@ -339,6 +389,8 @@ msgid ""
 "impression about the localization of hot electrons in the molecule. The "
 "printout for the first carbon atom is given below:"
 msgstr ""
+"较高的 $N_{FOD}$ 已经表明存在强 SEC。查看基于 $\\rho^{FOD}(r)$ 的 Mulliken 约化轨道电荷（参见 "
+"{ref}`sec:spectroscopyproperties.pop.mulliken`）可以对分子中热电子的定域情况获得初步印象。第一个碳原子的打印输出如下："
 
 #: ../../source/contents/spectroscopyproperties/fod.md:231
 #, python-brace-format
@@ -359,6 +411,7 @@ msgid ""
 "rather delocalized FOD ($^1A_g$), thus indicating that multi-reference "
 "methods would be needed for reliable computational study of this molecule."
 msgstr ""
+"*p*-苯炔的 $\\rho^{FOD}$ 图清楚地显示了显著且相当离域的 FOD（$^1A_g$），这表明对该分子进行可靠的计算研究需要多参考方法。"
 
 #: ../../source/contents/spectroscopyproperties/fod.md:239
 #, python-brace-format
@@ -375,7 +428,7 @@ msgstr "关键字"
 
 #: ../../source/contents/spectroscopyproperties/fod.md:251
 msgid "Simple input keyword for FOD analysis."
-msgstr ""
+msgstr "FOD 分析的简单输入关键字。"
 
 #: ../../source/contents/spectroscopyproperties/fod.md:255
 #: ../../source/contents/spectroscopyproperties/fod.md:268
@@ -394,12 +447,12 @@ msgstr "`FOD`"
 #: ../../source/contents/spectroscopyproperties/fod.md:258
 msgid ""
 "Perform the FOD analysis at the default TPSS/def2-TZVP (`TightSCF`) level."
-msgstr ""
+msgstr "在默认的 TPSS/def2-TZVP（`TightSCF`）水平下进行 FOD 分析。"
 
 #: ../../source/contents/spectroscopyproperties/fod.md:264
 #, python-format
 msgid "`%scf` block input keywords for FOD analysis."
-msgstr ""
+msgstr "FOD 分析的 `%scf` 块输入关键字。"
 
 #: ../../source/contents/spectroscopyproperties/fod.md:269
 msgid "Options"
@@ -419,3 +472,4 @@ msgid ""
 "the amount of non-local Fock exchange, and the FOD analysis is printed "
 "whenever `SmearTemp` is greater than 0 K."
 msgstr ""
+"设置电子温度（单位为开尔文）。合适的值取决于非局域 Fock 交换的量，只要 `SmearTemp` 大于 0 K，就会打印 FOD 分析。"

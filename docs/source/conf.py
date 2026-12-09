@@ -113,11 +113,83 @@ nitpicky = False
 # }
 
 
+def _install_bibtex_perf_patch() -> None:
+    """Replace O(B*E*C) and O(C*D) scans in BibtexDomain with O(C+E) indexed lookups."""
+    from collections import defaultdict
+    from sphinxcontrib.bibtex.domain import BibtexDomain, _FilterVisitor, logger
+
+    if getattr(BibtexDomain, "_orca_perf_patched", False):
+        return
+
+    def get_all_cited_keys(self, docnames):
+        doc_order: dict[str, int] = {}
+        for idx, name in enumerate(docnames):
+            doc_order.setdefault(name, idx)
+        fallback = len(docnames)
+        for citation_ref in sorted(
+            self.citation_refs,
+            key=lambda c: doc_order.get(c.docname, fallback),
+        ):
+            for target in citation_ref.targets:
+                yield target.key
+
+    def get_filtered_entries(self, bibliography_key):
+        bibliography = self.bibliographies[bibliography_key]
+        cited_docs_by_key: dict[str, set[str]] = defaultdict(set)
+        for citation_ref in self.citation_refs:
+            docname = citation_ref.docname
+            for target in citation_ref.targets:
+                cited_docs_by_key[target.key].add(docname)
+
+        empty_set: set[str] = set()
+        keyprefix = bibliography.keyprefix
+        for entry in self.get_entries(bibliography.bibfiles):
+            key = keyprefix + entry.key
+            cited_docnames = cited_docs_by_key.get(key, empty_set)
+            visitor = _FilterVisitor(
+                entry=entry,
+                docname=bibliography_key.docname,
+                cited_docnames=cited_docnames,
+            )
+            try:
+                success = visitor.visit(bibliography.filter_)
+            except ValueError as err:
+                logger.warning(
+                    "syntax error in :filter: expression; %s" % err,
+                    location=(bibliography_key.docname, bibliography.line),
+                    type="bibtex",
+                    subtype="filter_syntax_error",
+                )
+                # recover by falling back to the default
+                success = bool(cited_docnames)
+            if success or entry.key in bibliography.keys:
+                yield key, entry
+
+    BibtexDomain.get_all_cited_keys = get_all_cited_keys
+    BibtexDomain.get_filtered_entries = get_filtered_entries
+    BibtexDomain._orca_perf_patched = True
+
+
+def _rebind_foreign_documents(app, doctree) -> None:
+    """Rebind nodes from sub-documents (Locale/MyST) to the main doctree.
+
+    Sphinx's Locale transform and nested parsers can leave child nodes with
+    ``node._document`` pointing to temporary sub-documents whose ``settings.env``
+    still references BuildEnvironment.  Clearing those stale pointers prevents
+    every ``.doctree`` pickle from embedding a ~9 MB copy of BuildEnvironment.
+    """
+    for node in doctree.findall():
+        if getattr(node, "_document", None) not in (None, doctree):
+            node._document = doctree
+
+
 def _reference_language_tag(app):
     app.tags.add("orca_zh" if str(app.config.language).startswith("zh") else "orca_en")
 
 
 def setup(app):
+    _install_bibtex_perf_patch()
+    app.connect("doctree-read", _rebind_foreign_documents, priority=999)
     app.connect("builder-inited", _reference_language_tag)
     app.add_lexer("orca", TextLexer)
     app.add_lexer("orcainput", TextLexer)

@@ -362,7 +362,7 @@ msgid ""
 "In order to predict intensities in Raman spectroscopy, derivatives of the "
 "polarizability tensor with respect to normal modes need to be computed. "
 "These can be identified with third derivatives of the energy as follows"
-msgstr ""
+msgstr "为了预测拉曼光谱中的强度，需要计算极化率张量对简正振动模式的导数。这些导数可以识别为能量的三阶导数，具体如下"
 
 #: ../../source/contents/spectroscopyproperties/vibrations.md:330
 msgid ""
@@ -381,6 +381,8 @@ msgid ""
 "analytically for SCF methods (Hartree-Fock, density functional theory) "
 "{cite}`pikulova2026AnalyticalRaman`."
 msgstr ""
+"从 ORCA 6.1 开始，可以针对自洽场（SCF）方法（哈特里-福克、密度泛函理论）解析计算极化率梯度 "
+"{cite}`pikulova2026AnalyticalRaman`。"
 
 #: ../../source/contents/spectroscopyproperties/vibrations.md:336
 msgid "Basic Usage"
@@ -388,7 +390,7 @@ msgstr "基本用法"
 
 #: ../../source/contents/spectroscopyproperties/vibrations.md:338
 msgid "Consider the following simple example:"
-msgstr ""
+msgstr "请看以下简单示例："
 
 #: ../../source/contents/spectroscopyproperties/vibrations.md:354
 msgid ""
@@ -397,6 +399,7 @@ msgid ""
 "polarizability derivative calculation and the output will contain a section "
 "with the Raman spectrum:"
 msgstr ""
+"使用此输入，ORCA 将首先执行几何优化，随后进行振动频率计算。简单的输入 `!Raman` 会触发极化率导数计算，输出文件将包含一个拉曼光谱部分："
 
 #: ../../source/contents/spectroscopyproperties/vibrations.md:373
 msgid ""
@@ -407,6 +410,11 @@ msgid ""
 "more precisely the polarizability volume) with respect to the given normal "
 "mode is printed (with a unit of ${\\text{Å}}^2/\\mathrm{AMU}^{-1/2}$)."
 msgstr ""
+"第三列和第四列提供了每种模式的拉曼散射活性（单位为 "
+"${\\text{Å}}^4/\\mathrm{AMU}$）{cite}`Neugebauer2002, "
+"pikulova2026AnalyticalRaman` "
+"和去极化比。在其余列中，打印了极化率（更准确地说是极化率体积）的每个分量相对于给定简正振动模式的梯度（单位为 "
+"${\\text{Å}}^2/\\mathrm{AMU}^{-1/2}$）。"
 
 #: ../../source/contents/spectroscopyproperties/vibrations.md:379
 msgid ""
@@ -417,13 +425,15 @@ msgid ""
 "to generate a `.dat` file which can be used to plot the computed spectrum, "
 "for example:"
 msgstr ""
+"ORCA 运行还会生成一个包含极化率导数和拉曼活性的 `.hess` 文件。同位素取代对拉曼活性的影响可以使用该 `.hess` 文件计算。输出文件或 "
+"`.hess` 文件均可传递给工具程序 `orca_mapspc` 以生成 `.dat` 文件，该文件可用于绘制计算出的光谱，例如："
 
 #: ../../source/contents/spectroscopyproperties/vibrations.md:386
 #, python-brace-format
 msgid ""
 "More information about the available options can be found in Sec. "
 "{ref}`sec:utilities.mapspc`."
-msgstr ""
+msgstr "有关可用选项的更多信息，请参阅 Sec. {ref}`sec:utilities.mapspc`。"
 
 #: ../../source/contents/spectroscopyproperties/vibrations.md:388
 #, python-brace-format
@@ -471,7 +481,7 @@ msgstr ""
 
 #: ../../source/contents/spectroscopyproperties/vibrations.md:414
 msgid "Analytical Gradient Options"
-msgstr ""
+msgstr "解析梯度选项"
 
 #: ../../source/contents/spectroscopyproperties/vibrations.md:416
 #, python-brace-format
@@ -486,10 +496,14 @@ msgid ""
 " of introducing the second-order wavefunction response to the external "
 "electric field."
 msgstr ""
+"ORCA 中的解析极化率梯度实现具有两种不同的算法选项 {cite}`pikulova2026AnalyticalRaman`。在第一种方法中，我们利用"
+" $2n+1$ "
+"规则，通过对每种微扰（在本例中为电场的两个分量以及几何微扰）的一阶波函数响应来计算能量的三阶导数。在第二种方法中，我们使用一种非对称表达式，该表达式通过消除几何响应"
+" $U^R$ 导出，代价是引入了对外部电场的二阶波函数响应。"
 
 #: ../../source/contents/spectroscopyproperties/vibrations.md:424
 msgid "Schematically, we can write"
-msgstr ""
+msgstr "示意性地，我们可以写成"
 
 #: ../../source/contents/spectroscopyproperties/vibrations.md:426
 msgid ""
@@ -525,6 +539,13 @@ msgid ""
 "contrast, obtaining $U^R$ involves the solution of $3N$ sets of response "
 "equations, where $N$ is the number of atoms)."
 msgstr ""
+"如果希望在单次计算中同时获得 Hessian 矩阵和极化率梯度，第一种选项 Eq. "
+"{eq}`eqn:spectroscopyproperties.vib.raman.analyticoptions.polar_grad_2n+1` "
+"是有利的，因为几何响应 $U^R$ 也是 Hessian 矩阵所必需的。然而，如果仅需要极化率梯度，第二种选项 Eq. "
+"{eq}`eqn:spectroscopyproperties.vib.raman.analyticoptions.polar_grad_secondorder`"
+" 的效率要高得多，因为它只需要求解 9 组响应方程，而与分子体系的大小无关 "
+"{cite}`rappoport2007LagrangianApproach, "
+"pikulova2026AnalyticalRaman`。（相比之下，获得 $U^R$ 涉及求解 $3N$ 组响应方程，其中 $N$ 是原子数）。"
 
 #: ../../source/contents/spectroscopyproperties/vibrations.md:440
 msgid ""
@@ -533,6 +554,7 @@ msgid ""
 "which already contains the Hessian and only perform  the polarizability "
 "gradient calculation. An example input is"
 msgstr ""
+"为了利用高效的二阶算法计算拉曼光谱，ORCA 提供了读取已包含 Hessian 矩阵的 `.hess` 文件的选项，并仅执行极化率梯度计算。示例输入为"
 
 #: ../../source/contents/spectroscopyproperties/vibrations.md:455
 msgid ""
@@ -543,6 +565,9 @@ msgid ""
 "based on whether `RamanHess` is provided on input. The geometric response "
 "equations are thus solved only when necessary."
 msgstr ""
+"其中 `formaldehyde.xyz` 是先前优化过的几何结构，`formaldehyde.hess` 是相应的 Hessian 文件。简单的输入 "
+"`!Raman` 会根据是否同时开启了 Hessian 计算（通过 `!Freq`）以及输入中是否提供了 "
+"`RamanHess`，自动确定使用哪种极化率梯度算法。因此，几何响应方程仅在必要时求解。"
 
 #: ../../source/contents/spectroscopyproperties/vibrations.md:460
 #, python-brace-format
@@ -556,6 +581,9 @@ msgid ""
 "Raman activities) benefit from diffuse augmentation, while the Hessian does "
 "not."
 msgstr ""
+"这种灵活性为混合方案提供了机会，即可以在与拉曼活性不同的理论水平下计算振动模式和频率。这尤其有利，因为极化率及其导数对基组的要求与 Hessian "
+"矩阵不同 {cite}`cheeseman2001BasisSetDependence, "
+"pikulova2026AnalyticalRaman`。通常，极化率（以及由此产生的拉曼活性）受益于弥散函数增强，而 Hessian 矩阵则不然。"
 
 #: ../../source/contents/spectroscopyproperties/vibrations.md:466
 msgid ""
@@ -563,7 +591,7 @@ msgid ""
 "without calculating the Raman spectrum. In this case, one should again use "
 "the `%propderi` block (which stands for \"property derivatives\"). For "
 "example"
-msgstr ""
+msgstr "也可以单独请求极化率梯度，而不计算拉曼光谱。在这种情况下，应再次使用 `%propderi` 块（代表“性质导数”）。例如"
 
 #: ../../source/contents/spectroscopyproperties/vibrations.md:478
 msgid ""
@@ -573,30 +601,32 @@ msgid ""
 "rows correspond to the $x, y, z$-coordinate of the first atom, $x, y, "
 "z$-coordinate of the second atom..."
 msgstr ""
+"极化率梯度随后会打印在输出文件中，并以笛卡尔坐标形式保存在 `.hess` 文件中。列 `0-5` 对应于 $xx, yy, zz, xy, xz, "
+"yz$ 极化率分量的导数，而行对应于第一个原子的 $x, y, z$ 坐标，第二个原子的 $x, y, z$ 坐标……"
 
 #: ../../source/contents/spectroscopyproperties/vibrations.md:498
 msgid "Additional Details"
-msgstr ""
+msgstr "更多细节"
 
 #: ../../source/contents/spectroscopyproperties/vibrations.md:500
 msgid "The analytical polarizability gradient is compatible with:"
-msgstr ""
+msgstr "解析极化率梯度兼容于："
 
 #: ../../source/contents/spectroscopyproperties/vibrations.md:501
 msgid "exact integrals, RI-J and COSX"
-msgstr ""
+msgstr "精确积分、RI-J 和 COSX"
 
 #: ../../source/contents/spectroscopyproperties/vibrations.md:502
 msgid "solvation with CPCM"
-msgstr ""
+msgstr "CPCM 溶剂化"
 
 #: ../../source/contents/spectroscopyproperties/vibrations.md:503
 msgid "effective core potentials as well as X2C"
-msgstr ""
+msgstr "有效核势以及 X2C"
 
 #: ../../source/contents/spectroscopyproperties/vibrations.md:504
 msgid "external point charges"
-msgstr ""
+msgstr "外部点电荷"
 
 #: ../../source/contents/spectroscopyproperties/vibrations.md:506
 msgid ""
@@ -606,6 +636,8 @@ msgid ""
 "sensitive not only to SCF convergence, but also to CP-SCF convergence, "
 "governed by the keyword `Z_Tol` in the `%method` block."
 msgstr ""
+"由于我们处理的是能量的三阶导数，建议使用保守的收敛设置。至少推荐使用 `!TightSCF`。如果需要更严格的收敛，我们注意到极化率梯度不仅对 SCF "
+"收敛敏感，还对 CP-SCF 收敛敏感，后者由 `%method` 块中的关键字 `Z_Tol` 控制。"
 
 #: ../../source/contents/spectroscopyproperties/vibrations.md:512
 #, python-brace-format
@@ -614,6 +646,8 @@ msgid ""
 "corresponds to at least `DefGrid2`. The larger `DefGrid3` is a safer option "
 "for both XC integration as well as COSX {cite}`pikulova2026AnalyticalRaman`."
 msgstr ""
+"同样，必须使用质量足够的积分格点，这至少对应于 `DefGrid2`。对于 XC 积分和 COSX 而言，更大的 `DefGrid3` 是更安全的选择 "
+"{cite}`pikulova2026AnalyticalRaman`。"
 
 #: ../../source/contents/spectroscopyproperties/vibrations.md:516
 msgid ""
@@ -631,6 +665,11 @@ msgid ""
 "linear dependencies even for larger systems, and that it leads to a useful "
 "decrease in the errors in calculated Raman activities."
 msgstr ""
+"如果在使用 RI-J 的同时使用了带有弥散增强的轨道基组，我们观察到当使用默认辅助基组时，拉曼活性的误差可能会变大。在这种情况下，建议使用通过 "
+"`!AutoAux` "
+"生成的辅助基组。如果不需要这样做（例如因为它会导致辅助基组中的线性相关性），可以使用我们开发的一种自动辅助基组增强程序。其思想是对用户提供的辅助基组应用最小的弥散增强。可以通过简单输入"
+" `!CheckAuxDiffuse(L)` 来请求，其中 `L` 是所添加函数的最大角动量。默认值为 "
+"`L=2`。我们观察到，即使对于较大的体系，该程序也能产生没有线性相关性的辅助基组，并能有效减小计算出的拉曼活性的误差。"
 
 #: ../../source/contents/spectroscopyproperties/vibrations.md:528
 #, python-brace-format
@@ -642,6 +681,9 @@ msgid ""
 " implementation of the desired functional is requested instead (see Sec. "
 "{ref}`sec:modelchemistries.dft.libxc` for more details)."
 msgstr ""
+"对于 DFT，解析梯度实现依赖于所请求泛函的最高三阶泛函导数的可用性。有时，原生 ORCA "
+"泛函可能无法提供高阶导数。在这种情况下，如果请求使用所需泛函的 Libxc 实现，解析计算可能仍然可行（更多详细信息请参见 Sec. "
+"{ref}`sec:modelchemistries.dft.libxc`）。"
 
 #: ../../source/contents/spectroscopyproperties/vibrations.md:534
 #, python-format
@@ -653,6 +695,8 @@ msgid ""
 "derivatives require stricter accuracy settings to achieve the same accuracy "
 "as the analytical derivative."
 msgstr ""
+"目前，解析梯度仅限于 SCF 方法（HF、DFT）和静态极化率。在其他情况下，拉曼光谱可以数值计算。此选项与之前一样，通过 `!NumFreq` 和 "
+"`%elprop Polar 1 end` 的组合触发。请注意，数值导数需要更严格的精度设置才能达到与解析导数相同的精度。"
 
 #: ../../source/contents/spectroscopyproperties/vibrations.md:541
 msgid "Keywords"
@@ -662,15 +706,15 @@ msgstr "关键字"
 msgid ""
 "Keywords relevant to the calculation of polarizability gradients and Raman "
 "spectra are listed in the following table."
-msgstr ""
+msgstr "下表列出了与极化率梯度和拉曼光谱计算相关的关键字。"
 
 #: ../../source/contents/spectroscopyproperties/vibrations.md:546
 msgid "Simple input keywords for Raman calculations."
-msgstr ""
+msgstr "拉曼计算的简单输入关键字。"
 
 #: ../../source/contents/spectroscopyproperties/vibrations.md:555
 msgid "`%propderi` block input keywords for Raman calculations."
-msgstr ""
+msgstr "拉曼计算的 `%propderi` 块输入关键字。"
 
 #: ../../source/contents/spectroscopyproperties/vibrations.md:565
 msgid "Resonance Raman Spectra"

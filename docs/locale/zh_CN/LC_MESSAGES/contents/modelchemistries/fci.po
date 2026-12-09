@@ -57,6 +57,11 @@ msgid ""
 "from a converged Hartree-Fock calculation, to reduce the number of FCI "
 "iterations."
 msgstr ""
+"下面我们使用 CASSCF 模块计算氢化锂分子的 FCI 能量；典型的输入需要声明一个活性空间。活性空间定义了活性电子和轨道的数目，它们以 FCI "
+"拟设处理。在所有电子和轨道都以 FCI 拟设处理的特殊情况下，我们可以在 `%casscf` 输入块中使用关键字 "
+"`DoFCI`，让程序相应地设置活性空间。本例中我们关注单重态基态。请注意，任意自旋多重度的激发态都可以用关键字 `Mult` 和 `NRoots` "
+"计算。FCI 方法对轨道旋转不变，因此 CASSCF 模块会跳过轨道优化。尽管如此，采用一组有意义的轨道（例如来自收敛的 Hartree-Fock "
+"计算）以减少 FCI 迭代次数仍然很重要。"
 
 #: ../../source/contents/modelchemistries/fci.md:23
 msgid ""
@@ -69,13 +74,13 @@ msgid ""
 "In the given example, there are 4 electrons in 20 orbitals, which is a "
 "CAS(4,20). Reading the converged RHF orbitals, we can start the FCI "
 "calculation."
-msgstr ""
+msgstr "在该示例中，20 个轨道中有 4 个电子，即一个 CAS(4,20)。读取收敛的 RHF 轨道后，我们就可以开始 FCI 计算。"
 
 #: ../../source/contents/modelchemistries/fci.md:50
 msgid ""
 "The output reports on the detailed CI settings, the number of configuration "
 "state functions (CSFs), and the CI convergence thresholds."
-msgstr ""
+msgstr "输出中报告了详细的 CI 设置、组态态函数（CSF）的数目以及 CI 收敛阈值。"
 
 #: ../../source/contents/modelchemistries/fci.md:73
 msgid ""
@@ -105,6 +110,10 @@ msgid ""
 "fun, we repeat the calculation with the ICE-CI ansatz, which offers a more "
 "traditional approach to get an approximate full-CI result."
 msgstr ""
+"FCI 问题的精确解标度非常陡峭，因而只限于较小的问题（活性空间至多为 16 个电子、16 个轨道）。更大的体系可以采用近似解，例如 "
+"{ref}`sec:modelchemistries.dmrg` 节所述的密度矩阵重正化群（DMRG）方法，或 "
+"{ref}`sec:modelchemistries.iceci` 节所述的迭代组态展开（ICE）。出于兴趣，我们用 ICE-CI "
+"拟设再次进行该计算，它提供了一种更传统的途径来获得近似的完全 CI 结果。"
 
 #: ../../source/contents/modelchemistries/fci.md:140
 #, python-brace-format
@@ -116,6 +125,9 @@ msgid ""
 " are discussed in detail by Chilkuri *et al.* "
 "{cite}`chilkuri_ice1,chilkuri_ice2`."
 msgstr ""
+"控制精度的最重要参数是 `TGen`。它会与更精细的设置一起打印在输出中。顺带指出，波函数展开及其截断可以在 "
+"CSF、组态或行列式的基下进行。Chilkuri *et al.* {cite}`chilkuri_ice1,chilkuri_ice2` "
+"详细讨论了这些不同的策略。"
 
 #: ../../source/contents/modelchemistries/fci.md:230
 #, python-brace-format
@@ -125,6 +137,9 @@ msgid ""
 " from the exact solution is just $3.8 \\times 10^{-6}~E_\\text{h}$ in this "
 "example."
 msgstr ""
+"使用 Hartree-Fock 轨道和默认设置时，ICE 在 3 次宏迭代后收敛到能量 "
+"$-8.048134047513~E_\\text{h}$。本例中与精确解的偏差仅为 $3.8 \\times "
+"10^{-6}~E_\\text{h}$。"
 
 #: ../../source/contents/modelchemistries/fci.md:233
 msgid "Keywords"
@@ -133,7 +148,7 @@ msgstr "关键字"
 #: ../../source/contents/modelchemistries/fci.md:238
 #, python-format
 msgid "`%casscf` block input keywords relevant for FCI calculations."
-msgstr ""
+msgstr "`%casscf` 块中与 FCI 计算相关的输入关键字。"
 
 #: ../../source/contents/modelchemistries/fci.md:242
 #: ../../source/contents/modelchemistries/fci.md:267
@@ -163,7 +178,7 @@ msgstr "`true`"
 msgid ""
 "Automatically choose the full active space and solve the FCI problem in the "
 "`%casscf` module"
-msgstr ""
+msgstr "自动选择完全活性空间并在 `%casscf` 模块中求解 FCI 问题"
 
 #: ../../source/contents/modelchemistries/fci.md:250
 msgid "`Mult`"
@@ -178,7 +193,7 @@ msgstr "`<int>`"
 
 #: ../../source/contents/modelchemistries/fci.md:252
 msgid "Define the spin multiplicity of the target state"
-msgstr ""
+msgstr "定义目标态的自旋多重度"
 
 #: ../../source/contents/modelchemistries/fci.md:254
 msgid "`NRoots`"
@@ -186,12 +201,12 @@ msgstr "`NRoots`"
 
 #: ../../source/contents/modelchemistries/fci.md:256
 msgid "Define the number of roots to compute"
-msgstr ""
+msgstr "定义要计算的根数"
 
 #: ../../source/contents/modelchemistries/fci.md:263
 #, python-format
 msgid "`%ice` block input keywords relevant for approximate FCI calculations."
-msgstr ""
+msgstr "`%ice` 块中与近似 FCI 计算相关的输入关键字。"
 
 #: ../../source/contents/modelchemistries/fci.md:271
 msgid "`NEl`"
@@ -199,7 +214,7 @@ msgstr "`NEl`"
 
 #: ../../source/contents/modelchemistries/fci.md:273
 msgid "Define the number of active electrons"
-msgstr ""
+msgstr "定义活性电子的数目"
 
 #: ../../source/contents/modelchemistries/fci.md:275
 msgid "`NOrb`"
@@ -207,7 +222,7 @@ msgstr "`NOrb`"
 
 #: ../../source/contents/modelchemistries/fci.md:277
 msgid "Define the number of active orbitals"
-msgstr ""
+msgstr "定义活性轨道的数目"
 
 #: ../../source/contents/modelchemistries/fci.md:279
 msgid "`TGen`"
@@ -219,4 +234,4 @@ msgstr "`<real>`"
 
 #: ../../source/contents/modelchemistries/fci.md:281
 msgid "Generator selection threshold controlling the ICE accuracy"
-msgstr ""
+msgstr "控制 ICE 精度的生成器选择阈值"

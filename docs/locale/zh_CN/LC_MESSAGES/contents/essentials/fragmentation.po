@@ -39,10 +39,21 @@ msgid ""
 "<sec:spectroscopyproperties.led>` and {ref}`multi-level calculations "
 "<sec:modelchemistries.mdci.multilevel>`."
 msgstr ""
+"计算中的原子可以被分组为特定的*片段*，这些片段具有多种用途。片段定义可用于 {ref}`assign Basis Sets and ECPs "
+"<sec:essentials.basisset.fragments>`（指定基组和 ECP）、在 {ref}`population analysis "
+"section <sec:spectroscopyproperties.pop.lsa>`（布居分析部分）中组织输出、{ref}`define "
+"ghost atoms <sec:essentials.counterpoise.bbcp>`（定义幽灵原子），以及启用诸如 "
+"{ref}`fragment-constrained optimization "
+"<sec:structurereactivity.geomopt.constrainedfragment>`（片段约束优化）和 {ref}`Rigid "
+"Body Optimization "
+"<sec:structurereactivity.optimization.rigidbody>`（刚体优化）等功能。它们还用于 {ref}`local"
+" energy decomposition <sec:spectroscopyproperties.led>`（局部能量分解）和 "
+"{ref}`multi-level calculations "
+"<sec:modelchemistries.mdci.multilevel>`（多层计算）中。"
 
 #: ../../source/contents/essentials/fragmentation.md:9
 msgid "Fragments Defined on Input File"
-msgstr ""
+msgstr "在输入文件中定义的片段"
 
 #: ../../source/contents/essentials/fragmentation.md:11
 msgid ""
@@ -86,6 +97,9 @@ msgid ""
 "condition is not met, ORCA will automatically reorder all fragment numbers "
 "in  ascending order, starting from 1."
 msgstr ""
+"如果有任何原子未被指定（或被显式指定到片段 0），它将按照 {ref}`Automatic Fragmentation "
+"<sec:essentials.fragmentation.automatic>`（自动片段化）一节所述的片段化流程被自动指定到某个片段。在这种情况下——即只有一部分原子被手动指定到片段时——不需要使用连续的片段编号。但是，输入中指定的最大片段编号必须小于手动和自动流程共同生成的片段总数。如果不满足该条件，ORCA"
+" 将自动把所有片段编号按从 1 开始的升序重新排列。"
 
 #: ../../source/contents/essentials/fragmentation.md:93
 #, python-brace-format, python-format
@@ -163,6 +177,8 @@ msgid ""
 "<sec:essentials.fragmentation.inputdef>` take precedence over automatic "
 "assignments."
 msgstr ""
+"在 {ref}`input file "
+"<sec:essentials.fragmentation.inputdef>`（输入文件）中定义的任何片段都优先于自动指定。"
 
 #: ../../source/contents/essentials/fragmentation.md:217
 #, python-brace-format
@@ -171,6 +187,9 @@ msgid ""
 " in {numref}`tab:essentials.fragmentation.automatic.intlib.procedures` and  "
 "{numref}`tab:essentials.fragmentation.automatic.delprocedures`."
 msgstr ""
+"ORCA 在 `FragProc` 中最多支持 10 个流程，完整列表见 "
+"{numref}`tab:essentials.fragmentation.automatic.intlib.procedures` 和 "
+"{numref}`tab:essentials.fragmentation.automatic.delprocedures`。"
 
 #: ../../source/contents/essentials/fragmentation.md:219
 #, python-brace-format, python-format
@@ -181,6 +200,9 @@ msgid ""
 " fragments. However, automatic fragmentation can be activated by including a"
 " `%frag` block in the input file."
 msgstr ""
+"当存在未被指定到片段的原子时，{ref}`Constrained Fragments "
+"<sec:structurereactivity.geomopt.constrainedfragment>`（约束片段）不会自动启用自动片段化。不过，可以通过在输入文件中包含"
+" `%frag` 块来激活自动片段化。"
 
 #: ../../source/contents/essentials/fragmentation.md:222
 msgid ""
@@ -285,6 +307,8 @@ msgid ""
 "are listed in "
 "{numref}`tab:essentials.fragmentation.automatic.intlib.procedures`."
 msgstr ""
+"利用内部库的可用片段化流程列于 "
+"{numref}`tab:essentials.fragmentation.automatic.intlib.procedures` 中。"
 
 #: ../../source/contents/essentials/fragmentation.md:523
 msgid "Simple input keywords for Fragment detection."
@@ -450,6 +474,10 @@ msgid ""
 "the `%frag` block to increase verbosity, the output will indicate the "
 "assignment of fragments by the `Water` and `Functional_groups` procedures."
 msgstr ""
+"与其他片段化流程类似，在 `FragProc` 中列出多个库时，这些流程会被依次应用。使用 {ref}`Automatic Fragmentation "
+"<sec:essentials.fragmentation.automatic>`（自动片段化）中列出的第一个示例（{ref}`input "
+"<sec:essentials.fragmentation.intlibex>` 输入），并在 `%frag` 块中加入 `PrintLevel 3` "
+"以提高输出的详细程度，输出将表明片段由 `Water` 和 `Functional_groups` 流程指定。"
 
 #: ../../source/contents/essentials/fragmentation.md:621
 msgid "Automatic Fragmentation: External Libraries"
@@ -465,6 +493,9 @@ msgid ""
 "VF2 subgraph isomorphism algorithm—just as is done with the internal "
 "libraries."
 msgstr ""
+"自动片段化工具还允许用户通过 `%frag` 块中的 `XYZFragLib` 变量提供 `.xyz` "
+"文件，其中包含应被识别为片段的几何结构。`FragProc Extlib` 流程会自动把每个提供的几何结构转换为分子图，然后应用 VF2 "
+"子图同构算法——与内部库的做法相同。"
 
 #: ../../source/contents/essentials/fragmentation.md:625
 msgid ""
@@ -495,6 +526,8 @@ msgid ""
 "single, connected molecule—unconnected structures within a single definition"
 " are not allowed."
 msgstr ""
+"`XYZFragLib` 最多允许包含 10 "
+"个文件。每个文件可以包含多个片段定义；但每个定义必须由单个、连通的分子组成——不允许在单个定义中出现不连通的结构。"
 
 #: ../../source/contents/essentials/fragmentation.md:706
 msgid ""
@@ -515,6 +548,10 @@ msgid ""
 "{ref}`Extend <sec:essentials.fragmentation.automatic.extend>` below) do not "
 "affect the fragment's CHARGE or MULT values in the identifiers."
 msgstr ""
+"后续通过其他方法对片段进行的修改（参见下文的 {ref}`Fusebyatoms "
+"<sec:essentials.fragmentation.automatic.fuse>` 和 {ref}`Extend "
+"<sec:essentials.fragmentation.automatic.extend>`）不会影响标识符中的片段 CHARGE 或 MULT "
+"值。"
 
 #: ../../source/contents/essentials/fragmentation.md:713
 msgid ""
@@ -536,6 +573,12 @@ msgid ""
 "first. This prevents CH<sub>3</sub>O from being recognized later, even if it"
 " is present in the system."
 msgstr ""
+"`FragProc Extlib` 的片段指定遵循 `XYZFragLib` "
+"中所列文件的顺序以及每个文件内片段定义的顺序。由于原子一旦被指定到片段就会被排除在后续匹配之外，因此库中片段定义的顺序至关重要。例如，在前面的示例（{ref}`case"
+" <sec:essentials.fragmentation.intextlib>`）中，如果 CH<sub>3</sub> 在 `Mylib.xyz`"
+" 中定义在 CH<sub>3</sub>O 之前，则 {ref}`input file "
+"<sec:essentials.fragmentation.intextlib>`（输入文件）中的两个 CH<sub>3</sub> "
+"基团都会先被匹配。这会阻碍 CH<sub>3</sub>O 在后续被识别，即使它存在于体系中。"
 
 #: ../../source/contents/essentials/fragmentation.md:720
 #, python-brace-format
@@ -547,6 +590,9 @@ msgid ""
 "C(1) appears first in the geometry, it is selected for the CH<sub>3</sub>O "
 "fragment."
 msgstr ""
+"原子到片段的指定遵循原子在几何结构中出现的顺序。在前面的示例（{ref}`previous example "
+"<sec:essentials.fragmentation.intextlib>`）中，CH<sub>3</sub>O 片段既可以通过 C(1)-O "
+"键指定，也可以通过 C(2)-O 键指定。但由于 C(1) 在几何结构中先出现，因此选择 C(1) 用于 CH<sub>3</sub>O 片段。"
 
 #: ../../source/contents/essentials/fragmentation.md:724
 msgid "Automatic Fragmentation: Extend"
@@ -641,7 +687,7 @@ msgstr ""
 
 #: ../../source/contents/essentials/fragmentation.md:871
 msgid "Automatic Fragmentation: Delete and Advanced Fragmentation Workflows"
-msgstr ""
+msgstr "自动片段化：Delete 与高级片段化工作流"
 
 #: ../../source/contents/essentials/fragmentation.md:873
 msgid ""
@@ -663,6 +709,9 @@ msgid ""
 "group, and the phenyl ring, while fragmenting the benzene into six "
 "individual CH fragments."
 msgstr ""
+"考虑下方的体系（{ref}`below "
+"<sec:essentials.fragmentation.intdelaa>`），它由一个苯丙氨酸分子和一个苯分子组成。目标是把苯丙氨酸片段化为其骨架、一个"
+" CH<sub>2</sub> 基团和苯环，同时把苯片段化为六个单独的 CH 片段。"
 
 #: ../../source/contents/essentials/fragmentation.md:877
 msgid ""
@@ -728,20 +777,22 @@ msgid ""
 "the corresponding delete procedure associated with each fragmentation "
 "method."
 msgstr ""
+"表 {numref}`tab:essentials.fragmentation.automatic.delprocedures` "
+"列出了与每种片段化方法相关联的删除流程。"
 
 #: ../../source/contents/essentials/fragmentation.md:1081
 msgid ""
 "Simple input keywords for fragment detection and their corresponding "
 "deletion procedure."
-msgstr ""
+msgstr "用于片段检测的简单输入关键字及其对应的删除流程。"
 
 #: ../../source/contents/essentials/fragmentation.md:1085
 msgid "Fragment Detection Keyword"
-msgstr ""
+msgstr "片段检测关键字"
 
 #: ../../source/contents/essentials/fragmentation.md:1086
 msgid "Fragment Deletion Keyword"
-msgstr ""
+msgstr "片段删除关键字"
 
 #: ../../source/contents/essentials/fragmentation.md:1087
 msgid "`Extlib`"
@@ -869,11 +920,13 @@ msgid ""
 "Table {numref}`tab:essentials.fragmentation.keywords.block` contains a list "
 "of the options available in the `%frag` input block."
 msgstr ""
+"表 {numref}`tab:essentials.fragmentation.keywords.block` 列出了 `%frag` "
+"输入块中的可用选项。"
 
 #: ../../source/contents/essentials/fragmentation.md:1140
 #, python-format
 msgid "List of options in the `%frag` input block."
-msgstr ""
+msgstr "`%frag` 输入块中的选项列表。"
 
 #: ../../source/contents/essentials/fragmentation.md:1145
 msgid "Option"
@@ -959,6 +1012,8 @@ msgid ""
 "See {numref}`tab:essentials.fragmentation.automatic.intlib.procedures` and "
 "{numref}`tab:essentials.fragmentation.automatic.delprocedures`"
 msgstr ""
+"参见 {numref}`tab:essentials.fragmentation.automatic.intlib.procedures` 和 "
+"{numref}`tab:essentials.fragmentation.automatic.delprocedures`"
 
 #: ../../source/contents/essentials/fragmentation.md:1167
 msgid "`ExtLib, Connectivity`"
@@ -974,7 +1029,7 @@ msgstr "`Usetopology`"
 
 #: ../../source/contents/essentials/fragmentation.md:1172
 msgid "Generate main geometry graph based on `.prms` file."
-msgstr ""
+msgstr "基于 `.prms` 文件生成主几何结构图。"
 
 #: ../../source/contents/essentials/fragmentation.md:1173
 msgid "`TopolFile`"
@@ -986,7 +1041,7 @@ msgstr "`\"\"`"
 
 #: ../../source/contents/essentials/fragmentation.md:1176
 msgid "Topology file name to be used when `UseTopology true`."
-msgstr ""
+msgstr "`UseTopology true` 时要使用的拓扑文件名。"
 
 #: ../../source/contents/essentials/fragmentation.md:1177
 msgid "`PrintInputFrags`"
@@ -999,7 +1054,7 @@ msgstr "`true`"
 #: ../../source/contents/essentials/fragmentation.md:1180
 #, python-format
 msgid "Writes a `%frag` block equivalent to current calculation fragments."
-msgstr ""
+msgstr "写出一个与当前计算的片段等效的 `%frag` 块。"
 
 #: ../../source/contents/essentials/fragmentation.md:1181
 msgid "`Definition`"
@@ -1008,7 +1063,7 @@ msgstr "`Definition`"
 #: ../../source/contents/essentials/fragmentation.md:1182
 #: ../../source/contents/essentials/fragmentation.md:1186
 msgid "ORCA block"
-msgstr ""
+msgstr "ORCA 块"
 
 #: ../../source/contents/essentials/fragmentation.md:1184
 #, python-brace-format
@@ -1016,6 +1071,8 @@ msgid ""
 "See {ref}`Fragments Defined on Input File "
 "<sec:essentials.fragmentation.inputdef>`."
 msgstr ""
+"参见 {ref}`Fragments Defined on Input File "
+"<sec:essentials.fragmentation.inputdef>`（输入文件中定义的片段）。"
 
 #: ../../source/contents/essentials/fragmentation.md:1185
 msgid "`GhostFrags`"
@@ -1026,3 +1083,4 @@ msgstr "`GhostFrags`"
 msgid ""
 "See {ref}`Counterpoise Corrections <sec:essentials.counterpoise.bbcp>`."
 msgstr ""
+"参见 {ref}`Counterpoise Corrections <sec:essentials.counterpoise.bbcp>`（平衡校正）。"

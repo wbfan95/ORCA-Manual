@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/contents/modelchemistries/3cmethods.md:4
 msgid "Composite Methods (3c Methods)"
-msgstr ""
+msgstr "组合方法（3c 方法）"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:6
 msgid ""
@@ -34,6 +34,10 @@ msgid ""
 "most prominent composite methods are the so-called \"3c\" methods by Grimme "
 "and co-workers."
 msgstr ""
+"组合 [HF](sec:essentials.hartreefock) 和 "
+"[DFT](../modelchemistries/DensityFunctionalTheory.md) 方法使用相对较小的特制 "
+"[基组](../essentials/basisset.md) "
+"和特殊校正，以几分之一的计算成本达到接近基组极限的计算所能实现的高精度。最著名的组合方法是 Grimme 等人提出的所谓“3c”方法。"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:11
 msgid "HF-3c"
@@ -51,6 +55,11 @@ msgid ""
 " of atoms as shown in table {numref}`tab:modelchemistries.3cmethods.minix`. "
 "In ORCA, HF-3c is available for all elements up to Pu (Z = 94)."
 msgstr ""
+"HF-3c 是一种快速的基于 [哈特里-福克](sec:essentials.hartreefock) "
+"的方法，用于计算超大分子体系中的结构、振动频率和非共价相互作用能 {cite}`sure_hf3c`。其电子能量的计算起点是采用小的高斯 AO "
+"基组的标准 HF 计算。所使用的所谓 MINIX 基组由针对不同原子组的不同基函数集合组成，如表 "
+"{numref}`tab:modelchemistries.3cmethods.minix` 所示。在 ORCA 中，HF-3c 可用于直至 Pu（Z "
+"= 94）的所有元素。"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:18
 msgid "Composition of the MINIX basis set."
@@ -59,7 +68,7 @@ msgstr "MINIX 基组的组成。"
 #: ../../source/contents/modelchemistries/3cmethods.md:22
 #: ../../source/contents/modelchemistries/3cmethods.md:183
 msgid "Element"
-msgstr ""
+msgstr "元素"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:23
 #: ../../source/contents/modelchemistries/3cmethods.md:184
@@ -68,11 +77,11 @@ msgstr "Basis"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:25
 msgid "H-He, B-Ne"
-msgstr ""
+msgstr "H-He, B-Ne"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:26
 msgid "MINIS"
-msgstr ""
+msgstr "MINIS"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:28
 msgid "Li-Be"
@@ -81,7 +90,7 @@ msgstr "Li-Be"
 #: ../../source/contents/modelchemistries/3cmethods.md:29
 #: ../../source/contents/modelchemistries/3cmethods.md:32
 msgid "MINIS+1(p)"
-msgstr ""
+msgstr "MINIS+1(p)"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:31
 msgid "Na-Mg"
@@ -93,7 +102,7 @@ msgstr "Al-Ar"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:35
 msgid "MINIS+1(d)"
-msgstr ""
+msgstr "MINIS+1(d)"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:37
 msgid "K-Zn"
@@ -101,7 +110,7 @@ msgstr "K-Zn"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:38
 msgid "SV"
-msgstr ""
+msgstr "SV"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:40
 msgid "Ga-Kr"
@@ -118,7 +127,7 @@ msgstr "Rb-Rn"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:44
 msgid "def2-SVP with def-ECPs"
-msgstr ""
+msgstr "def2-SVP 配合 def-ECP"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:46
 #: ../../source/contents/modelchemistries/3cmethods.md:204
@@ -128,7 +137,7 @@ msgstr "Fr-Lr"
 #: ../../source/contents/modelchemistries/3cmethods.md:47
 #: ../../source/contents/modelchemistries/3cmethods.md:205
 msgid "def-SVP with def-ECPs"
-msgstr ""
+msgstr "def-SVP 配合 def-ECP"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:51
 msgid ""
@@ -138,6 +147,8 @@ msgid ""
 "overestimated bond lengths. The corrected total energy is therefore "
 "calculated as"
 msgstr ""
+"在 HF 能量 $E_{\\text{tot} }^{\\text{HF/MINIX} }$ 的基础上加入三个校正项，以包含 London "
+"色散相互作用、处理 BSSE，并校正基组缺陷，即被高估的键长。因此，校正后的总能量计算为"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:53
 msgid ""
@@ -168,6 +179,17 @@ msgid ""
 "correct asymptotic limit and the gCP correction was already applied in this "
 "fitting step."
 msgstr ""
+"第一校正项 $E_{\\text{disp} }^{\\text{D3(BJ) }}$ 是来自 [D3 "
+"色散校正](sec:modelchemistries.dispersioncorrections.dftd.theory)方案、采用 Becke-"
+"Johnson（BJ）阻尼 {cite}`becke2005chem,johnson2005chem,johnson2006chem` 的原子对分辨 "
+"London 色散能 {cite}`grimme2010chem`（参见 "
+"{ref}`sec:modelchemistries.dispersioncorrections.dftd.theory` 节）。第二项 "
+"$E_{\\text{BSSE} }^{\\text{gCP} }$ 表示用于处理 BSSE "
+"的[几何反校正（gCP）](sec:essentials.counterpoise.gcp) {cite}`KrusegCP`（参见 "
+"{ref}`sec:essentials.counterpoise.gcp` 节）。对于 HF-3c 方法，三个常用的 D3 参数 "
+"$s_8$、$a_1$ 和 $a_2$ 使用 S66 测试集配合物的参考相互作用能进行了重新拟合 {cite}`resac2011chem`，由此得到 "
+"$s_8=0.8777$、$a_1=0.4171$ 和 $a_2=2.9149$。参数 $s_6$ 像通常一样设为 1，以保证正确的渐近极限，且 gCP"
+" 校正已在此拟合步骤中被应用。"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:59
 msgid ""
@@ -176,6 +198,8 @@ msgid ""
 "It corrects for systematically overestimated covalent bond lengths for "
 "electronegative elements and is calculated as a sum over all atom pairs:"
 msgstr ""
+"最后一项 $E_{\\text{SRB} }$ "
+"是一个短程校正，用于处理使用小基组或极小基组时出现的基组缺陷。它校正电负性元素被系统性高估的共价键长，其计算是对所有原子对求和："
 
 #: ../../source/contents/modelchemistries/3cmethods.md:61
 msgid ""
@@ -215,6 +239,8 @@ msgid ""
 "time than an actual SCF step. The guess can only be overwritten manually in "
 "the `%method` section."
 msgstr ""
+"`!HF-3c` 是一个组合关键字，等价于 `!HF MINIX D3BJ GCP(HF/MINIX) PATOM`，因此无需指定基组等。之所以选择 "
+"`PATOM` 初始猜测，是因为为默认猜测构建网格可能比一次实际的 SCF 步骤还要耗时。该初始猜测只能在 `%method` 输入块中手动覆盖。"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:75
 #, python-format
@@ -224,6 +250,8 @@ msgid ""
 " to large computational savings. In case one wants to use the `Direct` mode,"
 " this has to be specified in the `%scf` input section:"
 msgstr ""
+"积分处理的默认模式设置为 `Conventional`。将双电子积分存储在磁盘上（或在可能时存储在内存中）可以大幅节省计算量。如果想使用 "
+"`Direct` 模式，则必须在 `%scf` 输入块中指定："
 
 #: ../../source/contents/modelchemistries/3cmethods.md:83
 #, python-brace-format
@@ -235,6 +263,10 @@ msgid ""
 " SINGLE POINT ENERGY` is the total HF-3c energy as given in equation "
 "{eq}`eqn:modelchemistries.3cmethods.hf3c.hf3c`."
 msgstr ""
+"输出中分别给出 D3 和 gCP 所使用的参数及校正本身。由于 SRB 校正也是用 `otool_gcp` 计算的，其结果在输出的 gCP "
+"部分给出。`Total correction to HF/MINIX` 是三项校正（D3、gCP 和 SRB）之和，`FINAL SINGLE "
+"POINT ENERGY` 则是 {eq}`eqn:modelchemistries.3cmethods.hf3c.hf3c` 式所给出的总 HF-3c"
+" 能量。"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:141
 msgid ""
@@ -244,6 +276,8 @@ msgid ""
 "implemented at the moment. For calculations with only lighter elements and "
 "therefore no ECPs, the ECP printouts in the output file can be ignored."
 msgstr ""
+"对于直至 Xe 的元素，默认初始猜测是 Hückel 猜测。对于比 Xe 更重的元素，猜测模式改为 `HCore`，因为相应 ECP 基组没有可用的 "
+"Hückel 参数，而且其他模型目前也未实现。对于只含较轻元素、因而没有 ECP 的计算，输出文件中的 ECP 打印内容可以忽略。"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:146
 msgid "B97-3c"
@@ -264,14 +298,21 @@ msgid ""
 "two times more expensive than [HF-3c](sec:modelchemistries.3cmethods.hf3c))."
 " In ORCA, B97-3c is available for all elements up to Pu (Z = 94)."
 msgstr ""
+"B97-3c {cite}`grimme_b973c` 是另一种组合 DFT "
+"方法，为热化学、结构和非共价相互作用而设计，尤其也面向过渡金属化学和其他强关联体系。它基于 B97 GGA，包含带三体贡献的 [D3(BJ) "
+"色散校正](sec:modelchemistries.dispersioncorrections.dftd.theory)、一个短程键长校正，以及一个经过修改和精简的三重"
+" $\\zeta$ 基组 def2-mTZVP；该方法的计算成本介于 HF-3c 与 "
+"[PBEh-3c](sec:modelchemistries.3cmethods.pbeh3c) 之间（对大体系而言约为 "
+"[HF-3c](sec:modelchemistries.3cmethods.hf3c) 的两倍）。在 ORCA 中，B97-3c 可用于直至 Pu（Z"
+" = 94）的所有元素。"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:150
 msgid "B97-3c can be invoked via the simple input keyword:"
-msgstr ""
+msgstr "B97-3c 可通过简单输入关键字调用："
 
 #: ../../source/contents/modelchemistries/3cmethods.md:159
 msgid "r²SCAN-3c"
-msgstr ""
+msgstr "r²SCAN-3c"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:161
 #, python-brace-format
@@ -292,6 +333,15 @@ msgid ""
 "[B97-3c](sec:modelchemistries.3cmethods.b973c). In ORCA, $r^2$SCAN-3c is "
 "available for all elements up to Lr (Z = 103)."
 msgstr ""
+"$r^2$SCAN-3c 组合方法 {cite}`grimme2020r2scan3c` "
+"是一种稳健的“瑞士军刀”式电子结构方法，可用于热化学、几何结构和非共价相互作用，并且在初步测试中对开壳层和闭壳层过渡金属配合物均表现出一致的性能。它基于"
+" $r^2$SCAN {cite}`furness2020r2scan` meta-GGA，并结合了 [D4 "
+"色散校正](sec:modelchemistries.dispersioncorrections.dftd.theory) "
+"{cite}`ehlert2020r2scand4` 和[几何反校正](sec:essentials.counterpoise.gcp) "
+"{cite}`KrusegCP`。修改后的三重 $\\zeta$ 基组 def2-mTZVPP 对轻主族元素更大、更一致，且计算效率几乎与 "
+"[B97-3c](sec:modelchemistries.3cmethods.b973c) 的 def2-mTZVP "
+"基组相当。$r^2$SCAN-3c 的计算成本略高于 [B97-3c](sec:modelchemistries.3cmethods.b973c)。在 "
+"ORCA 中，$r^2$SCAN-3c 可用于直至 Lr（Z = 103）的所有元素。"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:163
 #: ../../source/contents/modelchemistries/3cmethods.md:243
@@ -316,6 +366,12 @@ msgid ""
 "[D3](sec:modelchemistries.dispersioncorrections.dftd.theory) schemes, "
 "respectively (see above). The basis set is constructed such that:"
 msgstr ""
+"PBEh-3c 是一种高效的电子结构方法，在几何结构优化以及非共价配合物的相互作用能方面表现尤为出色 "
+"{cite}`grimme_pbeh3c`。此处采用 Perdew-Burke-Ernzerhof（PBE）泛函的全局杂化变体，其非局域 Fock "
+"交换比例较大（42%），并搭配价层双 zeta 高斯 AO 基组（def2-mSVP）。基组重叠误差（BSSE）和 London 色散效应分别由 "
+"[gCP](sec:essentials.counterpoise.gcp) 和 "
+"[D3](sec:modelchemistries.dispersioncorrections.dftd.theory) "
+"方案处理（见上文）。该基组的构造方式如下："
 
 #: ../../source/contents/modelchemistries/3cmethods.md:179
 msgid "Composition of the def2-mSVP basis set."
@@ -327,7 +383,7 @@ msgstr "H"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:187
 msgid "def2-SV(P) ($\\alpha$ scaled by 1.2)"
-msgstr ""
+msgstr "def2-SV(P) ($\\alpha$ 标度因子为 1.2)"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:189
 msgid "He"
@@ -339,7 +395,7 @@ msgstr "def2-SVP(-p)"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:192
 msgid "Li-Be,Na-Kr"
-msgstr ""
+msgstr "Li-Be, Na-Kr"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:193
 msgid "def2-SV(P)"
@@ -347,11 +403,11 @@ msgstr "def2-SV(P)"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:195
 msgid "B,Ne"
-msgstr ""
+msgstr "B, Ne"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:196
 msgid "Ahlrichs' DZ + Polarization from def2-SVP"
-msgstr ""
+msgstr "Ahlrichs' DZ + 来自 def2-SVP 的极化"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:198
 msgid "C-F"
@@ -359,11 +415,11 @@ msgstr "C-F"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:199
 msgid "Ahlrichs' DZ + Polarization from 6-31G\\*"
-msgstr ""
+msgstr "Ahlrichs' DZ + 来自 6-31G* 的极化"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:202
 msgid "def2-SVP with def2 ECPs"
-msgstr ""
+msgstr "def2-SVP 配合 def2 ECP"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:209
 #, python-brace-format
@@ -385,6 +441,15 @@ msgid ""
 "Hartree-Fock fails (strongly correlated systems). In ORCA, PBEh-3c is "
 "available for all elements up to Pu (Z = 94)."
 msgstr ""
+"对于分子间和分子内的 BSSE，使用 {eq}`eqn:essentials.counterpoise.gcp.ecp-gcp` 式中的 "
+"[gCP](sec:essentials.counterpoise.gcp) 表达式，但带有一个阻尼函数（类似于 "
+"{eq}`eqn:modelchemistries.dispersioncorrections.dftd.theory.zero` "
+"式中的零阻尼）。与非阻尼版本相比，该阻尼显著改善了方法的热化学性能。London 色散效应由包含三体项的 "
+"[DFT-D3](sec:modelchemistries.dispersioncorrections.dftd.theory)（BJ "
+"阻尼）方案处理。与相关的 HF-3c 方法相比，PBEh-3c 的成本略高，但能得到好得多的几何结构。这些几何结构大致达到 MP2 "
+"品质（对非共价结构甚至更好），而计算成本却低得多。由于非局域 Fock 交换的比例适中，该方法较不容易出现（如 GGA "
+"中的）自相互作用误差，但仍可应用于 Hartree-Fock 失效的情形（强关联体系）。在 ORCA 中，PBEh-3c 可用于直至 Pu（Z = "
+"94）的所有元素。"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:211
 msgid "The PBEh-3c method may be invoked with the simple keyword:"
@@ -397,6 +462,8 @@ msgid ""
 "calculations with only lighter elements and therefore no ECPs, the ECP "
 "printouts in the output file can be ignored."
 msgstr ""
+"与 HF-3c 相同，对于直至 Xe 的所有元素，默认初始猜测是 Hückel 猜测。对于比 Xe 更重的元素，猜测模式改为 "
+"`HCore`。对于只含较轻元素、因而没有 ECP 的计算，输出文件中的 ECP 打印内容可以忽略。"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:222
 msgid "B3LYP-3c"
@@ -414,6 +481,11 @@ msgid ""
 " for all elements up to Pu (Z = 94). B3LYP-3c can be invoked via the simple "
 "input keyword:"
 msgstr ""
+"B3LYP-3c 是由 Grimme 等人提出的方法组合，用于高效计算气相红外光谱 {cite}`grimme2020b3lyp3c`。它将标准 "
+"B3LYP 泛函与 [D3(BJ)-ATM "
+"色散校正](sec:modelchemistries.dispersioncorrections.dftd.theory)、def2-mSVP "
+"基组以及[几何反校正](sec:essentials.counterpoise.gcp)相结合。在 ORCA 中，B3LYP-3c 可用于直至 Pu（Z"
+" = 94）的所有元素。B3LYP-3c 可通过简单输入关键字调用："
 
 #: ../../source/contents/modelchemistries/3cmethods.md:230
 msgid "or it can be constructed manually from its components via:"
@@ -438,6 +510,11 @@ msgid ""
 "$\\omega$B97X-3c is consistently available for all elements up to Rn (Z = 1"
 "--86)."
 msgstr ""
+"$\\omega$B97X-3c 组合方法 {cite}`grimme2022wb97x3c` 基于 $\\omega$B97X-V "
+"泛函，结合了经过定制并按分子优化的极化价层双 $\\zeta$（vDZP）基组和专门适配的 D4 色散校正。vDZP 基组采用大芯 ECP，与传统双 "
+"$\\zeta$ 基组相比，其基组重叠误差和不完全性误差都非常小。在标准基准测试集上的全面测试中，$\\omega$B97X-3c 方法被证明与四重 "
+"$\\zeta$ 基组下表现良好的杂化 DFT 方法不相上下，而计算成本只是其一小部分。$\\omega$B97X-3c 一致地适用于直至 Rn（Z ="
+" 1--86）的所有元素。"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:249
 msgid ""
@@ -467,7 +544,7 @@ msgstr "`HF-3c`"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:269
 msgid "Invokes the [HF-3c](sec:modelchemistries.3cmethods.hf3c) method"
-msgstr ""
+msgstr "调用 [HF-3c](sec:modelchemistries.3cmethods.hf3c) 方法"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:271
 msgid "`B97-3c`"
@@ -475,7 +552,7 @@ msgstr "`B97-3c`"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:272
 msgid "Invokes the [B97-3c](sec:modelchemistries.3cmethods.b973c) method"
-msgstr ""
+msgstr "调用 [B97-3c](sec:modelchemistries.3cmethods.b973c) 方法"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:274
 msgid "`LibXC(B97-3c)`"
@@ -486,6 +563,8 @@ msgid ""
 "Invokes the [B97-3c](sec:modelchemistries.3cmethods.b973c) method using "
 "[LibXC](sec:modelchemistries.dft.libxc)"
 msgstr ""
+"使用 [LibXC](sec:modelchemistries.dft.libxc) 调用 "
+"[B97-3c](sec:modelchemistries.3cmethods.b973c) 方法"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:277
 msgid "`r2SCAN-3c`"
@@ -494,7 +573,7 @@ msgstr "`r2SCAN-3c`"
 #: ../../source/contents/modelchemistries/3cmethods.md:278
 msgid ""
 "Invokes the [$r^2$SCAN-3c](sec:modelchemistries.3cmethods.r2scan3c) method"
-msgstr ""
+msgstr "调用 [$r^2$SCAN-3c](sec:modelchemistries.3cmethods.r2scan3c) 方法"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:280
 msgid "`PBEh-3c`"
@@ -502,7 +581,7 @@ msgstr "`PBEh-3c`"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:281
 msgid "Invokes the [PBEh-3c](sec:modelchemistries.3cmethods.pbeh3c) method"
-msgstr ""
+msgstr "调用 [PBEh-3c](sec:modelchemistries.3cmethods.pbeh3c) 方法"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:283
 msgid "`B3LYP-3c`"
@@ -510,7 +589,7 @@ msgstr "`B3LYP-3c`"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:284
 msgid "Invokes the [B3LYP-3c](sec:modelchemistries.3cmethods.b3lyp3c) method"
-msgstr ""
+msgstr "调用 [B3LYP-3c](sec:modelchemistries.3cmethods.b3lyp3c) 方法"
 
 #: ../../source/contents/modelchemistries/3cmethods.md:286
 msgid "`wB97X-3c`"
@@ -520,4 +599,4 @@ msgstr "`wB97X-3c`"
 msgid ""
 "Invokes the [$\\omega$B97X-3c](sec:modelchemistries.3cmethods.wb97x3c) "
 "method"
-msgstr ""
+msgstr "调用 [$\\omega$B97X-3c](sec:modelchemistries.3cmethods.wb97x3c) 方法"

@@ -256,6 +256,15 @@ msgid ""
 "influence of `TCut` if it is suspected that the accuracy reached in the "
 "integrals is not sufficient."
 msgstr ""
+"其中求和指标 $p,q,r,s$ 遍历每个基函数 $i,j,k,l$ 中的原始高斯函数，$d$ 为收缩系数。存在比这更强大的算法，ORCA "
+"中也使用了它们。不过，如果求和中许多项可以被跳过且总角动量较低，用这种直接的方式计算收缩积分仍然是值得的。在方程 "
+"{eq}`eqn:essentials.integralhandling.contractederi` 中，每个原始积分批次 "
+"$\\left\\langle { i_{p} j_{q} \\left|{ k_{r} l_{s} } \\right.} "
+"\\right\\rangle$ 都含有一个前因子 "
+"$I_{Gaussians}$，它依赖于四个高斯函数的位置及其轨道指数。由于收缩高斯函数的轨道指数通常分布在相当宽的范围内，显然这些原始积分批次中的许多对最终积分值的贡献可以忽略。为了减少开销，引入了参数"
+" `TCut`。若公共前因子 $I_{pqrs}$ 小于 `TCut`，则跳过该原始积分批次。然而，$I_{pqrs}$ "
+"*并不是*原始积分真值的严格上界。因此，与 `Thresh` 相比，`TCut` 的取值必须更加保守。实践中，选择 `TCut=0.01*Thresh`"
+" 似乎就能提供足够的精度，但如果怀疑积分所达到的精度不够，建议用户自行考察 `TCut` 的影响。"
 
 #: ../../source/contents/essentials/integralhandling.md:63
 msgid ""
@@ -323,6 +332,16 @@ msgid ""
 "require some experimentation to find out with which set of options the "
 "program runs fastest with."
 msgstr ""
+"数据压缩与存储选项值得稍作说明：在包括 RI-MP2、MDCI、CIS、CIS 的 (D) "
+"校正等在内的许多模块中，程序使用所谓的“矩阵容器”。这意味着待处理的数据以矩阵的形式存储在文件中，并通过双标签进行访问。一个典型的例子是交换算符 "
+"**K$^{\\textbf{ij} }$**，其矩阵元为 $K^{ij}(a,b)=(ia|jb)$。这里指标 $i$ 和 $j$ "
+"指参考态的占据轨道，$a$ 和 $b$ 是参考态的空轨道。这类数据可能变得相当大（形式上按 $N^4$ "
+"标度增长）。用单精度存储这些数字可使内存需求减半，而精度损失（通常）非常轻微。对于较大的体系，通过对数据进行压缩（例如在磁盘上采用“打包”存储格式）也可以获得好处。该选项会带来额外的打包/解包工作并增加一些开销。控制这一行为的简单关键字在"
+" {numref}`tab:essentials.integralhandling.keywords.simple` "
+"中给出。对于小分子，`UCDouble` 可能是最佳选项；而对于较大的分子，`UCFloat` 或特别是 `CFloat` "
+"可能是最好的选择。对于较大的体系，压缩并不一定会拖慢计算，因为总 I/O 负载可以大幅降低，因而（由于 CPU "
+"远快于磁盘）打包和解包的工作比读取大得多的文件耗时更少（打包可把较大体系的磁盘需求削减约 4 "
+"倍，但迄今为止尚未经过充分测试）。在这种情况下，影响总墙钟时间的因素很多，包括系统总负载。因此可能需要一些试验，才能找出程序用哪一组选项运行得最快。"
 
 #: ../../source/contents/essentials/integralhandling.md:83
 msgid ""
@@ -330,16 +349,18 @@ msgid ""
 "the recommended option when MP2 or RI-MP2 gradients or relaxed densities are"
 " computed. For this reason the default is DOUBLE."
 msgstr ""
+"`Float` 有可能导致不可接受的误差。因此，在计算 MP2 或 RI-MP2 的梯度或弛豫密度时，不建议使用该选项。出于这个原因，默认值为 "
+"DOUBLE。"
 
 #: ../../source/contents/essentials/integralhandling.md:84
 msgid ""
 "If you have convinced yourself that `Float` is OK, it may save you a factor "
 "of two in both storage and CPU."
-msgstr ""
+msgstr "如果您已确信 `Float` 没有问题，它在存储和 CPU 两方面都可以为您节省一半的开销。"
 
 #: ../../source/contents/essentials/integralhandling.md:90
 msgid "Distance-Dependent Pre-Screening"
-msgstr ""
+msgstr "距离依赖的预筛选"
 
 #: ../../source/contents/essentials/integralhandling.md:92
 msgid ""
@@ -360,6 +381,11 @@ msgid ""
 "Kohn-Sham matrix that exceeds a pre-defined accuracy threshold is being "
 "missed."
 msgstr ""
+"“Direct” SCF 流程的核心是在每次 SCF 迭代中重新计算电子-电子排斥积分。避免存储这些积分正是使大分子 SCF "
+"计算成为可能的原因，因此它是现代量子化学的基石。只有在计算之前就避免对小到可以忽略的积分进行计算，重新计算才能在合理的周转时间内完成。因此，需要有一种计算代价较为低廉的积分估计方法，程序依靠它来避免实际的积分计算。这就是重要的预筛选问题。预筛选把需要计算的积分数量从"
+" O(N$^4$)（精确积分）或 O(N$^3$)（RI 积分）降低到 O(N$^2$)，因为在较大的分子中，只有 O(N) "
+"个显著的电荷分布。当然，如果积分估计能对实际积分给出严格上界，那将是有利的，因为在这种情况下可以保证不会遗漏任何超过预定精度阈值的 Fock 或 "
+"Kohn-Sham 矩阵贡献。"
 
 #: ../../source/contents/essentials/integralhandling.md:94
 msgid ""
@@ -398,6 +424,8 @@ msgid ""
 "extension to RI integrals is trivial and will therefore not be written out "
 "here."
 msgstr ""
+"它的计算代价低，也不耗费内存。顺便指出，由于积分是在涉及四个壳层的批次中计算的，预筛选矩阵也是按壳层收缩的，即取两个壳层所有成员上的最大元素作为实际的预筛选元素。将其推广到"
+" RI 积分是很平凡的，因此在此不再写出。"
 
 #: ../../source/contents/essentials/integralhandling.md:108
 #, python-brace-format
@@ -415,6 +443,11 @@ msgid ""
 "a tendency to strongly overestimate integrals that involve non-negligible "
 "but distant charge distributions."
 msgstr ""
+"Schwartz 估计几乎被每一个量子化学程序采用。尽管非常成功，它也有缺点。要最好地理解这些缺点，需要考虑到给定的电荷分布 $\\mu\\nu$ "
+"具有多极结构。在足够远的距离上，分布 $\\mu\\nu$ 与 $\\kappa\\tau$ "
+"之间的相互作用因此具有依赖于这两个分布多极结构的距离依赖性。例如，单极-单极相互作用按 R${-1}$ 变化（R 为两个分布中心之间的距离），偶极-"
+"偶极相互作用按 R$^{-3}$ 衰减，等等。显然，Schwartz "
+"估计没有任何距离依赖性，因此它倾向于严重高估那些涉及不可忽略但相距遥远的电荷分布的积分。"
 
 #: ../../source/contents/essentials/integralhandling.md:113
 msgid ""
@@ -423,6 +456,7 @@ msgid ""
 "the actual interaction of two one-center fs charge distributions as a "
 "function of distance."
 msgstr ""
+"演示 Schwartz 估计会如何严重高估积分。红色曲线是 Schwartz 估计，黑色曲线是两个单中心 f 壳层电荷分布的实际相互作用随距离的变化。"
 
 #: ../../source/contents/essentials/integralhandling.md:116
 msgid ""
@@ -560,6 +594,8 @@ msgid ""
 "Ochsenfeld proposed a refined estimator that they refer to as \"CSAM\". It "
 "is given by:"
 msgstr ""
+"由于经验表明 QQR 估计并不比 Schwartz 估计淘汰明显更多的积分，Thompson 和 Ochsenfeld "
+"提出了一种改进的估计方法，他们称之为“CSAM”。其表达式为："
 
 #: ../../source/contents/essentials/integralhandling.md:164
 #, python-brace-format
@@ -639,14 +675,14 @@ msgstr ""
 msgid ""
 "Whether the revised estimators lead to actual computational savings can be "
 "seen in a model calculation on (glycine)$_{15}$/def2-SVP:"
-msgstr ""
+msgstr "改进的估计方法是否能带来实际的计算节省，可以从对 (glycine)$_{15}$/def2-SVP 的模型计算中看出："
 
 #: ../../source/contents/essentials/integralhandling.md:201
 #, python-brace-format
 msgid ""
 "Actual computation times and total Hartree-Fock energies for "
 "(glycine)$_{15}$ under the influence of different integral estimators."
-msgstr ""
+msgstr "(glycine)$_{15}$ 在不同积分估计方法下的实际计算时间和总 Hartree-Fock 能量。"
 
 #: ../../source/contents/essentials/integralhandling.md:204
 msgid ""
@@ -704,6 +740,10 @@ msgid ""
 "calculation of the point charge contribution to embedding calculations and "
 "significantly brings down the execution time."
 msgstr ""
+"ORCA 中 Fock 矩阵构建算法的优化已经达到这样的程度：COSX 近似随体系大小线性标度，XC "
+"积分也是如此。因此，在非常大的体系中，从渐近意义上讲，库仑项的二次标度主导着 Fock "
+"矩阵构建时间。众所周知，对积分引入分层多极近似可以把库仑项的标度降至线性或接近线性。这正是快速多极方法（FMM）近似所涉及的内容{cite}`Greengard1987,"
+" colinet2025fmm, WHITE19948`。ORCA 已在嵌入计算中引入 FMM 近似来计算点电荷贡献，显著缩短了执行时间。"
 
 #: ../../source/contents/essentials/integralhandling.md:244
 msgid ""
@@ -741,6 +781,9 @@ msgid ""
 "charges, the spatial extent is zero. The precise definitions of these "
 "quantities are unique to ORCA and are fully discussed in the literature."
 msgstr ""
+"Bubblepole（BUPO）近似{cite}`neese2025bupo`基于另一种以球（“气泡”）为单位的划分方式。这些气泡完全包裹住一组组“量子对象”。这些量子对象可以是壳层对、辅助基函数壳层，也可以是点电荷，其中点电荷若代表实空间积分网格上的电子密度，则会被预先分组为批次。将若干这样的对象归为一组的判据是空间上的邻近性。由于壳层对和辅助壳层都是电荷分布，它们具有空间延展范围，在分组的组装算法中必须加以考虑。以壳层对为例，每个保留下来的壳层都被赋予一个壳层对中心"
+" $R_{\\mu\\nu}$ 和一个延展范围 ${ext}_{\\mu\\nu}$。在点电荷的情况下，空间延展范围为零。这些量的精确定义为 ORCA "
+"所独有，文献中有全面的讨论。"
 
 #: ../../source/contents/essentials/integralhandling.md:250
 msgid ""
@@ -762,6 +805,7 @@ msgid ""
 " the top layer, there only is a single bubble that encloses the entire "
 "molecule. This only happens once initially during system setup."
 msgstr ""
+"在建立底层气泡之后，会创建一个气泡层级结构，多极在相邻的气泡层之间逐层平移。上层气泡包含低层气泡（通常约三个），直到最顶层只剩下一个包裹整个分子的单一气泡。这仅在系统设置阶段初始时发生一次。"
 
 #: ../../source/contents/essentials/integralhandling.md:254
 msgid ""
@@ -841,10 +885,11 @@ msgid ""
 "to the Fock or Kohn-Sham matrix (COSJ). This seminumeric method proceeds in "
 "two steps:"
 msgstr ""
+"也可以将 BUPO 算法与应用于 Fock 或 Kohn-Sham 矩阵库仑相互作用贡献的链球算法（COSJ）的变体相结合。这种半数值方法分两步进行："
 
 #: ../../source/contents/essentials/integralhandling.md:286
 msgid "Analytic evaluation of the shell pair potential as"
-msgstr ""
+msgstr "壳层对势的解析计算为"
 
 #: ../../source/contents/essentials/integralhandling.md:288
 msgid ""
@@ -858,7 +903,7 @@ msgstr ""
 
 #: ../../source/contents/essentials/integralhandling.md:292
 msgid "and numeric completion of the Coulomb matrix element by"
-msgstr ""
+msgstr "以及库仑矩阵元的数值补全，通过"
 
 #: ../../source/contents/essentials/integralhandling.md:294
 msgid ""
@@ -879,6 +924,10 @@ msgid ""
 "integrations in the seminumeric approach, which is necessary to combine the "
 "method with the BUPO concept."
 msgstr ""
+"其中 $g$ 是实空间网格 $\\mathcal{G}$ 中网格点的索引，$w_{g}$ "
+"是表示网格点体积元的权重因子，$\\rho_{g}^{\\mathrm{tot}}$ 是网格上的总电子密度。与文献中典型的 COSJ "
+"算法的一个概念性区别是，这里计算的是壳层对的势，而不是总密度的势。这在半数值方法中有效地交换了解析积分和数值积分的顺序，这对于将该方法与 BUPO "
+"概念相结合是必要的。"
 
 #: ../../source/contents/essentials/integralhandling.md:300
 #, python-brace-format
@@ -887,6 +936,7 @@ msgid ""
 "partitioned into batches $\\mathcal{B}$ to enable efficient parallel "
 "processing. The sum over grid points becomes"
 msgstr ""
+"BUPO 应用于 COSJ 的第二步。ORCA 中的实空间网格被划分为批次 $\\mathcal{B}$ 以实现高效的并行处理。对网格点的求和变为"
 
 #: ../../source/contents/essentials/integralhandling.md:302
 msgid ""
@@ -901,7 +951,7 @@ msgid ""
 "The object contained in the lowest-level bubbles of the BUPO hierarchy are "
 "these predetermined grid batches. Otherwise, the combined algorithm "
 "functions in the same way as described before."
-msgstr ""
+msgstr "BUPO 层级结构底层气泡中包含的对象就是这些预定的网格批次。除此之外，组合算法的运行方式与前述相同。"
 
 #: ../../source/contents/essentials/integralhandling.md:309
 msgid "Basic Usage"
@@ -914,10 +964,12 @@ msgid ""
 "keyword. Further options for BUPO can be controlled via the `%shark` block. "
 "However, we do **NOT** recommend to change the defaults."
 msgstr ""
+"BUPO 近似可以通过简单输入关键字 `!RI-BUPO/J` 调用。BUPO 的更多选项可以通过 `%shark` "
+"块进行控制。但是，我们**不**建议更改默认设置。"
 
 #: ../../source/contents/essentials/integralhandling.md:317
 msgid "Detailed parameter definitions:"
-msgstr ""
+msgstr "详细参数定义："
 
 #: ../../source/contents/essentials/integralhandling.md:347
 msgid "Angular Momentum Limits"
@@ -933,11 +985,11 @@ msgstr ""
 
 #: ../../source/contents/essentials/integralhandling.md:354
 msgid "Spectroscopic notation for angular momenta up to L = 10."
-msgstr ""
+msgstr "角动量最高至 L = 10 的光谱学记号。"
 
 #: ../../source/contents/essentials/integralhandling.md:357
 msgid "L = 0"
-msgstr ""
+msgstr "L = 0"
 
 #: ../../source/contents/essentials/integralhandling.md:358
 msgid "1"
@@ -1045,7 +1097,7 @@ msgstr "关键字"
 
 #: ../../source/contents/essentials/integralhandling.md:506
 msgid "Simple input keywords related to integral handling."
-msgstr ""
+msgstr "与积分处理相关的简单输入关键字。"
 
 #: ../../source/contents/essentials/integralhandling.md:510
 #: ../../source/contents/essentials/integralhandling.md:560
@@ -1063,7 +1115,7 @@ msgstr "`Direct`"
 
 #: ../../source/contents/essentials/integralhandling.md:514
 msgid "Select an integral-direct calculation"
-msgstr ""
+msgstr "选择积分直接计算"
 
 #: ../../source/contents/essentials/integralhandling.md:516
 msgid "`Conv`"
@@ -1071,7 +1123,7 @@ msgstr "`Conv`"
 
 #: ../../source/contents/essentials/integralhandling.md:517
 msgid "Select an integral-conventional calculation"
-msgstr ""
+msgstr "选择积分常规计算"
 
 #: ../../source/contents/essentials/integralhandling.md:519
 msgid "`CheapInts`"
@@ -1079,7 +1131,7 @@ msgstr "`CheapInts`"
 
 #: ../../source/contents/essentials/integralhandling.md:520
 msgid "Use the cheap-integral feature in direct SCF calculations"
-msgstr ""
+msgstr "在 direct SCF 计算中使用廉价积分功能"
 
 #: ../../source/contents/essentials/integralhandling.md:522
 msgid "`NoCheapInts`"
@@ -1164,12 +1216,12 @@ msgstr "`RI-BUPO/J`"
 
 #: ../../source/contents/essentials/integralhandling.md:550
 msgid "Invoke the BUPO approximation"
-msgstr ""
+msgstr "调用 BUPO 近似"
 
 #: ../../source/contents/essentials/integralhandling.md:556
 #, python-format
 msgid "`%shark` block input keywords related to integral handling."
-msgstr ""
+msgstr "与积分处理相关的 `%shark` 块输入关键字。"
 
 #: ../../source/contents/essentials/integralhandling.md:561
 msgid "Option"
@@ -1178,7 +1230,7 @@ msgstr "选项"
 #: ../../source/contents/essentials/integralhandling.md:564
 #, python-brace-format
 msgid "{cspan}`2` **Distant-dependent pre-screening:**"
-msgstr ""
+msgstr "{cspan}`2` **距离依赖的预筛选：**"
 
 #: ../../source/contents/essentials/integralhandling.md:566
 msgid "`Prescreening`"
@@ -1190,7 +1242,7 @@ msgstr "`Schwartz`"
 
 #: ../../source/contents/essentials/integralhandling.md:568
 msgid "Select the prescreening estimator"
-msgstr ""
+msgstr "选择预筛选估计器"
 
 #: ../../source/contents/essentials/integralhandling.md:571
 msgid "`OVLR`"
@@ -1211,7 +1263,7 @@ msgstr "`Multipole`"
 #: ../../source/contents/essentials/integralhandling.md:586
 #, python-brace-format
 msgid "{cspan}`2` **BUPO:**"
-msgstr ""
+msgstr "{cspan}`2` **BUPO：**"
 
 #: ../../source/contents/essentials/integralhandling.md:588
 msgid "`ExtentOpt`"
@@ -1223,7 +1275,7 @@ msgstr "`Ext_SemiNumeric`"
 
 #: ../../source/contents/essentials/integralhandling.md:590
 msgid "Define how extents are calculated for BUPO"
-msgstr ""
+msgstr "定义 BUPO 的延展范围计算方式"
 
 #: ../../source/contents/essentials/integralhandling.md:593
 msgid "`Ext_Analytic`"
@@ -1245,7 +1297,7 @@ msgstr "`<real>`"
 
 #: ../../source/contents/essentials/integralhandling.md:602
 msgid "Shell-pair extent cutoff"
-msgstr ""
+msgstr "壳层对延展范围截断"
 
 #: ../../source/contents/essentials/integralhandling.md:604
 msgid "`MP_LAbsMax_BAS`"
@@ -1263,7 +1315,7 @@ msgstr "`<int>`"
 
 #: ../../source/contents/essentials/integralhandling.md:606
 msgid "Maximum L allowed in BAS multipoles"
-msgstr ""
+msgstr "BAS 多极中允许的最大 L"
 
 #: ../../source/contents/essentials/integralhandling.md:608
 msgid "`MP_LAbsMin_BAS`"
@@ -1271,7 +1323,7 @@ msgstr "`MP_LAbsMin_BAS`"
 
 #: ../../source/contents/essentials/integralhandling.md:610
 msgid "Minimum L allowed in BAS multipoles"
-msgstr ""
+msgstr "BAS 多极中允许的最小 L"
 
 #: ../../source/contents/essentials/integralhandling.md:612
 msgid "`MP_LMax_BAS`"
@@ -1279,7 +1331,7 @@ msgstr "`MP_LMax_BAS`"
 
 #: ../../source/contents/essentials/integralhandling.md:614
 msgid "Bottom-level expansion length"
-msgstr ""
+msgstr "底层展开长度"
 
 #: ../../source/contents/essentials/integralhandling.md:616
 msgid "`MP_LIncr_BAS`"
@@ -1287,7 +1339,7 @@ msgstr "`MP_LIncr_BAS`"
 
 #: ../../source/contents/essentials/integralhandling.md:618
 msgid "Expansion-length increase for subsequent bubble levels"
-msgstr ""
+msgstr "后续气泡层级的展开长度增量"
 
 #: ../../source/contents/essentials/integralhandling.md:620
 msgid "`MP_RAllow_BAS`"
@@ -1295,7 +1347,7 @@ msgstr "`MP_RAllow_BAS`"
 
 #: ../../source/contents/essentials/integralhandling.md:622
 msgid "Effective-bubble-distance threshold for the far field in bohr"
-msgstr ""
+msgstr "远场有效气泡距离阈值（单位：bohr）"
 
 #: ../../source/contents/essentials/integralhandling.md:624
 msgid "`MP_TScreen_BAS`"
@@ -1303,7 +1355,7 @@ msgstr "`MP_TScreen_BAS`"
 
 #: ../../source/contents/essentials/integralhandling.md:626
 msgid "Multipole-elimination threshold"
-msgstr ""
+msgstr "多极消除阈值"
 
 #: ../../source/contents/essentials/integralhandling.md:628
 msgid "`MP_ClusterDim_BAS`"
@@ -1311,7 +1363,7 @@ msgstr "`MP_ClusterDim_BAS`"
 
 #: ../../source/contents/essentials/integralhandling.md:630
 msgid "Number of objects in a bottom-level bubble"
-msgstr ""
+msgstr "底层气泡中的对象数量"
 
 #: ../../source/contents/essentials/integralhandling.md:632
 msgid "`MP_ClusterDim2_BAS`"
@@ -1319,7 +1371,7 @@ msgstr "`MP_ClusterDim2_BAS`"
 
 #: ../../source/contents/essentials/integralhandling.md:634
 msgid "Number of bubbles in a super-bubble"
-msgstr ""
+msgstr "上层气泡中的气泡数量"
 
 #: ../../source/contents/essentials/integralhandling.md:636
 msgid "`MP_NLevels_BAS`"
@@ -1327,7 +1379,7 @@ msgstr "`MP_NLevels_BAS`"
 
 #: ../../source/contents/essentials/integralhandling.md:638
 msgid "Maximum number of bubble levels in the hierarchy"
-msgstr ""
+msgstr "层级结构中的最大气泡层数"
 
 #: ../../source/contents/essentials/integralhandling.md:73
 #, python-brace-format

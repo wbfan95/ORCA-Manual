@@ -50,6 +50,16 @@ msgid ""
 "keywords for the eprnmr module can be found in "
 "{ref}`sec:spectroscopyproperties.properties.eprnmr`."
 msgstr ""
+"在 ORCA 的 EPR/NMR 模块中，可以得到 HF、DFT（标准 GGA 和杂化泛函）、CASSCF、RI- 和 DLPNO-MP2 以及双杂化 "
+"DFT 水平（见 {ref}`sec:spectroscopyproperties.properties.eprnmr.MP2magnetic` "
+"一节及其中的文献）的 NMR 化学位移，此外还可以得到 AUTOCI 耦合簇方法（GIAO-CC2、GIAO-CCSD、GIAO-CCSD(T) 和 "
+"GIAO-CC3，见 {ref}`sec:modelchemistries.autoci.autociresp`）水平的结果。在计算 NMR "
+"屏蔽张量时，程序采用规范包含原子轨道（GIAO，有时也称为 London "
+"轨道）。{cite}`londonPR37,ditchfieldJCP72,helgakerChemRev99` "
+"该方法引入依赖于磁场的基函数，可最大限度地减小对规范原点的依赖，并保证结果随单电子基组快速收敛。{cite}`GaussNIC2000` "
+"请注意，GIAO 目前**不能**与 CASSCF 线性响应联用，此时必须在 `%eprnmr` 块中提供规范原点（见 "
+"{ref}`sec:spectroscopyproperties.casscfresp`）。eprnmr 模块全部可用关键字的完整列表见 "
+"{ref}`sec:spectroscopyproperties.properties.eprnmr`。"
 
 #: ../../source/contents/spectroscopyproperties/nmr.md:27
 msgid "Method for NMR Chemical Shifts"
@@ -84,11 +94,11 @@ msgstr "[CASSCF](sec:spectroscopyproperties.casscfresp)"
 
 #: ../../source/contents/spectroscopyproperties/nmr.md:32
 msgid "[CC2, CCSD, CCSD(T), CC3](sec:modelchemistries.autoci.autociresp)"
-msgstr ""
+msgstr "[CC2, CCSD, CCSD(T), CC3](sec:modelchemistries.autoci.autociresp)"
 
 #: ../../source/contents/spectroscopyproperties/nmr.md:37
 msgid "Coupled-cluster shieldings"
-msgstr ""
+msgstr "耦合簇屏蔽"
 
 #: ../../source/contents/spectroscopyproperties/nmr.md:39
 msgid ""
@@ -96,6 +106,8 @@ msgid ""
 "CCSD, CCSD(T) and CC3 in ORCA 7. The following example requests orbital-"
 "relaxed CCSD(T) shieldings for all nuclei:"
 msgstr ""
+"在 ORCA 7 中，AUTOCI 为基于 RHF 和 UHF 的 CC2、CCSD、CCSD(T) 和 CC3 提供解析 GIAO "
+"屏蔽张量。以下示例请求所有核的轨道弛豫 CCSD(T) 屏蔽："
 
 #: ../../source/contents/spectroscopyproperties/nmr.md:60
 #, python-brace-format
@@ -106,6 +118,8 @@ msgid ""
 "{ref}`sec:modelchemistries.autoci.autociresp` for the response formulation "
 "and CC solver options."
 msgstr ""
+"AUTOCI NMR 的 GIAO 单电子和双电子积分均完全解析计算。该计算使用轨道响应以及相关振幅和乘子响应。关于响应公式和 CC 求解器选项，请参见"
+" {ref}`sec:modelchemistries.autoci.autociresp`。"
 
 #: ../../source/contents/spectroscopyproperties/nmr.md:66
 msgid "Basic usage"
@@ -410,6 +424,15 @@ msgid ""
 " `GIAO_1el` and `GIAO_2el` integrals, which are selected by default for this"
 " calculation type."
 msgstr ""
+"关于 ORCA 中 GIAO 的实现，有几点说明。GIAO 的使用会导致一些相当复杂的分子单电子和双电子积分，并在耦合微扰自洽场（CP-"
+"SCF）方程的右侧产生许多额外项。特别是双电子贡献的计算可能非常耗时。因此，实现了 RIJK、RIJDX 和 RIJCOSX "
+"近似并进行了测试。{cite}`stoychevNMRBench` 对于 SCF 处理，默认情况下，用于 SCF 的近似也应用于 GIAO "
+"积分，但后者可以使用 eprnmr 输入块中的 `GIAO_2el` 关键字进行更改（见 "
+"{ref}`sec:spectroscopyproperties.properties.eprnmr` 一节）。对于 SCF 水平的磁响应，可以使用 "
+"`RITrafo(CPSCF)` 或 `RI4IndexMO(CPSCF)` 来选择用于迭代 CP-SCF 方程的 RI 近似四指标 MO 积分；见 "
+"{ref}`sec:essentials.cpscf.ritrafo`。这些设置不会取代 GIAO 属性积分本身。请注意，虽然默认的 COSX "
+"网格通常对于化学位移足够精确，但对于特殊情况或后 HF 计算，建议使用 `defgrid3`。相反，AUTOCI 耦合簇屏蔽计算需要完全解析的 "
+"`GIAO_1el` 和 `GIAO_2el` 积分，此类计算默认选择这些积分。"
 
 #: ../../source/contents/spectroscopyproperties/nmr.md:223
 msgid ""
@@ -421,6 +444,8 @@ msgid ""
 "way as for the hyperfine and quadrupole couplings described in the next "
 "section. For example:"
 msgstr ""
+"用户可以选择计算屏蔽的核。三个磁场分量的响应解由各核共享，因此选择较少的核并不能消除这种响应成本。在 HF/DFT 水平，这是一个 CP-SCF "
+"计算；AUTOCI 也需要相关响应方程。核选择的工作方式与下一节中描述的超精细和四极耦合完全相同。例如："
 
 #: ../../source/contents/spectroscopyproperties/nmr.md:250
 msgid ""
@@ -438,14 +463,14 @@ msgstr ""
 
 #: ../../source/contents/spectroscopyproperties/nmr.md:262
 msgid "Electronic Magnetizability"
-msgstr ""
+msgstr "电子磁化率"
 
 #: ../../source/contents/spectroscopyproperties/nmr.md:264
 msgid ""
 "The electronic magnetizability tensor describes the second-order change of "
 "the electronic energy in an external magnetic field. With the convention "
 "used in ORCA, it is defined as"
-msgstr ""
+msgstr "电子磁化率张量描述了电子能量在外磁场中的二阶变化。按照 ORCA 中使用的约定，其定义为"
 
 #: ../../source/contents/spectroscopyproperties/nmr.md:268
 #, python-brace-format
@@ -462,7 +487,7 @@ msgstr ""
 msgid ""
 "The tensor is symmetric. Its isotropic value is the average of the three "
 "diagonal elements,"
-msgstr ""
+msgstr "该张量是对称的。其各向同性值是三个对角元素的平均值，"
 
 #: ../../source/contents/spectroscopyproperties/nmr.md:277
 #, python-brace-format
@@ -487,6 +512,10 @@ msgid ""
 "calculation does not represent the temperature-dependent spin contribution "
 "to the magnetic susceptibility of an open-shell system."
 msgstr ""
+"ORCA 使用 [规范包含原子轨道 (GIAO)](sec:spectroscopyproperties.nmr.shifts) 计算 *轨道电子* "
+"磁化率。该计算包括从耦合微扰 HF 或 Kohn-Sham "
+"方程获得的一阶轨道弛豫，以及能量对磁场的显式二阶贡献。后者包括抗磁单电子项和双电子积分的磁场依赖性。在 DFT "
+"计算中，也包含显式的交换相关（XC）贡献。响应贡献和显式贡献在上述定义中以总负号组合。该计算不代表开壳层体系对磁化率的温度依赖性自旋贡献。"
 
 #: ../../source/contents/spectroscopyproperties/nmr.md:294
 msgid ""
@@ -495,6 +524,8 @@ msgid ""
 "meta-GGAs. For meta-GGAs, the **gauge-invariant Dobson treatment of the "
 "kinetic-energy density is required**. In the usual notation this is"
 msgstr ""
+"磁化率适用于限制性和非限制性 HF 和 DFT，包括 LDA、GGA、杂化泛函和依赖动能密度的 meta-GGA。对于 meta-"
+"GGA，**需要使用规范不变的 Dobson 动能密度处理**。在通常的符号中，这是"
 
 #: ../../source/contents/spectroscopyproperties/nmr.md:299
 msgid ""
@@ -514,6 +545,9 @@ msgid ""
 "{ref}`sec:spectroscopyproperties.nmr.tau`. The other `Tau` choices discussed"
 " there should not be used for meta-GGA magnetizabilities."
 msgstr ""
+"其中 $\\mathbf j_\\mathrm{p}$ 是顺磁电流密度。其显式磁场依赖性和耦合微扰响应中相应的 XC 贡献都被考虑在内。磁响应计算中 "
+"$\\tau$ 的处理在 {ref}`sec:spectroscopyproperties.nmr.tau` 中讨论。此处讨论的其他 `Tau` "
+"选择不应用于 meta-GGA 磁化率。"
 
 #: ../../source/contents/spectroscopyproperties/nmr.md:311
 #, python-format
@@ -522,6 +556,8 @@ msgid ""
 "keyword in the `%eprnmr` block. For example, the following input calculates "
 "the magnetizability of water with the TPSS meta-GGA:"
 msgstr ""
+"磁化率计算通过 `%eprnmr` 块中的 `Magnetizability` 关键字请求。例如，以下输入使用 TPSS meta-GGA "
+"计算水的磁化率："
 
 #: ../../source/contents/spectroscopyproperties/nmr.md:330
 msgid ""
@@ -530,6 +566,8 @@ msgid ""
 "functionals that depend on the kinetic-energy density. `Dobson` is also the "
 "default choice for that setting."
 msgstr ""
+"对于 HF、GGA 或杂化 DFT 计算，简单输入行中的泛函可以相应更改；`Tau` 设置仅与依赖动能密度的泛函相关。`Dobson` "
+"也是该设置的默认选择。"
 
 #: ../../source/contents/spectroscopyproperties/nmr.md:335
 msgid ""
@@ -543,6 +581,8 @@ msgid ""
 "DFT, the numerical integration grid should be checked when high accuracy is "
 "required."
 msgstr ""
+"输出包括一阶响应能量曲率张量、显式二阶能量曲率张量，以及它们作为完整磁化率张量（以原子单位计）的组合。它还报告了主值和主轴，以及各向同性磁化率。负的各向同性磁化率对应于此处使用的符号约定中的抗磁轨道响应。与其他磁响应属性一样，当需要高精度时，应检查基组收敛性、SCF"
+" 收敛阈值以及对于 DFT 的数值积分网格。"
 
 #: ../../source/contents/spectroscopyproperties/nmr.md:346
 msgid "NMR Spin-Spin Coupling Constants"
@@ -647,7 +687,7 @@ msgstr "下面这个例子演示了这些附加选项："
 
 #: ../../source/contents/spectroscopyproperties/nmr.md:456
 msgid "Coupled-cluster Fermi-contact spin-spin couplings"
-msgstr ""
+msgstr "耦合簇费米接触自旋-自旋耦合"
 
 #: ../../source/contents/spectroscopyproperties/nmr.md:458
 msgid ""
@@ -657,6 +697,8 @@ msgid ""
 "treatment. The FC contribution is a second-order response to the Fermi-"
 "contact perturbations of the two nuclei."
 msgstr ""
+"AUTOCI 目前提供 CCSD 水平下间接核自旋-自旋耦合的费米接触贡献。该实现使用 UHF 参考（包括闭壳层分子），并需要轨道非弛豫处理。FC "
+"贡献是对两个核的费米接触微扰的二阶响应。"
 
 #: ../../source/contents/spectroscopyproperties/nmr.md:465
 msgid ""
@@ -665,6 +707,8 @@ msgid ""
 "release. Because CC $J$ coupling requires the unrelaxed formulation, "
 "currently only CCSD is available."
 msgstr ""
+"**已知错误：CC2/CC3 非弛豫公式。** CC2/CC3 非弛豫公式目前已禁用，将在即时的调试版本中修复。由于 CC $J$ "
+"耦合需要非弛豫公式，目前仅提供 CCSD。"
 
 #: ../../source/contents/spectroscopyproperties/nmr.md:487
 #, python-brace-format
@@ -676,6 +720,9 @@ msgid ""
 " coupling is distinct from the electron spin-spin contribution to zero-field"
 " splitting described in {ref}`sec:spectroscopyproperties.epr.d.autoci`."
 msgstr ""
+"AUTOCI 实现仅提供 FC 贡献。上述自旋偶极、顺磁自旋-轨道和抗磁自旋-轨道贡献未包含在内，因此不得使用 `ssall` 请求 CCSD "
+"的全耦合。CCSD(T) $J$ 耦合不可用。核 $J$ 耦合不同于 "
+"{ref}`sec:spectroscopyproperties.epr.d.autoci` 中描述的电子自旋-自旋零场分裂贡献。"
 
 #: ../../source/contents/spectroscopyproperties/nmr.md:497
 msgid "Simulating NMR Spectra"
@@ -738,6 +785,8 @@ msgid ""
 "this line is not given, the program will exepect the shieldings or couplings"
 " in the property file of the current calculation."
 msgstr ""
+"其中包含以下关键字：`NMRShieldingFile` 和 `NMRCouplingFile` 表示 `.property.txt` 文件，NMR "
+"谱模块将从这些文件读取屏蔽张量和耦合常数。如果不给出这一行，程序将在当前计算的 property 文件中寻找屏蔽或耦合。"
 
 #: ../../source/contents/spectroscopyproperties/nmr.md:566
 msgid ""
@@ -792,6 +841,8 @@ msgid ""
 "average the equivalent nuclei and set up an effective NMR spin Hamiltonian "
 "for each nucleus:"
 msgstr ""
+"执行该计算时，NMR 谱模块会读取文件 `ethylcrotonate_sscc.property.txt` 和 "
+"`ethylcrotonate_nmr.property.txt`，提取屏蔽和耦合，对等价核取平均，并为每个核建立有效的 NMR 自旋哈密顿量："
 
 #: ../../source/contents/spectroscopyproperties/nmr.md:600
 #, python-brace-format
@@ -1035,6 +1086,15 @@ msgid ""
 "magnetizabilities](sec:spectroscopyproperties.nmr.magnetizability) with "
 "meta-GGA functionals, only the Dobson treatment is supported."
 msgstr ""
+"对于基于 GIAO 的 meta-GGA 计算，动能密度 $\\tau$ 有几种不同的处理选项。与电流无关的 $\\tau_0$ "
+"不是规范不变的。忽略产生规范依赖性的项会导致一种特设的规范不变处理（ORCA 5 及更早版本的默认做法）。Maximoff 和 Scuseria "
+"提出了含磁场显式依赖的规范不变定义 $\\tau_\\text{MS}$。{cite}`Maximoff2004` "
+"然而，该拟设会给屏蔽张量带来非物理的顺磁贡献。{cite}`Schattenberg2021` 由 Dobson "
+"引入的最后一种选项{cite}`Dobson1993` 是规范不变的，但即使对纯密度泛函也要求解 CP-SCF 方程。关于这些选择的讨论和比较，参见文献"
+" {cite}`Bates2012`（TDDFT 语境）和 {cite}`Reimann2015,Schattenberg2021`（NMR "
+"屏蔽语境）。请注意，不同方法计算出的屏蔽可能相差很大！一些其他电子结构程序默认使用 MS 拟设，因此比较不同程序的结果时要小心。在 ORCA 中，基于 "
+"GIAO 的计算对 $\\tau$ 的处理方式选择如下。对于 meta-GGA 泛函的 "
+"[电子磁化率](sec:spectroscopyproperties.nmr.magnetizability)，仅支持 Dobson 处理。"
 
 #: ../../source/contents/spectroscopyproperties/nmr.md:868
 msgid "Cartesian Index Conventions for EPR and NMR Tensors"
@@ -1200,6 +1260,10 @@ msgid ""
 "{ref}`sec:spectroscopyproperties.properties.eprnmr.MP2magnetic` for more "
 "information on the latter)."
 msgstr ""
+"屏蔽的轨道部分 $\\boldsymbol{\\sigma}^\\mathrm{orb}$ 的计算方式与闭壳层分子相同。在 ORCA 中，非限制性 HF"
+" 和 DFT 方法、AUTOCI CC2、CCSD、CCSD(T) 和 "
+"CC3（{ref}`sec:spectroscopyproperties.nmr.autoci`）以及 MP2（关于后者的更多信息见 "
+"{ref}`sec:spectroscopyproperties.properties.eprnmr.MP2magnetic` 一节）都可以计算它。"
 
 #: ../../source/contents/spectroscopyproperties/nmr.md:953
 #, python-brace-format
@@ -1302,6 +1366,10 @@ msgid ""
 " in `%autoci`. Explicit two-electron SOC is selected with `%autoci SOC2 "
 "true` and requires a common gauge origin."
 msgstr ""
+"EPR 和 NMR 响应属性的计算可以在 `%eprnmr` 输入块中请求。各个标志如下所示。对于 AUTOCI，支持的方法-属性组合列在 "
+"{ref}`sec:modelchemistries.autoci.autociresp` 中。下方的 `Solver` 选项适用于 CP-SCF；CC"
+" 求解器在 `%autoci` 中通过 `LambdaSolver` 和 `RespSolver` 选择。显式双电子 SOC 通过 `%autoci "
+"SOC2 true` 选择，并需要一个公共规范原点。"
 
 #: ../../source/contents/spectroscopyproperties/nmr.md:960
 msgid ""

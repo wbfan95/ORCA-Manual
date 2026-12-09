@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/contents/spectroscopyproperties/electric.md:4
 msgid "Electrical Properties"
-msgstr ""
+msgstr "电学性质"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:6
 #, python-brace-format, python-format
@@ -35,6 +35,10 @@ msgid ""
 " equations for the AUTOCI methods "
 "({ref}`sec:modelchemistries.autoci.autociresp`)."
 msgstr ""
+"电偶极矩、四极矩和电极化率可以通过 `%elprop` 输入模块进行请求。响应方程取决于电子结构方法：HF 和 DFT 使用 CP-SCF "
+"({ref}`sec:essentials.cpscf`)，CASSCF 使用 CP-CASSCF "
+"({ref}`sec:spectroscopyproperties.casscfresp`)，而 AUTOCI 方法则使用耦合簇响应方程 "
+"({ref}`sec:modelchemistries.autoci.autociresp`)。"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:15
 msgid ""
@@ -44,15 +48,16 @@ msgid ""
 "field increment. A large increment increases truncation error; a very small "
 "increment amplifies numerical noise."
 msgstr ""
+"对于固定的电子结构方法，解析响应避免了数值微分的有限场步长误差。数值导数需要高度收敛的电子方程和合适的场增量。较大的增量会增加截断误差；而极小的增量则会放大数值噪声。"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:22
 msgid ""
 "Details on the respective calculations are given in the following chapters."
-msgstr ""
+msgstr "有关各计算的详细信息将在后续章节中给出。"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:28
 msgid "Electric Moments and Polarizabilities"
-msgstr ""
+msgstr "电多极矩和极化率"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:30
 #, python-format
@@ -77,6 +82,12 @@ msgid ""
 "relaxed densities, subject to the frozen-core restriction described below. "
 "Methods without analytic response require numerical differentiation."
 msgstr ""
+"极化率（偶极-偶极、偶极-四极、四极-四极）通过 HF 和 DFT 运行的耦合微扰自洽场方程 ({ref}`sec:essentials.cpscf`)"
+" 以及 CASSCF 运行的 CP-CASSCF 方程 ({ref}`sec:spectroscopyproperties.casscfresp`) "
+"进行解析计算。解析静态极化率也适用于 AUTOCI CC2、CCSD、CCSD(T) 和 CC3（具有 RHF 和 UHF 参考，参见 "
+"{ref}`sec:spectroscopyproperties.elprop.autoci`）、RI-MP2 和 DLPNO-MP2 以及双杂化 "
+"DFT 方法。对于正则 MP2，可以使用 AUTOCI "
+"进行解析计算，或者对使用弛豫密度计算出的解析偶极矩进行微分，但需遵循下述冻结芯限制。没有解析响应的方法需要进行数值微分。"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:103
 msgid "As expected the polarizability tensor is isotropic."
@@ -105,6 +116,9 @@ msgid ""
 "generally the conventions of traceless polarizability tensors are more "
 "unified than those of pure Cartesian polarizability tensors."
 msgstr ""
+"随后打印张量的“无迹”版本，在文献中通常记为 $A_{x,xx}, A_{x,xy}$ 等 "
+"{cite}`McLean1967JCP,Pedersen2011JCC,Yan2020CTP`。这是报告偶极-"
+"四极极化率张量的首选格式。某些文献使用的符号约定与此处报告的相反，但总体而言，无迹极化率张量的约定比纯笛卡尔极化率张量的约定更为统一。"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:177
 #, python-brace-format
@@ -115,6 +129,8 @@ msgid ""
 "{cite}`McLean1967JCP,Pedersen2011JCC,Yan2020CTP`) is the preferred format "
 "for reporting."
 msgstr ""
+"四极-四极极化率张量同样以纯笛卡尔和无迹两种形式打印。同样，无迹形式（通常记为 $C_{xx,xx}, C_{xx,xy}$ 等 "
+"{cite}`McLean1967JCP,Pedersen2011JCC,Yan2020CTP`）是报告的首选格式。"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:240
 #, python-brace-format, python-format
@@ -129,7 +145,7 @@ msgstr ""
 
 #: ../../source/contents/spectroscopyproperties/electric.md:245
 msgid "RI-Transformed Integrals for Electric Response"
-msgstr ""
+msgstr "用于电响应的 RI 变换积分"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:247
 msgid ""
@@ -144,6 +160,10 @@ msgid ""
 "contractions. The unqualified `RI3IndexMO` flag applies to other response "
 "tasks as well."
 msgstr ""
+"对于 HF 和 DFT 极化率，CP-SCF 响应方程可以使用积分直接法、常规 RI 或 RI 变换后的 MO 中间体来求解。特别是 "
+"`RITrafo(CPSCF)`（同义词 `RI4IndexMO(CPSCF)`）选择了 RI 近似的四指标 MO "
+"积分，这些积分可重复用于多种微扰或响应迭代。对于中等规模的体系，这可能特别高效。`RI3IndexMO` 替代方案保留了度量正交化的三指标 MO "
+"积分，而不是构建四指标块，这可以以额外的收缩为代价减少存储需求。不带限定符的 `RI3IndexMO` 标志也适用于其他响应任务。"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:258
 msgid "For example:"
@@ -158,10 +178,13 @@ msgid ""
 "unaffected. See {ref}`sec:essentials.cpscf.ritrafo` and "
 "{ref}`sec:essentials.ri.ritrafo` for details."
 msgstr ""
+"特定任务的 `RI3IndexMO(CPSCF)` 在一个响应消费者中存在已知的输入解析器不一致问题；如果其更广泛的适用范围可以接受，请改用不带限定符的"
+" `RI3IndexMO` 设置。四指标特定任务选项不受影响。详情请参见 {ref}`sec:essentials.cpscf.ritrafo` 和 "
+"{ref}`sec:essentials.ri.ritrafo`。"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:281
 msgid "Coupled-cluster moments and static polarizabilities"
-msgstr ""
+msgstr "耦合簇矩和静态极化率"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:283
 #, python-brace-format
@@ -173,13 +196,16 @@ msgid ""
 "and CC3. The method coverage is summarized in "
 "{ref}`sec:modelchemistries.autoci.autociresp`."
 msgstr ""
+"AUTOCI 在 CC2、CCSD、CCSD(T)、CC3 和 CCSDT 水平上提供具有 RHF 或 UHF "
+"参考的偶极矩和四极矩。长度规范和速度规范下的静态偶极极化率，以及静态偶极-四极和四极-四极极化率，可在 CC2、CCSD、CCSD(T) 和 CC3 "
+"下获得。方法覆盖范围总结在 {ref}`sec:modelchemistries.autoci.autociresp` 中。"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:290
 #, python-brace-format
 msgid ""
 "For a static electric field $\\mathbf{F}$ at fixed nuclear geometry, the "
 "length-gauge dipole polarizability is"
-msgstr ""
+msgstr "对于固定核几何结构下的静态电场 $\\mathbf{F}$，长度规范下的偶极极化率为"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:293
 msgid ""
@@ -193,7 +219,7 @@ msgstr ""
 msgid ""
 "The following input requests moments and length-gauge multipole "
 "polarizabilities from an orbital-relaxed CCSD calculation:"
-msgstr ""
+msgstr "以下输入请求来自轨道弛豫 CCSD 计算的矩和长度规范下的多极极化率："
 
 #: ../../source/contents/spectroscopyproperties/electric.md:322
 #, python-brace-format, python-format
@@ -210,6 +236,11 @@ msgid ""
 "polarizabilities; they do not extend the dynamic-polarizability, "
 "hyperpolarizability or atomic decomposition capabilities described below."
 msgstr ""
+"`%elprop` 模块中的 `PolarVelocity true` 请求静态速度规范下的偶极极化率。`Density Unrelaxed` "
+"选择轨道非弛豫计算，而 `Density Relaxed` 包含 HF 轨道的响应。由于 "
+"{ref}`sec:spectroscopyproperties.nmr.j.autoci` 中描述的已知错误，CC2/CC3 "
+"非弛豫公式目前被禁用。此轨道弛豫不会针对 CC 能量优化轨道。CC 响应求解器通过 `%autoci RespSolver` 选择，与 "
+"`%elprop` 中的 CPSCF `Solver` 选项分开。这些添加涉及静态极化率；它们不扩展下述动态极化率、超极化率或原子分解功能。"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:335
 msgid "Numerical polarizabilities"
@@ -371,7 +402,7 @@ msgstr "Q_{l}^{m} = \\sum_{A}^{}{Q_{l}^{m}(A)}"
 msgid ""
 "will show small deviation from the analytically integrated moments that the "
 "program also calculates prints."
-msgstr ""
+msgstr "将与程序同时计算并打印的解析积分矩出现微小偏差。"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:634
 msgid ""
@@ -404,7 +435,7 @@ msgstr "要触发此计算，请使用："
 msgid ""
 "Atomic electric properties are available presently at the SCF level for "
 "dipole moments, quadrupole moments and polarizabilities."
-msgstr ""
+msgstr "目前原子电学性质在 SCF 水平可用于偶极矩、四极矩和极化率。"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:657
 msgid ""
@@ -429,37 +460,37 @@ msgid ""
 "At the SCF level, ORCA can compute dynamic (frequency-dependent) "
 "polarizabilities at purely real or purely imaginary frequencies. The "
 "following electric operator pairs are supported:"
-msgstr ""
+msgstr "在 SCF 水平，ORCA 可以计算纯实数或纯虚数频率下的动态（频率依赖）极化率。支持以下电算符对："
 
 #: ../../source/contents/spectroscopyproperties/electric.md:676
 msgid "dipole-dipole"
-msgstr ""
+msgstr "偶极-偶极"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:677
 msgid "dipole-quadrupole"
-msgstr ""
+msgstr "偶极-四极"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:678
 msgid "quadrupole-quadrupole"
-msgstr ""
+msgstr "四极-四极"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:681
 msgid "Input"
-msgstr ""
+msgstr "输入"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:683
 msgid ""
 "The following example computes the dynamic dipole-dipole polarizability "
 "tensor (the default) at a single real frequency of 0.08 a.u.:"
-msgstr ""
+msgstr "以下示例计算 0.08 a.u. 单一实数频率下的动态偶极-偶极极化率张量（默认值）："
 
 #: ../../source/contents/spectroscopyproperties/electric.md:695
 msgid "To use an imaginary frequency instead, replace `Freq_r` with `Freq_i`."
-msgstr ""
+msgstr "若要改用虚数频率，请将 `Freq_r` 替换为 `Freq_i`。"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:698
 msgid "Computational Cost"
-msgstr ""
+msgstr "计算成本"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:700
 msgid ""
@@ -469,29 +500,31 @@ msgid ""
 "therefore scales with the number of frequencies and operator components "
 "requested."
 msgstr ""
+"对于每个频率，ORCA "
+"针对微扰算符的每个分量求解一组线性响应方程：电偶极子三个（每个笛卡尔分量一个），电四极子六个。因此，成本随请求的频率数量和算符分量数量而缩放。"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:702
 msgid ""
 "Imaginary-frequency polarizabilities cost the same as real-frequency ones. "
 "They are especially useful because a simple contour integration over "
 "imaginary frequencies yields dispersion coefficients."
-msgstr ""
+msgstr "虚数频率极化率的计算成本与实数频率相同。它们特别有用，因为对虚数频率进行简单的轮廓积分即可得到色散系数。"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:705
 msgid "Limitations"
-msgstr ""
+msgstr "局限性"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:708
 msgid ""
 "Dynamic (frequency-dependent) velocity-gauge dipole polarizabilities are not"
 " yet available in ORCA."
-msgstr ""
+msgstr "动态（频率依赖）速度规范下的偶极极化率在 ORCA 中尚不可用。"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:710
 msgid ""
 "Dynamic (frequency-dependent) first hyperpolarizabilities based on analytic "
 "differentiation are not yet available in ORCA."
-msgstr ""
+msgstr "基于解析微分的动态（频率依赖）一阶超极化率在 ORCA 中尚不可用。"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:714
 #, python-brace-format
@@ -499,7 +532,7 @@ msgid ""
 "Computing dynamic polarizabilities and hyperpolarizabilities by numerical "
 "differentiation is more involved {cite}`Goncharov2012JCP`. A compound-script"
 " workflow for this is not yet available."
-msgstr ""
+msgstr "通过数值微分计算动态极化率和超极化率更为复杂 {cite}`Goncharov2012JCP`。目前尚无用于此目的的复合脚本工作流。"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:718
 msgid "Keywords"
@@ -508,7 +541,7 @@ msgstr "关键字"
 #: ../../source/contents/spectroscopyproperties/electric.md:723
 #, python-format
 msgid "`%elprop` block input keywords for electrical properties."
-msgstr ""
+msgstr "电学性质的 `%elprop` 模块输入关键字。"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:727
 msgid "Keyword"
@@ -539,7 +572,7 @@ msgstr "`true`"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:733
 msgid "Request the electric dipole moment"
-msgstr ""
+msgstr "请求电偶极矩"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:735
 msgid "`DipoleAtom`"
@@ -547,7 +580,7 @@ msgstr "`DipoleAtom`"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:737
 msgid "Request atomic decomposition of the dipole moment"
-msgstr ""
+msgstr "请求偶极矩的原子分解"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:739
 msgid "`Quadrupole`"
@@ -555,7 +588,7 @@ msgstr "`Quadrupole`"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:741
 msgid "Request the electric quadrupole moment"
-msgstr ""
+msgstr "请求电四极矩"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:743
 msgid "`QuadrupoleAtom`"
@@ -563,7 +596,7 @@ msgstr "`QuadrupoleAtom`"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:745
 msgid "Request atomic decomposition of the quadrupole moment"
-msgstr ""
+msgstr "请求四极矩的原子分解"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:747
 msgid "`Polar`"
@@ -572,11 +605,11 @@ msgstr "`Polar`"
 #: ../../source/contents/spectroscopyproperties/electric.md:748
 #: ../../source/contents/spectroscopyproperties/electric.md:768
 msgid "`true` or `1`"
-msgstr ""
+msgstr "`true` 或 `1`"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:749
 msgid "Request the dipole-dipole polarizability"
-msgstr ""
+msgstr "请求偶极-偶极极化率"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:751
 msgid "`PolarAtom`"
@@ -584,7 +617,7 @@ msgstr "`PolarAtom`"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:753
 msgid "Request atomic decomposition of the dipole-dipole polarizability"
-msgstr ""
+msgstr "请求偶极-偶极极化率的原子分解"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:755
 msgid "`PolarVelocity`"
@@ -597,6 +630,8 @@ msgid ""
 "AUTOCI coverage is described in "
 "{ref}`sec:spectroscopyproperties.elprop.autoci`"
 msgstr ""
+"请求关于速度微扰的极化率；静态 AUTOCI 覆盖范围描述在 "
+"{ref}`sec:spectroscopyproperties.elprop.autoci` 中"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:759
 msgid "`PolarDipQuad`"
@@ -604,7 +639,7 @@ msgstr "`PolarDipQuad`"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:761
 msgid "Request the dipole-quadrupole polarizability"
-msgstr ""
+msgstr "请求偶极-四极极化率"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:763
 msgid "`PolarQuadQuad`"
@@ -612,7 +647,7 @@ msgstr "`PolarQuadQuad`"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:765
 msgid "Request the quadrupole-quadrupole polarizability"
-msgstr ""
+msgstr "请求四极-四极极化率"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:767
 msgid "`Hyperpol`"
@@ -620,7 +655,7 @@ msgstr "`Hyperpol`"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:769
 msgid "Request the static first dip/dip/dip hyperpolarizability"
-msgstr ""
+msgstr "请求静态一阶偶极/偶极/偶极超极化率"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:771
 msgid "`Freq_r`"
@@ -633,7 +668,7 @@ msgstr "`0.00`"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:773
 msgid "Set a purely real frequency for dynamic polarizabilities"
-msgstr ""
+msgstr "为动态极化率设置纯实数频率"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:775
 msgid "`Freq_i`"
@@ -641,7 +676,7 @@ msgstr "`Freq_i`"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:777
 msgid "Set a purely imaginary frequency for dynamic polarizabilities"
-msgstr ""
+msgstr "为动态极化率设置纯虚数频率"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:779
 msgid "`Solver`"
@@ -653,7 +688,7 @@ msgstr "`Pople`"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:781
 msgid "Select Pople linear-response solver (default)"
-msgstr ""
+msgstr "选择 Pople 线性响应求解器（默认）"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:784
 msgid "`DIIS`"
@@ -661,7 +696,7 @@ msgstr "`DIIS`"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:785
 msgid "Select DIIS linear-response solver"
-msgstr ""
+msgstr "选择 DIIS 线性响应求解器"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:788
 msgid "`CG`"
@@ -669,7 +704,7 @@ msgstr "`CG`"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:789
 msgid "Select CG linear-response solver"
-msgstr ""
+msgstr "选择 CG 线性响应求解器"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:791
 msgid "`MaxDIIS`"
@@ -681,7 +716,7 @@ msgstr "`5`"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:793
 msgid "Maximum DIIS subspace dimension"
-msgstr ""
+msgstr "最大 DIIS 子空间维度"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:795
 msgid "`Shift`"
@@ -693,7 +728,7 @@ msgstr "`0.2`"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:797
 msgid "Level shift used in the DIIS solver"
-msgstr ""
+msgstr "DIIS 求解器中使用的能级移动"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:799
 msgid "`Tol`"
@@ -705,7 +740,7 @@ msgstr "`1e-3`"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:801
 msgid "Convergence threshold for the CP-SCF equations (norm of the residual)"
-msgstr ""
+msgstr "CP-SCF 方程的收敛阈值（残差范数）"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:803
 msgid "`MaxIter`"
@@ -717,7 +752,7 @@ msgstr "`64`"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:805
 msgid "Maximum number of CP-SCF iterations"
-msgstr ""
+msgstr "CP-SCF 最大迭代次数"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:807
 msgid "`PrintLevel`"
@@ -730,7 +765,7 @@ msgstr "`2`"
 #: ../../source/contents/spectroscopyproperties/electric.md:809
 #, python-format
 msgid "Control `%elprop` output verbosity"
-msgstr ""
+msgstr "控制 `%elprop` 输出的详细程度"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:811
 msgid "`Origin`"
@@ -742,7 +777,7 @@ msgstr "`CenterOfMass`"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:813
 msgid "Set gauge origin to center of mass (default)"
-msgstr ""
+msgstr "将规范原点设置为质心（默认）"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:816
 msgid "`CenterOfElCharge`"
@@ -752,7 +787,7 @@ msgstr "`CenterOfElCharge`"
 msgid ""
 "Set gauge origin for origin-dependent electric properties to center of "
 "electric charge"
-msgstr ""
+msgstr "将与原点相关的电学性质的规范原点设置为电荷中心"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:820
 msgid "`CenterOfNucCharge`"
@@ -760,7 +795,7 @@ msgstr "`CenterOfNucCharge`"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:821
 msgid "Set gauge origin to center of nuclear charge"
-msgstr ""
+msgstr "将规范原点设置为核电荷中心"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:824
 msgid "`CenterOfSpinDens`"
@@ -768,7 +803,7 @@ msgstr "`CenterOfSpinDens`"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:825
 msgid "Set gauge origin to center of spin density"
-msgstr ""
+msgstr "将规范原点设置为自旋密度中心"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:828
 msgid "`N`"
@@ -776,7 +811,7 @@ msgstr "`N`"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:829
 msgid "Set gauge origin to position of atom N (starting at 0)"
-msgstr ""
+msgstr "将规范原点设置为原子 N 的位置（从 0 开始）"
 
 #: ../../source/contents/spectroscopyproperties/electric.md:831
 msgid "`X,Y,Z`"
@@ -786,4 +821,4 @@ msgstr "`X,Y,Z`"
 msgid ""
 "Set gauge origin to explicit position in coordinate input units (Angstrom by"
 " default)"
-msgstr ""
+msgstr "将规范原点设置为坐标输入单位中的明确位置（默认为埃）"

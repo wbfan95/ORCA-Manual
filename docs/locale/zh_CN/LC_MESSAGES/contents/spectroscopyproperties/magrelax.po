@@ -125,6 +125,7 @@ msgid ""
 "considerations. The first is the Herzberg-Teller expansion and the second is"
 " the perturbation theory expression."
 msgstr ""
+"由此可见，我们的实现依赖于两个无穷阶展开，出于实际考虑必须以有限方式将它们截断。第一个是 Herzberg-Teller 展开，第二个是微扰理论表达式。"
 
 #: ../../source/contents/spectroscopyproperties/magrelax.md:42
 msgid ""
@@ -341,6 +342,8 @@ msgid ""
 "KD g-tensor in CASSCF provides a rotation matrix that can be used to rotate "
 "from the molecular frame z-axis."
 msgstr ""
+"磁场未对齐：目前的实现要求用户输入的磁场与各向异性轴平行。CASSCF 中的基态 KD g 张量提供了一个旋转矩阵，可用于从分子坐标系的 z "
+"轴出发进行旋转。"
 
 #: ../../source/contents/spectroscopyproperties/magrelax.md:192
 msgid "Magrelax Keywords"

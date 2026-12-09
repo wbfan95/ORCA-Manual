@@ -37,6 +37,10 @@ msgid ""
 "if an instability was detected. For a demonstration, consider the following "
 "input:"
 msgstr ""
+"SCF 稳定性分析将给出 SCF "
+"解是处于局部极小值还是鞍点的指示{cite}`SeegerPopleXVIIIStability,AhlrichsDFTStability`。它适用于 "
+"RHF/RKS 和 UHF/UKS，以及 Hartree--Fock 处理中的一般 ROHF 参考态。本实现中未包含相应的通用 ROKS "
+"稳定性及响应公式。在后一种情况下，如果检测到不稳定性，SCF 默认会使用新的非限制性起始轨道进行重启。作为演示，请考虑以下输入："
 
 #: ../../source/contents/essentials/stabilityanalysis.md:23
 #, python-brace-format
@@ -46,6 +50,8 @@ msgid ""
 "options. For more details on the stability analysis, see Section "
 "{ref}`sec:essentials.stabilityanalysis`."
 msgstr ""
+"`HCORE` 初猜给出对称/限制性的初猜，因此得不到非限制性解。其他初猜选项也常常如此。有关稳定性分析的更多细节，见第 "
+"{ref}`sec:essentials.stabilityanalysis` 节。"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:25
 #, python-brace-format
@@ -66,6 +72,12 @@ msgid ""
 " HF is used to indicate both HF and KS. Consider the following input (unless"
 " indicated otherwise, default values are shown):"
 msgstr ""
+"SCF 稳定性分析在 SCF 解所指示的点处评估电子 Hessian 矩阵（关于轨道旋转），以确定 Hessian "
+"矩阵的最低本征值。如果发现一个或多个负本征值，则该 SCF "
+"解对应于分析所考虑空间中的鞍点，而非真正的局部极小值。一个典型的例子是双原子分子的拉伸键，其中初猜的对称性导致了限制性解，而非通常更优的非限制性解。理论上存在多个空间{cite}`SeegerPopleXVIIIStability`。稳定性矩阵是针对所选参考态适用的轨道旋转空间构建的。支持限制性和非限制性"
+" HF/KS 以及一般 ROHF 参考态；未实现通用的 ROKS "
+"对应项。旋转空间的细节以及随后的任何重启都取决于参考态类型{cite}`AhlrichsDFTStability`。在下文中，HF 用于表示 HF 和 "
+"KS。请考虑以下输入（除非另有说明，否则显示默认值）："
 
 #: ../../source/contents/essentials/stabilityanalysis.md:62
 #, python-brace-format
@@ -103,6 +115,8 @@ msgid ""
 " window can drastically influence the results to the point of qualitative "
 "failure."
 msgstr ""
+"可以指定轨道窗口和能量窗口。注意，`StabEWin` 会被相应的 `StabOrbWin` 取值覆盖。自动确定还会受 `%method "
+"FrozenCore` 设置的影响。测试表明，大幅收窄实际的轨道窗口会剧烈影响结果，甚至导致定性上的失败。"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:66
 msgid "Current limitations on the method are:"
@@ -126,6 +140,8 @@ msgid ""
 "applicable reference types. The RI-JK calculation can use direct or "
 "conventional integral handling as well as transformed MO intermediates."
 msgstr ""
+"对于 TD-DFT，NORI、RIJONX、RIJCOSX 和 RI-JK 均支持适用的参考态类型。RI-JK "
+"计算可以使用直接或常规积分处理，以及变换后的 MO 中间体。"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:72
 msgid ""
@@ -147,10 +163,11 @@ msgid ""
 "An SCF stability analysis with default settings can be requested via "
 "`Stability`, `SCFStability`, `SCFStab` or `Stab` on the simple input line."
 msgstr ""
+"在简单输入行中使用 `Stability`、`SCFStability`、`SCFStab` 或 `Stab`，即可用默认设置请求 SCF 稳定性分析。"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:81
 msgid "RI-Transformed MO Integrals for Stability Analysis"
-msgstr ""
+msgstr "用于稳定性分析的 RI 变换 MO 积分"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:83
 msgid ""
@@ -165,6 +182,11 @@ msgid ""
 "CIS, CP-SCF, and stability tasks. A suitable RI auxiliary basis, such as a "
 "`/JK` fitting basis for RI-JK, is required."
 msgstr ""
+"迭代稳定性本征值计算可以重用 RI 变换后的分子轨道积分，而不是在每次矩阵-向量乘积中形成其双电子贡献。对于 RI 近似的四指标 MO 积分块，使用 "
+"`RITrafo(STAB)`（同义词 `RI4IndexMO(STAB)`），或者使用 `RI3IndexMO(STAB)` 来保留度量正交化的三指标"
+" MO 中间体。相应的 `No...` 选项会禁用每种选择。这些开关仅影响稳定性分析；不带后缀的 `RITrafo`、`RI4IndexMO` 和 "
+"`RI3IndexMO` 会启用其在支持的 CIS、CP-SCF 和稳定性任务中的路径。需要合适的 RI 辅助基组，例如用于 RI-JK 的 `/JK`"
+" 拟合基组。"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:94
 msgid "For example:"
@@ -180,6 +202,9 @@ msgid ""
 "list of keywords and the differences between the three- and four-index "
 "representations."
 msgstr ""
+"变换积分路径会产生变换和存储成本，这对于中等规模的系统和多次稳定性迭代通常是划算的。对于大型活性 MO "
+"空间或内存受限的情况，直接计算可能更好。有关关键字的完整列表以及三指标和四指标表示之间的差异，请参阅 "
+"{ref}`sec:essentials.ri.ritrafo`。"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:115
 msgid "Keywords"
@@ -187,7 +212,7 @@ msgstr "关键字"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:120
 msgid "Simple input keywords for the SCF stability analysis."
-msgstr ""
+msgstr "用于 SCF 稳定性分析的简单输入关键字。"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:124
 #: ../../source/contents/essentials/stabilityanalysis.md:150
@@ -205,7 +230,7 @@ msgstr "`SCFStability`"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:128
 msgid "Activates the stability analysis with default settings"
-msgstr ""
+msgstr "使用默认设置激活稳定性分析"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:129
 msgid "`Stability`"
@@ -217,7 +242,7 @@ msgstr "`Stability`"
 msgid ""
 "Activates the stability analysis with default settings. Analogous to "
 "`SCFStability`."
-msgstr ""
+msgstr "使用默认设置激活稳定性分析。类似于 `SCFStability`。"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:131
 msgid "`SCFStab`"
@@ -233,7 +258,7 @@ msgstr "`RITrafo(STAB)`, `RI4IndexMO(STAB)`"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:136
 msgid "Use RI-approximated four-index MO integrals for stability analysis"
-msgstr ""
+msgstr "使用 RI 近似的四指标 MO 积分进行稳定性分析"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:137
 msgid "`RI3IndexMO(STAB)`"
@@ -241,7 +266,7 @@ msgstr "`RI3IndexMO(STAB)`"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:138
 msgid "Use transformed three-index RI MO intermediates for stability analysis"
-msgstr ""
+msgstr "使用变换后的三指标 RI MO 中间体进行稳定性分析"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:139
 msgid "`NoRITrafo(STAB)`, `NoRI4IndexMO(STAB)`, `NoRI3IndexMO(STAB)`"
@@ -249,13 +274,13 @@ msgstr "`NoRITrafo(STAB)`, `NoRI4IndexMO(STAB)`, `NoRI3IndexMO(STAB)`"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:140
 msgid "Disable the corresponding transformed-integral route"
-msgstr ""
+msgstr "禁用相应的变换积分路径"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:146
 #, python-format
 msgid ""
 "`%scf` block input keywords and options for the SCF stability analysis."
-msgstr ""
+msgstr "用于 SCF 稳定性分析的 `%scf` 块输入关键字和选项。"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:151
 msgid "Option"
@@ -272,7 +297,7 @@ msgstr "`true`/`false`"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:156
 msgid "Activate/deactivate the SCF stability analysis"
-msgstr ""
+msgstr "激活/停用 SCF 稳定性分析"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:158
 msgid "`StabRestartUHFifUnstable`"
@@ -280,7 +305,7 @@ msgstr "`StabRestartUHFifUnstable`"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:160
 msgid "Restart the UHF-SCF if unstable"
-msgstr ""
+msgstr "如果 UHF-SCF 不稳定，则重启它"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:162
 msgid "`StabNRoots`"
@@ -295,7 +320,7 @@ msgstr "`<int>`"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:164
 msgid "Number of eigenpairs sought (default = `3`)"
-msgstr ""
+msgstr "寻求的本征对数量（默认 = `3`）"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:166
 msgid "`StabMaxDim`"
@@ -303,7 +328,7 @@ msgstr "`StabMaxDim`"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:168
 msgid "Davidson expansion space = MaxDim * NRoots (default = `3`)"
-msgstr ""
+msgstr "Davidson 展开子空间 = MaxDim * NRoots（默认 = `3`）"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:170
 msgid "`StabMaxIter`"
@@ -311,7 +336,7 @@ msgstr "`StabMaxIter`"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:172
 msgid "Maximum number of Davidson iterations (default = `100`)"
-msgstr ""
+msgstr "Davidson 迭代的最大次数（默认 = `100`）"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:174
 msgid "`StabNGuess`"
@@ -319,7 +344,7 @@ msgstr "`StabNGuess`"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:176
 msgid "Size of initial guess matrix: 4096 x 4096 (default = `4096`)"
-msgstr ""
+msgstr "初猜矩阵大小：4096 x 4096（默认 = `4096`）"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:178
 msgid "`StabDTol`"
@@ -332,7 +357,7 @@ msgstr "`0.0001`"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:180
 msgid "Convergence criterion from iteration to iteration"
-msgstr ""
+msgstr "迭代间的收敛准则"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:182
 msgid "`StabRTol`"
@@ -340,7 +365,7 @@ msgstr "`StabRTol`"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:184
 msgid "Convergence criterion max residual norm"
-msgstr ""
+msgstr "最大残差范数收敛准则"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:186
 msgid "`StabLambda`"
@@ -352,7 +377,7 @@ msgstr "`+0.5`"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:188
 msgid "Mixing parameter"
-msgstr ""
+msgstr "混合参数"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:190
 msgid "`StabOrbWin`"
@@ -366,7 +391,7 @@ msgstr "`-1, -1, -1, -1, -1, -1, -1, -1 `"
 msgid ""
 "Defines the donor/acceptor spaces, 4 parameters for RHF, 8 paramters for UHF"
 " (4 alpha, 4 beta) orbital window, -1 refers to automatic determination"
-msgstr ""
+msgstr "定义供体/受体空间，RHF 为 4 个参数，UHF 为 8 个参数（4 个 alpha，4 个 beta）轨道窗口，-1 指自动确定"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:194
 msgid "`StabEWin`"
@@ -378,4 +403,4 @@ msgstr "`-5.0, 5.0`"
 
 #: ../../source/contents/essentials/stabilityanalysis.md:196
 msgid "Lower and upper cutoff in Eh for automatic freezing"
-msgstr ""
+msgstr "自动冻结的 Eh 下限和上限截断值"

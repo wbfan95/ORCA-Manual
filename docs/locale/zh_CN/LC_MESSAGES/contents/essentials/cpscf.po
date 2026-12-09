@@ -52,6 +52,10 @@ msgid ""
 "electron integral contributions to these products can therefore constitute a"
 " large fraction of the computational effort."
 msgstr ""
+"其中 $\\mathbf U^x$ 是微扰 $x$ 的解向量，右端项（RHS）矩阵 $\\mathbf B^x$ 是微扰特定的，而左端项（LHS）矩阵 "
+"$\\mathbf A$ 与微扰无关，且包含双电子排斥积分 $\\left(ij\\vert ab\\right)$ 和 "
+"$\\left(ia\\vert jb\\right)$ 等项。这些方程通过将 LHS 响应算符重复作用于试探向量来迭代求解，同时 RHS "
+"保持固定。因此，对这些乘积中双电子积分贡献的评估和重用可能占据计算工作量的大部分。"
 
 #: ../../source/contents/essentials/cpscf.md:14
 #, python-brace-format
@@ -71,6 +75,13 @@ msgid ""
 "{ref}`sec:essentials.numericalintegration` for details) and it is not "
 "recommended to change the default value of 2."
 msgstr ""
+"RHS 上的积分对不同微扰的求值方式不同；SCF 积分近似、GIAO 磁响应、MP2 梯度和 MP2 响应性质分别参见 "
+"{ref}`sec:essentials.ri.rijcosx`、{ref}`sec:spectroscopyproperties.properties.eprnmr`、{ref}`sec:modelchemistries.mp2.rijcosxrigrad`"
+" 和 {ref}`sec:modelchemistries.mp2.rimp2.response` 各节。对于 MP2 Z-向量方程，RHS 中的 "
+"RIJCOSX Fock 响应项使用 `Z_GridX_RHS` 指定的 COSX 网格进行求值。注意，它的用法与 `Z_GridX` 不同：它选择的是"
+" SCF 中使用的三个网格之一（详见 "
+"{ref}`sec:essentials.ri.rijcosx`、{ref}`sec:essentials.ri.rijcosx.grids` 和 "
+"{ref}`sec:essentials.numericalintegration` 各节），并且不建议更改默认值 2。"
 
 #: ../../source/contents/essentials/cpscf.md:17
 msgid ""
@@ -80,6 +91,8 @@ msgid ""
 "efficiency depends on system size and the number of response right-hand "
 "sides."
 msgstr ""
+"如果在 SCF 中使用了 RIJONX 或 RIJK，则相应的处理通常会在 CP-SCF 中保留。RI-JK 响应实现支持直接、常规和变换后的 MO "
+"积分路径。它们的相对效率取决于系统大小和响应右端项的数量。"
 
 #: ../../source/contents/essentials/cpscf.md:19
 #, python-brace-format
@@ -91,6 +104,9 @@ msgid ""
 "the keywords `Z_Grid` and `Z_IntAcc` determine the integration grid for DFT "
 "XC functionals."
 msgstr ""
+"如果为处理双电子积分选择了 RIJCOSX 近似，则关键字 `Z_GridX` 和 `Z_IntAccX` 适用。它们确定角向和径向的 COSX "
+"积分网格，如 {ref}`sec:essentials.numericalintegration.gridothers` 一节所述。类似地，关键字 "
+"`Z_Grid` 和 `Z_IntAcc` 确定 DFT XC 泛函的积分网格。"
 
 #: ../../source/contents/essentials/cpscf.md:21
 #, python-brace-format
@@ -109,11 +125,11 @@ msgid ""
 "The automatic COSX response algorithm is selected by the default `Z_COSX_Alg"
 " 0` setting. For most calculations there is no need to change this selection"
 " manually."
-msgstr ""
+msgstr "自动 COSX 响应算法由默认的 `Z_COSX_Alg 0` 设置选择。对于大多数计算，无需手动更改此选择。"
 
 #: ../../source/contents/essentials/cpscf.md:34
 msgid "RI-Transformed MO Integrals in CP-SCF"
-msgstr ""
+msgstr "CP-SCF 中的 RI 变换 MO 积分"
 
 #: ../../source/contents/essentials/cpscf.md:36
 msgid ""
@@ -126,10 +142,12 @@ msgid ""
 "additional storage, so its advantage depends on the size of the active "
 "orbital and auxiliary spaces and the number of response vectors."
 msgstr ""
+"除了使用常规积分算法形成 CP-SCF 矩阵-向量乘积的双电子贡献外，ORCA 还可以将 RI "
+"积分变换到分子轨道（MO）基下，并将其重用于后续的迭代和右端项。对于中等规模的系统，这通常是一个高效的选择，特别是当需要求解多个微扰时。该变换具有初始成本并需要额外的存储空间，因此其优势取决于活性轨道空间和辅助空间的大小以及响应向量的数量。"
 
 #: ../../source/contents/essentials/cpscf.md:46
 msgid "There are two representations:"
-msgstr ""
+msgstr "有两种表示形式："
 
 #: ../../source/contents/essentials/cpscf.md:48
 msgid ""
@@ -138,6 +156,8 @@ msgid ""
 " response matrix. Once formed, these can be reused efficiently in the "
 "response iterations."
 msgstr ""
+"**四指标 MO：** `RITrafo(CPSCF)` 与 `RI4IndexMO(CPSCF)` 同义。它选择与响应矩阵相关的 RI 近似四指标 "
+"MO 积分块。一旦形成，这些块可以在响应迭代中高效重用。"
 
 #: ../../source/contents/essentials/cpscf.md:52
 msgid ""
@@ -149,6 +169,9 @@ msgid ""
 "below; use the unqualified keyword instead if its effect on the other "
 "response tasks is acceptable."
 msgstr ""
+"**三指标 MO：** `RI3IndexMO` 请求变换后的三指标 RI 中间量，保留 RI "
+"分解而不是显式存储相应的四指标块。这减少了四指标存储，但在迭代过程中涉及额外的缩并。特定任务的 `RI3IndexMO(CPSCF)` "
+"写法目前存在下述解析器限制；如果其对其他响应任务的影响可以接受，请使用不带限定符的关键字。"
 
 #: ../../source/contents/essentials/cpscf.md:60
 #, python-format
@@ -163,6 +186,11 @@ msgid ""
 "selections are separate switches, and normally only one representation "
 "should be selected for a given task."
 msgstr ""
+"`(CPSCF)` 后缀为电学性质和磁性质（包括 `%elprop` 和 `%eprnmr` 机制）所使用的 CP-SCF "
+"响应消费者选择相应的表示形式。不带限定符的关键字 `RITrafo`/`RI4IndexMO` 和 `RI3IndexMO` 作用于所有支持的任务，包括"
+" CIS/TDA、RPA/TD-DFT 和稳定性分析。每个开关都可以通过 `NO` 前缀禁用，例如 "
+"`NoRITrafo(CPSCF)`、`NoRI4IndexMO(CPSCF)` 或 "
+"`NoRI3IndexMO(CPSCF)`。四指标和三指标选择是独立的开关，通常对于给定的任务只应选择一种表示形式。"
 
 #: ../../source/contents/essentials/cpscf.md:71
 #, python-brace-format
@@ -176,12 +204,15 @@ msgid ""
 "the `(CIS)` and `(STAB)` variants, is documented in "
 "{ref}`sec:essentials.ri.ritrafo`."
 msgstr ""
+"需要合适的 RI 辅助基组。对于 RI-JK 参考，相应的 `/JK` 基组是一个自然的选择。CP-SCF 中使用的 RI "
+"积分表示与所选求解器（`Z_Solver` 或其特定于性质的对应项）无关，并且不会改变响应方程的定义。它影响积分贡献的生成和重用方式。包括 "
+"`(CIS)` 和 `(STAB)` 变体在内的完整开关集记录在 {ref}`sec:essentials.ri.ritrafo` 中。"
 
 #: ../../source/contents/essentials/cpscf.md:80
 msgid ""
 "For example, an electric response calculation can request the four-index "
 "route with"
-msgstr ""
+msgstr "例如，电学响应计算可以通过以下方式请求四指标路径："
 
 #: ../../source/contents/essentials/cpscf.md:97
 msgid ""
@@ -196,6 +227,10 @@ msgid ""
 "integral-direct formulation may remain preferable for very large "
 "calculations or only a small number of right-hand sides."
 msgstr ""
+"要请求三指标表示，请使用不带限定符的 `RI3IndexMO` 关键字。注意，这也为 CIS/TDA、RPA/TD-DFT 和稳定性分析启用了三指标 "
+"MO 变换。特定任务的 `RI3IndexMO(CPSCF)` "
+"关键字存在已知的解析器不一致问题：它为一个响应消费者设置了四指标标志而不是三指标标志，在解析器修正之前不应依赖它。上述使用的四指标 "
+"`RITrafo(CPSCF)` 设置不受影响。由于变换和存储发生在迭代响应求解之前，对于非常大的计算或仅有少量右端项的情况，积分直接法可能仍然更可取。"
 
 #: ../../source/contents/essentials/cpscf.md:111
 msgid "Keywords"
@@ -203,7 +238,7 @@ msgstr "关键字"
 
 #: ../../source/contents/essentials/cpscf.md:114
 msgid "`%method` block input keywords related to CP-SCF."
-msgstr ""
+msgstr "与 CP-SCF 相关的 `%method` 块输入关键字。"
 
 #: ../../source/contents/essentials/cpscf.md:118
 msgid "Keyword"
@@ -227,7 +262,7 @@ msgstr "`Pople`"
 
 #: ../../source/contents/essentials/cpscf.md:124
 msgid "(default) Use the Pople algorithm to solve the equations"
-msgstr ""
+msgstr "（默认）使用 Pople 算法求解方程"
 
 #: ../../source/contents/essentials/cpscf.md:127
 msgid "`DIIS`"
@@ -235,7 +270,7 @@ msgstr "`DIIS`"
 
 #: ../../source/contents/essentials/cpscf.md:128
 msgid "Use the DIIS algorithm"
-msgstr ""
+msgstr "使用 DIIS 算法"
 
 #: ../../source/contents/essentials/cpscf.md:131
 msgid "`CG`"
@@ -243,7 +278,7 @@ msgstr "`CG`"
 
 #: ../../source/contents/essentials/cpscf.md:132
 msgid "Use the conjugate gradient algorithm"
-msgstr ""
+msgstr "使用共轭梯度算法"
 
 #: ../../source/contents/essentials/cpscf.md:135
 msgid "`BHP`"
@@ -251,7 +286,7 @@ msgstr "`BHP`"
 
 #: ../../source/contents/essentials/cpscf.md:136
 msgid "Use the Davidson-type algortihm"
-msgstr ""
+msgstr "使用 Davidson 型算法"
 
 #: ../../source/contents/essentials/cpscf.md:138
 msgid "`Z_Tol`"
@@ -263,13 +298,13 @@ msgstr "`1e-3`"
 
 #: ../../source/contents/essentials/cpscf.md:140
 msgid "Convergence tolerance for the residual norm."
-msgstr ""
+msgstr "残差范数的收敛容差。"
 
 #: ../../source/contents/essentials/cpscf.md:144
 msgid ""
 "(default) 1e-5 (VeryTightOpt), varies from 3e-3 (LooseSCF) to 3e-6 "
 "(ExtremeSCF)"
-msgstr ""
+msgstr "（默认）1e-5 (VeryTightOpt)，范围从 3e-3 (LooseSCF) 到 3e-6 (ExtremeSCF)"
 
 #: ../../source/contents/essentials/cpscf.md:146
 msgid "`Z_NormType`"
@@ -281,16 +316,16 @@ msgstr "`Euclidean`"
 
 #: ../../source/contents/essentials/cpscf.md:148
 msgid "Use euclidean norm for convergence check (default)"
-msgstr ""
+msgstr "使用欧几里得范数进行收敛检查（默认）"
 
 #: ../../source/contents/essentials/cpscf.md:151
 msgid "`Maximum` or `AbsMax`"
-msgstr ""
+msgstr "`Maximum` 或 `AbsMax`"
 
 #: ../../source/contents/essentials/cpscf.md:152
 msgid ""
 "Use absolute maximum vector element (infinity norm) for convergence check"
-msgstr ""
+msgstr "使用绝对最大向量元素（无穷范数）进行收敛检查"
 
 #: ../../source/contents/essentials/cpscf.md:155
 msgid "`Taxicab`"
@@ -298,7 +333,7 @@ msgstr "`Taxicab`"
 
 #: ../../source/contents/essentials/cpscf.md:156
 msgid "Use taxicab (Manhattan) norm for convergence check"
-msgstr ""
+msgstr "使用出租车（曼哈顿）范数进行收敛检查"
 
 #: ../../source/contents/essentials/cpscf.md:158
 msgid "`Z_MaxIter`"
@@ -322,7 +357,7 @@ msgstr "`true`"
 
 #: ../../source/contents/essentials/cpscf.md:164
 msgid "Use normalized RHS vectors for solution of linear response equations"
-msgstr ""
+msgstr "使用归一化的 RHS 向量求解线性响应方程"
 
 #: ../../source/contents/essentials/cpscf.md:166
 msgid "`Z_MaxDIIS`"
@@ -334,7 +369,7 @@ msgstr "`12`"
 
 #: ../../source/contents/essentials/cpscf.md:168
 msgid "Maximum number of DIIS vectors"
-msgstr ""
+msgstr "DIIS 向量的最大数量"
 
 #: ../../source/contents/essentials/cpscf.md:170
 msgid "`Z_Shift`"
@@ -346,7 +381,7 @@ msgstr "`0.3`"
 
 #: ../../source/contents/essentials/cpscf.md:172
 msgid "Level shift for DIIS"
-msgstr ""
+msgstr "DIIS 的能级移动"
 
 #: ../../source/contents/essentials/cpscf.md:174
 msgid "`Z_GridXC`"
@@ -360,7 +395,7 @@ msgstr "`1`"
 
 #: ../../source/contents/essentials/cpscf.md:176
 msgid "XC angular grid used for the LHS"
-msgstr ""
+msgstr "用于 LHS 的 XC 角向网格"
 
 #: ../../source/contents/essentials/cpscf.md:178
 msgid "`Z_IntAccXC`"
@@ -372,7 +407,7 @@ msgstr "`3.467`"
 
 #: ../../source/contents/essentials/cpscf.md:180
 msgid "XC radial grid accuracy used for the LHS"
-msgstr ""
+msgstr "用于 LHS 的 XC 径向网格精度"
 
 #: ../../source/contents/essentials/cpscf.md:182
 msgid "`Z_GridX`"
@@ -380,7 +415,7 @@ msgstr "`Z_GridX`"
 
 #: ../../source/contents/essentials/cpscf.md:184
 msgid "COSX angular grid used for the LHS"
-msgstr ""
+msgstr "用于 LHS 的 COSX 角向网格"
 
 #: ../../source/contents/essentials/cpscf.md:186
 msgid "`Z_IntAccX`"
@@ -392,7 +427,7 @@ msgstr "`3.067`"
 
 #: ../../source/contents/essentials/cpscf.md:188
 msgid "COSX radial grid accuracy used for the LHS"
-msgstr ""
+msgstr "用于 LHS 的 COSX 径向网格精度"
 
 #: ../../source/contents/essentials/cpscf.md:190
 msgid "`Z_GridX_RHS`"
@@ -405,7 +440,7 @@ msgstr "`2`"
 
 #: ../../source/contents/essentials/cpscf.md:192
 msgid "COSX grid used for the RHS of MP2 Z-vector eqs (see below)"
-msgstr ""
+msgstr "用于 MP2 Z-向量方程 RHS 的 COSX 网格（见下文）"
 
 #: ../../source/contents/essentials/cpscf.md:194
 msgid "`Z_COSX_Alg`"
@@ -417,15 +452,15 @@ msgstr "`0`"
 
 #: ../../source/contents/essentials/cpscf.md:196
 msgid "(default) choose the best COSX algorithm automatically"
-msgstr ""
+msgstr "（默认）自动选择最佳 COSX 算法"
 
 #: ../../source/contents/essentials/cpscf.md:200
 msgid "better prescreening, more efficient for few densities"
-msgstr ""
+msgstr "更好的预筛选，对于少量密度更高效"
 
 #: ../../source/contents/essentials/cpscf.md:204
 msgid "uses more memory, more efficient for many densities"
-msgstr ""
+msgstr "使用更多内存，对于大量密度更高效"
 
 #: ../../source/contents/essentials/cpscf.md:207
 #, python-format

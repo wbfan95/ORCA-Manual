@@ -26,7 +26,7 @@ msgstr "隐式溶剂化"
 
 #: ../../source/contents/essentials/solvationmodels.md:7
 msgid "ORCA offers four engines for implicit solvation:"
-msgstr ""
+msgstr "ORCA 提供了四种隐式溶剂化引擎："
 
 #: ../../source/contents/essentials/solvationmodels.md:9
 #, python-brace-format
@@ -36,6 +36,9 @@ msgid ""
 "{cite}`marenich2009`, and the DRACO radii {cite}`wittmann2025draco`. They "
 "are described in Section {ref}`sec:essentials.solvationmodels.native`."
 msgstr ""
+"ORCA 原生实现的导体型可极化连续介质模型 (CPCM) {cite}`barone1998,garcia_neese_gcs`、SMD 模型 "
+"{cite}`marenich2009` 以及 DRACO 半径 {cite}`wittmann2025draco`。它们在第 "
+"{ref}`sec:essentials.solvationmodels.native` 节中有详细描述。"
 
 #: ../../source/contents/essentials/solvationmodels.md:11
 #, python-brace-format
@@ -49,6 +52,11 @@ msgid ""
 "free energy from their surface charges. It is described in Section "
 "{ref}`sec:essentials.solvationmodels.opencosmors`."
 msgstr ""
+"**openCOSMO-RS** {cite}`gerlachcosmors2022,Muellercosmors2025`，这是 COSMO-RS "
+"{cite}`cosmors_1995,cosmors_1998` 的开源实现。与连续介质模型不同，COSMO-RS "
+"使用统计热力学描述液相，且仅提供溶剂化自由能：ORCA 使用原生 CPCM 计算导体中的溶质和溶剂，随 ORCA 附带的 `openCOSMORS` "
+"程序则根据其表面电荷计算溶剂化自由能。该方法在第 {ref}`sec:essentials.solvationmodels.opencosmors` "
+"节中有详细描述。"
 
 #: ../../source/contents/essentials/solvationmodels.md:13
 #, python-brace-format
@@ -59,6 +67,10 @@ msgid ""
 "is also part of the native xTB implementation of ORCA. They are described in"
 " Section {ref}`sec:modelchemistries.semiempirical.xtb.solvation`."
 msgstr ""
+"**xTB 溶剂化模型** ALPB {cite}`grimme2021alpb`、ddCOSMO {cite}`ddcosmo2013` 和 "
+"CPCM-X {cite}`cpcmx2023`，它们仅适用于 xTB 方法。这些模型由外部 `xtb` 程序计算；ALPB 也是 ORCA 原生 "
+"xTB 实现的一部分。它们在第 {ref}`sec:modelchemistries.semiempirical.xtb.solvation` "
+"节中有详细描述。"
 
 #: ../../source/contents/essentials/solvationmodels.md:15
 #, python-brace-format
@@ -71,6 +83,10 @@ msgid ""
 "{ref}`sec:essentials.solvationmodels.moist`, the pressure models in Chapter "
 "{ref}`sec:essentials.pressuremodels`."
 msgstr ""
+"**MOIST**，即模块化开源隐式溶剂化工具包 {cite}`wittmann2026moist`，是 ORCA 7.0 中的新功能。MOIST "
+"增加了平滑、无缝隙且随密度变化的空腔，以及从 CPCM 到离子屏蔽、非线性及非局域静电学和压力模型的八种可极化连续介质模型。它在第 "
+"{ref}`sec:essentials.solvationmodels.moist` 节中有详细描述，压力模型在第 "
+"{ref}`sec:essentials.pressuremodels` 章中描述。"
 
 #: ../../source/contents/essentials/solvationmodels.md:17
 #, python-brace-format
@@ -81,10 +97,13 @@ msgid ""
 "{ref}`sec:essentials.solvationmodels.moist.start`). Without them, `CPCM`, "
 "`CPCMC` and `SMD` always run the native implementation."
 msgstr ""
+"原生实现是默认设置。仅当请求了仅限 MOIST 的功能（例如 MOIST 空腔、MOIST 连续介质模型、压力模型或 `%moist` "
+"模块）时，才会使用 MOIST（参见第 {ref}`sec:essentials.solvationmodels.moist.start` "
+"节）。若无上述请求，`CPCM`、`CPCMC` 和 `SMD` 始终运行原生实现。"
 
 #: ../../source/contents/essentials/solvationmodels.md:22
 msgid "Overview"
-msgstr ""
+msgstr "概述"
 
 #: ../../source/contents/essentials/solvationmodels.md:24
 msgid ""
@@ -93,10 +112,11 @@ msgid ""
 " be found and used. It also lists the methods and derivatives available with"
 " each model, and the available solvents."
 msgstr ""
+"本节旨在帮助选择溶剂化模型和空腔，并总结了所有可用的连续介质模型、空腔和压力模型，以及它们的位置和使用方法。此外，本节还列出了每种模型可用的方法、导数以及可用的溶剂。"
 
 #: ../../source/contents/essentials/solvationmodels.md:50
 msgid "Available Models"
-msgstr ""
+msgstr "可用模型"
 
 #: ../../source/contents/essentials/solvationmodels.md:52
 #, python-brace-format
@@ -104,31 +124,32 @@ msgid ""
 "{numref}`table:essentials.solvationmodels.overview.routing` lists all "
 "continuum models."
 msgstr ""
+"{numref}`table:essentials.solvationmodels.overview.routing` 列出了所有连续介质模型。"
 
 #: ../../source/contents/essentials/solvationmodels.md:64
 msgid "Implicit solvation models in ORCA."
-msgstr ""
+msgstr "ORCA 中的隐式溶剂化模型。"
 
 #: ../../source/contents/essentials/solvationmodels.md:68
 #: ../../source/contents/essentials/solvationmodels.md:132
 msgid "Feature"
-msgstr ""
+msgstr "功能"
 
 #: ../../source/contents/essentials/solvationmodels.md:69
 msgid "Simple input"
-msgstr ""
+msgstr "简单输入"
 
 #: ../../source/contents/essentials/solvationmodels.md:70
 #: ../../source/contents/essentials/solvationmodels.md:134
 #: ../../source/contents/essentials/solvationmodels.md:199
 msgid "Section"
-msgstr ""
+msgstr "节"
 
 #: ../../source/contents/essentials/solvationmodels.md:71
 #: ../../source/contents/essentials/solvationmodels.md:135
 #: ../../source/contents/essentials/solvationmodels.md:200
 msgid "Engine"
-msgstr ""
+msgstr "引擎"
 
 #: ../../source/contents/essentials/solvationmodels.md:72
 #: ../../source/contents/essentials/solvationmodels.md:388
@@ -149,11 +170,11 @@ msgstr "{ref}`sec:essentials.solvationmodels.cpcm.detailed`"
 #: ../../source/contents/essentials/solvationmodels.md:209
 #, python-brace-format
 msgid "{rspan}`3` ORCA"
-msgstr ""
+msgstr "{rspan}`3` ORCA"
 
 #: ../../source/contents/essentials/solvationmodels.md:76
 msgid "CPCM with the COSMO $\\varepsilon$ function"
-msgstr ""
+msgstr "使用 COSMO $\\varepsilon$ 函数的 CPCM"
 
 #: ../../source/contents/essentials/solvationmodels.md:77
 msgid "`CPCMC(solvent)`"
@@ -167,7 +188,7 @@ msgstr "{ref}`sec:essentials.solvationmodels.cosmo.detailed`"
 #: ../../source/contents/essentials/solvationmodels.md:79
 #: ../../source/contents/essentials/solvationmodels.md:389
 msgid "SMD"
-msgstr ""
+msgstr "SMD"
 
 #: ../../source/contents/essentials/solvationmodels.md:80
 msgid "`SMD(solvent)`"
@@ -180,7 +201,7 @@ msgstr "{ref}`sec:essentials.solvationmodels.smd.detailed`"
 
 #: ../../source/contents/essentials/solvationmodels.md:82
 msgid "DRACO radii"
-msgstr ""
+msgstr "DRACO 半径"
 
 #: ../../source/contents/essentials/solvationmodels.md:83
 msgid "`DRACO`"
@@ -195,7 +216,7 @@ msgstr "{ref}`sec:essentials.solvationmodels.draco`"
 #: ../../source/contents/essentials/solvationmodels.md:88
 #: ../../source/contents/essentials/solvationmodels.md:300
 msgid "openCOSMO-RS"
-msgstr ""
+msgstr "openCOSMO-RS"
 
 #: ../../source/contents/essentials/solvationmodels.md:86
 msgid "`COSMORS(solvent)`"
@@ -208,7 +229,7 @@ msgstr "{ref}`sec:essentials.solvationmodels.opencosmors`"
 
 #: ../../source/contents/essentials/solvationmodels.md:89
 msgid "ALPB[^alpbnative]"
-msgstr ""
+msgstr "ALPB[^alpbnative]"
 
 #: ../../source/contents/essentials/solvationmodels.md:90
 msgid "`ALPB(solvent)`"
@@ -217,16 +238,16 @@ msgstr "`ALPB(solvent)`"
 #: ../../source/contents/essentials/solvationmodels.md:91
 #, python-brace-format
 msgid "{rspan}`2` {ref}`sec:modelchemistries.semiempirical.xtb.solvation`"
-msgstr ""
+msgstr "{rspan}`2` {ref}`sec:modelchemistries.semiempirical.xtb.solvation`"
 
 #: ../../source/contents/essentials/solvationmodels.md:92
 #, python-brace-format
 msgid "{rspan}`2` xtb"
-msgstr ""
+msgstr "{rspan}`2` xtb"
 
 #: ../../source/contents/essentials/solvationmodels.md:93
 msgid "ddCOSMO"
-msgstr ""
+msgstr "ddCOSMO"
 
 #: ../../source/contents/essentials/solvationmodels.md:94
 msgid "`DDCOSMO(solvent)`"
@@ -234,7 +255,7 @@ msgstr "`DDCOSMO(solvent)`"
 
 #: ../../source/contents/essentials/solvationmodels.md:95
 msgid "CPCM-X"
-msgstr ""
+msgstr "CPCM-X"
 
 #: ../../source/contents/essentials/solvationmodels.md:96
 msgid "`CPCMX(solvent)`"
@@ -243,7 +264,7 @@ msgstr "`CPCMX(solvent)`"
 #: ../../source/contents/essentials/solvationmodels.md:97
 #: ../../source/contents/essentials/solvationmodels.md:4853
 msgid "IEF-PCM"
-msgstr ""
+msgstr "IEF-PCM"
 
 #: ../../source/contents/essentials/solvationmodels.md:98
 msgid "`IEFPCM(solvent)`"
@@ -252,16 +273,16 @@ msgstr "`IEFPCM(solvent)`"
 #: ../../source/contents/essentials/solvationmodels.md:99
 #, python-brace-format
 msgid "{rspan}`1` {ref}`sec:essentials.solvationmodels.moist.models.iefpcm`"
-msgstr ""
+msgstr "{rspan}`1` {ref}`sec:essentials.solvationmodels.moist.models.iefpcm`"
 
 #: ../../source/contents/essentials/solvationmodels.md:100
 #, python-brace-format
 msgid "{rspan}`5` MOIST"
-msgstr ""
+msgstr "{rspan}`5` MOIST"
 
 #: ../../source/contents/essentials/solvationmodels.md:101
 msgid "SS(V)PE"
-msgstr ""
+msgstr "SS(V)PE"
 
 #: ../../source/contents/essentials/solvationmodels.md:102
 msgid "`SSVPE(solvent)`"
@@ -269,7 +290,7 @@ msgstr "`SSVPE(solvent)`"
 
 #: ../../source/contents/essentials/solvationmodels.md:103
 msgid "Linearized Poisson–Boltzmann (LPB)"
-msgstr ""
+msgstr "线性化 Poisson–Boltzmann (LPB)"
 
 #: ../../source/contents/essentials/solvationmodels.md:104
 msgid "`LPB(solvent)`"
@@ -282,7 +303,7 @@ msgstr "{ref}`sec:essentials.solvationmodels.moist.models.lpb`"
 
 #: ../../source/contents/essentials/solvationmodels.md:106
 msgid "Solvation-layer interface condition (SLIC)"
-msgstr ""
+msgstr "溶剂化层界面条件 (SLIC)"
 
 #: ../../source/contents/essentials/solvationmodels.md:107
 msgid "`SLIC(solvent)`"
@@ -295,7 +316,7 @@ msgstr "{ref}`sec:essentials.solvationmodels.moist.models.slic`"
 
 #: ../../source/contents/essentials/solvationmodels.md:109
 msgid "Nonlocal electrostatics (NLE)"
-msgstr ""
+msgstr "非局域静电学 (NLE)"
 
 #: ../../source/contents/essentials/solvationmodels.md:110
 msgid "`NONLOCAL(solvent)`"
@@ -308,7 +329,7 @@ msgstr "{ref}`sec:essentials.solvationmodels.moist.models.nonlocal`"
 
 #: ../../source/contents/essentials/solvationmodels.md:112
 msgid "Dielectric PCM (DPCM)"
-msgstr ""
+msgstr "介电 PCM (DPCM)"
 
 #: ../../source/contents/essentials/solvationmodels.md:113
 msgid "`DPCM(solvent)`"
@@ -325,6 +346,8 @@ msgid ""
 "MOIST also provides `GSOLV` to calculate the solvation free energy in one "
 "run (Section {ref}`sec:essentials.solvationmodels.moist.gsolv`)."
 msgstr ""
+"MOIST 还提供了 `GSOLV` 以在一次运行中计算溶剂化自由能（第 "
+"{ref}`sec:essentials.solvationmodels.moist.gsolv` 节）。"
 
 #: ../../source/contents/essentials/solvationmodels.md:125
 #, python-brace-format
@@ -334,19 +357,22 @@ msgid ""
 "molecule under hydrostatic pressure, in the gas phase or together with a "
 "MOIST continuum model (Chapter {ref}`sec:essentials.pressuremodels`)."
 msgstr ""
+"{numref}`table:essentials.solvationmodels.overview.pressure` "
+"中的压力模型模拟了处于静水压下的分子，无论是在气相中还是与 MOIST 连续介质模型结合使用（第 "
+"{ref}`sec:essentials.pressuremodels` 章）。"
 
 #: ../../source/contents/essentials/solvationmodels.md:128
 msgid "Pressure models in ORCA."
-msgstr ""
+msgstr "ORCA 中的压力模型。"
 
 #: ../../source/contents/essentials/solvationmodels.md:133
 #: ../../source/contents/essentials/solvationmodels.md:198
 msgid "Input"
-msgstr ""
+msgstr "输入"
 
 #: ../../source/contents/essentials/solvationmodels.md:136
 msgid "Pressure–volume work (pV)"
-msgstr ""
+msgstr "压力-体积功 (pV)"
 
 #: ../../source/contents/essentials/solvationmodels.md:137
 #: ../../source/contents/essentials/solvationmodels.md:5071
@@ -361,11 +387,11 @@ msgstr "{ref}`sec:essentials.pressuremodels.pv`"
 #: ../../source/contents/essentials/solvationmodels.md:139
 #, python-brace-format
 msgid "{rspan}`1` MOIST"
-msgstr ""
+msgstr "{rspan}`1` MOIST"
 
 #: ../../source/contents/essentials/solvationmodels.md:140
 msgid "GOSTSHYP"
-msgstr ""
+msgstr "GOSTSHYP"
 
 #: ../../source/contents/essentials/solvationmodels.md:141
 #: ../../source/contents/essentials/solvationmodels.md:5073
@@ -379,7 +405,7 @@ msgstr "{ref}`sec:essentials.pressuremodels.gostshyp`"
 
 #: ../../source/contents/essentials/solvationmodels.md:146
 msgid "Available Cavities"
-msgstr ""
+msgstr "可用空腔"
 
 #: ../../source/contents/essentials/solvationmodels.md:148
 #, python-brace-format
@@ -390,6 +416,7 @@ msgid ""
 " of the cavity therefore directly determine the solvation energy and its "
 "properties."
 msgstr ""
+"空腔是溶质与溶剂之间的边界（{numref}`fig:essentials.solvationmodels.overview.cavities`a）。在空腔内部，溶质处于真空中；在外部，溶剂被视为连续介质。因此，空腔的大小和形状直接决定了溶剂化能及其性质。"
 
 #: ../../source/contents/essentials/solvationmodels.md:152
 msgid ""
@@ -401,31 +428,34 @@ msgid ""
 " surface (d). The SES exhibits a smooth surface and does not contain sharp "
 "edges or crevices."
 msgstr ""
+"大多数空腔由原子中心球体构成。范德华 (vdW) 空腔是这些球体的并集 (b)，通常会进行缩放。在球体上滚动球形溶剂探针会产生另外两个表面：溶剂可及表面"
+" (SAS) 由探针中心轨迹描绘 (c，通常也称为缩放 vdW)，而溶剂排除表面 (SES) 则由探针表面轨迹描绘 (d)。SES "
+"表现为平滑表面，不包含尖锐边缘或缝隙。"
 
 #: ../../source/contents/essentials/solvationmodels.md:164
 msgid "(a) Solute in the solvent (blue)"
-msgstr ""
+msgstr "(a) 溶剂中的溶质（蓝色）"
 
 #: ../../source/contents/essentials/solvationmodels.md:164
 msgid "(b) van der Waals cavity: union of atomic spheres (gray)"
-msgstr ""
+msgstr "(b) 范德华空腔：原子球体的并集（灰色）"
 
 #: ../../source/contents/essentials/solvationmodels.md:164
 msgid ""
 "(c) Solvent-accessible surface (SAS, green): traced by the center of the "
 "probe"
-msgstr ""
+msgstr "(c) 溶剂可及表面 (SAS，绿色)：由探针中心轨迹描绘"
 
 #: ../../source/contents/essentials/solvationmodels.md:164
 msgid ""
 "(d) Solvent-excluded surface (SES, red): traced by the surface of the probe;"
 " fills the crevices"
-msgstr ""
+msgstr "(d) 溶剂排除表面 (SES，红色)：由探针表面轨迹描绘；填充了缝隙"
 
 #: ../../source/contents/essentials/solvationmodels.md:169
 msgid ""
 "Cavities of 3-hydroxypropanoic acid; the blue circle is the solvent probe."
-msgstr ""
+msgstr "3-羟基丙酸的空腔；蓝色圆圈为溶剂探针。"
 
 #: ../../source/contents/essentials/solvationmodels.md:172
 #, python-brace-format
@@ -437,6 +467,9 @@ msgid ""
 "are discussed in Section {ref}`sec:essentials.solvationmodels.moist` "
 "({numref}`fig:essentials.solvationmodels.moist.smoothness`)."
 msgstr ""
+"不仅空腔的形状很重要，其性质也同样重要。在两个球体相交处，表面存在尖锐边缘：在该处，表面法线不连续，曲率未定义，且表面电荷可能变得异常大。这些问题以及平滑空腔如何避免这些问题将在第"
+" {ref}`sec:essentials.solvationmodels.moist` "
+"节中讨论（{numref}`fig:essentials.solvationmodels.moist.smoothness`）。"
 
 #: ../../source/contents/essentials/solvationmodels.md:176
 #, python-brace-format, python-format
@@ -450,6 +483,12 @@ msgid ""
 " a simple-input keyword, or via `CAVITY` in the `%moist` block (Section "
 "{ref}`sec:essentials.solvationmodels.moist.cavities`)."
 msgstr ""
+"{numref}`table:essentials.solvationmodels.overview.cavities` "
+"列出了所有可用空腔、在每个空腔上可用的模型及其性质。ORCA 原生空腔通过 `%cpcm` 模块中的 `surfacetype` 进行选择（第 "
+"{ref}`sec:essentials.solvationmodels.gaussian_charge` 和 "
+"{ref}`sec:essentials.solvationmodels.point_charge` 节），MOIST 空腔则通过简单输入关键字或 "
+"`%moist` 模块中的 `CAVITY` 进行选择（第 "
+"{ref}`sec:essentials.solvationmodels.moist.cavities` 节）。"
 
 #: ../../source/contents/essentials/solvationmodels.md:179
 msgid ""
@@ -461,41 +500,45 @@ msgid ""
 "jump: optimizations oscillate or fail to converge, numerical Hessians become"
 " unreliable, and molecular dynamics does not conserve energy."
 msgstr ""
+"仅有解析梯度和 Hessian 矩阵是不够的：空腔还必须提供一个**平滑势能面 "
+"(PES)**，在该面上能量及其梯度随几何结构连续变化。几何优化、Hessian "
+"计算和分子动力学都依赖于此。如果随着原子移动出现或消失表面点，能量和梯度就会发生跳变：优化过程会振荡或无法收敛，数值 Hessian "
+"变得不可靠，分子动力学也无法守恒能量。"
 
 #: ../../source/contents/essentials/solvationmodels.md:193
 msgid ""
 "Implicit solvation cavities in ORCA. ✓ means that a feature is available, ✗ "
 "that it is not (yet) available."
-msgstr ""
+msgstr "ORCA 中的隐式溶剂化空腔。✓ 表示该功能可用，✗ 表示（目前）不可用。"
 
 #: ../../source/contents/essentials/solvationmodels.md:197
 #: ../../source/contents/essentials/solvationmodels.md:3702
 msgid "Cavity"
-msgstr ""
+msgstr "空腔"
 
 #: ../../source/contents/essentials/solvationmodels.md:201
 msgid "Models"
-msgstr ""
+msgstr "模型"
 
 #: ../../source/contents/essentials/solvationmodels.md:202
 msgid "Smooth PES"
-msgstr ""
+msgstr "平滑 PES"
 
 #: ../../source/contents/essentials/solvationmodels.md:203
 msgid "Crevice-free"
-msgstr ""
+msgstr "无缝隙"
 
 #: ../../source/contents/essentials/solvationmodels.md:204
 msgid "Analytical gradients"
-msgstr ""
+msgstr "解析梯度"
 
 #: ../../source/contents/essentials/solvationmodels.md:205
 msgid "Analytical Hessians"
-msgstr ""
+msgstr "解析 Hessian"
 
 #: ../../source/contents/essentials/solvationmodels.md:206
 msgid "iSwiG: scaled vdW spheres, Gaussian charges (ORCA default)[^iswig]"
-msgstr ""
+msgstr "iSwiG：缩放 vdW 球体，高斯电荷（ORCA 默认）[^iswig]"
 
 #: ../../source/contents/essentials/solvationmodels.md:207
 #, python-format
@@ -511,7 +554,7 @@ msgstr "{ref}`sec:essentials.solvationmodels.gaussian_charge`"
 #: ../../source/contents/essentials/solvationmodels.md:210
 #, python-brace-format
 msgid "{rspan}`3` CPCM, SMD"
-msgstr ""
+msgstr "{rspan}`3` CPCM, SMD"
 
 #: ../../source/contents/essentials/solvationmodels.md:211
 #: ../../source/contents/essentials/solvationmodels.md:213
@@ -1258,7 +1301,7 @@ msgstr "✗"
 
 #: ../../source/contents/essentials/solvationmodels.md:215
 msgid "GEPOL SES, Gaussian charges"
-msgstr ""
+msgstr "GEPOL SES，高斯电荷"
 
 #: ../../source/contents/essentials/solvationmodels.md:216
 #, python-format
@@ -1267,7 +1310,7 @@ msgstr "`%cpcm surfacetype gepol_ses_gaussian`"
 
 #: ../../source/contents/essentials/solvationmodels.md:222
 msgid "GEPOL SES, point charges"
-msgstr ""
+msgstr "GEPOL SES，点电荷"
 
 #: ../../source/contents/essentials/solvationmodels.md:223
 #, python-format
@@ -1282,7 +1325,7 @@ msgstr "{ref}`sec:essentials.solvationmodels.point_charge`"
 
 #: ../../source/contents/essentials/solvationmodels.md:229
 msgid "GEPOL SAS, point charges"
-msgstr ""
+msgstr "GEPOL SAS，点电荷"
 
 #: ../../source/contents/essentials/solvationmodels.md:230
 #, python-format
@@ -1292,7 +1335,7 @@ msgstr "`%cpcm surfacetype gepol_sas`"
 #: ../../source/contents/essentials/solvationmodels.md:236
 #: ../../source/contents/essentials/solvationmodels.md:3707
 msgid "SvdW-DROP (MOIST default)"
-msgstr ""
+msgstr "SvdW-DROP (MOIST 默认值)"
 
 #: ../../source/contents/essentials/solvationmodels.md:237
 msgid "`!SVDW-DROP`"
@@ -1306,18 +1349,18 @@ msgstr "{ref}`sec:essentials.solvationmodels.moist.cavities.svdw`"
 #: ../../source/contents/essentials/solvationmodels.md:239
 #, python-brace-format
 msgid "{rspan}`4` MOIST"
-msgstr ""
+msgstr "{rspan}`4` MOIST"
 
 #: ../../source/contents/essentials/solvationmodels.md:240
 #, python-brace-format
 msgid ""
 "{rspan}`3` CPCM, COSMO, IEF-PCM, SS(V)PE, LPB, SLIC, NLE, DPCM, pV, GOSTSHYP"
-msgstr ""
+msgstr "{rspan}`3` CPCM，COSMO，IEF-PCM，SS(V)PE，LPB，SLIC，NLE，DPCM，pV，GOSTSHYP"
 
 #: ../../source/contents/essentials/solvationmodels.md:245
 #: ../../source/contents/essentials/solvationmodels.md:4164
 msgid "Isodensity-DROP"
-msgstr ""
+msgstr "Isodensity-DROP"
 
 #: ../../source/contents/essentials/solvationmodels.md:246
 msgid "`!ISODENSITY`"
@@ -1331,7 +1374,7 @@ msgstr "{ref}`sec:essentials.solvationmodels.moist.cavities.isodensity`"
 #: ../../source/contents/essentials/solvationmodels.md:252
 #: ../../source/contents/essentials/solvationmodels.md:4355
 msgid "CFC-DROP"
-msgstr ""
+msgstr "CFC-DROP"
 
 #: ../../source/contents/essentials/solvationmodels.md:253
 msgid "`!CFC-DROP`"
@@ -1344,7 +1387,7 @@ msgstr "{ref}`sec:essentials.solvationmodels.moist.cavities.cfc`"
 
 #: ../../source/contents/essentials/solvationmodels.md:259
 msgid "iSwiG: scaled vdW spheres, Gaussian charges[^iswig]"
-msgstr ""
+msgstr "iSwiG：标度 vdW 球体，高斯电荷[^iswig]"
 
 #: ../../source/contents/essentials/solvationmodels.md:260
 msgid "`!ISWIG`"
@@ -1357,7 +1400,7 @@ msgstr "{ref}`sec:essentials.solvationmodels.moist.cavities.iswig`"
 
 #: ../../source/contents/essentials/solvationmodels.md:266
 msgid "SvdW-MT, CFC-MT (marching tetrahedra, reference surfaces only)"
-msgstr ""
+msgstr "SvdW-MT，CFC-MT (行进四面体，仅参考表面)"
 
 #: ../../source/contents/essentials/solvationmodels.md:267
 msgid "`!SVDW-MT`, `!CFC-MT`"
@@ -1370,11 +1413,11 @@ msgstr "{ref}`sec:essentials.solvationmodels.moist.cavities.mt`"
 
 #: ../../source/contents/essentials/solvationmodels.md:269
 msgid "CPCM, COSMO, pV, GOSTSHYP"
-msgstr ""
+msgstr "CPCM，COSMO，pV，GOSTSHYP"
 
 #: ../../source/contents/essentials/solvationmodels.md:283
 msgid "Available Methods and Derivatives"
-msgstr ""
+msgstr "可用方法与导数"
 
 #: ../../source/contents/essentials/solvationmodels.md:285
 msgid ""
@@ -1391,14 +1434,20 @@ msgid ""
 " single points only (see "
 "{numref}`table:essentials.solvationmodels.overview.cavities`)."
 msgstr ""
+"{numref}`table:essentials.solvationmodels.overview.capabilities` "
+"列出了每个溶剂化引擎可用的功能和性质。✓ 表示该计算可用（具有解析导数），“N”表示使用数值导数，✗ 表示尚不可用。各列为引擎：ORCA 代表原生 "
+"CPCM 和 SMD，xTB 代表 ALPB、ddCOSMO 和 CPCM-X，MOIST 代表所有 MOIST 连续介质和压力模型，因为它们的功能由 "
+"MOIST 接口设定，而非由模型本身设定。openCOSMO-RS 仅计算单点的溶剂化自由能 $\\Delta "
+"G_{\\mathrm{S}}$。行进四面体表面并非完整的空腔，而是一种参考离散化；使用它们时，MOIST 仅运行单点计算（参见 "
+"{numref}`table:essentials.solvationmodels.overview.cavities`）。"
 
 #: ../../source/contents/essentials/solvationmodels.md:294
 msgid "Methods and derivatives available with the solvation engines of ORCA."
-msgstr ""
+msgstr "ORCA 溶剂化引擎可用的方法与导数。"
 
 #: ../../source/contents/essentials/solvationmodels.md:298
 msgid "Calculation"
-msgstr ""
+msgstr "计算"
 
 #: ../../source/contents/essentials/solvationmodels.md:299
 msgid "ORCA"
@@ -1406,16 +1455,16 @@ msgstr "ORCA"
 
 #: ../../source/contents/essentials/solvationmodels.md:301
 msgid "xTB"
-msgstr ""
+msgstr "xTB"
 
 #: ../../source/contents/essentials/solvationmodels.md:302
 #: ../../source/contents/essentials/solvationmodels.md:392
 msgid "MOIST"
-msgstr ""
+msgstr "MOIST"
 
 #: ../../source/contents/essentials/solvationmodels.md:303
 msgid "Single point"
-msgstr ""
+msgstr "单点"
 
 #: ../../source/contents/essentials/solvationmodels.md:308
 msgid "Geometry optimization"
@@ -1423,7 +1472,7 @@ msgstr "几何优化"
 
 #: ../../source/contents/essentials/solvationmodels.md:313
 msgid "Frequencies"
-msgstr ""
+msgstr "频率"
 
 #: ../../source/contents/essentials/solvationmodels.md:316
 #: ../../source/contents/essentials/solvationmodels.md:317
@@ -1433,23 +1482,23 @@ msgstr "N"
 
 #: ../../source/contents/essentials/solvationmodels.md:318
 msgid "TD-DFT, CIS"
-msgstr ""
+msgstr "TD-DFT，CIS"
 
 #: ../../source/contents/essentials/solvationmodels.md:323
 msgid "Electric response properties[^seminum]"
-msgstr ""
+msgstr "电响应性质[^seminum]"
 
 #: ../../source/contents/essentials/solvationmodels.md:328
 msgid "NMR (GIAO)"
-msgstr ""
+msgstr "NMR (GIAO)"
 
 #: ../../source/contents/essentials/solvationmodels.md:333
 msgid "Relaxed MP2"
-msgstr ""
+msgstr "弛豫 MP2"
 
 #: ../../source/contents/essentials/solvationmodels.md:338
 msgid "Coupled cluster[^ccmoist]"
-msgstr ""
+msgstr "耦合簇[^ccmoist]"
 
 #: ../../source/contents/essentials/solvationmodels.md:343
 msgid "CASSCF"
@@ -1457,15 +1506,15 @@ msgstr "CASSCF"
 
 #: ../../source/contents/essentials/solvationmodels.md:348
 msgid "QM/MM, point charges, embedding"
-msgstr ""
+msgstr "QM/MM，点电荷，嵌入"
 
 #: ../../source/contents/essentials/solvationmodels.md:353
 msgid "Native xTB (`Native-GFN2-xTB`, ...)"
-msgstr ""
+msgstr "原生 xTB (`Native-GFN2-xTB`，...)"
 
 #: ../../source/contents/essentials/solvationmodels.md:364
 msgid "Available Solvents"
-msgstr ""
+msgstr "可用溶剂"
 
 #: ../../source/contents/essentials/solvationmodels.md:366
 #, python-brace-format
@@ -1479,10 +1528,15 @@ msgid ""
 "is only available with xTB; the solvents of ddCOSMO and CPCM-X are listed in"
 " {numref}`tab:modelchemistries.semiempirical.xtb.solvation.solvents`."
 msgstr ""
+"{numref}`table:list-solvents` 列出了按名称可用的溶剂，例如 `CPCM(water)`。原生 CPCM 的介电常数为 "
+"293.15 K 下的值 {cite}`crcchemistry2014`，氨除外，其沸点为 239.81 K。MOIST 从明尼苏达溶剂化数据库 "
+"{cite}`marenich2012mnsol` 获取其溶剂描述符；对于其他模型，请参阅相应来源 "
+"{cite}`marenich2009,cpcmx2023`。ALPB 仅在 xTB 中可用；ddCOSMO 和 CPCM-X 的溶剂列于 "
+"{numref}`tab:modelchemistries.semiempirical.xtb.solvation.solvents` 中。"
 
 #: ../../source/contents/essentials/solvationmodels.md:371
 msgid "Any other solvent can be defined using its descriptors:"
-msgstr ""
+msgstr "任何其他溶剂均可使用其描述符定义："
 
 #: ../../source/contents/essentials/solvationmodels.md:373
 #, python-brace-format, python-format
@@ -1491,6 +1545,8 @@ msgid ""
 "`refrac` in the `%cpcm` block (Section "
 "{ref}`sec:essentials.solvationmodels.keyword-list.detailed`)."
 msgstr ""
+"**原生 CPCM**：`%cpcm` 块中的介电常数 `epsilon` 和折射率 `refrac`（第 "
+"{ref}`sec:essentials.solvationmodels.keyword-list.detailed` 节）。"
 
 #: ../../source/contents/essentials/solvationmodels.md:374
 #, python-brace-format, python-format
@@ -1499,6 +1555,8 @@ msgid ""
 " `solg`, in the `%cpcm` block (Section "
 "{ref}`sec:essentials.solvationmodels.smd.detailed`)."
 msgstr ""
+"**SMD**：此外，`%cpcm` 块中的 SMD 描述符，如 `soln`、`sola`、`solb` 和 `solg`（第 "
+"{ref}`sec:essentials.solvationmodels.smd.detailed` 节）。"
 
 #: ../../source/contents/essentials/solvationmodels.md:375
 #, python-brace-format, python-format
@@ -1507,6 +1565,8 @@ msgid ""
 "`%cosmors` block (Section "
 "{ref}`sec:essentials.solvationmodels.opencosmors.keywords`)."
 msgstr ""
+"**openCOSMO-RS**：`%cosmors` 块中通过 `solventfilename` 给出的溶剂文件（第 "
+"{ref}`sec:essentials.solvationmodels.opencosmors.keywords` 节）。"
 
 #: ../../source/contents/essentials/solvationmodels.md:376
 #, python-brace-format, python-format
@@ -1515,23 +1575,25 @@ msgid ""
 " further descriptors (Section "
 "{ref}`sec:essentials.solvationmodels.moist.solvents`)."
 msgstr ""
+"**MOIST**：`%moist` 的 `%solvent` 子块，包含 `epsilon`、`refrac` 及其他描述符（第 "
+"{ref}`sec:essentials.solvationmodels.moist.solvents` 节）。"
 
 #: ../../source/contents/essentials/solvationmodels.md:378
 msgid "**List of all solvents**"
-msgstr ""
+msgstr "**所有溶剂列表**"
 
 #: ../../source/contents/essentials/solvationmodels.md:383
 msgid ""
 "Solvents available for the native CPCM, SMD, openCOSMO-RS, ALPB and MOIST."
-msgstr ""
+msgstr "原生 CPCM、SMD、openCOSMO-RS、ALPB 和 MOIST 可用的溶剂。"
 
 #: ../../source/contents/essentials/solvationmodels.md:387
 msgid "Solvent"
-msgstr ""
+msgstr "溶剂"
 
 #: ../../source/contents/essentials/solvationmodels.md:390
 msgid "COSMO-RS"
-msgstr ""
+msgstr "COSMO-RS"
 
 #: ../../source/contents/essentials/solvationmodels.md:391
 msgid "ALPB"
@@ -1539,31 +1601,31 @@ msgstr "ALPB"
 
 #: ../../source/contents/essentials/solvationmodels.md:393
 msgid "1,1,1-trichloroethane"
-msgstr ""
+msgstr "1,1,1-三氯乙烷"
 
 #: ../../source/contents/essentials/solvationmodels.md:399
 msgid "1,1,2-trichloroethane"
-msgstr ""
+msgstr "1,1,2-三氯乙烷"
 
 #: ../../source/contents/essentials/solvationmodels.md:405
 msgid "1,2,4-trimethylbenzene"
-msgstr ""
+msgstr "1,2,4-三甲苯"
 
 #: ../../source/contents/essentials/solvationmodels.md:411
 msgid "1,2-dibromoethane"
-msgstr ""
+msgstr "1,2-二溴乙烷"
 
 #: ../../source/contents/essentials/solvationmodels.md:417
 msgid "1,2-dichloroethane"
-msgstr ""
+msgstr "1,2-二氯乙烷"
 
 #: ../../source/contents/essentials/solvationmodels.md:423
 msgid "1,2-ethanediol"
-msgstr ""
+msgstr "1,2-乙二醇"
 
 #: ../../source/contents/essentials/solvationmodels.md:429
 msgid "1,4-dioxane / dioxane"
-msgstr ""
+msgstr "1,4-二氧六环 / 二氧六环"
 
 #: ../../source/contents/essentials/solvationmodels.md:435
 msgid "1-bromo-2-methylpropane"
@@ -1571,7 +1633,7 @@ msgstr "1-bromo-2-methylpropane"
 
 #: ../../source/contents/essentials/solvationmodels.md:441
 msgid "1-bromooctane / bromooctane"
-msgstr ""
+msgstr "1-溴辛烷 / 溴辛烷"
 
 #: ../../source/contents/essentials/solvationmodels.md:447
 msgid "1-bromopentane"
@@ -1583,11 +1645,11 @@ msgstr "1-bromopropane"
 
 #: ../../source/contents/essentials/solvationmodels.md:459
 msgid "1-butanol / butanol"
-msgstr ""
+msgstr "1-丁醇 / 丁醇"
 
 #: ../../source/contents/essentials/solvationmodels.md:465
 msgid "1-chlorohexane / chlorohexane"
-msgstr ""
+msgstr "1-氯己烷 / 氯己烷"
 
 #: ../../source/contents/essentials/solvationmodels.md:471
 msgid "1-chloropentane"
@@ -1599,7 +1661,7 @@ msgstr "1-chloropropane"
 
 #: ../../source/contents/essentials/solvationmodels.md:483
 msgid "1-decanol / decanol"
-msgstr ""
+msgstr "1-癸醇 / 癸醇"
 
 #: ../../source/contents/essentials/solvationmodels.md:489
 msgid "1-fluorooctane"
@@ -1607,11 +1669,11 @@ msgstr "1-fluorooctane"
 
 #: ../../source/contents/essentials/solvationmodels.md:495
 msgid "1-heptanol / heptanol"
-msgstr ""
+msgstr "1-庚醇 / 庚醇"
 
 #: ../../source/contents/essentials/solvationmodels.md:501
 msgid "1-hexanol / hexanol"
-msgstr ""
+msgstr "1-己醇 / 己醇"
 
 #: ../../source/contents/essentials/solvationmodels.md:507
 msgid "1-hexene"
@@ -1627,7 +1689,7 @@ msgstr "1-iodobutane"
 
 #: ../../source/contents/essentials/solvationmodels.md:525
 msgid "1-iodohexadecane / hexadecyliodide"
-msgstr ""
+msgstr "1-碘代十六烷 / 十六烷基碘"
 
 #: ../../source/contents/essentials/solvationmodels.md:531
 msgid "1-iodopentane"
@@ -1643,15 +1705,15 @@ msgstr "1-nitropropane"
 
 #: ../../source/contents/essentials/solvationmodels.md:549
 msgid "1-nonanol / nonanol"
-msgstr ""
+msgstr "1-壬醇 / 壬醇"
 
 #: ../../source/contents/essentials/solvationmodels.md:555
 msgid "1-octanol / octanol"
-msgstr ""
+msgstr "1-辛醇 / 辛醇"
 
 #: ../../source/contents/essentials/solvationmodels.md:561
 msgid "1-pentanol / pentanol"
-msgstr ""
+msgstr "1-戊醇 / 戊醇"
 
 #: ../../source/contents/essentials/solvationmodels.md:567
 msgid "1-pentene"
@@ -1659,27 +1721,27 @@ msgstr "1-pentene"
 
 #: ../../source/contents/essentials/solvationmodels.md:573
 msgid "1-propanol / propanol"
-msgstr ""
+msgstr "1-丙醇 / 丙醇"
 
 #: ../../source/contents/essentials/solvationmodels.md:579
 msgid "2,2,2-trifluoroethanol"
-msgstr ""
+msgstr "2,2,2-三氟乙醇"
 
 #: ../../source/contents/essentials/solvationmodels.md:585
 msgid "2,2,4-trimethylpentane / isooctane"
-msgstr ""
+msgstr "2,2,4-三甲基戊烷 / 异辛烷"
 
 #: ../../source/contents/essentials/solvationmodels.md:591
 msgid "2,4-dimethylpentane"
-msgstr ""
+msgstr "2,4-二甲基戊烷"
 
 #: ../../source/contents/essentials/solvationmodels.md:597
 msgid "2,4-dimethylpyridine"
-msgstr ""
+msgstr "2,4-二甲基吡啶"
 
 #: ../../source/contents/essentials/solvationmodels.md:603
 msgid "2,6-dimethylpyridine"
-msgstr ""
+msgstr "2,6-二甲基吡啶"
 
 #: ../../source/contents/essentials/solvationmodels.md:609
 msgid "2-bromopropane"
@@ -1687,7 +1749,7 @@ msgstr "2-bromopropane"
 
 #: ../../source/contents/essentials/solvationmodels.md:615
 msgid "2-butanol / secbutanol"
-msgstr ""
+msgstr "2-丁醇 / 仲丁醇"
 
 #: ../../source/contents/essentials/solvationmodels.md:621
 msgid "2-chlorobutane"
@@ -1703,11 +1765,11 @@ msgstr "2-hexanone"
 
 #: ../../source/contents/essentials/solvationmodels.md:639
 msgid "2-methoxyethanol / methoxyethanol"
-msgstr ""
+msgstr "2-甲氧基乙醇 / 甲氧基乙醇"
 
 #: ../../source/contents/essentials/solvationmodels.md:645
 msgid "2-methyl-1-propanol / isobutanol"
-msgstr ""
+msgstr "2-甲基-1-丙醇 / 异丁醇"
 
 #: ../../source/contents/essentials/solvationmodels.md:651
 msgid "2-methyl-2-propanol"
@@ -1719,7 +1781,7 @@ msgstr "2-methylpentane"
 
 #: ../../source/contents/essentials/solvationmodels.md:663
 msgid "2-methylpyridine / 2methylpyridine"
-msgstr ""
+msgstr "2-甲基吡啶 / 2methylpyridine"
 
 #: ../../source/contents/essentials/solvationmodels.md:669
 msgid "2-nitropropane"
@@ -1735,7 +1797,7 @@ msgstr "2-pentanone"
 
 #: ../../source/contents/essentials/solvationmodels.md:687
 msgid "2-propanol / isopropanol"
-msgstr ""
+msgstr "2-丙醇 / 异丙醇"
 
 #: ../../source/contents/essentials/solvationmodels.md:693
 msgid "2-propen-1-ol"
@@ -1759,7 +1821,7 @@ msgstr "4-heptanone"
 
 #: ../../source/contents/essentials/solvationmodels.md:723
 msgid "4-methyl-2-pentanone / 4methyl2pentanone"
-msgstr ""
+msgstr "4-甲基-2-戊酮 / 4methyl2pentanone"
 
 #: ../../source/contents/essentials/solvationmodels.md:729
 msgid "4-methylpyridine"
@@ -1771,512 +1833,512 @@ msgstr "5-nonanone"
 
 #: ../../source/contents/essentials/solvationmodels.md:741
 msgid "acetic acid / aceticacid"
-msgstr ""
+msgstr "乙酸 / 醋酸"
 
 #: ../../source/contents/essentials/solvationmodels.md:747
 msgid "acetone"
-msgstr ""
+msgstr "丙酮"
 
 #: ../../source/contents/essentials/solvationmodels.md:753
 msgid "acetonitrile / mecn / ch3cn"
-msgstr ""
+msgstr "乙腈 / mecn / ch3cn"
 
 #: ../../source/contents/essentials/solvationmodels.md:759
 msgid "acetophenone"
-msgstr ""
+msgstr "苯乙酮"
 
 #: ../../source/contents/essentials/solvationmodels.md:765
 msgid "ammonia"
-msgstr ""
+msgstr "氨"
 
 #: ../../source/contents/essentials/solvationmodels.md:771
 msgid "aniline"
-msgstr ""
+msgstr "苯胺"
 
 #: ../../source/contents/essentials/solvationmodels.md:777
 msgid "anisole"
-msgstr ""
+msgstr "苯甲醚"
 
 #: ../../source/contents/essentials/solvationmodels.md:783
 msgid "benzaldehyde"
-msgstr ""
+msgstr "苯甲醛"
 
 #: ../../source/contents/essentials/solvationmodels.md:789
 msgid "benzene"
-msgstr ""
+msgstr "苯"
 
 #: ../../source/contents/essentials/solvationmodels.md:795
 msgid "benzonitrile"
-msgstr ""
+msgstr "苯甲腈"
 
 #: ../../source/contents/essentials/solvationmodels.md:801
 msgid "benzyl alcohol / benzylalcohol"
-msgstr ""
+msgstr "苯甲醇 / 苄醇"
 
 #: ../../source/contents/essentials/solvationmodels.md:807
 msgid "bromobenzene"
-msgstr ""
+msgstr "溴苯"
 
 #: ../../source/contents/essentials/solvationmodels.md:813
 msgid "bromoethane"
-msgstr ""
+msgstr "溴乙烷"
 
 #: ../../source/contents/essentials/solvationmodels.md:819
 msgid "bromoform"
-msgstr ""
+msgstr "溴仿"
 
 #: ../../source/contents/essentials/solvationmodels.md:825
 msgid "butanal"
-msgstr ""
+msgstr "丁醛"
 
 #: ../../source/contents/essentials/solvationmodels.md:831
 msgid "butanoic acid"
-msgstr ""
+msgstr "丁酸"
 
 #: ../../source/contents/essentials/solvationmodels.md:837
 msgid "butanone"
-msgstr ""
+msgstr "丁酮"
 
 #: ../../source/contents/essentials/solvationmodels.md:843
 msgid "butanonitrile"
-msgstr ""
+msgstr "丁腈"
 
 #: ../../source/contents/essentials/solvationmodels.md:849
 msgid "butyl ethanoate / butyl acetate / butylacetate"
-msgstr ""
+msgstr "乙酸丁酯 / 丁酸乙酯"
 
 #: ../../source/contents/essentials/solvationmodels.md:855
 msgid "butylamine"
-msgstr ""
+msgstr "丁胺"
 
 #: ../../source/contents/essentials/solvationmodels.md:861
 msgid "n-butylbenzene / butylbenzene"
-msgstr ""
+msgstr "正丁基苯 / 丁基苯"
 
 #: ../../source/contents/essentials/solvationmodels.md:867
 msgid "sec-butylbenzene / secbutylbenzene"
-msgstr ""
+msgstr "仲丁基苯"
 
 #: ../../source/contents/essentials/solvationmodels.md:873
 msgid "tert-butylbenzene / tbutylbenzene"
-msgstr ""
+msgstr "叔丁基苯"
 
 #: ../../source/contents/essentials/solvationmodels.md:879
 msgid "carbon disulfide / carbondisulfide / cs2"
-msgstr ""
+msgstr "二硫化碳 / cs2"
 
 #: ../../source/contents/essentials/solvationmodels.md:885
 msgid "carbon tetrachloride / ccl4"
-msgstr ""
+msgstr "四氯化碳 / ccl4"
 
 #: ../../source/contents/essentials/solvationmodels.md:891
 msgid "chlorobenzene"
-msgstr ""
+msgstr "氯苯"
 
 #: ../../source/contents/essentials/solvationmodels.md:897
 msgid "chloroform / chcl3"
-msgstr ""
+msgstr "氯仿 / chcl3"
 
 #: ../../source/contents/essentials/solvationmodels.md:903
 msgid "a-chlorotoluene"
-msgstr ""
+msgstr "α-氯甲苯"
 
 #: ../../source/contents/essentials/solvationmodels.md:909
 msgid "o-chlorotoluene"
-msgstr ""
+msgstr "邻氯甲苯"
 
 #: ../../source/contents/essentials/solvationmodels.md:915
 msgid "conductor"
-msgstr ""
+msgstr "导体"
 
 #: ../../source/contents/essentials/solvationmodels.md:921
 msgid "m-cresol / mcresol"
-msgstr ""
+msgstr "间甲酚"
 
 #: ../../source/contents/essentials/solvationmodels.md:927
 msgid "o-cresol"
-msgstr ""
+msgstr "邻甲酚"
 
 #: ../../source/contents/essentials/solvationmodels.md:933
 msgid "cyclohexane"
-msgstr ""
+msgstr "环己烷"
 
 #: ../../source/contents/essentials/solvationmodels.md:939
 msgid "cyclohexanone"
-msgstr ""
+msgstr "环己酮"
 
 #: ../../source/contents/essentials/solvationmodels.md:945
 msgid "cyclopentane"
-msgstr ""
+msgstr "环戊烷"
 
 #: ../../source/contents/essentials/solvationmodels.md:951
 msgid "cyclopentanol"
-msgstr ""
+msgstr "环戊醇"
 
 #: ../../source/contents/essentials/solvationmodels.md:957
 msgid "cyclopentanone"
-msgstr ""
+msgstr "环戊酮"
 
 #: ../../source/contents/essentials/solvationmodels.md:963
 msgid "decalin"
-msgstr ""
+msgstr "十氢萘"
 
 #: ../../source/contents/essentials/solvationmodels.md:969
 msgid "cis-decalin"
-msgstr ""
+msgstr "顺式十氢萘"
 
 #: ../../source/contents/essentials/solvationmodels.md:975
 msgid "n-decane / decane"
-msgstr ""
+msgstr "正癸烷 / 癸烷"
 
 #: ../../source/contents/essentials/solvationmodels.md:981
 msgid "dibromomethane"
-msgstr ""
+msgstr "二溴甲烷"
 
 #: ../../source/contents/essentials/solvationmodels.md:987
 msgid "dibutylether"
-msgstr ""
+msgstr "二丁醚"
 
 #: ../../source/contents/essentials/solvationmodels.md:993
 msgid "o-dichlorobenzene / odichlorobenzene"
-msgstr ""
+msgstr "邻二氯苯"
 
 #: ../../source/contents/essentials/solvationmodels.md:999
 msgid "e-1,2-dichloroethene"
-msgstr ""
+msgstr "反-1,2-二氯乙烯"
 
 #: ../../source/contents/essentials/solvationmodels.md:1005
 msgid "z-1,2-dichloroethene"
-msgstr ""
+msgstr "顺-1,2-二氯乙烯"
 
 #: ../../source/contents/essentials/solvationmodels.md:1011
 msgid "dichloromethane / ch2cl2 / dcm"
-msgstr ""
+msgstr "二氯甲烷 / ch2cl2 / dcm"
 
 #: ../../source/contents/essentials/solvationmodels.md:1017
 msgid "diethyl ether / diethylether"
-msgstr ""
+msgstr "乙醚"
 
 #: ../../source/contents/essentials/solvationmodels.md:1023
 msgid "diethyl sulfide"
-msgstr ""
+msgstr "二乙硫醚"
 
 #: ../../source/contents/essentials/solvationmodels.md:1029
 msgid "diethylamine"
-msgstr ""
+msgstr "二乙胺"
 
 #: ../../source/contents/essentials/solvationmodels.md:1035
 msgid "diiodomethane"
-msgstr ""
+msgstr "二碘甲烷"
 
 #: ../../source/contents/essentials/solvationmodels.md:1041
 msgid "diisopropyl ether / diisopropylether"
-msgstr ""
+msgstr "二异丙醚"
 
 #: ../../source/contents/essentials/solvationmodels.md:1047
 msgid "cis-1,2-dimethylcyclohexane"
-msgstr ""
+msgstr "顺式-1,2-二甲基环己烷"
 
 #: ../../source/contents/essentials/solvationmodels.md:1053
 msgid "dimethyl disulfide"
-msgstr ""
+msgstr "二甲基二硫醚"
 
 #: ../../source/contents/essentials/solvationmodels.md:1059
 msgid "n,n-dimethylacetamide / dimethylacetamide"
-msgstr ""
+msgstr "N,N-二甲基乙酰胺"
 
 #: ../../source/contents/essentials/solvationmodels.md:1065
 msgid "n,n-dimethylformamide / dimethylformamide / dmf"
-msgstr ""
+msgstr "N,N-二甲基甲酰胺 / 二甲基甲酰胺 / DMF"
 
 #: ../../source/contents/essentials/solvationmodels.md:1071
 msgid "dimethylsulfoxide / dmso"
-msgstr ""
+msgstr "二甲基亚砜 / DMSO"
 
 #: ../../source/contents/essentials/solvationmodels.md:1077
 msgid "diphenylether"
-msgstr ""
+msgstr "二苯醚"
 
 #: ../../source/contents/essentials/solvationmodels.md:1083
 msgid "dipropylamine"
-msgstr ""
+msgstr "二丙胺"
 
 #: ../../source/contents/essentials/solvationmodels.md:1089
 msgid "n-dodecane / dodecane"
-msgstr ""
+msgstr "正十二烷 / 十二烷"
 
 #: ../../source/contents/essentials/solvationmodels.md:1095
 msgid "ethanethiol"
-msgstr ""
+msgstr "乙硫醇"
 
 #: ../../source/contents/essentials/solvationmodels.md:1101
 msgid "ethanol"
-msgstr ""
+msgstr "乙醇"
 
 #: ../../source/contents/essentials/solvationmodels.md:1107
 msgid "ethyl acetate / ethylacetate / ethanoate"
-msgstr ""
+msgstr "乙酸乙酯 / 乙酸乙酯 / 乙酸乙酯"
 
 #: ../../source/contents/essentials/solvationmodels.md:1113
 msgid "ethyl methanoate"
-msgstr ""
+msgstr "甲酸乙酯"
 
 #: ../../source/contents/essentials/solvationmodels.md:1119
 msgid "ethyl phenyl ether / ethoxybenzene"
-msgstr ""
+msgstr "苯乙醚 / 乙氧基苯"
 
 #: ../../source/contents/essentials/solvationmodels.md:1125
 msgid "ethylbenzene"
-msgstr ""
+msgstr "乙苯"
 
 #: ../../source/contents/essentials/solvationmodels.md:1131
 msgid "fluorobenzene"
-msgstr ""
+msgstr "氟苯"
 
 #: ../../source/contents/essentials/solvationmodels.md:1137
 msgid "formamide"
-msgstr ""
+msgstr "甲酰胺"
 
 #: ../../source/contents/essentials/solvationmodels.md:1143
 msgid "formic acid"
-msgstr ""
+msgstr "甲酸"
 
 #: ../../source/contents/essentials/solvationmodels.md:1149
 msgid "furan / furane"
-msgstr ""
+msgstr "呋喃 / 呋喃"
 
 #: ../../source/contents/essentials/solvationmodels.md:1155
 msgid "n-heptane / heptane"
-msgstr ""
+msgstr "正庚烷 / 庚烷"
 
 #: ../../source/contents/essentials/solvationmodels.md:1161
 msgid "n-hexadecane / hexadecane"
-msgstr ""
+msgstr "正十六烷 / 十六烷"
 
 #: ../../source/contents/essentials/solvationmodels.md:1167
 msgid "n-hexane / hexane"
-msgstr ""
+msgstr "正己烷 / 己烷"
 
 #: ../../source/contents/essentials/solvationmodels.md:1173
 msgid "hexanoic acid"
-msgstr ""
+msgstr "己酸"
 
 #: ../../source/contents/essentials/solvationmodels.md:1179
 msgid "iodobenzene"
-msgstr ""
+msgstr "碘苯"
 
 #: ../../source/contents/essentials/solvationmodels.md:1185
 msgid "iodoethane"
-msgstr ""
+msgstr "碘乙烷"
 
 #: ../../source/contents/essentials/solvationmodels.md:1191
 msgid "iodomethane"
-msgstr ""
+msgstr "碘甲烷"
 
 #: ../../source/contents/essentials/solvationmodels.md:1197
 msgid "isopropylbenzene"
-msgstr ""
+msgstr "异丙苯"
 
 #: ../../source/contents/essentials/solvationmodels.md:1203
 msgid "p-isopropyltoluene / isopropyltoluene"
-msgstr ""
+msgstr "对异丙基甲苯 / 异丙基甲苯"
 
 #: ../../source/contents/essentials/solvationmodels.md:1209
 msgid "mesitylene"
-msgstr ""
+msgstr "均三甲苯"
 
 #: ../../source/contents/essentials/solvationmodels.md:1215
 msgid "methanol"
-msgstr ""
+msgstr "甲醇"
 
 #: ../../source/contents/essentials/solvationmodels.md:1221
 msgid "methyl benzoate"
-msgstr ""
+msgstr "苯甲酸甲酯"
 
 #: ../../source/contents/essentials/solvationmodels.md:1227
 msgid "methyl butanoate"
-msgstr ""
+msgstr "丁酸甲酯"
 
 #: ../../source/contents/essentials/solvationmodels.md:1233
 msgid "methyl ethanoate"
-msgstr ""
+msgstr "乙酸甲酯"
 
 #: ../../source/contents/essentials/solvationmodels.md:1239
 msgid "methyl methanoate"
-msgstr ""
+msgstr "甲酸甲酯"
 
 #: ../../source/contents/essentials/solvationmodels.md:1245
 msgid "methyl propanoate"
-msgstr ""
+msgstr "丙酸甲酯"
 
 #: ../../source/contents/essentials/solvationmodels.md:1251
 msgid "n-methylaniline"
-msgstr ""
+msgstr "N-甲基苯胺"
 
 #: ../../source/contents/essentials/solvationmodels.md:1257
 msgid "methylcyclohexane"
-msgstr ""
+msgstr "甲基环己烷"
 
 #: ../../source/contents/essentials/solvationmodels.md:1263
 msgid "n-methylformamide / methylformamide"
-msgstr ""
+msgstr "N-甲基甲酰胺 / 甲基甲酰胺"
 
 #: ../../source/contents/essentials/solvationmodels.md:1269
 msgid "nitrobenzene / phno2"
-msgstr ""
+msgstr "硝基苯 / PHNO2"
 
 #: ../../source/contents/essentials/solvationmodels.md:1275
 msgid "nitroethane"
-msgstr ""
+msgstr "硝基乙烷"
 
 #: ../../source/contents/essentials/solvationmodels.md:1281
 msgid "nitromethane / meno2"
-msgstr ""
+msgstr "硝基甲烷 / MENO2"
 
 #: ../../source/contents/essentials/solvationmodels.md:1287
 msgid "o-nitrotoluene / onitrotoluene"
-msgstr ""
+msgstr "邻硝基甲苯 / ONITROTOLUENE"
 
 #: ../../source/contents/essentials/solvationmodels.md:1293
 msgid "n-nonane / nonane"
-msgstr ""
+msgstr "正壬烷 / 壬烷"
 
 #: ../../source/contents/essentials/solvationmodels.md:1299
 msgid "n-octane / octane"
-msgstr ""
+msgstr "正辛烷 / 辛烷"
 
 #: ../../source/contents/essentials/solvationmodels.md:1305
 msgid "n-pentadecane / pentadecane"
-msgstr ""
+msgstr "正十五烷 / 十五烷"
 
 #: ../../source/contents/essentials/solvationmodels.md:1311
 msgid "octanol(wet) / wetoctanol / woctanol"
-msgstr ""
+msgstr "辛醇（湿） / 湿辛醇 / WOCTANOL"
 
 #: ../../source/contents/essentials/solvationmodels.md:1317
 msgid "pentanal"
-msgstr ""
+msgstr "戊醛"
 
 #: ../../source/contents/essentials/solvationmodels.md:1323
 msgid "n-pentane / pentane"
-msgstr ""
+msgstr "正戊烷 / 戊烷"
 
 #: ../../source/contents/essentials/solvationmodels.md:1329
 msgid "pentanoic acid"
-msgstr ""
+msgstr "戊酸"
 
 #: ../../source/contents/essentials/solvationmodels.md:1335
 msgid "pentyl ethanoate"
-msgstr ""
+msgstr "乙酸戊酯"
 
 #: ../../source/contents/essentials/solvationmodels.md:1341
 msgid "pentylamine"
-msgstr ""
+msgstr "戊胺"
 
 #: ../../source/contents/essentials/solvationmodels.md:1347
 msgid "perfluorobenzene / hexafluorobenzene"
-msgstr ""
+msgstr "全氟苯 / 六氟苯"
 
 #: ../../source/contents/essentials/solvationmodels.md:1353
 msgid "phenol"
-msgstr ""
+msgstr "苯酚"
 
 #: ../../source/contents/essentials/solvationmodels.md:1359
 msgid "propanal"
-msgstr ""
+msgstr "丙醛"
 
 #: ../../source/contents/essentials/solvationmodels.md:1365
 msgid "propanoic acid"
-msgstr ""
+msgstr "丙酸"
 
 #: ../../source/contents/essentials/solvationmodels.md:1371
 msgid "propanonitrile"
-msgstr ""
+msgstr "丙腈"
 
 #: ../../source/contents/essentials/solvationmodels.md:1377
 msgid "propyl ethanoate"
-msgstr ""
+msgstr "乙酸丙酯"
 
 #: ../../source/contents/essentials/solvationmodels.md:1383
 msgid "propylamine"
-msgstr ""
+msgstr "丙胺"
 
 #: ../../source/contents/essentials/solvationmodels.md:1389
 msgid "pyridine"
-msgstr ""
+msgstr "吡啶"
 
 #: ../../source/contents/essentials/solvationmodels.md:1395
 msgid "tetrachloroethene / c2cl4"
-msgstr ""
+msgstr "四氯乙烯 / C2CL4"
 
 #: ../../source/contents/essentials/solvationmodels.md:1401
 msgid "tetrahydrofuran / thf"
-msgstr ""
+msgstr "四氢呋喃 / THF"
 
 #: ../../source/contents/essentials/solvationmodels.md:1407
 msgid ""
 "tetrahydrothiophene-s,s-dioxide / tetrahydrothiophenedioxide / sulfolane"
-msgstr ""
+msgstr "四氢噻吩-1,1-二氧化物 / 四氢噻吩二氧化物 / 环丁砜"
 
 #: ../../source/contents/essentials/solvationmodels.md:1413
 msgid "tetralin"
-msgstr ""
+msgstr "四氢萘"
 
 #: ../../source/contents/essentials/solvationmodels.md:1419
 msgid "thiophene"
-msgstr ""
+msgstr "噻吩"
 
 #: ../../source/contents/essentials/solvationmodels.md:1425
 msgid "thiophenol"
-msgstr ""
+msgstr "苯硫酚"
 
 #: ../../source/contents/essentials/solvationmodels.md:1431
 msgid "toluene"
-msgstr ""
+msgstr "甲苯"
 
 #: ../../source/contents/essentials/solvationmodels.md:1437
 msgid "trans-decalin"
-msgstr ""
+msgstr "反式十氢萘"
 
 #: ../../source/contents/essentials/solvationmodels.md:1443
 msgid "tributylphosphate"
-msgstr ""
+msgstr "磷酸三丁酯"
 
 #: ../../source/contents/essentials/solvationmodels.md:1449
 msgid "trichloroethene"
-msgstr ""
+msgstr "三氯乙烯"
 
 #: ../../source/contents/essentials/solvationmodels.md:1455
 msgid "triethylamine"
-msgstr ""
+msgstr "三乙胺"
 
 #: ../../source/contents/essentials/solvationmodels.md:1461
 msgid "n-undecane / undecane"
-msgstr ""
+msgstr "正十一烷 / 十一烷"
 
 #: ../../source/contents/essentials/solvationmodels.md:1467
 msgid "water / h2o"
-msgstr ""
+msgstr "水 / h2o"
 
 #: ../../source/contents/essentials/solvationmodels.md:1473
 msgid "xylene"
-msgstr ""
+msgstr "二甲苯"
 
 #: ../../source/contents/essentials/solvationmodels.md:1479
 msgid "m-xylene"
-msgstr ""
+msgstr "间二甲苯"
 
 #: ../../source/contents/essentials/solvationmodels.md:1485
 msgid "o-xylene"
-msgstr ""
+msgstr "邻二甲苯"
 
 #: ../../source/contents/essentials/solvationmodels.md:1491
 msgid "p-xylene"
-msgstr ""
+msgstr "对二甲苯"
 
 #: ../../source/contents/essentials/solvationmodels.md:1500
 msgid "ORCA Native Solvation"
-msgstr ""
+msgstr "ORCA 原生溶剂化"
 
 #: ../../source/contents/essentials/solvationmodels.md:1502
 msgid ""
@@ -2284,6 +2346,8 @@ msgid ""
 "types of calculations can be performed using a polarizable continuum with a "
 "realistic van der Waals cavity as summarized below:"
 msgstr ""
+"C-PCM 和 SMD 均为 ORCA 原生实现。利用这些模型，可以基于具有真实 van der Waals "
+"空腔的可极化连续介质进行多种类型的计算，总结如下："
 
 #: ../../source/contents/essentials/solvationmodels.md:1505
 msgid ""
@@ -2337,6 +2401,11 @@ msgid ""
 "use of implicit solvation in multiscale calculations in Section "
 "{ref}`sec:oniom`."
 msgstr ""
+"原生实现及其用法在 "
+"{ref}`sec:essentials.solvationmodels.cpcm.detailed`、{ref}`sec:essentials.solvationmodels.smd.detailed`、{ref}`sec:essentials.solvationmodels.draco`、{ref}`sec:essentials.solvationmodels.opencosmors`"
+" 和 {ref}`sec:essentials.solvationmodels.cc` 小节中描述。xtb 的溶剂化模型在 "
+"{ref}`sec:modelchemistries.semiempirical.xtb` 小节中描述，多尺度计算中隐式溶剂化的使用在 "
+"{ref}`sec:oniom` 小节中描述。"
 
 #: ../../source/contents/essentials/solvationmodels.md:1536
 msgid "The Conductor-like Polarizable Continuum Model (C-PCM)"
@@ -2567,6 +2636,14 @@ msgid ""
 "available through MOIST (Section "
 "{ref}`sec:essentials.solvationmodels.moist.cavities`)."
 msgstr ""
+"溶质周围空腔的类型以及 ORCA 中溶剂化电荷的处理方式在 "
+"{ref}`sec:essentials.solvationmodels.gaussian_charge` 和 "
+"{ref}`sec:essentials.solvationmodels.point_charge` 小节中说明。ORCA "
+"支持两类溶剂化电荷方案：（i）点电荷方案，（ii）高斯电荷方案。从 ORCA 5.0 起，默认溶剂化方案是采用 vdW "
+"型空腔的高斯电荷方案（`surfacetype vdw_gaussian`）。更早的 ORCA 版本默认采用 `surfacetype "
+"gepol_ses` 和点电荷方案。因此，如果想复现 ORCA 5.0 之前版本得到的结果，请在 `%cpcm` 块中使用标签 `surfacetype"
+" gepol_ses`。通过 MOIST 可以获得无缝隙的平滑分子表面（如 SvdW-DROP "
+"空腔）以及随电子密度变化的空腔（{ref}`sec:essentials.solvationmodels.moist.cavities` 小节）。"
 
 #: ../../source/contents/essentials/solvationmodels.md:1662
 #, python-brace-format
@@ -2578,6 +2655,10 @@ msgid ""
 "scheme and surface is shown in Table "
 "{numref}`table:essentials.solvationmodels.overview.cavities`."
 msgstr ""
+"不同的电荷方案在 {ref}`sec:essentials.solvationmodels.gaussian_charge` 和 "
+"{ref}`sec:essentials.solvationmodels.point_charge` 小节中描述。不同电荷方案与表面组合下解析梯度和解析"
+" Hessian 的可用情况见表 "
+"{numref}`table:essentials.solvationmodels.overview.cavities`。"
 
 #: ../../source/contents/essentials/solvationmodels.md:1670
 msgid ""
@@ -2595,6 +2676,9 @@ msgid ""
 "stays on, and `! NOMOIST` is needed as well (see Section "
 "{ref}`sec:essentials.solvationmodels.moist.start.newjob`)."
 msgstr ""
+"这在例如使用 `$new_job` 特性的级联计算中是必需的，其中前一个计算涉及溶剂化，但用户希望在下一个计算中将其关闭。`! NOCPCM` "
+"仅关闭原生 C-PCM：如果之前的任务使用了 MOIST，则 MOIST 保持开启，此时还需要使用 `! NOMOIST`（参见 "
+"{ref}`sec:essentials.solvationmodels.moist.start.newjob` 小节）。"
 
 #: ../../source/contents/essentials/solvationmodels.md:1683
 #, python-brace-format
@@ -3331,6 +3415,8 @@ msgid ""
 "function if required!*\\ As a short form to use the C-PCM model with the "
 "COSMO epsilon function, you can specify the solvent via `!CPCMC(solvent)`."
 msgstr ""
+"*如有需要，请将 C-PCM 溶剂化模型与 COSMO epsilon 函数结合使用！* 作为将 C-PCM 模型与 COSMO epsilon "
+"函数结合使用的简写形式，可以通过 `!CPCMC(solvent)` 指定溶剂。"
 
 #: ../../source/contents/essentials/solvationmodels.md:2177
 msgid "The SMD Solvation Model"
@@ -3430,6 +3516,8 @@ msgid ""
 "available in the native implementation only, not with MOIST. The SMD "
 "solvation model is invoked in the input file via"
 msgstr ""
+"SMD 可用于单点计算和几何优化，支持单行列式 SCF（HF 和 DFT）以及 CASSCF 方法。对于 post-SCF "
+"方法，在参考波函数中对结果进行校正。SMD 仅在原生实现中可用，不能与 MOIST 配合使用。SMD 溶剂化模型在输入文件中通过以下方式调用"
 
 #: ../../source/contents/essentials/solvationmodels.md:2238
 #, python-brace-format, python-format
@@ -3630,6 +3718,9 @@ msgid ""
 " coordination number in eq {eq}`eq_dracoq`, it is calculated as described in"
 " GFN2-XTB calculations.{cite}`grimme2019xtb`"
 msgstr ""
+"如果请求 CEH 电荷，ORCA 需要运行一次 XTB 计算来生成它们。此时 XTB 版本至少应为 6.7.1（更早的版本不会生成 CEH 电荷，见 "
+"{ref}`sec:orcaarchitecture.components.components` 一节）。至于方程 {eq}`eq_dracoq` "
+"中的分数配位数，其按 GFN2-XTB 计算中所述的方式计算{cite}`grimme2019xtb`。"
 
 #: ../../source/contents/essentials/solvationmodels.md:2459
 #, python-brace-format
@@ -3641,6 +3732,9 @@ msgid ""
 "`numfreq`. DRACO is available in the native implementation only, not with "
 "MOIST."
 msgstr ""
+"DRACO 可用于单点能计算（CEH 和 EEQ 电荷均可）和几何优化（仅限 EEQ "
+"电荷）{cite}`wittmann2025draco`。DRACO 对解析 Hessian 的贡献尚未实现。此时用户应请求 "
+"`numfreq`。DRACO 仅在原生实现中可用，不能与 MOIST 配合使用。"
 
 #: ../../source/contents/essentials/solvationmodels.md:2461
 #, python-brace-format, python-format
@@ -3901,7 +3995,7 @@ msgstr ""
 
 #: ../../source/contents/essentials/solvationmodels.md:2669
 msgid "Generation of sigma profiles"
-msgstr ""
+msgstr "sigma 分布曲线的生成"
 
 #: ../../source/contents/essentials/solvationmodels.md:2671
 #, python-brace-format
@@ -3913,6 +4007,9 @@ msgid ""
 "average the raw $\\sigma^*$ values. This is done via the following algorithm"
 " proposed by Klamt and coworkers{cite}`cosmors_1998`:"
 msgstr ""
+"从 ORCA/openCOSMO-RS 计算中可以获得的一个相关输出是 sigma "
+"分布曲线（$\\sigma$-profiles）。它们被计算为分子空腔表面片段所代表的网格上平均屏蔽电荷值的直方图。第一步是对原始 "
+"$\\sigma^*$ 值进行平均。这是通过 Klamt 等人提出的以下算法完成的{cite}`cosmors_1998`："
 
 #: ../../source/contents/essentials/solvationmodels.md:2675
 msgid ""
@@ -3936,13 +4033,17 @@ msgid ""
 " $\\sigma$ values. To do that we use a first-order linear apportioning "
 "method."
 msgstr ""
+"其中 $i$ 和 $j$ 是两个表面片段，$r_j$ 是表面片段的半径（计算公式为 $r_j^2 = "
+"\\mathrm{area}_j/\\pi$），$r_{\\mathrm{av}}$ 是平均半径，$d_{ij}$ 是片段 $i$ 和 $j$ "
+"之间的距离。一旦计算出 $\\sigma$ 值，就可以生成相应的直方图。在 COSMO-RS 社区中，通常以 Y 轴对应表面积、X 轴对应 "
+"$\\sigma$ 值的方式打印 $\\sigma$ 分布曲线。为此，我们使用一阶线性分配方法。"
 
 #: ../../source/contents/essentials/solvationmodels.md:2681
 #, python-format
 msgid ""
 "The generation of sigma profiles in ORCA is controlled by the flag "
 "`sigmaprofile` in the `%cosmors` block (by default is false),"
-msgstr ""
+msgstr "ORCA 中 sigma 分布曲线的生成由 `%cosmors` 块中的 `sigmaprofile` 标志控制（默认为 false），"
 
 #: ../../source/contents/essentials/solvationmodels.md:2689
 #, python-format
@@ -3955,12 +4056,17 @@ msgid ""
 "subsection {ref}`sec:essentials.solvationmodels.opencosmors.keywords`. The "
 "$\\sigma$-profiles are printed in the files with extension `.sigmap`."
 msgstr ""
+"默认情况下，直方图的生成范围是从 -0.03 $e/\\mathrm{Å}^2$ 到 0.03 $e/\\mathrm{Å}^2$，分箱大小等于 "
+"0.001 $e/\\mathrm{Å}^2$。方程 {eq}`eq:sigmapav` 中使用的 $r_{\\mathrm{av}}$ 值为 0.50"
+" Å，由 `%cosmors` 块中的 `rav` 标签控制。有关如何更改 $\\sigma$ 分布曲线相关数据的更多信息，请查看 "
+"{ref}`sec:essentials.solvationmodels.opencosmors.keywords` 小节。$\\sigma$ "
+"分布曲线打印在扩展名为 `.sigmap` 的文件中。"
 
 #: ../../source/contents/essentials/solvationmodels.md:2691
 msgid ""
 "One relevant quantity that can be obtained from sigma profiles are the so-"
 "called sigma moments, $\\sigma^l_{\\mathrm{mom}}$, which are defined as:"
-msgstr ""
+msgstr "可以从 sigma 分布曲线中获得的一个相关量是所谓的 sigma 矩，$\\sigma^l_{\\mathrm{mom}}$，定义如下："
 
 #: ../../source/contents/essentials/solvationmodels.md:2693
 msgid "\\sigma^l_{\\mathrm{mom}} = \\sum_i^{N_{\\mathrm{bin}}}P(\\sigma_i)\\sigma^l_i"
@@ -3974,6 +4080,8 @@ msgid ""
 " These moments are relevant in the calculation of properties like chemical "
 "potentials, among others."
 msgstr ""
+"其中 $P(\\sigma_i)$ 是相应文件中绘制的 Y 轴上的 sigma "
+"分布曲线值（单位为面积）。很容易看出，例如，$\\sigma^0_{\\mathrm{mom}}$ 对应于表面积。这些矩在计算化学势等性质时非常重要。"
 
 #: ../../source/contents/essentials/solvationmodels.md:2699
 msgid ""
@@ -3983,18 +4091,25 @@ msgid ""
 " They represent the amount of charge for acceptor/donor interactions in "
 "terms of polarity. They are calculated as:"
 msgstr ""
+"在 ORCA/openCOSMO-RS 计算背景下非常相关的另一组 sigma 矩是氢键（HB）受体/供体 sigma "
+"矩，$\\sigma_{\\mathrm{HB,acc}}^l$ 和 "
+"$\\sigma_{\\mathrm{HB,don}}^l$。它们代表了极性方面受体/供体相互作用的电荷量。它们的计算公式为："
 
 #: ../../source/contents/essentials/solvationmodels.md:2701
 msgid ""
 "\\sigma^l_{\\mathrm{HB,acc}} = "
 "\\sum_{i,\\sigma>\\sigma_{\\mathrm{HB,thresh}^l}}^{N_{\\mathrm{bin}}}P(\\sigma_i)(\\sigma_i-\\sigma_{\\mathrm{HB,thresh}^l})"
 msgstr ""
+"\\sigma^l_{\\mathrm{HB,acc}} = "
+"\\sum_{i,\\sigma>\\sigma_{\\mathrm{HB,thresh}^l}}^{N_{\\mathrm{bin}}}P(\\sigma_i)(\\sigma_i-\\sigma_{\\mathrm{HB,thresh}^l})"
 
 #: ../../source/contents/essentials/solvationmodels.md:2705
 msgid ""
 "\\sigma^l_{\\mathrm{HB,don}} = "
 "\\sum_{i,\\sigma<-\\sigma_{\\mathrm{HB,thresh}^l}}^{N_{\\mathrm{bin}}}P(\\sigma_i)(-\\sigma_i-\\sigma_{\\mathrm{HB,thresh}^l})"
 msgstr ""
+"\\sigma^l_{\\mathrm{HB,don}} = "
+"\\sum_{i,\\sigma<-\\sigma_{\\mathrm{HB,thresh}^l}}^{N_{\\mathrm{bin}}}P(\\sigma_i)(-\\sigma_i-\\sigma_{\\mathrm{HB,thresh}^l})"
 
 #: ../../source/contents/essentials/solvationmodels.md:2708
 msgid ""
@@ -4002,6 +4117,8 @@ msgid ""
 "$\\sigma_{\\mathrm{HB,thresh}^l}=0.006 + 0.002*l$ ($e/\\text{Å}^2$) for "
 "($l>1$)."
 msgstr ""
+"其中 $\\sigma_{\\mathrm{HB,thresh}^1}=0.0085$ ($e/\\text{Å}^2$)，且对于 "
+"($l>1$)，$\\sigma_{\\mathrm{HB,thresh}^l}=0.006 + 0.002*l$ ($e/\\text{Å}^2$)"
 
 #: ../../source/contents/essentials/solvationmodels.md:2711
 msgid ""
@@ -4009,6 +4126,8 @@ msgid ""
 "together with the first 4 HB acceptor/donor moments are printed in the ORCA "
 "output file. The corresponding output block looks like:"
 msgstr ""
+"如果请求 sigma 分布曲线，则 sigma 矩（最高 6 阶）以及前 4 个 HB 受体/供体矩会打印在 ORCA "
+"输出文件中。相应的输出块如下所示："
 
 #: ../../source/contents/essentials/solvationmodels.md:2746
 #, python-brace-format
@@ -4022,6 +4141,11 @@ msgid ""
 "for the BP86 functional as default, which is not the case for the rest of "
 "ORCA modules from v7.0 on."
 msgstr ""
+"ORCA 中使用的 openCOSMO-RS 24a 参数化是使用 v7.0 之前 ORCA 版本中使用的原生 BP86 "
+"泛函完成的{cite}`Muellercosmors2025`。这涉及 Perdew 和 Wang 的 LDA "
+"重参数化{cite}`perdew1992physb` `PWLDA`，用于 GGA 相关泛函的局域部分（`LDAOpt C_PWLDA`）。为了与 "
+"openCOSMO-RS 24a 保持一致，ORCA/openCOSMO-RS 计算默认仍使用此 BP86 泛函定义，而从 v7.0 起 ORCA "
+"的其余模块不再使用此定义。"
 
 #: ../../source/contents/essentials/solvationmodels.md:2752
 msgid "OpenCOSMO-RS Keywords"
@@ -4511,7 +4635,7 @@ msgstr "用户可通过 `%cpcm` 块请求的可用参数/选项如下："
 
 #: ../../source/contents/essentials/solvationmodels.md:3189
 msgid "MOIST Solvation"
-msgstr ""
+msgstr "MOIST 溶剂化"
 
 #: ../../source/contents/essentials/solvationmodels.md:3211
 #, python-brace-format
@@ -4527,6 +4651,13 @@ msgid ""
 "**list of model components $k$**, each of which adds one energy term "
 "evaluated on that cavity,"
 msgstr ""
+"MOIST（模块化开源隐式溶剂化工具包，Modular and Open-source Implicit Solvation "
+"Toolkit）{cite}`wittmann2026moist` 是 ORCA 7.0 中新增的隐式溶剂化开源库。其源代码可在 GitHub "
+"上获取：[github.com/lukaswittmann/moist](https://github.com/lukaswittmann/moist)。MOIST"
+" "
+"文档中提供了关于所有空腔和模型的物理原理及推导的更详细手册：[moist.readthedocs.io](https://moist.readthedocs.io/)。在"
+" MOIST 中，可以根据需要构建连续介质模型：它需要 **一个空腔 $\\Gamma$** 和一个 **模型组件列表 "
+"$k$**，每个组件都会在该空腔上增加一个能量项，"
 
 #: ../../source/contents/essentials/solvationmodels.md:3216
 msgid "E_\\mathrm{model} = \\sum_k E_{\\mathrm{component},k}[\\Gamma, \\rho] ."
@@ -4541,18 +4672,21 @@ msgid ""
 " combined and they all share the same cavity; the same building blocks can "
 "thus be combined into various models, for example"
 msgstr ""
+"组件可以选择为可极化连续介质模型（PCM，{ref}`sec:essentials.solvationmodels.moist.models` "
+"小节）或压力模型（{ref}`sec:essentials.pressuremodels` "
+"章节）。任何组件都可以组合，并且它们共享同一个空腔；因此，相同的构建块可以组合成各种模型，例如"
 
 #: ../../source/contents/essentials/solvationmodels.md:3237
 msgid ""
 "CPCM on the smooth SvdW-DROP cavity, the MOIST default: `! CPCM(water) SVDW-"
 "DROP`,"
-msgstr ""
+msgstr "在平滑的 SvdW-DROP 空腔上使用 CPCM，这是 MOIST 的默认设置：`! CPCM(water) SVDW-DROP`，"
 
 #: ../../source/contents/essentials/solvationmodels.md:3238
 msgid ""
 "IEF-PCM together with the pressure--volume work of an applied pressure: `! "
 "IEFPCM(water) PV(10GPa)`,"
-msgstr ""
+msgstr "IEF-PCM 结合施加压力的压力-体积功：`! IEFPCM(water) PV(10GPa)`，"
 
 #: ../../source/contents/essentials/solvationmodels.md:3239
 msgid ""
@@ -4560,6 +4694,8 @@ msgid ""
 "density-following cavity under hydrostatic pressure: `! CPCM(water) "
 "GOSTSHYP(50GPa) ISODENSITY`."
 msgstr ""
+"在等密度-DROP（Isodensity-DROP）空腔上使用 CPCM 和 GOSTSHYP，这是一种在静水压力下完全变分、随密度变化的空腔：`! "
+"CPCM(water) GOSTSHYP(50GPa) ISODENSITY`。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3241
 #, python-brace-format
@@ -4579,6 +4715,10 @@ msgid ""
 "solvation models and can be avoided by using a smooth cavity (c), which has "
 "no cusps or crevices, and no points."
 msgstr ""
+"空腔是使 MOIST 脱颖而出的核心特性（{ref}`sec:essentials.solvationmodels.moist.cavities` "
+"小节）。连续介质模型需要一个空腔来将溶质与溶剂分离开来（{numref}`fig:essentials.solvationmodels.moist.smoothness`a）。最先进的空腔——van"
+" der Waals (vdW) "
+"空腔——是由原子球体的并集构成的（b）。在两个球体相交的地方，其表面具有尖锐的边缘和几何奇点；在这些点上，表面法线是不连续的，曲率是未定义的，并且由于场增强，表面电荷可能异常大（尖锐导体边缘处的场增强）。此外，在这些缝隙中，溶剂分子离溶质太近，因为有限大小的溶剂分子无法进入如此狭窄的空间。所有这些问题都可能导致隐式溶剂化模型的结果不佳，可以通过使用平滑空腔（c）来避免，平滑空腔没有尖点或缝隙，也没有奇点。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3248
 #, python-brace-format
@@ -4599,6 +4739,13 @@ msgid ""
 "its analytic derivatives are therefore continuous, allowing for e.g. "
 "efficient geometry optimizations and stable molecular dynamics simulations."
 msgstr ""
+"直到最近，此类平滑空腔（例如溶剂排除表面 (SES) 空腔）还无法提供一致的解析梯度和平滑势能面（参见 "
+"{numref}`table:essentials.solvationmodels.overview.cavities`）。这就是“通过参考面投影进行离散化”（Discretization"
+" via Reference-Onto-surface Projection, "
+"DROP）空腔现在所能实现的。结合解析空腔形状函数（也称为水平集函数），DROP "
+"可以对该函数进行离散化，并使空腔可用于量子力学计算，同时具备这些理想的特性。DROP 空腔（例如 SvdW-DROP 或 Isodensity-"
+"DROP）提供了一个没有尖点和缝隙的空腔表面，其法线和曲率在各处都是定义明确且平滑的。此外，随着原子核的移动或 SCF "
+"过程中电子密度的变化，表面点会连续移动，不会突然出现或消失。因此，能量及其解析导数是连续的，从而允许进行例如高效的几何优化和稳定的分子动力学模拟。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3255
 #, python-brace-format
@@ -4608,36 +4755,39 @@ msgid ""
 "solute self-consistently (Section "
 "{ref}`sec:essentials.solvationmodels.moist.cavities.isodensity.applications`)."
 msgstr ""
+"Isodensity-DROP "
+"空腔是第一个完全可微且平滑的尖锐等密度空腔。该空腔自洽地跟随溶质的电子密度（{ref}`sec:essentials.solvationmodels.moist.cavities.isodensity.applications`"
+" 小节）。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3258
 msgid ""
 "All of MOIST's continuum and pressure models work with the DROP cavities and"
 " with iSwiG."
-msgstr ""
+msgstr "所有 MOIST 的连续介质和压力模型都适用于 DROP 空腔和 iSwiG。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3265
 msgid "(a) Solute in the solvent"
-msgstr ""
+msgstr "(a) 溶剂中的溶质"
 
 #: ../../source/contents/essentials/solvationmodels.md:3265
 msgid ""
 "(b) van der Waals cavity: a union of atomic spheres, with cusps where the "
 "spheres intersect and crevices that the solvent cannot enter"
-msgstr ""
+msgstr "(b) van der Waals 空腔：原子球体的并集，在球体相交处有尖点，且有溶剂无法进入的缝隙"
 
 #: ../../source/contents/essentials/solvationmodels.md:3265
 msgid ""
 "(c) Smooth cavity, e.g. SvdW-DROP: follows the molecular shape without cusps"
 " and crevices"
-msgstr ""
+msgstr "(c) 平滑空腔，例如 SvdW-DROP：跟随分子形状，没有尖点和缝隙"
 
 #: ../../source/contents/essentials/solvationmodels.md:3269
 msgid "A van der Waals cavity and a smooth cavity of the same solute."
-msgstr ""
+msgstr "同一溶质的 van der Waals 空腔和平滑空腔。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3272
 msgid "Citing MOIST"
-msgstr ""
+msgstr "引用 MOIST"
 
 #: ../../source/contents/essentials/solvationmodels.md:3274
 #, python-brace-format
@@ -4651,65 +4801,75 @@ msgid ""
 "in the sections below, and ORCA prints the complete list for your "
 "calculation at the end of the output."
 msgstr ""
+"如果您使用了 MOIST 或它对您的工作有帮助，请引用它 "
+"{cite}`wittmann2026moist`。这对于我们持续开发该工具非常有帮助。请同时引用您所使用的空腔、算法和组件的相关论文，以便作者获得应有的认可，例如"
+" SvdW-DROP 空腔的 DROP 论文 {cite}`wittmann2026drop` 以及 CPCM 的 CPCM 论文 "
+"{cite}`barone1998,cossi2003cpcm`。相关引用已在下文中给出，ORCA 会在输出文件的末尾打印出您计算所用的完整引用列表。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3281
 msgid "Getting Started"
-msgstr ""
+msgstr "入门"
 
 #: ../../source/contents/essentials/solvationmodels.md:3284
 msgid ""
 "MOIST is used only if a MOIST-only feature is requested, that is, if the "
 "simple input contains"
-msgstr ""
+msgstr "仅当请求了 MOIST 独有功能时才会使用 MOIST，即当简单输入包含以下内容时："
 
 #: ../../source/contents/essentials/solvationmodels.md:3286
 msgid ""
 "a MOIST cavity (`SVDW-DROP`, `ISODENSITY`, `CFC-DROP`, `ISWIG`) or MT "
 "reference surface (`SVDW-MT`, `CFC-MT`),"
 msgstr ""
+"MOIST 空腔（`SVDW-DROP`、`ISODENSITY`、`CFC-DROP`、`ISWIG`）或 MT 参考表面（`SVDW-"
+"MT`、`CFC-MT`），"
 
 #: ../../source/contents/essentials/solvationmodels.md:3287
 msgid ""
 "a MOIST continuum model (`IEFPCM`, `SSVPE`, `LPB`, `SLIC`, `NONLOCAL`, "
 "`DPCM`, `DPCM-ORIGINAL`),"
 msgstr ""
+"MOIST 连续介质模型（`IEFPCM`、`SSVPE`、`LPB`、`SLIC`、`NONLOCAL`、`DPCM`、`DPCM-"
+"ORIGINAL`），"
 
 #: ../../source/contents/essentials/solvationmodels.md:3288
 msgid "a pressure model (`PV`, `GOSTSHYP`),"
-msgstr ""
+msgstr "压力模型（`PV`、`GOSTSHYP`），"
 
 #: ../../source/contents/essentials/solvationmodels.md:3289
 msgid "`MOIST`, `FASTMOIST`, `VERYFASTMOIST`, `GSOLV` or `SOLVENT(name)`,"
-msgstr ""
+msgstr "`MOIST`、`FASTMOIST`、`VERYFASTMOIST`、`GSOLV` 或 `SOLVENT(name)`，"
 
 #: ../../source/contents/essentials/solvationmodels.md:3291
 msgid ""
 "or if the input has a `%moist` block. Then MOIST also takes over the "
 "`CPCM(solvent)`, `CPCMC(solvent)` and `COSMO(solvent)` keywords."
 msgstr ""
+"或者如果输入中包含 `%moist` 模块。此时 MOIST 还会接管 `CPCM(solvent)`、`CPCMC(solvent)` 和 "
+"`COSMO(solvent)` 关键字。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3295
 msgid ""
 "The simplest MOIST calculation is CPCM on the default SvdW-DROP cavity:"
-msgstr ""
+msgstr "最简单的 MOIST 计算是在默认的 SvdW-DROP 空腔上进行 CPCM 计算："
 
 #: ../../source/contents/essentials/solvationmodels.md:3303
 msgid ""
 "Any other MOIST continuum model can be selected by using its keyword; this "
 "uses the SvdW-DROP cavity per default:"
-msgstr ""
+msgstr "可以通过使用相应的关键字来选择任何其他 MOIST 连续介质模型；默认情况下，这会使用 SvdW-DROP 空腔："
 
 #: ../../source/contents/essentials/solvationmodels.md:3309
 msgid ""
 "The general recipe is to pick **one cavity**, **continuum models** and, if "
 "needed, **pressure models**:"
-msgstr ""
+msgstr "通用的方法是选择**一个空腔**、**连续介质模型**，以及在需要时选择**压力模型**："
 
 #: ../../source/contents/essentials/solvationmodels.md:3315
 msgid ""
 "The solvent can also be given on its own with `SOLVENT(name)`, e.g. `! "
 "IEFPCM SOLVENT(acetonitrile)`."
-msgstr ""
+msgstr "溶剂也可以通过 `SOLVENT(name)` 单独指定，例如 `! IEFPCM SOLVENT(acetonitrile)`。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3317
 #, python-brace-format
@@ -4717,6 +4877,8 @@ msgid ""
 "Every setting can also be set in the `%moist` block, which is described in "
 "detail in Section {ref}`sec:essentials.solvationmodels.moist.keywords`:"
 msgstr ""
+"每一项设置也可以在 `%moist` 模块中进行设置，详细说明请见第 "
+"{ref}`sec:essentials.solvationmodels.moist.keywords` 节："
 
 #: ../../source/contents/essentials/solvationmodels.md:3329
 #, python-format
@@ -4726,10 +4888,13 @@ msgid ""
 "such as `Epsilon`, `Num_Leb`, `RadiiSet`, `Radius[Z]` or `AtomRadii` have to"
 " be given in the `%moist` block for MOIST models instead."
 msgstr ""
+"原生输入路径与 MOIST 输入路径是分开的。如果与 `SMD`、`DRACO` 或 `%cpcm` 模块结合使用，ORCA 将报错停止；对于 "
+"MOIST 模型，`Epsilon`、`Num_Leb`、`RadiiSet`、`Radius[Z]` 或 `AtomRadii` 等设置必须在 "
+"`%moist` 模块中给出。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3333
 msgid "Global Solvation Settings"
-msgstr ""
+msgstr "全局溶剂化设置"
 
 #: ../../source/contents/essentials/solvationmodels.md:3335
 msgid ""
@@ -4737,10 +4902,11 @@ msgid ""
 " size. For screening workflows and for very large systems, the following "
 "settings trade accuracy or computational cost for speed or memory."
 msgstr ""
+"MOIST 的默认设置旨在为常见大小的分子提供准确的结果。对于筛选工作流和非常大的体系，以下设置可以在准确性或计算成本之间进行权衡，以换取速度或内存。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3339
 msgid "Reducing Cost (FASTMOIST, VERYFASTMOIST)"
-msgstr ""
+msgstr "降低成本（FASTMOIST、VERYFASTMOIST）"
 
 #: ../../source/contents/essentials/solvationmodels.md:3341
 msgid ""
@@ -4749,6 +4915,9 @@ msgid ""
 "cheap as possible, and a lower accuracy is often acceptable. The `FASTMOIST`"
 " keyword sets MOIST up for this:"
 msgstr ""
+"在使用高效方法（如复合方法 r²SCAN-3c 或 "
+"$\\omega$B97X-3c）的筛选工作流中，溶剂化贡献应尽可能低廉，且通常可以接受较低的准确度。`FASTMOIST` 关键字为此配置了 "
+"MOIST："
 
 #: ../../source/contents/essentials/solvationmodels.md:3344
 #, python-brace-format
@@ -4756,6 +4925,8 @@ msgid ""
 "a smaller surface grid, `MOISTGRID0` with 86 points per atom (Section "
 "{ref}`sec:essentials.solvationmodels.moist.start.grids`),"
 msgstr ""
+"更小的表面网格，`MOISTGRID0`，每个原子 86 个点（第 "
+"{ref}`sec:essentials.solvationmodels.moist.start.grids` 节），"
 
 #: ../../source/contents/essentials/solvationmodels.md:3345
 #, python-brace-format
@@ -4763,6 +4934,8 @@ msgid ""
 "pruning of surface points of small weight with `WLeb_Prune 4` (Section "
 "{ref}`sec:essentials.solvationmodels.moist.cavities.drop`),"
 msgstr ""
+"使用 `WLeb_Prune 4` 对小权重的表面点进行剪枝（第 "
+"{ref}`sec:essentials.solvationmodels.moist.cavities.drop` 节），"
 
 #: ../../source/contents/essentials/solvationmodels.md:3346
 #, python-brace-format
@@ -4771,12 +4944,15 @@ msgid ""
 "wherever it is available (Section "
 "{ref}`sec:essentials.solvationmodels.moist.limitations`)."
 msgstr ""
+"在所有可用之处使用静电势积分的 RI 近似（`ESP ri`）（第 "
+"{ref}`sec:essentials.solvationmodels.moist.limitations` 节）。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3352
 msgid ""
 "`VERYFASTMOIST` goes one step further, with 50 points per atom and "
 "`WLeb_Prune 5`. It offers even larger speedups at further reduced accuracy."
 msgstr ""
+"`VERYFASTMOIST` 更进一步，每个原子 50 个点，并使用 `WLeb_Prune 5`。它在进一步降低准确性的同时提供了更大的速度提升。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3360
 msgid ""
@@ -4785,6 +4961,8 @@ msgid ""
 "deviations below therefore apply to them; with the other cavities, only the "
 "smaller grid and `ESP ri` take effect."
 msgstr ""
+"表面点剪枝（`WLeb_Prune`）仅适用于 DROP 空腔（SvdW-DROP、Isodensity-DROP 和 CFC-"
+"DROP）。因此，下述的速度提升和偏差仅适用于这些空腔；对于其他空腔，仅较小的网格和 `ESP ri` 会生效。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3364
 #, python-brace-format, python-format
@@ -4794,41 +4972,44 @@ msgid ""
 "PBE/def2-SVP, TightSCF, CPCM(water), SvdW-DROP. The relative deviations are "
 "given in % of $|\\Delta G_\\mathrm{solv}|$."
 msgstr ""
+"$\\Delta G_\\mathrm{solv}$ 相对于每个原子 110 个点且无剪枝情况下的偏差，针对 17 个分子（4 个中性分子，7 "
+"个阴离子，6 个阳离子），PBE/def2-SVP，TightSCF，CPCM(water)，SvdW-DROP。相对偏差以 $|\\Delta "
+"G_\\mathrm{solv}|$ 的百分比给出。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3367
 #: ../../source/contents/essentials/solvationmodels.md:3402
 msgid "Setting"
-msgstr ""
+msgstr "设置"
 
 #: ../../source/contents/essentials/solvationmodels.md:3368
 #: ../../source/contents/essentials/solvationmodels.md:3403
 #: ../../source/contents/essentials/solvationmodels.md:3566
 msgid "Surface points"
-msgstr ""
+msgstr "表面点"
 
 #: ../../source/contents/essentials/solvationmodels.md:3369
 #: ../../source/contents/essentials/solvationmodels.md:3567
 #: ../../source/contents/essentials/solvationmodels.md:4024
 msgid "Mean abs. dev. (kcal/mol)"
-msgstr ""
+msgstr "平均绝对偏差 (kcal/mol)"
 
 #: ../../source/contents/essentials/solvationmodels.md:3370
 #: ../../source/contents/essentials/solvationmodels.md:3568
 #: ../../source/contents/essentials/solvationmodels.md:4025
 msgid "Max. dev. (kcal/mol)"
-msgstr ""
+msgstr "最大偏差 (kcal/mol)"
 
 #: ../../source/contents/essentials/solvationmodels.md:3371
 #: ../../source/contents/essentials/solvationmodels.md:3569
 #: ../../source/contents/essentials/solvationmodels.md:4026
 msgid "Mean rel. dev."
-msgstr ""
+msgstr "平均相对偏差"
 
 #: ../../source/contents/essentials/solvationmodels.md:3372
 #: ../../source/contents/essentials/solvationmodels.md:3570
 #: ../../source/contents/essentials/solvationmodels.md:4027
 msgid "Max. rel. dev."
-msgstr ""
+msgstr "最大相对偏差"
 
 #: ../../source/contents/essentials/solvationmodels.md:3373
 #: ../../source/contents/essentials/solvationmodels.md:3423
@@ -4893,6 +5074,8 @@ msgid ""
 "itself is small; for the ions, they stay below 0.3% with `FASTMOIST` and "
 "about 1% with `VERYFASTMOIST`."
 msgstr ""
+"最大的相对偏差出现在 $\\Delta G_\\mathrm{solv}$ 本身很小的地方；对于离子，使用 `FASTMOIST` 时偏差保持在 "
+"0.3% 以下，使用 `VERYFASTMOIST` 时约为 1%。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3394
 msgid ""
@@ -4900,6 +5083,8 @@ msgid ""
 "cavity is cut away to show the peptide inside; every sphere on the surface "
 "is one surface point of the DROP discretization."
 msgstr ""
+"处于 SvdW-DROP 空腔中的胰高血糖素（29 个残基，471 个原子）。空腔前部被切开以显示内部的肽；表面上的每个球体都是 DROP "
+"离散化中的一个表面点。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3397
 #, python-brace-format, python-format
@@ -4910,6 +5095,9 @@ msgid ""
 "twice as fast and reduces the peak memory by 55%; `VERYFASTMOIST` gives even"
 " more speedup and 65% less memory:"
 msgstr ""
+"对于单核上的胰高血糖素（{numref}`fig:essentials.solvationmodels.moist.glucagon`，29 "
+"个残基，471 个原子），`FASTMOIST` 将默认设置下的表面点数量减半，这使得 SCF 循环速度几乎提高了一倍，并将峰值内存减少了 "
+"55%；`VERYFASTMOIST` 提供了更高的速度提升和减少 65% 的内存占用："
 
 #: ../../source/contents/essentials/solvationmodels.md:3399
 #, python-brace-format
@@ -4919,31 +5107,33 @@ msgid ""
 "spent in the continuum (PCM) terms, peak memory of the calculation, and the "
 "solvation free energy $\\Delta G_\\mathrm{solv}$."
 msgstr ""
+"单核上胰高血糖素（29 个残基，471 个原子）的计时，PBE-D4/def2-SVP，CPCM(water)，SvdW-DROP。每个 SCF "
+"循环的时间、在连续介质（PCM）项中花费的总时间、计算的峰值内存以及溶剂化自由能 $\\Delta G_\\mathrm{solv}$。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3404
 msgid "Wall time (min)"
-msgstr ""
+msgstr "挂钟时间 (min)"
 
 #: ../../source/contents/essentials/solvationmodels.md:3405
 msgid "Time per SCF cycle (s)"
-msgstr ""
+msgstr "每个 SCF 循环的时间 (s)"
 
 #: ../../source/contents/essentials/solvationmodels.md:3406
 msgid "PCM terms (s)"
-msgstr ""
+msgstr "PCM 项 (s)"
 
 #: ../../source/contents/essentials/solvationmodels.md:3407
 msgid "Peak memory (GB)"
-msgstr ""
+msgstr "峰值内存 (GB)"
 
 #: ../../source/contents/essentials/solvationmodels.md:3408
 #, python-brace-format
 msgid "$\\Delta G_\\mathrm{solv}$ (kcal/mol)"
-msgstr ""
+msgstr "$\\Delta G_\\mathrm{solv}$ (kcal/mol)"
 
 #: ../../source/contents/essentials/solvationmodels.md:3409
 msgid "Gas phase"
-msgstr ""
+msgstr "气相"
 
 #: ../../source/contents/essentials/solvationmodels.md:3410
 #: ../../source/contents/essentials/solvationmodels.md:3411
@@ -4992,7 +5182,7 @@ msgstr "10.5"
 
 #: ../../source/contents/essentials/solvationmodels.md:3422
 msgid "−565.7"
-msgstr ""
+msgstr "−565.7"
 
 #: ../../source/contents/essentials/solvationmodels.md:3424
 msgid "16,065"
@@ -5016,7 +5206,7 @@ msgstr "4.7"
 
 #: ../../source/contents/essentials/solvationmodels.md:3429
 msgid "−561.8"
-msgstr ""
+msgstr "−561.8"
 
 #: ../../source/contents/essentials/solvationmodels.md:3431
 msgid "8,777"
@@ -5042,7 +5232,7 @@ msgstr "3.7"
 
 #: ../../source/contents/essentials/solvationmodels.md:3436
 msgid "−556.7"
-msgstr ""
+msgstr "−556.7"
 
 #: ../../source/contents/essentials/solvationmodels.md:3439
 msgid ""
@@ -5054,10 +5244,14 @@ msgid ""
 "default iterative solver with dense storage (`Solver iterative` and `Storage"
 " dense` in the `%pcm` subblock), is already the fastest option."
 msgstr ""
+"使用小网格时，大部分时间花费在静电势积分上，因此连续介质模型的选择几乎不影响成本。因此，`FASTMOIST`/`VERYFASTMOIST` "
+"可以与任何连续介质模型结合使用，例如使用 IEF-PCM 代替 "
+"CPCM，而不会显著增加总成本。连续介质模型的求解器无需更改；带有稠密存储的默认迭代求解器（`%pcm` 子模块中的 `Solver "
+"iterative` 和 `Storage dense`）已经是速度最快的选项。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3444
 msgid "Very Large Systems"
-msgstr ""
+msgstr "非常大的体系"
 
 #: ../../source/contents/essentials/solvationmodels.md:3446
 msgid ""
@@ -5069,6 +5263,9 @@ msgid ""
 "matrices can instead be recomputed in every iteration of the iterative "
 "solver:"
 msgstr ""
+"默认情况下，连续介质模型将其算符保持为大小为 $N \\times N$ 的稠密矩阵，其中 $N$ "
+"是表面点的数量。因此，它们的内存随溶质大小呈二次方增长：一个 $N = 50\\,000$ 个点的矩阵占用 20 GB，而层模型（IEF-"
+"PCM、SS(V)PE 等）需要多个这样的矩阵。对于*非常*大的体系，可以在迭代求解器的每次迭代中重新计算这些矩阵："
 
 #: ../../source/contents/essentials/solvationmodels.md:3458
 #, python-brace-format
@@ -5081,6 +5278,10 @@ msgid ""
 "`FASTMOIST`/`VERYFASTMOIST` is cheaper. `Storage matrix_free` requires the "
 "iterative solver (`Solver iterative`, the default)."
 msgstr ""
+"这消除了二次方内存需求，但计算成本更高，因为矩阵元在每次迭代中都会被重新评估。仅当稠密矩阵无法放入内存时才使用此选项；使用较小的网格（第 "
+"{ref}`sec:essentials.solvationmodels.moist.start.grids` 节）或使用 "
+"`FASTMOIST`/`VERYFASTMOIST` 来减少表面点数量成本更低。`Storage matrix_free` "
+"需要迭代求解器（`Solver iterative`，默认值）。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3462
 #, python-brace-format
@@ -5092,6 +5293,9 @@ msgid ""
 "surface points and needs about 7 GB for 29,000 points. Both solvers yield "
 "the same energy."
 msgstr ""
+"{numref}`tab:essentials.solvationmodels.moist.large.storage` 展示了不同大小肽的 SCF "
+"时间和内存。无矩阵存储的成本约为稠密存储时间的两倍，但其内存保持在 1 GB 以下，而稠密存储随表面点数量呈二次方增长，对于 29,000 个点需要约 "
+"7 GB。两种求解器产生相同的能量。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3467
 msgid ""
@@ -5099,36 +5303,38 @@ msgid ""
 "503 atoms on a single core, for the default dense storage (`Storage dense`) "
 "and for `Storage matrix_free`."
 msgstr ""
+"单核上 83 到 503 个原子的肽的计算时间和内存使用（PBE-D4/def2-SVP），针对默认稠密存储（`Storage dense`）和 "
+"`Storage matrix_free`。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3470
 #, python-brace-format
 msgid "{rspan}`1` Atoms"
-msgstr ""
+msgstr "{rspan}`1` 原子"
 
 #: ../../source/contents/essentials/solvationmodels.md:3471
 #, python-brace-format
 msgid "{rspan}`1` Surface points"
-msgstr ""
+msgstr "{rspan}`1` 表面点"
 
 #: ../../source/contents/essentials/solvationmodels.md:3472
 #, python-brace-format
 msgid "{cspan}`1` Dense"
-msgstr ""
+msgstr "{cspan}`1` 稠密"
 
 #: ../../source/contents/essentials/solvationmodels.md:3473
 #, python-brace-format
 msgid "{cspan}`1` Matrix-free"
-msgstr ""
+msgstr "{cspan}`1` 无矩阵"
 
 #: ../../source/contents/essentials/solvationmodels.md:3474
 #: ../../source/contents/essentials/solvationmodels.md:3476
 msgid "Time (min)"
-msgstr ""
+msgstr "时间 (min)"
 
 #: ../../source/contents/essentials/solvationmodels.md:3475
 #: ../../source/contents/essentials/solvationmodels.md:3477
 msgid "Memory (GB)"
-msgstr ""
+msgstr "内存 (GB)"
 
 #: ../../source/contents/essentials/solvationmodels.md:3478
 msgid "83"
@@ -5281,7 +5487,7 @@ msgstr "57"
 
 #: ../../source/contents/essentials/solvationmodels.md:3523
 msgid "Surface Grids"
-msgstr ""
+msgstr "表面网格"
 
 #: ../../source/contents/essentials/solvationmodels.md:3525
 msgid ""
@@ -5293,22 +5499,26 @@ msgid ""
 "cost of the cavity construction grows linearly with the number of Lebedev "
 "points; 110 to 350 points per atom are common choices."
 msgstr ""
+"DROP 和 iSwiG 空腔使用 Lebedev 网格对每个原子球体进行离散化。其大小遵循计算的 ORCA 积分网格（DEFGRID$n$），可以通过"
+" `MOISTGRID` 关键字单独设置，或者使用任何支持的 Lebedev 大小，通过 `%moist` 中的 `Num_Leb` "
+"设置。`Num_Leb` 的优先级高于 `MOISTGRID`，而 `MOISTGRID` 的优先级高于积分网格。空腔构建的成本随 Lebedev "
+"点的数量线性增长；每个原子 110 到 350 个点是常见的选择。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3530
 msgid "Lebedev grids of the DROP and iSwiG cavities."
-msgstr ""
+msgstr "DROP 和 iSwiG 空腔的 Lebedev 网格。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3533
 msgid "Integration grid"
-msgstr ""
+msgstr "积分网格"
 
 #: ../../source/contents/essentials/solvationmodels.md:3534
 msgid "Solvation grid"
-msgstr ""
+msgstr "溶剂化网格"
 
 #: ../../source/contents/essentials/solvationmodels.md:3535
 msgid "Lebedev points per atom"
-msgstr ""
+msgstr "每个原子的 Lebedev 点数"
 
 #: ../../source/contents/essentials/solvationmodels.md:3537
 #: ../../source/contents/essentials/solvationmodels.md:3579
@@ -5331,7 +5541,7 @@ msgstr "`MOISTGRID1`"
 
 #: ../../source/contents/essentials/solvationmodels.md:3542
 msgid "`DefGrid2` (default)"
-msgstr ""
+msgstr "`DefGrid2`（默认）"
 
 #: ../../source/contents/essentials/solvationmodels.md:3543
 msgid "`MOISTGRID2`"
@@ -5374,7 +5584,7 @@ msgstr "590"
 msgid ""
 "The marching-tetrahedra discretization scheme does not use Lebedev grids; "
 "their grid spacing is set in the `%mt` subblock."
-msgstr ""
+msgstr "Marching-tetrahedra 离散化方案不使用 Lebedev 网格；其网格间距在 `%mt` 子模块中设置。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3555
 #, python-brace-format, python-format
@@ -5387,6 +5597,11 @@ msgid ""
 "energies, `MOISTGRID3` (302 points per atom) halves the deviations. Sizes "
 "without a `MOISTGRID` keyword are set with `Num_Leb`."
 msgstr ""
+"$\\Delta G_\\mathrm{solv}$ "
+"的精度随网格大小稳步提高（{numref}`tab:essentials.solvationmodels.moist.grids.convergence`）。使用默认的每个原子"
+" 170 个点时，$\\Delta G_\\mathrm{solv}$ 平均偏离收敛值 0.2 kcal/mol（最多约 0.6 kcal/mol，或 "
+"$\\Delta G_\\mathrm{solv}$ 的 2%）。对于精确的溶剂化能，`MOISTGRID3`（每个原子 302 "
+"个点）可将偏差减半。没有 `MOISTGRID` 关键字的尺寸由 `Num_Leb` 设置。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3561
 #, python-brace-format, python-format
@@ -5398,10 +5613,13 @@ msgid ""
 "per atom); the relative deviations are given in % of $|\\Delta "
 "G_\\mathrm{solv}|$."
 msgstr ""
+"17 个分子（4 个中性分子，7 个阴离子，6 个阳离子）的 $\\Delta G_\\mathrm{solv}$ 与收敛值（每个原子 1202 "
+"个点）的偏差，PBE/def2-SVP，TightSCF，CPCM(water)，SvdW-DROP，无修剪。表面点数相对于默认网格（每个原子 170 "
+"个点）给出；相对偏差以 $|\\Delta G_\\mathrm{solv}|$ 的百分比给出。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3564
 msgid "Lebedev points"
-msgstr ""
+msgstr "Lebedev 点"
 
 #: ../../source/contents/essentials/solvationmodels.md:3565
 #: ../../source/contents/essentials/solvationmodels.md:4719
@@ -5493,7 +5711,7 @@ msgstr "2.64%"
 
 #: ../../source/contents/essentials/solvationmodels.md:3600
 msgid "`MOISTGRID2` (default)"
-msgstr ""
+msgstr "`MOISTGRID2`（默认）"
 
 #: ../../source/contents/essentials/solvationmodels.md:3601
 msgid "1.00"
@@ -5618,7 +5836,7 @@ msgstr "0.30%"
 
 #: ../../source/contents/essentials/solvationmodels.md:3644
 msgid "MOIST in Multi-Step Jobs"
-msgstr ""
+msgstr "多步作业中的 MOIST"
 
 #: ../../source/contents/essentials/solvationmodels.md:3647
 msgid ""
@@ -5627,10 +5845,12 @@ msgid ""
 " job without MOIST, use `! NOMOIST`; if an earlier job also used the native "
 "CPCM, use both:"
 msgstr ""
+"在使用 `$new_job` 的计算中，作业会继承其之前作业的所有 MOIST 设置，并且 `! NoCPCM` **不会**关闭 "
+"MOIST。若要运行不带 MOIST 的后续作业，请使用 `! NOMOIST`；如果之前的作业也使用了原生 CPCM，则两者都要使用："
 
 #: ../../source/contents/essentials/solvationmodels.md:3661
 msgid "MOIST in Compound Jobs"
-msgstr ""
+msgstr "复合作业中的 MOIST"
 
 #: ../../source/contents/essentials/solvationmodels.md:3664
 #, python-brace-format, python-format
@@ -5642,6 +5862,10 @@ msgid ""
 " as for the native CPCM. Give the MOIST keywords and, if needed, the "
 "`%moist` block in every step that should use MOIST:"
 msgstr ""
+"`%compound` 脚本（第 {ref}`sec:workflowsautomation.compound` 节）的每一步都是一个独立的作业，仅从 "
+"`New_Step` 和 `Step_End` 之间的自身输入中读取。因此，主输入中的 MOIST 关键字和 `%moist` "
+"模块不会传递到这些步骤中——正如原生 CPCM 的情况一样。请在每个需要使用 MOIST 的步骤中提供 MOIST 关键字，如果需要，还需提供 "
+"`%moist` 模块："
 
 #: ../../source/contents/essentials/solvationmodels.md:3683
 #, python-brace-format
@@ -5654,10 +5878,14 @@ msgid ""
 "{ref}`sec:essentials.solvationmodels.moist.gsolv`), which is not available "
 "within compound steps."
 msgstr ""
+"在将步骤关键字作为变量的预定义复合脚本中（例如 `semiNumericalPolarizability` 的 `restOfInput`），MOIST"
+" 关键字在此变量中给出，例如 `\"MOIST CPCM(water)\"`。预定义的 `! Compound[DFT-SOLVATION-"
+"ENERGY]` 始终使用原生 CPCM；对于使用 MOIST 的 $\\Delta G_\\mathrm{solv}$，请使用 `GSOLV`（第 "
+"{ref}`sec:essentials.solvationmodels.moist.gsolv` 节），该功能在复合步骤内不可用。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3687
 msgid "Differences to the Native CPCM"
-msgstr ""
+msgstr "与原生 CPCM 的区别"
 
 #: ../../source/contents/essentials/solvationmodels.md:3689
 #, python-brace-format
@@ -5677,6 +5905,13 @@ msgid ""
 "energy surface (GePol-SES, marching tetrahedra) generally require many more "
 "steps and often fail to converge."
 msgstr ""
+"CPCM 在两个后端中是相同的模型；默认改变的是空腔：原生 CPCM 使用 iSwiG 空腔，MOIST 使用 SvdW-DROP 空腔。SvdW-"
+"DROP 论文 {cite}`wittmann2026drop` 在一组 90 "
+"个中性、两性离子、带电和人工结构上比较了这些空腔（{numref}`table:essentials.solvationmodels.moist.start.native`）。溶剂化能非常相似：SvdW-"
+"DROP 与 SES 型空腔的偏差在 1 kcal/mol 以内，而 iSwiG 平均负约 1 "
+"kcal/mol，因为其缝隙使介电常数更靠近溶质，从而导致更强的连续介质响应。优化后的几何结构非常相似，SvdW-DROP 和 iSwiG "
+"几何结构之间的平均 RMSD 为 0.05 Å，并且两种空腔都能使每次优化收敛；然而，SvdW-DROP "
+"收敛所需的步骤更少。具有不连续势能面的空腔（GePol-SES，marching tetrahedra）通常需要更多步骤，且经常无法收敛。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3698
 #, python-brace-format
@@ -5688,27 +5923,30 @@ msgid ""
 "of steps and number of failed optimizations (not converged after 250 steps)."
 " All cavities use the original COSMO radii."
 msgstr ""
+"具有不同空腔的 CPCM(water) {cite}`wittmann2026drop`。79 个中性和单电荷结构的平均极化能 "
+"$\\bar{E}_\\mathrm{pol}$（PBE0/def2-SVP）。从 HF-3c 气相几何结构开始的 90 "
+"个结构的几何优化（PBE-D4/def2-SVP）：平均和最大步骤数以及失败的优化次数（250 步后未收敛）。所有空腔均使用原始 COSMO 半径。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3703
 #, python-brace-format
 msgid "$\\bar{E}_\\mathrm{pol}$ (kcal/mol)"
-msgstr ""
+msgstr "$\\bar{E}_\\mathrm{pol}$ (kcal/mol)"
 
 #: ../../source/contents/essentials/solvationmodels.md:3704
 msgid "Steps (mean)"
-msgstr ""
+msgstr "步骤（平均）"
 
 #: ../../source/contents/essentials/solvationmodels.md:3705
 msgid "Steps (max.)"
-msgstr ""
+msgstr "步骤（最大）"
 
 #: ../../source/contents/essentials/solvationmodels.md:3706
 msgid "Failed"
-msgstr ""
+msgstr "失败"
 
 #: ../../source/contents/essentials/solvationmodels.md:3708
 msgid "−26.5"
-msgstr ""
+msgstr "−26.5"
 
 #: ../../source/contents/essentials/solvationmodels.md:3709
 msgid "26.1"
@@ -5729,11 +5967,11 @@ msgstr "0"
 
 #: ../../source/contents/essentials/solvationmodels.md:3712
 msgid "iSwiG (native default)"
-msgstr ""
+msgstr "iSwiG（原生默认）"
 
 #: ../../source/contents/essentials/solvationmodels.md:3713
 msgid "−27.7"
-msgstr ""
+msgstr "−27.7"
 
 #: ../../source/contents/essentials/solvationmodels.md:3714
 msgid "27.4"
@@ -5745,11 +5983,11 @@ msgstr "99"
 
 #: ../../source/contents/essentials/solvationmodels.md:3717
 msgid "GePol-SES"
-msgstr ""
+msgstr "GePol-SES"
 
 #: ../../source/contents/essentials/solvationmodels.md:3718
 msgid "−27.2"
-msgstr ""
+msgstr "−27.2"
 
 #: ../../source/contents/essentials/solvationmodels.md:3719
 msgid "41.6"
@@ -5765,11 +6003,11 @@ msgstr "8"
 
 #: ../../source/contents/essentials/solvationmodels.md:3722
 msgid "CFC, marching tetrahedra"
-msgstr ""
+msgstr "CFC, marching tetrahedra"
 
 #: ../../source/contents/essentials/solvationmodels.md:3723
 msgid "−26.6"
-msgstr ""
+msgstr "−26.6"
 
 #: ../../source/contents/essentials/solvationmodels.md:3724
 msgid "55.3"
@@ -5791,10 +6029,13 @@ msgid ""
 " costs only slightly more than iSwiG and scales nearly linearly with the "
 "number of atoms."
 msgstr ""
+"以下章节展示了平滑空腔的优势：更好的空腔几何结构，没有缝隙和扭结，均匀的表面电荷（{numref}`fig:essentials.solvationmodels.moist.smoothness`），显著减少的离群电荷，具有一致梯度的平滑势能面，远少于负的"
+" GOSTSHYP 振幅（第 {ref}`sec:essentials.pressuremodels.cavity` 节），以及一种构建成本仅略高于 "
+"iSwiG 且随原子数近乎线性缩放的空腔构建方法。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3733
 msgid "Output and Files"
-msgstr ""
+msgstr "输出和文件"
 
 #: ../../source/contents/essentials/solvationmodels.md:3735
 msgid ""
@@ -5804,16 +6045,18 @@ msgid ""
 "to the SCF convergence, are listed under \"Defaults adapted to the ORCA "
 "input\"."
 msgstr ""
+"在计算开始时，MOIST 会打印其设置：空腔及其参数、每个组件及其设置以及原子半径。MOIST 适应 ORCA 输入的默认值（例如求解器对 SCF "
+"收敛的容差）列在“Defaults adapted to the ORCA input”下。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3738
 msgid "**Example: Isodensity-DROP cavity with IEF-PCM and GOSTSHYP**"
-msgstr ""
+msgstr "**示例：带有 IEF-PCM 和 GOSTSHYP 的 Isodensity-DROP 空腔**"
 
 #: ../../source/contents/essentials/solvationmodels.md:3802
 msgid ""
 "At the end of the SCF, the `TOTAL SCF ENERGY` block lists the MOIST energy "
 "and its split into the components:"
-msgstr ""
+msgstr "在 SCF 结束时，`TOTAL SCF ENERGY` 模块列出了 MOIST 能量及其分解为各个组件的部分："
 
 #: ../../source/contents/essentials/solvationmodels.md:3822
 #, python-brace-format
@@ -5829,6 +6072,11 @@ msgid ""
 " solvation energy, including the relaxation of the geometry, are discussed "
 "in detail in Ref. {cite}`wittmann2025solvbench`."
 msgstr ""
+"`MOIST Solvation` 并非最终的溶剂化能。它是分子收敛密度下 MOIST "
+"组件的能量。环境也会影响这种密度，分子因这种弛豫而付出的能量包含在电子能量中。溶剂化能是溶液中总能量与气相中总能量之差，即 $\\Delta "
+"G_\\mathrm{solv} = E(\\text{solution}) - E(\\text{gas})$，`GSOLV` "
+"可在一次运行中计算该值（第 {ref}`sec:essentials.solvationmodels.moist.gsolv` "
+"节）。包括几何结构弛豫在内的溶剂化能贡献在参考文献 {cite}`wittmann2025solvbench` 中有详细讨论。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3828
 #, python-brace-format
@@ -5837,6 +6085,8 @@ msgid ""
 "G_\\mathrm{solv}$ is 20.5 kcal/mol, since the density change of the solute "
 "adds 9.6 kcal/mol."
 msgstr ""
+"对于上面的例子，MOIST 能量为 10.9 kcal/mol，而 $\\Delta G_\\mathrm{solv}$ 为 20.5 "
+"kcal/mol，因为溶质的密度变化增加了 9.6 kcal/mol。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3831
 msgid ""
@@ -5852,23 +6102,28 @@ msgid ""
 "of GOSTSHYP. The file can be used to visualize the cavity and the surface "
 "charges, or to analyze the solvation energy point by point."
 msgstr ""
+"每个组件都会写入自己的文件 `basename.model`，以模型命名，例如 IEF-PCM 的 `basename.iefpcm` 或 "
+"GOSTSHYP 的 `basename.gostshyp`。它以标题开头，给出了原子数和表面点数、空腔、模型设置、空腔的体积和面积以及能量：总 "
+"MOIST "
+"能量、该组件的能量以及单电子算符的能量。随后是原子的坐标、半径和原子序数，每个表面点一行，包含其位置、面积和模型量，例如连续介质模型的势和表观表面电荷，或"
+" GOSTSHYP 的压力振幅。该文件可用于可视化空腔和表面电荷，或逐点分析溶剂化能。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3836
 msgid ""
 "**Example: `basename.iefpcm` of IEF-PCM on the Isodensity-DROP cavity**; the"
 " file is shortened to the first surface point."
-msgstr ""
+msgstr "**示例：Isodensity-DROP 空腔上 IEF-PCM 的 `basename.iefpcm`**；文件已缩减至第一个表面点。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3882
 msgid "Cavities"
-msgstr ""
+msgstr "空腔"
 
 #: ../../source/contents/essentials/solvationmodels.md:3884
 msgid ""
 "The cavity defines where the solute ends and the solvent begins, and it is "
 "the place where all components are evaluated. MOIST offers two families of "
 "cavities:"
-msgstr ""
+msgstr "空腔定义了溶质的终点和溶剂的起点，它是评估所有组件的地方。MOIST 提供两类空腔："
 
 #: ../../source/contents/essentials/solvationmodels.md:3887
 #, python-brace-format
@@ -5877,6 +6132,8 @@ msgid ""
 "DROP) project a Lebedev reference grid onto a smooth implicit surface. They "
 "are crevice-free, smooth and fully differentiable."
 msgstr ""
+"**DROP 空腔** {cite}`wittmann2026drop`（SvdW-DROP，Isodensity-DROP，CFC-DROP）将 "
+"Lebedev 参考网格投影到平滑的隐式表面上。它们无缝隙、平滑且完全可微。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3889
 #, python-brace-format
@@ -5885,6 +6142,7 @@ msgid ""
 "Waals cavity of atomic spheres, the classical choice of Gaussian-charge "
 "PCMs."
 msgstr ""
+"**iSwiG** {cite}`york_gauss,lange2010` 是原子球的切换高斯范德华空腔，是高斯电荷 PCM 的经典选择。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3891
 #, python-brace-format
@@ -5894,6 +6152,9 @@ msgid ""
 "but a reference to check the DROP surfaces in single points (Section "
 "{ref}`sec:essentials.solvationmodels.moist.cavities.mt`)."
 msgstr ""
+"此外，**marching-tetrahedra (MT)** 表面（SvdW-MT，CFC-MT）对与 DROP "
+"相同的隐式表面进行三角剖分。它们不是完整的空腔，而是用于在单点检查 DROP 表面的参考（第 "
+"{ref}`sec:essentials.solvationmodels.moist.cavities.mt` 节）。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3895
 msgid ""
@@ -5903,10 +6164,13 @@ msgid ""
 "the solute. Both give a smooth potential energy surface with analytic "
 "gradients, and both work with every continuum model and pressure model."
 msgstr ""
+"对于大多数应用，请使用 **SvdW-DROP**（默认）或 **Isodensity-DROP**。SvdW-DROP "
+"是一种平滑的分子表面，没有缝隙，只需要原子半径；Isodensity-DROP "
+"遵循溶质的电子密度。两者都提供具有解析梯度的平滑势能面，并且两者都适用于所有连续介质模型和压力模型。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3901
 msgid "The DROP Construction"
-msgstr ""
+msgstr "DROP 构建"
 
 #: ../../source/contents/essentials/solvationmodels.md:3917
 #, python-brace-format
@@ -5925,28 +6189,35 @@ msgid ""
 "{numref}`fig:essentials.solvationmodels.moist.drop.crown` shows the "
 "construction for the SvdW-DROP cavity of 15-crown-5."
 msgstr ""
+"参考面投影离散化（DROP）{cite}`wittmann2026drop` 是一种离散化隐式表面（水平集函数 $S(\\mathbf{r})$ "
+"的零水平集）的通用方案。DROP 方案从范德华参考空腔开始，其原子球用 Lebedev "
+"求积网格离散化（{numref}`fig:essentials.solvationmodels.moist.drop`a）。每个参考网格点随后被投影到表面"
+" $S=0$ 上（b），其求积权重通过表面雅可比行列式映射到表面积分权重（c）。这为任意表面提供了平滑、可微且精确的表面求积 "
+"{cite}`wittmann2026drop`，其计算成本与传统的 vdW "
+"型空腔相当。{numref}`fig:essentials.solvationmodels.moist.drop.crown` 展示了 15-冠-5 的"
+" SvdW-DROP 空腔的构建过程。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3962
 msgid ""
 "(a) Reference cavity: the isodensity surface (blue) and the hard-sphere van "
 "der Waals reference cavity (gray, dashed), discretized with Lebedev grids"
-msgstr ""
+msgstr "(a) 参考空腔：等密度表面（蓝色）和硬球范德华参考空腔（灰色，虚线），用 Lebedev 网格离散化"
 
 #: ../../source/contents/essentials/solvationmodels.md:3962
 msgid ""
 "(b) Projection: every reference quadrature point is projected onto the "
 "closest point of the surface S = 0"
-msgstr ""
+msgstr "(b) 投影：每个参考求积点被投影到表面 S = 0 的最近点上"
 
 #: ../../source/contents/essentials/solvationmodels.md:3962
 msgid ""
 "(c) Weight mapping: the quadrature weights are mapped from the reference "
 "cavity, dA°, to the surface, dA*"
-msgstr ""
+msgstr "(c) 权重映射：求积权重从参考空腔 dA° 映射到表面 dA*"
 
 #: ../../source/contents/essentials/solvationmodels.md:3966
 msgid "The DROP construction."
-msgstr ""
+msgstr "DROP 构建。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3969
 #, python-brace-format
@@ -5962,6 +6233,12 @@ msgid ""
 "<sec:essentials.solvationmodels.moist.models.slic>` or the {ref}`nonlocal "
 "model <sec:essentials.solvationmodels.moist.models.nonlocal>`."
 msgstr ""
+"与原子球并集（vdW 空腔）不同，DROP "
+"表面在两个球体相交处没有缝隙或尖点，几何结构变化时不会突然出现或消失表面点，能量及其解析梯度都是连续的。这使得 DROP "
+"空腔非常适合溶液中的能量、几何优化和分子动力学。对于需要连续表面法线和曲率的模型，例如 {ref}`IEF-PCM "
+"<sec:essentials.solvationmodels.moist.models.iefpcm>`、{ref}`SLIC "
+"<sec:essentials.solvationmodels.moist.models.slic>` 或 {ref}`nonlocal model "
+"<sec:essentials.solvationmodels.moist.models.nonlocal>`（非局域模型），它尤其具有优势。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3983
 msgid ""
@@ -5969,6 +6246,8 @@ msgid ""
 "point starts at its Lebedev point on the van der Waals reference cavity "
 "(blue) and is projected onto the SvdW surface (red), the final cavity."
 msgstr ""
+"15-冠-5 的 SvdW-DROP 空腔的动画构建。每个表面点从其在范德华参考空腔（蓝色）上的 Lebedev 点开始，并被投影到 SvdW "
+"表面（红色），即最终空腔。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3988
 #, python-brace-format, python-format
@@ -5982,19 +6261,25 @@ msgid ""
 "{ref}`sec:essentials.solvationmodels.moist.keywords`). The defaults are "
 "recommended; the most important settings are described in the following."
 msgstr ""
+"只有 LSF 在 DROP 空腔之间有所不同：{ref}`SvdW-DROP "
+"<sec:essentials.solvationmodels.moist.cavities.svdw>` 和 {ref}`Isodensity-"
+"DROP <sec:essentials.solvationmodels.moist.cavities.isodensity>` "
+"使用不同的底层空腔表面，这些表面使用 DROP 进行离散化。构建本身的设置在 `%moist` 的 `%drop` "
+"子模块中给出，并适用于所有这些空腔（第 {ref}`sec:essentials.solvationmodels.moist.keywords` "
+"节）。推荐使用默认设置；最重要的设置描述如下。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3992
 msgid ""
 "**Projection.** `Proj_Level` selects how the reference points are projected "
 "onto the surface:"
-msgstr ""
+msgstr "**投影。** `Proj_Level` 选择参考点如何投影到表面上："
 
 #: ../../source/contents/essentials/solvationmodels.md:3995
 msgid ""
 "`3` (default) projects every point with a local search and refines points "
 "whose projection could be ambiguous, e.g. in concave regions, with several "
 "tangent directions. It is recommended for all common cases."
-msgstr ""
+msgstr "`3`（默认）通过局部搜索投影每个点，并使用多个切线方向细化投影可能模棱两可的点（例如在凹陷区域）。推荐用于所有常见情况。"
 
 #: ../../source/contents/essentials/solvationmodels.md:3997
 msgid ""
@@ -6007,6 +6292,9 @@ msgid ""
 "DROP has convergence problems, setting `Proj_Level 9` can help in some "
 "cases."
 msgstr ""
+"`9` "
+"在局部细化之前用八叉树搜索覆盖表面。它更昂贵，适用于困难情况，即参考点在表面上有几个几乎同样近的点，而局部搜索可能会错过最近的一个：深凹区域，如口袋、片段之间的狭窄颈部（例如在解离中）以及高度对称的结构。如果几何优化不收敛，或者使用"
+" Isodensity-DROP 的 SCF 出现收敛问题，设置 `Proj_Level 9` 在某些情况下会有所帮助。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4001
 #, python-brace-format
@@ -6020,6 +6308,9 @@ msgid ""
 " make the projection fail to converge due to the finite precision of "
 "floating-point arithmetic."
 msgstr ""
+"**容差。** `Tolerance` 是构建的主要容差，DROP 的投影和筛选阈值由此导出。它会自动跟随 SCF 能量容差（例如 `TightSCF`"
+" 或 `VeryTightSCF`），因此不需要显式设置。如果显式设置，通常推荐 $10^{-10}$，对于非常紧的 SCF 或优化设置推荐 "
+"$10^{-12}$；约 $10^{-14}$ 及以下的值可能会因浮点运算的有限精度而导致投影无法收敛。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4006
 #, python-brace-format
@@ -6040,6 +6331,13 @@ msgid ""
 " points. The default, level 2, removes a few percent of the points without a"
 " measurable effect on the results; `WLeb_Prune 0` switches pruning off:"
 msgstr ""
+"**表面点的修剪。** DROP "
+"保留了每一个投影的参考点，包括许多最终权重很小的点，例如在凹陷区域或原子之间。这些点对总表面积分的贡献很小，但它们的计算成本却与其他所有点相同。虽然这些点对于非常精确的表面求积通常是必需的，但忽略它们通常只会引入可忽略不计的误差，参见"
+" "
+"{numref}`tab:essentials.solvationmodels.moist.drop.prune`。此设置有助于在处理非常大的体系时移除网格点并加速计算。`WLeb_Prune`"
+" 可以平滑地移除这些点：在切换窗口内，Lebedev 权重被连续地关闭，窗口下方的点被移除。由于权重是平滑切换的，势能面 (PES) "
+"保持平滑，梯度也保持一致。修剪功能仅适用于 DROP 空腔。更高的级别会将窗口移动到更大的权重处并移除更多的点。默认级别 2 "
+"可移除百分之几的点，且对结果没有可测量的影响；`WLeb_Prune 0` 则关闭修剪功能："
 
 #: ../../source/contents/essentials/solvationmodels.md:4018
 #, python-brace-format, python-format
@@ -6051,6 +6349,10 @@ msgid ""
 " SvdW-DROP). The relative deviations are given in % of $|\\Delta "
 "G_\\mathrm{solv}|$."
 msgstr ""
+"`%drop` 中 `WLeb_Prune` 的 Lebedev 权重切换窗口、移除表面点的份额以及 $\\Delta "
+"G_\\mathrm{solv}$ 相对于不进行修剪时的偏差（17 个分子：4 个中性分子，7 个阴离子，6 个阳离子；每个原子 110 "
+"个点，PBE/def2-SVP，TightSCF，CPCM(水)，SvdW-DROP）。相对偏差以 $|\\Delta "
+"G_\\mathrm{solv}|$ 的百分比给出。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4021
 msgid "`WLeb_Prune`"
@@ -6058,15 +6360,15 @@ msgstr "`WLeb_Prune`"
 
 #: ../../source/contents/essentials/solvationmodels.md:4022
 msgid "Switching window ($a_0^2$)"
-msgstr ""
+msgstr "切换窗口 ($a_0^2$)"
 
 #: ../../source/contents/essentials/solvationmodels.md:4023
 msgid "Points removed, mean (range)"
-msgstr ""
+msgstr "移除的点数，平均值（范围）"
 
 #: ../../source/contents/essentials/solvationmodels.md:4029
 msgid "off"
-msgstr ""
+msgstr "关闭"
 
 #: ../../source/contents/essentials/solvationmodels.md:4030
 #: ../../source/contents/essentials/solvationmodels.md:4033
@@ -6082,7 +6384,7 @@ msgstr "1"
 #: ../../source/contents/essentials/solvationmodels.md:4036
 #, python-brace-format
 msgid "$10^{-12}$ to $10^{-10}$"
-msgstr ""
+msgstr "$10^{-12}$ 到 $10^{-10}$"
 
 #: ../../source/contents/essentials/solvationmodels.md:4038
 #: ../../source/contents/essentials/solvationmodels.md:4039
@@ -6108,16 +6410,16 @@ msgstr "0.000%"
 
 #: ../../source/contents/essentials/solvationmodels.md:4042
 msgid "2 (default)"
-msgstr ""
+msgstr "2（默认）"
 
 #: ../../source/contents/essentials/solvationmodels.md:4043
 #, python-brace-format
 msgid "$10^{-10}$ to $10^{-8}$"
-msgstr ""
+msgstr "$10^{-10}$ 到 $10^{-8}$"
 
 #: ../../source/contents/essentials/solvationmodels.md:4044
 msgid "2.2% (0 to 3.5%)"
-msgstr ""
+msgstr "2.2% (0 到 3.5%)"
 
 #: ../../source/contents/essentials/solvationmodels.md:4049
 msgid "3"
@@ -6126,11 +6428,11 @@ msgstr "3"
 #: ../../source/contents/essentials/solvationmodels.md:4050
 #, python-brace-format
 msgid "$10^{-8}$ to $10^{-6}$"
-msgstr ""
+msgstr "$10^{-8}$ 到 $10^{-6}$"
 
 #: ../../source/contents/essentials/solvationmodels.md:4051
 msgid "6.5% (3.1 to 9.7%)"
-msgstr ""
+msgstr "6.5% (3.1 到 9.7%)"
 
 #: ../../source/contents/essentials/solvationmodels.md:4056
 msgid "4"
@@ -6139,11 +6441,11 @@ msgstr "4"
 #: ../../source/contents/essentials/solvationmodels.md:4057
 #, python-brace-format
 msgid "$10^{-6}$ to $10^{-4}$"
-msgstr ""
+msgstr "$10^{-6}$ 到 $10^{-4}$"
 
 #: ../../source/contents/essentials/solvationmodels.md:4058
 msgid "12.6% (10.3 to 15.0%)"
-msgstr ""
+msgstr "12.6% (10.3 到 15.0%)"
 
 #: ../../source/contents/essentials/solvationmodels.md:4059
 msgid "0.0001"
@@ -6164,11 +6466,11 @@ msgstr "5"
 #: ../../source/contents/essentials/solvationmodels.md:4064
 #, python-brace-format
 msgid "$10^{-4}$ to $10^{-2}$"
-msgstr ""
+msgstr "$10^{-4}$ 到 $10^{-2}$"
 
 #: ../../source/contents/essentials/solvationmodels.md:4065
 msgid "20.0% (11.0 to 25.2%)"
-msgstr ""
+msgstr "20.0% (11.0 到 25.2%)"
 
 #: ../../source/contents/essentials/solvationmodels.md:4066
 msgid "0.0014"
@@ -6191,11 +6493,11 @@ msgid ""
 "Up to level 4, the results are practically unchanged. Level 5 removes points"
 " of non-negligible weight and should be used with care, e.g. after checking "
 "the effect on a representative system."
-msgstr ""
+msgstr "在 4 级之前，结果几乎没有变化。5 级会移除权重不可忽略的点，应谨慎使用，例如在检查了对代表性体系的影响之后。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4086
 msgid "SvdW-DROP (Default)"
-msgstr ""
+msgstr "SvdW-DROP（默认）"
 
 #: ../../source/contents/essentials/solvationmodels.md:4088
 #, python-brace-format
@@ -6214,26 +6516,33 @@ msgid ""
 "DROP needs nothing but atomic radii (Section "
 "{ref}`sec:essentials.solvationmodels.moist.cavities.radii`)."
 msgstr ""
+"平滑范德华表面 (SvdW) {cite}`wittmann2026drop` 是 MOIST "
+"的默认空腔。它从与范德华空腔相同的原子球开始，但不是采用它们的尖锐并集，而是将这些球体平滑地融合为一个表面。在两个或三个球体相交的地方，融合增加了体积并填充了缝隙，就像溶剂排除表面"
+" (SES) 的探针球所做的那样。球体融合的强度由**平滑参数** $k$ 设置 "
+"({numref}`fig:essentials.solvationmodels.moist.svdw.k`)：较大的 $k$ 接近范德华表面，较小的 "
+"$k$ 则产生更平滑的空腔。在默认值 $k = 5.5$ 下，该空腔对应于溶剂探针半径约为 1.4 Å 的 SES。与范德华空腔一样，SvdW-DROP"
+" 除了原子半径外不需要任何其他信息（第 "
+"{ref}`sec:essentials.solvationmodels.moist.cavities.radii` 节）。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4114
 msgid ""
 "(a) SvdW cavities (black) of the atomic spheres (dashed) for increasing k "
 "from top left to bottom right; a smaller k fills the crevices like the "
 "larger probe of an SES (blue)"
-msgstr ""
+msgstr "(a) 原子球（虚线）的 SvdW 空腔（黑色），k 从左上到右下逐渐增大；较小的 k 像 SES 的较大探针一样填充了缝隙（蓝色）"
 
 #: ../../source/contents/essentials/solvationmodels.md:4114
 msgid ""
 "(b) k from 8 to 2 (slider at the bottom): at large k, the cavity follows the"
 " union of the spheres (gray) closely; as k decreases, the crevices fill and "
 "the cavity swells"
-msgstr ""
+msgstr "(b) k 从 8 到 2（底部的滑块）：在较大的 k 下，空腔紧密跟随球体的并集（灰色）；随着 k 减小，缝隙被填充，空腔膨胀"
 
 #: ../../source/contents/essentials/solvationmodels.md:4117
 msgid ""
 "SvdW cavities of the same atomic spheres for different smoothing parameters "
 "$k$."
-msgstr ""
+msgstr "针对不同平滑参数 $k$ 的相同原子球的 SvdW 空腔。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4120
 #, python-brace-format
@@ -6248,6 +6557,10 @@ msgid ""
 "polarization energies are therefore slightly less negative, and results on "
 "the two cavities should not be mixed, e.g. in reaction energies."
 msgstr ""
+"因此，在分子内部，SvdW-DROP 的行为类似于 SES，没有缝隙或尖锐边缘 "
+"({numref}`fig:essentials.solvationmodels.moist.svdw`)。当分子解离时，它会平滑地转变为片段的范德华表面，而"
+" SES 会在它们之间变窄的间隙中形成奇异的尖端；能量及其梯度在分离过程中保持连续。由于它填充了缝隙，SvdW-DROP "
+"包含的体积比相同半径的范德华空腔（如 iSwiG）更大。因此，极化能的负值略小，且不应混合使用两种空腔的结果，例如在反应能中。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4125
 #, python-brace-format
@@ -6256,19 +6569,21 @@ msgid ""
 "cavities (GEPOL-SES, CFC), SvdW-DROP offers various advantages "
 "{cite}`wittmann2026drop`:"
 msgstr ""
+"与范德华空腔 (iSwiG) 和已有的 SES 空腔 (GEPOL-SES, CFC) 相比，SvdW-DROP 提供了多种优势 "
+"{cite}`wittmann2026drop`："
 
 #: ../../source/contents/essentials/solvationmodels.md:4127
 #, python-format
 msgid ""
 "**Smooth surface charges**: no charge enhancement at sharp edges, and more "
 "than 10% less outlying charge than on the van der Waals cavity."
-msgstr ""
+msgstr "**平滑的表面电荷**：在尖锐边缘处没有电荷增强，且溢出电荷比范德华空腔少 10% 以上。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4128
 msgid ""
 "**A smooth PES**: energies and gradients are continuous in dissociation and "
 "torsion scans, where GEPOL-SES and CFC show jumps."
-msgstr ""
+msgstr "**平滑的势能面 (PES)**：在解离和扭转扫描中，能量和梯度是连续的，而 GEPOL-SES 和 CFC 会出现跳跃。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4129
 #, python-format
@@ -6276,6 +6591,7 @@ msgid ""
 "**Robust geometry optimizations**: all 90 optimizations of a diverse test "
 "set converged, while 8.9% failed with GEPOL-SES and 36.7% with CFC."
 msgstr ""
+"**稳健的几何优化**：多样化测试集中的所有 90 次优化均收敛，而 GEPOL-SES 有 8.9% 失败，CFC 有 36.7% 失败。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4130
 #, python-format
@@ -6283,12 +6599,13 @@ msgid ""
 "**Robust pressure calculations**: all 528 GOSTSHYP calculations of the S66x8"
 " set converged, while 34.8% of the SCFs failed on the van der Waals cavity."
 msgstr ""
+"**稳健的压力计算**：S66x8 集中的所有 528 次 GOSTSHYP 计算均收敛，而范德华空腔上有 34.8% 的 SCF 计算失败。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4131
 msgid ""
 "**Low cost**: the construction scales linearly with system size, and its "
 "cost is negligible compared with the continuum model."
-msgstr ""
+msgstr "**低成本**：构建过程随体系大小线性扩展，且其成本与连续介质模型相比可忽略不计。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4137
 #, python-brace-format, python-format
@@ -6300,6 +6617,10 @@ msgid ""
 "surface, e.g. to compare with results on a van der Waals cavity. The "
 "settings of the DROP construction itself need no changes for SvdW-DROP."
 msgstr ""
+"平滑度通过 `%drop` 子块中的 `SvdW_Blend_K` 进行设置。更平滑的空腔（较小的值）可进一步减少溢出电荷，在 "
+"`SvdW_Blend_K 4.0` 时可减少约四分之一 "
+"{cite}`wittmann2026drop`，这对于阴离子或弥散密度等情况很有帮助。较大的值则接近范德华表面，例如用于与范德华空腔上的结果进行比较。DROP"
+" 构建本身的设置对于 SvdW-DROP 无需更改。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4155
 msgid "15-crown-5"
@@ -6307,11 +6628,11 @@ msgstr "15-crown-5"
 
 #: ../../source/contents/essentials/solvationmodels.md:4155
 msgid "Nitrobenzene"
-msgstr ""
+msgstr "硝基苯"
 
 #: ../../source/contents/essentials/solvationmodels.md:4155
 msgid "Triethylamine"
-msgstr ""
+msgstr "三乙胺"
 
 #: ../../source/contents/essentials/solvationmodels.md:4159
 msgid ""
@@ -6321,6 +6642,8 @@ msgid ""
 " Waals cavity intersect, and in 15-crown-5 also the deep crevice inside the "
 "ring."
 msgstr ""
+"15-冠-5、硝基苯和三乙胺的范德华空腔（iSwiG，左，蓝色）和 SvdW-DROP（右，红色）的表面网格。SvdW-DROP "
+"移除了范德华空腔中原子球相交处的缝隙和尖锐边缘，在 15-冠-5 中还移除了环内部的深缝。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4166
 #, python-brace-format
@@ -6330,6 +6653,8 @@ msgid ""
 "isodensity cavity. It uses the electron density of the solute and uses the "
 "zero level set of"
 msgstr ""
+"等密度 DROP 空腔 {cite}`wittmann2026isodensitydrop`（也称为 "
+"$\\rho$-DROP）是第一个完全可微且平滑的电子等密度空腔。它使用溶质的电子密度，并使用以下零水平集："
 
 #: ../../source/contents/essentials/solvationmodels.md:4169
 #, python-brace-format
@@ -6344,6 +6669,9 @@ msgid ""
 "$5\\times10^{-3}$ a.u. are common in the literature; ORCA warns outside this"
 " range. The scale $\\alpha = 1/\\rho_\\mathrm{iso}$ should not be changed."
 msgstr ""
+"默认等密度值为 $\\rho_\\mathrm{iso} = 10^{-3}$ a.u.（`%drop` 中的 "
+"`Isodensity_Rho`）。文献中常用的值从 $4\\times10^{-4}$ 到 $5\\times10^{-3}$ a.u. "
+"不等；ORCA 会在超出此范围时发出警告。比例因子 $\\alpha = 1/\\rho_\\mathrm{iso}$ 不应更改。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4177
 #, python-brace-format
@@ -6355,6 +6683,9 @@ msgid ""
 "energy is fully variational: every continuum model and pressure model "
 "contributes the response of the cavity to the density to the Fock matrix."
 msgstr ""
+"空腔在每次 SCF 迭代中都会根据电子密度重新构建。因此，它的形状不由任何半径定义，而是适应溶质的电子分布，并对溶剂和压力做出响应 "
+"({numref}`fig:essentials.solvationmodels.moist.isodensity.animations`)。能量是完全变分的：每个连续介质模型和压力模型都会将空腔对密度的响应贡献到"
+" Fock 矩阵中。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4215
 msgid ""
@@ -6363,6 +6694,8 @@ msgid ""
 "density, and the surface points turn blue (negative) or red (positive) with "
 "the induced surface charge"
 msgstr ""
+"(a) CPCM "
+"溶剂化：当溶剂极化开启时，一个原子获得电子密度，另一个原子失去电子密度（黄色）；空腔跟随密度变化，表面点随着感应表面电荷变为蓝色（负）或红色（正）"
 
 #: ../../source/contents/essentials/solvationmodels.md:4215
 msgid ""
@@ -6371,10 +6704,11 @@ msgid ""
 "the cavity follows it, and the surface points turn from white to red with "
 "increasing local pressure"
 msgstr ""
+"(b) GOSTSHYP 压力：压力沿每个表面点的内法线方向作用（箭头）；密度被原子特定的量压缩，空腔随之变化，表面点随着局部压力的增加从白色变为红色"
 
 #: ../../source/contents/essentials/solvationmodels.md:4218
 msgid "The Isodensity-DROP cavity follows the electron density (schematic)."
-msgstr ""
+msgstr "等密度 DROP 空腔跟随电子密度（示意图）。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4221
 #, python-brace-format
@@ -6383,22 +6717,24 @@ msgid ""
 " nitrobenzoic acid: the cavity changes with the density in every SCF "
 "iteration until both are converged."
 msgstr ""
+"{numref}`fig:essentials.solvationmodels.moist.isodensity.scf` "
+"展示了硝基苯甲酸的情况：空腔在每次 SCF 迭代中随密度变化，直到两者都收敛。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4257
 msgid ""
 "(a) CPCM: surface points colored by the induced surface charge density, blue"
 " for negative and red for positive charges"
-msgstr ""
+msgstr "(a) CPCM：表面点按感应表面电荷密度着色，蓝色为负电荷，红色为正电荷"
 
 #: ../../source/contents/essentials/solvationmodels.md:4261
 msgid ""
 "(b) GOSTSHYP at 100 GPa: surface points colored by their contribution to the"
 " GOSTSHYP energy"
-msgstr ""
+msgstr "(b) 100 GPa 下的 GOSTSHYP：表面点按其对 GOSTSHYP 能量的贡献着色"
 
 #: ../../source/contents/essentials/solvationmodels.md:4266
 msgid "Isodensity-DROP cavity of nitrobenzoic acid during the SCF."
-msgstr ""
+msgstr "SCF 期间硝基苯甲酸的等密度 DROP 空腔。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4269
 #, python-brace-format
@@ -6408,20 +6744,22 @@ msgid ""
 "consistent isodensity cavity that is fully differentiable "
 "{cite}`wittmann2026isodensitydrop`:"
 msgstr ""
+"等密度空腔在物理上很有吸引力，但到目前为止，它们缺乏平滑且可微的构建方式。Isodensity-DROP 是第一个完全可微的自洽等密度空腔 "
+"{cite}`wittmann2026isodensitydrop`："
 
 #: ../../source/contents/essentials/solvationmodels.md:4272
 msgid ""
 "**Smooth and robust.** The energy, the cavity properties and their gradients"
 " vary smoothly with the geometry; SCF and geometry optimizations converge "
 "like with SvdW-DROP."
-msgstr ""
+msgstr "**平滑且稳健。** 能量、空腔性质及其梯度随几何结构平滑变化；SCF 和几何优化像使用 SvdW-DROP 一样收敛。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4274
 #, python-brace-format
 msgid ""
 "**One physical parameter.** The only parameter of the cavity is "
 "$\\rho_\\mathrm{iso}$."
-msgstr ""
+msgstr "**一个物理参数。** 空腔的唯一参数是 $\\rho_\\mathrm{iso}$。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4276
 #, python-format
@@ -6432,6 +6770,8 @@ msgid ""
 "diffuse $^1$B$_1$ excited state of water, the outlying charge is about "
 "halved."
 msgstr ""
+"**更少的溢出电荷。** 该空腔系统性地包围了弥散密度：在一组 21 个阴离子上，平均和最大溢出电荷比范德华空腔分别低 38% 和 33%，对于水的弥散"
+" $^1$B$_1$ 激发态，溢出电荷减少了约一半。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4278
 msgid ""
@@ -6440,6 +6780,8 @@ msgid ""
 "median SCF cycles, compared with 18 on the van der Waals and 15 on the SvdW-"
 "DROP cavity)."
 msgstr ""
+"**稳定的压力计算。** 使用 GOSTSHYP 时，负振幅不会发生（根据定义），且 SCF 收敛更快（在 S66x8 集中，中位数为 11 个 SCF"
+" 循环，而范德华空腔为 18 个，SvdW-DROP 空腔为 15 个）。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4280
 msgid ""
@@ -6449,13 +6791,15 @@ msgid ""
 "contribution. This means, the final cost of an isodensity cavity is mainly "
 "determined by the cost of the model and its cavity surface derivative."
 msgstr ""
+"**适中的成本。** 通过筛选，构建过程也几乎呈线性扩展。然而，空腔必须在每次 SCF 迭代中重新构建，并且必须计算模型的空腔响应以获得 Fock "
+"矩阵贡献。这意味着，等密度空腔的最终成本主要由模型及其空腔表面导数的成本决定。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4285
 msgid ""
 "The convergence can be problematic only for very diffuse densities, e.g. "
 "highly charged anions, and for stretched complexes under pressure, where the"
 " density, the cavity and the model potential are strongly coupled."
-msgstr ""
+msgstr "收敛问题仅在非常弥散的密度（例如高电荷阴离子）以及压力下被拉伸的复合物中可能出现，此时密度、空腔和模型势强耦合。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4292
 #, python-brace-format
@@ -6471,6 +6815,12 @@ msgid ""
 " cases. With these settings, the SCF can take more iterations, so the "
 "maximum number of SCF cycles may be raised as well:"
 msgstr ""
+"**如果 SCF 在使用 Isodensity-DROP 空腔时振荡或不收敛**，以下 SCF 设置非常有帮助：使用 `SlowConv` 或 "
+"`VerySlowConv` 进行更强的阻尼（第 {ref}`sec:essentials.scf.convergence` 节），以及较低的 "
+"`DirectResetFreq`，它每 $n$ 次迭代执行一次完整的 Fock 矩阵构建而不是增量更新，设置为 `1` 则在每次迭代中执行（第 "
+"{ref}`sec:essentials.integralhandling` 节）。在许多情况下，使用 `NoSOSCF` 关闭 SOSCF（第 "
+"{ref}`sec:essentials.scf.leanscf.diis.soscf` 节）也有帮助。使用这些设置，SCF "
+"可能需要更多的迭代，因此也可以增加 SCF 循环的最大次数："
 
 #: ../../source/contents/essentials/solvationmodels.md:4307
 #, python-brace-format
@@ -6480,6 +6830,8 @@ msgid ""
 "these nuclei so that no inner cavity forms, leaving the outer surface "
 "unchanged."
 msgstr ""
+"使用有效芯势（ECP）时，伪密度在原子核附近可能低于 $\\rho_\\mathrm{iso}$。MOIST "
+"在这些原子核处添加了短程密度，使得不会形成内部空腔，从而保持外部表面不变。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4311
 msgid "Applications"
@@ -6490,7 +6842,7 @@ msgid ""
 "A cavity built from fixed atomic radii has the same shape independent of the"
 " electron density. The Isodensity-DROP cavity instead follows the density, "
 "which can help in the following cases."
-msgstr ""
+msgstr "由固定原子半径构建的空腔其形状与电子密度无关。相反，Isodensity-DROP 空腔跟随密度变化，这在以下情况下很有帮助。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4316
 #, python-brace-format
@@ -6501,6 +6853,10 @@ msgid ""
 "{numref}`fig:essentials.solvationmodels.moist.isodensity.scf`). The cavity, "
 "the density and the reaction field are converged together in the SCF."
 msgstr ""
+"**对溶剂的响应。** 溶剂极化溶质，随着密度的变化，空腔也会发生变化 "
+"({numref}`fig:essentials.solvationmodels.moist.isodensity.animations` 和 "
+"{numref}`fig:essentials.solvationmodels.moist.isodensity.scf`)。空腔、密度和反应场在 "
+"SCF 中共同收敛。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4320
 #, python-brace-format
@@ -6513,6 +6869,9 @@ msgid ""
 "can lead to qualitatively different results, see "
 "{cite}`wittmann2026isodensitydrop`."
 msgstr ""
+"**弥散电子态。** 激发态和阴离子的密度可能比中性分子的基态更弥散。Isodensity-DROP 空腔适应密度变化 "
+"({numref}`fig:essentials.solvationmodels.moist.isodensity.applications`a)，从而使所有电子态都以相同的一致方式被包围。这可能导致定性上不同的结果，参见"
+" {cite}`wittmann2026isodensitydrop`。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4325
 #, python-brace-format
@@ -6521,6 +6880,8 @@ msgid ""
 "the natural cavity for GOSTSHYP (Section "
 "{ref}`sec:essentials.pressuremodels.cavity`):"
 msgstr ""
+"**使用 GOSTSHYP 进行压力模拟。** 两个特性使 Isodensity-DROP 成为 GOSTSHYP 的天然空腔（第 "
+"{ref}`sec:essentials.pressuremodels.cavity` 节）："
 
 #: ../../source/contents/essentials/solvationmodels.md:4328
 msgid ""
@@ -6529,6 +6890,8 @@ msgid ""
 "gradient traces $f_i$ of GOSTSHYP are therefore positive, and every Gaussian"
 " pushes the density inward."
 msgstr ""
+"**无负振幅。** 在等密度表面上，密度在每个表面点沿外法线方向减小。因此，GOSTSHYP 的法向梯度迹 $f_i$ "
+"为正，每个高斯函数都将密度向内推。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4331
 #, python-brace-format
@@ -6541,24 +6904,27 @@ msgid ""
 "well.   On a cavity from atomic radii, the volume changes with the geometry "
 "only."
 msgstr ""
+"**压力相关的分子体积。** 由于 GOSTSHYP 压缩密度，空腔随之收缩 "
+"({numref}`fig:essentials.solvationmodels.moist.isodensity.applications`b)，因此即使在固定几何结构下，分子体积也取决于压力。连同"
+" pV 一起，体积功也会作用于电子。而在基于原子半径的空腔上，体积仅随几何结构变化。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4342
 msgid ""
 "(a) Diffuse excited states: cavity (blue) of water in the ground state S₀ "
 "and in the first excited state S₁ (¹B₁, MOM-ΔSCF), whose more diffuse "
 "density gives a larger cavity"
-msgstr ""
+msgstr "(a) 弥散激发态：水在基态 S₀ 和第一激发态 S₁ (¹B₁, MOM-ΔSCF) 中的空腔（蓝色），其更弥散的密度产生了更大的空腔"
 
 #: ../../source/contents/essentials/solvationmodels.md:4342
 msgid ""
 "(b) Pressure: cavity of alanine under GOSTSHYP pressures from 1 to 100 GPa; "
 "the pressure compresses the electron density, and the cavity and the "
 "molecular volume shrink"
-msgstr ""
+msgstr "(b) 压力：丙氨酸在 1 到 100 GPa GOSTSHYP 压力下的空腔；压力压缩电子密度，空腔和分子体积随之收缩"
 
 #: ../../source/contents/essentials/solvationmodels.md:4345
 msgid "Isodensity-DROP cavities that follow the electron density."
-msgstr ""
+msgstr "跟随电子密度的等密度 DROP 空腔。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4348
 #, python-brace-format
@@ -6566,6 +6932,8 @@ msgid ""
 "Cite the DROP paper {cite}`wittmann2026drop` and the Isodensity-DROP paper "
 "{cite}`wittmann2026isodensitydrop` for Isodensity-DROP."
 msgstr ""
+"对于 Isodensity-DROP，请引用 DROP 论文 {cite}`wittmann2026drop` 和 Isodensity-DROP 论文"
+" {cite}`wittmann2026isodensitydrop`。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4351
 #, python-brace-format
@@ -6576,6 +6944,9 @@ msgid ""
 "number of Lebedev points per atomic sphere from a target density of surface "
 "charges."
 msgstr ""
+"Isodensity-DROP 空腔与原生 CPCM（第 "
+"{ref}`sec:essentials.solvationmodels.gaussian_charge` "
+"节）的“等密度方案”无关，后者根据目标表面电荷密度来选择每个原子球的 Lebedev 点数。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4357
 #, python-brace-format
@@ -6586,10 +6957,13 @@ msgid ""
 "discretized with a marching-tetrahedra algorithm; CFC-DROP discretizes it "
 "with DROP and thus makes it differentiable {cite}`wittmann2026drop`."
 msgstr ""
+"COSMO 精细空腔（CFC）{cite}`klamt2018cfc` 是一种基于半径的伪密度表面：由原子项和成对项组合而成的伪密度定义了水平集 "
+"$-\\ln \\mathrm{PD}(\\mathbf{r})$。它最初使用行进四面体算法进行离散化；CFC-DROP 使用 DROP "
+"对其进行离散化，从而使其可微 {cite}`wittmann2026drop`。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4365
 msgid "iSwiG"
-msgstr ""
+msgstr "iSwiG"
 
 #: ../../source/contents/essentials/solvationmodels.md:4367
 #, python-brace-format
@@ -6602,6 +6976,10 @@ msgid ""
 "the Gaussian charge scheme, which is also the default of the native CPCM "
 "(`surfacetype vdw_gaussian`)."
 msgstr ""
+"改进的切换高斯（iSwiG）空腔 {cite}`lange2010` 推广了 York 和 Karplus 的高斯表面 "
+"{cite}`york_gauss`。每个原子球都用 Lebedev "
+"网格进行离散化，并且每个网格点都从相邻球体的误差函数切换中获得平滑权重，从而使被掩埋的点连续淡出。它是高斯电荷方案的范德华空腔，也是原生 CPCM "
+"的默认设置（`surfacetype vdw_gaussian`）。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4375
 #, python-format
@@ -6611,10 +6989,12 @@ msgid ""
 "makes the PES discontinuous. It is generally recommended to use the smooth "
 "SvdW-DROP instead."
 msgstr ""
+"切换值低于截止值的点会被移除（`%iswig` 子块中的 "
+"`Cut_A`、`Cut_F`）。这些是专家设置：提高它们会使势能面（PES）不连续。通常建议改用平滑的 SvdW-DROP。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4380
 msgid "Marching Tetrahedra (SvdW-MT, CFC-MT)"
-msgstr ""
+msgstr "行进四面体（SvdW-MT，CFC-MT）"
 
 #: ../../source/contents/essentials/solvationmodels.md:4382
 msgid ""
@@ -6624,14 +7004,17 @@ msgid ""
 "only a reference to double-check the DROP surfaces of the same level set in "
 "single points, and they are not meant for production calculations:"
 msgstr ""
+"行进四面体（MT）表面不是完整的空腔。它们对 SvdW 或 CFC "
+"水平集进行三角剖分，并将网格分组为面积几乎相等的连通面片，每个面片对应一个表面点。它们仅作为参考，用于在单点计算中复核相同水平集的 DROP "
+"表面，并不用于生产计算："
 
 #: ../../source/contents/essentials/solvationmodels.md:4386
 msgid "They are **much slower** than the DROP cavities."
-msgstr ""
+msgstr "它们比 DROP 空腔**慢得多**。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4387
 msgid "They are **not differentiable**: there are no analytic gradients."
-msgstr ""
+msgstr "它们**不可微**：没有解析梯度。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4388
 msgid ""
@@ -6640,6 +7023,7 @@ msgid ""
 " therefore unreliable as well and should not be used for geometry "
 "optimizations."
 msgstr ""
+"它们的**势能面（PES）不平滑**：随着原子移动，三角剖分会不连续地变化，因此能量存在噪声。因此，数值梯度（`NumGrad`）也是不可靠的，不应用于几何优化。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4391
 msgid ""
@@ -6648,10 +7032,12 @@ msgid ""
 " in the `%mt` subblock. For all other purposes, use a DROP cavity; ORCA "
 "warns accordingly."
 msgstr ""
+"此外，它们仅适用于 CPCM、COSMO 和压力模型，因为其他连续介质模型需要表面曲率。它们的设置在 `%mt` 子块中给出。对于所有其他用途，请使用 "
+"DROP 空腔；ORCA 会相应地发出警告。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4400
 msgid "Atomic Radii"
-msgstr ""
+msgstr "原子半径"
 
 #: ../../source/contents/essentials/solvationmodels.md:4402
 msgid ""
@@ -6660,10 +7046,12 @@ msgid ""
 "cavity, so all components see the same. The radii set is chosen with "
 "`RadiiSet` in `%moist`:"
 msgstr ""
+"除 Isodensity-DROP 外，所有空腔均由原子半径构建，Isodensity-DROP "
+"将其用于参考空腔。半径属于空腔，因此所有组件看到的半径相同。半径集通过 `%moist` 中的 `RadiiSet` 选择："
 
 #: ../../source/contents/essentials/solvationmodels.md:4406
 msgid "Radii sets of MOIST (`RadiiSet`)."
-msgstr ""
+msgstr "MOIST 的半径集（`RadiiSet`）。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4409
 msgid "`RadiiSet`"
@@ -6671,7 +7059,7 @@ msgstr "`RadiiSet`"
 
 #: ../../source/contents/essentials/solvationmodels.md:4410
 msgid "Radii"
-msgstr ""
+msgstr "半径"
 
 #: ../../source/contents/essentials/solvationmodels.md:4411
 msgid "`gauss`"
@@ -6682,6 +7070,7 @@ msgid ""
 "1.2 × Bondi radii (H 1.32, C 2.04, N 1.86, O 1.824 Å), as the default of the"
 " native CPCM in ORCA (default)"
 msgstr ""
+"1.2 × Bondi 半径（H 1.32，C 2.04，N 1.86，O 1.824 Å），作为 ORCA 中原生 CPCM 的默认设置（默认）"
 
 #: ../../source/contents/essentials/solvationmodels.md:4413
 msgid "`orca_radii`"
@@ -6689,7 +7078,7 @@ msgstr "`orca_radii`"
 
 #: ../../source/contents/essentials/solvationmodels.md:4414
 msgid "the radii of the native CPCM, scaled by `Scale_Gauss`"
-msgstr ""
+msgstr "原生 CPCM 的半径，按 `Scale_Gauss` 缩放"
 
 #: ../../source/contents/essentials/solvationmodels.md:4415
 msgid "`cpcm_radii`"
@@ -6697,7 +7086,7 @@ msgstr "`cpcm_radii`"
 
 #: ../../source/contents/essentials/solvationmodels.md:4416
 msgid "MOIST's CPCM set (H 1.30, C 2.00, N 1.83, O 1.72 Å)"
-msgstr ""
+msgstr "MOIST 的 CPCM 集（H 1.30，C 2.00，N 1.83，O 1.72 Å）"
 
 #: ../../source/contents/essentials/solvationmodels.md:4417
 msgid "`cosmo_radii`"
@@ -6705,7 +7094,7 @@ msgstr "`cosmo_radii`"
 
 #: ../../source/contents/essentials/solvationmodels.md:4418
 msgid "MOIST's COSMO set"
-msgstr ""
+msgstr "MOIST 的 COSMO 集"
 
 #: ../../source/contents/essentials/solvationmodels.md:4419
 msgid "`smd`"
@@ -6713,7 +7102,7 @@ msgstr "`smd`"
 
 #: ../../source/contents/essentials/solvationmodels.md:4420
 msgid "the SMD radii"
-msgstr ""
+msgstr "SMD 半径"
 
 #: ../../source/contents/essentials/solvationmodels.md:4421
 msgid "`bondi`"
@@ -6721,13 +7110,13 @@ msgstr "`bondi`"
 
 #: ../../source/contents/essentials/solvationmodels.md:4422
 msgid "Bondi radii"
-msgstr ""
+msgstr "Bondi 半径"
 
 #: ../../source/contents/essentials/solvationmodels.md:4425
 msgid ""
 "Single elements and single atoms are changed as in the native CPCM, with "
 "`Radius[Z]` and `AtomRadii` (in Å):"
-msgstr ""
+msgstr "单个元素和单个原子的更改方式与原生 CPCM 相同，使用 `Radius[Z]` 和 `AtomRadii`（单位为 Å）："
 
 #: ../../source/contents/essentials/solvationmodels.md:4435
 #, python-brace-format
@@ -6735,10 +7124,12 @@ msgid ""
 "The setup in the output lists the radius of each element (Section "
 "{ref}`sec:essentials.solvationmodels.moist.start.output`):"
 msgstr ""
+"输出中的设置列出了每个元素的半径（第 {ref}`sec:essentials.solvationmodels.moist.start.output` "
+"节）："
 
 #: ../../source/contents/essentials/solvationmodels.md:4451
 msgid "Continuum Models"
-msgstr ""
+msgstr "连续介质模型"
 
 #: ../../source/contents/essentials/solvationmodels.md:4453
 #, python-brace-format
@@ -6767,30 +7158,44 @@ msgid ""
 "model. The physics and the derivations are given in the [MOIST "
 "documentation](https://moist.readthedocs.io/en/latest/models/components/pcm/index.html)."
 msgstr ""
+"MOIST 提供了八种可极化连续介质模型，它们共享空腔框架，并受以下几何结构要求的约束。它们中的每一个都通过空腔上的表观表面电荷 "
+"$\\mathbf{q}$ 来表示极化溶剂，并根据溶质在表面点处的静电势 $\\mathbf{v}$ 来确定这些电荷；SLIC、非局域模型和 DPCM "
+"还需要其向外法向导数 $\\mathbf{v}_n = \\mathbf{n}\\cdot\\nabla\\phi$。MOIST 将极化能评估为 "
+"$E_\\mathrm{pol} = \\tfrac12\\, \\mathbf{v}^\\mathsf{T} \\mathbf{q}$；SLIC "
+"还可以添加静态势项。Fock 矩阵贡献是该能量对电子密度的导数，包括表面电荷的响应，对于 Isodensity-"
+"DROP，还包括空腔的响应。**导体模型** CPCM 和 COSMO 求解完美导体的静电问题，并将结果乘以因子 "
+"$f(\\varepsilon)$。**层模型** IEF-PCM、SS(V)PE、LPB、SLIC、非局域模型和 DPCM 使用单层算符 "
+"$\\mathbf{S}$（表面电荷层的电势）和双层算符 $\\mathbf{D}$（表面偶极层的电势）求解介电边界问题 "
+"{cite}`cances1997iefpcm,mennucci1997ief`。$\\mathbf{D}$ "
+"的对角线取决于空腔的曲率，因此这些模型需要表面法线和曲率，所有 DROP 空腔和 iSwiG "
+"都能提供这些。{numref}`table:essentials.solvationmodels.moist.models` "
+"有助于选择模型。物理原理和推导在 [MOIST "
+"文档](https://moist.readthedocs.io/en/latest/models/components/pcm/index.html)"
+" 中给出。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4464
 msgid "Choosing a MOIST continuum model."
-msgstr ""
+msgstr "选择 MOIST 连续介质模型。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4467
 msgid "Application"
-msgstr ""
+msgstr "应用"
 
 #: ../../source/contents/essentials/solvationmodels.md:4468
 msgid "Model"
-msgstr ""
+msgstr "模型"
 
 #: ../../source/contents/essentials/solvationmodels.md:4469
 msgid "Physical input"
-msgstr ""
+msgstr "物理输入"
 
 #: ../../source/contents/essentials/solvationmodels.md:4470
 msgid "Routine solvation; the default choice"
-msgstr ""
+msgstr "常规溶剂化；默认选择"
 
 #: ../../source/contents/essentials/solvationmodels.md:4471
 msgid "CPCM, COSMO"
-msgstr ""
+msgstr "CPCM, COSMO"
 
 #: ../../source/contents/essentials/solvationmodels.md:4472
 #: ../../source/contents/essentials/solvationmodels.md:4475
@@ -6802,60 +7207,60 @@ msgstr "$\\varepsilon$"
 msgid ""
 "Nonpolar and weakly polar solvents, where the conductor scaling is least "
 "accurate"
-msgstr ""
+msgstr "非极性和弱极性溶剂，其中导体缩放的准确性最低"
 
 #: ../../source/contents/essentials/solvationmodels.md:4474
 #: ../../source/contents/essentials/solvationmodels.md:5059
 msgid "IEF-PCM, SS(V)PE"
-msgstr ""
+msgstr "IEF-PCM, SS(V)PE"
 
 #: ../../source/contents/essentials/solvationmodels.md:4476
 msgid "Electrolyte solutions with ionic screening"
-msgstr ""
+msgstr "具有离子屏蔽的电解质溶液"
 
 #: ../../source/contents/essentials/solvationmodels.md:4477
 msgid "LPB"
-msgstr ""
+msgstr "LPB"
 
 #: ../../source/contents/essentials/solvationmodels.md:4478
 msgid "$\\varepsilon$, ionic strength"
-msgstr ""
+msgstr "$\\varepsilon$, 离子强度"
 
 #: ../../source/contents/essentials/solvationmodels.md:4479
 msgid "Ions, where the different solvation of anions and cations matters"
-msgstr ""
+msgstr "离子，其中阴离子和阳离子的不同溶剂化很重要"
 
 #: ../../source/contents/essentials/solvationmodels.md:4480
 #: ../../source/contents/essentials/solvationmodels.md:4757
 msgid "SLIC"
-msgstr ""
+msgstr "SLIC"
 
 #: ../../source/contents/essentials/solvationmodels.md:4481
 msgid "$\\varepsilon$, $\\alpha$, $\\beta$, $\\gamma$"
-msgstr ""
+msgstr "$\\varepsilon$, $\\alpha$, $\\beta$, $\\gamma$"
 
 #: ../../source/contents/essentials/solvationmodels.md:4482
 msgid ""
 "Structured solvents such as water, where the first shell does not respond "
 "like the bulk"
-msgstr ""
+msgstr "结构化溶剂（如水），其中第一壳层的响应与本体不同"
 
 #: ../../source/contents/essentials/solvationmodels.md:4483
 msgid "Nonlocal (NLE)"
-msgstr ""
+msgstr "非局域（NLE）"
 
 #: ../../source/contents/essentials/solvationmodels.md:4484
 msgid "$\\varepsilon$, $\\varepsilon_\\infty$, $\\lambda$"
-msgstr ""
+msgstr "$\\varepsilon$, $\\varepsilon_\\infty$, $\\lambda$"
 
 #: ../../source/contents/essentials/solvationmodels.md:4485
 msgid "Reproducing results of the original dielectric PCM"
-msgstr ""
+msgstr "重现原始介电 PCM 的结果"
 
 #: ../../source/contents/essentials/solvationmodels.md:4486
 #: ../../source/contents/essentials/solvationmodels.md:4883
 msgid "DPCM"
-msgstr ""
+msgstr "DPCM"
 
 #: ../../source/contents/essentials/solvationmodels.md:4490
 #, python-brace-format, python-format
@@ -6866,6 +7271,9 @@ msgid ""
 " (`%lpb`, `%slic`, `%nonlocal`, ...), see Section "
 "{ref}`sec:essentials.solvationmodels.moist.keywords`."
 msgstr ""
+"每个模型都采用溶剂的介电常数（第 {ref}`sec:essentials.solvationmodels.moist.solvents` "
+"节）；模型特定的参数在 `%moist` 的子块中给出，该子块以模型命名（`%lpb`、`%slic`、`%nonlocal` 等），参见第 "
+"{ref}`sec:essentials.solvationmodels.moist.keywords` 节。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4493
 msgid ""
@@ -6874,6 +7282,8 @@ msgid ""
 "those of all components, but each model adds its own electrostatic response "
 "of the solvent, so the solvent electrostatics are counted more than once."
 msgstr ""
+"建议每次计算仅使用一个连续介质模型。MOIST "
+"允许同时启用多个连续介质模型，并将它们的能量像所有组件一样相加，但每个模型都会添加其自身的溶剂静电响应，因此溶剂静电作用会被重复计算。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4496
 #, python-brace-format
@@ -6881,10 +7291,11 @@ msgid ""
 "Combining one continuum model with pressure models, in contrast, is the "
 "intended use (Chapter {ref}`sec:essentials.pressuremodels`)."
 msgstr ""
+"相反，将一个连续介质模型与压力模型结合使用是预期的用法（第 {ref}`sec:essentials.pressuremodels` 章）。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4500
 msgid "CPCM and COSMO"
-msgstr ""
+msgstr "CPCM 和 COSMO"
 
 #: ../../source/contents/essentials/solvationmodels.md:4508
 #: ../../source/contents/essentials/solvationmodels.md:4517
@@ -6893,13 +7304,15 @@ msgid ""
 "the surface charges (blue negative, red positive), and no field remains in "
 "the solvent. For finite $\\varepsilon$, the charges are scaled."
 msgstr ""
+"导体极限下的 CPCM 和 COSMO：溶质的场线终止于表面电荷（蓝色为负，红色为正），溶剂中没有剩余场。对于有限的 "
+"$\\varepsilon$，电荷会进行缩放。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4521
 msgid ""
 "The conductor-like models solve for the surface charges of a perfect "
 "conductor, which cancel the potential of the solute on the surface, and "
 "scale them by $f(\\varepsilon)$,"
-msgstr ""
+msgstr "类导体模型求解完美导体的表面电荷，这些电荷抵消了表面上溶质的电势，并按 $f(\\varepsilon)$ 进行缩放，"
 
 #: ../../source/contents/essentials/solvationmodels.md:4523
 #, python-brace-format
@@ -6930,6 +7343,9 @@ msgid ""
 "least accurate for low dielectric constants. Without a solvent, `CPCM` gives"
 " the conductor limit $f = 1$."
 msgstr ""
+"这些因子是 CPCM {cite}`barone1998,cossi2003cpcm` 和 COSMO {cite}`klamt1993` "
+"的因子。该标度对于 $\\varepsilon\\to\\infty$ 是精确的，对于低介电常数则精度最低。没有溶剂时，`CPCM` 给出导体极限 $f"
+" = 1$。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4543
 msgid ""
@@ -6937,20 +7353,21 @@ msgid ""
 "results differ because the default cavity (SvdW-DROP instead of scaled vdW "
 "spheres) and the surface grid are different."
 msgstr ""
+"MOIST 的 CPCM 与原生 CPCM 是相同的静电模型，但结果不同，因为默认空腔（SvdW-DROP 而非缩放的 vdW 球体）和表面网格不同。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4546
 msgid "IEF-PCM and SS(V)PE"
-msgstr ""
+msgstr "IEF-PCM 和 SS(V)PE"
 
 #: ../../source/contents/essentials/solvationmodels.md:4557
 #: ../../source/contents/essentials/solvationmodels.md:4568
 msgid "(a) IEF-PCM"
-msgstr ""
+msgstr "(a) IEF-PCM"
 
 #: ../../source/contents/essentials/solvationmodels.md:4557
 #: ../../source/contents/essentials/solvationmodels.md:4568
 msgid "(b) SS(V)PE"
-msgstr ""
+msgstr "(b) SS(V)PE"
 
 #: ../../source/contents/essentials/solvationmodels.md:4560
 #: ../../source/contents/essentials/solvationmodels.md:4571
@@ -6958,7 +7375,7 @@ msgid ""
 "IEF-PCM and SS(V)PE treat the solvent as a dielectric and both include the "
 "volume polarization through the surface charges; they differ only in the "
 "discretization of the same integral equation."
-msgstr ""
+msgstr "IEF-PCM 和 SS(V)PE 将溶剂视为介电质，并且两者都通过表面电荷包含体积极化；它们仅在相同积分方程的离散化上有所不同。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4575
 #, python-brace-format
@@ -6968,6 +7385,8 @@ msgid ""
 "problem, a solute of permittivity 1 in a solvent of permittivity "
 "$\\varepsilon$, from the surface potential of the solute alone,"
 msgstr ""
+"积分方程形式 PCM（IEF-PCM）{cite}`cances1997iefpcm,mennucci1997ief` 求解介电边界问题，即介电常数为 "
+"1 的溶质在介电常数为 $\\varepsilon$ 的溶剂中，仅从溶质的表面电势出发，"
 
 #: ../../source/contents/essentials/solvationmodels.md:4577
 #, python-brace-format
@@ -6988,7 +7407,7 @@ msgstr "f = \\frac{\\varepsilon-1}{\\varepsilon+1} ,"
 #: ../../source/contents/essentials/solvationmodels.md:4587
 #, python-brace-format
 msgid "where $\\mathbf{A}$ is the diagonal matrix of surface areas."
-msgstr ""
+msgstr "其中 $\\mathbf{A}$ 是表面积的对角矩阵。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4589
 #, python-brace-format
@@ -7010,10 +7429,19 @@ msgid ""
 "conductor scaling for low-$\\varepsilon$ solvents and can be used as "
 "follows."
 msgstr ""
+"对于完全位于空腔内部的溶质电荷分布，底层的积分方程可以精确求解介电问题；上述矩阵方程引入了表面离散化误差。CPCM 和 COSMO "
+"的导体标度近似了这种针对大 $\\varepsilon$ 的响应。电子密度中延伸到空腔外部的部分会极化溶剂体积。IEF-PCM "
+"并没有忽略这种体积极化，而是将其大部分包含在表面电荷中 "
+"{cite}`chipman2000ssvpe`，因为外部电荷的表面势进入了方程右侧。SS(V)PE {cite}`chipman2000ssvpe` "
+"是在不同离散化下的相同积分方程：其矩阵是对称化的 IEF-PCM 矩阵，$\\mathbf{S} - "
+"\\tfrac{f}{4\\pi}\\bigl[\\mathbf{D}\\mathbf{A}\\mathbf{S} + "
+"(\\mathbf{D}\\mathbf{A}\\mathbf{S})^\\mathsf{T}\\bigr]$，且具有相同的右侧项 "
+"{cite}`lange2011symmetric`。在精细表面网格的极限下，两种模型给出相同的结果。对于低 $\\varepsilon$ "
+"溶剂，两者都比导体标度更准确，并且可以按如下方式使用。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4603
 msgid "Linearized Poisson--Boltzmann (LPB)"
-msgstr ""
+msgstr "线性化 Poisson–Boltzmann (LPB)"
 
 #: ../../source/contents/essentials/solvationmodels.md:4611
 #: ../../source/contents/essentials/solvationmodels.md:4620
@@ -7021,7 +7449,7 @@ msgid ""
 "LPB: the dissolved ions (dots) of the electrolyte gather as counterions at "
 "the oppositely charged parts of the surface and screen the solute beyond the"
 " dielectric response of the solvent."
-msgstr ""
+msgstr "LPB：电解质中溶解的离子（点）作为反离子聚集在表面带相反电荷的部分，并屏蔽了溶质，超出了溶剂的介电响应。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4624
 #, python-brace-format
@@ -7042,10 +7470,17 @@ msgid ""
 "the model does not describe ion pairing, finite ion sizes or saturation of "
 "the counterion layer."
 msgstr ""
+"线性化 Poisson–Boltzmann 模型 {cite}`juffer1991lpb` 描述了电解质溶液。在空腔内部，电势遵循 Poisson "
+"方程；在外部，溶剂是具有移动离子的电介质，其 Boltzmann 分布被线性化，因此电势遵循 Debye–Hückel 方程 "
+"$\\nabla^2\\phi = \\kappa^2\\phi$，并在 Debye 长度 $1/\\kappa$ 上衰减。MOIST "
+"以积分方程形式求解离子溶液的该问题 {cite}`mennucci1997ief,cances1998ionic`，其中溶剂侧的算符由屏蔽 "
+"Coulomb 核 $\\mathrm{e}^{-\\kappa r}/r$ 而非 $1/r$ 构建。对于 $\\kappa = 0$，该模型简化为 "
+"IEF-PCM。空腔表面也是离子可及区域的边界；不存在单独的离子排斥层。正如所有线性化 Poisson–Boltzmann "
+"模型一样，线性化适用于稀电解质且表面电势远小于 $k_\\mathrm{B}T/e$ 的情况；该模型无法描述离子对、有限离子尺寸或反离子层的饱和。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4631
 msgid "The screening is set by the inverse Debye length $\\kappa$,"
-msgstr ""
+msgstr "屏蔽由 Debye 长度的倒数 $\\kappa$ 设定，"
 
 #: ../../source/contents/essentials/solvationmodels.md:4633
 msgid ""
@@ -7067,17 +7502,22 @@ msgid ""
 "physiological salt concentration) gives $\\kappa = 0.127$ Å$^{-1}$, a Debye "
 "length of 7.8 Å; 1 mol/L gives 3.0 Å."
 msgstr ""
+"此处 $c_i$ 是离子物种 $i$ 的摩尔浓度，$z_i$ 是其电荷数。在 SI 单位中，该方程使用 mol/m$^3$ 为单位的 $I$，并给出 "
+"m$^{-1}$ 为单位的 $\\kappa$；ORCA 通过乘以 $10^3$ 将输入的 `Ionic_Strength` 从 mol/L "
+"转换。ORCA 根据 $I$ 和溶剂温度 $T$（默认 298.15 K）计算 $\\kappa$，或者直接接受以 Å$^{-1}$ 为单位的输入。对于"
+" 298.15 K 下的水，0.15 mol/L 的离子强度（生理盐浓度）给出 $\\kappa = 0.127$ Å$^{-1}$，Debye 长度为"
+" 7.8 Å；1 mol/L 则给出 3.0 Å。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4655
 msgid "Solvation-Layer Interface Condition (SLIC)"
-msgstr ""
+msgstr "溶剂化层界面条件 (SLIC)"
 
 #: ../../source/contents/essentials/solvationmodels.md:4663
 #: ../../source/contents/essentials/solvationmodels.md:4672
 msgid ""
 "SLIC: the first solvation layer (shaded) responds differently to positive "
 "and negative solute charges."
-msgstr ""
+msgstr "SLIC：第一溶剂化层（阴影部分）对正溶质电荷和负溶质电荷的响应不同。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4676
 #, python-brace-format
@@ -7090,6 +7530,9 @@ msgid ""
 "{cite}`bardhan2014slic,molavitabrizi2017slic` captures this asymmetry by "
 "replacing the standard dielectric boundary condition with"
 msgstr ""
+"在线性电介质中，当所有溶质电荷在固定空腔几何结构下反转时，会产生相同的极化能量。而水对阴离子的偏好高于同等大小的阳离子：其氢原子可以比氧原子更接近负电荷。溶剂化层界面条件"
+" (SLIC) 模型 {cite}`bardhan2014slic,molavitabrizi2017slic` "
+"通过用以下公式替换标准介电边界条件来捕捉这种不对称性："
 
 #: ../../source/contents/essentials/solvationmodels.md:4680
 #, python-brace-format
@@ -7097,6 +7540,9 @@ msgid ""
 "\\bigl[1 - (\\varepsilon-1)\\, h(E_n)\\bigr]\\, \\partial_n\\phi_\\mathrm{in}\n"
 "= \\bigl[\\varepsilon - (\\varepsilon-1)\\, h(E_n)\\bigr]\\, \\partial_n\\phi_\\mathrm{out},"
 msgstr ""
+"\\bigl[1 - (\\varepsilon-1)\\, h(E_n)\\bigr]\\, "
+"\\partial_n\\phi_\\mathrm{in} = \\bigl[\\varepsilon - (\\varepsilon-1)\\, "
+"h(E_n)\\bigr]\\, \\partial_n\\phi_\\mathrm{out},"
 
 #: ../../source/contents/essentials/solvationmodels.md:4687
 msgid "h(E_n) = \\alpha \\tanh(\\beta E_n - \\gamma) + \\mu ,"
@@ -7114,6 +7560,11 @@ msgid ""
 "$\\mu+|\\alpha|$. The default $\\mu = \\alpha\\tanh\\gamma$ ensures "
 "$h(0)=0$; setting $h=0$ everywhere recovers DPCM."
 msgstr ""
+"其中 $E_n = -\\partial_n\\phi_\\mathrm{in}$ "
+"是溶质和表面电荷在空腔内部的总向外法向场，单位为原子单位。参数控制振幅 ($\\alpha$)、陡度 ($\\beta$，单位为场倒数)、参数偏移 "
+"($\\gamma$) 和偏移量 ($\\mu$)。对于非零 $\\beta$，转换以 $E_n=\\gamma/\\beta$ 为中心，$h$ "
+"的范围在 $\\mu-|\\alpha|$ 和 $\\mu+|\\alpha|$ 之间。默认值 $\\mu = "
+"\\alpha\\tanh\\gamma$ 确保 $h(0)=0$；若处处令 $h=0$ 即可恢复 DPCM。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4696
 #, python-brace-format
@@ -7130,6 +7581,12 @@ msgid ""
 " for SLIC, as in the original model {cite}`bardhan2014slic`. The nonlinear "
 "surface equations must still be solved self-consistently at each SCF step."
 msgstr ""
+"对于球体中的中心电荷，SLIC 将介电屏蔽电荷乘以 $1/[1-(1-1/\\varepsilon)h(E_n)]$：负的 $h$ 会减弱溶剂化，正的 "
+"$h$ 会增强溶剂化。`Phi_Static` 将静态空腔电势乘以净溶质电荷 $\\phi_\\mathrm{static}Q$ 加入其中 "
+"{cite}`molavitabrizi2017slic`。它以 $E_\\mathrm{h}/e$ "
+"为单位，并使阳离子和阴离子的能量向相反方向移动。MOIST 使用 Newton 法求解非线性方程，并要求 $2 f (\\mu + |\\alpha|)"
+" < 1$，其中 $f = (\\varepsilon-1)/(\\varepsilon+1)$。上述极化能量表达式假设 SLIC "
+"具有近似分段线性的充电响应，如原始模型中所述 {cite}`bardhan2014slic`。非线性表面方程仍必须在每一步 SCF 迭代中自洽求解。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4703
 #, python-brace-format, python-format
@@ -7146,6 +7603,12 @@ msgid ""
 "spheres with Shannon--Prewitt crystal radii, rather than the solvent-"
 "excluded cavities of the original fit."
 msgstr ""
+"`Alpha`、`Beta` 和 `Gamma` 在 `%slic` 中是必需的；`Mu` 和 `Phi_Static` "
+"是可选的。{numref}`table:essentials.solvationmodels.moist.slic` "
+"给出了原始的水参数，这些参数是使用经典点电荷、$\\varepsilon=80$ 以及 Lennard-Jones 半径缩放 0.92 "
+"的溶剂排除空腔拟合到显式溶剂自由能得到的。包含九种溶剂静态电势的参数可在 Molavi Tabrizi 等人 "
+"{cite}`molavitabrizi2017slic` 的补充材料中获得；其场单位和符号约定在 MOIST 中使用前需要进行转换。这些参数是使用带有"
+" Shannon–Prewitt 晶体半径的 Born 球体拟合到实验离子溶剂化能的，而不是使用原始拟合中的溶剂排除空腔。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4709
 msgid ""
@@ -7154,6 +7617,7 @@ msgid ""
 "DROP cavity must be validated; quantitative predictions may require "
 "reparameterization."
 msgstr ""
+"已发表的 SLIC 参数是使用经典电荷和不同的空腔定义拟合的。它们在量子力学密度和 DROP 空腔下的准确性必须经过验证；定量预测可能需要重新参数化。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4714
 #, python-brace-format
@@ -7163,6 +7627,9 @@ msgid ""
 "$e/(4\\pi\\,\\text{Å}^2)$; in atomic units of the field this is $-60/(4\\pi "
 "a_0^2) = -17.1$ with $a_0 = 0.529$ Å. No static potential was used."
 msgstr ""
+"来自 Bardhan 和 Knepley {cite}`bardhan2014slic` 的水 SLIC 参数。原始论文给出的 $\\beta = "
+"-60$，法向场单位为 $e/(4\\pi\\,\\text{Å}^2)$；在场的原子单位中，这等于 $-60/(4\\pi a_0^2) = "
+"-17.1$，其中 $a_0 = 0.529$ Å。未使用静态电势。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4717
 msgid "Parameter"
@@ -7187,7 +7654,7 @@ msgstr "$\\beta$"
 #: ../../source/contents/essentials/solvationmodels.md:4724
 #, python-brace-format
 msgid "$-17.1$ a.u.$^{-1}$"
-msgstr ""
+msgstr "$-17.1$ a.u.$^{-1}$"
 
 #: ../../source/contents/essentials/solvationmodels.md:4725
 msgid "`Beta`"
@@ -7211,7 +7678,7 @@ msgstr "$\\mu = \\alpha\\tanh\\gamma$"
 
 #: ../../source/contents/essentials/solvationmodels.md:4730
 msgid "$-0.231$ (default)"
-msgstr ""
+msgstr "$-0.231$ (默认)"
 
 #: ../../source/contents/essentials/solvationmodels.md:4731
 msgid "`Mu`"
@@ -7235,6 +7702,9 @@ msgid ""
 "to 60–70 % of CPCM. The anions have inward fields and positive $h$, "
 "increasing the magnitude by 20–30 %."
 msgstr ""
+"使用这些参数，{numref}`table:essentials.solvationmodels.moist.slic.test` "
+"中的阳离子具有向外的场和负的 $h$，将其溶剂化能的大小降低到 CPCM 的 60–70 %。阴离子具有向内的场和正的 $h$，将其大小增加了 "
+"20–30 %。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4752
 #, python-brace-format
@@ -7244,19 +7714,22 @@ msgid ""
 "{numref}`table:essentials.solvationmodels.moist.slic`; PBE/def2-SVP, "
 "TightSCF, Isodensity-DROP."
 msgstr ""
+"SLIC 的电荷不对称性：使用 CPCM 以及使用 SLIC 和 "
+"{numref}`table:essentials.solvationmodels.moist.slic` 参数在水中计算的溶剂化自由能 "
+"(kcal/mol)；PBE/def2-SVP，TightSCF，Isodensity-DROP。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4755
 msgid "Ion"
-msgstr ""
+msgstr "离子"
 
 #: ../../source/contents/essentials/solvationmodels.md:4758
 msgid "SLIC/CPCM"
-msgstr ""
+msgstr "SLIC/CPCM"
 
 #: ../../source/contents/essentials/solvationmodels.md:4759
 #: ../../source/contents/essentials/solvationmodels.md:4856
 msgid "Na$^+$"
-msgstr ""
+msgstr "Na$^+$"
 
 #: ../../source/contents/essentials/solvationmodels.md:4760
 msgid "$-124.9$"
@@ -7273,7 +7746,7 @@ msgstr "0.60"
 #: ../../source/contents/essentials/solvationmodels.md:4763
 #: ../../source/contents/essentials/solvationmodels.md:4860
 msgid "NH$_4^+$"
-msgstr ""
+msgstr "NH$_4^+$"
 
 #: ../../source/contents/essentials/solvationmodels.md:4764
 msgid "$-85.4$"
@@ -7291,7 +7764,7 @@ msgstr "0.68"
 #: ../../source/contents/essentials/solvationmodels.md:4767
 #: ../../source/contents/essentials/solvationmodels.md:4864
 msgid "F$^-$"
-msgstr ""
+msgstr "F$^-$"
 
 #: ../../source/contents/essentials/solvationmodels.md:4768
 msgid "$-99.0$"
@@ -7308,7 +7781,7 @@ msgstr "1.30"
 #: ../../source/contents/essentials/solvationmodels.md:4771
 #: ../../source/contents/essentials/solvationmodels.md:4868
 msgid "Cl$^-$"
-msgstr ""
+msgstr "Cl$^-$"
 
 #: ../../source/contents/essentials/solvationmodels.md:4772
 msgid "$-77.6$"
@@ -7334,10 +7807,13 @@ msgid ""
 "upper bound $\\mu+|\\alpha|$. In these cases, the Newton iterations then "
 "fail to converge or converge to spurious solutions."
 msgstr ""
+"使用平滑空腔，如 SvdW-DROP 或 Isodensity-DROP。SLIC 边界条件是表面法向场的函数。在 vdW "
+"空腔的向内指向接缝处（两个球体相交处），边界靠近分子，表面法线会瞬间翻转。在那里，场依赖的边界条件没有物理意义上的解；这对于阴离子最为明显，因为它们的向内场已经使"
+" $h$ 接近其上限 $\\mu+|\\alpha|$。在这些情况下，Newton 迭代要么无法收敛，要么收敛到虚假的解。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4784
 msgid "Nonlocal Electrostatics (NLE)"
-msgstr ""
+msgstr "非局域静电模型 (NLE)"
 
 #: ../../source/contents/essentials/solvationmodels.md:4792
 #: ../../source/contents/essentials/solvationmodels.md:4801
@@ -7345,7 +7821,7 @@ msgid ""
 "NLE: the polarization of the solvent is correlated over the length "
 "$\\lambda$ (dashed circles) and fades from the surface into the bulk "
 "(bands)."
-msgstr ""
+msgstr "NLE：溶剂的极化在长度 $\\lambda$（虚线圆）上相关，并从表面向本体（带状）衰减。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4805
 #, python-brace-format
@@ -7365,6 +7841,13 @@ msgid ""
 " of a spherical cavity of radius $R$ and solute permittivity 1, the "
 "solvation energy is"
 msgstr ""
+"在局域电介质中，某一点的极化仅取决于该点的场。在诸如水之类的氢键液体中，相邻分子的取向是相关的，因此极化也取决于周围的场。非局域模型 "
+"{cite}`hildebrandt2004nonlocal,hildebrandt2007nonlocal` 用介电响应核 "
+"$\\varepsilon(\\mathbf{r}-\\mathbf{r}')$ 和相关长度参数 $\\lambda$ "
+"来描述这一点。其响应对于快速变化的场趋近于高频介电常数 $\\varepsilon_\\infty$，对于缓慢变化的场趋近于静态介电常数 "
+"$\\varepsilon$；因此，它对短程场的屏蔽作用不如具有介电常数 $\\varepsilon$ 的局域电介质强。MOIST 像 NESSie "
+"{cite}`kemmer2018nessie` 一样求解三场边界系统。对于半径为 $R$ 的球形空腔中心处的电荷 $Q$ 和溶质介电常数为 1 "
+"的情况，溶剂化能为"
 
 #: ../../source/contents/essentials/solvationmodels.md:4812
 #, python-brace-format
@@ -7402,6 +7885,14 @@ msgid ""
 "differences in surface discretization, and the energy does not depend on "
 "$\\lambda$."
 msgstr ""
+"极限 $\\nu\\ll1$ 和 $\\nu\\gg1$ 分别给出了具有 $\\varepsilon_\\infty$ 和 $\\varepsilon$"
+" 的 Born 能量。因此，交叉长度为 $\\lambda\\sqrt{\\varepsilon_\\infty/\\varepsilon}$，对于 "
+"$\\lambda=20$ Å 的水约为 3 "
+"Å。因此，离子的溶剂化强度不如在局域电介质中强，且该效应随离子半径的增大而减弱。中性溶质可能显示出更大的相对减少，因为它们的偶极场和更高多极场比离子的单极场衰减得更快；其大小取决于电荷分布和空腔。除了"
+" $\\varepsilon$ 外，该模型还需要 $\\varepsilon_\\infty$（`Eps_Inf`，默认为溶剂折射率的平方，水为 "
+"1.78）和 $\\lambda$（`Lambda`，单位为 Å，必需），两者均在 `%nonlocal` 中设置。`Eps_Solute` "
+"是空腔内的介电常数，对于量子力学密度应保持其默认值 1。在 $\\varepsilon_\\infty = \\varepsilon$ 且 "
+"`Eps_Solute 1` 的局域极限下，该模型简化为 IEF-PCM（表面离散化的差异除外），且能量不依赖于 $\\lambda$。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4830
 #, python-brace-format
@@ -7415,6 +7906,11 @@ msgid ""
 "energy. For other solvents, we are not aware of fitted correlation lengths; "
 "$\\lambda$ is then a free parameter of the model."
 msgstr ""
+"对于水，Hildebrandt 等人 {cite}`hildebrandt2004nonlocal` 将 $\\lambda = 24.13$ Å "
+"拟合到单原子离子的溶剂化能，而 NESSie {cite}`kemmer2018nessie` 使用 $\\lambda = 20$ "
+"Å，$\\varepsilon_\\infty = 1.8$ 和 $\\varepsilon = 78$ "
+"作为其水的默认值。这些参数选择并非针对中性分子的通用校准；对于下面的两个中性示例，它们显著降低了极性溶剂化能。对于其他溶剂，我们尚不了解拟合的相关长度；此时"
+" $\\lambda$ 是该模型的一个自由参数。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4843
 #, python-brace-format, python-format
@@ -7429,6 +7925,11 @@ msgid ""
 "(Na$^+$ 2.72, F$^-$ 1.76, Cl$^-$ 2.10 Å) reproduces the computed ratios "
 "within a few percent."
 msgstr ""
+"{numref}`table:essentials.solvationmodels.moist.nonlocal.test` 显示了 $\\lambda"
+" = 20$ Å 对 SvdW-DROP 空腔的影响。离子保留了其 IEF-PCM 溶剂化能的 65–71 %，而两个中性分子仅保留了 36–37 "
+"%。作为比较，$\\varepsilon = \\varepsilon_\\infty$ 的 IEF-PCM 为离子提供了 44 %，为中性分子提供了 "
+"29–31 %，因此中性分子接近该极限，而离子则处于两者之间。对于单原子离子，上述带有 SvdW 半径（Na$^+$ 2.72，F$^-$ "
+"1.76，Cl$^-$ 2.10 Å）的球体公式在几个百分点内重现了计算出的比率。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4849
 msgid ""
@@ -7436,18 +7937,20 @@ msgid ""
 " and with the nonlocal model, $\\lambda = 20$ Å and $\\varepsilon_\\infty = "
 "1.78$; PBE/def2-SVP, TightSCF, SvdW-DROP."
 msgstr ""
+"非局域屏蔽：使用 IEF-PCM 以及使用非局域模型（$\\lambda = 20$ Å 和 $\\varepsilon_\\infty = "
+"1.78$）在水中计算的溶剂化自由能 (kcal/mol)；PBE/def2-SVP，TightSCF，SvdW-DROP。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4852
 msgid "Solute"
-msgstr ""
+msgstr "溶质"
 
 #: ../../source/contents/essentials/solvationmodels.md:4854
 msgid "NLE"
-msgstr ""
+msgstr "NLE"
 
 #: ../../source/contents/essentials/solvationmodels.md:4855
 msgid "NLE/IEF-PCM"
-msgstr ""
+msgstr "NLE/IEF-PCM"
 
 #: ../../source/contents/essentials/solvationmodels.md:4857
 msgid "$-60.2$"
@@ -7484,7 +7987,7 @@ msgstr "$-50.5$"
 
 #: ../../source/contents/essentials/solvationmodels.md:4872
 msgid "Acetamide"
-msgstr ""
+msgstr "乙酰胺"
 
 #: ../../source/contents/essentials/solvationmodels.md:4873
 msgid "$-9.8$"
@@ -7496,7 +7999,7 @@ msgstr "$-3.5$"
 
 #: ../../source/contents/essentials/solvationmodels.md:4876
 msgid "Nitrobenzoic acid"
-msgstr ""
+msgstr "硝基苯甲酸"
 
 #: ../../source/contents/essentials/solvationmodels.md:4877
 msgid "$-9.6$"
@@ -7514,6 +8017,8 @@ msgid ""
 " the dielectric boundary, i.e., from the normal derivative $\\mathbf{v}_n$ "
 "of the solute potential,"
 msgstr ""
+"介电 PCM (DPCM) {cite}`miertus1981dpcm` 是最初的 PCM。它根据介电边界处法向电场的跳跃，即根据溶质电势的法向导数 "
+"$\\mathbf{v}_n$ 来确定表面电荷，"
 
 #: ../../source/contents/essentials/solvationmodels.md:4888
 #, python-brace-format
@@ -7530,7 +8035,7 @@ msgstr ""
 msgid ""
 "`DPCM` solves this area-scaled form of the equations, `DPCM-ORIGINAL` the "
 "original form as published that is given by"
-msgstr ""
+msgstr "`DPCM` 求解这种面积缩放形式的方程，`DPCM-ORIGINAL` 求解已发表的原始形式，即"
 
 #: ../../source/contents/essentials/solvationmodels.md:4894
 #, python-brace-format
@@ -7549,16 +8054,18 @@ msgid ""
 "SS(V)PE approximately recover. It is meant for comparisons with the original"
 " PCM rather than for production."
 msgstr ""
+"两者在求解器收敛范围内给出相同的电荷。DPCM 使用表面上的局域法向场，但不包含 IEF-PCM 和 SS(V)PE "
+"近似恢复的由于空腔外电子密度引起的体积极化。它旨在用于与原始 PCM 的比较，而非用于生产计算。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4908
 msgid "Solver and Integral Settings"
-msgstr ""
+msgstr "求解器和积分设置"
 
 #: ../../source/contents/essentials/solvationmodels.md:4910
 msgid ""
 "The continuum models share three technical settings. The defaults are the "
 "best choice in almost all cases."
-msgstr ""
+msgstr "连续介质模型共享三个技术设置。在几乎所有情况下，默认值都是最佳选择。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4913
 #, python-brace-format
@@ -7571,6 +8078,10 @@ msgid ""
 "threshold `Solver_Tol` follows the SCF energy tolerance (Section "
 "{ref}`sec:essentials.solvationmodels.moist.keywords.block`)."
 msgstr ""
+"**Solver**（`%pcm` 子块中的 "
+"`Solver`）用于求解连续介质模型中关于表面电荷的线性方程组。`iterative`（默认值）使用带有块雅可比预条件子的重启 GMRES "
+"方法，仅需矩阵-向量乘积。`dense` 使用 LAPACK 对矩阵进行一次分解；其计算成本随表面点数的立方增长。收敛阈值 `Solver_Tol` "
+"遵循 SCF 能量容差（第 {ref}`sec:essentials.solvationmodels.moist.keywords.block` 节）。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4917
 #, python-brace-format
@@ -7581,6 +8092,10 @@ msgid ""
 "memory for very large systems at a much higher computational cost (Section "
 "{ref}`sec:essentials.solvationmodels.moist.start.large`)."
 msgstr ""
+"**Storage**（`%pcm` 子块中的 "
+"`Storage`）决定迭代求解器的矩阵是否保留在内存中。`dense`（默认值）会存储它们，`matrix_free` "
+"在每次迭代中重新计算其元素：这为超大体系节省了内存，但计算成本高得多（第 "
+"{ref}`sec:essentials.solvationmodels.moist.start.large` 节）。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4919
 msgid ""
@@ -7589,13 +8104,15 @@ msgid ""
 "the surface charges to the Fock matrix, are computed. This is usually the "
 "most expensive step of a solvation calculation."
 msgstr ""
+"**ESP 积分**（`%moist` 中的 `ESP`）选择如何计算溶质在表面点处的静电势，以及表面电荷对 Fock "
+"矩阵的相应贡献。这通常是溶剂化计算中最昂贵的步骤。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4921
 msgid ""
 "`exact` (default) evaluates the potential exactly at every surface point, "
 "i.e., with point-charge integrals. The surface charges themselves remain "
 "Gaussian in the equations of the continuum model."
-msgstr ""
+msgstr "`exact`（默认值）在每个表面点处精确计算势，即使用点电荷积分。在连续介质模型的方程中，表面电荷本身保持为高斯型。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4923
 msgid ""
@@ -7608,6 +8125,10 @@ msgid ""
 "need more than the potential. `FASTMOIST` switches it on wherever it is "
 "available."
 msgstr ""
+"`ri` 使用 RI-J 的辅助基组近似电子密度，并由此计算势，同时结合库仑矩阵（Split-RI-J）。它速度更快，且与 RI-J "
+"一样，引入了较小的密度拟合误差。它需要 RI-J（不含 RIJK、RI-BUPO 或 COSJ）、直接 SCF 以及 RHF 或 UHF "
+"波函数，且不适用于 Isodensity-DROP 空腔、GOSTSHYP、SLIC、非局域模型、DPCM 和 DPCM-"
+"ORIGINAL，因为这些模型需要的不仅仅是势。`FASTMOIST` 在所有可用之处开启此选项。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4927
 msgid ""
@@ -7617,10 +8138,12 @@ msgid ""
 "difference depends on the cavity and grid, so `gaussian` is mainly useful "
 "for checking the point-potential approximation."
 msgstr ""
+"`gaussian` 计算溶质与高斯弥散表面电荷之间的相互作用，即通过对高斯函数进行积分。这些积分比 `exact` "
+"的点电荷积分更昂贵；能量差取决于空腔和网格，因此 `gaussian` 主要用于检查点势近似。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4941
 msgid "Solvents"
-msgstr ""
+msgstr "溶剂"
 
 #: ../../source/contents/essentials/solvationmodels.md:4943
 #, python-brace-format, python-format
@@ -7637,6 +8160,12 @@ msgid ""
 "`%solvent` subblock of `%moist` selects a solvent and changes single "
 "descriptors:"
 msgstr ""
+"MOIST 从其自身的溶剂表中获取溶剂描述符、介电常数、折射率及其他属性，该表遵循明尼苏达溶剂化数据库 "
+"{cite}`marenich2012mnsol`。可用溶剂在 {numref}`table:list-solvents` 的 MOIST "
+"列中标记；它们也可以通过其常用别名给出。MOIST 识别丁腈和丙腈，名称分别为 `butyronitrile` 和 "
+"`propionitrile`；氨不可用，但可以在 `%solvent` 子块中定义。溶剂通过连续介质模型给出，如 `! "
+"IEFPCM(water)`，或者对于所有组分一次性给出，如 `! SOLVENT(water)`。`%moist` 的 `%solvent` "
+"子块用于选择溶剂并更改单个描述符："
 
 #: ../../source/contents/essentials/solvationmodels.md:4961
 msgid ""
@@ -7644,10 +8173,12 @@ msgid ""
 "bare `! CPCM` without a solvent, as in the native CPCM, describes a "
 "conductor ($\\varepsilon = \\infty$)."
 msgstr ""
+"表中未列出的溶剂由其描述符单独定义。如原生 CPCM 中那样，不带溶剂的纯 `! CPCM` 描述了一个导体（$\\varepsilon = "
+"\\infty$）。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4965
 msgid "Solvation Free Energies (GSOLV)"
-msgstr ""
+msgstr "溶剂化自由能 (GSOLV)"
 
 #: ../../source/contents/essentials/solvationmodels.md:4967
 #, python-brace-format
@@ -7660,6 +8191,10 @@ msgid ""
 " each component and the polarization (and, with `Opt`, the relaxation) of "
 "the solute."
 msgstr ""
+"`GSOLV` 关键字在单次运行中计算溶剂化自由能。ORCA 运行两次输入：首先是在没有 MOIST 的气相中（作为 "
+"`basename_gas`），然后是在溶液中，从气相轨道开始。最后，它打印溶剂化自由能 $\\Delta G_\\mathrm{solv} = "
+"E(\\text{solution}) - E(\\text{gas})$，并将其分解为每个组分的 MOIST 能量以及溶质的极化（若使用 "
+"`Opt`，还包括弛豫）。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4975
 #, python-brace-format
@@ -7672,44 +8207,48 @@ msgid ""
 "in solution are computed numerically. `GSOLV` is not available in compound "
 "scripts, and with frequencies it requires `Opt`."
 msgstr ""
+"`GSOLV` 适用于单点能计算、`Opt`（此时在两个相中均进行几何优化）以及 `Opt Freq`。对于频率计算，ORCA "
+"还会打印包含电子和热力学部分的自由能差 $\\Delta G_\\mathrm{solv}(T)$，采用 Ben-Naim "
+"约定（两个相中采用相同的理想气体标准态，无 1 atm → 1 M 校正）。溶液中的频率通过数值方法计算。`GSOLV` "
+"不适用于复合脚本，且在进行频率计算时需要 `Opt`。"
 
 #: ../../source/contents/essentials/solvationmodels.md:4980
 msgid ""
 "At the end of the output, the `SOLVATION FREE ENERGY (GSOLV)` block "
 "summarizes both jobs and the decomposition:"
-msgstr ""
+msgstr "在输出末尾，`SOLVATION FREE ENERGY (GSOLV)` 块总结了两次作业及分解结果："
 
 #: ../../source/contents/essentials/solvationmodels.md:5003
 msgid "Limitations and Workarounds"
-msgstr ""
+msgstr "局限性与变通方法"
 
 #: ../../source/contents/essentials/solvationmodels.md:5005
 msgid ""
 "The following methods are not yet available with MOIST. ORCA stops with an "
 "error that explains the alternative."
-msgstr ""
+msgstr "以下方法尚不适用于 MOIST。ORCA 会停止并报错，解释替代方案。"
 
 #: ../../source/contents/essentials/solvationmodels.md:5008
 msgid ""
 "**Analytic Hessians**: use `NumFreq` (with `GSOLV`, ORCA switches "
 "automatically)."
-msgstr ""
+msgstr "**解析 Hessian**：使用 `NumFreq`（使用 `GSOLV` 时，ORCA 会自动切换）。"
 
 #: ../../source/contents/essentials/solvationmodels.md:5009
 msgid ""
 "**Analytic gradients of MP2, CI and coupled cluster** (also of double "
 "hybrids): use `NumGrad`."
-msgstr ""
+msgstr "**MP2、CI 和耦合簇的解析梯度**（以及双杂化泛函）：使用 `NumGrad`。"
 
 #: ../../source/contents/essentials/solvationmodels.md:5010
 msgid ""
 "**Relaxed MP2 densities**, orbital-optimized MP2, and orbital-optimized and "
 "Brueckner coupled cluster."
-msgstr ""
+msgstr "**弛豫 MP2 密度**、轨道优化 MP2，以及轨道优化和 Brueckner 耦合簇。"
 
 #: ../../source/contents/essentials/solvationmodels.md:5011
 msgid "**CIS, TD-DFT and ROCIS**: there is no linear-response solvation yet."
-msgstr ""
+msgstr "**CIS、TD-DFT 和 ROCIS**：尚无线性响应溶剂化。"
 
 #: ../../source/contents/essentials/solvationmodels.md:5012
 #, python-brace-format
@@ -7721,18 +8260,22 @@ msgid ""
 "reach its steps (Section "
 "{ref}`sec:essentials.solvationmodels.moist.start.compound`)."
 msgstr ""
+"**解析电响应性质**（极化率、超极化率）：对于 SCF 方法，请使用 `semiNumericalPolarizability` 复合脚本，并在 "
+"`restOfInput` 中包含 MOIST 关键字，例如 `\"MOIST CPCM(water)\"`。`%moist` "
+"块的作用无法传递到其内部步骤（第 {ref}`sec:essentials.solvationmodels.moist.start.compound` "
+"节）。"
 
 #: ../../source/contents/essentials/solvationmodels.md:5014
 msgid ""
 "**NMR shieldings and other magnetic properties with GIAOs**, and the Fermi-"
 "contact and spin-dipole spin--spin couplings of an open-shell reference."
-msgstr ""
+msgstr "**使用 GIAO 的 NMR 屏蔽常数及其他磁性质**，以及开壳层参考态的费米接触和自旋-偶极自旋-自旋耦合。"
 
 #: ../../source/contents/essentials/solvationmodels.md:5015
 msgid ""
 "**CASSCF** and the methods built on it (NEVPT2, ...), AUTOCI, MRCI, CIPSI "
 "and multireference DLPNO coupled cluster."
-msgstr ""
+msgstr "**CASSCF** 及基于它构建的方法（NEVPT2 等）、AUTOCI、MRCI、CIPSI 和多参考 DLPNO 耦合簇。"
 
 #: ../../source/contents/essentials/solvationmodels.md:5016
 msgid ""
@@ -7740,6 +8283,8 @@ msgid ""
 "atoms and embedding atoms, and external methods (`ExtOpt`): use the native "
 "CPCM."
 msgstr ""
+"**QM/MM**、MM、外部点电荷（`%pointcharges`）、幽灵原子、哑原子和嵌入原子，以及外部方法（`ExtOpt`）：请使用原生 "
+"CPCM。"
 
 #: ../../source/contents/essentials/solvationmodels.md:5017
 msgid ""
@@ -7747,6 +8292,8 @@ msgid ""
 "solvation.   The native xTB methods (`Native-GFN2-xTB`, `Native-GFN1-xTB`) "
 "work with MOIST."
 msgstr ""
+"**ADFT**、openCOSMO-RS、外部 xtb 程序以及 xTB 自身的 ALPB 溶剂化。原生 xTB 方法（`Native-"
+"GFN2-xTB`、`Native-GFN1-xTB`）适用于 MOIST。"
 
 #: ../../source/contents/essentials/solvationmodels.md:5020
 #, python-brace-format
@@ -7757,10 +8304,13 @@ msgid ""
 " own requirements (Section "
 "{ref}`sec:essentials.solvationmodels.moist.models.settings`)."
 msgstr ""
+"此外，TRAH SCF 求解器在 MOIST 下被关闭。对于 EOM-CC，激发态、电离态和电子附着态感受到的是基态的反应场。更快的溶质势 `ESP "
+"ri` 评估有其自身的要求（第 {ref}`sec:essentials.solvationmodels.moist.models.settings` "
+"节）。"
 
 #: ../../source/contents/essentials/solvationmodels.md:5025
 msgid "Complete Keyword List for MOIST"
-msgstr ""
+msgstr "MOIST 完整关键字列表"
 
 #: ../../source/contents/essentials/solvationmodels.md:5028
 msgid "Simple Input Keywords"
@@ -7773,10 +8323,13 @@ msgid ""
 "Section {ref}`sec:essentials.solvationmodels.moist.start`; `CPCM`, `COSMO` "
 "and the `MOISTGRID` keywords act only if MOIST is already on."
 msgstr ""
+"MOIST 的简单输入关键字。其中哪些会开启 MOIST 在第 "
+"{ref}`sec:essentials.solvationmodels.moist.start` 节中列出；`CPCM`、`COSMO` 和 "
+"`MOISTGRID` 关键字仅在 MOIST 已开启时生效。"
 
 #: ../../source/contents/essentials/solvationmodels.md:5042
 msgid "Keyword (aliases)"
-msgstr ""
+msgstr "关键字（别名）"
 
 #: ../../source/contents/essentials/solvationmodels.md:5043
 msgid "Description"
@@ -7785,7 +8338,7 @@ msgstr "说明"
 #: ../../source/contents/essentials/solvationmodels.md:5044
 #, python-brace-format
 msgid "{cspan}`1` *Cavities* (one per job)"
-msgstr ""
+msgstr "{cspan}`1` *空腔*（每个作业一个）"
 
 #: ../../source/contents/essentials/solvationmodels.md:5045
 msgid "`SVDW-DROP` (`SVDW`, `DROP`, `SVDWDROP`)"
@@ -7793,7 +8346,7 @@ msgstr "`SVDW-DROP` (`SVDW`, `DROP`, `SVDWDROP`)"
 
 #: ../../source/contents/essentials/solvationmodels.md:5046
 msgid "SvdW-DROP cavity (default)"
-msgstr ""
+msgstr "SvdW-DROP 空腔（默认值）"
 
 #: ../../source/contents/essentials/solvationmodels.md:5047
 msgid ""
@@ -7805,7 +8358,7 @@ msgstr ""
 
 #: ../../source/contents/essentials/solvationmodels.md:5048
 msgid "Isodensity-DROP cavity"
-msgstr ""
+msgstr "Isodensity-DROP 空腔"
 
 #: ../../source/contents/essentials/solvationmodels.md:5049
 msgid "`CFC-DROP` (`CFC`, `CFCDROP`)"
@@ -7813,7 +8366,7 @@ msgstr "`CFC-DROP` (`CFC`, `CFCDROP`)"
 
 #: ../../source/contents/essentials/solvationmodels.md:5050
 msgid "CFC-DROP cavity"
-msgstr ""
+msgstr "CFC-DROP 空腔"
 
 #: ../../source/contents/essentials/solvationmodels.md:5051
 msgid "`ISWIG` (`ISWIG-CAVITY`, `ISWIG-VDW`, `ISWIGVDW`)"
@@ -7821,7 +8374,7 @@ msgstr "`ISWIG` (`ISWIG-CAVITY`, `ISWIG-VDW`, `ISWIGVDW`)"
 
 #: ../../source/contents/essentials/solvationmodels.md:5052
 msgid "iSwiG cavity"
-msgstr ""
+msgstr "iSwiG 空腔"
 
 #: ../../source/contents/essentials/solvationmodels.md:5053
 msgid "`SVDW-MT` (`MT`, `SVDWMT`), `CFC-MT` (`CFCMT`)"
@@ -7831,14 +8384,14 @@ msgstr "`SVDW-MT` (`MT`, `SVDWMT`), `CFC-MT` (`CFCMT`)"
 msgid ""
 "Marching-tetrahedra reference surfaces (single points only, not for "
 "production)"
-msgstr ""
+msgstr "Marching-tetrahedra 参考表面（仅限单点能，不用于生产计算）"
 
 #: ../../source/contents/essentials/solvationmodels.md:5055
 #, python-brace-format
 msgid ""
 "{cspan}`1` *Continuum models* (each with an optional solvent, "
 "`MODEL(solvent)`)"
-msgstr ""
+msgstr "{cspan}`1` *连续介质模型*（每个带有可选溶剂，`MODEL(solvent)`）"
 
 #: ../../source/contents/essentials/solvationmodels.md:5056
 msgid "`CPCM`, `COSMO` (`CPCMC`)"
@@ -7846,7 +8399,7 @@ msgstr "`CPCM`, `COSMO` (`CPCMC`)"
 
 #: ../../source/contents/essentials/solvationmodels.md:5057
 msgid "CPCM and COSMO; taken over from the native CPCM when MOIST is on"
-msgstr ""
+msgstr "CPCM 和 COSMO；MOIST 开启时从原生 CPCM 接管"
 
 #: ../../source/contents/essentials/solvationmodels.md:5058
 msgid "`IEFPCM` (`IEF-PCM`), `SSVPE` (`SS(V)PE`)"
@@ -7858,7 +8411,7 @@ msgstr "`LPB`"
 
 #: ../../source/contents/essentials/solvationmodels.md:5061
 msgid "Linearized Poisson--Boltzmann"
-msgstr ""
+msgstr "线性化 Poisson--Boltzmann"
 
 #: ../../source/contents/essentials/solvationmodels.md:5062
 msgid "`SLIC`"
@@ -7866,7 +8419,7 @@ msgstr "`SLIC`"
 
 #: ../../source/contents/essentials/solvationmodels.md:5063
 msgid "Solvation-layer interface condition"
-msgstr ""
+msgstr "溶剂化层界面条件"
 
 #: ../../source/contents/essentials/solvationmodels.md:5064
 msgid "`NONLOCAL` (`NONLOCAL-PCM`)"
@@ -7874,7 +8427,7 @@ msgstr "`NONLOCAL` (`NONLOCAL-PCM`)"
 
 #: ../../source/contents/essentials/solvationmodels.md:5065
 msgid "Nonlocal electrostatics"
-msgstr ""
+msgstr "非局域静电学"
 
 #: ../../source/contents/essentials/solvationmodels.md:5066
 msgid "`DPCM`, `DPCM-ORIGINAL` (`DPCMORIGINAL`)"
@@ -7882,7 +8435,7 @@ msgstr "`DPCM`, `DPCM-ORIGINAL` (`DPCMORIGINAL`)"
 
 #: ../../source/contents/essentials/solvationmodels.md:5067
 msgid "DPCM in the area-scaled and the original form"
-msgstr ""
+msgstr "面积标度形式和原始形式的 DPCM"
 
 #: ../../source/contents/essentials/solvationmodels.md:5068
 msgid "`SOLVENT(name)`"
@@ -7890,28 +8443,28 @@ msgstr "`SOLVENT(name)`"
 
 #: ../../source/contents/essentials/solvationmodels.md:5069
 msgid "The solvent of all components"
-msgstr ""
+msgstr "所有组分的溶剂"
 
 #: ../../source/contents/essentials/solvationmodels.md:5070
 #, python-brace-format
 msgid ""
 "{cspan}`1` *Pressure models* (Chapter {ref}`sec:essentials.pressuremodels`)"
-msgstr ""
+msgstr "{cspan}`1` *压力模型*（第 {ref}`sec:essentials.pressuremodels` 章）"
 
 #: ../../source/contents/essentials/solvationmodels.md:5072
 msgid ""
 "Pressure--volume work at the pressure `p` (in `GPa` or `bar`, e.g. "
 "`PV(1GPa)`)"
-msgstr ""
+msgstr "压力 `p` 下的压力-体积功（单位为 `GPa` 或 `bar`，例如 `PV(1GPa)`）"
 
 #: ../../source/contents/essentials/solvationmodels.md:5074
 msgid "GOSTSHYP at the pressure `p` (in `GPa` or `bar`)"
-msgstr ""
+msgstr "压力 `p` 下的 GOSTSHYP（单位为 `GPa` 或 `bar`）"
 
 #: ../../source/contents/essentials/solvationmodels.md:5075
 #, python-brace-format
 msgid "{cspan}`1` *Other*"
-msgstr ""
+msgstr "{cspan}`1` *其他*"
 
 #: ../../source/contents/essentials/solvationmodels.md:5076
 msgid "`MOISTGRID0`, `MOISTGRID1`, `MOISTGRID2`, `MOISTGRID3`, `MOISTGRIDREF`"
@@ -7922,7 +8475,7 @@ msgstr ""
 msgid ""
 "Lebedev grid of the DROP and iSwiG cavities: 86, 110, 170, 302 and 590 "
 "points per atom"
-msgstr ""
+msgstr "DROP 和 iSwiG 空腔的 Lebedev 网格：每个原子 86、110、170、302 和 590 个点"
 
 #: ../../source/contents/essentials/solvationmodels.md:5079
 #, python-brace-format
@@ -7931,6 +8484,8 @@ msgid ""
 "where available (Section "
 "{ref}`sec:essentials.solvationmodels.moist.start.fastmoist`)"
 msgstr ""
+"用于筛选的快速溶剂化：`MOISTGRID0`、`WLeb_Prune 4` 以及在可用时的 `ESP ri`（第 "
+"{ref}`sec:essentials.solvationmodels.moist.start.fastmoist` 节）"
 
 #: ../../source/contents/essentials/solvationmodels.md:5081
 #, python-brace-format
@@ -7939,6 +8494,8 @@ msgid ""
 " and `ESP ri` where available (Section "
 "{ref}`sec:essentials.solvationmodels.moist.start.fastmoist`)"
 msgstr ""
+"用于大规模筛选的超快速溶剂化：每个原子 50 个点、`WLeb_Prune 5` 以及在可用时的 `ESP ri`（第 "
+"{ref}`sec:essentials.solvationmodels.moist.start.fastmoist` 节）"
 
 #: ../../source/contents/essentials/solvationmodels.md:5082
 msgid "`GSOLV`"
@@ -7950,6 +8507,7 @@ msgid ""
 "Solvation free energy from a gas-phase and a solution job (Section "
 "{ref}`sec:essentials.solvationmodels.moist.gsolv`)"
 msgstr ""
+"来自气相和溶液作业的溶剂化自由能（第 {ref}`sec:essentials.solvationmodels.moist.gsolv` 节）"
 
 #: ../../source/contents/essentials/solvationmodels.md:5084
 msgid "`MOIST`"
@@ -7957,7 +8515,7 @@ msgstr "`MOIST`"
 
 #: ../../source/contents/essentials/solvationmodels.md:5085
 msgid "Switch MOIST on without any other MOIST keyword"
-msgstr ""
+msgstr "在没有任何其他 MOIST 关键字的情况下开启 MOIST"
 
 #: ../../source/contents/essentials/solvationmodels.md:5086
 msgid "`NOMOIST`"
@@ -7965,7 +8523,7 @@ msgstr "`NOMOIST`"
 
 #: ../../source/contents/essentials/solvationmodels.md:5087
 msgid "Switch MOIST off from this job on (`$new_job`)"
-msgstr ""
+msgstr "从本次作业开始关闭 MOIST（`$new_job`）"
 
 #: ../../source/contents/essentials/solvationmodels.md:5094
 msgid ""
@@ -7973,10 +8531,13 @@ msgid ""
 "grid follows the integration grid: 110, 170, 302 and 590 points per atom "
 "with `DefGrid1`, `DefGrid2` (the default), `DefGrid3` and `REFGRID`."
 msgstr ""
+"若无 `MOISTGRID` 关键字且 `%moist` 中无 `Num_Leb`，Lebedev 网格遵循积分网格：使用 "
+"`DefGrid1`、`DefGrid2`（默认值）、`DefGrid3` 和 `REFGRID` 时，每个原子分别为 110、170、302 和 "
+"590 个点。"
 
 #: ../../source/contents/essentials/solvationmodels.md:5097
 msgid "The `%moist` Block"
-msgstr ""
+msgstr "`%moist` 块"
 
 #: ../../source/contents/essentials/solvationmodels.md:5099
 #, python-brace-format
@@ -7991,47 +8552,51 @@ msgid ""
 "or `false` only. Every subblock starts with `%name` and ends with its own "
 "`end`."
 msgstr ""
+"以下所有设置均为可选，标记为所用模型必需的参数除外。未给出的值将采用此处列出的 MOIST 默认值。空腔和 PCM 求解器的收敛阈值遵循 SCF "
+"能量容差：对于其中每一个，ORCA 采用 MOIST 默认值或 $\\max(10^{-13}, \\min(5\\times10^{-10}, "
+"10^{-2}\\,\\mathrm{TolE}))$，取两者中更严格的一个。开关（`Do_<model>`、`Do_PV`、`Do_GOSTSHYP`、`Debug`、`Print_Timing`）仅接受"
+" `true` 或 `false`。每个子块以 `%name` 开头，并以其自身的 `end` 结尾。"
 
 #: ../../source/contents/essentials/solvationmodels.md:5105
 msgid ""
 "The block is shown in four parts below; all keywords and subblocks belong to"
 " the same `%moist` block and can be mixed freely."
-msgstr ""
+msgstr "该块在下方分为四部分显示；所有关键字和子块均属于同一个 `%moist` 块，可以自由混合使用。"
 
 #: ../../source/contents/essentials/solvationmodels.md:5107
 msgid "General Settings"
-msgstr ""
+msgstr "常规设置"
 
 #: ../../source/contents/essentials/solvationmodels.md:5109
 msgid ""
 "The cavity type, the continuum models, the solvent and the parallelization."
-msgstr ""
+msgstr "空腔类型、连续介质模型、溶剂和并行化。"
 
 #: ../../source/contents/essentials/solvationmodels.md:5149
 msgid "Cavity Settings"
-msgstr ""
+msgstr "空腔设置"
 
 #: ../../source/contents/essentials/solvationmodels.md:5151
 msgid ""
 "One subblock per cavity construction; each applies only to its own cavities."
-msgstr ""
+msgstr "每个空腔构建对应一个子块；每个子块仅适用于其自身的空腔。"
 
 #: ../../source/contents/essentials/solvationmodels.md:5194
 msgid "Continuum-Model Settings"
-msgstr ""
+msgstr "连续介质模型设置"
 
 #: ../../source/contents/essentials/solvationmodels.md:5196
 msgid "The solute potential, the solvers and one subblock per model."
-msgstr ""
+msgstr "溶质势、求解器以及每个模型对应的一个子块。"
 
 #: ../../source/contents/essentials/solvationmodels.md:5239
 msgid "Pressure-Model Settings"
-msgstr ""
+msgstr "压力模型设置"
 
 #: ../../source/contents/essentials/solvationmodels.md:5241
 #, python-brace-format
 msgid "The pressure models of Chapter {ref}`sec:essentials.pressuremodels`."
-msgstr ""
+msgstr "{ref}`sec:essentials.pressuremodels` 章节中的压力模型。"
 
 #: ../../source/contents/essentials/solvationmodels.md:5253
 #, python-format
@@ -8045,6 +8610,11 @@ msgid ""
 "is not a keyword of `%moist` itself; the solvent is given in the `%solvent` "
 "subblock or with `! SOLVENT(name)`."
 msgstr ""
+"`%moist` 内部的 `%cpcm` 子块属于 MOIST 的 CPCM 模型，且仅接受 `Epsilon`；`%moist` 外部的 "
+"`%cpcm` 块是原生版本，不能与 MOIST 结合使用。子块仅适用于其对应的空腔或模型：`%drop` 仅适用于 DROP 空腔，`%mt` "
+"仅适用于行进四面体空腔，`%iswig` 仅适用于 iSwiG，`%pcm` "
+"仅在使用了连续介质模型时适用，而模型的子块仅在使用了该模型时适用。`Solvent` 不是 `%moist` 本身的关键字；溶剂在 `%solvent`"
+" 子块中或通过 `! SOLVENT(name)` 指定。"
 
 #: ../../source/contents/essentials/solvationmodels.md:121
 #, python-brace-format
@@ -8053,6 +8623,8 @@ msgid ""
 "GFN2-xTB`, ...), see Section "
 "{ref}`sec:modelchemistries.semiempirical.nativextb.solvation`."
 msgstr ""
+"ALPB 也是 ORCA 原生 xTB 实现（`Native-GFN2-xTB` 等）的一部分，参见 "
+"{ref}`sec:modelchemistries.semiempirical.nativextb.solvation` 节。"
 
 #: ../../source/contents/essentials/solvationmodels.md:280
 #, python-brace-format
@@ -8061,6 +8633,8 @@ msgid ""
 "switching-Gaussian (iSwiG) cavity {cite}`lange2010`, computed by two "
 "different engines."
 msgstr ""
+"`surfacetype vdw_gaussian` 和 `ISWIG` 是相同的空腔，即由两个不同引擎计算的改进型切换高斯（iSwiG）空腔 "
+"{cite}`lange2010`。"
 
 #: ../../source/contents/essentials/solvationmodels.md:360
 #, python-brace-format
@@ -8069,10 +8643,12 @@ msgid ""
 "script (see Section "
 "{ref}`sec:essentials.solvationmodels.moist.limitations`)."
 msgstr ""
+"MOIST：半数值方法，使用 `semiNumericalPolarizability` 复合脚本（参见 "
+"{ref}`sec:essentials.solvationmodels.moist.limitations` 节）。"
 
 #: ../../source/contents/essentials/solvationmodels.md:361
 msgid ""
 "MOIST: with the solvent reaction field of the SCF reference; the excited, "
 "ionized and attached states of EOM-CC see the reaction field of the ground "
 "state."
-msgstr ""
+msgstr "MOIST：使用 SCF 参考态的溶剂反应场；EOM-CC 的激发态、电离态和电子附着态均采用基态的反应场。"

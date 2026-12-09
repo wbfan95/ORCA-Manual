@@ -34,6 +34,8 @@ msgid ""
 "number of core electrons per element is listed in "
 "{numref}`tab:essentials.frozencore.defaults`."
 msgstr ""
+"冻结芯（FC）近似通常用于相关计算，其做法是忽略低能芯轨道中电子的相关效应。冻结芯近似以及每种元素的芯电子数可以在 `%method` "
+"块中调整。每种元素芯电子数的默认值列于 {numref}`tab:essentials.frozencore.defaults`。"
 
 #: ../../source/contents/essentials/frozencore.md:9
 msgid "Default values for number of frozen core electrons."
@@ -504,23 +506,23 @@ msgstr "Cn"
 
 #: ../../source/contents/essentials/frozencore.md:241
 msgid "Nh"
-msgstr ""
+msgstr "Nh"
 
 #: ../../source/contents/essentials/frozencore.md:242
 msgid "Fl"
-msgstr ""
+msgstr "Fl"
 
 #: ../../source/contents/essentials/frozencore.md:243
 msgid "Mc"
-msgstr ""
+msgstr "Mc"
 
 #: ../../source/contents/essentials/frozencore.md:244
 msgid "Lv"
-msgstr ""
+msgstr "Lv"
 
 #: ../../source/contents/essentials/frozencore.md:245
 msgid "Ts"
-msgstr ""
+msgstr "Ts"
 
 #: ../../source/contents/essentials/frozencore.md:246
 msgid "Og"
@@ -546,11 +548,11 @@ msgstr "100"
 
 #: ../../source/contents/essentials/frozencore.md:265
 msgid "&nbsp;"
-msgstr ""
+msgstr "&nbsp;"
 
 #: ../../source/contents/essentials/frozencore.md:283
 msgid "Lan."
-msgstr ""
+msgstr "Lan."
 
 #: ../../source/contents/essentials/frozencore.md:286
 msgid "Ce"
@@ -610,7 +612,7 @@ msgstr "Lu"
 
 #: ../../source/contents/essentials/frozencore.md:319
 msgid "Act."
-msgstr ""
+msgstr "Act."
 
 #: ../../source/contents/essentials/frozencore.md:322
 msgid "Th"
@@ -694,7 +696,7 @@ msgstr ""
 
 #: ../../source/contents/essentials/frozencore.md:377
 msgid "The `FrozenCore` options are applied to all post Hartree-Fock methods."
-msgstr ""
+msgstr "`FrozenCore` 选项适用于所有后 Hartree-Fock 方法。"
 
 #: ../../source/contents/essentials/frozencore.md:379
 msgid ""
@@ -710,6 +712,8 @@ msgid ""
 "electrons in the ECP and additional 8 electrons should be frozen in the "
 "correlation calculation, `NewNCore` should be 68."
 msgstr ""
+"如果使用了 ECP，`NewNCore` 的数值必须把 ECP 所代表的电子也包括在内。例如，若某元素在 ECP 中包含 60 "
+"个电子，且在相关计算中还要额外冻结 8 个电子，则 `NewNCore` 应设为 68。"
 
 #: ../../source/contents/essentials/frozencore.md:383
 msgid ""
@@ -761,7 +765,7 @@ msgstr "关键字"
 #: ../../source/contents/essentials/frozencore.md:398
 msgid ""
 "`%method` block input keywords and options related to frozen core handling."
-msgstr ""
+msgstr "`%method` 块中与冻结芯处理相关的输入关键字和选项。"
 
 #: ../../source/contents/essentials/frozencore.md:402
 msgid "Keyword"
@@ -785,7 +789,7 @@ msgstr "`FC_ELECTRONS`"
 
 #: ../../source/contents/essentials/frozencore.md:408
 msgid "Freeze all core electrons"
-msgstr ""
+msgstr "冻结所有芯电子"
 
 #: ../../source/contents/essentials/frozencore.md:411
 msgid "`FC_EWIN`"
@@ -795,7 +799,7 @@ msgstr "`FC_EWIN`"
 msgid ""
 "Freeze selected core electrons using an energy window (e.g. for MP2: `%mp2 "
 "EWin EMin,EMax`)"
-msgstr ""
+msgstr "使用能量窗口冻结选定的芯电子（例如对于 MP2：`%mp2 EWin EMin,EMax`）"
 
 #: ../../source/contents/essentials/frozencore.md:415
 msgid "`FC_NONE`"
@@ -803,7 +807,7 @@ msgstr "`FC_NONE`"
 
 #: ../../source/contents/essentials/frozencore.md:416
 msgid "Disable the frozen core approximation"
-msgstr ""
+msgstr "禁用冻结芯近似"
 
 #: ../../source/contents/essentials/frozencore.md:419
 msgid "`-n`"
@@ -811,7 +815,7 @@ msgstr "`-n`"
 
 #: ../../source/contents/essentials/frozencore.md:420
 msgid "Freeze a total of `n` electrons"
-msgstr ""
+msgstr "总共冻结 `n` 个电子"
 
 #: ../../source/contents/essentials/frozencore.md:422
 msgid "`NewNCore`"
@@ -825,7 +829,7 @@ msgstr "`<element> <n>`"
 msgid ""
 "Set the number of frozen core electrons for a specific element (e.g. `Bi "
 "68`)"
-msgstr ""
+msgstr "设置特定元素的冻结芯电子数（例如 `Bi 68`）"
 
 #: ../../source/contents/essentials/frozencore.md:426
 msgid "`CheckFrozenCore`"
@@ -840,7 +844,7 @@ msgstr "`true`/`false`"
 msgid ""
 "Check whether frozen core orbitals are ordered correctly. Default: `true` "
 "only for post-(CAS)SCF calculations"
-msgstr ""
+msgstr "检查冻结芯轨道是否排序正确。默认值：仅在后 (CAS)SCF 计算中为 `true`"
 
 #: ../../source/contents/essentials/frozencore.md:430
 msgid "`CorrectFrozenCore`"
@@ -848,4 +852,4 @@ msgstr "`CorrectFrozenCore`"
 
 #: ../../source/contents/essentials/frozencore.md:432
 msgid "Rotate valence orbitals out of the core region if necessary"
-msgstr ""
+msgstr "必要时将价轨道从核心区域中旋转出来"

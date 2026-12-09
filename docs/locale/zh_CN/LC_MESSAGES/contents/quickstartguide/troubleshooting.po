@@ -49,7 +49,7 @@ msgstr ""
 
 #: ../../source/contents/quickstartguide/troubleshooting.md:13
 msgid "ORCA Does Not Run"
-msgstr ""
+msgstr "ORCA 无法运行"
 
 #: ../../source/contents/quickstartguide/troubleshooting.md:15
 #, python-brace-format
@@ -64,6 +64,10 @@ msgid ""
 " executable when trying to run a job. When in doubt, turn to the section on "
 "{ref}`sec:quickstartguide.running`."
 msgstr ""
+"如果 ORCA 似乎完全没有运行，请确认路径变量设置正确（参见 {ref}`sec:quickstartguide.installation` "
+"一节），并且系统中没有其他程序干扰 ORCA 的使用。例如，系统中可能存在另一个名为 ORCA 的程序。要检查是否属于这种情况，请确认 `which "
+"orca` 或 `where orca`（或等效命令）输出的是正确的 ORCA 可执行文件。如果不是，请尝试在运行作业时使用 ORCA "
+"可执行文件的完整路径。如有疑问，请参阅 {ref}`sec:quickstartguide.running` 一节。"
 
 #: ../../source/contents/quickstartguide/troubleshooting.md:17
 msgid ""
@@ -73,12 +77,14 @@ msgid ""
 "parallel if requested in the input file. If you try to run using `mpirun`, "
 "you will typically get the output"
 msgstr ""
+"如果 ORCA 以串行方式运行没有问题，但无法并行运行，请首先确认您没有用 `mpirun` 运行 ORCA 主可执行程序。ORCA "
+"主驱动程序需要以串行方式运行，如果输入文件中有相应要求，它会以并行方式调用各个模块。如果您尝试用 `mpirun` 运行，通常会得到如下输出"
 
 #: ../../source/contents/quickstartguide/troubleshooting.md:27
 msgid ""
 "and you may also have an error from `prterun`/`mpirun`. If any output is "
 "generated, this may be duplicated multiple times."
-msgstr ""
+msgstr "同时您可能还会收到来自 `prterun`/`mpirun` 的错误。如果有任何输出产生，输出内容可能被重复多次。"
 
 #: ../../source/contents/quickstartguide/troubleshooting.md:29
 msgid ""
@@ -93,7 +99,7 @@ msgstr "更多提示请参见 {ref}`sec:essentials.parallel.hints`。"
 
 #: ../../source/contents/quickstartguide/troubleshooting.md:41
 msgid "Where Is My ORCA Output?"
-msgstr ""
+msgstr "我的 ORCA 输出在哪里？"
 
 #: ../../source/contents/quickstartguide/troubleshooting.md:43
 #, python-brace-format
@@ -102,6 +108,8 @@ msgid ""
 "output file itself, you are likely running ORCA without redirecting the "
 "output to a file. See {ref}`sec:quickstartguide.running` for instructions."
 msgstr ""
+"如果您运行了 ORCA，看到生成了一些文件，却找不到输出文件本身，那么您很可能是在运行 ORCA 时没有将输出重定向到文件。具体操作说明请参见 "
+"{ref}`sec:quickstartguide.running`。"
 
 #: ../../source/contents/quickstartguide/troubleshooting.md:45
 msgid ""
@@ -119,7 +127,7 @@ msgid ""
 "The general advice when ORCA terminates unexpectedly is to always look at "
 "the last few lines of output---ORCA typically tells you what is going on. "
 "For example,"
-msgstr ""
+msgstr "当 ORCA 意外终止时，一般的建议是查看输出的最后几行——ORCA 通常会告诉您发生了什么。例如，"
 
 #: ../../source/contents/quickstartguide/troubleshooting.md:61
 msgid ""
@@ -200,6 +208,8 @@ msgid ""
 "may be good in general to refer to the sections {ref}`sec:essentials.input` "
 "and {ref}`sec:essentials.coordinates`."
 msgstr ""
+"以下小节讨论输入文件语法的常见错误。一般而言，建议参阅 {ref}`sec:essentials.input` 和 "
+"{ref}`sec:essentials.coordinates` 两节。"
 
 #: ../../source/contents/quickstartguide/troubleshooting.md:111
 msgid "Unknown Simple Input Keyword"
@@ -231,7 +241,7 @@ msgstr ""
 
 #: ../../source/contents/quickstartguide/troubleshooting.md:136
 msgid "Required Input Is Missing"
-msgstr ""
+msgstr "缺少必需的输入"
 
 #: ../../source/contents/quickstartguide/troubleshooting.md:138
 #, python-brace-format, python-format
@@ -245,6 +255,10 @@ msgid ""
 "{ref}`sec:essentials.basisset`, and the part of the manual for the desired "
 "method."
 msgstr ""
+"最佳实践是让所有 ORCA 输入文件至少指定三件事：（1）几何结构，（2）要运行的方法，（3）基组。（1）可以在 `%coords` "
+"块中设置，也可以用简单输入语法设置，还可以从外部文件读取。（2）和（3）可以用简单输入关键字或它们各自的输入块来设置。请参阅 "
+"{ref}`sec:essentials.input`、{ref}`sec:essentials.coordinates`、{ref}`sec:essentials.basisset`"
+" 各节以及手册中所需方法对应的部分。"
 
 #: ../../source/contents/quickstartguide/troubleshooting.md:140
 msgid ""
@@ -254,6 +268,7 @@ msgid ""
 "have defaults and will result in an error. Following are examples of the "
 "errors encountered from these issues."
 msgstr ""
+"如果未指定方法或基组，通常不会报错，而是会使用默认设置。在这种情况下，仔细检查输出非常重要。然而，缺失几何结构和某些辅助基组时没有默认值，会导致报错。以下是这些问题导致的错误示例。"
 
 #: ../../source/contents/quickstartguide/troubleshooting.md:142
 msgid "Missing geometry:"
@@ -452,7 +467,7 @@ msgstr ""
 
 #: ../../source/contents/quickstartguide/troubleshooting.md:290
 msgid "End-of-File (EOF) Issues on Windows Machines"
-msgstr ""
+msgstr "Windows 机器上的文件结束符（EOF）问题"
 
 #: ../../source/contents/quickstartguide/troubleshooting.md:292
 msgid ""
@@ -523,6 +538,8 @@ msgid ""
 "abort. You will then have to increase `MaxCore` in the input file and run "
 "the job again."
 msgstr ""
+"对于某些方法，ORCA 会在计算初期尝试估算所需的内存。如果估算值大于 `MaxCore`，ORCA 将会中止。此时您必须在输入文件中增加 "
+"`MaxCore` 的值并重新运行作业。"
 
 #: ../../source/contents/quickstartguide/troubleshooting.md:317
 msgid ""
@@ -539,7 +556,7 @@ msgstr "请注意，视所运行的方法而定，输出中未必会出现 `OUT 
 
 #: ../../source/contents/quickstartguide/troubleshooting.md:340
 msgid "Random Crashes in AUTOCI: Stack Size Limit"
-msgstr ""
+msgstr "AUTOCI 中的随机崩溃：栈大小限制"
 
 #: ../../source/contents/quickstartguide/troubleshooting.md:342
 msgid ""
@@ -552,6 +569,10 @@ msgid ""
 " for macOS and Windows operating systems. See the [Stack Size "
 "Limit](sec:essentials.stacksize) section for details."
 msgstr ""
+"某些 AUTOCI 模块（如 FIC-"
+"MRCCSD）尽管提供了足够的内存（`%maxcore`）和磁盘空间，仍会随机崩溃。一个潜在原因是栈分配：这些模块在栈上需要稍多一点的内存。虽然仍在兆字节量级，但这可能超过了某些操作系统上的默认限制（约"
+" 8 MB）。用户可以解除这些限制，例如在 Linux 下使用 `ulimit -s unlimited`。macOS 和 Windows "
+"操作系统也有类似的设置方法。详情请参阅 [栈大小限制](sec:essentials.stacksize) 一节。"
 
 #: ../../source/contents/quickstartguide/troubleshooting.md:345
 msgid "Disk Full"
@@ -700,6 +721,10 @@ msgid ""
 "Forum](https://orcaforum.kofo.mpg.de/) is a great place to turn to for "
 "getting answers to your questions."
 msgstr ""
+"如果您对某个输入没有把握，请先查阅本 ORCA 手册的相关部分。该手册由 ORCA 开发者提供，应包含本版本 ORCA "
+"所实现功能的全部信息。同样重要的是，请务必查阅与您所用 ORCA 版本对应的 ORCA 手册。如果您在线阅读的是本手册，而使用的并非最新发布版本的 "
+"ORCA，请更新 ORCA 版本，或查找与您所用版本对应的 ORCA 手册。如果输入文件仍然无法正常运行，[ORCA "
+"Forum](https://orcaforum.kofo.mpg.de/) 是寻求解答的好地方。"
 
 #: ../../source/contents/quickstartguide/troubleshooting.md:424
 msgid "Reproducing Results of Other Program Packages or Older ORCA Versions"
@@ -823,6 +848,10 @@ msgid ""
 "tricks in the section [Converging SCF "
 "Calculations](sec:essentials.scf.tips)."
 msgstr ""
+"对于具有复杂电子结构的体系（如过渡金属配合物），或在很窄能量范围内拥有许多轨道的体系（如金属团簇），一个典型问题是 SCF 难以收敛。虽然 ORCA "
+"提供了 `!SlowConv` 之类的关键字，但这可能并非最佳选择。具体而言，`!SlowConv` "
+"可能会收敛到一个更接近初始猜测解的局部极小值解。我们在 [SCF 计算的收敛](sec:essentials.scf.tips) "
+"一节中整理了一份提示与技巧清单。"
 
 #: ../../source/contents/quickstartguide/troubleshooting.md:464
 msgid "Example: Converging DFT for Open-Shell Transition Metals"
@@ -877,7 +906,7 @@ msgstr ""
 
 #: ../../source/contents/quickstartguide/troubleshooting.md:500
 msgid "Imaginary Frequencies After Optimization"
-msgstr ""
+msgstr "优化后出现虚频"
 
 #: ../../source/contents/quickstartguide/troubleshooting.md:502
 msgid ""
@@ -904,6 +933,10 @@ msgid ""
 "{ref}`sec:workflowsautomation.compound_examples.iterativeopt` does this "
 "exact process in an automated fashion."
 msgstr ""
+"处理这一问题有几种方法。通常，采用更严格的优化判据、更精细的 DFT 网格和/或更严格的 SCF "
+"收敛判据会有帮助，对于较小的虚频尤其如此。另一种方法是找出与虚频对应的简正振动模式，沿这些向量使分子发生畸变，然后重新优化结构。请注意，compound"
+" 脚本 {ref}`sec:workflowsautomation.compound_examples.iterativeopt` "
+"正是以自动化方式完成这一流程的。"
 
 #: ../../source/contents/quickstartguide/troubleshooting.md:525
 msgid "Getting Unwanted Local Minima"
@@ -935,6 +968,8 @@ msgid ""
 " enforce the original point group, look at the options in "
 "{ref}`sec:essentials.symmetry.geomopt_using_sym`."
 msgstr ""
+"如果优化过程中发生了对称性破缺，而您希望强制保持原有点群，请查看 "
+"{ref}`sec:essentials.symmetry.geomopt_using_sym` 中的选项。"
 
 #: ../../source/contents/quickstartguide/troubleshooting.md:534
 msgid "Issues with Optimization Convergence"
@@ -950,6 +985,7 @@ msgid ""
 "the original input file, but increasing the number of iterations in the "
 "optimization."
 msgstr ""
+"当计算在设定的最大迭代次数内始终无法满足优化收敛判据时，您有以下几种可选做法。检查优化轨迹上最后一个单点的几何结构；如果直觉上它已接近某个驻点，可尝试从该几何结构重新运行优化。这相当于重新运行原输入文件，但增加优化的迭代次数。"
 
 #: ../../source/contents/quickstartguide/troubleshooting.md:538
 msgid ""
@@ -1043,6 +1079,10 @@ msgid ""
 "S-Diagnostic](sec:modelchemistries.CCsDiagnostic) section for more "
 "information."
 msgstr ""
+"一般而言，使用单参考方法时应考虑体系是否可能表现出多参考特征。在这种情况下，单参考方法的结果可能不可靠。为帮助判断，有若干诊断量可供计算。运行耦合簇计算时，$T_1$"
+" 诊断常用于估计静态相关在体系描述中的重要性。计算值会在耦合簇计算过程中打印出来，如果大于 0.02，则体系**可能**具有多参考特征。更可靠的是较新的"
+" S 诊断，可通过 `%mdci DoSDiagnostic true end` 请求。更多信息请参见 [耦合簇 S "
+"诊断](sec:modelchemistries.CCsDiagnostic) 一节。"
 
 #: ../../source/contents/quickstartguide/troubleshooting.md:555
 msgid ""
@@ -1064,6 +1104,14 @@ msgid ""
 "which may need to be changed here are `nroots`, `mult`, `weights`, and "
 "`irrep`."
 msgstr ""
+"运行多参考计算时，务必确保最终的活性空间合理，并包含所有对静态相关有重要贡献的轨道。这可能需要修改 `nel` 和 "
+"`norb`。良好的初猜轨道在此非常重要（参见 [初始猜测的选择](sec:essentials.initialguess) "
+"一节）。初猜轨道也可以由其他计算生成——例如使用 MP2 自然轨道或来自 UKS 的 "
+"QRO——它们往往能提供物理上更合理的初始猜测。[AVAS](sec:modelchemistries.casscf.avas) "
+"有助于从这些初猜出发构建活性空间，前提是您能够凭直觉确定对想要纳入活性空间的那些 MO 有贡献的 "
+"AO。请注意，尽管活性空间看起来合理，当某些活性轨道的占据程度非常高或几乎空置时，CASSCF 或 post-CASSCF "
+"计算中仍可能出现收敛问题。最后，还应考虑对体系而言特定态解和态平均解哪个最合适。此处可能需要修改的关键字有 "
+"`nroots`、`mult`、`weights` 和 `irrep`。"
 
 #: ../../source/contents/quickstartguide/troubleshooting.md:557
 msgid ""

@@ -294,6 +294,8 @@ msgid ""
 "Avogadro version with the latest ORCA modifications is available on the "
 "[ORCA Forum Download Section](https://orcaforum.kofo.mpg.de/filebase/)."
 msgstr ""
+"最后，[Avogadro](http://avogadro.cc) 是一款出色的分子几何结构编辑工具。它还能生成 ORCA 输入文件。包含最新 ORCA"
+" 修改的 Avogadro 版本可在 [ORCA 论坛下载区](https://orcaforum.kofo.mpg.de/filebase/) 获取。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:95
 msgid ""
@@ -311,7 +313,7 @@ msgstr ""
 msgid ""
 "For more information and suggestions, please visit the [ORCA "
 "Forum](https://orcaforum.kofo.mpg.de/)."
-msgstr ""
+msgstr "如需更多信息和建议，请访问 [ORCA 论坛](https://orcaforum.kofo.mpg.de/)。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:111
 #, python-brace-format
@@ -412,7 +414,7 @@ msgstr "*注意*：对低能跃迁更为准确；对高能 X 射线跃迁可靠�
 #: ../../source/contents/utilitiesvisualization/utilities.md:226
 #, python-brace-format
 msgid "*Conventions*: Oscillator strength $f_{osc}~= 4.31*10^{-9} * \\epsilon$"
-msgstr ""
+msgstr "*约定*：振子强度 $f_{osc}~= 4.31*10^{-9} * \\epsilon$"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:228
 msgid ""
@@ -487,7 +489,7 @@ msgstr "*输出*：包含偶极及超越偶极贡献的常规光谱表。强度�
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:246
 msgid "*Notes*: Recommended and robust for most applications."
-msgstr ""
+msgstr "*注意*：推荐使用，对大多数应用都十分稳健。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:248
 msgid ""
@@ -597,7 +599,7 @@ msgstr "*注意*：需要手性体系。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:270
 msgid "*Conventions*: Rotatory strength: $R ~= 22.94 * \\Delta\\epsilon$"
-msgstr ""
+msgstr "*约定*：旋光强度：$R ~= 22.94 * \\Delta\\epsilon$"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:272
 msgid "**MCD** (Magnetic Circular Dichroism)"
@@ -618,19 +620,20 @@ msgstr "*用途*：探测 MCD 过程中的自旋轨道耦合或 Zeeman 效应"
 msgid ""
 "*Use Case*: Optical (MCD) or X-ray spectroscopic (XMCD) properties of "
 "transition metal complexes or magnetic materials."
-msgstr ""
+msgstr "*应用场景*：过渡金属配合物或磁性材料的光学（MCD）或 X 射线谱学（XMCD）性质。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:277
 msgid ""
 "*Output*: Left-Right (X)MCD intensity vs. energy  (e.g. wavelength) and "
 "Left+Right ABS/XAS intensity vs. energy  (e.g. wavelength)"
-msgstr ""
+msgstr "*输出*：左-右 (X)MCD 强度对能量（如波长）作图，以及左+右 ABS/XAS 强度对能量（如波长）作图"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:278
 msgid ""
 "*Notes*: Requires magnetic field simulation runs through DoMCD keyword "
 "across the eligible modules (TD-DFT, CASSCF, MRCI, RASCI, ROCIS, LFT...)"
 msgstr ""
+"*注意*：需要在适用的模块（TD-DFT、CASSCF、MRCI、RASCI、ROCIS、LFT 等）中通过 DoMCD 关键字进行含磁场的模拟计算"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:280
 msgid "**CDV** (Circular Dichroism in Velocity Representation)"
@@ -667,7 +670,7 @@ msgstr "*描述*：绘制采用半经典全物质相互作用算符（包含超�
 msgid ""
 "*Purpose*: Improved accuracy beyond dipole approximation, for CD spectra of "
 "nominally dipole forbidden transitions"
-msgstr ""
+msgstr "*用途*：超越偶极近似以提高精度，适用于名义上电偶极禁阻跃迁的 CD 光谱"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:291
 msgid ""
@@ -820,7 +823,7 @@ msgstr "*用途*：捕捉手性体系中的 SOC 效应。"
 msgid ""
 "*Use Case*: Optical CD for chemical systems with complex multiple structure,"
 " e.g. bering Lanthanide, Actinide metal centers."
-msgstr ""
+msgstr "*应用场景*：具有复杂多重态结构的化学体系（如含镧系、锕系金属中心）的光学 CD。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:339
 msgid ""
@@ -912,7 +915,7 @@ msgstr "*应用场景*：材料的 X 射线谱学。"
 msgid ""
 "*Output*: Emission spectrum, Intensity (oscillator strength) vs. energy "
 "(e.g. electron volt)"
-msgstr ""
+msgstr "*输出*：发射光谱，强度（振子强度）对能量（如电子伏特）作图"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:367
 msgid "**XESV** (X-ray Emission Spectra in Velocity Representation)"
@@ -951,7 +954,7 @@ msgstr "*用途*：推荐用于处理超越偶极近似的常规 XES 光谱。"
 msgid ""
 "*Output*: XES spectrum beyond dipole approximation of FFMIO operator. "
 "Intensity (oscillator strength) vs. energy (e.g. electron volt)"
-msgstr ""
+msgstr "*输出*：FFMIO 算符超越偶极近似的 XES 光谱。强度（振子强度）对能量（如电子伏特）作图"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:379
 msgid ""
@@ -975,7 +978,7 @@ msgstr "*用途*：为专业用户提供详细的 XES 光谱，适用于需要�
 #: ../../source/contents/utilitiesvisualization/utilities.md:383
 #: ../../source/contents/utilitiesvisualization/utilities.md:445
 msgid "*Output*: As in ``ABSQ`` process all available tables including:"
-msgstr ""
+msgstr "*输出*：与 ``ABSQ`` 一样，处理所有可用的表格，包括："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:389
 msgid "**XESSOC** (SOC X-ray Emission Spectra)"
@@ -989,7 +992,7 @@ msgstr "*描述*：包含自旋轨道耦合的 ``XES``。"
 msgid ""
 "*Purpose*: Processing spectra generated on the basis of X-ray electron decay"
 " upon core electron ionization including SOC effects."
-msgstr ""
+msgstr "*用途*：处理基于芯电子电离后电子衰减（产生 X 射线）并包含 SOC 效应所产生的光谱。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:393
 msgid "*Use Case*: Recommended for processing routine SOC-XES spectra."
@@ -999,7 +1002,7 @@ msgstr "*应用场景*：推荐用于处理常规 SOC-XES 光谱。"
 msgid ""
 "*Output*: Emission spectrum with SOC effects. Intensity (oscillator "
 "strength) vs. energy (e.g. electron volt)"
-msgstr ""
+msgstr "*输出*：包含 SOC 效应的发射光谱。强度（振子强度）对能量（如电子伏特）作图"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:396
 msgid "**XESSOCV** (SOC X-ray Emission Spectra in Velocity Representation)"
@@ -1040,7 +1043,7 @@ msgid ""
 "*Output*: X-ray emission spectrum beyond dipole approximation of FFMIO "
 "operator including SOC corrections plotted in terms of Intensity (oscillator"
 " strength) vs. energy (e.g. electron volt)"
-msgstr ""
+msgstr "*输出*：FFMIO 算符超越偶极近似并包含 SOC 校正的 X 射线发射光谱，以强度（振子强度）对能量（如电子伏特）作图"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:408
 msgid ""
@@ -1061,7 +1064,7 @@ msgstr "*用途*：详细的 SOC-XES 光谱，适用于需要进行复杂/高级
 #: ../../source/contents/utilitiesvisualization/utilities.md:412
 #: ../../source/contents/utilitiesvisualization/utilities.md:474
 msgid "*Output*: As in ``SOCABSQ`` process all available tables including:"
-msgstr ""
+msgstr "*输出*：与 ``SOCABSQ`` 一样，处理所有可用的表格，包括："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:418
 msgid "X-ray Absorption Spectroscopy (XAS)"
@@ -1090,13 +1093,13 @@ msgstr "*用途*：处理探测芯电子激发（如 K 边）的光谱。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:426
 msgid "*Use Case*: 1 electron DFT X-ray absorption spectra."
-msgstr ""
+msgstr "*应用场景*：单电子 DFT X 射线吸收光谱。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:427
 msgid ""
 "*Output*: Absorption spectrum for X-ray energies. (Intensity (oscillator "
 "strength) vs. energy (e.g. electron volt))"
-msgstr ""
+msgstr "*输出*：X 射线能量范围的吸收光谱。（强度（振子强度）对能量（如电子伏特）作图）"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:429
 msgid "**XASV** (X-ray Absorption Spectra in Velocity Representation)"
@@ -1136,7 +1139,7 @@ msgstr "*用途*：推荐用于处理超越偶极近似的常规 XAS 光谱。"
 msgid ""
 "*Output*: XAS spectrum beyond dipole approximation of FFMIO operator "
 "(Intensity (oscillator strength) vs. energy (e.g. electron volt))."
-msgstr ""
+msgstr "*输出*：FFMIO 算符超越偶极近似的 XAS 光谱（强度（振子强度）对能量（如电子伏特）作图）。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:442
 msgid ""
@@ -1169,7 +1172,7 @@ msgstr "*描述*：包含自旋轨道耦合的 ``XAS``。"
 msgid ""
 "*Purpose*: Processing spectra generated on the basis of X-ray ABSORPTION "
 "upon core electron ionization including SOC effects."
-msgstr ""
+msgstr "*用途*：处理基于芯电子电离后的 X 射线吸收过程、并包含 SOC 效应所产生的光谱。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:455
 msgid "*Use Case*: Recommended for processing routine SOC-XAS spectra."
@@ -1179,7 +1182,7 @@ msgstr "*应用场景*：推荐用于处理常规 SOC-XAS 光谱。"
 msgid ""
 "*Output*: Absorption spectrum with SOC effects (Intensity (oscillator "
 "strength) vs. energy (e.g. electron volt))"
-msgstr ""
+msgstr "*输出*：包含 SOC 效应的吸收光谱（强度（振子强度）对能量（如电子伏特）作图）"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:458
 msgid "**XASSOCV** (SOC X-ray Absorption Spectra in Velocity Representation)"
@@ -1220,7 +1223,7 @@ msgid ""
 "*Output*: X-ray absorption beyond dipole approximation of FFMIO operator "
 "including SOC corrections (Intensity (oscillator strength) vs. energy (e.g. "
 "electron volt))"
-msgstr ""
+msgstr "*输出*：FFMIO 算符超越偶极近似并包含 SOC 校正的 X 射线吸收（强度（振子强度）对能量（如电子伏特）作图）"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:470
 msgid ""
@@ -1405,7 +1408,7 @@ msgstr "*应用场景*：分子振动分析/结构分析。"
 #: ../../source/contents/utilitiesvisualization/utilities.md:534
 #: ../../source/contents/utilitiesvisualization/utilities.md:548
 msgid "*Output*: Intensity vs. wavenumbers."
-msgstr ""
+msgstr "*输出*：强度对波数作图。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:536
 msgid "**VCD** (Vibrational Circular Dichroism)"
@@ -1425,7 +1428,7 @@ msgstr "*应用场景*：手性分子（如生物分子）。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:541
 msgid "*Output*: $(\\Delta\\epsilon)$ vs. wavenumbers."
-msgstr ""
+msgstr "*输出*：$(\\Delta\\epsilon)$ 对波数作图。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:543
 msgid "**RAMAN** (Raman Spectroscopy)"
@@ -1455,7 +1458,7 @@ msgstr "*用途*：探测与核跃迁耦合的振动模式（如 Fe-57）。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:554
 msgid "*Use Case*: Useful in bioinorganic chemistry analysis."
-msgstr ""
+msgstr "*应用场景*：可用于生物无机化学分析。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:555
 msgid "*Output*: Intensity vs. energy."
@@ -1475,7 +1478,7 @@ msgstr "*目的*：提供振动模式的分布。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:561
 msgid "*Use Case*: Useful in solids or large systems analysis."
-msgstr ""
+msgstr "*应用场景*：适用于固体或大体系的分析。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:562
 msgid "*Output*: Density vs. energy."
@@ -1551,7 +1554,7 @@ msgstr "`Input-file.spc.dat`（spc $=$ abs、cd、ir 或 raman）：该文件包
 msgid ""
 "`Input-file.spc.stk`: This file contains the individual transitions "
 "(wavenumbers and intensity) to plot the line spectrum."
-msgstr ""
+msgstr "`Input-file.spc.stk`：该文件包含各条跃迁（波数与强度），用于绘制线状光谱。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:590
 msgid ""
@@ -1561,6 +1564,8 @@ msgid ""
 "incoming beam. The polarization components are especially useful for "
 "interpreting polarized single crystal spectra."
 msgstr ""
+"对于吸收光谱，.dat 文件包含五列：以 cm⁻¹ 为单位的波数、总强度，以及入射光束电场矢量沿 x、y、z "
+"轴的偏振分量。这些偏振分量对解读偏振单晶光谱特别有用。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:596
 msgid ""
@@ -1572,6 +1577,9 @@ msgid ""
 "present in an ORCA output file named My-NEVPT2.out. Let us pass this file to"
 " `orca_mapspc`:"
 msgstr ""
+"当 ORCA 输出文件中存在同一类型的多个光谱时，`orca_mapspc` 会自动处理所有这些光谱数据集。例如，若 ORCA 输出同时包含 "
+"CASSCF 与 NEVPT2 激发，则两种方法对应的光谱数据都会被处理。为说明这一点，假设名为 My-NEVPT2.out 的 ORCA "
+"输出文件中同时存在 CASSCF 与 NEVPT2 吸收数据，将该文件传给 `orca_mapspc`："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:607
 msgid "`orca_mapspc` will then print out:"
@@ -1685,6 +1693,10 @@ msgid ""
 "virtual orbitals (PMVVO),  and Localized intrinsic valence virtual orbitals "
 "(LIVVO)."
 msgstr ""
+"定域化是量子化学中广泛使用的一种技术。通过定义不同的泛函，已发展出多种定域化方法，其中最常用的是 Foster–Boys（FB）和 "
+"Pipek–Mezey（PM）方法。ORCA 提供六种定域化方法：Pipek-Mezey 方法（PM）、Foster-Boys "
+"方法（FB）、基于内禀原子轨道（IAO）的 PM 方法、基于 IAO 的 FB 方法、价层虚轨道的 PM "
+"定域化（PMVVO）以及定域内禀价层虚轨道（LIVVO）。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:716
 msgid ""
@@ -1694,6 +1706,8 @@ msgid ""
 "ideal for obtaining tightly converged orbitals (e.g., for local correlation "
 "methods with an appropriate tolerance)."
 msgstr ""
+"FB 定域化有三种算法可用：常规算法（`FB`）、更快的替代算法 `NEWBOYS`（推荐用于大体系中虚 MO 的定域化），以及增广 Hessian "
+"FB（`AHFB`）算法（适合获得严格收敛的轨道，例如与局域相关方法配合使用并设置合适容差时）。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:721
 msgid ""
@@ -1740,6 +1754,10 @@ msgid ""
 "these IAOs into IBOs.  (iii) The IBOs are back-transformed to their original"
 " basis set."
 msgstr ""
+"由 Gerald Knizia{cite}`knizia2013` 开发的内禀原子轨道与内禀键轨道（`IAOIBO`）定域化方法的流程如下：(i) "
+"将占据 MO 投影到极小基组上得到 IAO。ORCA 中默认由原子的收敛 SCF MO 生成 IAO，而不是像原始方法那样使用 MINI 或 "
+"STO-3G 基组；不过 ORCA 默认设置算得的 IAO 电荷与原始 IAO 电荷非常接近。可用 `IAOBasis` "
+"关键字改变这一默认行为。(ii) 用 PM 泛函将这些 IAO 定域化为 IBO。(iii) 将 IBO 反变换回原基组。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:746
 msgid ""
@@ -1812,6 +1830,10 @@ msgid ""
 "localized orbitals are stored in a standard `.gbw` file format, but with the"
 " extension `.loc.gbw`."
 msgstr ""
+"ORCA 中 MO 的定域化以迭代方式进行。当定域化泛函的值达到自洽时即视为收敛，由 Tol 参数控制。若在 %loc 块中将 `OCC` 或 "
+"`VIRT` 标志设为 true，则对相应的占据或虚轨道子空间进行定域化。若 `OCC` 与 `VIRT` 标志都设为 "
+"true，则依次进行两次定域化——每个子空间各一次。虚轨道所用的定域化方法通过 `LocMetVirt` 关键字指定（若提供）；否则默认使用 "
+"`LocMet`。定域轨道以标准 `.gbw` 文件格式存储，但扩展名为 `.loc.gbw`。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:820
 msgid ""
@@ -1834,6 +1856,10 @@ msgid ""
 "beta $=$ 1). For RHF, ROHF, and CASSCF, this should be set to zero. The "
 "input file of `orca_loc` looks as follows:"
 msgstr ""
+"从命令行调用 `orca_loc` 程序时，需要一个单独的文本输入文件，其中包含所有必要参数。若未指定输入，`orca_loc` "
+"会返回一条帮助信息，列出所有可用选项。通常需要在 `orca_loc` 输入中指定输入和输出 gbw "
+"文件，以及轨道范围和要使用的定域化方法。容易引起混淆的是算符行 op（alpha $=$ 0 或 beta $=$ 1）。对 RHF、ROHF 和 "
+"CASSCF，应将其设为零。`orca_loc` 的输入文件如下所示："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:856
 msgid ""
@@ -1964,6 +1990,9 @@ msgid ""
 "[ChimeraX](https://www.cgl.ucsf.edu/chimerax/)  is shown in  "
 "{numref}`fig:Pyridine_HOMO`."
 msgstr ""
+"这将生成一个 `.cube` 文件，可用可视化程序显示 HOMO 轨道。以该 cube 文件为输入在 "
+"[ChimeraX](https://www.cgl.ucsf.edu/chimerax/) 中得到的 HOMO 轨道图像见 "
+"{numref}`fig:Pyridine_HOMO`。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1021
 msgid "Pyridine HOMO"
@@ -1992,6 +2021,8 @@ msgid ""
 "visualization software. Choose this option to generate the necessary `scfp` "
 "file:"
 msgstr ""
+"本例中只有 SCF 电子密度（选项 `2`）可用，因此可用 `orca_plot` 处理它，为可视化软件准备输入文件。选择该选项以生成所需的 "
+"`scfp` 文件："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1075
 msgid ""
@@ -2016,6 +2047,8 @@ msgid ""
 " to [ChimeraX](https://www.cgl.ucsf.edu/chimerax/)  is as in "
 "{numref}`fig:Pyridine_ElDens`."
 msgstr ""
+"以生成的 cube 文件为输入在 [ChimeraX](https://www.cgl.ucsf.edu/chimerax/) 中绘制的该 SCF "
+"电子密度图像如 {numref}`fig:Pyridine_ElDens` 所示。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1109
 msgid "Pyridine SCF Electron Density"
@@ -2077,6 +2110,9 @@ msgid ""
 "[ChimeraX](https://www.cgl.ucsf.edu/chimerax/)  (see "
 "{numref}`fig:Pyridine_ElDens_CCSD_minus_HF`)."
 msgstr ""
+"生成的 `pyridine_ccsd.scfp_minus_pyridine_ccsd.mdcip.cube` 文件可直接用 "
+"[ChimeraX](https://www.cgl.ucsf.edu/chimerax/) 之类的软件进行可视化（见 "
+"{numref}`fig:Pyridine_ElDens_CCSD_minus_HF`）。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1223
 msgid "Pyridine CCSD-HF Electron Density"
@@ -2104,28 +2140,30 @@ msgid ""
 "functionality is available through the `Available Algebraic Operations` "
 "menu:"
 msgstr ""
+"`orca_plot` 也可用于从任何可用态或跃迁密度生成自然跃迁轨道（NTO）和自然差分轨道（NDO），无论使用何种理论水平。此功能可通过 "
+"`Available Algebraic Operations` 菜单使用："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1254
 msgid "Option `6`: Generation of Natural Orbitals (NOs) from state densities."
-msgstr ""
+msgstr "选项 `6`：从态密度生成自然轨道（NO）。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1255
 msgid ""
 "Option `7`: Generation of Natural Transition Orbitals (NTOs) from transition"
 " densities."
-msgstr ""
+msgstr "选项 `7`：从跃迁密度生成自然跃迁轨道（NTO）。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1257
 msgid ""
 "Option `8`: Generation of Natural Difference Orbitals (NDOs) from pairs of "
 "state densities."
-msgstr ""
+msgstr "选项 `8`：从态密度对生成自然差分轨道（NDO）。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1260
 msgid ""
 "These operations can be applied to both non-relativistic and relativistic "
 "state and transition densities."
-msgstr ""
+msgstr "这些操作可应用于非相对论和相对论态密度及跃迁密度。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1263
 msgid ""
@@ -2134,6 +2172,8 @@ msgid ""
 "be stored to disk by including the `!KeepTransDensity` keyword in the input "
 "line. A corresponding ORCA input is as follows:"
 msgstr ""
+"现在以吡啶分子为例演示态平均 CASSCF(7,8) 计算。为此分析，需通过在输入行中包含 `!KeepTransDensity` "
+"关键字将相关密度存储到磁盘。相应的 ORCA 输入如下："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1295
 msgid ""
@@ -2156,6 +2196,8 @@ msgid ""
 "With options `7 =>NTOs` of the `Available Algebraic Operations`  menu, one "
 "finds AO transition density ${D}_{01}$ file for NTOs as:"
 msgstr ""
+"通过 `Available Algebraic Operations` 菜单中的选项 `7 =>NTOs`，可得到用于 NTO 的 AO 跃迁密度 "
+"${D}_{01}$ 文件："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1386
 #, python-brace-format
@@ -2163,6 +2205,8 @@ msgid ""
 "With options `8 =>NDOs` of the `Available Algebraic Operations`  menu, one "
 "finds AO state density $D_{00}-D_{11}$ file for NDOs as:"
 msgstr ""
+"通过 `Available Algebraic Operations` 菜单中的选项 `8 =>NDOs`，可得到用于 NDO 的 AO 态密度 "
+"$D_{00}-D_{11}$ 文件："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1441
 #, python-brace-format
@@ -2188,7 +2232,7 @@ msgstr "注意：始终处理以 AO 为基的密度既有益又更准确。特�
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1454
 msgid "NTOs and NDOs from relativistic state and transition densities"
-msgstr ""
+msgstr "来自相对论态密度和跃迁密度的 NTO 与 NDO"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1456
 msgid ""
@@ -2196,7 +2240,7 @@ msgid ""
 "states obtained within the QDPT framework. These states are expressed as "
 "linear combinations of the non-relativistic or scalar-relativistic reference"
 " states:"
-msgstr ""
+msgstr "NTO/NDO 分析也可应用于 QDPT 框架内获得的自旋轨道耦合电子态。这些态表示为非相对论或标量相对论参考态的线性组合："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1460
 #, python-brace-format
@@ -2208,7 +2252,7 @@ msgid ""
 "where the indices $I$ include the spin components of the reference states. "
 "The spin-free relativistic one-particle transition density between two SOC "
 "states $P$ and $Q$ is then given by"
-msgstr ""
+msgstr "其中指标 $I$ 包含参考态的自旋分量。两个 SOC 态 $P$ 和 $Q$ 之间的自旋自由相对论单粒子跃迁密度由下式给出"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1468
 #, python-brace-format
@@ -2250,7 +2294,7 @@ msgid ""
 "In particular, $d^{PP}$ and $d^{QQ}$ represent the corresponding state "
 "densities. Since the QDPT eigenvectors are generally complex, the resulting "
 "state and transition densities can also be complex."
-msgstr ""
+msgstr "特别地，$d^{PP}$ 和 $d^{QQ}$ 代表相应的态密度。由于 QDPT 特征向量通常是复数，所得的态密度和跃迁密度也可能是复数。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1491
 msgid ""
@@ -2258,25 +2302,25 @@ msgid ""
 "interpretation of complex relativistic NTOs and NDOs, while exact complex "
 "density-matrix decomposition preserves the full spin-orbit-coupled "
 "electronic information."
-msgstr ""
+msgstr "实部最大化有助于复数相对论 NTO 和 NDO 的可视化与化学解释，而精确的复数密度矩阵分解则保留了完整的自旋轨道耦合电子信息。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1496
 msgid ""
 "The matrix decompositions described below are performed in an orthonormal "
 "orbital representation, accounting for the overlap metric when processing "
 "AO-basis densities."
-msgstr ""
+msgstr "下述矩阵分解在正交轨道表示中进行，在处理 AO 基密度时考虑了重叠度量。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1500
 msgid "**Relativistic Natural Transition Orbitals (NTOs)**"
-msgstr ""
+msgstr "**相对论自然跃迁轨道（NTO）**"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1502
 msgid ""
 "For a complex transition density $d = R + iI$, the relative phase of the two"
 " SOC states can be chosen to maximize the real component of the transition "
 "density. A phase rotation gives"
-msgstr ""
+msgstr "对于复数跃迁密度 $d = R + iI$，可以选择两个 SOC 态的相对相位，以使跃迁密度的实部最大化。相位旋转给出"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1506
 #, python-brace-format
@@ -2292,7 +2336,7 @@ msgstr "\\operatorname{Re}(d_\\varphi) = R\\cos\\varphi + I\\sin\\varphi."
 msgid ""
 "The optimal phase $\\varphi_{\\mathrm{opt}}$ is obtained analytically by "
 "maximizing the Frobenius norm of the real component:"
-msgstr ""
+msgstr "最优相位 $\\varphi_{\\mathrm{opt}}$ 通过最大化实部的 Frobenius 范数解析地获得："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1519
 msgid ""
@@ -2317,7 +2361,7 @@ msgstr "\\langle R,I\\rangle_F = \\operatorname{Tr}(R^{\\mathrm T}I)."
 msgid ""
 "The real component of the phase-optimized transition density is subsequently"
 " subjected to a real singular value decomposition (SVD):"
-msgstr ""
+msgstr "相位优化后的跃迁密度的实部随后进行实奇异值分解（SVD）："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1536
 msgid ""
@@ -2332,14 +2376,14 @@ msgid ""
 "The columns of $U$ and $V$ define the donor and acceptor NTOs, respectively,"
 " with the corresponding NTO pair weights given by the squared singular "
 "values $\\sigma_k^2$."
-msgstr ""
+msgstr "$U$ 和 $V$ 的列分别定义了供体和受体 NTO，相应的 NTO 对权重由奇异值的平方 $\\sigma_k^2$ 给出。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1545
 msgid ""
 "This procedure provides real-valued NTOs that retain information about the "
 "SOC-induced mixing of the reference states and can be stored in `.gbw` files"
 " for visualization."
-msgstr ""
+msgstr "此过程提供了实值 NTO，它们保留了关于参考态 SOC 诱导混合的信息，并可存储在 `.gbw` 文件中以供可视化。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1549
 msgid ""
@@ -2349,16 +2393,17 @@ msgid ""
 "identical. In general, residual imaginary components remain after phase "
 "optimization."
 msgstr ""
+"实投影构成了一种可视化近似。尽管完整复数跃迁密度的奇异值在相位旋转下是不变的，但从其实投影获得的奇异值不一定相同。通常，相位优化后仍会残留虚部。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1555
 msgid "**Relativistic Natural Difference Orbitals (NDOs)**"
-msgstr ""
+msgstr "**相对论自然差轨道 (NDOs)**"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1557
 msgid ""
 "For the NDO analysis, the difference between the two relativistic state "
 "densities is constructed:"
-msgstr ""
+msgstr "对于 NDO 分析，构建两个相对论态密度之间的差值："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1560
 #, python-brace-format
@@ -2368,7 +2413,7 @@ msgstr "\\Delta P = d^{PP} - d^{QQ},"
 #: ../../source/contents/utilitiesvisualization/utilities.md:1564
 msgid ""
 "where $P$ and $Q$ denote the final and initial SOC states, respectively."
-msgstr ""
+msgstr "其中 $P$ 和 $Q$ 分别表示最终和初始的 SOC 态。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1566
 msgid ""
@@ -2376,14 +2421,14 @@ msgid ""
 "and invariant under global phase rotations of the underlying SOC states. "
 "Consequently, no global phase optimization of the difference density is "
 "required."
-msgstr ""
+msgstr "与跃迁密度不同，态密度和差密度是厄米的，并且在底层 SOC 态的全局相位旋转下保持不变。因此，不需要对差密度进行全局相位优化。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1571
 msgid ""
 "In a real spatial orbital basis, the real symmetric component of the "
 "difference density describes the scalar charge-density redistribution. Real-"
 "valued NDOs are therefore obtained by diagonalizing this component:"
-msgstr ""
+msgstr "在实空间轨道基组中，差密度的实对称分量描述了标量电荷密度的重分布。因此，通过对该分量进行对角化可以获得实值 NDO："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1575
 #, python-brace-format
@@ -2394,25 +2439,25 @@ msgstr "\\operatorname{Re}(\\Delta P) = W\\Lambda W^{\\mathrm T}."
 msgid ""
 "The columns of $W$ represent the NDOs, while the corresponding eigenvalues "
 "$\\lambda_i$ characterize the redistribution of electron density:"
-msgstr ""
+msgstr "$W$ 的列表示 NDO，而相应的本征值 $\\lambda_i$ 表征了电子密度的重分布："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1582
 msgid "$\\lambda_i > 0$: attachment (acceptor NDOs)."
-msgstr ""
+msgstr "$\\lambda_i > 0$：附着（受体 NDO）。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1583
 msgid "$\\lambda_i < 0$: detachment (donor NDOs)."
-msgstr ""
+msgstr "$\\lambda_i < 0$：脱离（供体 NDO）。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1584
 msgid "$\\lambda_i \\approx 0$: negligible change in orbital occupation."
-msgstr ""
+msgstr "$\\lambda_i \\approx 0$：轨道占据数变化可忽略不计。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1586
 msgid ""
 "Reversing the subtraction order interchanges the donor and acceptor "
 "assignments."
-msgstr ""
+msgstr "反转减法顺序会互换供体和受体的分配。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1589
 msgid ""
@@ -2422,24 +2467,26 @@ msgid ""
 " necessarily identical to those obtained by diagonalizing the full complex "
 "Hermitian difference density."
 msgstr ""
+"与相对论 NTO 的情况一样，实投影过程提供了可存储在 `.gbw` "
+"文件中并易于可视化的实值轨道。实投影差密度的本征值不一定与通过对角化全复厄米差密度所获得的本征值相同。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1595
 msgid "**Generation and visualization of relativistic NTOs and NDOs**"
-msgstr ""
+msgstr "**相对论 NTO 和 NDO 的生成与可视化**"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1597
 msgid ""
 "Once the corresponding QDPT state and transition AO densities are available "
 "in the density container, the same algebraic operations in `orca_plot` can "
 "be used as for the non-relativistic case."
-msgstr ""
+msgstr "一旦密度容器中有了相应的 QDPT 态和跃迁 AO 密度，就可以使用与非相对论情况相同的 `orca_plot` 代数运算。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1605
 msgid ""
 "Choose option `9` in the main menu to list the available densities. "
 "Depending on the electronic structure method and the QDPT treatment, the "
 "density labels can contain, for example:"
-msgstr ""
+msgstr "在主菜单中选择选项 `9` 以列出可用密度。根据电子结构方法和 QDPT 处理方式，密度标签可能包含例如："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1609
 msgid "`Tdens-CASQDSOC`"
@@ -2462,13 +2509,13 @@ msgid ""
 "The actual density names should be selected from the density container of "
 "the corresponding calculation. In particular, the indices of the desired SOC"
 " states should be used rather than those of the original spin-free roots."
-msgstr ""
+msgstr "实际的密度名称应从相应计算的密度容器中选择。特别是，应使用所需 SOC 态的索引，而不是原始无自旋根的索引。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1618
 msgid ""
 "From the main `orca_plot` menu, choose option `10` to access the available "
 "algebraic operations:"
-msgstr ""
+msgstr "从主 `orca_plot` 菜单中，选择选项 `10` 以访问可用的代数运算："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1636
 msgid ""
@@ -2477,6 +2524,8 @@ msgid ""
 "complex transition density is phase-optimized, projected onto its real "
 "component and subjected to a real SVD."
 msgstr ""
+"对于相对论 NTO 的生成，选择选项 `7` 并提供对应于所需 SOC 态对的 AO 跃迁密度。复跃迁密度经过相位优化、投影到其实部，并进行实 SVD "
+"分解。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1641
 msgid ""
@@ -2485,6 +2534,7 @@ msgid ""
 "The difference density is constructed, and its real symmetric component is "
 "diagonalized."
 msgstr ""
+"对于相对论 NDO 的生成，选择选项 `8` 并提供从相同 QDPT 处理中获得的两个相应的 AO 态密度。构建差密度，并对其实对称分量进行对角化。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1646
 msgid ""
@@ -2492,6 +2542,8 @@ msgid ""
 "NDOs are stored in `.gbw` files and can be subsequently plotted as cube "
 "files using `orca_plot`."
 msgstr ""
+"与非相对论情况一样，生成的供体和受体 NTO 及 NDO 存储在 `.gbw` 文件中，随后可以使用 `orca_plot` 作为 cube "
+"文件进行绘制。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1650
 msgid ""
@@ -2500,6 +2552,7 @@ msgid ""
 "interpretation of electronic transitions and electron-density redistribution"
 " between spin-orbit-coupled states."
 msgstr ""
+"因此，从相对论密度生成 NTO 和 NDO 的过程遵循与非相对论情况相同的工作流程，从而允许对电子跃迁和自旋轨道耦合态之间的电子密度重分布进行化学解释。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1655
 msgid ""
@@ -2508,6 +2561,8 @@ msgid ""
 "nor correct to process reduced MO-basis densities for this analysis. This "
 "applies to both non-relativistic and relativistic cases."
 msgstr ""
+"注意：始终处理完整的 AO 基组态密度和跃迁密度既有益又更准确。特别地，对于此分析，处理简化的 MO "
+"基组密度既不可能也不正确。这适用于非相对论和相对论两种情况。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1662
 msgid "Perform Electrostatic Potential Plots"
@@ -2524,6 +2579,8 @@ msgid ""
 "After performing an electronic structure calculation (e.g., using "
 "[input](sec:utilities.plot.inpscfplot), proceed as follows in `orca_plot`:"
 msgstr ""
+"完成电子结构计算后（例如使用 [input](sec:utilities.plot.inpscfplot)），在 `orca_plot` "
+"中按以下步骤操作："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1668
 msgid ""
@@ -2553,7 +2610,7 @@ msgstr "所得的 `.cube` 文件包含静电势数据，可直接可视化，也
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1702
 msgid "Pyridine SCF Electron Density using ESP coloring"
-msgstr ""
+msgstr "用 ESP 着色的吡啶 SCF 电子密度"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1706
 msgid "Additional TIPS regarding Density Plots"
@@ -2602,21 +2659,21 @@ msgstr ""
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1737
 msgid "Running orca_plot via input file"
-msgstr ""
+msgstr "通过输入文件运行 orca_plot"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1739
 msgid ""
 "As an alternative to the interactive menu, it is possible to run `orca_plot`"
 " by providing it with an input file specifying the desired plot. The program"
 " should then be called as"
-msgstr ""
+msgstr "作为交互式菜单的替代方案，可以通过提供指定所需绘图的输入文件来运行 `orca_plot`。程序应按如下方式调用"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1747
 msgid ""
 "The input file of `orca_plot` has a fixed syntax structure. An example of a "
 "valid input file, which requests plotting the first alpha molecular orbital,"
 " is given below:"
-msgstr ""
+msgstr "`orca_plot` 的输入文件具有固定的语法结构。下面给出了一个有效的输入文件示例，它请求绘制第一个 alpha 分子轨道："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1772
 #, python-brace-format
@@ -2628,6 +2685,9 @@ msgid ""
 "volumetric plots can be found in the documentation of the `%plots` block in "
 "Section {ref}`sec:utilities.plots`."
 msgstr ""
+"这种方法的一个优点是可以自由更改体积数据的 cube 范围（`minX`、`maxX`... "
+"参数）。可用的绘图类型和格式与交互模式中可指定的相匹配。有关等值线图和体积图选项的更多信息，请参阅 {ref}`sec:utilities.plots`"
+" 节中 `%plots` 块的文档。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1779
 msgid "orca_2mkl: Old Molekel as well as Molden inputs"
@@ -2643,6 +2703,10 @@ msgid ""
 "provide a convenient starting point for developing interfaces with third-"
 "party tools. `orca_2mkl` can be simply invoked as:"
 msgstr ""
+"`orca_2mkl` 工具将 `.gbw` 文件转换为 `.mkl` ASCII 文件。`.mkl` 文件包含的信息与 `.gbw` "
+"文件基本相同，只是不含 ORCA 特有的内部标志。ASCII 格式使其适合外部使用——例如可由 Molekel "
+"读取用于可视化，或由自定义后处理脚本访问。因此，`.mkl` 文件为开发与第三方工具的接口提供了方便的起点。`orca_2mkl` "
+"可简单地按如下方式调用："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1798
 msgid ""
@@ -2780,6 +2844,8 @@ msgid ""
 "tensor B  through three successive rotations around different axes to align "
 "A with B,  i.e., in the commonly used z-y-z convention:"
 msgstr ""
+"张量之间的取向表示为一个 3x3 旋转矩阵 R，由三个欧拉角 $\\alpha$、$\\beta$ 和 $\\gamma$ "
+"参数化。这三个角通过绕不同轴的三次相继旋转把张量 A 与张量 B 对齐，从而定义张量 A 相对于张量 B 的取向，即按常用的 z-y-z 惯例："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1928
 #, python-brace-format
@@ -2822,7 +2888,7 @@ msgstr ""
 msgid ""
 "By default, the Euler rotation is performed using the z-y-z convention. The "
 "z-x-z convention can be selected manually by using the option --`conv zxz`."
-msgstr ""
+msgstr "默认采用 z-y-z 惯例执行欧拉旋转。可用选项 --`conv zxz` 手动选择 z-x-z 惯例。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:1965
 msgid ""
@@ -2901,6 +2967,9 @@ msgid ""
 "input file, or in `GAMESS-US` format, which can be used via the %basis block"
 " as externally specified basis."
 msgstr ""
+"`orca_exportbasis` 工具程序可打印出 ORCA 所使用的基组。它需要以 ORCA 输入行中指定的基组名称作为参数。可选参数包括 ECP"
+" 基组、特定原子的列表以及输出文件名。输出以 ASCII 格式写入，可以查看和手动编辑。用户可选择以 `ORCA` 格式（可直接复制到输入文件中）或 "
+"`GAMESS-US` 格式（可通过 %basis 块作为外部指定的基组使用）导出基组。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:2004
 msgid ""
@@ -2953,6 +3022,11 @@ msgid ""
 "`orca_pnmr` expects $g$ and $A$ tensors to follow the conventions described "
 "in Section {ref}`sec:spectroscopyproperties.properties.eprnmrconv`."
 msgstr ""
+"`orca_pnmr` 程序利用 EPR $g$、$A$ 和 $D$ 张量计算 NMR 屏蔽张量的顺磁贡献（理论背景见 "
+"{ref}`sec:spectroscopyproperties.pnmr` 一节）。它是一个独立程序，可在主 ORCA "
+"计算结束后从命令行执行。也可以通过选项 `-i` 从输入文件读取用户提供的 $g$/$A$/$D$ 张量。请注意，`orca_pnmr` 按 "
+"{ref}`sec:spectroscopyproperties.properties.eprnmrconv` 一节所述的约定来解读 $g$ 和 $A$"
+" 张量。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:2097
 msgid "The usage and options of `orca_pnmr` are as follows:"
@@ -3099,7 +3173,7 @@ msgid ""
 "Provide access to various relativistically corrected properties (ABS, XAS, "
 "XES, RIXS, MCD, XMCD, GTensors, Dtensors, Hyperfine Couplings, Electric "
 "Field Gradients)"
-msgstr ""
+msgstr "提供各种相对论校正性质（ABS、XAS、XES、RIXS、MCD、XMCD、G 张量、D 张量、超精细耦合、电场梯度）"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:2213
 msgid ""
@@ -3147,7 +3221,7 @@ msgid ""
 "The generated example input must be filled in with the required LFT "
 "parameters and the desired spectroscopic properties, after which the "
 "simulation can be started-just like in any standard multiplet program."
-msgstr ""
+msgstr "生成的示例输入必须填入所需的 LFT 参数和想要计算的光谱性质，随后即可启动模拟——与任何标准多重态程序一样。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:2489
 msgid ""
@@ -3162,6 +3236,8 @@ msgid ""
 "from an internal NEVPT2 database, based on precomputed CASCI/NEVPT2 AILFT "
 "values. The resulting input-ready to run for $Ni^{II}$-is as follows:"
 msgstr ""
+"生成的 `BaseName.lft_pd.inp` 文件包含由内部 NEVPT2 数据库预填的 LFT 参数，这些参数基于预先计算的 "
+"CASCI/NEVPT2 AILFT 数值。所得的 $Ni^{II}$ 可直接运行的输入如下："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:2563
 #, python-brace-format
@@ -3215,7 +3291,7 @@ msgstr "应当强调，`orca_lft` 通过 FUNCTIONS 和 PARAMETERS 子块提供�
 msgid ""
 "Arbitrary parameterization of both the one-electron LFT matrix and the "
 "Slater-Condon parameters"
-msgstr ""
+msgstr "对单电子 LFT 矩阵和 Slater-Condon 参数的任意参数化"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:2693
 msgid "Powerful parameter scan capabilities"
@@ -3303,13 +3379,13 @@ msgid ""
 "The power of orca_lft stems from the fact that is entirely parametrizable. "
 "This flexibility is enabled through the intrinsic capabilities of the "
 "PARAMETERS and FUNCTIONS subblocks"
-msgstr ""
+msgstr "orca_lft 的强大之处在于它完全可参数化。这种灵活性通过 PARAMETERS 和 FUNCTIONS 子块的固有功能得以实现"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3137
 msgid ""
 "**Parameters Scanability** Any given parameter-for example, the `ZETA_D` "
 "spin-orbit coupling (SOC) constant in the D-shell can be:"
-msgstr ""
+msgstr "**参数可扫描性** 任何给定参数——例如 D 壳层中的 `ZETA_D` 自旋轨道耦合（SOC）常数——都可以："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3139
 msgid "*Switched on/off*: `ZETA_D= 0.0`"
@@ -3365,7 +3441,7 @@ msgstr "此时输入变为："
 msgid ""
 "By running the above input, one sees that the new parameters `DOH`, `D1` and"
 " `D2` are successfully defined:"
-msgstr ""
+msgstr "运行上述输入即可看到新参数 `DOH`、`D1` 和 `D2` 已成功定义："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3266
 msgid ""
@@ -3388,7 +3464,7 @@ msgstr ""
 msgid ""
 "A detailed tutorial will soon become available that further explores the "
 "capabilities of orca_lft"
-msgstr ""
+msgstr "一份进一步探索 orca_lft 功能的详细教程将很快推出"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3309
 msgid "orca_crystalprep"
@@ -3403,6 +3479,9 @@ msgid ""
 "readjusting the charge distribution, and creating the input files required "
 "for ORCA embedded cluster calculations."
 msgstr ""
+"ORCA 提供 `orca_crystalprep` 工具程序，用于从晶体学 `.cif` 文件或 `.xyz` "
+"超胞结构准备嵌入式团簇计算。该程序能够自动生成超胞几何结构、将原子分配给不同理论水平的区域、重新调整电荷分布，并创建 ORCA "
+"嵌入式团簇计算所需的输入文件。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3313
 msgid ""
@@ -3414,6 +3493,10 @@ msgid ""
 "This model must include all atoms required to describe the property of "
 "interest while providing an adequate embedding environment."
 msgstr ""
+"无论计算是使用 `Simple` 嵌入式团簇方法，还是在 [MOL-CRYSTAL-"
+"QMMM](sec:multiscalesimulations.mol-cryst-qmmm) 或 [IONIC-CRYSTAL-"
+"QMMM](sec:multiscalesimulations.ionic-cryst-qmmm) "
+"方案内执行，第一步都是构建一个足够大的晶格表示。该模型必须包含描述目标性质所需的所有原子，同时提供足够的嵌入环境。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3315
 msgid ""
@@ -3421,24 +3504,26 @@ msgid ""
 "QMMM](sec:multiscalesimulations.cryst-qmmm) section), among which the "
 "following may be defined:"
 msgstr ""
+"然后将晶格划分为几个区域（参见 [CRYSTAL-QMMM](sec:multiscalesimulations.cryst-qmmm) "
+"一节），其中可以定义以下区域："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3317
 msgid ""
 "**Quantum Cluster (QC) region:** the atoms treated quantum mechanically "
 "using the target electronic structure method."
-msgstr ""
+msgstr "**量子团簇 (QC) 区域：** 使用目标电子结构方法进行量子力学处理的原子。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3318
 msgid ""
 "**Hartree-Fock (HF) region:** an optional intermediate region surrounding "
 "the QC, treated using a Hartree-Fock method."
-msgstr ""
+msgstr "**哈特里-福克 (HF) 区域：** QC 周围的一个可选中间区域，使用哈特里-福克方法处理。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3319
 msgid ""
 "**Point Charge (PC) region:** a collection of point charges representing the"
 " electrostatic potential of the surrounding crystal."
-msgstr ""
+msgstr "**点电荷 (PC) 区域：** 代表周围晶体静电势的点电荷集合。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3320
 msgid ""
@@ -3446,6 +3531,7 @@ msgid ""
 "between the quantum region (QC or HF region if defined) and the PC region to"
 " prevent unphysical electron leakage into the point-charge environment."
 msgstr ""
+"**边界 (ECP) 区域：** 置于量子区域（QC 或定义的 HF 区域）与 PC 区域之间的有效芯势壳层，以防止电子非物理地泄漏到点电荷环境中。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3322
 msgid ""
@@ -3455,35 +3541,37 @@ msgid ""
 "are assembled into the input files required to run the embedded cluster "
 "calculation in ORCA."
 msgstr ""
+"一旦定义了这些区域，就可以根据需要调整电荷分布，以确保嵌入系统的整体电荷中性。最后，将几何结构、区域定义和电荷信息组装成在 ORCA "
+"中运行嵌入式团簇计算所需的输入文件。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3324
 msgid ""
 "The purpose of `orca_crystalprep` is to automate this entire workflow, "
 "allowing embedded cluster calculations to be prepared efficiently and "
 "consistently while reducing the need for manual setup."
-msgstr ""
+msgstr "`orca_crystalprep` 的目的是自动化整个工作流程，从而高效且一致地准备嵌入式团簇计算，同时减少对手动设置的需求。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3327
 msgid ""
 "`orca_crystalprep` in ORCA 7.0 introduces several breaking changes compared "
 "to previous versions:"
-msgstr ""
+msgstr "ORCA 7.0 中的 `orca_crystalprep` 引入了与之前版本相比的几项重大变更："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3328
 msgid ""
 "The charge `Neutralization` scheme now uses an analytical formula instead of"
 " an iterative procedure."
-msgstr ""
+msgstr "电荷 `Neutralization` 方案现在使用解析公式，而不是迭代过程。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3329
 msgid ""
 "The unit-cell and supercell generation algorithms have been redesigned, so "
 "atom indices may differ from those produced by earlier versions."
-msgstr ""
+msgstr "晶胞和超胞生成算法已重新设计，因此原子索引可能与早期版本产生的不同。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3330
 msgid "The symmetry operations for several space groups have been corrected."
-msgstr ""
+msgstr "几个空间群的对称性操作已得到修正。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3333
 msgid "Basic usage"
@@ -3493,13 +3581,13 @@ msgstr "基本用法"
 msgid ""
 "Running `~/orca_crystalprep` without arguments displays the usage "
 "information and available command-line options:"
-msgstr ""
+msgstr "不带参数运行 `~/orca_crystalprep` 将显示用法信息和可用的命令行选项："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3379
 msgid ""
 "The `-geninput` option generates a template input file containing all "
 "available `orca_crystalprep` keywords:"
-msgstr ""
+msgstr "`-geninput` 选项生成一个包含所有可用 `orca_crystalprep` 关键字的模板输入文件："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3385
 msgid ""
@@ -3508,10 +3596,11 @@ msgid ""
 "modified. Default settings are provided for a basic embedding calculation, "
 "but all values should be adapted to the target crystal system."
 msgstr ""
+"生成的文件包含每个选项的描述和示例。仅应取消注释并修改特定计算所需的关键字。基本嵌入计算提供了默认设置，但所有值都应根据目标晶体系统进行调整。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3596
 msgid "CIF processing"
-msgstr ""
+msgstr "CIF 处理"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3598
 msgid ""
@@ -3519,16 +3608,18 @@ msgid ""
 " consists of `DoCIF true` and the CIF file name specified through "
 "`InputCIF`."
 msgstr ""
+"读取和处理 CIF 文件所需的最小 `orca_crystalprep` 输入由 `DoCIF true` 和通过 `InputCIF` 指定的 CIF"
+" 文件名组成。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3607
 msgid ""
 "`orca_crystalprep` can extract the crystallographic information required to "
 "generate the files for an embedded cluster calculation, including:"
-msgstr ""
+msgstr "`orca_crystalprep` 可以提取生成嵌入式团簇计算文件所需的晶体学信息，包括："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3609
 msgid "**Space group information**"
-msgstr ""
+msgstr "**空间群信息**"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3611
 #: ../../source/contents/utilitiesvisualization/utilities.md:3621
@@ -3543,44 +3634,44 @@ msgstr "说明"
 #: ../../source/contents/utilitiesvisualization/utilities.md:3629
 #: ../../source/contents/utilitiesvisualization/utilities.md:3642
 msgid "CIF tags"
-msgstr ""
+msgstr "CIF 标签"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3611
 msgid "Setting"
-msgstr ""
+msgstr "设置"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3611
 msgid "`_symmetry_cell_setting` or `_space_group_crystal_system`"
-msgstr ""
+msgstr "`_symmetry_cell_setting` 或 `_space_group_crystal_system`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3613
 #: ../../source/contents/utilitiesvisualization/utilities.md:4624
 msgid "Hall symbol"
-msgstr ""
+msgstr "Hall 符号"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3613
 msgid "`_symmetry_space_group_name_Hall` or `_space_group_name_Hall`"
-msgstr ""
+msgstr "`_symmetry_space_group_name_Hall` 或 `_space_group_name_Hall`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3614
 msgid "Hermann-Mauguin symbol"
-msgstr ""
+msgstr "Hermann-Mauguin 符号"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3614
 msgid "`_symmetry_space_group_name_H-M` or `_space_group_name_H-M_alt`"
-msgstr ""
+msgstr "`_symmetry_space_group_name_H-M` 或 `_space_group_name_H-M_alt`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3615
 msgid "International Tables number"
-msgstr ""
+msgstr "国际表编号"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3615
 msgid "`_symmetry_Int_Tables_number` or `_space_group_IT_number`"
-msgstr ""
+msgstr "`_symmetry_Int_Tables_number` 或 `_space_group_IT_number`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3616
 msgid "Unit cell parameters"
-msgstr ""
+msgstr "晶胞参数"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3616
 msgid ""
@@ -3592,12 +3683,12 @@ msgstr ""
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3619
 msgid "**Atom sites**"
-msgstr ""
+msgstr "**原子位点**"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3621
 #: ../../source/contents/utilitiesvisualization/utilities.md:3629
 msgid "Element"
-msgstr ""
+msgstr "元素"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3621
 msgid "`_atom_site_type_symbol`"
@@ -3606,7 +3697,7 @@ msgstr "`_atom_site_type_symbol`"
 #: ../../source/contents/utilitiesvisualization/utilities.md:3623
 #: ../../source/contents/utilitiesvisualization/utilities.md:3631
 msgid "Type label"
-msgstr ""
+msgstr "类型标签"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3623
 msgid "`_atom_site_label`"
@@ -3614,7 +3705,7 @@ msgstr "`_atom_site_label`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3624
 msgid "Coordinates"
-msgstr ""
+msgstr "坐标"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3624
 msgid ""
@@ -3626,7 +3717,7 @@ msgstr ""
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3627
 msgid "**Atom types**"
-msgstr ""
+msgstr "**原子类型**"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3629
 msgid "`_atom_type_symbol`"
@@ -3638,7 +3729,7 @@ msgstr "`_atom_type_description`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3632
 msgid "Charge"
-msgstr "Charge"
+msgstr "电荷"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3632
 msgid "`_atom_type_oxidation_number`"
@@ -3646,7 +3737,7 @@ msgstr "`_atom_type_oxidation_number`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3633
 msgid "Spin"
-msgstr ""
+msgstr "自旋"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3633
 msgid "`_atom_type_spin`"
@@ -3656,15 +3747,15 @@ msgstr "`_atom_type_spin`"
 msgid ""
 "`_atom_type_spin` is not part of the standard CIF specification, but is "
 "specific to ORCA."
-msgstr ""
+msgstr "`_atom_type_spin` 不属于标准 CIF 规范，而是 ORCA 特有的。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3640
 msgid "**Symmetry operations**"
-msgstr ""
+msgstr "**对称性操作**"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3642
 msgid "Unit cell equivalent positions"
-msgstr ""
+msgstr "晶胞等效位置"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3642
 msgid "`_symmetry_equiv_pos_as_xyz`, `_space_group_symop_operation_xyz`"
@@ -3675,11 +3766,11 @@ msgstr "`_symmetry_equiv_pos_as_xyz`, `_space_group_symop_operation_xyz`"
 msgid ""
 "For example, using the following CIF file (a simplified version of "
 "{cite}`Zhang2006NaClO4` for didactic purposes):"
-msgstr ""
+msgstr "例如，使用以下 CIF 文件（为教学目的简化了 {cite}`Zhang2006NaClO4`）："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3691
 msgid "Running `orca_crystalprep CP.inp` produces:"
-msgstr ""
+msgstr "运行 `orca_crystalprep CP.inp` 将产生："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3735
 msgid ""
@@ -3687,6 +3778,8 @@ msgid ""
 "operations provided by the CIF file can be overridden in `orca_crystalprep` "
 "using the following keywords:"
 msgstr ""
+"CIF 文件提供的 Hall 符号、Hermann-Mauguin 符号、空间群编号和对称性操作可以在 `orca_crystalprep` "
+"中使用以下关键字覆盖："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3748
 #, python-brace-format
@@ -3695,10 +3788,13 @@ msgid ""
 "`orca_crystalprep` is provided in "
 "{numref}`tab:utilitiesvisualization.utilities.crystalprep.spacegroupsymbols`."
 msgstr ""
+"`orca_crystalprep` 可识别的 `HallSymbol` 和 `HMSymbol` 值的完整列表在 "
+"{numref}`tab:utilitiesvisualization.utilities.crystalprep.spacegroupsymbols`"
+" 中提供。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3751
 msgid "Supercell generation"
-msgstr ""
+msgstr "超胞生成"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3753
 msgid ""
@@ -3706,15 +3802,17 @@ msgid ""
 "vectors. `orca_crystalprep` provides two methods for supercell generation: "
 "`SCDimension` and `SuperCellAtoms`."
 msgstr ""
+"超胞是通过沿晶格矢量复制晶胞来生成的。`orca_crystalprep` 提供了两种超胞生成方法：`SCDimension` 和 "
+"`SuperCellAtoms`。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3755
 msgid "SCDimension"
-msgstr ""
+msgstr "SCDimension"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3757
 msgid ""
 "By adding `DoSuperCell true` and `SCDimension \"4x5x6\"` to the input file:"
-msgstr ""
+msgstr "通过在输入文件中添加 `DoSuperCell true` 和 `SCDimension \"4x5x6\"`："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3768
 msgid ""
@@ -3723,6 +3821,8 @@ msgid ""
 " using the Hall symbol, Hermann-Mauguin label, or space group number). The "
 "resulting structure is stored in the `.cif_unitcell.xyz` file."
 msgstr ""
+"程序首先通过应用 CIF 文件中提供的对称性操作（或使用 Hall 符号、Hermann-Mauguin "
+"标签或空间群编号从内部数据库检索）来生成完整的晶胞。生成的结构存储在 `.cif_unitcell.xyz` 文件中。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3819
 msgid ""
@@ -3733,12 +3833,15 @@ msgid ""
 " `a`, `b`, and `c` directions, respectively, for a total of 210 unit cells. "
 "The resulting geometry is stored in the `.cif_4x5x6.xyz` file."
 msgstr ""
+"然后根据 `SCDimension` 中指定的值复制晶胞来生成超胞。对于 `SCDimension \"4x5x6\"`，晶胞沿晶格矢量使用范围 "
+"`a[0,4]`、`b[0,5]` 和 `c[0,6]` 进行复制。这分别对应于沿 `a`、`b` 和 `c` 方向的 5、6 和 7 个晶胞，总共 "
+"210 个晶胞。生成的几何结构存储在 `.cif_4x5x6.xyz` 文件中。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3840
 msgid ""
 "The supercell generation can be modified using `DoSymmetricSC true`, which "
 "shifts the lattice ranges to center the supercell around the origin."
-msgstr ""
+msgstr "可以使用 `DoSymmetricSC true` 修改超胞生成，该选项会移动晶格范围以使超胞以原点为中心。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3843
 msgid ""
@@ -3746,23 +3849,25 @@ msgid ""
 "symmetric with respect to the origin. In this case, the ranges are modified "
 "to `a[-2,2]`, `b[-2,2]`, and `c[-3,3]`."
 msgstr ""
+"`DoSymmetricSC true` 调整晶格范围以生成相对于原点对称的超胞。在这种情况下，范围被修改为 `a[-2,2]`、`b[-2,2]` 和"
+" `c[-3,3]`。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3868
 msgid ""
 "Finally, `DoHemisphereSC true` can be used to trim the generated supercell "
 "to a hemisphere."
-msgstr ""
+msgstr "最后，可以使用 `DoHemisphereSC true` 将生成的超胞修剪为半球体。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3897
 msgid "SuperCellAtoms"
-msgstr ""
+msgstr "SuperCellAtoms"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3899
 msgid ""
 "Alternatively, `SuperCellAtoms` can be used to generate a supercell by "
 "expanding the unit cell around the central cell until the requested number "
 "of atoms is reached or exceeded."
-msgstr ""
+msgstr "或者，可以使用 `SuperCellAtoms` 通过围绕中心晶胞扩展晶胞来生成超胞，直到达到或超过请求的原子数。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3910
 msgid ""
@@ -3770,11 +3875,11 @@ msgid ""
 "unit cells by generating a spherical lattice around the central unit cell. "
 "Unit cells are added symmetrically around the origin until the requested "
 "number of atoms is reached or exceeded."
-msgstr ""
+msgstr "在这种情况下，程序通过在中心晶胞周围生成球形晶格来自动确定所需的晶胞数量。晶胞在原点周围对称添加，直到达到或超过请求的原子数。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3933
 msgid "Molecular crystals"
-msgstr ""
+msgstr "分子晶体"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3935
 msgid ""
@@ -3785,17 +3890,19 @@ msgid ""
 "generation of supercells by keeping complete molecules within the generated "
 "cells and avoiding molecular fragments split across supercell boundaries."
 msgstr ""
+"对于分子晶体，可能需要避免在生成的超胞边界处破坏分子键。关键字 `DoMolecularFragments true` "
+"启用了一个预处理步骤，该步骤重新分配原子位置以最大化分子连通性。这通过将完整分子保留在生成的晶胞内并避免分子片段跨越超胞边界，从而改善了超胞的生成。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3937
 #, python-brace-format
 msgid ""
 "As an example, consider the following minimal CIF file for benzene (a "
 "simplified version of {cite}`Katrusiak2010Benzene` for didactic purposes):"
-msgstr ""
+msgstr "作为一个例子，考虑以下苯的最小 CIF 文件（为教学目的简化了 {cite}`Katrusiak2010Benzene`）："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3961
 msgid "A minimal `2x2x2` supercell can then be generated using:"
-msgstr ""
+msgstr "然后可以使用以下命令生成最小的 `2x2x2` 超胞："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3973
 #, python-brace-format
@@ -3805,12 +3912,14 @@ msgid ""
 "When enabled, the program relocates atoms across unit cell boundaries to "
 "maximize molecular connectivity."
 msgstr ""
+"{numref}`fig:ncrystalprep-ucmolfrag` 比较了在没有 `DoMolecularFragments`（左）和有 "
+"`DoMolecularFragments true`（右）的情况下生成的晶胞。启用后，程序会跨晶胞边界重新定位原子以最大化分子连通性。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3977
 msgid ""
 "UnitCell created for benzene, left by direct processing of CIF, right using "
 "`DoMolecularFragments true`."
-msgstr ""
+msgstr "为苯创建的晶胞，左侧为直接处理 CIF 的结果，右侧为使用 `DoMolecularFragments true` 的结果。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3980
 #, python-brace-format
@@ -3820,16 +3929,18 @@ msgid ""
 "`DoMolecularFragments true` (right). Broken benzene molecules at the "
 "supercell boundaries are highlighted in blue in the left panel."
 msgstr ""
+"{numref}`fig:ncrystalprep-scmolfrag` 显示了在没有 `DoMolecularFragments`（左）和有 "
+"`DoMolecularFragments true`（右）的情况下生成的 2x2x2 超胞。左侧面板中突出显示了超胞边界处断裂的苯分子（蓝色）。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3984
 msgid ""
 "Super Cell 2x2x2 created for benzene, left by direct processing of CIF, "
 "right using `DoMolecularFragments true`."
-msgstr ""
+msgstr "为苯创建的 2x2x2 超胞，左侧为直接处理 CIF 的结果，右侧为使用 `DoMolecularFragments true` 的结果。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3988
 msgid "Embedding Cluster"
-msgstr ""
+msgstr "嵌入簇"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3990
 msgid ""
@@ -3838,54 +3949,56 @@ msgid ""
 "`orca_crystalprep` distinguishes five possible regions: `QCAtoms`, "
 "`HFAtoms`, `ECPAtoms`, `PCAtoms`, and `PC2Atoms`."
 msgstr ""
+"一旦生成了超胞，`orca_crystalprep` 就可以将原子分配给多尺度计算所需的各个区域。`orca_crystalprep` "
+"区分五个可能的区域：`QCAtoms`、`HFAtoms`、`ECPAtoms`、`PCAtoms` 和 `PC2Atoms`。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3992
 msgid ""
 "`QCAtoms` region: atoms treated with the selected electronic structure "
 "method."
-msgstr ""
+msgstr "`QCAtoms` 区域：使用所选电子结构方法处理的原子。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3993
 msgid ""
 "`HFAtoms` region: atoms described at the Hartree-Fock level, providing an "
 "intermediate region between the quantum cluster and the embedding "
 "environment."
-msgstr ""
+msgstr "`HFAtoms` 区域：在哈特里-福克水平上描述的原子，在量子簇和嵌入环境之间提供了一个中间区域。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3994
 msgid ""
 "`ECPAtoms` region: atoms represented using effective core potentials (ECPs) "
 "to prevent electron density leakage into the surrounding point-charge "
 "region."
-msgstr ""
+msgstr "`ECPAtoms` 区域：使用有效芯势 (ECP) 表示的原子，以防止电子密度泄漏到周围的点电荷区域。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3995
 msgid ""
 "`PCAtoms` region: atoms represented as point charges to reproduce the long-"
 "range electrostatic contribution of the crystal environment."
-msgstr ""
+msgstr "`PCAtoms` 区域：表示为点电荷的原子，用于重现晶体环境的长程静电贡献。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3996
 msgid ""
 "`PC2Atoms` region: residual atoms not assigned to the previous regions, also"
 " represented as point charges."
-msgstr ""
+msgstr "`PC2Atoms` 区域：未分配给先前区域的剩余原子，也表示为点电荷。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:3999
 msgid ""
 "If no `PCAtoms` region is requested, all remaining atoms are automatically "
 "assigned to `PCAtoms`, and the `PC2Atoms` region is omitted."
-msgstr ""
+msgstr "如果未请求 `PCAtoms` 区域，则所有剩余原子会自动分配给 `PCAtoms`，并且省略 `PC2Atoms` 区域。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4002
 msgid "Manual assignment"
-msgstr ""
+msgstr "手动分配"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4004
 msgid ""
 "The first method to assign atoms to the different embedding regions is by "
 "explicitly defining their indices in the supercell. For example:"
-msgstr ""
+msgstr "将原子分配给不同嵌入区域的第一种方法是显式定义它们在超胞中的索引。例如："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4024
 msgid ""
@@ -3895,16 +4008,19 @@ msgid ""
 " to the corresponding files `.cif_5000_HF.xyz`, `.cif_5000_ECP.xyz`, and "
 "`.cif_5000_PC.xyz`."
 msgstr ""
+"这将索引为 0 到 3 的原子分配给 `QC` 区域，并将它们的坐标写入 `.cif_5000_QC.xyz`。类似地，原子 4 到 8、9 到 15 "
+"和 16 到 28 分别被分配给 HF、ECP 和 PC 区域，并写入相应的文件 "
+"`.cif_5000_HF.xyz`、`.cif_5000_ECP.xyz` 和 `.cif_5000_PC.xyz`。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4026
 msgid ""
 "All remaining atoms (indices 29 to 5543 in this example) are automatically "
 "assigned to the `PC2` region and written to `.cif_5000_PC2.xyz`."
-msgstr ""
+msgstr "所有剩余原子（本例中为索引 29 到 5543）会自动分配给 `PC2` 区域并写入 `.cif_5000_PC2.xyz`。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4054
 msgid "Cutting by layers"
-msgstr ""
+msgstr "按层切割"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4056
 msgid ""
@@ -3913,6 +4029,8 @@ msgid ""
 "requests the automatic division of the supercell into radial layers until "
 "all atoms are assigned to a layer."
 msgstr ""
+"定义嵌入区域的第二种方法是将超胞划分为层。当启用 `DoEmbedding true` 时，`DoLayers true` "
+"请求将超胞自动划分为径向层，直到所有原子都被分配到一层。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4058
 msgid ""
@@ -3921,6 +4039,8 @@ msgid ""
 "`HFLayers`, `ECPLayers`, and `PCLayers`, respectively. Any remaining atoms "
 "not included in these regions are assigned to the `PC2` region."
 msgstr ""
+"然后，根据分别由关键字 `QCLayers`、`HFLayers`、`ECPLayers` 和 `PCLayers` "
+"指定的层数，将每一层中的原子分配给不同的嵌入区域。未包含在这些区域中的任何剩余原子都被分配给 `PC2` 区域。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4060
 msgid ""
@@ -3929,42 +4049,44 @@ msgid ""
 "supercell is selected. Alternatively, a specific atom can be chosen by "
 "including `ShiftOrigin true` and `ChosenAtom atom_index` in the input file."
 msgstr ""
+"为了生成层，必须首先选择一个原子作为簇的中心。默认情况下，选择最接近超胞几何中心的原子。或者，可以通过在输入文件中包含 `ShiftOrigin "
+"true` 和 `ChosenAtom atom_index` 来选择特定原子。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4062
 msgid ""
 "Each layer contains all atoms not previously assigned to an inner layer that"
 " are within a given radius of the selected center."
-msgstr ""
+msgstr "每一层都包含所有未被分配给内层且在所选中心给定半径范围内的原子。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4064
 msgid ""
 "The first layer is generated with a radius of 0.1 Å, ensuring that only the "
 "selected center atom is included. Subsequent layers increase their radius "
 "according to one of the following criteria:"
-msgstr ""
+msgstr "第一层以 0.1 Å 的半径生成，确保仅包含选定的中心原子。后续层根据以下标准之一增加其半径："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4066
 msgid ""
 "A constant radial increment, defined by `RadIncCutLayers` in the input file."
-msgstr ""
+msgstr "恒定的径向增量，由输入文件中的 `RadIncCutLayers` 定义。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4067
 msgid ""
 "An incremental volume criterion, where the radius is determined from a "
 "target volume defined from the supercell geometry. The volume fraction is "
 "specified by `CellVolumeFraction` and multiplied by the layer number."
-msgstr ""
+msgstr "增量体积准则，其中半径由根据超胞几何结构定义的目标体积确定。体积比例由 `CellVolumeFraction` 指定并乘以层数。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4070
 msgid ""
 "Empty layers generated during the layer construction process are discarded."
-msgstr ""
+msgstr "在层构建过程中生成的空层将被丢弃。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4073
 msgid ""
 "For example, this input file produces 8 layers which are stored in "
 "`.cif_5000_*.xyz` files:"
-msgstr ""
+msgstr "例如，此输入文件生成 8 层，并存储在 `.cif_5000_*.xyz` 文件中："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4090
 msgid ""
@@ -3973,10 +4095,12 @@ msgid ""
 "to the `PC` region. All remaining atoms in the last layer are assigned to "
 "the `PC2` region."
 msgstr ""
+"前 2 层被分配给 `QC` 区域，下一层分配给 `HF` 区域，接下来的 3 层分配给 `ECP` 区域，再下一层分配给 `PC` "
+"区域。最后一层中所有剩余的原子被分配给 `PC2` 区域。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4143
 msgid "Cutting by layers with predefined QC atoms"
-msgstr ""
+msgstr "按预定义 QC 原子分层切割"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4145
 msgid ""
@@ -3986,6 +4110,8 @@ msgid ""
 "the closest `QC` atom. Consequently, all predefined `QC` atoms are assigned "
 "to the first layer, since their distance to the nearest `QC` atom is zero."
 msgstr ""
+"或者，可以将基于层的划分与预定义的 `QC` 原子集相结合。不是测量距单个中心原子的距离，而是计算每个原子距最近 `QC` "
+"原子的距离。因此，所有预定义的 `QC` 原子都被分配到第一层，因为它们到最近 `QC` 原子的距离为零。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4147
 msgid ""
@@ -3994,12 +4120,14 @@ msgid ""
 " incremental volume criterion. In the latter case, the reference volume is "
 "determined from the spatial distribution of the predefined `QC` atoms."
 msgstr ""
+"与标准的基于层的过程一样，层边界可以使用恒定的径向增量 (`RadIncCutLayers`) 或增量体积准则来生成。在后一种情况下，参考体积由预定义 "
+"`QC` 原子的空间分布确定。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4149
 msgid ""
 "For example, the following input uses a predefined `QC` cluster and "
 "generates the remaining embedding regions by layer expansion:"
-msgstr ""
+msgstr "例如，以下输入使用预定义的 `QC` 簇，并通过层扩展生成剩余的嵌入区域："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4169
 msgid ""
@@ -4010,6 +4138,9 @@ msgid ""
 "remaining embedding regions are then assigned by successively adding layers "
 "using a radial increment of 3.0 Å (`RadIncCutLayers 3.0`)."
 msgstr ""
+"在这种情况下，第一层包含五个预定义的 `QC` 原子（924、1848、3696、3234 和 4620）。第二层包含所有距预定义 `QC` "
+"簇的最小距离小于 3.1 Å 的原子。这两层共同构成了 `QC` 区域 (`QCLayers 2`)。然后，通过使用 3.0 Å 的径向增量 "
+"(`RadIncCutLayers 3.0`) 连续添加层来分配剩余的嵌入区域。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4171
 msgid ""
@@ -4018,16 +4149,18 @@ msgid ""
 "and specifying the file name with `InputQCXYZ`. The following `Ref.xyz` file"
 " can be used to obtain the same `QC` region as in the previous example:"
 msgstr ""
+"定义 `QC` 原子而不显式列出其索引的另一种方法是使用 `LoadQCCluster true` 加载对齐的 XYZ 几何文件，并使用 "
+"`InputQCXYZ` 指定文件名。可以使用以下 `Ref.xyz` 文件来获得与前一个示例相同的 `QC` 区域："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4184
 msgid ""
 "The following input file produces an equivalent `QC` region to the manual "
 "definition `QCAtoms 924, 1848, 3696, 3234, 4620`."
-msgstr ""
+msgstr "以下输入文件产生与手动定义 `QCAtoms 924, 1848, 3696, 3234, 4620` 等效的 `QC` 区域。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4204
 msgid "AutoQC"
-msgstr ""
+msgstr "AutoQC"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4206
 msgid ""
@@ -4036,6 +4169,8 @@ msgid ""
 "7.0) to generate the `QC` and `ECP` regions during CIF processing and "
 "supercell generation."
 msgstr ""
+"对于包含由简单配体配位的中心的晶体，`orca_crystalprep` 提供了一种自动程序（自 ORCA 7.0 起可用），用于在 CIF "
+"处理和超胞生成过程中生成 `QC` 和 `ECP` 区域。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4208
 msgid ""
@@ -4044,16 +4179,18 @@ msgid ""
 " atoms to be selected, together with the ligand atoms and coordination "
 "requirements that define the desired local environment."
 msgstr ""
+"要激活此过程，必须使用一个或多个 `NewQCCenter` 块定义 `QC` "
+"中心。每个块指定要选择的中心原子的元素和数量，以及定义所需局部环境的配体原子和配位要求。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4210
 msgid "The general format is:"
-msgstr ""
+msgstr "通用格式为："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4218
 msgid ""
 "Multiple `NewQCCenter` blocks can be included, and each block may contain "
 "any number of `Coordination` entries."
-msgstr ""
+msgstr "可以包含多个 `NewQCCenter` 块，并且每个块可以包含任意数量的 `Coordination` 条目。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4220
 #: ../../source/contents/utilitiesvisualization/utilities.md:4364
@@ -4066,21 +4203,21 @@ msgstr "例如："
 msgid ""
 "Search for 170 $\\mathrm{ClO_4}$ units, requiring four oxygen ligands around"
 " each chlorine atom with a Cl-O distance ≤ 1.5 Å:"
-msgstr ""
+msgstr "搜索 170 个 $\\mathrm{ClO_4}$ 单元，要求每个氯原子周围有四个氧配体，且 Cl-O 距离 ≤ 1.5 Å："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4230
 #, python-brace-format
 msgid ""
 "The same $\\mathrm{ClO_4}$ environment can alternatively be defined by "
 "explicitly listing four individual coordination atoms:"
-msgstr ""
+msgstr "相同的 $\\mathrm{ClO_4}$ 环境也可以通过显式列出四个单独的配位原子来定义："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4241
 #, python-brace-format
 msgid ""
 "Search for 20 $\\mathrm{ClO_4}$ units, using covalent radii to determine the"
 " Cl-O bonding distance:"
-msgstr ""
+msgstr "搜索 20 个 $\\mathrm{ClO_4}$ 单元，使用共价半径来确定 Cl-O 成键距离："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4249
 #, python-brace-format
@@ -4088,29 +4225,31 @@ msgid ""
 "Search simultaneously for 73 $\\mathrm{ClO_4}$ units using covalent radii "
 "and 10 $\\mathrm{NaO_2}$ units with a Na-O distance ≤ 5.5 Å:"
 msgstr ""
+"同时搜索 73 个使用共价半径的 $\\mathrm{ClO_4}$ 单元和 10 个 Na-O 距离 ≤ 5.5 Å 的 "
+"$\\mathrm{NaO_2}$ 单元："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4262
 msgid ""
 "When multiple `QC` center definitions are requested, the selected centers "
 "may share atoms. Therefore, the resulting atom lists are not mutually "
 "exclusive."
-msgstr ""
+msgstr "当请求多个 `QC` 中心定义时，所选中心可能会共享原子。因此，生成的原子列表不是互斥的。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4263
 msgid ""
 "Ligands are assigned in the order specified by the `Coordination` entries. "
 "Therefore, if the same ligand element is requested with different distance "
 "thresholds, the shortest distances should be listed first."
-msgstr ""
+msgstr "配体按 `Coordination` 条目指定的顺序分配。因此，如果请求具有不同距离阈值的相同配体元素，则应首先列出最短距离。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4266
 msgid ""
 "To assign only 10 sodium atoms without requiring any ligand coordination:"
-msgstr ""
+msgstr "要仅分配 10 个钠原子而不要求任何配体配位："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4272
 msgid "AutoECP"
-msgstr ""
+msgstr "AutoECP"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4274
 msgid ""
@@ -4119,6 +4258,8 @@ msgid ""
 "volume obtained by translating the `QC` atoms by up to `N` unit cells along "
 "each lattice direction."
 msgstr ""
+"一旦定义了至少一个 `NewQCCenter` 块，关键字 `AutoECPLayer N` 就会生成一个 ECP 区域，其中包含通过沿每个晶格方向平移"
+" `QC` 原子最多 `N` 个晶胞所获得的体积内的所有原子。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4276
 #, python-brace-format
@@ -4127,20 +4268,22 @@ msgid ""
 "covalently bonded to atoms already assigned to the ECP region (e.g., a "
 "missing O atom bonded to a Cl center in the $\\mathrm{NaClO_4}$ example)."
 msgstr ""
+"此外，`ExtendAutoECPLayer` 关键字可用于包含与已分配给 ECP 区域的原子共价键合的原子（例如，在 "
+"$\\mathrm{NaClO_4}$ 示例中与 Cl 中心键合的缺失 O 原子）。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4279
 msgid ""
 "`ExtendAutoECPLayer` is intended to recover missing atoms from small ligands"
 " and should not be used for large covalent systems, as it may include a "
 "significant fraction of the supercell."
-msgstr ""
+msgstr "`ExtendAutoECPLayer` 旨在从小型配体中恢复缺失的原子，不应用于大型共价系统，因为它可能包含超胞的很大一部分。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4282
 #, python-brace-format
 msgid ""
 "{numref}`fig:ncrystalprep-autoecp` illustrates the generation of the regions"
 " for the following input:"
-msgstr ""
+msgstr "{numref}`fig:ncrystalprep-autoecp` 说明了以下输入的区域生成过程："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4299
 #, python-brace-format
@@ -4154,6 +4297,10 @@ msgid ""
 "autoecp` b). Note that one oxygen atom bonded to Cl lies outside the unit "
 "cell."
 msgstr ""
+"首先，生成晶胞。{numref}`fig:ncrystalprep-autoecp` a) 中的黄色原子显示了生成的晶胞，其中一些 "
+"$\\mathrm{ClO_4}$ 单元被晶胞边界分割。然后，`NewQCCenter` 根据指定的配位标准搜索两个 $\\mathrm{ClO_4}$"
+" 单元。属于晶胞的所选 Cl 中心在 {numref}`fig:ncrystalprep-autoecp` b) 中以绿色突出显示。请注意，一个与 Cl"
+" 键合的氧原子位于晶胞之外。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4301
 #, python-brace-format
@@ -4168,6 +4315,11 @@ msgid ""
 "regions, is shown in {numref}`fig:ncrystalprep-autoecp` e) using a "
 "transparent representation."
 msgstr ""
+"接下来，`AutoECPLayer 1` 通过包含通过沿每个晶格方向平移两个 `QC` $\\mathrm{ClO_4}$ 单元 ±1 "
+"个晶胞所获得的体积内的所有原子来生成 `ECP` 区域，如 {numref}`fig:ncrystalprep-autoecp` c) "
+"所示。最后，`ExtendAutoECPLayer true` 包含与 ECP 区域键合的缺失原子，在 "
+"{numref}`fig:ncrystalprep-autoecp` d) 中以紫色突出显示。生成的 `PC` 区域包含所有未分配给 `QC` 或 "
+"`ECP` 区域的剩余原子，在 {numref}`fig:ncrystalprep-autoecp` e) 中使用透明表示法显示。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4305
 #, python-brace-format
@@ -4175,6 +4327,8 @@ msgid ""
 "2x2x2 supercell created for $\\mathrm{NaClO_4}$: left, generated directly "
 "from the CIF file; right, using `DoMolecularFragments true`."
 msgstr ""
+"为 $\\mathrm{NaClO_4}$ 创建的 2x2x2 超胞：左侧，直接从 CIF 文件生成；右侧，使用 "
+"`DoMolecularFragments true`。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4309
 msgid ""
@@ -4182,16 +4336,18 @@ msgid ""
 "`Reorder` (enabled by default) reassigns atom indices so that `QC` atoms "
 "appear first, followed by `HF`, `ECP`, `PC`, and finally `PC2` atoms."
 msgstr ""
+"在将原子分配给不同区域后，关键字 `Reorder`（默认启用）会重新分配原子索引，以便 `QC` 原子首先出现，随后是 "
+"`HF`、`ECP`、`PC`，最后是 `PC2` 原子。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4313
 msgid "Preparing input files"
-msgstr ""
+msgstr "准备输入文件"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4315
 msgid ""
 "`orca_crystalprep` can generate input files and auxiliary files for three "
 "types of calculations:"
-msgstr ""
+msgstr "`orca_crystalprep` 可以为三种类型的计算生成输入文件和辅助文件："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4317
 msgid ""
@@ -4199,6 +4355,8 @@ msgid ""
 "central group of atoms is treated at the quantum-mechanical level, while the"
 " remaining atoms are represented as replicas of the quantum region."
 msgstr ""
+"[`MOL-CRYSTAL-QMMM`](sec:multiscalesimulations.mol-cryst-"
+"qmmm)，其中一组中心原子在量子力学水平上处理，而其余原子表示为量子区域的副本。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4319
 msgid ""
@@ -4206,23 +4364,25 @@ msgid ""
 "the system is partitioned into the embedding regions described above, and "
 "the `PC` and `PC2` atoms are treated at the molecular-mechanics level."
 msgstr ""
+"[`IONIC-CRYSTAL-QMMM`](sec:multiscalesimulations.ionic-cryst-"
+"qmmm)，其中系统被划分为上述嵌入区域，并且 `PC` 和 `PC2` 原子在分子力学水平上处理。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4321
 msgid ""
 "A `simple input` preparation mode, which generates point-charge files and "
 "assigns `ECP` and `HF` regions."
-msgstr ""
+msgstr "一种 `simple input` 准备模式，它生成点电荷文件并分配 `ECP` 和 `HF` 区域。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4323
 msgid "QC charge and multiplicity"
-msgstr ""
+msgstr "QC 电荷和自旋多重度"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4325
 msgid ""
 "Once the system has been partitioned into regions, the total charge and "
 "multiplicity of the `QC` region must be determined before generating the "
 "input files."
-msgstr ""
+msgstr "一旦系统被划分为区域，在生成输入文件之前，必须确定 `QC` 区域的总电荷和自旋多重度。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4327
 msgid ""
@@ -4231,6 +4391,8 @@ msgid ""
 "purpose, the `_atom_site` loop must contain an `_atom_site_label` entry for "
 "each atom:"
 msgstr ""
+"`orca_crystalprep` 可以根据 CIF 文件中提供的氧化态和自旋信息自动分配原子电荷和自旋。为此，`_atom_site` "
+"循环必须包含每个原子的 `_atom_site_label` 条目："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4343
 msgid ""
@@ -4239,6 +4401,9 @@ msgid ""
 "charges and the ORCA-specific `_atom_type_spin` entry to assign atomic spin "
 "values."
 msgstr ""
+"然后可以在 `_atom_type_` 循环中定义原子类型。`orca_crystalprep` 使用 "
+"`_atom_type_oxidation_number` 来分配原子电荷，并使用 ORCA 特有的 `_atom_type_spin` "
+"条目来分配原子自旋值。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4356
 msgid ""
@@ -4246,30 +4411,32 @@ msgid ""
 "alternatively be defined directly in the `orca_crystalprep` input file using"
 " the `Types` block:"
 msgstr ""
+"如果 CIF 文件不包含 `_atom_type` 部分，则可以使用 `Types` 块直接在 `orca_crystalprep` "
+"输入文件中定义原子类型："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4381
 msgid ""
 "Using the oxidation states and spin information, `orca_crystalprep` "
 "automatically estimates the total charge and multiplicity of the `QC` "
 "region."
-msgstr ""
+msgstr "使用氧化态和自旋信息，`orca_crystalprep` 会自动估计 `QC` 区域的总电荷和自旋多重度。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4383
 msgid ""
 "Alternatively, the `QC` charge and multiplicity can be explicitly specified "
 "using the keywords `QCCharge` and `QCMult`."
-msgstr ""
+msgstr "或者，可以使用关键字 `QCCharge` 和 `QCMult` 显式指定 `QC` 电荷和自旋多重度。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4385
 msgid "Molecular crystal"
-msgstr ""
+msgstr "分子晶体"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4387
 msgid ""
 "The molecular crystal approach is the simplest one in terms of "
 "`orca_crystalprep` input requirements, since no embedding layers need to be "
 "generated."
-msgstr ""
+msgstr "分子晶体方法在 `orca_crystalprep` 输入要求方面是最简单的，因为不需要生成嵌入层。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4389
 msgid ""
@@ -4279,6 +4446,8 @@ msgid ""
 "particularly useful in this approach to maximize bond connectivity within "
 "the `QC` unit cell and avoid splitting molecules."
 msgstr ""
+"在此方案中，整个晶胞被分配给 `QC` 区域，而超胞中的其余分子被视为该 `QC` 区域的周期性副本。关键字 `DoMolecularFragments"
+" true` 在此方法中特别有用，可以最大化 `QC` 晶胞内的键连通性并避免分割分子。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4391
 msgid ""
@@ -4286,16 +4455,18 @@ msgid ""
 "`.MCQMMM.inp` file that can be used together with the generated supercell "
 "`.xyz` geometry file."
 msgstr ""
+"将此方法用于苯示例时，`orca_crystalprep` 会生成一个 `.MCQMMM.inp` 文件，该文件可以与生成的超胞 `.xyz` "
+"几何文件一起使用。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4404
 msgid ""
 "The generated input contains the atoms of the central unit cell as the QM "
 "region:"
-msgstr ""
+msgstr "生成的输入包含中心晶胞的原子作为 QM 区域："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4426
 msgid "Ionic Crystal QMMM"
-msgstr ""
+msgstr "离子晶体 QMMM"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4428
 msgid ""
@@ -4303,6 +4474,8 @@ msgid ""
 "approach, the embedding regions are generated as described above. Therefore,"
 " `DoEmbedding true` and the `QC` layer assignment is required."
 msgstr ""
+"对于 [IONIC-CRYSTAL-QMMM](sec:multiscalesimulations.ionic-cryst-qmmm) "
+"方法，嵌入区域按上述方式生成。因此，需要 `DoEmbedding true` 和 `QC` 层分配。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4430
 msgid ""
@@ -4310,6 +4483,8 @@ msgid ""
 " `HF`, `ECP`, `PC`, and `PC2` regions, as well as the electronic "
 "representation used for the `HF` and `ECP` regions."
 msgstr ""
+"用户随后可以指定生成的层如何分配给 `QC`、`HF`、`ECP`、`PC` 和 `PC2` 区域，以及用于 `HF` 和 `ECP` "
+"区域的电子表示法。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4432
 #, python-brace-format
@@ -4320,34 +4495,38 @@ msgid ""
 "generates these files automatically by running `orca_mm -makeff`, which also"
 " assigns the point charges for the `PC` and `PC2` regions."
 msgstr ""
+"离子晶体 QM/MM 计算需要一个力场，存储在 `*.prms` 文件中，并附带相应的 `.metainfo` 文件，如章节 "
+"{ref}`sec:multiscalesimulations.qmmm.orca` 所述。`orca_crystalprep` 通过运行 "
+"`orca_mm -makeff` 自动生成这些文件，该命令还会为 `PC` 和 `PC2` 区域分配点电荷。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4453
 msgid ""
 "In this case, `orca_crystalprep` generates an `.ORCAFF.prms` topology file "
 "and a `.pdb` file containing the atom assignments for the different regions."
 msgstr ""
+"在这种情况下，`orca_crystalprep` 会生成一个 `.ORCAFF.prms` 拓扑文件和一个包含不同区域原子分配的 `.pdb` 文件。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4477
 msgid ""
 "The regions included in the PDB file are controlled by `orca_crystalprep` "
 "input file keywords:"
-msgstr ""
+msgstr "PDB 文件中包含的区域由 `orca_crystalprep` 输入文件关键字控制："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4486
 msgid ""
 "The basis set and `ECP` assigned to the `HF` and `ECP` regions can be "
 "selected using:"
-msgstr ""
+msgstr "分配给 `HF` 和 `ECP` 区域的基组和 `ECP` 可以通过以下方式选择："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4494
 msgid ""
 "Charge neutrality can be handled internally by the Ionic Crystal QMMM "
 "approach by enabling the `EnforceTotalCharge true`  option."
-msgstr ""
+msgstr "通过启用 `EnforceTotalCharge true` 选项，离子晶体 QMMM 方法可以在内部处理电荷中性。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4496
 msgid "Simple Input"
-msgstr ""
+msgstr "输入示例"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4498
 msgid ""
@@ -4357,23 +4536,26 @@ msgid ""
 "`orca_crystalprep` input. The `QC`, `HF`, and `ECP` regions are included "
 "directly in the generated input file."
 msgstr ""
+"最后，当使用 `DoSimpleInput` 时，`orca_crystalprep` 通过根据 CIF 文件或 `orca_crystalprep` "
+"输入中定义的原子类型为 `PC` 和 `PC2` 区域分配电荷，来生成点电荷表示。`QC`、`HF` 和 `ECP` 区域直接包含在生成的输入文件中。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4500
 msgid ""
 "After the initial charge assignment, the charges can be modified to "
 "compensate for the total charge of the `QC` region. This charge correction "
 "is enabled by requesting charge neutralization."
-msgstr ""
+msgstr "在初始电荷分配后，可以修改电荷以补偿 `QC` 区域的总电荷。通过请求电荷中和来启用此电荷校正。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4502
 msgid "Charge neutralization"
-msgstr ""
+msgstr "电荷中和"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4504
 msgid ""
 "When `Neutralize true` is specified, the keyword `NeutralizingRegion` "
 "defines which atoms are modified to compensate for the `QC` charge."
 msgstr ""
+"当指定 `Neutralize true` 时，关键字 `NeutralizingRegion` 定义了哪些原子被修改以补偿 `QC` 电荷。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4506
 msgid ""
@@ -4383,12 +4565,15 @@ msgid ""
 "belonging to the `PC2` region. If no `PC2` region is defined, the `AllAtoms`"
 " option is used automatically."
 msgstr ""
+"如果选择了 `NeutralizingRegion AllAtoms`，则除 `QC` 和 `HF` 区域中的原子外，所有原子都会被修改以补偿 `QC`"
+" 电荷。或者，`NeutralizingRegion PC2Atoms` 仅修改属于 `PC2` 区域的原子。如果未定义 `PC2` 区域，则自动使用 "
+"`AllAtoms` 选项。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4508
 msgid ""
 "The keyword `NeutralizingScheme` determines how the charge correction is "
 "distributed among the selected atoms."
-msgstr ""
+msgstr "关键字 `NeutralizingScheme` 决定了电荷校正如何在选定的原子之间分配。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4510
 msgid ""
@@ -4396,25 +4581,27 @@ msgid ""
 "differently: positive charges are multiplied by `(1.0 + α)` and negative "
 "charges by `(1.0 - α)`, where α is determined to ensure charge neutrality."
 msgstr ""
+"`NeutralizingScheme SCALEQ`（默认）以不同方式缩放正电荷和负电荷：正电荷乘以 `(1.0 + α)`，负电荷乘以 `(1.0 "
+"- α)`，其中 α 的确定是为了确保电荷中性。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4512
 msgid ""
 "`NeutralizingScheme SHIFTQ` adds a constant charge correction `ΔQ` to every "
 "atom in the selected neutralization region to ensure charge neutrality."
-msgstr ""
+msgstr "`NeutralizingScheme SHIFTQ` 为选定中和区域中的每个原子添加一个恒定的电荷校正 `ΔQ`，以确保电荷中性。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4539
 msgid ""
 "After charge neutralization, `orca_crystalprep` generates the point-charge "
 "file and the corresponding ORCA input file containing the `QC` and `ECP` "
 "regions."
-msgstr ""
+msgstr "电荷中和后，`orca_crystalprep` 会生成点电荷文件以及包含 `QC` 和 `ECP` 区域的相应 ORCA 输入文件。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4541
 msgid ""
 "For the previous example, a `.xyz.pc` file containing 3872 point charges is "
 "generated:"
-msgstr ""
+msgstr "对于前面的示例，生成了一个包含 3872 个点电荷的 `.xyz.pc` 文件："
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4564
 msgid ""
@@ -4422,10 +4609,11 @@ msgid ""
 "and the atoms assigned to the `ECP` region, while referencing the `PC` "
 "charges file."
 msgstr ""
+"此外，还会生成一个 `.Simple.inp` 文件，其中包含 `QC` 区域和分配给 `ECP` 区域的原子，同时引用了 `PC` 电荷文件。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4596
 msgid "Processing a XYZ supercell"
-msgstr ""
+msgstr "处理 XYZ 超胞"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4598
 msgid ""
@@ -4433,13 +4621,15 @@ msgid ""
 "containing a pre-generated supercell can be processed using `DoXYZ true` and"
 " specifying the file name with `InputXYZ`."
 msgstr ""
+"作为从 CIF 结构生成输入文件的替代方法，可以使用 `DoXYZ true` 并通过 `InputXYZ` 指定文件名来处理包含预生成超胞的 XYZ "
+"文件。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4607
 msgid ""
 "When processing an XYZ supercell, functionalities requiring unit cell "
 "parameters are not available. However, the supercell can still be "
 "partitioned into embedding layers and regions."
-msgstr ""
+msgstr "处理 XYZ 超胞时，需要晶胞参数的功能不可用。但是，超胞仍然可以划分为嵌入层和区域。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4609
 msgid ""
@@ -4448,24 +4638,25 @@ msgid ""
 "information are not available in an XYZ file. Therefore, oxidation states "
 "and spin values can only be defined on a per-element basis."
 msgstr ""
+"对于电荷分配和中和程序，原子类型是根据原子序数分配的，因为 XYZ 文件中没有原子标签和晶体学位点信息。因此，氧化态和自旋值只能按元素定义。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4613
 msgid "Input keywords"
-msgstr ""
+msgstr "输入关键字"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4618
 msgid ""
 "Hall symbols and Hermann-Mauguin symbols recognized by `orca_crystalprep` "
 "for crystallographic space group identification."
-msgstr ""
+msgstr "`orca_crystalprep` 为晶体学空间群识别所识别的 Hall 符号和 Hermann-Mauguin 符号。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4623
 msgid "Space Group ID"
-msgstr ""
+msgstr "空间群 ID"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4625
 msgid "Hermann-Mauguin label"
-msgstr ""
+msgstr "Hermann-Mauguin 标签"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:4626
 #: ../../source/contents/utilitiesvisualization/utilities.md:5472
@@ -7485,7 +7676,7 @@ msgstr "`Ia-3d`, `Ia3d`"
 #: ../../source/contents/utilitiesvisualization/utilities.md:5321
 #, python-format
 msgid "List of options in the `%crystalprep` input block."
-msgstr ""
+msgstr "`%crystalprep` 输入块中的选项列表。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5326
 msgid "Option"
@@ -7557,7 +7748,7 @@ msgstr "`false`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5337
 msgid "Select CIF input file."
-msgstr ""
+msgstr "选择 CIF 输入文件。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5338
 msgid "`DoXYZ`"
@@ -7565,7 +7756,7 @@ msgstr "`DoXYZ`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5341
 msgid "Select XYZ input file."
-msgstr ""
+msgstr "选择 XYZ 输入文件。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5342
 msgid "`InputCIF`"
@@ -7590,7 +7781,7 @@ msgstr "`None`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5345
 msgid "CIF filename."
-msgstr ""
+msgstr "CIF 文件名。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5346
 msgid "`InputXYZ`"
@@ -7598,7 +7789,7 @@ msgstr "`InputXYZ`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5349
 msgid "XYZ filename."
-msgstr ""
+msgstr "XYZ 文件名。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5350
 msgid "`SpaceGroupNumber`"
@@ -7606,7 +7797,7 @@ msgstr "`SpaceGroupNumber`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5353
 msgid "(Re) Define space group."
-msgstr ""
+msgstr "（重新）定义空间群。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5354
 msgid "`HMSymbol`"
@@ -7614,7 +7805,7 @@ msgstr "`HMSymbol`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5357
 msgid "(Re) Define Hermann-Mauguin symbol."
-msgstr ""
+msgstr "（重新）定义 Hermann-Mauguin 符号。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5358
 msgid "`HallSymbol`"
@@ -7622,7 +7813,7 @@ msgstr "`HallSymbol`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5361
 msgid "(Re) Define Hall symbol."
-msgstr ""
+msgstr "（重新）定义 Hall 符号。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5362
 msgid "`DoSymmetryOperations`"
@@ -7630,7 +7821,7 @@ msgstr "`DoSymmetryOperations`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5365
 msgid "(Re) assign unit cell symmetry operations from internal data base."
-msgstr ""
+msgstr "从内部数据库（重新）分配晶胞对称操作。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5366
 msgid "`Types  End`"
@@ -7639,11 +7830,11 @@ msgstr "`Types  End`"
 #: ../../source/contents/utilitiesvisualization/utilities.md:5367
 #: ../../source/contents/utilitiesvisualization/utilities.md:5395
 msgid "ORCA Block"
-msgstr ""
+msgstr "ORCA 块"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5369
 msgid "Define atom types, oxidation states and spin. See example."
-msgstr ""
+msgstr "定义原子类型、氧化态和自旋。参见示例。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5370
 msgid "`DoMolecularFragments`"
@@ -7671,7 +7862,7 @@ msgstr "false"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5373
 msgid "Maximize connectivity in unit cell."
-msgstr ""
+msgstr "最大化晶胞中的连通性。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5374
 msgid "`DoSuperCell`"
@@ -7679,7 +7870,7 @@ msgstr "`DoSuperCell`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5377
 msgid "Generate a SuperCell."
-msgstr ""
+msgstr "生成超胞。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5378
 msgid "`SCDimension`"
@@ -7694,7 +7885,7 @@ msgstr "\"\""
 msgid ""
 "Requested amount of unit cell replications in a,b, and c directions. Format "
 "should be \"axbxc\"."
-msgstr ""
+msgstr "在 a、b 和 c 方向上请求的晶胞复制量。格式应为 \"axbxc\"。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5382
 msgid "`SuperCellAtoms`"
@@ -7714,7 +7905,7 @@ msgstr "0"
 #: ../../source/contents/utilitiesvisualization/utilities.md:5385
 msgid ""
 "Alternative way to request superCell size based on minimum amount of atoms."
-msgstr ""
+msgstr "基于最小原子数请求超胞大小的替代方法。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5386
 msgid "`DoSymmetricSC`"
@@ -7724,7 +7915,7 @@ msgstr "`DoSymmetricSC`"
 msgid ""
 "Symmetrize the SuperCell amount of unit cell replications in a,b, and c "
 "around 0."
-msgstr ""
+msgstr "将超胞在 a、b 和 c 方向上的晶胞复制量围绕 0 对称化。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5390
 msgid "`DoHemisphereSC`"
@@ -7732,7 +7923,7 @@ msgstr "`DoHemisphereSC`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5393
 msgid "Cut SuperCell to a hemisphere."
-msgstr ""
+msgstr "将超胞切割成半球。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5394
 msgid "`NewQCCenter Coordination End`"
@@ -7740,7 +7931,7 @@ msgstr "`NewQCCenter Coordination End`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5397
 msgid "Define automatic `QC` center and ligands. See example."
-msgstr ""
+msgstr "定义自动 `QC` 中心和配体。参见示例。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5398
 msgid "`AutoECPLayer`"
@@ -7750,7 +7941,7 @@ msgstr "`AutoECPLayer`"
 msgid ""
 "Automatically generate `ECP` layers around `QC` region created by "
 "`NewQCCenter` block."
-msgstr ""
+msgstr "围绕由 `NewQCCenter` 块创建的 `QC` 区域自动生成 `ECP` 层。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5402
 msgid "`ExtendAutoECPLayer`"
@@ -7758,7 +7949,7 @@ msgstr "`ExtendAutoECPLayer`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5405
 msgid "Extend `AutoECPLayer` to include bonded atoms."
-msgstr ""
+msgstr "扩展 `AutoECPLayer` 以包含成键原子。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5406
 msgid "`QCCharge`"
@@ -7768,7 +7959,7 @@ msgstr "`QCCharge`"
 #: ../../source/contents/utilitiesvisualization/utilities.md:5411
 #: ../../source/contents/utilitiesvisualization/utilities.md:5511
 msgid "float"
-msgstr ""
+msgstr "浮点数"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5408
 #: ../../source/contents/utilitiesvisualization/utilities.md:5412
@@ -7777,7 +7968,7 @@ msgstr "0.0"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5409
 msgid "Define charge of `QC` region."
-msgstr ""
+msgstr "定义 `QC` 区域的电荷。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5410
 msgid "`QCMult`"
@@ -7785,7 +7976,7 @@ msgstr "`QCMult`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5413
 msgid "Define multiplicity of `QC` region."
-msgstr ""
+msgstr "定义 `QC` 区域的自旋多重度。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5414
 msgid "`DoEmbedding`"
@@ -7793,7 +7984,7 @@ msgstr "`DoEmbedding`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5417
 msgid "Enable Embedding Cluster generation."
-msgstr ""
+msgstr "启用嵌入簇生成。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5418
 msgid "`LoadQCCluster`"
@@ -7801,7 +7992,7 @@ msgstr "`LoadQCCluster`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5421
 msgid "Load `QC` cluster from an XYZ file."
-msgstr ""
+msgstr "从 XYZ 文件加载 `QC` 簇。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5422
 msgid "`InputQCXYZ`"
@@ -7809,7 +8000,7 @@ msgstr "`InputQCXYZ`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5425
 msgid "`InputQCXYZ` filename."
-msgstr ""
+msgstr "`InputQCXYZ` 文件名。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5426
 msgid "`NQCAtoms`"
@@ -7817,7 +8008,7 @@ msgstr "`NQCAtoms`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5429
 msgid "Amount of manual assignment of atoms to `QC` regions."
-msgstr ""
+msgstr "手动分配给 `QC` 区域的原子数量。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5430
 msgid "`QCAtoms`"
@@ -7828,11 +8019,11 @@ msgstr "`QCAtoms`"
 #: ../../source/contents/utilitiesvisualization/utilities.md:5447
 #: ../../source/contents/utilitiesvisualization/utilities.md:5455
 msgid "Integer List"
-msgstr ""
+msgstr "整数列表"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5433
 msgid "Atomic indexes of manual assignment of `QC` region."
-msgstr ""
+msgstr "手动分配 `QC` 区域的原子索引。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5434
 msgid "`NHFAtoms`"
@@ -7840,7 +8031,7 @@ msgstr "`NHFAtoms`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5437
 msgid "Amount of manual assignment of atoms to `HF` regions."
-msgstr ""
+msgstr "手动分配给 `HF` 区域的原子数量。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5438
 msgid "`HFAtoms`"
@@ -7848,7 +8039,7 @@ msgstr "`HFAtoms`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5441
 msgid "Atomic indexes of manual assignment of `HF` region."
-msgstr ""
+msgstr "手动分配 `HF` 区域的原子索引。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5442
 msgid "`NECPAtoms`"
@@ -7856,7 +8047,7 @@ msgstr "`NECPAtoms`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5445
 msgid "Amount of manual assignment of atoms to `ECP` regions."
-msgstr ""
+msgstr "手动分配给 `ECP` 区域的原子数量。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5446
 msgid "`ECPAtoms`"
@@ -7864,7 +8055,7 @@ msgstr "`ECPAtoms`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5449
 msgid "Atomic indexes of manual assignment of `ECP` region."
-msgstr ""
+msgstr "手动分配 `ECP` 区域的原子索引。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5450
 msgid "`NPCAtoms`"
@@ -7872,7 +8063,7 @@ msgstr "`NPCAtoms`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5453
 msgid "Amount of manual assignment of atoms to `PC` regions."
-msgstr ""
+msgstr "手动分配给 `PC` 区域的原子数量。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5454
 msgid "`PCAtoms`"
@@ -7880,7 +8071,7 @@ msgstr "`PCAtoms`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5457
 msgid "Atomic indexes of manual assignment of `PC` region."
-msgstr ""
+msgstr "手动分配 `PC` 区域的原子索引。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5458
 msgid "`DoLayers`"
@@ -7888,7 +8079,7 @@ msgstr "`DoLayers`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5461
 msgid "Enable automatic layer generation."
-msgstr ""
+msgstr "启用自动层生成。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5462
 msgid "`ShiftOrigin`"
@@ -7896,7 +8087,7 @@ msgstr "`ShiftOrigin`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5465
 msgid "Enable manual selection of layer origin."
-msgstr ""
+msgstr "启用手动选择层原点。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5466
 msgid "`ChosenAtom`"
@@ -7908,11 +8099,11 @@ msgstr "`ChosenAtom`"
 #: ../../source/contents/utilitiesvisualization/utilities.md:5479
 #: ../../source/contents/utilitiesvisualization/utilities.md:5483
 msgid "integer"
-msgstr ""
+msgstr "整数"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5469
 msgid "Atom index for `ShiftOrigin`."
-msgstr ""
+msgstr "`ShiftOrigin` 的原子索引。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5470
 msgid "`QCLayers`"
@@ -7920,7 +8111,7 @@ msgstr "`QCLayers`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5473
 msgid "Amount of layer to be assigned to `QC` region."
-msgstr ""
+msgstr "要分配给 `QC` 区域的层数量。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5474
 msgid "`HFLayers`"
@@ -7928,7 +8119,7 @@ msgstr "`HFLayers`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5477
 msgid "Amount of layer to be assigned to `HF` region."
-msgstr ""
+msgstr "要分配给 `HF` 区域的层数量。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5478
 msgid "`ECPLayers`"
@@ -7936,7 +8127,7 @@ msgstr "`ECPLayers`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5481
 msgid "Amount of layer to be assigned to `ECP` region."
-msgstr ""
+msgstr "分配给 `ECP` 区域的层数。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5482
 msgid "`PCLayers`"
@@ -7944,7 +8135,7 @@ msgstr "`PCLayers`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5485
 msgid "Amount of layer to be assigned to `PC` region."
-msgstr ""
+msgstr "分配给 `PC` 区域的层数。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5486
 msgid "`RadIncCutLayers`"
@@ -7953,11 +8144,11 @@ msgstr "`RadIncCutLayers`"
 #: ../../source/contents/utilitiesvisualization/utilities.md:5487
 #: ../../source/contents/utilitiesvisualization/utilities.md:5491
 msgid "double"
-msgstr ""
+msgstr "双精度"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5489
 msgid "Constant Radii increment to cut crystal in layers."
-msgstr ""
+msgstr "用于将晶体切割成层时的恒定半径增量。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5490
 msgid "`CellVolumeFraction`"
@@ -7965,7 +8156,7 @@ msgstr "`CellVolumeFraction`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5493
 msgid "Volume fraction increment to cut crystal in layers."
-msgstr ""
+msgstr "用于将晶体切割成层时的体积份数增量。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5494
 msgid "`Reorder`"
@@ -7978,7 +8169,7 @@ msgstr "true"
 #: ../../source/contents/utilitiesvisualization/utilities.md:5497
 msgid ""
 "Reorder atom indexes based on final region assignation QC<HF<ECP<PC<PC2"
-msgstr ""
+msgstr "基于最终区域分配 QC<HF<ECP<PC<PC2 重新排序原子索引。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5498
 msgid "`Neutralize`"
@@ -7986,7 +8177,7 @@ msgstr "`Neutralize`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5501
 msgid "Neutralize `QC` charge with a selected region for `DoSimpleInput`"
-msgstr ""
+msgstr "使用选定区域中和 `QC` 电荷，用于 `DoSimpleInput`。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5502
 msgid "`NeutralizingRegion`"
@@ -7994,15 +8185,15 @@ msgstr "`NeutralizingRegion`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5503
 msgid "ALLATOMS/PC2Atoms"
-msgstr ""
+msgstr "ALLATOMS/PC2Atoms"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5504
 msgid "ALLATOMS"
-msgstr ""
+msgstr "ALLATOMS"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5505
 msgid "Region to modify charges for neutralization."
-msgstr ""
+msgstr "用于修改电荷以进行中和的区域。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5506
 msgid "`NeutralizingScheme`"
@@ -8010,15 +8201,15 @@ msgstr "`NeutralizingScheme`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5507
 msgid "SCALEQ/SHIFTQ"
-msgstr ""
+msgstr "SCALEQ/SHIFTQ"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5508
 msgid "SCALEQ"
-msgstr ""
+msgstr "SCALEQ"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5509
 msgid "Method to modify charges for neutralization."
-msgstr ""
+msgstr "用于修改电荷以进行中和的方法。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5510
 msgid "`NeutralizingThresh`"
@@ -8030,7 +8221,7 @@ msgstr "1e-8"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5513
 msgid "Neutralization threshold."
-msgstr ""
+msgstr "中和阈值。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5514
 msgid "`DoSimpleInput`"
@@ -8038,7 +8229,7 @@ msgstr "`DoSimpleInput`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5517
 msgid "Generate Simple embedding input files"
-msgstr ""
+msgstr "生成简单嵌入输入文件"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5518
 msgid "`DoICQMMMInput`"
@@ -8049,6 +8240,7 @@ msgid ""
 "Generate [IONIC-CRYSTAL-QMMM](sec:multiscalesimulations.ionic-cryst-qmmm) "
 "input files."
 msgstr ""
+"生成 [IONIC-CRYSTAL-QMMM](sec:multiscalesimulations.ionic-cryst-qmmm) 输入文件。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5522
 msgid "`DoMCQMMMInput`"
@@ -8058,7 +8250,7 @@ msgstr "`DoMCQMMMInput`"
 msgid ""
 "Generate [MOL-CRYSTAL-QMMM](sec:multiscalesimulations.mol-cryst-qmmm) input "
 "files."
-msgstr ""
+msgstr "生成 [MOL-CRYSTAL-QMMM](sec:multiscalesimulations.mol-cryst-qmmm) 输入文件。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5526
 msgid "`SetHFAtoms`"
@@ -8069,6 +8261,8 @@ msgid ""
 "Set `HF` region selection for generated [IONIC-CRYSTAL-"
 "QMMM](sec:multiscalesimulations.ionic-cryst-qmmm) input files."
 msgstr ""
+"为生成的 [IONIC-CRYSTAL-QMMM](sec:multiscalesimulations.ionic-cryst-qmmm) 输入文件设置"
+" `HF` 区域选择。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5530
 msgid "`SetECPAtoms`"
@@ -8079,6 +8273,8 @@ msgid ""
 "Set `ECP` region selection for generated [IONIC-CRYSTAL-"
 "QMMM](sec:multiscalesimulations.ionic-cryst-qmmm) input files."
 msgstr ""
+"为生成的 [IONIC-CRYSTAL-QMMM](sec:multiscalesimulations.ionic-cryst-qmmm) 输入文件设置"
+" `ECP` 区域选择。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5534
 msgid "`SetPCAtoms`"
@@ -8089,6 +8285,8 @@ msgid ""
 "Set `PC` region selection for generated [IONIC-CRYSTAL-"
 "QMMM](sec:multiscalesimulations.ionic-cryst-qmmm) input files."
 msgstr ""
+"为生成的 [IONIC-CRYSTAL-QMMM](sec:multiscalesimulations.ionic-cryst-qmmm) 输入文件设置"
+" `PC` 区域选择。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5538
 msgid "`SetPC2Atoms`"
@@ -8099,6 +8297,8 @@ msgid ""
 "Set `PC2` region selection for generated [IONIC-CRYSTAL-"
 "QMMM](sec:multiscalesimulations.ionic-cryst-qmmm) input files."
 msgstr ""
+"为生成的 [IONIC-CRYSTAL-QMMM](sec:multiscalesimulations.ionic-cryst-qmmm) 输入文件设置"
+" `PC2` 区域选择。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5542
 msgid "`HFLayerGTO`"
@@ -8106,11 +8306,11 @@ msgstr "`HFLayerGTO`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5544
 msgid "\"LANL2DZ\""
-msgstr ""
+msgstr "\"LANL2DZ\""
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5545
 msgid "Requested HF GTO type."
-msgstr ""
+msgstr "请求的 HF GTO 类型。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5546
 msgid "`HFLayerECP`"
@@ -8118,11 +8318,11 @@ msgstr "`HFLayerECP`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5548
 msgid "\"HayWadt\""
-msgstr ""
+msgstr "\"HayWadt\""
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5549
 msgid "Requested HF ECP type."
-msgstr ""
+msgstr "请求的 HF ECP 类型。"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5550
 msgid "`ECPLayerECP`"
@@ -8130,8 +8330,8 @@ msgstr "`ECPLayerECP`"
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5552
 msgid "\"SDD\""
-msgstr ""
+msgstr "\"SDD\""
 
 #: ../../source/contents/utilitiesvisualization/utilities.md:5553
 msgid "Requested ECP region ECP type."
-msgstr ""
+msgstr "请求的 ECP 区域 ECP 类型。"

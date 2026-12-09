@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/contents/essentials/initialguess.md:2
 msgid "Initial Guess and SCF Restart"
-msgstr ""
+msgstr "初猜与 SCF 重启"
 
 #: ../../source/contents/essentials/initialguess.md:6
 msgid ""
@@ -43,7 +43,7 @@ msgid ""
 "The easiest way to request a specific initial guess is via simple inut "
 "keyword. For example, the polarized atomic density guess can be requested "
 "using the `!PAtom` keyword."
-msgstr ""
+msgstr "请求特定初猜最简单的方法是通过简单的输入关键字。例如，可以使用 `!PAtom` 关键字请求极化原子密度初猜。"
 
 #: ../../source/contents/essentials/initialguess.md:17
 #, python-format
@@ -59,10 +59,12 @@ msgid ""
 "documented in {numref}`tab:essentials.initialguess.keywords.simple` and "
 "{numref}`tab:essentials.initialguess.keywords.block`."
 msgstr ""
+"下文将讨论可用的初猜，所有相关关键字均记录在 {numref}`tab:essentials.initialguess.keywords.simple`"
+" 和 {numref}`tab:essentials.initialguess.keywords.block` 中。"
 
 #: ../../source/contents/essentials/initialguess.md:28
 msgid "One Electron Matrix Guess (HCore)"
-msgstr ""
+msgstr "单电子矩阵初猜 (HCore)"
 
 #: ../../source/contents/essentials/initialguess.md:32
 msgid ""
@@ -197,6 +199,8 @@ msgid ""
 "This is done by default for single-point calculations if the `.gbw` file of "
 "the same name exists -- see {ref}`sec:essentials.initialguess.autostart`."
 msgstr ""
+"对于单点计算，如果存在同名 `.gbw` 文件，默认就会这样做——见 "
+"{ref}`sec:essentials.initialguess.autostart`。"
 
 #: ../../source/contents/essentials/initialguess.md:77
 msgid ""
@@ -211,6 +215,11 @@ msgid ""
 "from the input file. Thus, make sure that the geometry and the basis set of "
 "the old `.gbw` file and the new input match."
 msgstr ""
+"程序会在每个 SCF 周期中存储当前轨道。如果作业崩溃，只需重新运行计算并使用当前的 `.gbw` "
+"文件，即可从当时的轨道重启。此外，我们也已努力使不同版本发布的 `.gbw` 文件相互兼容。如果输入的 `.gbw` 文件来自较早的版本，请使用 "
+"`!Rescue MORead NoIter` 配合 `%moinp \"name.gbw\"` 来生成最新的 `.gbw` 文件。调用 "
+"`!Rescue` 关键字时，只从 `.gbw` 文件读取轨道系数，其余一切都来自输入文件。因此，请确保旧 `.gbw` "
+"文件与新输入的几何结构和基组一致。"
 
 #: ../../source/contents/essentials/initialguess.md:79
 msgid ""
@@ -236,6 +245,9 @@ msgid ""
 "wrong results. In that case, `!MoRead` may be used (without `!NoIter`) if "
 "doing the entire calculation in one go is not possible."
 msgstr ""
+"如果已从基组中去除冗余分量（见 {ref}`sec:essentials.lindep`），则不得使用 `!MORead NoIter` "
+"从先前的计算读取 SCF 轨道，否则会导致错误的结果。在这种情况下，如果无法一次性完成整个计算，可以使用 `!MoRead`（不带 "
+"`!NoIter`）。"
 
 #: ../../source/contents/essentials/initialguess.md:85
 msgid ""
@@ -251,6 +263,10 @@ msgid ""
 "feature](sec:essentials.initialguess.autostart) instead of explicitly "
 "specifying `!MORead` and `%moinp`."
 msgstr ""
+"如果使用 `!MORead` 和 `%moinp`，先前计算的输入 `.gbw` 文件必须与新计算使用不同的名称，因为在计算刚开始时会写入一个新的 "
+"`.gbw` 文件。如果名称相同，先前计算的 `.gbw` 文件会被覆盖，所有信息都会丢失。因此，如果想用与先前计算同名的输入文件重启计算，必须先重命名"
+" `.gbw` 文件。为避免意外，这样做本来就是良好的习惯，对昂贵的计算尤其如此。或者，也可以使用 [AutoStart "
+"功能](sec:essentials.initialguess.autostart) 来代替显式指定 `!MORead` 和 `%moinp`。"
 
 #: ../../source/contents/essentials/initialguess.md:87
 #, python-format
@@ -270,6 +286,11 @@ msgid ""
 "does not have an extension --- it is simply the name of the previous input "
 "file with `.inp` stripped off."
 msgstr ""
+"重启 SCF 计算还有一个另外的方面——如果选择了 `SCFMode = "
+"Conventional`，程序会把大量可能耗时计算的积分存储在磁盘上。通常程序会在计算结束时删除这些积分。但如果想做一个密切相关且需要相同积分的计算（即*几何结构*、*基组*和阈值"
+" `Thresh` 都相同），使用先前生成的积分会更快。做法是在第一次计算的 `%scf` 块中使用 `KeepInts = "
+"true`，然后在第二次计算的 `%scf` 块中使用 `ReadInts = true`。如果第二次计算的名称与第一次不同，则需要用 `IntName"
+" = \"FirstName\"` 告诉程序积分文件的名称。注意，存储积分的文件没有扩展名——它就是先前输入文件去掉 `.inp` 后的名称。"
 
 #: ../../source/contents/essentials/initialguess.md:98
 msgid ""
@@ -280,7 +301,7 @@ msgstr "请注意，一般而言，使用旧积分文件重启计算需要用户
 
 #: ../../source/contents/essentials/initialguess.md:102
 msgid "AutoStart Feature"
-msgstr ""
+msgstr "AutoStart 功能"
 
 #: ../../source/contents/essentials/initialguess.md:106
 #, python-format
@@ -298,11 +319,16 @@ msgid ""
 "case, using previously converged orbitals contained in a `.gbw` file (of a "
 "different name) can be achieved via `!MORead` and `%moinp`."
 msgstr ""
+"旧版本的 ORCA 总是在运行开始时创建一个新的 GBW 文件，而不管是否存在同名文件或其中是否含有轨道。现在，对于单点计算，程序会自动检查是否存在同名"
+" `.gbw` 文件。如果存在，程序会检查其中是否包含轨道以及重启所需的全部其他信息。如果是，则变量 `Guess` 被设为 `MORead`，已有的 "
+"`.gbw` 文件被重命名为 `BaseName.ges`，并将 `MOInp` 设为该文件名。如果不希望使用 `AutoStart` 功能，可在 "
+"`%scf` 块中设置 `AutoStart false`，或在简单输入行中给出关键字 `!NoAutoStart`。注意，几何优化会忽略 "
+"`AutoStart`：在这种情况下，要使用 `.gbw` 文件（不同名）中先前收敛的轨道，可以通过 `!MORead` 和 `%moinp` 实现。"
 
 #: ../../source/contents/essentials/initialguess.md:110
 msgid ""
 "Changing Order of Initial Guess MOs and Breaking Initial Guess Symmetry"
-msgstr ""
+msgstr "更改初始猜测 MO 的顺序与破坏初始猜测的对称性"
 
 #: ../../source/contents/essentials/initialguess.md:112
 msgid ""
@@ -378,7 +404,7 @@ msgstr "具体的旋转角度可以通过如下方式控制："
 
 #: ../../source/contents/essentials/initialguess.md:142
 msgid "Calculating only the Energy of an Input Density"
-msgstr ""
+msgstr "仅计算输入密度的能量"
 
 #: ../../source/contents/essentials/initialguess.md:144
 msgid ""
@@ -387,6 +413,8 @@ msgid ""
 "density without changing the orbitals, you can use the flags "
 "`!CalcGuessEnergy NoIter`."
 msgstr ""
+"如果用户想提供先前 SCF 的结果，并在不改变轨道的情况下用该密度重新计算能量或某些其他性质（如 MP2 能量），可以使用标志 "
+"`!CalcGuessEnergy NoIter`。"
 
 #: ../../source/contents/essentials/initialguess.md:146
 msgid ""
@@ -530,7 +558,7 @@ msgstr "计算初始猜测轨道的能量（与 `NoIter` 配合使用）"
 #, python-format
 msgid ""
 "`%scf` block input keywords and options for SCF initial guess generation."
-msgstr ""
+msgstr "`%scf` 块中用于生成 SCF 初猜的输入关键字和选项。"
 
 #: ../../source/contents/essentials/initialguess.md:190
 msgid "Option"
@@ -542,23 +570,23 @@ msgstr "`Guess`"
 
 #: ../../source/contents/essentials/initialguess.md:195
 msgid "One-electron matrix guess"
-msgstr ""
+msgstr "单电子矩阵初猜"
 
 #: ../../source/contents/essentials/initialguess.md:198
 msgid "Extended Hückel guess"
-msgstr ""
+msgstr "扩展 Hückel 初猜"
 
 #: ../../source/contents/essentials/initialguess.md:201
 msgid "Polarized atomic density guess"
-msgstr ""
+msgstr "极化原子密度初猜"
 
 #: ../../source/contents/essentials/initialguess.md:204
 msgid "Model potential guess"
-msgstr ""
+msgstr "模型势初猜"
 
 #: ../../source/contents/essentials/initialguess.md:207
 msgid "Restart using orbitals from a previous calculation"
-msgstr ""
+msgstr "使用先前计算的轨道重启"
 
 #: ../../source/contents/essentials/initialguess.md:208
 msgid "`MOInp`"
@@ -570,7 +598,7 @@ msgstr "`\"Name.gbw\"`"
 
 #: ../../source/contents/essentials/initialguess.md:210
 msgid "File containing orbitals used when `MORead` is selected"
-msgstr ""
+msgstr "选择 `MORead` 时所使用的包含轨道的文件"
 
 #: ../../source/contents/essentials/initialguess.md:211
 msgid "`GuessMode`"
@@ -582,7 +610,7 @@ msgstr "`FMatrix`"
 
 #: ../../source/contents/essentials/initialguess.md:213
 msgid "Fock matrix projection"
-msgstr ""
+msgstr "Fock 矩阵投影"
 
 #: ../../source/contents/essentials/initialguess.md:215
 msgid "`CMatrix`"
@@ -590,7 +618,7 @@ msgstr "`CMatrix`"
 
 #: ../../source/contents/essentials/initialguess.md:216
 msgid "Corresponding orbital projection"
-msgstr ""
+msgstr "对应轨道投影"
 
 #: ../../source/contents/essentials/initialguess.md:218
 msgid "`true`"
@@ -599,7 +627,7 @@ msgstr "`true`"
 #: ../../source/contents/essentials/initialguess.md:219
 msgid ""
 "Try to use orbitals from an existing GBW file with the same name (default)"
-msgstr ""
+msgstr "尝试使用同名的现有 GBW 文件中的轨道（默认）"
 
 #: ../../source/contents/essentials/initialguess.md:221
 msgid "`false`"
@@ -607,4 +635,4 @@ msgstr "`false`"
 
 #: ../../source/contents/essentials/initialguess.md:222
 msgid "Do not use orbitals from an existing GBW file"
-msgstr ""
+msgstr "不使用现有 GBW 文件中的轨道"

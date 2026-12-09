@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:4
 msgid "Dynamic Correlation Dressed CAS (DCD-CAS)"
-msgstr ""
+msgstr "动态相关缀饰 CAS (DCD-CAS)"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:6
 #, python-brace-format
@@ -46,6 +46,14 @@ msgid ""
 "provides a good 0th-order wavefunction, DCD-CAS(2) energies are comparable "
 "to NEVPT2."
 msgstr ""
+"非简并多参考微扰理论（MRPT）方法（如 NEVPT2 或 CASPT2）的波函数零阶部分由前置的 CASSCF 计算固定。如果 CASSCF "
+"态在电子组态方面偏向了错误的态成分，这一点就可能成为问题。在这些情形下，需要采用准简并或多态表述，例如 "
+"{ref}`sec:modelchemistries.nevpt2.qdnev` 一节所述的 QD-"
+"NEVPT2。这类方法的缺点是结果依赖于所包含态的数目。二阶动态相关缀饰完全活性空间方法（DCD-CAS(2)）是一种“先微扰后对角化”类型的 "
+"post-CASSCF MRPT 方法，即与前一步的 CASSCF 相比，它可以改变 CAS "
+"波函数。{cite}`PathakLang2017DCDCAS` DCD-CAS(2) 提供了一种替代性的非收缩方案：构造一个经缀饰的 CASCI "
+"矩阵，对其进行对角化即可得到相关能以及在动态相关作用下在 CASCI 空间中重新混合的零阶态。{cite}`PathakLang2017DCDCAS` "
+"在 CASSCF 已能给出较好零阶波函数的情形下，DCD-CAS(2) 的能量与 NEVPT2 相当。"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:9
 msgid "Theory"
@@ -55,7 +63,7 @@ msgstr "理论"
 msgid ""
 "The non-relativistic DCD-CAS(2) method is based on solving the eigenvalue "
 "problem of an effective Hamiltonian of the form"
-msgstr ""
+msgstr "非相对论 DCD-CAS(2) 方法基于求解如下形式有效哈密顿量的本征值问题"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:13
 msgid ""
@@ -83,6 +91,10 @@ msgid ""
 "choice is worse for excited states than for the ground state, excitation "
 "energies suffer from a \"ground-state bias\"."
 msgstr ""
+"求解时对每个总自旋 $S$ 分别进行。微扰态 $|\\tilde{\\Phi}_K^{SS}\\rangle$ 的零阶能量 $E_K^S$ "
+"通过在一阶相互作用空间（FOIS，即相对于 CASCI 空间的所有单激发和双激发构成的空间）中对角化 Dyall 哈密顿量得到。该有效哈密顿量具有 "
+"CASCI 哈密顿量的形式，但缀饰了动态相关的效应（dynamic correlation dressed，DCD），方法之名由此而来。$E_0^S$ "
+"取为相应总自旋 $S$ 的基态 CASSCF 能量。由于这一选择对激发态不如对基态有利，激发能会带有“基态偏倚”。"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:19
 msgid ""
@@ -125,6 +137,9 @@ msgid ""
 "correction to the final energies. At first order (which is chosen as "
 "default), it takes the form"
 msgstr ""
+"由于在这一版本中 $ij\\rightarrow ab$ 微扰类对激发能完全没有贡献（正如差分专用组态相互作用方法中所假设的那样），我们将其称为差分专用"
+" DCD-CAS(2) 方法。由于 $ij\\rightarrow ab$ 类贡献了动态相关能的最大部分，这也去除了基态偏倚的最大部分。该选项在 "
+"DCD-CAS(2) 计算中默认使用。为了把其他微扰类的基态偏倚也去除掉，我们还对最终能量施加一个微扰校正。在一阶水平上（默认选择），其形式为"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:31
 msgid ""
@@ -150,7 +165,7 @@ msgstr "此即第 $I$ 个 DCD-CAS(2) 根 $|\\tilde{\\Psi}_I\\rangle$ 总能量�
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:42
 msgid "Treatment of Spin-Dependent Effects"
-msgstr ""
+msgstr "自旋依赖效应的处理"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:44
 #, python-brace-format
@@ -193,6 +208,9 @@ msgid ""
 "then calculate the matrix elements of the operators contributing to $V$ in "
 "the basis of CSFs $|\\Phi_I^{SM}\\rangle$."
 msgstr ""
+"为构造它，我们首先需要求解标量相对论 DCD-CAS(2) 问题，由经过偏倚校正的能量 $\\mathbf{E}$ 和 DCD-CAS(2) CI 系数"
+" $\\mathbf{C}^\\text{DCD}$ 构造矩阵 $\\mathbf{H}^{\\text{DCD},S,\\text{corr} "
+"}$，然后在 CSF $|\\Phi_I^{SM}\\rangle$ 基下计算对 $V$ 有贡献的各算符的矩阵元。"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:56
 #, python-brace-format
@@ -206,6 +224,10 @@ msgid ""
 "strong that the relativistic states cannot uniquely be assigned to a single "
 "nonrelativistic spin multiplet."
 msgstr ""
+"零场分裂 $D$ 张量用有效哈密顿量技术提取，即将模型哈密顿量拟合到一个 des Cloizeaux "
+"有效哈密顿量上，后者由相对论态和能量通过向非相对论多重态投影而构造（参见 "
+"{ref}`sec:modelchemistries.mrci.soc.zfs` 一节及文献 "
+"{cite}`maurice2009`）。当自旋轨道耦合强到相对论态无法唯一地指认到单个非相对论自旋多重态时，这一方法便存在局限。"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:58
 #, python-brace-format
@@ -214,6 +236,8 @@ msgid ""
 "doublets consisting of states $|\\Phi\\rangle, |\\bar{\\Phi}\\rangle$ are "
 "extracted by comparing the spin Hamiltonians"
 msgstr ""
+"对于由态 $|\\Phi\\rangle, |\\bar{\\Phi}\\rangle$ 构成的各个 Kramers 双重态，其超精细 $A$ 矩阵和 "
+"Zeeman $g$ 矩阵通过比较以下自旋哈密顿量来提取"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:60
 #, python-brace-format
@@ -256,6 +280,11 @@ msgid ""
 "  A_{k3} &= -2\\gamma_A \\langle \\Phi | B_k^\\text{HFC}(\\vec R_A) | \\Phi \\rangle\n"
 "\\end{aligned}"
 msgstr ""
+"\\begin{aligned} A_{k1} &= -2\\gamma_A \\Re \\langle \\bar{\\Phi} | "
+"B_k^\\text{HFC}(\\vec R_A) | \\Phi \\rangle \\\\ A_{k2} &= -2\\gamma_A \\Im "
+"\\langle \\bar{\\Phi} | B_k^\\text{HFC}(\\vec R_A) | \\Phi \\rangle \\\\ "
+"A_{k3} &= -2\\gamma_A \\langle \\Phi | B_k^\\text{HFC}(\\vec R_A) | \\Phi "
+"\\rangle \\end{aligned}"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:86
 #, python-brace-format
@@ -264,6 +293,8 @@ msgid ""
 "hyperfine-field vector at the position of nucleus $A$ and $\\gamma_A$ is the"
 " gyromagnetic ratio."
 msgstr ""
+"其中 $B_k^\\text{HFC}(\\vec R_A)$ 是原子核 $A$ 位置处磁超精细场矢量的第 $k$ 个分量，$\\gamma_A$ "
+"是旋磁比。"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:89
 msgid "Basic Usage"
@@ -291,6 +322,13 @@ msgid ""
 "correlation, which will lower the ionic state more in energy than the "
 "neutral one. The input file is as follows:"
 msgstr ""
+"基本用法非常简单：只需要一个 `%casscf` 块和简单输入关键字 `! DCD-CAS(2)`。下面的例子是对 LiF "
+"分子的计算。它有两个单重态，可定性地描述为离子型（Li$^+$ 与 F$^-$）和共价型（中性 Li，电子处于 2s 轨道；中性 F，$2p_z$ "
+"轨道上有空穴）。在接近平衡几何结构的距离处，基态是离子型的；而在解离极限下，基态是中性的。在两者之间的某处，绝热势能曲线出现避免交叉，两个态的特性在此迅速改变（该体系在"
+" (QD)NEVPT2 水平下的势能曲线见图 {numref}`fig:lifavoided`）。在 CASSCF "
+"水平下，中性态的描述优于离子态，结果是后者能量过高，且避免交叉出现在过小的原子间距处。在避免交叉实际发生的区域，CASSCF "
+"态是纯中性的或纯离子的。DCD-CAS(2) 允许在动态相关的作用下在 CASCI "
+"空间中重新混合各态，这会使离子态的能量比中性态降得更低。输入文件如下："
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:113
 msgid ""
@@ -302,6 +340,10 @@ msgid ""
 "composition of LiF at an interatomic distance of 5.5 angstrom at the CASSCF "
 "and DCD-CAS(2) levels."
 msgstr ""
+"由于标准的初始猜测（`! PAtom`、`! PModel` 等）都不能给出正确的活性轨道（Li 2s 和 F $2p_z$），我们从文件 "
+"`casorbs.gbw` 读取它们。我们还使用 `ActOrbs LocOrbs` "
+"选项来保持活性轨道的原子特性，从而更容易用中性与离子组分来解读各态。下面是原子间距为 5.5 埃时 CASSCF 和 DCD-CAS(2) 水平下 "
+"LiF 的态成分。"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:141
 #, python-brace-format
@@ -320,6 +362,11 @@ msgid ""
 "also printed in the output file, and those energies should be used in "
 "production use of the DCD-CAS(2) method:"
 msgstr ""
+"可以清楚地看到，CASSCF 态是纯中性的（由 CFG `11` 主导）或纯离子的（由 CFG `02` 主导），而 DCD-CAS(2) "
+"态则是中性与离子贡献的混合。计算表明，5.5 的原子间距正处于避免交叉区域。请注意，与 DCD-CAS(2) 态成分一起打印的能量是由 DCD-"
+"CAS(2) 缀饰哈密顿量对角化得到的。对于激发态，这些能量存在我们所说的*基态偏倚*（讨论见原始文献 "
+"{cite}`PathakLang2017DCDCAS`）。为克服这一问题，已设计了一种微扰校正。我们的标准选择是一阶偏倚校正。校正后的能量也会打印在输出文件中，在实际应用"
+" DCD-CAS(2) 方法时应使用这些能量："
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:154
 msgid ""
@@ -342,7 +389,7 @@ msgstr "以下关键字可与 DCD-CAS(2) 方法配合使用："
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:165
 msgid "Simple input keywords relevant to DCD-CAS(2) calculations."
-msgstr ""
+msgstr "与 DCD-CAS(2) 计算相关的简单输入关键字。"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:169
 #: ../../source/contents/modelchemistries/dcdcas2.md:187
@@ -360,7 +407,7 @@ msgstr "`DCD-CAS(2)`"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:173
 msgid "Enable the DCD-CAS(2) method"
-msgstr ""
+msgstr "启用 DCD-CAS(2) 方法"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:175
 msgid "`MORead`"
@@ -368,12 +415,12 @@ msgstr "`MORead`"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:176
 msgid "Read orbitals from a previous GBW file"
-msgstr ""
+msgstr "从之前的 GBW 文件读取轨道"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:183
 #, python-format
 msgid "`%casscf` block keywords relevant to DCD-CAS(2) calculations."
-msgstr ""
+msgstr "与 DCD-CAS(2) 计算相关的 `%casscf` 块关键字。"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:188
 msgid "Option"
@@ -381,7 +428,7 @@ msgstr "选项"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:189
 msgid "Suboption"
-msgstr ""
+msgstr "子选项"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:192
 msgid "`DCDCAS`"
@@ -394,7 +441,7 @@ msgstr "`true`"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:195
 msgid "Do a DCD-CAS(2) calculation"
-msgstr ""
+msgstr "执行 DCD-CAS(2) 计算"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:197
 msgid "`DiffDed`"
@@ -402,7 +449,7 @@ msgstr "`DiffDed`"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:200
 msgid "Use difference-dedicated DCD-CAS(2) for the ij $\\rightarrow$ ab class"
-msgstr ""
+msgstr "对 ij $\\rightarrow$ ab 类使用差分专用 DCD-CAS(2)"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:202
 msgid "`CorrOrder`"
@@ -418,7 +465,7 @@ msgstr "`1`"
 msgid ""
 "Maximum order for the perturbative bias correction (lower orders come for "
 "free)"
-msgstr ""
+msgstr "微扰偏倚校正的最大阶数（低阶校正免费提供）"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:207
 msgid "`DCD_RITrafo`"
@@ -439,7 +486,7 @@ msgstr "`false`"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:210
 msgid "Use RI approximation for electron-repulsion integrals"
-msgstr ""
+msgstr "对电子排斥积分使用 RI 近似"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:212
 msgid "`DCD_SOC`"
@@ -447,7 +494,7 @@ msgstr "`DCD_SOC`"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:215
 msgid "Relativistic DCD-CAS(2) with spin-orbit coupling"
-msgstr ""
+msgstr "包含自旋轨道耦合的相对论 DCD-CAS(2)"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:217
 msgid "`DCD_SSC`"
@@ -458,7 +505,7 @@ msgid ""
 "Relativistic DCD-CAS(2) with direct electronic spin-spin coupling. Note that"
 " the calculation of SSC requires the definition of an auxiliary basis set, "
 "since it is only implemented in conjunction with RI integrals."
-msgstr ""
+msgstr "包含直接电子自旋-自旋耦合的相对论 DCD-CAS(2)。注意，SSC 的计算需要定义辅助基组，因为它仅在与 RI 积分结合时实现。"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:222
 msgid "`DCD_DoMagField`"
@@ -470,7 +517,7 @@ msgstr "`0`"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:225
 msgid "Number of user-specified finite magnetic fields"
-msgstr ""
+msgstr "用户指定的有限磁场数量"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:227
 msgid "`DCD_MagneticFields[0]`"
@@ -486,6 +533,8 @@ msgid ""
 " as a matrix of xyz coordinates (in Gauss). More can be added as "
 "`DCD_MagneticFields[1]` etc."
 msgstr ""
+"如果 `DCD_DoMagField` 设置为非 0 值，则以 xyz 坐标矩阵（单位为高斯）形式添加磁场。更多磁场可添加为 "
+"`DCD_MagneticFields[1]` 等。"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:232
 msgid "`DCD_DTensor`"
@@ -493,7 +542,7 @@ msgstr "`DCD_DTensor`"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:235
 msgid "Calculate an effective-Hamiltonian D-tensor"
-msgstr ""
+msgstr "计算有效哈密顿量 D 张量"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:237
 msgid "`DCD_NMultD`"
@@ -502,7 +551,7 @@ msgstr "`DCD_NMultD`"
 #: ../../source/contents/modelchemistries/dcdcas2.md:240
 msgid ""
 "Number of nonrelativistic multiplets for which the D-tensor is calculated"
-msgstr ""
+msgstr "计算 D 张量所针对的非相对论多重态数量"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:242
 msgid "`DCD_GMatrix`"
@@ -510,7 +559,7 @@ msgstr "`DCD_GMatrix`"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:245
 msgid "Calculate an effective Kramers-pair Zeeman g-matrix"
-msgstr ""
+msgstr "计算有效 Kramers 对 Zeeman g 矩阵"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:247
 msgid "`DCD_AMatrix`"
@@ -518,7 +567,7 @@ msgstr "`DCD_AMatrix`"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:250
 msgid "Calculate an effective Kramers-pair hyperfine A-matrix"
-msgstr ""
+msgstr "计算有效 Kramers 对超精细 A 矩阵"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:252
 msgid "`DCD_KramersPairs`"
@@ -526,7 +575,7 @@ msgstr "`DCD_KramersPairs`"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:255
 msgid "Number of Kramers pairs for which g and/or A is calculated"
-msgstr ""
+msgstr "计算 g 和/或 A 所针对的 Kramers 对数量"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:257
 msgid "`DCD_Magnetization`"
@@ -542,6 +591,9 @@ msgid ""
 "`rel` sub-block of the `%casscf` block (see Section "
 "{ref}`sec:modelchemistries.mrci.soc.magnet`)."
 msgstr ""
+"计算分子在外磁场中的磁化强度。所使用的磁通密度和温度值可通过 `%casscf` 块中 `rel` 子块的关键字 "
+"`MAGTemperatureMIN`、`MAGTemperatureMAX`、`MAGTemperatureNPoints`、`MAGFieldMIN`、`MAGFieldMAX`、`MAGNPoints`"
+" 指定（参见 {ref}`sec:modelchemistries.mrci.soc.magnet` 一节）。"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:262
 msgid "`DCD_CASCIMode`"
@@ -551,7 +603,7 @@ msgstr "`DCD_CASCIMode`"
 msgid ""
 "Run the relativistic calculation in CASCI mode, i.e. without the dynamic-"
 "correlation dressing"
-msgstr ""
+msgstr "以 CASCI 模式运行相对论计算，即不进行动态相关缀饰"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:267
 msgid "`DCD_NatOrbs`"
@@ -559,7 +611,7 @@ msgstr "`DCD_NatOrbs`"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:270
 msgid "Calculate natural orbitals for each state and write them to disk"
-msgstr ""
+msgstr "计算每个态的自然轨道并将其写入磁盘"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:272
 msgid "`DCD_Populations`"
@@ -567,7 +619,7 @@ msgstr "`DCD_Populations`"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:275
 msgid "Perform population analysis on the DCD-CAS(2) states"
-msgstr ""
+msgstr "对 DCD-CAS(2) 态进行布居分析"
 
 #: ../../source/contents/modelchemistries/dcdcas2.md:277
 msgid "`DCD_EDIAG[0]`"
@@ -585,3 +637,6 @@ msgid ""
 "running the DCD-CAS(2) code in CASCI mode. Energies should be entered in "
 "atomic units. More can be added by `DCD_EDIAG[1]` etc."
 msgstr ""
+"当在 CASCI 模式下运行 DCD-CAS(2) 代码时，其工作方式类似于 `%mrci` 块中 `soc` 子块的 `EDiag` 关键字（参见 "
+"{ref}`sec:modelchemistries.mrci.soc.zfs` 一节）。能量应以原子单位输入。更多能量可添加为 "
+"`DCD_EDIAG[1]` 等。"

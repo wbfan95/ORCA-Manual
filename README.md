@@ -20,7 +20,7 @@ Reproducible Sphinx source mirror, verification suite, and localization-ready bu
 | `.env.example` | Placeholder template for `GOOGLE_CLOUD_KEY` (Gemini), `GEMINI_MODEL`, and optional `GOOGLE_TRANSLATE_KEY` (`google-v2`) |
 | `requirements-docs.txt` | Pinned Sphinx/MyST/Furo/bibtex/intl runtime dependencies for RTD & local builds |
 | `requirements-tools.txt` | Additional crawler/HTML/PO tooling dependencies (`beautifulsoup4`, `requests`, `polib`) |
-| `docs/source/conf.py` | Sphinx config, MyST extensions, custom lexers, `READTHEDOCS_LANGUAGE` & XeLaTeX hooks |
+| `docs/source/conf.py` | Sphinx config, MyST extensions, custom lexers, `READTHEDOCS_LANGUAGE`, BibTeX O(C+E) & `_rebind_foreign_documents` build speedup, XeLaTeX hooks |
 | `docs/source/_static/css/custom.css` | Custom Furo theme CSS overrides |
 | `tools/upstream_config.py` | Shared paths, upstream URL, static assets, and `HAND_MAINTAINED_SOURCE_FILES` |
 | `tools/fetch_upstream.py` | Incremental HTTP sync (`ETag`/`Last-Modified` -> `304 Not Modified`) & manifest writer |
@@ -108,7 +108,7 @@ Offline rebuild from an already populated `upstream/` cache:
 
 - **Terminology (`docs/terms/`, `tools/export_glossary.py`)**: `docs/terms/glossary_orca7.csv` (master glossary), `docs/terms/glossary_llm.json`, `docs/terms/glossary_google_v3.csv`, and `docs/terms/property_reference_zh.json`, regenerated via `tools/export_glossary.py`.
 - **Localization layout & guides (`docs/locale/`)**:
-  - `docs/locale/zh_CN/LC_MESSAGES/*.po` (`148` `.po` catalogs; `19,297 / 26,799` entries = `72.0%` migrated from ORCA 6)
+  - `docs/locale/zh_CN/LC_MESSAGES/*.po` (`148` `.po` catalogs; **100.0% translated**: `26,799 / 26,799` entries, `0` untranslated, `0` fuzzy)
   - `docs/locale/PROGRESS.md` (auto-generated chapter completion summary)
   - `docs/locale/fuzzy_tm.jsonl` (fuzzy translation memory candidates for review)
   - `docs/locale/TERMINOLOGY_DECISIONS.md` and `docs/locale/TRANSLATION_GUIDE.md`
@@ -142,21 +142,25 @@ Offline rebuild from an already populated `upstream/` cache:
    # Benchmark configured models (writes docs/_build/translation_benchmark.json)
    .venv\Scripts\python.exe tools/benchmark_translation.py
    ```
-4. **Validate PO/MO/HTML parity & update progress (`tools/check_translation.py`)**:
+4. **Deterministic QA screening & PO/MO/HTML parity (`tools/screen_translation.py`, `tools/check_translation.py`)**:
    ```powershell
+   # Screen all 4 chapter groups for placeholder/tag/glossary issues
+   .venv\Scripts\python.exe tools/screen_translation.py --all --strict
+
+   # Compile .mo and strictly enforce 100% completeness (0 untranslated, 0 fuzzy, 0 MO diff)
    .venv\Scripts\sphinx-intl.exe build -d docs/locale
-   .venv\Scripts\python.exe tools/check_translation.py --allow-untranslated --write-progress
+   .venv\Scripts\python.exe tools/check_translation.py --write-progress
    ```
-5. **Build English & Chinese HTML locally**:
+5. **Build English & Chinese HTML locally** (`docs/source/conf.py` includes `_install_bibtex_perf_patch` for O(C+E) BibTeX lookups and `_rebind_foreign_documents` to avoid embedding `BuildEnvironment` in `.doctree` pickles, cutting clean `zh_CN` HTML build time by ~9x to ~3 min):
    ```powershell
    .venv\Scripts\python.exe -m sphinx -b html docs/source docs/_build/html -w docs/_build/warnings_en.txt
    $env:READTHEDOCS_LANGUAGE="zh_CN"; .venv\Scripts\python.exe -m sphinx -b html docs/source docs/_build/html_zh -w docs/_build/warnings_zh.txt
-   .venv\Scripts\python.exe tools/check_translation.py --allow-untranslated --html
+   .venv\Scripts\python.exe tools/check_translation.py --html
    ```
 
 ### GitHub Pages Automatic Deployment
 
-`.github/workflows/deploy-pages.yml` runs on every `push` to `main` (and `workflow_dispatch`): it runs gettext extraction, `sphinx-intl build`, `check_translation.py --allow-untranslated`, English + `zh_CN` HTML builds with 0-warning assertions, and deploys a combined `site/` artifact with Chinese HTML at `/` and English HTML at `/en/` (with `.nojekyll`). PR checks run via `.github/workflows/docs-build.yml`.
+`.github/workflows/deploy-pages.yml` runs on every `push` to `main` (and `workflow_dispatch`): it runs gettext extraction, `sphinx-intl build`, strict `check_translation.py` (without `--allow-untranslated`, enforcing 100% completion, 0 fuzzy, 0 MO diffs), English + `zh_CN` HTML builds with 0-warning assertions, `check_translation.py --html`, and deploys a combined `site/` artifact with Chinese HTML at `/` and English HTML at `/en/` (with `.nojekyll`). PR checks run via `.github/workflows/docs-build.yml` (also enforcing strict `check_translation.py`).
 
 To activate GitHub Pages in the repository, set **Settings -> Pages -> Source** to **GitHub Actions**. Keeping the repository name `ORCA-Manual` gives the canonical URL `https://wbfan95.github.io/ORCA-Manual/` (Chinese at `/`, English at `/en/`). Note that GitHub Pages project subpaths are **case-sensitive** and match the exact repository name (`ORCA-Manual`), so lowercase `/orca-manual/` returns `404` unless the repository itself is lowercase `orca-manual` or a redirect page is placed in `wbfan95.github.io`.
 

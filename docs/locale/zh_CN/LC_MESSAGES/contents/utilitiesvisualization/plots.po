@@ -49,6 +49,9 @@ msgid ""
 "8; min2= -8; max2= 8; dim1= 50; dim2=50; Format = HPGL; NCont = 200; Icont ="
 " 1; Skeleton= true; Atoms = true; MO(\"Test-DFT-H2CO+-MO7xy.plt\",7,1);`"
 msgstr ""
+"输入为：`v1 = 0, 0, 0; v2 = 1, 0, 0; v3 = 0, 1, 0; min1= -8; max1= 8; min2= -8; "
+"max2= 8; dim1= 50; dim2=50; Format = HPGL; NCont = 200; Icont = 1; Skeleton="
+" true; Atoms = true; MO(\"Test-DFT-H2CO+-MO7xy.plt\",7,1);`"
 
 #: ../../source/contents/utilitiesvisualization/plots.md:64
 msgid "NOTE:"
@@ -438,7 +441,7 @@ msgstr "(b) "
 msgid ""
 "(a) $\\pi$ and (b) $\\pi^\\ast$ MOs of the CO molecule obtained from the "
 "interface of `ORCA` to `gOpenMol`."
-msgstr ""
+msgstr "通过 `ORCA` 到 `gOpenMol` 的接口获得的 CO 分子的 (a) $\\pi$ 和 (b) $\\pi^\\ast$ 分子轨道。"
 
 #: ../../source/contents/utilitiesvisualization/plots.md:397
 msgid ""
@@ -481,7 +484,7 @@ msgstr ""
 msgid ""
 "(a) $\\pi$ and (b) $\\pi^\\ast$ MOs of the CO molecule obtained from the "
 "interface of `ORCA` to `Molekel`."
-msgstr ""
+msgstr "通过 `ORCA` 到 `Molekel` 的接口获得的 CO 分子的 (a) $\\pi$ 和 (b) $\\pi^\\ast$ 分子轨道。"
 
 #: ../../source/contents/utilitiesvisualization/plots.md:441
 msgid ""

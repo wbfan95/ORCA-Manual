@@ -23,7 +23,7 @@ msgstr ""
 #: ../../source/contents/modelchemistries/ac0nevs.md:4
 msgid ""
 "Linearized Adiabatic Connection (AC0) and NEVPT within Singles (NEVPTS)"
-msgstr ""
+msgstr "线性化绝热连接 (AC0) 与单激发 N 电子价态微扰理论 (NEVPTS)"
 
 #: ../../source/contents/modelchemistries/ac0nevs.md:6
 #, python-brace-format
@@ -35,6 +35,9 @@ msgid ""
 "(MRPT) available in ORCA for computing dynamic correlation on top of a "
 "CASSCF or CASCI reference."
 msgstr ""
+"由 Pernal 开发的线性化绝热连接 (AC0) 方法{cite}`pernal2018acprl,pernal2018ac0cas`，以及由 Guo"
+" 开发的单激发 N 电子价态微扰理论 (NEVPTS){cite}`guo2025nevpts`，是 ORCA 中可用于在 CASSCF 或 CASCI"
+" 参考波函数基础上计算动态相关的两种多参考微扰理论 (MRPT)。"
 
 #: ../../source/contents/modelchemistries/ac0nevs.md:8
 #, python-brace-format
@@ -46,6 +49,9 @@ msgid ""
 " $S_{ijab}$, $S_{iab}$, and $S_{ija}$ subspaces in AC0 and NEVPTS are "
 "identical to those in FIC-NEVPT2.{cite}`guo2024ac0nev`"
 msgstr ""
+"在传统的二阶 MRPT（例如 NEVPT2 和 CASPT2）中，波函数包含双激发。然而，在 AC0 和 NEVPTS 中，波函数可被视为通过 CAS-"
+"RPA 或 CAS-CIS 的单激发构建。研究表明，AC0 和 NEVPTS 中控制 $S_{ijab}$、$S_{iab}$ 和 $S_{ija}$ "
+"子空间的方程与 FIC-NEVPT2 中的方程相同。{cite}`guo2024ac0nev`"
 
 #: ../../source/contents/modelchemistries/ac0nevs.md:10
 #, python-brace-format
@@ -58,11 +64,14 @@ msgid ""
 " generally expected to follow the same trend: FIC-NEVPT2 > NEVPTS > "
 "AC0.{cite}`guo2025nevpts`"
 msgstr ""
+"在传统的 NEVPT2 和 CASPT2 计算中，需要构建四阶约化密度矩阵 (RDM)。相比之下，AC0 或 NEVPTS 分别仅需要二阶或三阶 "
+"RDM。因此，这些方法的计算成本遵循以下顺序：FIC-NEVPT2 > NEVPTS > "
+"AC0。相应地，这些方法的精度通常也预期遵循相同的趋势：FIC-NEVPT2 > NEVPTS > AC0。{cite}`guo2025nevpts`"
 
 #: ../../source/contents/modelchemistries/ac0nevs.md:12
 #, python-format
 msgid "The methods are requested in the `%casscf` block as follows:"
-msgstr ""
+msgstr "这些方法在 `%casscf` 块中请求，如下所示："
 
 #: ../../source/contents/modelchemistries/ac0nevs.md:28
 msgid "Keywords"
@@ -71,7 +80,7 @@ msgstr "关键字"
 #: ../../source/contents/modelchemistries/ac0nevs.md:33
 #, python-format
 msgid "`%casscf` keywords relevant to AC0 and NEVPTS calculations."
-msgstr ""
+msgstr "与 AC0 和 NEVPTS 计算相关的 `%casscf` 关键字。"
 
 #: ../../source/contents/modelchemistries/ac0nevs.md:37
 msgid "Keyword"
@@ -95,7 +104,7 @@ msgstr "`AC0`"
 
 #: ../../source/contents/modelchemistries/ac0nevs.md:43
 msgid "Use the Linearized Adiabatic Connection method"
-msgstr ""
+msgstr "使用线性化绝热连接方法"
 
 #: ../../source/contents/modelchemistries/ac0nevs.md:46
 msgid "`NEVPTS`"
@@ -103,7 +112,7 @@ msgstr "`NEVPTS`"
 
 #: ../../source/contents/modelchemistries/ac0nevs.md:47
 msgid "Use N-Electron Valence Perturbation Theory within Singles"
-msgstr ""
+msgstr "使用单激发 N 电子价态微扰理论"
 
 #: ../../source/contents/modelchemistries/ac0nevs.md:49
 msgid "`TrafoStep`"
@@ -115,4 +124,4 @@ msgstr "`RI`"
 
 #: ../../source/contents/modelchemistries/ac0nevs.md:51
 msgid "Use the RI approximation for CASSCF and AC0/NEVPTS"
-msgstr ""
+msgstr "对 CASSCF 和 AC0/NEVPTS 使用 RI 近似"

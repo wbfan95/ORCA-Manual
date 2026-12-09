@@ -43,7 +43,7 @@ msgid ""
 "ORCA."
 msgstr ""
 "性质文件在 ORCA 中主要有两种用途。第一种用途是作为 *Compound* 脚本语言的基础。*Compound* "
-"读取所有与性质相关的信息都通过性质文件进行，而不是通过解析 ORCA 输出。性质文件的第二种用途是便于其他程序或潜在的 GUI 与 ORCA 建立接口。"
+"从性质文件读取所有与性质相关的信息，而不是解析 ORCA 输出。性质文件的第二种用途是便于其他程序或潜在的 GUI 与 ORCA 建立接口。"
 
 #: ../../source/contents/utilitiesvisualization/property_file.md:11
 msgid ""
@@ -329,27 +329,27 @@ msgstr "可用性质列表"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:34
 msgid "Property[^name]"
-msgstr ""
+msgstr "属性[^name]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:35
 msgid "M[^multiple]"
-msgstr ""
+msgstr "多重度[^multiple]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:36
 msgid "Component"
-msgstr ""
+msgstr "分量"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:37
 msgid "T[^type]"
-msgstr ""
+msgstr "类型[^type]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:38
 msgid "O[^optional]"
-msgstr ""
+msgstr "可选[^optional]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:39
 msgid "L[^list]"
-msgstr ""
+msgstr "列表[^list]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:40
 msgid "Description"
@@ -357,12 +357,12 @@ msgstr "说明"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:41
 msgid "Units"
-msgstr ""
+msgstr "单位"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:42
 #, python-brace-format
 msgid "{rspan}`18` `AutoCI_Energies` <br> [`Energy`]"
-msgstr ""
+msgstr "{rspan}`18` `AutoCI_Energies` <br> [`Energy`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:43
 #, python-brace-format
@@ -9833,7 +9833,7 @@ msgstr "`Mult`"
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:19793
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:19799
 msgid "AI"
-msgstr ""
+msgstr "AI"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:96
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:1276
@@ -10298,12 +10298,12 @@ msgstr "`S2`"
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:15846
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:17900
 msgid "<S**2> expectation value, ideal: (Mult-1)*(Mult+1)/4"
-msgstr ""
+msgstr "<S**2> 期望值，理想值：(Mult-1)*(Mult+1)/4"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:158
 #, python-brace-format
 msgid "{rspan}`10` `AutoCI_Dipole_Moment` <br> [`Dipole_Moment`]"
-msgstr ""
+msgstr "{rspan}`10` `AutoCI_Dipole_Moment` <br> [`Dipole_Moment`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:159
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:319
@@ -11099,7 +11099,7 @@ msgstr "`dipoleTotal`"
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18280
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18348
 msgid "Total"
-msgstr ""
+msgstr "总计"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:184
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:1694
@@ -12050,7 +12050,7 @@ msgstr "`QFAC`"
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:14924
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:16032
 msgid "Prefactor"
-msgstr ""
+msgstr "前因子"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:294
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:1804
@@ -12152,7 +12152,7 @@ msgstr "`VEigenvalues`"
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:16278
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:16456
 msgid "Eigenvalues"
-msgstr ""
+msgstr "本征值"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:306
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:338
@@ -12280,7 +12280,7 @@ msgstr "`orientation`"
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:16284
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:16450
 msgid "Eigenvectors"
-msgstr ""
+msgstr "特征向量"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:312
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:1822
@@ -12301,7 +12301,7 @@ msgstr "`VIso`"
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:318
 #, python-brace-format
 msgid "{rspan}`10` `AutoCI_Polarizability` <br> [`Polarizability`]"
-msgstr ""
+msgstr "{rspan}`10` `AutoCI_Polarizability` <br> [`Polarizability`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:320
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:1830
@@ -12351,7 +12351,7 @@ msgstr "`rawCartesian`"
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:14963
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:16071
 msgid "a.u"
-msgstr ""
+msgstr "a.u"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:332
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:1842
@@ -12420,7 +12420,7 @@ msgstr "原子各向同性极化率"
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:386
 #, python-brace-format
 msgid "{rspan}`11` `AutoCI_Quadrupole_Moment` <br> [`Quadrupole_Moment`]"
-msgstr ""
+msgstr "{rspan}`11` `AutoCI_Quadrupole_Moment` <br> [`Quadrupole_Moment`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:387
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:1897
@@ -12634,7 +12634,7 @@ msgstr "原子四极矩（NAtoms * XX, YY, ZZ, XY, XZ, YZ）"
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:460
 #, python-brace-format
 msgid "{rspan}`14` `AutoCI_A_Tensor` <br> [`A_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `AutoCI_A_Tensor` <br> [`A_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:504
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:2014
@@ -12688,7 +12688,7 @@ msgstr "`PFAC`"
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:16266
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:16364
 msgid "Prefactor PFAC=alpha**2 * ge * gN * be * bN (in MHz.au**3)"
-msgstr ""
+msgstr "前因子 PFAC=alpha**2 * ge * gN * be * bN (单位为 MHz.au**3)"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:528
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:2038
@@ -12741,7 +12741,7 @@ msgstr "`AIso`"
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:552
 #, python-brace-format
 msgid "{rspan}`14` `AUTOCI_Chemical_Shift` <br> [`Chemical_Shift`]"
-msgstr ""
+msgstr "{rspan}`14` `AUTOCI_Chemical_Shift` <br> [`Chemical_Shift`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:602
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:2112
@@ -12881,7 +12881,7 @@ msgstr "`saniso`"
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:644
 #, python-brace-format
 msgid "{rspan}`9` `AutoCI_D_Tensor` <br> [`D_Tensor`]"
-msgstr ""
+msgstr "{rspan}`9` `AutoCI_D_Tensor` <br> [`D_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:645
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:2155
@@ -13085,7 +13085,7 @@ msgstr "`E`"
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:706
 #, python-brace-format
 msgid "{rspan}`14` `AutoCI_G_Tensor` <br> [`G_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `AutoCI_G_Tensor` <br> [`G_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:708
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:2218
@@ -13343,7 +13343,7 @@ msgstr "`Delta_g_iso`"
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:798
 #, python-brace-format
 msgid "{rspan}`13` `AutoCI_Spin_Spin_Coupling` <br> [`Spin_Spin_Coupling`]"
-msgstr ""
+msgstr "{rspan}`13` `AutoCI_Spin_Spin_Coupling` <br> [`Spin_Spin_Coupling`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:799
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:885
@@ -13698,7 +13698,7 @@ msgstr "各原子核对的自旋–自旋耦合常数"
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:884
 #, python-brace-format
 msgid "{rspan}`13` `AutoCI_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
-msgstr ""
+msgstr "{rspan}`13` `AutoCI_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:892
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:978
@@ -13878,7 +13878,7 @@ msgstr "`DensType`"
 msgid ""
 "Type of density (electron/spin ...). 0->Unknow, 1->Electronic, 2->Spin, "
 "3->Trans/Electronic, 4->Tran/Spin"
-msgstr ""
+msgstr "密度类型（电子/自旋等）。0->未知，1->电子密度，2->自旋密度，3->电子跃迁密度，4->自旋跃迁密度"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:904
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:990
@@ -14059,7 +14059,7 @@ msgstr "`DensLevel`"
 msgid ""
 "// Source of density: relaxed, unrelaxed, ... 0->Unknown, 1->Linearized, "
 "2->Unrelaxed, 3->Relaxed"
-msgstr ""
+msgstr "// 密度来源：弛豫、非弛豫等。0->未知，1->线性化，2->非弛豫，3->弛豫"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:916
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:1002
@@ -14597,23 +14597,24 @@ msgstr "`Temperature`"
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:970
 #, python-brace-format
 msgid "{rspan}`13` `AutoCI_ECD_Spectrum` <br> [`ECD_Spectrum`]"
-msgstr ""
+msgstr "{rspan}`13` `AutoCI_ECD_Spectrum` <br> [`ECD_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:1056
 #, python-brace-format
 msgid ""
 "{rspan}`13` `AutoCI_MRCI_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
 msgstr ""
+"{rspan}`13` `AutoCI_MRCI_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:1142
 #, python-brace-format
 msgid "{rspan}`13` `AutoCI_MRCI_ECD_Spectrum` <br> [`ECD_Spectrum`]"
-msgstr ""
+msgstr "{rspan}`13` `AutoCI_MRCI_ECD_Spectrum` <br> [`ECD_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:1228
 #, python-brace-format
 msgid "{rspan}`17` `CAS_DCD_Energies` <br> [`Energy`]"
-msgstr ""
+msgstr "{rspan}`17` `CAS_DCD_Energies` <br> [`Energy`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:1229
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:1339
@@ -14683,175 +14684,178 @@ msgstr "`numOfFCElectrons`"
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:1338
 #, python-brace-format
 msgid "{rspan}`17` `CAS_MSPT2_Energies` <br> [`Energy`]"
-msgstr ""
+msgstr "{rspan}`17` `CAS_MSPT2_Energies` <br> [`Energy`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:1448
 #, python-brace-format
 msgid "{rspan}`17` `CAS_PT2_Energies` <br> [`Energy`]"
-msgstr ""
+msgstr "{rspan}`17` `CAS_PT2_Energies` <br> [`Energy`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:1558
 #, python-brace-format
 msgid "{rspan}`17` `CAS_SCF_Energies` <br> [`Energy`]"
-msgstr ""
+msgstr "{rspan}`17` `CAS_SCF_Energies` <br> [`Energy`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:1668
 #, python-brace-format
 msgid "{rspan}`10` `CASSCF_Dipole_Moment` <br> [`Dipole_Moment`]"
-msgstr ""
+msgstr "{rspan}`10` `CASSCF_Dipole_Moment` <br> [`Dipole_Moment`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:1736
 #, python-brace-format
 msgid "{rspan}`14` `CASSCF_EFG_Tensor` <br> [`EFG_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `CASSCF_EFG_Tensor` <br> [`EFG_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:1828
 #, python-brace-format
 msgid "{rspan}`10` `CASSCF_Polarizability` <br> [`Polarizability`]"
-msgstr ""
+msgstr "{rspan}`10` `CASSCF_Polarizability` <br> [`Polarizability`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:1896
 #, python-brace-format
 msgid "{rspan}`11` `CASSCF_Quadrupole_Moment` <br> [`Quadrupole_Moment`]"
-msgstr ""
+msgstr "{rspan}`11` `CASSCF_Quadrupole_Moment` <br> [`Quadrupole_Moment`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:1970
 #, python-brace-format
 msgid "{rspan}`14` `CASSCF_A_Tensor` <br> [`A_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `CASSCF_A_Tensor` <br> [`A_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:2062
 #, python-brace-format
 msgid "{rspan}`14` `CASSCF_Chemical_Shift` <br> [`Chemical_Shift`]"
-msgstr ""
+msgstr "{rspan}`14` `CASSCF_Chemical_Shift` <br> [`Chemical_Shift`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:2154
 #, python-brace-format
 msgid "{rspan}`9` `CASSCF_D_Tensor` <br> [`D_Tensor`]"
-msgstr ""
+msgstr "{rspan}`9` `CASSCF_D_Tensor` <br> [`D_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:2216
 #, python-brace-format
 msgid "{rspan}`14` `CASSCF_G_Tensor` <br> [`G_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `CASSCF_G_Tensor` <br> [`G_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:2308
 #, python-brace-format
 msgid "{rspan}`13` `CASSCF_Spin_Spin_Coupling` <br> [`Spin_Spin_Coupling`]"
-msgstr ""
+msgstr "{rspan}`13` `CASSCF_Spin_Spin_Coupling` <br> [`Spin_Spin_Coupling`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:2394
 #, python-brace-format
 msgid "{rspan}`9` `D_Tensor_CASSCF_2ndOrder` <br> [`D_Tensor`]"
-msgstr ""
+msgstr "{rspan}`9` `D_Tensor_CASSCF_2ndOrder` <br> [`D_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:2456
 #, python-brace-format
 msgid "{rspan}`9` `D_Tensor_CASSCF_2ndOrder_ES` <br> [`D_Tensor`]"
-msgstr ""
+msgstr "{rspan}`9` `D_Tensor_CASSCF_2ndOrder_ES` <br> [`D_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:2518
 #, python-brace-format
 msgid "{rspan}`9` `D_Tensor_CASSCF_Heff` <br> [`D_Tensor`]"
-msgstr ""
+msgstr "{rspan}`9` `D_Tensor_CASSCF_Heff` <br> [`D_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:2580
 #, python-brace-format
 msgid "{rspan}`9` `D_Tensor_CASSCF_Heff_ES` <br> [`D_Tensor`]"
-msgstr ""
+msgstr "{rspan}`9` `D_Tensor_CASSCF_Heff_ES` <br> [`D_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:2642
 #, python-brace-format
 msgid "{rspan}`9` `D_Tensor_NEVPT2_2ndOrder` <br> [`D_Tensor`]"
-msgstr ""
+msgstr "{rspan}`9` `D_Tensor_NEVPT2_2ndOrder` <br> [`D_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:2704
 #, python-brace-format
 msgid "{rspan}`9` `D_Tensor_NEVPT2_2ndOrder_ES` <br> [`D_Tensor`]"
-msgstr ""
+msgstr "{rspan}`9` `D_Tensor_NEVPT2_2ndOrder_ES` <br> [`D_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:2766
 #, python-brace-format
 msgid "{rspan}`9` `D_Tensor_NEVPT2_Heff` <br> [`D_Tensor`]"
-msgstr ""
+msgstr "{rspan}`9` `D_Tensor_NEVPT2_Heff` <br> [`D_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:2828
 #, python-brace-format
 msgid "{rspan}`9` `D_Tensor_NEVPT2_Heff_ES` <br> [`D_Tensor`]"
-msgstr ""
+msgstr "{rspan}`9` `D_Tensor_NEVPT2_Heff_ES` <br> [`D_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:2890
 #, python-brace-format
 msgid "{rspan}`9` `D_Tensor_CUSTOM_2ndOrder` <br> [`D_Tensor`]"
-msgstr ""
+msgstr "{rspan}`9` `D_Tensor_CUSTOM_2ndOrder` <br> [`D_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:2952
 #, python-brace-format
 msgid "{rspan}`9` `D_Tensor_CUSTOM_2ndOrder_ES` <br> [`D_Tensor`]"
-msgstr ""
+msgstr "{rspan}`9` `D_Tensor_CUSTOM_2ndOrder_ES` <br> [`D_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:3014
 #, python-brace-format
 msgid "{rspan}`9` `D_Tensor_CUSTOM_Heff` <br> [`D_Tensor`]"
-msgstr ""
+msgstr "{rspan}`9` `D_Tensor_CUSTOM_Heff` <br> [`D_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:3076
 #, python-brace-format
 msgid "{rspan}`9` `D_Tensor_CUSTOM_Heff_ES` <br> [`D_Tensor`]"
-msgstr ""
+msgstr "{rspan}`9` `D_Tensor_CUSTOM_Heff_ES` <br> [`D_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:3138
 #, python-brace-format
 msgid "{rspan}`14` `G_Tensor_CASSCF_2ndOrder` <br> [`G_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `G_Tensor_CASSCF_2ndOrder` <br> [`G_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:3230
 #, python-brace-format
 msgid "{rspan}`14` `G_Tensor_CASSCF_Heff` <br> [`G_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `G_Tensor_CASSCF_Heff` <br> [`G_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:3322
 #, python-brace-format
 msgid "{rspan}`14` `G_Tensor_NEVPT2_2ndOrder` <br> [`G_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `G_Tensor_NEVPT2_2ndOrder` <br> [`G_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:3414
 #, python-brace-format
 msgid "{rspan}`14` `G_Tensor_NEVPT2_Heff` <br> [`G_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `G_Tensor_NEVPT2_Heff` <br> [`G_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:3506
 #, python-brace-format
 msgid "{rspan}`14` `G_Tensor_CUSTOM_2ndOrder` <br> [`G_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `G_Tensor_CUSTOM_2ndOrder` <br> [`G_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:3598
 #, python-brace-format
 msgid "{rspan}`14` `G_Tensor_CUSTOM_Heff` <br> [`G_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `G_Tensor_CUSTOM_Heff` <br> [`G_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:3690
 #, python-brace-format
 msgid "{rspan}`13` `CASSCF_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
-msgstr ""
+msgstr "{rspan}`13` `CASSCF_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:3776
 #, python-brace-format
 msgid ""
 "{rspan}`13` `CASSCF_PT_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
 msgstr ""
+"{rspan}`13` `CASSCF_PT_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:3862
 #, python-brace-format
 msgid ""
 "{rspan}`13` `CASSCF_QDPT_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
 msgstr ""
+"{rspan}`13` `CASSCF_QDPT_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:3948
 #, python-brace-format
 msgid ""
 "{rspan}`13` `CASSCF_DCD_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
 msgstr ""
+"{rspan}`13` `CASSCF_DCD_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:4034
 #, python-brace-format
@@ -14859,38 +14863,41 @@ msgid ""
 "{rspan}`13` `CASSCF_PT_Energies_Absorption_Spectrum` <br> "
 "[`Absorption_Spectrum`]"
 msgstr ""
+"{rspan}`13` `CASSCF_PT_Energies_Absorption_Spectrum` <br> "
+"[`Absorption_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:4120
 #, python-brace-format
 msgid ""
 "{rspan}`13` `CASSCF_Custom_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
 msgstr ""
+"{rspan}`13` `CASSCF_Custom_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:4206
 #, python-brace-format
 msgid "{rspan}`13` `CASSCF_ECD_Spectrum` <br> [`ECD_Spectrum`]"
-msgstr ""
+msgstr "{rspan}`13` `CASSCF_ECD_Spectrum` <br> [`ECD_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:4292
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:4550
 #, python-brace-format
 msgid "{rspan}`13` `CASSCF_PT_ECD_Spectrum` <br> [`ECD_Spectrum`]"
-msgstr ""
+msgstr "{rspan}`13` `CASSCF_PT_ECD_Spectrum` <br> [`ECD_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:4378
 #, python-brace-format
 msgid "{rspan}`13` `CASSCF_QDPT_ECD_Spectrum` <br> [`ECD_Spectrum`]"
-msgstr ""
+msgstr "{rspan}`13` `CASSCF_QDPT_ECD_Spectrum` <br> [`ECD_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:4464
 #, python-brace-format
 msgid "{rspan}`13` `CASSCF_DCD_ECD_Spectrum` <br> [`ECD_Spectrum`]"
-msgstr ""
+msgstr "{rspan}`13` `CASSCF_DCD_ECD_Spectrum` <br> [`ECD_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:4636
 #, python-brace-format
 msgid "{rspan}`13` `CASSCF_Custom_ECD_Spectrum` <br> [`ECD_Spectrum`]"
-msgstr ""
+msgstr "{rspan}`13` `CASSCF_Custom_ECD_Spectrum` <br> [`ECD_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:4722
 #, python-brace-format
@@ -14919,7 +14926,7 @@ msgstr "`energies`"
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:4748
 #, python-brace-format
 msgid "{rspan}`16` `CIS_Energies` <br> [`Energy`]"
-msgstr ""
+msgstr "{rspan}`16` `CIS_Energies` <br> [`Energy`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:4749
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:12655
@@ -14962,7 +14969,7 @@ msgstr "(D) 校正算法"
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:4852
 #, python-brace-format
 msgid "{rspan}`7` `CIS_Nuc_Gradient` <br> [`Nuclear_Gradient`]"
-msgstr ""
+msgstr "{rspan}`7` `CIS_Nuc_Gradient` <br> [`Nuclear_Gradient`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:4853
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:9297
@@ -15014,57 +15021,57 @@ msgstr "`grad`"
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:4902
 #, python-brace-format
 msgid "{rspan}`10` `CIS_Dipole_Moment` <br> [`Dipole_Moment`]"
-msgstr ""
+msgstr "{rspan}`10` `CIS_Dipole_Moment` <br> [`Dipole_Moment`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:4970
 #, python-brace-format
 msgid "{rspan}`14` `CIS_EFG_Tensor` <br> [`EFG_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `CIS_EFG_Tensor` <br> [`EFG_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:5062
 #, python-brace-format
 msgid "{rspan}`10` `CIS_Polarizability` <br> [`Polarizability`]"
-msgstr ""
+msgstr "{rspan}`10` `CIS_Polarizability` <br> [`Polarizability`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:5130
 #, python-brace-format
 msgid "{rspan}`11` `CIS_Quadrupole_Moment` <br> [`Quadrupole_Moment`]"
-msgstr ""
+msgstr "{rspan}`11` `CIS_Quadrupole_Moment` <br> [`Quadrupole_Moment`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:5204
 #, python-brace-format
 msgid "{rspan}`14` `CIS_A_Tensor` <br> [`A_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `CIS_A_Tensor` <br> [`A_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:5296
 #, python-brace-format
 msgid "{rspan}`14` `CIS_Chemical_Shift` <br> [`Chemical_Shift`]"
-msgstr ""
+msgstr "{rspan}`14` `CIS_Chemical_Shift` <br> [`Chemical_Shift`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:5388
 #, python-brace-format
 msgid "{rspan}`9` `CIS_D_Tensor` <br> [`D_Tensor`]"
-msgstr ""
+msgstr "{rspan}`9` `CIS_D_Tensor` <br> [`D_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:5450
 #, python-brace-format
 msgid "{rspan}`14` `CIS_G_Tensor` <br> [`G_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `CIS_G_Tensor` <br> [`G_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:5542
 #, python-brace-format
 msgid "{rspan}`13` `CIS_Spin_Spin_Coupling` <br> [`Spin_Spin_Coupling`]"
-msgstr ""
+msgstr "{rspan}`13` `CIS_Spin_Spin_Coupling` <br> [`Spin_Spin_Coupling`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:5628
 #, python-brace-format
 msgid "{rspan}`13` `CIS_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
-msgstr ""
+msgstr "{rspan}`13` `CIS_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:5714
 #, python-brace-format
 msgid "{rspan}`13` `CIS_ECD_Spectrum` <br> [`ECD_Spectrum`]"
-msgstr ""
+msgstr "{rspan}`13` `CIS_ECD_Spectrum` <br> [`ECD_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:5800
 #, python-brace-format
@@ -15451,57 +15458,57 @@ msgstr "振动模式"
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:6516
 #, python-brace-format
 msgid "{rspan}`10` `ICE_Dipole_Moment` <br> [`Dipole_Moment`]"
-msgstr ""
+msgstr "{rspan}`10` `ICE_Dipole_Moment` <br> [`Dipole_Moment`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:6584
 #, python-brace-format
 msgid "{rspan}`14` `ICE_EFG_Tensor` <br> [`EFG_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `ICE_EFG_Tensor` <br> [`EFG_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:6676
 #, python-brace-format
 msgid "{rspan}`10` `ICE_Polarizability` <br> [`Polarizability`]"
-msgstr ""
+msgstr "{rspan}`10` `ICE_Polarizability` <br> [`Polarizability`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:6744
 #, python-brace-format
 msgid "{rspan}`11` `ICE_Quadrupole_Moment` <br> [`Quadrupole_Moment`]"
-msgstr ""
+msgstr "{rspan}`11` `ICE_Quadrupole_Moment` <br> [`Quadrupole_Moment`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:6818
 #, python-brace-format
 msgid "{rspan}`14` `ICE_A_Tensor` <br> [`A_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `ICE_A_Tensor` <br> [`A_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:6910
 #, python-brace-format
 msgid "{rspan}`14` `ICE_Chemical_Shift` <br> [`Chemical_Shift`]"
-msgstr ""
+msgstr "{rspan}`14` `ICE_Chemical_Shift` <br> [`Chemical_Shift`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:7002
 #, python-brace-format
 msgid "{rspan}`9` `ICE_D_Tensor` <br> [`D_Tensor`]"
-msgstr ""
+msgstr "{rspan}`9` `ICE_D_Tensor` <br> [`D_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:7064
 #, python-brace-format
 msgid "{rspan}`14` `ICE_G_Tensor` <br> [`G_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `ICE_G_Tensor` <br> [`G_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:7156
 #, python-brace-format
 msgid "{rspan}`13` `ICE_Spin_Spin_Coupling` <br> [`Spin_Spin_Coupling`]"
-msgstr ""
+msgstr "{rspan}`13` `ICE_Spin_Spin_Coupling` <br> [`Spin_Spin_Coupling`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:7242
 #, python-brace-format
 msgid "{rspan}`13` `ICE_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
-msgstr ""
+msgstr "{rspan}`13` `ICE_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:7328
 #, python-brace-format
 msgid "{rspan}`13` `ICE_ECD_Spectrum` <br> [`ECD_Spectrum`]"
-msgstr ""
+msgstr "{rspan}`13` `ICE_ECD_Spectrum` <br> [`ECD_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:7414
 #, python-brace-format
@@ -15560,12 +15567,12 @@ msgstr "`Converged`"
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:7484
 #, python-brace-format
 msgid "{rspan}`13` `LFT_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
-msgstr ""
+msgstr "{rspan}`13` `LFT_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:7570
 #, python-brace-format
 msgid "{rspan}`13` `LFT_ECD_Spectrum` <br> [`ECD_Spectrum`]"
-msgstr ""
+msgstr "{rspan}`13` `LFT_ECD_Spectrum` <br> [`ECD_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:7656
 #, python-brace-format
@@ -15590,14 +15597,14 @@ msgstr "`AisoDeri1Raw`"
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:7826
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:16370
 msgid "Derivative of Aiso: d1x d1y d1z... d3Nx d3Ny d3Nz"
-msgstr ""
+msgstr "Aiso 的导数：d1x d1y d1z... d3Nx d3Ny d3Nz"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:7827
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:7833
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:16371
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:16377
 msgid "MHz Bohr-1"
-msgstr ""
+msgstr "MHz Bohr⁻¹"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:7828
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:16372
@@ -15610,6 +15617,8 @@ msgid ""
 "Derivative of Adip:  rows: d1x d1y d1z... d3Nx d3Ny d3Nz (geometric "
 "perturbation), cols: xx, yy, zz, xy, xz, yz (spin-dipolar perturbation)"
 msgstr ""
+"Adip 的导数：行：d1x d1y d1z... d3Nx d3Ny d3Nz（几何微扰），列：xx, yy, zz, xy, xz, "
+"yz（自旋偶极微扰）"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:7834
 #, python-brace-format
@@ -15629,7 +15638,7 @@ msgstr "{rspan}`14` `G_Tensor`"
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:8080
 #, python-brace-format
 msgid "{rspan}`10` ``"
-msgstr ""
+msgstr "{rspan}`10` ``"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:8082
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:16626
@@ -15719,62 +15728,62 @@ msgstr "{rspan}`13` `Spin_Spin_Coupling`"
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:8234
 #, python-brace-format
 msgid "{rspan}`10` `MCRPA_Dipole_Moment` <br> [`Dipole_Moment`]"
-msgstr ""
+msgstr "{rspan}`10` `MCRPA_Dipole_Moment` <br> [`Dipole_Moment`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:8302
 #, python-brace-format
 msgid "{rspan}`14` `MCRPA_EFG_Tensor` <br> [`EFG_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `MCRPA_EFG_Tensor` <br> [`EFG_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:8394
 #, python-brace-format
 msgid "{rspan}`10` `MCRPA_Polarizability` <br> [`Polarizability`]"
-msgstr ""
+msgstr "{rspan}`10` `MCRPA_Polarizability` <br> [`Polarizability`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:8462
 #, python-brace-format
 msgid "{rspan}`11` `MCRPA_Quadrupole_Moment` <br> [`Quadrupole_Moment`]"
-msgstr ""
+msgstr "{rspan}`11` `MCRPA_Quadrupole_Moment` <br> [`Quadrupole_Moment`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:8536
 #, python-brace-format
 msgid "{rspan}`14` `MCRPA_A_Tensor` <br> [`A_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `MCRPA_A_Tensor` <br> [`A_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:8628
 #, python-brace-format
 msgid "{rspan}`14` `MCRPA_Chemical_Shift` <br> [`Chemical_Shift`]"
-msgstr ""
+msgstr "{rspan}`14` `MCRPA_Chemical_Shift` <br> [`Chemical_Shift`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:8720
 #, python-brace-format
 msgid "{rspan}`9` `MCRPA_D_Tensor` <br> [`D_Tensor`]"
-msgstr ""
+msgstr "{rspan}`9` `MCRPA_D_Tensor` <br> [`D_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:8782
 #, python-brace-format
 msgid "{rspan}`14` `MCRPA_G_Tensor` <br> [`G_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `MCRPA_G_Tensor` <br> [`G_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:8874
 #, python-brace-format
 msgid "{rspan}`13` `MCRPA_Spin_Spin_Coupling` <br> [`Spin_Spin_Coupling`]"
-msgstr ""
+msgstr "{rspan}`13` `MCRPA_Spin_Spin_Coupling` <br> [`Spin_Spin_Coupling`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:8960
 #, python-brace-format
 msgid "{rspan}`13` `MCRPA_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
-msgstr ""
+msgstr "{rspan}`13` `MCRPA_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:9046
 #, python-brace-format
 msgid "{rspan}`13` `MCRPA_ECD_Spectrum` <br> [`ECD_Spectrum`]"
-msgstr ""
+msgstr "{rspan}`13` `MCRPA_ECD_Spectrum` <br> [`ECD_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:9132
 #, python-brace-format
 msgid "{rspan}`26` `MDCI_Energies` <br> [`Energy`]"
-msgstr ""
+msgstr "{rspan}`26` `MDCI_Energies` <br> [`Energy`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:9133
 #, python-brace-format
@@ -15856,67 +15865,67 @@ msgstr "三激发校正能量"
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:9296
 #, python-brace-format
 msgid "{rspan}`7` `MDCI_Nuc_Gradient` <br> [`Nuclear_Gradient`]"
-msgstr ""
+msgstr "{rspan}`7` `MDCI_Nuc_Gradient` <br> [`Nuclear_Gradient`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:9346
 #, python-brace-format
 msgid "{rspan}`10` `MDCI_Dipole_Moment` <br> [`Dipole_Moment`]"
-msgstr ""
+msgstr "{rspan}`10` `MDCI_Dipole_Moment` <br> [`Dipole_Moment`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:9414
 #, python-brace-format
 msgid "{rspan}`14` `MDCI_EFG_Tensor` <br> [`EFG_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `MDCI_EFG_Tensor` <br> [`EFG_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:9506
 #, python-brace-format
 msgid "{rspan}`10` `MDCI_Polarizability` <br> [`Polarizability`]"
-msgstr ""
+msgstr "{rspan}`10` `MDCI_Polarizability` <br> [`Polarizability`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:9574
 #, python-brace-format
 msgid "{rspan}`11` `MDCI_Quadrupole_Moment` <br> [`Quadrupole_Moment`]"
-msgstr ""
+msgstr "{rspan}`11` `MDCI_Quadrupole_Moment` <br> [`Quadrupole_Moment`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:9648
 #, python-brace-format
 msgid "{rspan}`14` `MDCI_A_Tensor` <br> [`A_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `MDCI_A_Tensor` <br> [`A_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:9740
 #, python-brace-format
 msgid "{rspan}`14` `MDCI_Chemical_Shift` <br> [`Chemical_Shift`]"
-msgstr ""
+msgstr "{rspan}`14` `MDCI_Chemical_Shift` <br> [`Chemical_Shift`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:9832
 #, python-brace-format
 msgid "{rspan}`9` `MDCI_D_Tensor` <br> [`D_Tensor`]"
-msgstr ""
+msgstr "{rspan}`9` `MDCI_D_Tensor` <br> [`D_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:9894
 #, python-brace-format
 msgid "{rspan}`14` `MDCI_G_Tensor` <br> [`G_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `MDCI_G_Tensor` <br> [`G_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:9986
 #, python-brace-format
 msgid "{rspan}`13` `MDCI_Spin_Spin_Coupling` <br> [`Spin_Spin_Coupling`]"
-msgstr ""
+msgstr "{rspan}`13` `MDCI_Spin_Spin_Coupling` <br> [`Spin_Spin_Coupling`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:10072
 #, python-brace-format
 msgid "{rspan}`13` `MDCI_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
-msgstr ""
+msgstr "{rspan}`13` `MDCI_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:10158
 #, python-brace-format
 msgid "{rspan}`13` `MDCI_ECD_Spectrum` <br> [`ECD_Spectrum`]"
-msgstr ""
+msgstr "{rspan}`13` `MDCI_ECD_Spectrum` <br> [`ECD_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:10244
 #, python-brace-format
 msgid "{rspan}`14` `MP2_Energies` <br> [`Energy`]"
-msgstr ""
+msgstr "{rspan}`14` `MP2_Energies` <br> [`Energy`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:10256
 msgid "MP2 correlation energy for each state"
@@ -15925,137 +15934,137 @@ msgstr "各态的 MP2 相关能"
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:10336
 #, python-brace-format
 msgid "{rspan}`7` `MP2_Nuc_Gradient` <br> [`Nuclear_Gradient`]"
-msgstr ""
+msgstr "{rspan}`7` `MP2_Nuc_Gradient` <br> [`Nuclear_Gradient`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:10386
 #, python-brace-format
 msgid "{rspan}`10` `MP2_Dipole_Moment` <br> [`Dipole_Moment`]"
-msgstr ""
+msgstr "{rspan}`10` `MP2_Dipole_Moment` <br> [`Dipole_Moment`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:10454
 #, python-brace-format
 msgid "{rspan}`14` `MP2_EFG_Tensor` <br> [`EFG_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `MP2_EFG_Tensor` <br> [`EFG_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:10546
 #, python-brace-format
 msgid "{rspan}`10` `MP2_Polarizability` <br> [`Polarizability`]"
-msgstr ""
+msgstr "{rspan}`10` `MP2_Polarizability` <br> [`Polarizability`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:10614
 #, python-brace-format
 msgid "{rspan}`11` `MP2_Quadrupole_Moment` <br> [`Quadrupole_Moment`]"
-msgstr ""
+msgstr "{rspan}`11` `MP2_Quadrupole_Moment` <br> [`Quadrupole_Moment`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:10688
 #, python-brace-format
 msgid "{rspan}`14` `MP2_A_Tensor` <br> [`A_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `MP2_A_Tensor` <br> [`A_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:10780
 #, python-brace-format
 msgid "{rspan}`14` `MP2_Chemical_Shift` <br> [`Chemical_Shift`]"
-msgstr ""
+msgstr "{rspan}`14` `MP2_Chemical_Shift` <br> [`Chemical_Shift`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:10872
 #, python-brace-format
 msgid "{rspan}`9` `MP2_D_Tensor` <br> [`D_Tensor`]"
-msgstr ""
+msgstr "{rspan}`9` `MP2_D_Tensor` <br> [`D_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:10934
 #, python-brace-format
 msgid "{rspan}`14` `MP2_G_Tensor` <br> [`G_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `MP2_G_Tensor` <br> [`G_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:11026
 #, python-brace-format
 msgid "{rspan}`13` `MP2_Spin_Spin_Coupling` <br> [`Spin_Spin_Coupling`]"
-msgstr ""
+msgstr "{rspan}`13` `MP2_Spin_Spin_Coupling` <br> [`Spin_Spin_Coupling`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:11112
 #, python-brace-format
 msgid "{rspan}`13` `MP2_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
-msgstr ""
+msgstr "{rspan}`13` `MP2_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:11198
 #, python-brace-format
 msgid "{rspan}`13` `MP2_ECD_Spectrum` <br> [`ECD_Spectrum`]"
-msgstr ""
+msgstr "{rspan}`13` `MP2_ECD_Spectrum` <br> [`ECD_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:11284
 #, python-brace-format
 msgid "{rspan}`10` `MRCI_Dipole_Moment` <br> [`Dipole_Moment`]"
-msgstr ""
+msgstr "{rspan}`10` `MRCI_Dipole_Moment` <br> [`Dipole_Moment`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:11352
 #, python-brace-format
 msgid "{rspan}`14` `MRCI_EFG_Tensor` <br> [`EFG_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `MRCI_EFG_Tensor` <br> [`EFG_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:11444
 #, python-brace-format
 msgid "{rspan}`10` `MRCI_Polarizability` <br> [`Polarizability`]"
-msgstr ""
+msgstr "{rspan}`10` `MRCI_Polarizability` <br> [`Polarizability`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:11512
 #, python-brace-format
 msgid "{rspan}`11` `MRCI_Quadrupole_Moment` <br> [`Quadrupole_Moment`]"
-msgstr ""
+msgstr "{rspan}`11` `MRCI_Quadrupole_Moment` <br> [`Quadrupole_Moment`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:11586
 #, python-brace-format
 msgid "{rspan}`14` `MRCI_A_Tensor` <br> [`A_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `MRCI_A_Tensor` <br> [`A_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:11678
 #, python-brace-format
 msgid "{rspan}`14` `MRCI_Chemical_Shift` <br> [`Chemical_Shift`]"
-msgstr ""
+msgstr "{rspan}`14` `MRCI_Chemical_Shift` <br> [`Chemical_Shift`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:11770
 #, python-brace-format
 msgid "{rspan}`9` `MRCI_D_Tensor` <br> [`D_Tensor`]"
-msgstr ""
+msgstr "{rspan}`9` `MRCI_D_Tensor` <br> [`D_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:11832
 #, python-brace-format
 msgid "{rspan}`14` `MRCI_G_Tensor` <br> [`G_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `MRCI_G_Tensor` <br> [`G_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:11924
 #, python-brace-format
 msgid "{rspan}`13` `MRCI_Spin_Spin_Coupling` <br> [`Spin_Spin_Coupling`]"
-msgstr ""
+msgstr "{rspan}`13` `MRCI_Spin_Spin_Coupling` <br> [`Spin_Spin_Coupling`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:12010
 #, python-brace-format
 msgid "{rspan}`9` `D_Tensor_MRCI_2ndOrder` <br> [`D_Tensor`]"
-msgstr ""
+msgstr "{rspan}`9` `D_Tensor_MRCI_2ndOrder` <br> [`D_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:12072
 #, python-brace-format
 msgid "{rspan}`9` `D_Tensor_MRCI_2ndOrder_ES` <br> [`D_Tensor`]"
-msgstr ""
+msgstr "{rspan}`9` `D_Tensor_MRCI_2ndOrder_ES` <br> [`D_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:12134
 #, python-brace-format
 msgid "{rspan}`9` `D_Tensor_MRCI_Heff` <br> [`D_Tensor`]"
-msgstr ""
+msgstr "{rspan}`9` `D_Tensor_MRCI_Heff` <br> [`D_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:12196
 #, python-brace-format
 msgid "{rspan}`9` `D_Tensor_MRCI_Heff_ES` <br> [`D_Tensor`]"
-msgstr ""
+msgstr "{rspan}`9` `D_Tensor_MRCI_Heff_ES` <br> [`D_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:12258
 #, python-brace-format
 msgid "{rspan}`13` `MRCI_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
-msgstr ""
+msgstr "{rspan}`13` `MRCI_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:12344
 #, python-brace-format
 msgid "{rspan}`13` `MRCI_ECD_Spectrum` <br> [`ECD_Spectrum`]"
-msgstr ""
+msgstr "{rspan}`13` `MRCI_ECD_Spectrum` <br> [`ECD_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:12430
 #, python-brace-format
@@ -16203,7 +16212,7 @@ msgstr "`VA`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:12714
 msgid "Mayer's total valence"
-msgstr ""
+msgstr "Mayer 总价"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:12716
 msgid "`BVA`"
@@ -16211,7 +16220,7 @@ msgstr "`BVA`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:12720
 msgid "Mayer's bonded valence"
-msgstr ""
+msgstr "Mayer 键价"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:12722
 msgid "`FA`"
@@ -16219,7 +16228,7 @@ msgstr "`FA`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:12726
 msgid "Mayer's free valence"
-msgstr ""
+msgstr "Mayer 自由价"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:12758
 #, python-brace-format
@@ -16275,62 +16284,62 @@ msgstr "{rspan}`8` `Mulliken_Population_Analysis`"
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:12936
 #, python-brace-format
 msgid "{rspan}`7` `RASCI_Nuc_Gradient` <br> [`Nuclear_Gradient`]"
-msgstr ""
+msgstr "{rspan}`7` `RASCI_Nuc_Gradient` <br> [`Nuclear_Gradient`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:12986
 #, python-brace-format
 msgid "{rspan}`10` `RASCI_Dipole_Moment` <br> [`Dipole_Moment`]"
-msgstr ""
+msgstr "{rspan}`10` `RASCI_Dipole_Moment` <br> [`Dipole_Moment`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:13054
 #, python-brace-format
 msgid "{rspan}`14` `RASCI_EFG_Tensor` <br> [`EFG_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `RASCI_EFG_Tensor` <br> [`EFG_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:13146
 #, python-brace-format
 msgid "{rspan}`10` `RASCI_Polarizability` <br> [`Polarizability`]"
-msgstr ""
+msgstr "{rspan}`10` `RASCI_Polarizability` <br> [`Polarizability`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:13214
 #, python-brace-format
 msgid "{rspan}`11` `RASCI_Quadrupole_Moment` <br> [`Quadrupole_Moment`]"
-msgstr ""
+msgstr "{rspan}`11` `RASCI_Quadrupole_Moment` <br> [`Quadrupole_Moment`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:13288
 #, python-brace-format
 msgid "{rspan}`14` `RASCI_A_Tensor` <br> [`A_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `RASCI_A_Tensor` <br> [`A_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:13380
 #, python-brace-format
 msgid "{rspan}`9` `RASCI_Chemical_Shift` <br> [`Chemical_Shift`]"
-msgstr ""
+msgstr "{rspan}`9` `RASCI_Chemical_Shift` <br> [`Chemical_Shift`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:13442
 #, python-brace-format
 msgid "{rspan}`9` `RASCI_D_Tensor` <br> [`D_Tensor`]"
-msgstr ""
+msgstr "{rspan}`9` `RASCI_D_Tensor` <br> [`D_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:13504
 #, python-brace-format
 msgid "{rspan}`14` `RASCI_G_Tensor` <br> [`G_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `RASCI_G_Tensor` <br> [`G_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:13596
 #, python-brace-format
 msgid "{rspan}`13` `RASCI_Spin_Spin_Coupling` <br> [`Spin_Spin_Coupling`]"
-msgstr ""
+msgstr "{rspan}`13` `RASCI_Spin_Spin_Coupling` <br> [`Spin_Spin_Coupling`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:13682
 #, python-brace-format
 msgid "{rspan}`13` `RASCI_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
-msgstr ""
+msgstr "{rspan}`13` `RASCI_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:13768
 #, python-brace-format
 msgid "{rspan}`13` `RASCI_ECD_Spectrum` <br> [`ECD_Spectrum`]"
-msgstr ""
+msgstr "{rspan}`13` `RASCI_ECD_Spectrum` <br> [`ECD_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:13854
 #, python-brace-format
@@ -16353,112 +16362,112 @@ msgstr "各态能量，单位为 Hartree"
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:13892
 #, python-brace-format
 msgid "{rspan}`10` `ROCIS_Dipole_Moment` <br> [`Dipole_Moment`]"
-msgstr ""
+msgstr "{rspan}`10` `ROCIS_Dipole_Moment` <br> [`Dipole_Moment`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:13960
 #, python-brace-format
 msgid "{rspan}`14` `ROCIS_EFG_Tensor` <br> [`EFG_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `ROCIS_EFG_Tensor` <br> [`EFG_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:14052
 #, python-brace-format
 msgid "{rspan}`10` `ROCIS_Polarizability` <br> [`Polarizability`]"
-msgstr ""
+msgstr "{rspan}`10` `ROCIS_Polarizability` <br> [`Polarizability`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:14120
 #, python-brace-format
 msgid "{rspan}`11` `ROCIS_Quadrupole_Moment` <br> [`Quadrupole_Moment`]"
-msgstr ""
+msgstr "{rspan}`11` `ROCIS_Quadrupole_Moment` <br> [`Quadrupole_Moment`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:14194
 #, python-brace-format
 msgid "{rspan}`14` `ROCIS_A_Tensor` <br> [`A_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `ROCIS_A_Tensor` <br> [`A_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:14286
 #, python-brace-format
 msgid "{rspan}`14` `ROCIS_Chemical_Shift` <br> [`Chemical_Shift`]"
-msgstr ""
+msgstr "{rspan}`14` `ROCIS_Chemical_Shift` <br> [`Chemical_Shift`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:14378
 #, python-brace-format
 msgid "{rspan}`9` `ROCIS_D_Tensor` <br> [`D_Tensor`]"
-msgstr ""
+msgstr "{rspan}`9` `ROCIS_D_Tensor` <br> [`D_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:14440
 #, python-brace-format
 msgid "{rspan}`14` `ROCIS_G_Tensor` <br> [`G_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `ROCIS_G_Tensor` <br> [`G_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:14532
 #, python-brace-format
 msgid "{rspan}`13` `ROCIS_Spin_Spin_Coupling` <br> [`Spin_Spin_Coupling`]"
-msgstr ""
+msgstr "{rspan}`13` `ROCIS_Spin_Spin_Coupling` <br> [`Spin_Spin_Coupling`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:14618
 #, python-brace-format
 msgid "{rspan}`13` `ROCIS_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
-msgstr ""
+msgstr "{rspan}`13` `ROCIS_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:14704
 #, python-brace-format
 msgid "{rspan}`13` `ROCIS_ECD_Spectrum` <br> [`ECD_Spectrum`]"
-msgstr ""
+msgstr "{rspan}`13` `ROCIS_ECD_Spectrum` <br> [`ECD_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:14790
 #, python-brace-format
 msgid "{rspan}`10` `RPA_Dipole_Moment` <br> [`Dipole_Moment`]"
-msgstr ""
+msgstr "{rspan}`10` `RPA_Dipole_Moment` <br> [`Dipole_Moment`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:14858
 #, python-brace-format
 msgid "{rspan}`14` `RPA_EFG_Tensor` <br> [`EFG_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `RPA_EFG_Tensor` <br> [`EFG_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:14950
 #, python-brace-format
 msgid "{rspan}`10` `RPA_Polarizability` <br> [`Polarizability`]"
-msgstr ""
+msgstr "{rspan}`10` `RPA_Polarizability` <br> [`Polarizability`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:15018
 #, python-brace-format
 msgid "{rspan}`11` `RPA_Quadrupole_Moment` <br> [`Quadrupole_Moment`]"
-msgstr ""
+msgstr "{rspan}`11` `RPA_Quadrupole_Moment` <br> [`Quadrupole_Moment`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:15092
 #, python-brace-format
 msgid "{rspan}`14` `RPA_A_Tensor` <br> [`A_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `RPA_A_Tensor` <br> [`A_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:15184
 #, python-brace-format
 msgid "{rspan}`14` `RPA_Chemical_Shift` <br> [`Chemical_Shift`]"
-msgstr ""
+msgstr "{rspan}`14` `RPA_Chemical_Shift` <br> [`Chemical_Shift`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:15276
 #, python-brace-format
 msgid "{rspan}`9` `RPA_D_Tensor` <br> [`D_Tensor`]"
-msgstr ""
+msgstr "{rspan}`9` `RPA_D_Tensor` <br> [`D_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:15338
 #, python-brace-format
 msgid "{rspan}`14` `RPA_G_Tensor` <br> [`G_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `RPA_G_Tensor` <br> [`G_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:15430
 #, python-brace-format
 msgid "{rspan}`13` `RPA_Spin_Spin_Coupling` <br> [`Spin_Spin_Coupling`]"
-msgstr ""
+msgstr "{rspan}`13` `RPA_Spin_Spin_Coupling` <br> [`Spin_Spin_Coupling`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:15516
 #, python-brace-format
 msgid "{rspan}`13` `RPA_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
-msgstr ""
+msgstr "{rspan}`13` `RPA_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:15602
 #, python-brace-format
 msgid "{rspan}`13` `RPA_ECD_Spectrum` <br> [`ECD_Spectrum`]"
-msgstr ""
+msgstr "{rspan}`13` `RPA_ECD_Spectrum` <br> [`ECD_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:15688
 #, python-brace-format
@@ -16474,138 +16483,139 @@ msgstr "{rspan}`12` Y"
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:15768
 #, python-brace-format
 msgid "{rspan}`12` `SCF_Energy` <br> [`Energy`]"
-msgstr ""
+msgstr "{rspan}`12` `SCF_Energy` <br> [`Energy`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:15848
 #, python-brace-format
 msgid "{rspan}`7` `SCF_Nuc_Gradient` <br> [`Nuclear_Gradient`]"
-msgstr ""
+msgstr "{rspan}`7` `SCF_Nuc_Gradient` <br> [`Nuclear_Gradient`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:15898
 #, python-brace-format
 msgid "{rspan}`10` `SCF_Dipole_Moment` <br> [`Dipole_Moment`]"
-msgstr ""
+msgstr "{rspan}`10` `SCF_Dipole_Moment` <br> [`Dipole_Moment`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:15966
 #, python-brace-format
 msgid "{rspan}`14` `SCF_EFG_Tensor` <br> [`EFG_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `SCF_EFG_Tensor` <br> [`EFG_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:16058
 #, python-brace-format
 msgid "{rspan}`10` `SCF_Polarizability` <br> [`Polarizability`]"
-msgstr ""
+msgstr "{rspan}`10` `SCF_Polarizability` <br> [`Polarizability`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:16126
 #, python-brace-format
 msgid "{rspan}`11` `SCF_Quadrupole_Moment` <br> [`Quadrupole_Moment`]"
-msgstr ""
+msgstr "{rspan}`11` `SCF_Quadrupole_Moment` <br> [`Quadrupole_Moment`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:16200
 #, python-brace-format
 msgid "{rspan}`14` `SCF_A_Tensor` <br> [`A_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `SCF_A_Tensor` <br> [`A_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:16292
 #, python-brace-format
 msgid "{rspan}`13` `SCF_A_Tensor_Deri1` <br> [`A_Tensor_Deri1`]"
-msgstr ""
+msgstr "{rspan}`13` `SCF_A_Tensor_Deri1` <br> [`A_Tensor_Deri1`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:16378
 #, python-brace-format
 msgid "{rspan}`14` `SCF_Chemical_Shift` <br> [`Chemical_Shift`]"
-msgstr ""
+msgstr "{rspan}`14` `SCF_Chemical_Shift` <br> [`Chemical_Shift`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:16470
 #, python-brace-format
 msgid "{rspan}`9` `SCF_D_Tensor` <br> [`D_Tensor`]"
-msgstr ""
+msgstr "{rspan}`9` `SCF_D_Tensor` <br> [`D_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:16532
 #, python-brace-format
 msgid "{rspan}`14` `SCF_G_Tensor` <br> [`G_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `SCF_G_Tensor` <br> [`G_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:16624
 #, python-brace-format
 msgid "{rspan}`10` `SCF_Magnetizability` <br> [``]"
-msgstr ""
+msgstr "{rspan}`10` `SCF_Magnetizability` <br> [``]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:16692
 #, python-brace-format
 msgid "{rspan}`10` `AutoCI_Magnetizability` <br> [``]"
-msgstr ""
+msgstr "{rspan}`10` `AutoCI_Magnetizability` <br> [``]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:16760
 #, python-brace-format
 msgid "{rspan}`10` `CASSCF_Magnetizability` <br> [``]"
-msgstr ""
+msgstr "{rspan}`10` `CASSCF_Magnetizability` <br> [``]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:16828
 #, python-brace-format
 msgid "{rspan}`10` `CIS_Magnetizability` <br> [``]"
-msgstr ""
+msgstr "{rspan}`10` `CIS_Magnetizability` <br> [``]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:16896
 #, python-brace-format
 msgid "{rspan}`10` `ICE_Magnetizability` <br> [``]"
-msgstr ""
+msgstr "{rspan}`10` `ICE_Magnetizability` <br> [``]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:16964
 #, python-brace-format
 msgid "{rspan}`10` `MCRPA_Magnetizability` <br> [``]"
-msgstr ""
+msgstr "{rspan}`10` `MCRPA_Magnetizability` <br> [``]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:17032
 #, python-brace-format
 msgid "{rspan}`10` `MDCI_Magnetizability` <br> [``]"
-msgstr ""
+msgstr "{rspan}`10` `MDCI_Magnetizability` <br> [``]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:17100
 #, python-brace-format
 msgid "{rspan}`10` `MP2_Magnetizability` <br> [``]"
-msgstr ""
+msgstr "{rspan}`10` `MP2_Magnetizability` <br> [``]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:17168
 #, python-brace-format
 msgid "{rspan}`10` `MRCI_Magnetizability` <br> [``]"
-msgstr ""
+msgstr "{rspan}`10` `MRCI_Magnetizability` <br> [``]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:17236
 #, python-brace-format
 msgid "{rspan}`10` `RASCI_Magnetizability` <br> [``]"
-msgstr ""
+msgstr "{rspan}`10` `RASCI_Magnetizability` <br> [``]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:17304
 #, python-brace-format
 msgid "{rspan}`10` `ROCIS_Magnetizability` <br> [``]"
-msgstr ""
+msgstr "{rspan}`10` `ROCIS_Magnetizability` <br> [``]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:17372
 #, python-brace-format
 msgid "{rspan}`10` `RPA_Magnetizability` <br> [``]"
-msgstr ""
+msgstr "{rspan}`10` `RPA_Magnetizability` <br> [``]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:17440
 #, python-brace-format
 msgid "{rspan}`13` `SCF_Spin_Spin_Coupling` <br> [`Spin_Spin_Coupling`]"
-msgstr ""
+msgstr "{rspan}`13` `SCF_Spin_Spin_Coupling` <br> [`Spin_Spin_Coupling`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:17526
 #, python-brace-format
 msgid "{rspan}`13` `SCF_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
-msgstr ""
+msgstr "{rspan}`13` `SCF_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:17612
 #, python-brace-format
 msgid "{rspan}`13` `SCF_ECD_Spectrum` <br> [`ECD_Spectrum`]"
-msgstr ""
+msgstr "{rspan}`13` `SCF_ECD_Spectrum` <br> [`ECD_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:17698
 #, python-brace-format
 msgid ""
 "{rspan}`13` `DeltaSCF_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
 msgstr ""
+"{rspan}`13` `DeltaSCF_Absorption_Spectrum` <br> [`Absorption_Spectrum`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:17784
 #, python-brace-format
@@ -16831,17 +16841,17 @@ msgstr "基态 MDCI 总能量"
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18256
 #, python-brace-format
 msgid "{rspan}`10` `CASPT2_Dipole_Moment` <br> [`Dipole_Moment`]"
-msgstr ""
+msgstr "{rspan}`10` `CASPT2_Dipole_Moment` <br> [`Dipole_Moment`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18324
 #, python-brace-format
 msgid "{rspan}`10` `CAS_CUSTOM_Dipole_Moment` <br> [`Dipole_Moment`]"
-msgstr ""
+msgstr "{rspan}`10` `CAS_CUSTOM_Dipole_Moment` <br> [`Dipole_Moment`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18392
 #, python-brace-format
 msgid "{rspan}`14` `CASPT2_G_Tensor` <br> [`G_Tensor`]"
-msgstr ""
+msgstr "{rspan}`14` `CASPT2_G_Tensor` <br> [`G_Tensor`]"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18484
 #, python-brace-format
@@ -16871,7 +16881,7 @@ msgstr "`ADLDcorrAtomic_Mulliken`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18496
 msgid "Atomic correlation contributions - Mulliken scheme"
-msgstr ""
+msgstr "原子相关贡献 - Mulliken 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18498
 msgid "`ADLDcorrFrag_Mulliken`"
@@ -16879,7 +16889,7 @@ msgstr "`ADLDcorrFrag_Mulliken`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18502
 msgid "Fragment correlation contributions - Mulliken scheme"
-msgstr ""
+msgstr "片段相关贡献 - Mulliken 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18504
 msgid "`ADLDdispAtomic_Mulliken`"
@@ -16887,7 +16897,7 @@ msgstr "`ADLDdispAtomic_Mulliken`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18508
 msgid "Atomic dispersion contributions - Mulliken scheme"
-msgstr ""
+msgstr "原子色散贡献 - Mulliken 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18510
 msgid "`ADLDdispFrag_Mulliken`"
@@ -16895,7 +16905,7 @@ msgstr "`ADLDdispFrag_Mulliken`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18514
 msgid "Fragment dispersion contributions - Mulliken scheme"
-msgstr ""
+msgstr "片段色散贡献 - Mulliken 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18516
 msgid "`ADLDcorrAtomic_Loewdin`"
@@ -16903,7 +16913,7 @@ msgstr "`ADLDcorrAtomic_Loewdin`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18520
 msgid "Atomic correlation contributions - Loewdin scheme"
-msgstr ""
+msgstr "原子相关贡献 - Loewdin 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18522
 msgid "`ADLDcorrFrag_Loewdin`"
@@ -16911,7 +16921,7 @@ msgstr "`ADLDcorrFrag_Loewdin`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18526
 msgid "Fragment correlation contributions - Loewdin scheme"
-msgstr ""
+msgstr "片段相关贡献 - Loewdin 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18528
 msgid "`ADLDdispAtomic_Loewdin`"
@@ -16919,7 +16929,7 @@ msgstr "`ADLDdispAtomic_Loewdin`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18532
 msgid "Atomic dispersion contributions - Loewdin scheme"
-msgstr ""
+msgstr "原子色散贡献 - Loewdin 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18534
 msgid "`ADLDdispFrag_Loewdin`"
@@ -16927,7 +16937,7 @@ msgstr "`ADLDdispFrag_Loewdin`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18538
 msgid "Fragment dispersion contributions - Loewdin scheme"
-msgstr ""
+msgstr "片段色散贡献 - Loewdin 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18540
 msgid "`ADLDcorrAtomic_Hirshfeld`"
@@ -16935,7 +16945,7 @@ msgstr "`ADLDcorrAtomic_Hirshfeld`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18544
 msgid "Atomic correlation contributions - Hirshfeld scheme"
-msgstr ""
+msgstr "原子相关贡献 - Hirshfeld 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18546
 msgid "`ADLDcorrFrag_Hirshfeld`"
@@ -16943,7 +16953,7 @@ msgstr "`ADLDcorrFrag_Hirshfeld`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18550
 msgid "Fragment correlation contributions - Hirshfeld scheme"
-msgstr ""
+msgstr "片段相关贡献 - Hirshfeld 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18552
 msgid "`ADLDdispAtomic_Hirshfeld`"
@@ -16951,7 +16961,7 @@ msgstr "`ADLDdispAtomic_Hirshfeld`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18556
 msgid "Atomic dispersion contributions - Hirshfeld scheme"
-msgstr ""
+msgstr "原子色散贡献 - Hirshfeld 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18558
 msgid "`ADLDdispFrag_Hirshfeld`"
@@ -16959,7 +16969,7 @@ msgstr "`ADLDdispFrag_Hirshfeld`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18562
 msgid "Fragment dispersion contributions - Hirshfeld scheme"
-msgstr ""
+msgstr "片段色散贡献 - Hirshfeld 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18564
 msgid "`ADLDcorrAtomic_Mulliken_aa`"
@@ -16967,7 +16977,7 @@ msgstr "`ADLDcorrAtomic_Mulliken_aa`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18568
 msgid "Alpha-alpha Atomic correlation contributions - Mulliken scheme"
-msgstr ""
+msgstr "α-α 原子相关贡献 - Mulliken 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18570
 msgid "`ADLDcorrFrag_Mulliken_aa`"
@@ -16975,7 +16985,7 @@ msgstr "`ADLDcorrFrag_Mulliken_aa`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18574
 msgid "Alpha-alpha Fragment correlation contributions - Mulliken scheme"
-msgstr ""
+msgstr "α-α 片段相关贡献 - Mulliken 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18576
 msgid "`ADLDdispAtomic_Mulliken_aa`"
@@ -16983,7 +16993,7 @@ msgstr "`ADLDdispAtomic_Mulliken_aa`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18580
 msgid "Alpha-alpha Atomic dispersion contributions - Mulliken scheme"
-msgstr ""
+msgstr "α-α 原子色散贡献 - Mulliken 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18582
 msgid "`ADLDdispFrag_Mulliken_aa`"
@@ -16991,7 +17001,7 @@ msgstr "`ADLDdispFrag_Mulliken_aa`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18586
 msgid "Alpha-alpha Fragment dispersion contributions - Mulliken scheme"
-msgstr ""
+msgstr "α-α 片段色散贡献 - Mulliken 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18588
 msgid "`ADLDcorrAtomic_Loewdin_aa`"
@@ -16999,7 +17009,7 @@ msgstr "`ADLDcorrAtomic_Loewdin_aa`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18592
 msgid "Alpha-alpha Atomic correlation contributions - Loewdin scheme"
-msgstr ""
+msgstr "α-α 原子相关贡献 - Loewdin 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18594
 msgid "`ADLDcorrFrag_Loewdin_aa`"
@@ -17007,7 +17017,7 @@ msgstr "`ADLDcorrFrag_Loewdin_aa`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18598
 msgid "Alpha-alpha Fragment correlation contributions - Loewdin scheme"
-msgstr ""
+msgstr "α-α 片段相关贡献 - Loewdin 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18600
 msgid "`ADLDdispAtomic_Loewdin_aa`"
@@ -17015,7 +17025,7 @@ msgstr "`ADLDdispAtomic_Loewdin_aa`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18604
 msgid "Alpha-alpha Atomic dispersion contributions - Loewdin scheme"
-msgstr ""
+msgstr "α-α 原子色散贡献 - Loewdin 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18606
 msgid "`ADLDdispFrag_Loewdin_aa`"
@@ -17023,7 +17033,7 @@ msgstr "`ADLDdispFrag_Loewdin_aa`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18610
 msgid "Alpha-alpha Fragment dispersion contributions - Loewdin scheme"
-msgstr ""
+msgstr "α-α 片段色散贡献 - Loewdin 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18612
 msgid "`ADLDcorrAtomic_Hirshfeld_aa`"
@@ -17031,7 +17041,7 @@ msgstr "`ADLDcorrAtomic_Hirshfeld_aa`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18616
 msgid "Alpha-alpha Atomic correlation contributions - Hirshfeld scheme"
-msgstr ""
+msgstr "α-α 原子相关贡献 - Hirshfeld 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18618
 msgid "`ADLDcorrFrag_Hirshfeld_aa`"
@@ -17039,7 +17049,7 @@ msgstr "`ADLDcorrFrag_Hirshfeld_aa`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18622
 msgid "Alpha-alpha Fragment correlation contributions - Hirshfeld scheme"
-msgstr ""
+msgstr "α-α 片段相关贡献 - Hirshfeld 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18624
 msgid "`ADLDdispAtomic_Hirshfeld_aa`"
@@ -17047,7 +17057,7 @@ msgstr "`ADLDdispAtomic_Hirshfeld_aa`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18628
 msgid "Alpha-alpha Atomic dispersion contributions - Hirshfeld scheme"
-msgstr ""
+msgstr "α-α 原子色散贡献 - Hirshfeld 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18630
 msgid "`ADLDdispFrag_Hirshfeld_aa`"
@@ -17055,7 +17065,7 @@ msgstr "`ADLDdispFrag_Hirshfeld_aa`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18634
 msgid "Alpha-alpha Fragment dispersion contributions - Hirshfeld scheme"
-msgstr ""
+msgstr "α-α 片段色散贡献 - Hirshfeld 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18636
 msgid "`ADLDcorrAtomic_Mulliken_bb`"
@@ -17063,7 +17073,7 @@ msgstr "`ADLDcorrAtomic_Mulliken_bb`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18640
 msgid "Beta-beta Atomic correlation contributions - Mulliken scheme"
-msgstr ""
+msgstr "β-β 原子相关贡献 - Mulliken 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18642
 msgid "`ADLDcorrFrag_Mulliken_bb`"
@@ -17071,7 +17081,7 @@ msgstr "`ADLDcorrFrag_Mulliken_bb`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18646
 msgid "Beta-beta Fragment correlation contributions - Mulliken scheme"
-msgstr ""
+msgstr "β-β 片段相关贡献 - Mulliken 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18648
 msgid "`ADLDdispAtomic_Mulliken_bb`"
@@ -17079,7 +17089,7 @@ msgstr "`ADLDdispAtomic_Mulliken_bb`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18652
 msgid "Beta-beta Atomic dispersion contributions - Mulliken scheme"
-msgstr ""
+msgstr "β-β 原子色散贡献 - Mulliken 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18654
 msgid "`ADLDdispFrag_Mulliken_bb`"
@@ -17087,7 +17097,7 @@ msgstr "`ADLDdispFrag_Mulliken_bb`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18658
 msgid "Beta-beta Fragment dispersion contributions - Mulliken scheme"
-msgstr ""
+msgstr "β-β 片段色散贡献 - Mulliken 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18660
 msgid "`ADLDcorrAtomic_Loewdin_bb`"
@@ -17095,7 +17105,7 @@ msgstr "`ADLDcorrAtomic_Loewdin_bb`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18664
 msgid "Beta-beta Atomic correlation contributions - Loewdin scheme"
-msgstr ""
+msgstr "β-β 原子相关贡献 - Loewdin 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18666
 msgid "`ADLDcorrFrag_Loewdin_bb`"
@@ -17103,7 +17113,7 @@ msgstr "`ADLDcorrFrag_Loewdin_bb`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18670
 msgid "Beta-beta Fragment correlation contributions - Loewdin scheme"
-msgstr ""
+msgstr "β-β 片段相关贡献 - Loewdin 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18672
 msgid "`ADLDdispAtomic_Loewdin_bb`"
@@ -17111,7 +17121,7 @@ msgstr "`ADLDdispAtomic_Loewdin_bb`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18676
 msgid "Beta-beta Atomic dispersion contributions - Loewdin scheme"
-msgstr ""
+msgstr "β-β 原子色散贡献 - Loewdin 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18678
 msgid "`ADLDdispFrag_Loewdin_bb`"
@@ -17119,7 +17129,7 @@ msgstr "`ADLDdispFrag_Loewdin_bb`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18682
 msgid "Beta-beta Fragment dispersion contributions - Loewdin scheme"
-msgstr ""
+msgstr "β-β 片段色散贡献 - Loewdin 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18684
 msgid "`ADLDcorrAtomic_Hirshfeld_bb`"
@@ -17127,7 +17137,7 @@ msgstr "`ADLDcorrAtomic_Hirshfeld_bb`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18688
 msgid "Beta-beta Atomic correlation contributions - Hirshfeld scheme"
-msgstr ""
+msgstr "β-β 原子相关贡献 - Hirshfeld 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18690
 msgid "`ADLDcorrFrag_Hirshfeld_bb`"
@@ -17135,7 +17145,7 @@ msgstr "`ADLDcorrFrag_Hirshfeld_bb`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18694
 msgid "Beta-beta Fragment correlation contributions - Hirshfeld scheme"
-msgstr ""
+msgstr "β-β 片段相关贡献 - Hirshfeld 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18696
 msgid "`ADLDdispAtomic_Hirshfeld_bb`"
@@ -17143,7 +17153,7 @@ msgstr "`ADLDdispAtomic_Hirshfeld_bb`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18700
 msgid "Beta-beta Atomic dispersion contributions - Hirshfeld scheme"
-msgstr ""
+msgstr "β-β 原子色散贡献 - Hirshfeld 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18702
 msgid "`ADLDdispFrag_Hirshfeld_bb`"
@@ -17151,7 +17161,7 @@ msgstr "`ADLDdispFrag_Hirshfeld_bb`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18706
 msgid "Beta-beta Fragment dispersion contributions - Hirshfeld scheme"
-msgstr ""
+msgstr "β-β 片段色散贡献 - Hirshfeld 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18708
 msgid "`ADLDcorrAtomic_Mulliken_ab`"
@@ -17159,7 +17169,7 @@ msgstr "`ADLDcorrAtomic_Mulliken_ab`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18712
 msgid "Alpha-beta Atomic correlation contributions - Mulliken scheme"
-msgstr ""
+msgstr "α-β 原子相关贡献 - Mulliken 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18714
 msgid "`ADLDcorrFrag_Mulliken_ab`"
@@ -17167,7 +17177,7 @@ msgstr "`ADLDcorrFrag_Mulliken_ab`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18718
 msgid "Alpha-beta Fragment correlation contributions - Mulliken scheme"
-msgstr ""
+msgstr "α-β 片段相关贡献 - Mulliken 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18720
 msgid "`ADLDdispAtomic_Mulliken_ab`"
@@ -17175,7 +17185,7 @@ msgstr "`ADLDdispAtomic_Mulliken_ab`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18724
 msgid "Alpha-beta Atomic dispersion contributions - Mulliken scheme"
-msgstr ""
+msgstr "α-β 原子色散贡献 - Mulliken 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18726
 msgid "`ADLDdispFrag_Mulliken_ab`"
@@ -17183,7 +17193,7 @@ msgstr "`ADLDdispFrag_Mulliken_ab`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18730
 msgid "Alpha-beta Fragment dispersion contributions - Mulliken scheme"
-msgstr ""
+msgstr "α-β 片段色散贡献 - Mulliken 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18732
 msgid "`ADLDcorrAtomic_Loewdin_ab`"
@@ -17191,7 +17201,7 @@ msgstr "`ADLDcorrAtomic_Loewdin_ab`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18736
 msgid "Alpha-beta Atomic correlation contributions - Loewdin scheme"
-msgstr ""
+msgstr "α-β 原子相关贡献 - Loewdin 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18738
 msgid "`ADLDcorrFrag_Loewdin_ab`"
@@ -17199,7 +17209,7 @@ msgstr "`ADLDcorrFrag_Loewdin_ab`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18742
 msgid "Alpha-beta Fragment correlation contributions - Loewdin scheme"
-msgstr ""
+msgstr "α-β 片段相关贡献 - Loewdin 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18744
 msgid "`ADLDdispAtomic_Loewdin_ab`"
@@ -17207,7 +17217,7 @@ msgstr "`ADLDdispAtomic_Loewdin_ab`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18748
 msgid "Alpha-beta Atomic dispersion contributions - Loewdin scheme"
-msgstr ""
+msgstr "α-β 原子色散贡献 - Loewdin 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18750
 msgid "`ADLDdispFrag_Loewdin_ab`"
@@ -17215,7 +17225,7 @@ msgstr "`ADLDdispFrag_Loewdin_ab`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18754
 msgid "Alpha-beta Fragment dispersion contributions - Loewdin scheme"
-msgstr ""
+msgstr "α-β 片段色散贡献 - Loewdin 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18756
 msgid "`ADLDcorrAtomic_Hirshfeld_ab`"
@@ -17223,7 +17233,7 @@ msgstr "`ADLDcorrAtomic_Hirshfeld_ab`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18760
 msgid "Alpha-beta Atomic correlation contributions - Hirshfeld scheme"
-msgstr ""
+msgstr "α-β 原子相关贡献 - Hirshfeld 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18762
 msgid "`ADLDcorrFrag_Hirshfeld_ab`"
@@ -17231,7 +17241,7 @@ msgstr "`ADLDcorrFrag_Hirshfeld_ab`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18766
 msgid "Alpha-beta Fragment correlation contributions - Hirshfeld scheme"
-msgstr ""
+msgstr "α-β 片段相关贡献 - Hirshfeld 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18768
 msgid "`ADLDdispAtomic_Hirshfeld_ab`"
@@ -17239,7 +17249,7 @@ msgstr "`ADLDdispAtomic_Hirshfeld_ab`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18772
 msgid "Alpha-beta Atomic dispersion contributions - Hirshfeld scheme"
-msgstr ""
+msgstr "α-β 原子色散贡献 - Hirshfeld 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18774
 msgid "`ADLDdispFrag_Hirshfeld_ab`"
@@ -17247,7 +17257,7 @@ msgstr "`ADLDdispFrag_Hirshfeld_ab`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18778
 msgid "Alpha-beta Fragment dispersion contributions - Hirshfeld scheme"
-msgstr ""
+msgstr "α-β 片段色散贡献 - Hirshfeld 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18780
 #, python-brace-format
@@ -17265,7 +17275,7 @@ msgstr "`ADEXAtomic_Mulliken`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18792
 msgid "Atomic contributions - Mulliken scheme"
-msgstr ""
+msgstr "原子贡献 - Mulliken 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18794
 msgid "`ADEXFrag_Mulliken`"
@@ -17273,7 +17283,7 @@ msgstr "`ADEXFrag_Mulliken`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18798
 msgid "Fragment contributions - Mulliken scheme"
-msgstr ""
+msgstr "片段贡献 - Mulliken 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18800
 msgid "`ADEXAtomic_Loewdin`"
@@ -17281,7 +17291,7 @@ msgstr "`ADEXAtomic_Loewdin`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18804
 msgid "Atomic contributions - Loewdin scheme"
-msgstr ""
+msgstr "原子贡献 - Loewdin 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18806
 msgid "`ADEXFrag_Loewdin`"
@@ -17289,7 +17299,7 @@ msgstr "`ADEXFrag_Loewdin`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18810
 msgid "Fragment contributions - Loewdin scheme"
-msgstr ""
+msgstr "片段贡献 - Loewdin 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18812
 msgid "`ADEXAtomic_Hirshfeld`"
@@ -17297,7 +17307,7 @@ msgstr "`ADEXAtomic_Hirshfeld`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18816
 msgid "Atomic contributions - Hirshfeld scheme"
-msgstr ""
+msgstr "原子贡献 - Hirshfeld 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18818
 msgid "`ADEXFrag_Hirshfeld`"
@@ -17305,7 +17315,7 @@ msgstr "`ADEXFrag_Hirshfeld`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18822
 msgid "Fragment contributions - Hirshfeld scheme"
-msgstr ""
+msgstr "片段贡献 - Hirshfeld 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18824
 msgid "`ADEXAtomic_Mulliken_aa`"
@@ -17313,7 +17323,7 @@ msgstr "`ADEXAtomic_Mulliken_aa`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18828
 msgid "Alpha-alpha Atomic contributions - Mulliken scheme"
-msgstr ""
+msgstr "α-α 原子贡献 - Mulliken 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18830
 msgid "`ADEXFrag_Mulliken_aa`"
@@ -17321,7 +17331,7 @@ msgstr "`ADEXFrag_Mulliken_aa`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18834
 msgid "Alpha-alpha Fragment contributions - Mulliken scheme"
-msgstr ""
+msgstr "α-α 片段贡献 - Mulliken 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18836
 msgid "`ADEXAtomic_Loewdin_aa`"
@@ -17329,7 +17339,7 @@ msgstr "`ADEXAtomic_Loewdin_aa`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18840
 msgid "Alpha-alpha Atomic contributions - Loewdin scheme"
-msgstr ""
+msgstr "α-α 原子贡献 - Loewdin 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18842
 msgid "`ADEXFrag_Loewdin_aa`"
@@ -17337,7 +17347,7 @@ msgstr "`ADEXFrag_Loewdin_aa`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18846
 msgid "Alpha-alpha Fragment contributions - Loewdin scheme"
-msgstr ""
+msgstr "α-α 片段贡献 - Loewdin 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18848
 msgid "`ADEXAtomic_Hirshfeld_aa`"
@@ -17345,7 +17355,7 @@ msgstr "`ADEXAtomic_Hirshfeld_aa`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18852
 msgid "Alpha-alpha Atomic contributions - Hirshfeld scheme"
-msgstr ""
+msgstr "α-α 原子贡献 - Hirshfeld 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18854
 msgid "`ADEXFrag_Hirshfeld_aa`"
@@ -17353,7 +17363,7 @@ msgstr "`ADEXFrag_Hirshfeld_aa`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18858
 msgid "Alpha-alpha Fragment contributions - Hirshfeld scheme"
-msgstr ""
+msgstr "α-α 片段贡献 - Hirshfeld 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18860
 msgid "`ADEXAtomic_Mulliken_bb`"
@@ -17361,7 +17371,7 @@ msgstr "`ADEXAtomic_Mulliken_bb`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18864
 msgid "Beta-beta Atomic contributions - Mulliken scheme"
-msgstr ""
+msgstr "β-β 原子贡献 - Mulliken 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18866
 msgid "`ADEXFrag_Mulliken_bb`"
@@ -17369,7 +17379,7 @@ msgstr "`ADEXFrag_Mulliken_bb`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18870
 msgid "Beta-beta Fragment contributions - Mulliken scheme"
-msgstr ""
+msgstr "β-β 片段贡献 - Mulliken 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18872
 msgid "`ADEXAtomic_Loewdin_bb`"
@@ -17377,7 +17387,7 @@ msgstr "`ADEXAtomic_Loewdin_bb`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18876
 msgid "Beta-beta Atomic contributions - Loewdin scheme"
-msgstr ""
+msgstr "β-β 原子贡献 - Loewdin 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18878
 msgid "`ADEXFrag_Loewdin_bb`"
@@ -17385,7 +17395,7 @@ msgstr "`ADEXFrag_Loewdin_bb`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18882
 msgid "Beta-beta Fragment contributions - Loewdin scheme"
-msgstr ""
+msgstr "β-β 片段贡献 - Loewdin 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18884
 msgid "`ADEXAtomic_Hirshfeld_bb`"
@@ -17393,7 +17403,7 @@ msgstr "`ADEXAtomic_Hirshfeld_bb`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18888
 msgid "Beta-beta Atomic contributions - Hirshfeld scheme"
-msgstr ""
+msgstr "β-β 原子贡献 - Hirshfeld 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18890
 msgid "`ADEXFrag_Hirshfeld_bb`"
@@ -17401,7 +17411,7 @@ msgstr "`ADEXFrag_Hirshfeld_bb`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18894
 msgid "Beta-beta Fragment contributions - Hirshfeld scheme"
-msgstr ""
+msgstr "β-β 片段贡献 - Hirshfeld 方案"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:18896
 #, python-brace-format
@@ -17773,7 +17783,7 @@ msgstr "`NSCFIterations`"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:19340
 msgid "Number of SCF iterations"
-msgstr ""
+msgstr "SCF 迭代次数"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:19342
 msgid "`TOTAL`"
@@ -18117,7 +18127,7 @@ msgstr "方括号中的名称（若给出）是用于 JSON 导出的基础性质
 msgid ""
 "Are multiple properties with the same base property name allowed.          "
 "If so, the JSON value is a list of properties."
-msgstr ""
+msgstr "是否允许存在多个具有相同基础属性名称的属性。如果允许，则 JSON 值应为属性列表。"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:9
 msgid ""
@@ -18126,6 +18136,7 @@ msgid ""
 "      AC: `ArrayOfComplex`,      AI: `ArrayOfIntegers`,      AB: "
 "`ArrayOfBooleans`,      CC: `Coordinates`,"
 msgstr ""
+"类型，缩写如下：D：`Double`，C：`Complex`，I：`Integer`，B：`Boolean`，S：`String`，AD：`ArrayOfDoubles`，AC：`ArrayOfComplex`，AI：`ArrayOfIntegers`，AB：`ArrayOfBooleans`，CC：`Coordinates`。"
 
 #: ../../source/contents/utilitiesvisualization/property_file_list.md:20
 msgid "Whether the component is optional (only stored if applicable)."

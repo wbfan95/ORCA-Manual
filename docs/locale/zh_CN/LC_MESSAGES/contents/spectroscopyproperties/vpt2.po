@@ -141,6 +141,8 @@ msgid ""
 " scheme of GVPT2 is applied using several thresholds (in cm$^{-1}$) that can"
 " be controlled via the VPT2 input block (see example above)."
 msgstr ""
+"对于存在费米共振的分子，或简正振动模式频率较小的情况（请仔细检查您的几何结构，见上文！），系统会使用多个可通过 VPT2 输入块控制的阈值（单位为 "
+"cm$^{-1}$，见上文示例）来应用 GVPT2 的去微扰方案。"
 
 #: ../../source/contents/spectroscopyproperties/vpt2.md:106
 msgid "VPT2 provides a vibrational analysis and thus access to :"

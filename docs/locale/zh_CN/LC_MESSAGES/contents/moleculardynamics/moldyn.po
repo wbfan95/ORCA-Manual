@@ -573,6 +573,9 @@ msgid ""
 "applied before the factor. A \"$-$\" means that the constant/factor is not "
 "applied. More units will be probably added in the future."
 msgstr ""
+"下文列出了 MD 模块解析器目前认识的所有单位，按物理量分类。每个量的默认单位以 **`bold "
+"letters`**（粗体）印刷。加法常数和因子用于将某个单位换算为默认单位。加法常数先于因子应用。\"$-$\" "
+"表示不应用该常数/因子。今后可能会增加更多单位。"
 
 #: ../../source/contents/moleculardynamics/moldyn.md:382
 msgid "**Unit Symbol**"
@@ -1010,7 +1013,7 @@ msgid ""
 "profiles comes at a price."
 msgstr ""
 "请注意，元动力学模拟通常需要非常多的计算时间 *（要得到大致收敛的结果至少需要几万步 MD，具体取决于 Colvar "
-"的选择）*。因此这绝不是一个可以\"快速尝试\"的方法。不过，预测自由能曲线没有更便宜的方法 "
+"的选择）*。因此这绝不是一个可以\"快速尝试\"的方法。不过，预测自由能曲线没有计算开销更低的方法 "
 "*（除谐振子这类非常简单的近似之外）*，计算自由能曲线的预测能力是有代价的。"
 
 #: ../../source/contents/moleculardynamics/moldyn.md:613
@@ -1285,6 +1288,10 @@ msgid ""
 "periodic (just repulsive walls). There are several cell geometries available"
 " *(only one type of cell can be active at a time)*:"
 msgstr ""
+"围绕体系定义一个简谐排斥壁 "
+"*（该壁是“软”的，带有一个弹簧常数，原子可以稍微穿透；不支持“硬”排斥壁）*。这有助于把分子保持在明确定义的体积内，或保持体系内的恒定压力。在后一种情况下，盒子可以定义为弹性的，从而施加一个明确定义的压力"
+" *（见下文）*。请注意，ORCA 的大部分部分不支持周期性边界条件，因此这些盒子是非周期的（只是排斥壁）。有几种盒子几何形状可用 "
+"*（同一时间只能有一种盒子处于激活状态）*："
 
 #: ../../source/contents/moleculardynamics/moldyn.md:719
 #, python-brace-format
@@ -1405,7 +1412,7 @@ msgstr ""
 
 #: ../../source/contents/moleculardynamics/moldyn.md:787
 msgid "The command \"`Walls None`\" disables any previously defined walls."
-msgstr ""
+msgstr "命令 \"`Walls None`\" 会禁用之前定义的任何壁。"
 
 #: ../../source/contents/moleculardynamics/moldyn.md:789
 msgid ""
@@ -1419,6 +1426,8 @@ msgid ""
 "shrink. In the beginning of a simulation, the cell size will not vary until "
 "at least the running average history depth of steps have been performed."
 msgstr ""
+"如果想在恒压下进行模拟，可以定义一个弹性盒子。此时，ORCA "
+"会累加壁在每个时间步长中对原子施加的力，并将该总力除以壁表面积得到压力。由于这一瞬时压力涨落很大，需要用滑动平均来平滑该量。如果平均压力大于所指定的外部压力，盒子会略微长大；如果小于，盒子会略微收缩。在模拟开始时，至少要完成滑动平均历史深度那么多的步数之后，盒子大小才会开始变化。"
 
 #: ../../source/contents/moleculardynamics/moldyn.md:800
 msgid ""
@@ -1463,6 +1472,10 @@ msgid ""
 "can be switched to elastic by the command \"`Walls Elastic ...`\" (the dots "
 "represent the two real arguments)."
 msgstr ""
+"其中 $\\left<p\\right>$ 表示体系施加在壁上的平均压力，$p_{\\text{ext}}$ "
+"是指定的外部压力。$t_{\\text{avg}}=100\\,$fs 和 $c_{\\text{response}}=0.001$ "
+"是较好的起点。请注意，较大的 $c_{\\text{response}}$ 值或较小的 $t_{\\text{avg}}$ "
+"值可能导致盒子大小失控涨落。已定义的固定盒子可以通过命令 \"`Walls Elastic ...`\" 切换为弹性（其中的点代表两个实数参数）。"
 
 #: ../../source/contents/moleculardynamics/moldyn.md:829
 msgid ""
@@ -1476,6 +1489,9 @@ msgid ""
 "defined isotropic cell can be switched to anisotropic by simply executing "
 "\"`Walls Anisotropic`\"."
 msgstr ""
+"默认情况下，弹性盒子因压力而产生的尺寸变化是*各向同性*的，*即*盒子作为一个整体缩放，并精确保持其纵横比。在启用弹性盒子之后指定 "
+"\"`Anisotropic`\" 修饰符，则盒子压力被分解为各个分量，盒子大小允许在各方向上独立变化。当然，这只对 `Rect`、`Rhomb` 和 "
+"`Ellipsoid` 盒子几何有意义。已定义的各向同性盒子只需执行 \"`Walls Anisotropic`\" 即可切换为各向异性。"
 
 #: ../../source/contents/moleculardynamics/moldyn.md:839
 #, python-brace-format
@@ -1494,6 +1510,12 @@ msgid ""
 "used. The external pressure of an already defined cell can be changed by the"
 " command \"`Walls Pressure ...`\" (the dots represent the real argument(s))."
 msgstr ""
+"对于弹性盒子，外部压力由修饰符 \"`Pressure`\" "
+"定义，它接受一个或三个实数值作为参数。如果给出一个参数，即为各向同性的外部压力。如果给出三个参数，它们分别是压力在 X、Y 和 Z 方向上的分量 "
+"*（对于长方体盒子）*，或沿三个指定矢量方向的分量 "
+"*（对于平行六面体和椭球体形状的盒子）*。这允许施加各向异性的外部压力（可能只对固态计算有用）。压力和压力分量都必须以 bar（$=10^5$ N "
+"m$^{-2}$）为单位指定，不能使用其他单位。如果不使用该修饰符，则在使用弹性盒子时默认压力被设为 1.0 "
+"bar（各向同性）。已定义盒子的外部压力可以通过命令 \"`Walls Pressure ...`\" 更改（其中的点代表实数参数）。"
 
 #: ../../source/contents/moleculardynamics/moldyn.md:854
 msgid ""
@@ -1520,7 +1542,7 @@ msgstr ""
 msgid ""
 "To completely switch off a previously defined cell, simply use \"`Walls "
 "None`\"."
-msgstr ""
+msgstr "要完全关闭之前定义的盒子，只需使用 \"`Walls None`\"。"
 
 #: ../../source/contents/moleculardynamics/moldyn.md:869
 msgid ""
@@ -1535,7 +1557,7 @@ msgstr "**示例：**"
 #: ../../source/contents/moleculardynamics/moldyn.md:875
 msgid ""
 "Cubic cell with edge length 10 Å centered around origin:\\ `Walls Cube 10`"
-msgstr ""
+msgstr "以原点为中心、棱长为 10 Å 的立方盒子：\\ `Walls Cube 10`"
 
 #: ../../source/contents/moleculardynamics/moldyn.md:878
 #, python-brace-format
@@ -3622,6 +3644,8 @@ msgid ""
 "`Restraint Add Colvar 7 Harmonic Lower 400_pm Spring 50.0`\\ `Restraint Add "
 "Colvar 7 Harmonic Upper 800_pm Spring 80.0`"
 msgstr ""
+"`Restraint Add Colvar 7 Harmonic Lower 400_pm Spring 50.0`\\ `Restraint Add "
+"Colvar 7 Harmonic Upper 800_pm Spring 80.0`"
 
 #: ../../source/contents/moleculardynamics/moldyn.md:2135
 msgid ""

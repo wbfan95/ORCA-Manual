@@ -34,6 +34,8 @@ msgid ""
 "workflow requiring separate fragment single-point calculations is "
 "deprecated."
 msgstr ""
+"ORCA 5.0 中引入的 EDA-NOCV 实现 {cite}`cardenas2025` "
+"会自动执行所需的片段计算。此前需要单独进行片段单点计算的工作流程已被弃用。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:10
 #, python-brace-format
@@ -69,6 +71,9 @@ msgid ""
 "energy change associated with enforcing antisymmetry and the accompanying "
 "exchange-correlation contribution."
 msgstr ""
+"相互作用能是相对于加合物中各分子片段在各自几何构型下的计算结果定义的。在 EDA "
+"构建中，在电子弛豫至最终加合物密度之前，先将它们的冻结密度合并形成原分子（promolecule）。静电项描述了冻结片段电荷分布之间的经典相互作用。Pauli"
+" 贡献考虑了与强制反对称性相关的能量变化以及伴随的交换-相关贡献。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:20
 #, python-brace-format
@@ -91,6 +96,8 @@ msgid ""
 "relaxation of the promolecule electron density into the final molecule "
 "electron density."
 msgstr ""
+"ETS "
+"分解的第三项对应于一个分子片段的占据轨道与另一个分子片段的未占据轨道之间相互作用相关的能量。因此，它与成键过程中的电子密度变化相关。更具体地说，它对应于原分子电子密度弛豫至最终分子电子密度的过程。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:28
 #, python-brace-format
@@ -138,13 +145,13 @@ msgstr "\\Delta E_{orb}=\\sum_{k=1}^{N/2} \\Delta E_{k}^{orb}"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:39
 msgid "Running an EDA-NOCV Analysis"
-msgstr ""
+msgstr "运行 EDA-NOCV 分析"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:42
 msgid ""
 "The current implementation of the EDA-NOCV method supports mean-field "
 "methods for both open-shell and closed-shell calculations."
-msgstr ""
+msgstr "当前 EDA-NOCV 方法的实现支持用于开壳层和闭壳层计算的平均场方法。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:45
 msgid ""
@@ -182,6 +189,8 @@ msgid ""
 "groups as molecular fragments, with opposite spins for the unpaired "
 "electrons."
 msgstr ""
+"EDA-NOCV 分析通过 `!EDA` 简单输入关键字执行。在下面的例子中，我们给出了对乙烷分子中两个碳原子之间的键进行 EDA-NOCV "
+"分析的输入文件。新实现允许通过将两个甲基视为分子片段来研究该体系，其中未配对电子的自旋相反。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:91
 #, python-format
@@ -195,6 +204,10 @@ msgid ""
 " to use the same level of theory for each fragment and for the molecule, but"
 " it is also possible to specify different ones."
 msgstr ""
+"与 EDA-NOCV 计算相关的所有参数都可以在 `%eda` "
+"块中指定。每个片段所用的方法可以通过两种方式指定：使用关键字或传入文件。第一种方法是分别对片段 1 和片段 2 使用 `Frag1` 和 `Frag2`"
+" "
+"关键字。在引号内，必须指定每个片段所用的理论水平和基组，以及任何其他关键字选项。通常对每个片段和整个分子使用相同的理论水平，但也可以指定不同的理论水平。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:94
 msgid ""
@@ -212,6 +225,7 @@ msgid ""
 "it is possible to  pass them in a separate file by using the keywords "
 "`Frag1_MethodFile` and `Frag2_MethodFile`."
 msgstr ""
+"如果片段计算需要额外的参数，可以使用关键字 `Frag1_MethodFile` 和 `Frag2_MethodFile` 在单独的文件中传入它们。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:127
 msgid ""
@@ -230,6 +244,8 @@ msgid ""
 "Neither when using the `Frag1` and `Frag2` keywords in the `%eda` block nor "
 "in the method file when using `Frag1_MethodFile` and `Frag2_MethodFile`."
 msgstr ""
+"为每个片段指定方法时不需要“!”符号。无论是在 `%eda` 块中使用 `Frag1` 和 `Frag2` 关键字，还是在使用 "
+"`Frag1_MethodFile` 和 `Frag2_MethodFile` 时的方法文件中，都不需要。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:144
 msgid ""
@@ -240,20 +256,22 @@ msgid ""
 "model, and any other method-specific options required for the fragments must"
 " be specified explicitly in the corresponding method files."
 msgstr ""
+"片段计算不会自动继承为加合物指定的大多数设置。当使用 `Frag1_MethodFile` 和 `Frag2_MethodFile` "
+"时，片段所需的电子结构方法、基组、数值网格、SCF 收敛设置、色散校正、隐式溶剂化模型以及任何其他特定于方法的选项都必须在相应的方法文件中明确指定。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:146
 msgid ""
 "Only the parallelization and memory settings (`%pal` and `%maxcore`) are "
 "automatically propagated to the fragment calculations and should not be "
 "included in the fragment method files."
-msgstr ""
+msgstr "只有并行化和内存设置（`%pal` 和 `%maxcore`）会自动传播到片段计算中，不应包含在片段方法文件中。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:148
 msgid ""
 "For a physically meaningful EDA-NOCV decomposition, the settings used for "
 "the fragments should be consistent with those used for the adduct, unless a "
 "different fragment reference is intentionally required."
-msgstr ""
+msgstr "为了获得具有物理意义的 EDA-NOCV 分解，除非有意需要不同的片段参考，否则用于片段的设置应与用于加合物的设置保持一致。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:151
 msgid ""
@@ -264,6 +282,9 @@ msgid ""
 "considered to be neutral and closed-shell unless specified otherwise. The "
 "total charge of the fragments must add up to the charge of the molecule."
 msgstr ""
+"当前实现支持带电荷和开壳层的片段。要指定每个片段的电荷，必须使用关键字 `Frag1_C` 和 `Frag2_C`。类似地，可以使用关键字 "
+"`Frag1_M` 和 `Frag2_M` "
+"指定每个片段的自旋多重度。除非另行指定，默认每个片段都被视为中性的闭壳层片段。各片段电荷之和必须等于分子的电荷。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:154
 #, python-brace-format
@@ -278,6 +299,10 @@ msgid ""
 "keywords `Frag1_FS` and `Frag2_FS`. This adjustment allows for a reduction "
 "in Pauli repulsion between the two methyl fragments."
 msgstr ""
+"新实现还允许指定其中一个片段中未配对电子的自旋。例如，在研究 CH$_3$-CH$_3$ 体系时，ORCA 之前的实现只允许使用带电荷的闭壳层片段 "
+"CH$_3^{+1}$ 和 CH$_3^{-1}$。现在，可以把中性的开壳层甲基作为分子片段。默认情况下，ORCA "
+"把开壳层体系中的未配对电子视为自旋向上的电子，但这可以通过关键字 `Frag1_FS` 和 `Frag2_FS` "
+"改变。这一调整可以减少两个甲基片段之间的 Pauli 排斥。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:156
 #, python-format
@@ -303,7 +328,7 @@ msgstr ""
 msgid ""
 "An additional keyword, `Orbital_Approx`, controls how the Orbital term is "
 "calculated in the EDA-NOCV analysis."
-msgstr ""
+msgstr "一个额外的关键字 `Orbital_Approx` 控制如何在 EDA-NOCV 分析中计算轨道项。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:194
 #, python-brace-format
@@ -312,20 +337,22 @@ msgid ""
 "Orbital term was computed using the **mid-point rule**, to calculate the "
 "difference between adduct and promolecule energies."
 msgstr ""
+"**原始工作：** 在原始 EDA-NOCV 论文 {cite}`nocv2009` "
+"中，轨道项是使用**中点规则**计算的，用于计算加合物和原分子能量之间的差值。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:197
 msgid ""
 "**Current ORCA implementation:**   ORCA extends this by providing higher-"
 "order numerical approximations, including **Simpson's rule** and **Boole's "
 "rule**."
-msgstr ""
+msgstr "**当前 ORCA 实现：** ORCA 通过提供更高阶的数值近似扩展了这一点，包括**辛普森规则**和**布尔规则**。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:200
 msgid ""
 "**Default behavior:**   By default, **Simpson's rule** is used, as it offers"
 " an excellent balance between precision and computational efficiency for "
 "most cases."
-msgstr ""
+msgstr "**默认行为：** 默认使用**辛普森规则**，因为它在大多数情况下提供了精度和计算效率之间的极佳平衡。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:203
 msgid ""
@@ -335,23 +362,25 @@ msgid ""
 "operators, making it more computationally demanding (each extra Fock "
 "operator costs roughly as much as one SCF iteration)."
 msgstr ""
+"**特殊情况：** 在原分子和分子的电子密度差异很大的情况下，**布尔规则**可能更可取。然而，这需要计算额外的 Fock "
+"算符，使其计算量更大（每个额外的 Fock 算符的开销大约相当于一次 SCF 迭代）。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:206
 msgid "**Available options for `Orbital_Approx`:**"
-msgstr ""
+msgstr "**`Orbital_Approx` 的可用选项：**"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:207
 msgid "`0`: Mid-point rule (rarely used)"
-msgstr ""
+msgstr "`0`：中点规则（很少使用）"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:208
 msgid "`1`: Simpson's rule (**default**, recommended for most applications)"
-msgstr ""
+msgstr "`1`：辛普森规则（**默认值**，推荐用于大多数应用）"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:209
 msgid ""
 "`2`: Boole's rule (more accurate for problematic cases, but more expensive)"
-msgstr ""
+msgstr "`2`：布尔规则（对于有问题的情况更准确，但更昂贵）"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:213
 msgid "EDA-NOCV Output File"
@@ -401,16 +430,18 @@ msgid ""
 "`BaseName.NOCV.gbw`. These orbitals can be visualized with standard "
 "visualization programs such as Molden or Avogadro."
 msgstr ""
+"此外，NOCV 轨道保存在名为 `BaseName.NOCV.gbw` 的文件中。这些轨道可以用标准可视化程序（如 Molden 或 "
+"Avogadro）进行可视化。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:309
 msgid "Visualization of Deformation Density Contributions Using `orca_plot`"
-msgstr ""
+msgstr "使用 `orca_plot` 可视化形变密度贡献"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:311
 msgid ""
 "The deformation density can be expressed as a set of contributions "
 "associated with the paired NOCVs:"
-msgstr ""
+msgstr "形变密度可以表示为与成对 NOCV 相关的一组贡献："
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:313
 #, python-brace-format
@@ -452,6 +483,11 @@ msgid ""
 "contributions. It is possible to specify additional density contributions to"
 " be saved with the `NOCVPrint` keyword, by default it is set to `5`."
 msgstr ""
+"选项 10 列出了 EDA-NOCV 计算期间保存的所有密度。与 NOCV 对相应的密度记为 "
+"`BaseName.NOCV0_0.tmp`，其中“BaseName”是输入文件的名字，`.tmp` "
+"扩展名之前的数字对应于对形变密度的贡献。前五个密度贡献会被保存，因此该数字范围为 0 到 "
+"4。在开壳层计算的情形下，会保存前五个自旋向上和自旋向下的贡献。它们分别标记为 `.NOCV0`（自旋向上）和 `.NOCV1`（自旋向下）。可以通过 "
+"`NOCVPrint` 关键字指定保存额外的密度贡献，默认设置为 `5`。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:364
 msgid ""
@@ -468,6 +504,9 @@ msgid ""
 " contribution that we are interested that was listed when we select option "
 "`10 - List all available densities` in the main menu."
 msgstr ""
+"在这里，我们选择第二个选项 ` 2 -   (scf) electron density`。接着程序会询问 `BaseName.scfp` "
+"是否是我们要使用的密度。它对应于总密度，所以我们必须回答否。然后，程序会要求输入我们决定使用的密度的名字。在这里，我们填入我们感兴趣的 NOCV "
+"贡献的名字，它是在主菜单中选择选项 `10 - List all available densities` 时列出的。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:378
 #, python-brace-format
@@ -479,6 +518,10 @@ msgid ""
 "{numref}`fig:spectroscopyproperties.nocv.visualization.nocvsdens` shows the "
 "deformation density contributions of the first four NOCVs."
 msgstr ""
+"也可以通过主菜单中的 `6 - Select output file format` 选择将要生成的文件的格式，并通过选项 `4 - Enter "
+"number of grid intervals` 选择所用的网格。最后，使用选项 `12 - Generate the plot` "
+"生成绘图文件。{numref}`fig:spectroscopyproperties.nocv.visualization.nocvsdens` "
+"展示了前四个 NOCV 的形变密度贡献。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:381
 msgid ""
@@ -486,6 +529,8 @@ msgid ""
 "the deformation densities. The former contains the deformation density "
 "associated to the NOCVs while the later contains the NOCVs orbitals."
 msgstr ""
+"想要绘制形变密度时，不要把 `BaseName.gbw` 与 `BaseName.NOCV.gbw` 混淆。前者包含与 NOCV "
+"相关的形变密度，而后者包含 NOCV 轨道。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:387
 msgid ""
@@ -494,7 +539,7 @@ msgstr "Li$^+$-NH$_3$ 的前四个 NOCV 所对应的形变密度"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:391
 msgid "Dealing With Fragments With Ground-State Degeneracy"
-msgstr ""
+msgstr "处理具有基态简并的片段"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:393
 msgid ""
@@ -526,6 +571,10 @@ msgid ""
 "with the ones of the other fragment. This is done by ensuring that the "
 "partially occupied orbitals in both fragments are in the same orientation."
 msgstr ""
+"一个例子是 C-O 体系，其中 C 和 O 片段都处于三重态基态。此时，C 原子的电子组态为 $2s^22p^2$，而 O 原子的组态为 "
+"$2s^22p^4$。两个片段中的 2p 轨道都是简并的。当它们结合成键时，分子片段按 "
+"{numref}`fig:spectroscopyproperties.nocv.degeneracy.coorbitals` "
+"所示的方式组合。因此，一个片段中含未配对电子的轨道应与另一片段中的相应轨道一致。这可以通过确保两个片段中部分占据的轨道具有相同的取向来实现。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:399
 msgid "Molecular orbitals of CO molecule"
@@ -548,6 +597,11 @@ msgid ""
 "of the fragment we want to exchange. This can be done by using the `Rotate` "
 "feature in the `%scf` block."
 msgstr ""
+"因此对于 C-O 体系，我们必须确保 C 原子的两个未配对电子位于相应的 $2p^1_y$ 和 $2p^1_z$ 轨道上，以便它们能与 O 原子 "
+"$2p^1_y$ 和 $2p^1_z$ 轨道上相应的两个未配对电子组合。在这种情形下，这相当于把 C 原子第一个部分占据的 $2p^1_x$ 与未占据的"
+" $2p^0_z$ 轨道交换。为此，我们需要先对需要修改的片段运行一次单点计算。然后，在 EDA-NOCV 分析中，通过在相应片段的方法文件中指定 "
+"`Moread` 关键字并用 `%moinp` 传入该 `.gbw` 文件，就可以把该计算的轨道用作 C "
+"片段计算的输入。接着，我们需要指定想要交换的片段分子轨道。这可以通过 `%scf` 块中的 `Rotate` 功能完成。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:414
 msgid ""
@@ -568,7 +622,7 @@ msgid ""
 "The next input corresponds to the calculation of the C-O system from "
 "fragment in their triplet ground state. The keyword `Frag1_FS` is used to "
 "flip the spin of the unpaired electrons of the C atom."
-msgstr ""
+msgstr "下面的输入对应于从处于三重态基态的片段出发的 C-O 体系计算。关键字 `Frag1_FS` 用于翻转 C 原子未配对电子的自旋。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:439
 msgid ""
@@ -583,6 +637,10 @@ msgid ""
 "$2p^0_x2p^1_y2p^1_z$ that is aligned with the one of oxygen "
 "$2p^2x2p^1_y2p^1_z$."
 msgstr ""
+"为了得到正确的占据，需要交换 C 片段的分子轨道。下面的输入对应于 C 片段的方法文件。通过在简单输入行中使用 `MoRead` 关键字并用 "
+"`%moinp` 传入包含 C 原子先前单点计算所得分子轨道的 `.gbw` 文件。在 `Rotate` 子块中，交换 $2p_x^1$ 和 "
+"$2p_z^0$ 轨道，它们对应索引 2 和 4（索引是特定于示例的）。这样，碳的 $p$ 轨道就从 $2p^1_x2p^1_y2p^0_z$ 变为 "
+"$2p^0_x2p^1_y2p^1_z$，与氧的 $2p^2x2p^1_y2p^1_z$ 取向一致。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:453
 msgid ""
@@ -602,6 +660,8 @@ msgid ""
 "the MP2 correlation energies of the adduct and its fragment references. For "
 "example, the energy decomposition may contain:"
 msgstr ""
+"双杂化泛函可用于 EDA-NOCV 计算。它们在 DFT 能量中增加了 MP2 相关贡献。因此，EDA 输出包含一个 `MP2 correlation`"
+" 项，对应于加合物及其片段参考的 MP2 相关能量之差。例如，能量分解可能包含："
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:465
 msgid ""
@@ -609,13 +669,15 @@ msgid ""
 "`Relaxed` or `Unrelaxed` using the `%mp2` block. For example, the adduct "
 "input may contain:"
 msgstr ""
+"对于加合物和两个片段，使用 `%mp2` 块指定 MP2 密度是 `Relaxed`（弛豫）还是 "
+"`Unrelaxed`（非弛豫）。例如，加合物输入可能包含："
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:475
 msgid ""
 "The fragment method specifications must independently include the "
 "corresponding MP2-density settings; these are not automatically inherited "
 "from the adduct."
-msgstr ""
+msgstr "片段方法规范必须独立包含相应的 MP2 密度设置；这些设置不会自动从加合物中继承。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:477
 #, python-brace-format
@@ -627,6 +689,10 @@ msgid ""
 "`BaseName.DP0.mp2`. For unrestricted calculations, `BaseName.DP0.mp2` and "
 "`BaseName.DP1.mp2` contain the alpha and beta contributions, respectively."
 msgstr ""
+"NOCV 分解本身由 DFT 水平的密度构建。此外，与 MP2 相关的形变密度贡献可以表示为 "
+"$DP_{mp2\\_contribution}=\\Delta P_{mp2\\_level}-\\Delta "
+"P_{DFT\\_level}$。对于限制性计算，这保存为 `BaseName.DP0.mp2`。对于非限制性计算，`BaseName.DP0.mp2`"
+" 和 `BaseName.DP1.mp2` 分别包含 alpha 和 beta 贡献。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:479
 #, python-brace-format
@@ -635,10 +701,12 @@ msgid ""
 " ordered consecutively to ensure correct mapping of MP2-related densities. "
 "See {ref}`sec:spectroscopyproperties.nocv.bsse` for details."
 msgstr ""
+"对于 `BSSE False` 的双杂化计算，片段原子必须连续排序，以确保 MP2 相关密度的正确映射。详见 "
+"{ref}`sec:spectroscopyproperties.nocv.bsse`。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:482
 msgid "EDA-NOCV with Implicit Solvation"
-msgstr ""
+msgstr "带隐式溶剂化的 EDA-NOCV"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:484
 #, python-brace-format
@@ -649,12 +717,14 @@ msgid ""
 "normally be specified consistently for the adduct and for both molecular "
 "fragments."
 msgstr ""
+"EDA-NOCV 实现可以与隐式溶剂化模型（如 C-PCM 和 "
+"SMD）结合使用（{ref}`sec:essentials.solvationmodels.cpcm.detailed`）。当使用隐式溶剂化时，相应的溶剂模型通常应在加合物和两个分子片段中一致地指定。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:486
 msgid ""
 "For example, an EDA-NOCV calculation of the water dimer in water can be "
 "performed as:"
-msgstr ""
+msgstr "例如，可以在水中对水二聚体进行 EDA-NOCV 计算，如下所示："
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:501
 msgid ""
@@ -662,6 +732,7 @@ msgid ""
 "the corresponding fragment calculations can instead be defined using "
 "`Frag1_MethodFile` and `Frag2_MethodFile`."
 msgstr ""
+"如果必须通过输入块指定额外的溶剂参数，则可以使用 `Frag1_MethodFile` 和 `Frag2_MethodFile` 来定义相应的片段计算。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:503
 #: ../../source/contents/spectroscopyproperties/nocv.md:615
@@ -670,7 +741,7 @@ msgstr "例如："
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:518
 msgid "with a corresponding fragment method file such as:"
-msgstr ""
+msgstr "并配合相应的片段方法文件，例如："
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:529
 msgid ""
@@ -681,49 +752,52 @@ msgid ""
 "`BaseName_frag2.out`). Different solvent settings define different fragment "
 "reference environments and require careful interpretation."
 msgstr ""
+"片段计算不会自动从加合物中继承溶剂化设置。请为片段和加合物指定一致的溶剂模型和兼容的参数。如果使用了自定义的 CPCM 或 SMD "
+"设置，请检查生成的片段输出文件（`BaseName_frag1.out` 和 "
+"`BaseName_frag2.out`）。不同的溶剂设置定义了不同的片段参考环境，需要仔细解读。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:533
 msgid "Solvation Contributions to the Interaction Energy"
-msgstr ""
+msgstr "溶剂对相互作用能的贡献"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:535
 msgid ""
 "When C-PCM is active, the EDA output contains an additional contribution "
 "labeled:"
-msgstr ""
+msgstr "当 C-PCM 处于激活状态时，EDA 输出包含一个标记为以下的额外贡献："
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:541
 msgid ""
 "This term corresponds to the change in the dielectric contribution "
 "associated with formation of the adduct from the molecular fragments."
-msgstr ""
+msgstr "该项对应于从分子片段形成加合物时，与介电贡献变化相关的部分。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:543
 msgid "When SMD is used, an additional contribution can also be reported as:"
-msgstr ""
+msgstr "当使用 SMD 时，还可以报告一个额外的贡献，如下所示："
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:549
 msgid ""
 "The corresponding terms are included in the interaction energy together with"
 " the standard EDA contributions."
-msgstr ""
+msgstr "相应的项与标准 EDA 贡献一起包含在相互作用能中。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:551
 msgid "A representative output has the form:"
-msgstr ""
+msgstr "一个典型的输出形式如下："
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:569
 msgid ""
 "Only the solvent-dependent terms that are active for the selected model are "
 "printed."
-msgstr ""
+msgstr "仅打印所选模型激活的溶剂相关项。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:571
 msgid ""
 "The total interaction energy is calculated relative to the chosen fragment "
 "reference states, with the fragments evaluated at the geometries they adopt "
 "in the adduct:"
-msgstr ""
+msgstr "总相互作用能是相对于所选的片段参考态计算的，其中片段是在它们于加合物中所采用的几何结构下进行评估的："
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:573
 #, python-brace-format
@@ -750,7 +824,7 @@ msgid ""
 "contributions to the interaction energy for the selected solvent model. They"
 " should not be interpreted as the difference between a gas-phase and a "
 "solvated EDA calculation."
-msgstr ""
+msgstr "因此，EDA 报告的溶剂贡献对应于所选溶剂模型下相互作用能的贡献。它们不应被解读为气相 EDA 计算与溶剂化 EDA 计算之间的差值。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:586
 msgid ""
@@ -759,6 +833,7 @@ msgid ""
 "using the same molecular geometry. Changes in the individual EDA components "
 "can then be compared independently."
 msgstr ""
+"如果对溶剂相对于气相的影响感兴趣，则应使用相同的分子几何结构分别进行气相和溶剂化 EDA-NOCV 计算。然后可以独立比较各个 EDA 分量的变化。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:589
 msgid ""
@@ -766,11 +841,11 @@ msgid ""
 " the electrostatic, Pauli, and orbital terms. Therefore, the explicitly "
 "reported solvent contribution is not the only difference relative to a gas-"
 "phase decomposition."
-msgstr ""
+msgstr "溶剂反应场也会改变进入静电项、泡利项和轨道项的电子密度。因此，明确报告的溶剂贡献并不是相对于气相分解的唯一差异。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:592
 msgid "Solvent Treatment of the Promolecule"
-msgstr ""
+msgstr "原分子的溶剂处理"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:594
 msgid ""
@@ -779,17 +854,18 @@ msgid ""
 "intermediate densities involved in the ETS calculation are treated within "
 "the selected solvent model."
 msgstr ""
+"在评估 EDA-NOCV 过程所需的 Fock 算符时，会包含溶剂反应场。因此，ETS 计算中涉及的原分子和中间密度是在所选溶剂模型内进行处理的。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:596
 msgid ""
 "The `Orbital_Approx` option controls only the numerical approximation used "
 "for evaluating the orbital interaction contribution and does not alter the "
 "definition of the separately reported solvent contribution."
-msgstr ""
+msgstr "`Orbital_Approx` 选项仅控制用于评估轨道相互作用贡献的数值近似，不会改变单独报告的溶剂贡献的定义。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:599
 msgid "Atomic Decomposition of London Dispersion in EDA-NOCV"
-msgstr ""
+msgstr "EDA-NOCV 中 London 色散能的原子分解"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:601
 #, python-brace-format
@@ -799,49 +875,51 @@ msgid ""
 "({ref}`sec:spectroscopyproperties.adlddnl`) analysis for the adduct and "
 "molecular fragments."
 msgstr ""
+"当色散校正与 EDA-NOCV 一起使用时，ORCA 会对加合物和分子片段执行 London "
+"色散能原子分解（{ref}`sec:spectroscopyproperties.adlddnl`）分析。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:603
 msgid ""
 "This analysis is available for the dispersion models supported by the EDA-"
 "NOCV implementation, including:"
-msgstr ""
+msgstr "此分析适用于 EDA-NOCV 实现所支持的色散模型，包括："
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:605
 msgid "D2"
-msgstr ""
+msgstr "D2"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:606
 msgid "D3"
-msgstr ""
+msgstr "D3"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:607
 msgid "D4"
-msgstr ""
+msgstr "D4"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:608
 msgid "NL"
-msgstr ""
+msgstr "NL"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:609
 msgid "SCNL"
-msgstr ""
+msgstr "SCNL"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:611
 msgid ""
 "The corresponding dispersion model must be specified consistently for the "
 "adduct and fragments."
-msgstr ""
+msgstr "必须为加合物和片段指定一致的相应色散模型。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:613
 msgid ""
 "No additional EDA keyword is required to activate the atomic decomposition. "
 "When EDA is requested together with a supported dispersion model, the atom-"
 "wise dispersion contributions are evaluated automatically."
-msgstr ""
+msgstr "激活原子分解不需要额外的 EDA 关键字。当请求 EDA 并同时使用支持的色散模型时，会自动评估原子级的色散贡献。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:630
 msgid "The usual EDA dispersion contribution is defined as"
-msgstr ""
+msgstr "通常的 EDA 色散贡献定义为"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:632
 #, python-brace-format
@@ -866,7 +944,7 @@ msgstr ""
 msgid ""
 "In addition to this total contribution, ORCA evaluates the corresponding "
 "change for each atom. Thus, for atom $A$,"
-msgstr ""
+msgstr "除了这一总贡献外，ORCA 还会评估每个原子的相应变化。因此，对于原子 $A$："
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:644
 msgid ""
@@ -886,41 +964,41 @@ msgstr ""
 msgid ""
 "where the fragment reference is taken from the fragment to which atom $A$ "
 "belongs."
-msgstr ""
+msgstr "其中片段参考取自原子 $A$ 所属的片段。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:654
 msgid ""
 "The atom-wise differences are printed in an additional section following the"
 " standard EDA energy decomposition:"
-msgstr ""
+msgstr "原子级的差异打印在标准 EDA 能量分解之后的一个附加部分中："
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:669
 msgid "The columns have the following meaning:"
-msgstr ""
+msgstr "各列的含义如下："
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:671
 msgid "`Atom`: atom index in the complete molecular system."
-msgstr ""
+msgstr "`Atom`：完整分子系统中的原子索引。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:672
 msgid "`Type`: chemical element."
-msgstr ""
+msgstr "`Type`：化学元素。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:673
 msgid "`Frag`: molecular fragment to which the atom belongs."
-msgstr ""
+msgstr "`Frag`：原子所属的分子片段。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:674
 msgid ""
 "`Delta_Disp`: change in the atomic dispersion contribution between the "
 "adduct and the corresponding isolated fragment."
-msgstr ""
+msgstr "`Delta_Disp`：加合物与相应孤立片段之间原子色散贡献的变化。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:676
 msgid ""
 "The sum of all atom-wise contributions gives the total dispersion "
 "contribution to the interaction:"
-msgstr ""
+msgstr "所有原子级贡献之和给出了相互作用的总色散贡献："
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:678
 msgid ""
@@ -942,13 +1020,16 @@ msgid ""
 "The EDA-NOCV implementation uses these atomic contributions to construct the"
 " difference between the adduct and fragment dispersion energies."
 msgstr ""
+"与每个色散模型相关的原子色散能量的详细定义在手册的相应 {ref}`sec:spectroscopyproperties.adlddnl` 和 "
+"{ref}`sec:modelchemistries.dispersioncorrections` 章节中进行了讨论。EDA-NOCV "
+"实现使用这些原子贡献来构建加合物与片段色散能量之间的差值。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:688
 msgid ""
 "For non-local dispersion corrections, the same interpretation applies: EDA-"
 "NOCV reports the atom-wise change in the NL or SCNL dispersion contribution "
 "between the adduct and fragments."
-msgstr ""
+msgstr "对于非局域色散校正，适用相同的解释：EDA-NOCV 报告加合物与片段之间 NL 或 SCNL 色散贡献的原子级变化。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:690
 msgid ""
@@ -959,30 +1040,32 @@ msgid ""
 "contributions in addition to its explicitly reported dispersion "
 "contribution."
 msgstr ""
+"一个重要的区别是，NL 是在 SCF 过程之后作为能量校正进行评估的，而 SCNL 是自洽包含的，因此也会影响收敛后的电子密度。因此，SCNL "
+"计算除了其明确报告的色散贡献外，还可能间接修改静电、泡利和轨道贡献。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:693
 msgid ""
 "ADLD contributions are a decomposition of the selected dispersion model. "
 "They should not be interpreted as uniquely defined observable atomic "
 "energies."
-msgstr ""
+msgstr "ADLD 贡献是对所选色散模型的分解。它们不应被解读为唯一定义的、可观测的原子能量。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:695
 msgid ""
 "Comparisons are most meaningful when the same dispersion model, electronic-"
 "structure method and molecular geometry are used."
-msgstr ""
+msgstr "当使用相同的色散模型、电子结构方法和分子几何结构时，比较最有意义。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:699
 msgid "Atom Ordering"
-msgstr ""
+msgstr "原子排序"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:701
 msgid ""
 "The atomic contributions from the fragment calculations are mapped back to "
 "the corresponding atoms of the complete molecular system. Non-contiguous "
 "fragment definitions are therefore supported."
-msgstr ""
+msgstr "来自片段计算的原子贡献被映射回完整分子系统的相应原子。因此支持非连续的片段定义。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:703
 msgid ""
@@ -991,6 +1074,7 @@ msgid ""
 "particularly when EDA-NOCV is combined with other features requiring basis-"
 "set or orbital matching."
 msgstr ""
+"尽管如此，建议在相关计算之间保持原子顺序，并将属于每个片段的原子连续放置，特别是在 EDA-NOCV 与其他需要基组或轨道匹配的功能结合使用时。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:705
 msgid ""
@@ -999,10 +1083,11 @@ msgid ""
 "generated fragment input, small contributions associated with ghost centers "
 "may appear depending on the selected dispersion model."
 msgstr ""
+"当 BSSE 校正激活时，片段计算中存在幽灵原子。由于色散计算是针对每个生成的片段输入执行的，因此根据所选的色散模型，可能会出现与幽灵中心相关的小贡献。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:709
 msgid "Basis-Set Superposition Error Correction"
-msgstr ""
+msgstr "基组重叠误差校正"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:711
 msgid ""
@@ -1013,20 +1098,23 @@ msgid ""
 " is the recommended setting for standard EDA-NOCV calculations and requires "
 "no additional keyword."
 msgstr ""
+"默认情况下，EDA-NOCV 包含基组重叠误差（BSSE）校正（`BSSE "
+"True`）。每个片段都在完整加合物的基组中进行计算：另一个片段的原子被保留为幽灵中心，提供基函数而不带核电荷或电子。这是标准 EDA-NOCV "
+"计算的推荐设置，不需要额外的关键字。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:713
 #, python-format
 msgid ""
 "For comparisons with EDA implementations that do not apply BSSE correction, "
 "this treatment can be disabled using `BSSE False` in the `%eda` block:"
-msgstr ""
+msgstr "为了与不应用 BSSE 校正的 EDA 实现进行比较，可以使用 `%eda` 块中的 `BSSE False` 禁用此处理："
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:721
 msgid ""
 "With `BSSE False`, each fragment is calculated using only its own atoms and "
 "basis functions. The corrected and uncorrected interaction energies "
 "therefore use different fragment references:"
-msgstr ""
+msgstr "使用 `BSSE False` 时，每个片段仅使用其自身的原子和基函数进行计算。因此，校正后和未校正的相互作用能使用不同的片段参考："
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:723
 msgid ""
@@ -1048,10 +1136,12 @@ msgid ""
 "the electrostatic, Pauli, and orbital contributions. Separate EDA-NOCV "
 "calculations are needed to compare both treatments."
 msgstr ""
+"此处，上标表示每次计算所使用的基组。不会打印单独的 BSSE "
+"能量项：更改此选项会改变片段参考态，并可能影响相互作用能以及静电、泡利和轨道贡献。需要进行单独的 EDA-NOCV 计算来比较这两种处理方式。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:733
 msgid "When using `BSSE False`, consider the following:"
-msgstr ""
+msgstr "使用 `BSSE False` 时，请考虑以下几点："
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:735
 msgid ""
@@ -1062,13 +1152,16 @@ msgid ""
 "MP2-related densities.** With `BSSE True`, the full atomic ordering is "
 "preserved through ghost centers, so this restriction does not apply."
 msgstr ""
+"**原子排序：** 首先放置片段 1 的所有原子，然后放置片段 2 "
+"的所有原子。非连续的片段定义可能需要额外的基组/轨道匹配；请检查任何警告。**对于杂化泛函，需要连续的片段排序以确保正确的 MP2 相关密度。** 使用"
+" `BSSE True` 时，完整的原子顺序通过幽灵中心得以保留，因此该限制不适用。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:736
 msgid ""
 "**Basis-set consistency:** Ensure that the basis sets assigned to the "
 "fragments match those used for the corresponding atoms in the adduct. This "
 "is especially important when using custom or fragment-dependent basis sets."
-msgstr ""
+msgstr "**基组一致性：** 确保分配给片段的基组与加合物中相应原子所使用的基组相匹配。在使用自定义或片段相关的基组时，这一点尤为重要。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:739
 msgid ""
@@ -1083,12 +1176,15 @@ msgid ""
 "reaction field can nevertheless differ, so the corresponding solvation "
 "energies need not be equal."
 msgstr ""
+"**CPCM 空腔处理。** 当 CPCM 与 EDA-NOCV 结合使用时，`BSSE` 设置还决定了如何构建片段溶剂空腔。使用默认的 `BSSE "
+"True` 时，互补片段被保留为幽灵中心，它们参与空腔构建。因此，加合物和两个片段计算使用相同的 CPCM "
+"空腔几何结构。这为相互作用能分解提供了统一的空腔参考，避免了加合物与其片段之间空腔几何结构的变化。尽管如此，电子密度及其对溶剂反应场的响应可能仍然不同，因此相应的溶剂化能不一定相等。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:741
 msgid ""
 "With `BSSE False`, the complementary fragment is omitted and each fragment "
 "is evaluated with its own atoms, basis functions, and CPCM cavity."
-msgstr ""
+msgstr "使用 `BSSE False` 时，互补片段被省略，每个片段都使用其自身的原子、基函数和 CPCM 空腔进行评估。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:744
 msgid ""
@@ -1098,6 +1194,8 @@ msgid ""
 "both effects; they should not be attributed solely to basis-set "
 "superposition error."
 msgstr ""
+"对于 CPCM 计算，将 `BSSE True` 更改为 `BSSE False` 会同时改变片段基组和溶剂空腔几何结构。因此，相互作用能和各个 EDA"
+" 贡献的差异可能反映了这两种效应；它们不应仅归因于基组重叠误差。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:747
 #, python-brace-format
@@ -1107,6 +1205,8 @@ msgid ""
 "comparisons between codes, use consistent methods, basis sets, geometries, "
 "fragment definitions, and solvation settings."
 msgstr ""
+"针对开壳层和简并片段的常规预防措施仍然适用；参见 "
+"{ref}`sec:spectroscopyproperties.nocv.degeneracy`。为了在不同程序之间进行有意义的比较，请使用一致的方法、基组、几何结构、片段定义和溶剂化设置。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:750
 msgid "Keywords"
@@ -1115,7 +1215,7 @@ msgstr "关键字"
 #: ../../source/contents/spectroscopyproperties/nocv.md:753
 #, python-format
 msgid "`%eda` Block Keywords for the EDA/ETS-NOCV Decomposition Analysis"
-msgstr ""
+msgstr "用于 EDA/ETS-NOCV 分解分析的 `%eda` 块关键字"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:757
 msgid "Keyword"
@@ -1123,7 +1223,7 @@ msgstr "关键字"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:758
 msgid "Default / Options"
-msgstr ""
+msgstr "默认 / 选项"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:759
 msgid "Description"
@@ -1140,7 +1240,7 @@ msgstr "`\"<keywords>\"`"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:762
 msgid "Method for fragment 1, specified using simple-input keywords."
-msgstr ""
+msgstr "片段 1 的方法，使用简单输入关键字指定。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:763
 msgid "`Frag2`"
@@ -1148,7 +1248,7 @@ msgstr "`Frag2`"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:765
 msgid "Method for fragment 2, specified using simple-input keywords."
-msgstr ""
+msgstr "片段 2 的方法，使用简单输入关键字指定。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:766
 msgid "`Frag1_MethodFile`"
@@ -1163,7 +1263,7 @@ msgstr "`\"<filename>\"`"
 msgid ""
 "File containing the method specification for fragment 1, including simple-"
 "input keywords and/or input blocks."
-msgstr ""
+msgstr "包含片段 1 方法说明的文件，包括简单输入关键字和/或输入块。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:769
 msgid "`Frag2_MethodFile`"
@@ -1173,7 +1273,7 @@ msgstr "`Frag2_MethodFile`"
 msgid ""
 "File containing the method specification for fragment 2, including simple-"
 "input keywords and/or input blocks."
-msgstr ""
+msgstr "包含片段 2 方法说明的文件，包括简单输入关键字和/或输入块。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:772
 msgid "`Frag1_C`"
@@ -1186,7 +1286,7 @@ msgstr "`0`"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:774
 msgid "Charge of molecular fragment 1."
-msgstr ""
+msgstr "分子片段 1 的电荷。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:775
 msgid "`Frag2_C`"
@@ -1194,7 +1294,7 @@ msgstr "`Frag2_C`"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:777
 msgid "Charge of molecular fragment 2."
-msgstr ""
+msgstr "分子片段 2 的电荷。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:778
 msgid "`Frag1_M`"
@@ -1208,7 +1308,7 @@ msgstr "`1`"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:780
 msgid "Multiplicity of molecular fragment 1."
-msgstr ""
+msgstr "分子片段 1 的自旋多重度。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:781
 msgid "`Frag2_M`"
@@ -1216,7 +1316,7 @@ msgstr "`Frag2_M`"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:783
 msgid "Multiplicity of molecular fragment 2."
-msgstr ""
+msgstr "分子片段 2 的自旋多重度。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:784
 msgid "`Frag1_FS`"
@@ -1229,7 +1329,7 @@ msgstr "`False`"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:786
 msgid "If `True`, flips the spin of the unpaired electrons in fragment 1."
-msgstr ""
+msgstr "若为 `True`，则翻转片段 1 中未配对电子的自旋。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:787
 msgid "`Frag2_FS`"
@@ -1237,7 +1337,7 @@ msgstr "`Frag2_FS`"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:789
 msgid "If `True`, flips the spin of the unpaired electrons in fragment 2."
-msgstr ""
+msgstr "若为 `True`，则翻转片段 2 中未配对电子的自旋。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:790
 msgid "`Orbital_Approx`"
@@ -1248,7 +1348,7 @@ msgid ""
 "Numerical approximation used to calculate the orbital interaction "
 "contribution: `0` for the mid-point rule, `1` for Simpson's rule, and `2` "
 "for Boole's rule."
-msgstr ""
+msgstr "用于计算轨道相互作用贡献的数值近似：`0` 为中点法则，`1` 为辛普森法则，`2` 为布尔法则。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:793
 msgid "`BSSE`"
@@ -1262,7 +1362,7 @@ msgstr "`True`"
 msgid ""
 "Enables BSSE correction by evaluating the fragments in the complete adduct "
 "basis using ghost atoms."
-msgstr ""
+msgstr "通过使用幽灵原子在完整加合物基组中评估片段，从而启用 BSSE 校正。"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:796
 msgid "`NOCVPrint`"
@@ -1274,4 +1374,4 @@ msgstr "`5`"
 
 #: ../../source/contents/spectroscopyproperties/nocv.md:798
 msgid "Number of NOCV deformation-density contributions to be saved."
-msgstr ""
+msgstr "需要保存的 NOCV 形变密度贡献的数量。"

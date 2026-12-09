@@ -40,6 +40,12 @@ msgid ""
 "non-local variant of VV10 (NL, {cite}`vydrov2010chem, hujo2011chem` ) are "
 "available."
 msgstr ""
+"传统密度泛函理论（以及 Hartree-Fock）的一个主要弱点是无法充分描述包括 London 色散在内的长程相关效应。London 色散代表 van"
+" der Waals "
+"相互作用中的吸引部分，尽管它是一种相当弱的相互作用，但在许多情况下对它的正确描述可能至关重要，对非共价相互作用和扩展的分子体系尤其如此。不过，已有若干成熟的色散校正方法可以在很大程度上弥补这一不足。ORCA"
+" 提供了多种可选方案，包括 Grimme 的 D3 {cite}`grimme2010chem, grimme2011comp` 与 D4 "
+"{cite}`caldeweyher2017, caldeweyher2019` 校正，以及 VV10 "
+"的非局域变体（NL，{cite}`vydrov2010chem, hujo2011chem`）。"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:8
 msgid "Some notes on dispersion corrections"
@@ -244,7 +250,7 @@ msgstr ""
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:117
 msgid "Three-Body Term"
-msgstr ""
+msgstr "三体项"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:119
 msgid ""
@@ -352,7 +358,7 @@ msgid ""
 "If there is a functional for which parameters are known but not yet "
 "implemented into ORCA, they can be specified manually via the `%method` "
 "block."
-msgstr ""
+msgstr "如果某个泛函的参数已知但尚未在 ORCA 中实现，可以通过 `%method` 块手动指定这些参数。"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:189
 msgid ""
@@ -466,7 +472,7 @@ msgstr "`D2`"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:334
 msgid "Activates D2 correction"
-msgstr ""
+msgstr "激活 D2 校正"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:336
 msgid "`D3`"
@@ -475,7 +481,7 @@ msgstr "`D3`"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:337
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:340
 msgid "Activates D3 correction with BJ damping (D3(BJ))"
-msgstr ""
+msgstr "激活带有 BJ 阻尼的 D3 校正（D3(BJ)）"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:339
 msgid "`D3BJ`"
@@ -487,7 +493,7 @@ msgstr "`D3ZERO`"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:343
 msgid "Activates D3 correction with zero damping (D3(0))"
-msgstr ""
+msgstr "激活带有零阻尼的 D3 校正（D3(0)）"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:345
 msgid "`D30`"
@@ -496,7 +502,7 @@ msgstr "`D30`"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:346
 msgid ""
 "Activates D3 correction with zero damping (D3(0)), equivalent to `D3ZERO`"
-msgstr ""
+msgstr "激活带有零阻尼的 D3 校正（D3(0)），等同于 `D3ZERO`"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:348
 msgid "`D3TZ`"
@@ -505,7 +511,7 @@ msgstr "`D3TZ`"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:349
 msgid ""
 "Activates special triple-$\\zeta$ D3 parameterization (only with `D3ZERO`)"
-msgstr ""
+msgstr "激活特殊的三重-$\\zeta$ D3 参数化（仅限 `D3ZERO`）"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:351
 msgid "`D4`"
@@ -513,7 +519,7 @@ msgstr "`D4`"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:352
 msgid "Activates D4 correction (BJ and ATM included)"
-msgstr ""
+msgstr "激活 D4 校正（包含 BJ 和 ATM）"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:354
 msgid "`ABC`"
@@ -521,7 +527,7 @@ msgstr "`ABC`"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:355
 msgid "Activates three-body term"
-msgstr ""
+msgstr "激活三体项"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:357
 msgid "`ATM`"
@@ -529,7 +535,7 @@ msgstr "`ATM`"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:358
 msgid "Activates three-body term, equivalent to `ABC`"
-msgstr ""
+msgstr "激活三体项，等同于 `ABC`"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:360
 msgid "`NoVDW`"
@@ -537,7 +543,7 @@ msgstr "`NoVDW`"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:361
 msgid "Deactivates DFT-D dispersion corrections"
-msgstr ""
+msgstr "停用 DFT-D 色散校正"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:368
 msgid "`%method` block input keywords for the DFT-D corrections."
@@ -559,7 +565,7 @@ msgstr "`1`"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:378
 #, python-brace-format
 msgid "Activate the original D correction{cite}`GrimmeVDW04` (deprecated)"
-msgstr ""
+msgstr "激活原始 D 校正{cite}`GrimmeVDW04`（已弃用）"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:381
 msgid "`2`"
@@ -567,7 +573,7 @@ msgstr "`2`"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:382
 msgid "Activate the D2 correction (deprecated)"
-msgstr ""
+msgstr "激活 D2 校正（已弃用）"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:385
 msgid "`3`"
@@ -575,7 +581,7 @@ msgstr "`3`"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:386
 msgid "Activate the D3ZERO correction"
-msgstr ""
+msgstr "激活 D3ZERO 校正"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:389
 msgid "`4`"
@@ -583,7 +589,7 @@ msgstr "`4`"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:390
 msgid "Activate the D3BJ correction"
-msgstr ""
+msgstr "激活 D3BJ 校正"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:393
 msgid "`5`"
@@ -591,7 +597,7 @@ msgstr "`5`"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:394
 msgid "Activate the D4 correction"
-msgstr ""
+msgstr "激活 D4 校正"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:396
 msgid "`D3S6`"
@@ -618,7 +624,7 @@ msgstr "`<real>`"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:398
 msgid "Controls $s_6$ parameter for D3"
-msgstr ""
+msgstr "控制 D3 的 $s_6$ 参数"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:400
 msgid "`D3S8`"
@@ -626,7 +632,7 @@ msgstr "`D3S8`"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:402
 msgid "Controls $s_8$ parameter for D3"
-msgstr ""
+msgstr "控制 D3 的 $s_8$ 参数"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:404
 msgid "`D3A1`"
@@ -634,7 +640,7 @@ msgstr "`D3A1`"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:406
 msgid "Controls $a_1$ parameter for D3"
-msgstr ""
+msgstr "控制 D3 的 $a_1$ 参数"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:408
 msgid "`D3A2`"
@@ -642,7 +648,7 @@ msgstr "`D3A2`"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:410
 msgid "Controls $a_2$ parameter for D3"
-msgstr ""
+msgstr "控制 D3 的 $a_2$ 参数"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:412
 msgid "`D3RS6`"
@@ -650,7 +656,7 @@ msgstr "`D3RS6`"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:414
 msgid "Controls $rs_6$ parameter for zero damping"
-msgstr ""
+msgstr "控制零阻尼的 $rs_6$ 参数"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:416
 msgid "`D3Alpha6`"
@@ -659,7 +665,7 @@ msgstr "`D3Alpha6`"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:418
 #, python-brace-format
 msgid "Controls $\\alpha_{6}$ parameter for zero damping"
-msgstr ""
+msgstr "控制零阻尼的 $\\alpha_{6}$ 参数"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:420
 msgid "`D4S6`"
@@ -667,7 +673,7 @@ msgstr "`D4S6`"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:422
 msgid "Controls $s_6$ parameter for D4"
-msgstr ""
+msgstr "控制 D4 的 $s_6$ 参数"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:424
 msgid "`D4S8`"
@@ -675,7 +681,7 @@ msgstr "`D4S8`"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:426
 msgid "Controls $s_8$ parameter for D4"
-msgstr ""
+msgstr "控制 D4 的 $s_8$ 参数"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:428
 msgid "`D4A1`"
@@ -683,7 +689,7 @@ msgstr "`D4A1`"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:430
 msgid "Controls $a_1$ parameter for D4"
-msgstr ""
+msgstr "控制 D4 的 $a_1$ 参数"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:432
 msgid "`D4A2`"
@@ -691,7 +697,7 @@ msgstr "`D4A2`"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:434
 msgid "Controls $a_2$ parameter for D4"
-msgstr ""
+msgstr "控制 D4 的 $a_2$ 参数"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:436
 msgid "`D4S9`"
@@ -699,7 +705,7 @@ msgstr "`D4S9`"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:438
 msgid "Controls $s_9$ parameter of ABC term for D4"
-msgstr ""
+msgstr "控制 D4 的 ABC 项的 $s_9$ 参数"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:440
 msgid "`DFTDScaleC6`"
@@ -707,7 +713,7 @@ msgstr "`DFTDScaleC6`"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:442
 msgid "Defines the C6 scaling coefficient"
-msgstr ""
+msgstr "定义 C6 标度系数"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:447
 msgid "Available Parameters"
@@ -1027,7 +1033,7 @@ msgstr "3.35743605"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1004
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1396
 msgid "BLYP"
-msgstr ""
+msgstr "BLYP"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:472
 msgid "2.34076671"
@@ -1045,7 +1051,7 @@ msgstr "4.09330090"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1116
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1486
 msgid "BPBE"
-msgstr ""
+msgstr "BPBE"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:479
 msgid "3.64405246"
@@ -1063,7 +1069,7 @@ msgstr "4.11311891"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:997
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1402
 msgid "BP86"
-msgstr ""
+msgstr "BP86"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:486
 msgid "3.35497927"
@@ -1079,7 +1085,7 @@ msgstr "4.92406854"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:491
 msgid "BPW91"
-msgstr ""
+msgstr "BPW91"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:493
 msgid "3.24571506"
@@ -1095,7 +1101,7 @@ msgstr "4.12346483"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:498
 msgid "GLYP"
-msgstr ""
+msgstr "GLYP"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:500
 msgid "4.23798924"
@@ -1111,7 +1117,7 @@ msgstr "4.38412863"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:505
 msgid "LB94"
-msgstr ""
+msgstr "LB94"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:507
 msgid "2.59538499"
@@ -1129,7 +1135,7 @@ msgstr "3.28193223"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1102
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1480
 msgid "mPWLYP"
-msgstr ""
+msgstr "mPWLYP"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:514
 msgid "1.25842942"
@@ -1145,7 +1151,7 @@ msgstr "5.02319542"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:519
 msgid "mPWPW"
-msgstr ""
+msgstr "mPWPW"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:521
 msgid "1.82596836"
@@ -1162,7 +1168,7 @@ msgstr "4.84620734"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:526
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1109
 msgid "OLYP"
-msgstr ""
+msgstr "OLYP"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:528
 msgid "2.74836820"
@@ -1179,7 +1185,7 @@ msgstr "2.53292167"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:533
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1123
 msgid "OPBE"
-msgstr ""
+msgstr "OPBE"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:535
 msgid "3.06917417"
@@ -1197,7 +1203,7 @@ msgstr "2.22849018"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1025
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1420
 msgid "PBE"
-msgstr ""
+msgstr "PBE"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:542
 msgid "0.95948085"
@@ -1215,7 +1221,7 @@ msgstr "4.80688534"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1032
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1426
 msgid "RPBE"
-msgstr ""
+msgstr "RPBE"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:549
 msgid "1.31183787"
@@ -1233,7 +1239,7 @@ msgstr "3.15711757"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1011
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1414
 msgid "REVPBE"
-msgstr ""
+msgstr "REVPBE"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:556
 msgid "1.74676530"
@@ -1249,7 +1255,7 @@ msgstr "3.07261485"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:561
 msgid "PW86PBE"
-msgstr ""
+msgstr "PW86PBE"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:563
 msgid "1.21362856"
@@ -1267,7 +1273,7 @@ msgstr "4.66737724"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1039
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1516
 msgid "RPW86PBE"
-msgstr ""
+msgstr "RPW86PBE"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:570
 msgid "1.12624034"
@@ -1283,7 +1289,7 @@ msgstr "4.75480472"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:575
 msgid "PW91"
-msgstr ""
+msgstr "PW91"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:577
 msgid "0.77283111"
@@ -1299,7 +1305,7 @@ msgstr "4.93405761"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:582
 msgid "PW91P86"
-msgstr ""
+msgstr "PW91P86"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:584
 msgid "0.32801227"
@@ -1315,7 +1321,7 @@ msgstr "6.05861168"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:589
 msgid "XLYP"
-msgstr ""
+msgstr "XLYP"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:591
 msgid "1.62972054"
@@ -1331,7 +1337,7 @@ msgstr "5.40786417"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:596
 msgid "B97BECKE"
-msgstr ""
+msgstr "B97BECKE"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:598
 msgid "0.87854260"
@@ -1349,7 +1355,7 @@ msgstr "4.51647719"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1060
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1432
 msgid "TPSS"
-msgstr ""
+msgstr "TPSS"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:605
 msgid "1.76596355"
@@ -1365,7 +1371,7 @@ msgstr "4.54257102"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:610
 msgid "revTPSS"
-msgstr ""
+msgstr "revTPSS"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:612
 msgid "1.53089454"
@@ -1383,7 +1389,7 @@ msgstr "4.64042317"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1172
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1558
 msgid "SCAN"
-msgstr ""
+msgstr "SCAN"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:619
 msgid "1.46126056"
@@ -1399,7 +1405,7 @@ msgstr "6.31284039"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:624
 msgid "B1LYP"
-msgstr ""
+msgstr "B1LYP"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:626
 msgid "1.98553711"
@@ -1417,7 +1423,7 @@ msgstr "4.55465145"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1046
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1438
 msgid "B3LYP"
-msgstr ""
+msgstr "B3LYP"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:633
 msgid "2.02929367"
@@ -1435,7 +1441,7 @@ msgstr "4.53807137"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1053
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1492
 msgid "BHANDHLYP"
-msgstr ""
+msgstr "BHANDHLYP"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:640
 msgid "1.65281646"
@@ -1451,7 +1457,7 @@ msgstr "5.48634586"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:645
 msgid "B1P"
-msgstr ""
+msgstr "B1P"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:647
 msgid "3.36115015"
@@ -1467,7 +1473,7 @@ msgstr "5.05219572"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:652
 msgid "B3P86"
-msgstr ""
+msgstr "B3P86"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:654
 msgid "3.08822155"
@@ -1483,7 +1489,7 @@ msgstr "4.98682134"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:659
 msgid "B1PW91"
-msgstr ""
+msgstr "B1PW91"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:661
 msgid "3.02227550"
@@ -1501,7 +1507,7 @@ msgstr "4.49845309"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1130
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1522
 msgid "B3PW91"
-msgstr ""
+msgstr "B3PW91"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:668
 msgid "2.88364295"
@@ -1517,7 +1523,7 @@ msgstr "4.51641422"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:673
 msgid "O3LYP"
-msgstr ""
+msgstr "O3LYP"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:675
 msgid "1.75762508"
@@ -1535,7 +1541,7 @@ msgstr "6.16233282"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1137
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1504
 msgid "REVPBE0"
-msgstr ""
+msgstr "REVPBE0"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:682
 msgid "1.57185414"
@@ -1553,7 +1559,7 @@ msgstr "4.11028876"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1081
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1510
 msgid "REVPBE38"
-msgstr ""
+msgstr "REVPBE38"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:689
 msgid "1.66597472"
@@ -1571,7 +1577,7 @@ msgstr "4.39026628"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1074
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1444
 msgid "PBE0"
-msgstr ""
+msgstr "PBE0"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:696
 msgid "1.20065498"
@@ -1587,7 +1593,7 @@ msgstr "5.02928789"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:701
 msgid "PWP1"
-msgstr ""
+msgstr "PWP1"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:703
 msgid "0.60492565"
@@ -1603,7 +1609,7 @@ msgstr "5.76921413"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:708
 msgid "PW1PW"
-msgstr ""
+msgstr "PW1PW"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:710
 msgid "0.96850170"
@@ -1619,7 +1625,7 @@ msgstr "5.02060636"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:715
 msgid "mPW1PW"
-msgstr ""
+msgstr "mPW1PW"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:717
 msgid "1.80841716"
@@ -1635,7 +1641,7 @@ msgstr "4.68892341"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:722
 msgid "mPW1LYP"
-msgstr ""
+msgstr "mPW1LYP"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:724
 msgid "1.15591153"
@@ -1653,7 +1659,7 @@ msgstr "5.32083895"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1088
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1450
 msgid "PW6B95"
-msgstr ""
+msgstr "PW6B95"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:731
 msgid "-0.31926054"
@@ -1671,7 +1677,7 @@ msgstr "5.84655608"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1144
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1498
 msgid "TPSSh"
-msgstr ""
+msgstr "TPSSh"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:738
 msgid "1.85897750"
@@ -1689,7 +1695,7 @@ msgstr "4.60230534"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1067
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1456
 msgid "TPSS0"
-msgstr ""
+msgstr "TPSS0"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:745
 msgid "1.62438102"
@@ -1705,7 +1711,7 @@ msgstr "4.80537871"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:750
 msgid "X3LYP"
-msgstr ""
+msgstr "X3LYP"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:752
 msgid "1.54701429"
@@ -1722,7 +1728,7 @@ msgstr "5.61852648"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:757
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1528
 msgid "M06L"
-msgstr ""
+msgstr "M06L"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:759
 msgid "0.59493760"
@@ -1739,7 +1745,7 @@ msgstr "6.35314182"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:764
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1534
 msgid "M06"
-msgstr ""
+msgstr "M06"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:766
 msgid "0.16366729"
@@ -1755,7 +1761,7 @@ msgstr "6.06192174"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:771
 msgid "wB97"
-msgstr ""
+msgstr "wB97"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:773
 msgid "6.55792598"
@@ -1771,7 +1777,7 @@ msgstr "8.36027334"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:778
 msgid "wB97X"
-msgstr ""
+msgstr "wB97X"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:780
 msgid "-0.07519516"
@@ -1821,7 +1827,7 @@ msgstr "5.17432195"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:799
 msgid "LC-BLYP"
-msgstr ""
+msgstr "LC-BLYP"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:801
 msgid "1.60344180"
@@ -1839,7 +1845,7 @@ msgstr "7.86924893"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1095
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1462
 msgid "B2PLYP"
-msgstr ""
+msgstr "B2PLYP"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:807
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1096
@@ -1885,7 +1891,7 @@ msgstr "5.18802602"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:820
 msgid "mPW2PLYP"
-msgstr ""
+msgstr "mPW2PLYP"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:821
 msgid "0.7500"
@@ -1907,7 +1913,7 @@ msgstr "5.07650682"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1165
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1474
 msgid "PWPB95"
-msgstr ""
+msgstr "PWPB95"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:828
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1166
@@ -1948,7 +1954,7 @@ msgstr "4.13407323"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:841
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1179
 msgid "RSCAN"
-msgstr ""
+msgstr "RSCAN"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:843
 msgid "0.87728975"
@@ -1964,7 +1970,7 @@ msgstr "5.75859346"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:848
 msgid "r2SCAN"
-msgstr ""
+msgstr "r2SCAN"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:850
 msgid "0.60187490"
@@ -1980,7 +1986,7 @@ msgstr "5.77342911"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:855
 msgid "r2SCANh"
-msgstr ""
+msgstr "r2SCANh"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:857
 msgid "0.83240000"
@@ -1996,7 +2002,7 @@ msgstr "5.90190000"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:862
 msgid "r2SCAN0"
-msgstr ""
+msgstr "r2SCAN0"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:864
 msgid "0.89920000"
@@ -2012,7 +2018,7 @@ msgstr "5.87790000"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:869
 msgid "r2SCAN50"
-msgstr ""
+msgstr "r2SCAN50"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:871
 msgid "1.04710000"
@@ -2060,7 +2066,7 @@ msgstr "4.66800000"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:890
 msgid "wR2SCAN"
-msgstr ""
+msgstr "wR2SCAN"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:892
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1216
@@ -2202,7 +2208,7 @@ msgstr "5.51420000"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:925
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1249
 msgid "Pr2SCAN50"
-msgstr ""
+msgstr "Pr2SCAN50"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:926
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1250
@@ -2227,7 +2233,7 @@ msgstr "5.79160000"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:932
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1256
 msgid "kPr2SCAN50"
-msgstr ""
+msgstr "kPr2SCAN50"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:933
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1257
@@ -2252,7 +2258,7 @@ msgstr "5.82320000"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:939
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1263
 msgid "wPr2SCAN50"
-msgstr ""
+msgstr "wPr2SCAN50"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:940
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1264
@@ -2277,7 +2283,7 @@ msgstr "5.87730000"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:946
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1270
 msgid "Pr2SCAN69"
-msgstr ""
+msgstr "Pr2SCAN69"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:947
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1271
@@ -2336,7 +2342,7 @@ msgstr "4.24270000"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:967
 msgid "LRC-PBE"
-msgstr ""
+msgstr "LRC-PBE"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:969
 msgid "1.17000000"
@@ -2680,7 +2686,7 @@ msgstr "5.73410000"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1186
 msgid "R2SCAN"
-msgstr ""
+msgstr "R2SCAN"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1188
 msgid "0.78980000"
@@ -2696,7 +2702,7 @@ msgstr "5.73080000"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1193
 msgid "R2SCANh"
-msgstr ""
+msgstr "R2SCANh"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1195
 msgid "1.12360000"
@@ -2712,7 +2718,7 @@ msgstr "5.91570000"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1200
 msgid "R2SCAN0"
-msgstr ""
+msgstr "R2SCAN0"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1202
 msgid "1.18460000"
@@ -2728,7 +2734,7 @@ msgstr "5.89720000"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1207
 msgid "R2SCAN50"
-msgstr ""
+msgstr "R2SCAN50"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1209
 msgid "1.32940000"
@@ -2744,11 +2750,11 @@ msgstr "5.92400000"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1214
 msgid "WR2SCAN"
-msgstr ""
+msgstr "WR2SCAN"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1291
 msgid "DSD-BLYP"
-msgstr ""
+msgstr "DSD-BLYP"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1292
 msgid "0.5000"
@@ -2877,7 +2883,7 @@ msgstr "7.79500000"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1354
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1570
 msgid "PBE0DH"
-msgstr ""
+msgstr "PBE0DH"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1355
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1571
@@ -2895,7 +2901,7 @@ msgstr "6.38500000"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1361
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1576
 msgid "PBE02"
-msgstr ""
+msgstr "PBE02"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1362
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1577
@@ -2913,7 +2919,7 @@ msgstr "8.34500000"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1368
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1582
 msgid "PBE-QIDH"
-msgstr ""
+msgstr "PBE-QIDH"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1371
 msgid "0.11400000"
@@ -3173,7 +3179,7 @@ msgstr "1.3250"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1540
 msgid "M062X"
-msgstr ""
+msgstr "M062X"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1542
 msgid "1.6190"
@@ -3380,6 +3386,13 @@ msgid ""
 "correlation functionals. This grid is built similarly to the regular grids "
 "available in the ORCA, see Sec. {ref}`sec:essentials.numericalintegration`."
 msgstr ""
+"非局域 DFT-NL 交换相关泛函所定义的能量可以按两种方式计算：作为基于收敛 SCF 密度的 SCF 后修正项加入，或采用自洽处理。在我们的非自洽 "
+"DFT-NL 泛函实现中，第一步进行自洽 DFT 计算；第二步，把 DFT "
+"计算得到的优化电子密度作为非局域部分能量计算的输入。在自洽处理中，轨道和密度是在完整的 DFT + VV10 "
+"交换相关势存在下进行优化的。大量测试计算表明，对于常规的能量评估，很少需要自洽处理。方程 "
+"{eq}`eqn:modelchemistries.dispersioncorrections.dftnl.theory.ec-vv10` "
+"中给出的二重积分的计算需要使用积分网格，这与普通交换相关泛函一样。该网格的构建方式与 ORCA 中已有的常规网格类似，参见 "
+"{ref}`sec:essentials.numericalintegration` 节。"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1680
 msgid ""
@@ -3420,7 +3433,7 @@ msgstr "$NLScal$"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1706
 msgid "**Hartree-Fock**"
-msgstr ""
+msgstr "**哈特里-福克**"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1711
 msgid "`HF`"
@@ -3432,7 +3445,7 @@ msgstr "3.9"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1716
 msgid "**(meta-)GGA**"
-msgstr ""
+msgstr "**(meta-)GGA**"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1721
 msgid "`BLYP`"
@@ -3529,7 +3542,7 @@ msgstr "0.01"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1776
 msgid "**Hybrid**"
-msgstr ""
+msgstr "**杂化泛函**"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1781
 msgid "`B3LYP`"
@@ -3624,7 +3637,7 @@ msgstr "5.5"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1841
 #, python-brace-format
 msgid "`R2SCANh` (see {cite}`bursch_r2scanhybrids_2022`)"
-msgstr ""
+msgstr "`R2SCANh` (参见 {cite}`bursch_r2scanhybrids_2022`)"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1842
 msgid "11.9"
@@ -3633,7 +3646,7 @@ msgstr "11.9"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1846
 #, python-brace-format
 msgid "`R2SCAN0` (see {cite}`bursch_r2scanhybrids_2022`)"
-msgstr ""
+msgstr "`R2SCAN0` (参见 {cite}`bursch_r2scanhybrids_2022`)"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1847
 msgid "11.4"
@@ -3642,11 +3655,11 @@ msgstr "11.4"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1851
 #, python-brace-format
 msgid "`R2SCAN50` (see {cite}`bursch_r2scanhybrids_2022`)"
-msgstr ""
+msgstr "`R2SCAN50` (参见 {cite}`bursch_r2scanhybrids_2022`)"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1856
 msgid "**Range-separated hybrid**"
-msgstr ""
+msgstr "**长程校正杂化泛函**"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1861
 msgid "`LRC-PBE`"
@@ -3655,7 +3668,7 @@ msgstr "`LRC-PBE`"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1866
 #, python-brace-format
 msgid "`WR2SCAN` (see {cite}`Wittmann2023`)"
-msgstr ""
+msgstr "`WR2SCAN` (参见 {cite}`Wittmann2023`)"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1867
 msgid "9.2612"
@@ -3671,12 +3684,12 @@ msgstr "`WB97M-V`"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1881
 msgid "**Double-hybrid**"
-msgstr ""
+msgstr "**双杂化泛函**"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1886
 #, python-brace-format
 msgid "`B2PLYP` (see {cite}`arago_nonlocal_2013`)"
-msgstr ""
+msgstr "`B2PLYP` (参见 {cite}`arago_nonlocal_2013`)"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1887
 msgid "7.8"
@@ -3685,7 +3698,7 @@ msgstr "7.8"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1891
 #, python-brace-format
 msgid "`DSD-BLYP` (see {cite}`yu_spin-component-scaled_2014`)"
-msgstr ""
+msgstr "`DSD-BLYP` (参见 {cite}`yu_spin-component-scaled_2014`)"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1892
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1902
@@ -3695,7 +3708,7 @@ msgstr "12.0"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1896
 #, python-brace-format
 msgid "`DSD-PBEP86` (see {cite}`yu_spin-component-scaled_2014`)"
-msgstr ""
+msgstr "`DSD-PBEP86` (参见 {cite}`yu_spin-component-scaled_2014`)"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1897
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1907
@@ -3713,7 +3726,7 @@ msgstr "`DSD-PBEP86/2013`"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1911
 #, python-brace-format
 msgid "`PWPB95` (see {cite}`yu_spin-component-scaled_2014`)"
-msgstr ""
+msgstr "`PWPB95` (参见 {cite}`yu_spin-component-scaled_2014`)"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1912
 msgid "11.1"
@@ -3722,7 +3735,7 @@ msgstr "11.1"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1916
 #, python-brace-format
 msgid "`PR2SCAN50` (see {cite}`Wittmann2023`)"
-msgstr ""
+msgstr "`PR2SCAN50` (参见 {cite}`Wittmann2023`)"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1917
 msgid "10.9207"
@@ -3735,7 +3748,7 @@ msgstr "0.75"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1921
 #, python-brace-format
 msgid "`KPR2SCAN50` (see {cite}`Wittmann2023`)"
-msgstr ""
+msgstr "`KPR2SCAN50` (参见 {cite}`Wittmann2023`)"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1922
 msgid "10.6723"
@@ -3748,7 +3761,7 @@ msgstr "0.70"
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1926
 #, python-brace-format
 msgid "`PR2SCAN69` (see {cite}`Wittmann2023`)"
-msgstr ""
+msgstr "`PR2SCAN69` (参见 {cite}`Wittmann2023`)"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1927
 msgid "9.0691"
@@ -3760,12 +3773,12 @@ msgstr "0.5556"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1931
 msgid "**Range-separated double-hybrid**"
-msgstr ""
+msgstr "**长程校正双杂化泛函**"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1936
 #, python-brace-format
 msgid "`WPR2SCAN50` (see {cite}`Wittmann2023`)"
-msgstr ""
+msgstr "`WPR2SCAN50` (参见 {cite}`Wittmann2023`)"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1937
 msgid "9.4149"
@@ -3845,6 +3858,8 @@ msgid ""
 "methods that already partly cover long-range correlation like double-"
 "hybrids."
 msgstr ""
+"对于 NL，可以通过 `%method` 块调整参数 $b$、$C$ 以及 NL 相关能项的全局标度参数。全局标度参数 `NLScal` "
+"应用于为已经部分涵盖长程相关的方法（如双杂化泛函）对 NL 校正进行缩放。"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:1991
 msgid ""
@@ -3855,6 +3870,8 @@ msgid ""
 "very conservative and has practically zero effect on the final energy, but "
 "can be altered if needed."
 msgstr ""
+"为了改善对较大体系的标度行为，还引入了一个距离截断，由 `%method` 块中的 `VdWDistTCut` 标志控制。其默认值为 10 "
+"Å，因此相距超过 10 Å 的两个网格点之间不会通过 VV10 势发生关联。这已经非常保守，对最终能量实际上没有影响，但如有需要可以更改。"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:2001
 msgid ""
@@ -3892,7 +3909,7 @@ msgstr "`NL`"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:2065
 msgid "Activates non-self-consistent NL correction"
-msgstr ""
+msgstr "激活非自洽 NL 校正"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:2067
 msgid "`SCNL`"
@@ -3900,7 +3917,7 @@ msgstr "`SCNL`"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:2068
 msgid "Activates self-consistent NL correction"
-msgstr ""
+msgstr "激活自洽 NL 校正"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:2075
 msgid "`%method` block input keywords for the NL correction."
@@ -3912,7 +3929,7 @@ msgstr "`NLB`"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:2085
 msgid "Controls $b$ parameter for NL"
-msgstr ""
+msgstr "控制 NL 的 $b$ 参数"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:2087
 msgid "`NLC`"
@@ -3920,7 +3937,7 @@ msgstr "`NLC`"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:2089
 msgid "Controls $C$ parameter for NL"
-msgstr ""
+msgstr "控制 NL 的 $C$ 参数"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:2091
 msgid "`NLScal`"
@@ -3928,7 +3945,7 @@ msgstr "`NLScal`"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:2093
 msgid "Controls the global scaling parameter for NL"
-msgstr ""
+msgstr "控制 NL 的全局标度参数"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:2095
 msgid "`VdWDistTCut`"
@@ -3936,4 +3953,4 @@ msgstr "`VdWDistTCut`"
 
 #: ../../source/contents/modelchemistries/dispersioncorrections.md:2097
 msgid "Controls the correlation distance cutoff for NL"
-msgstr ""
+msgstr "控制 NL 的相关距离截断"

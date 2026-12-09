@@ -40,7 +40,7 @@ msgid ""
 "The methods use canonical orbitals. Disk storage remains part of the "
 "implementation; ORCA 7 improves the parallelization and reduces part of the "
 "I/O in the energy, gradient and response calculations."
-msgstr ""
+msgstr "这些方法使用正则轨道。磁盘存储仍然是实现的一部分；ORCA 7 改进了并行化，并减少了能量、梯度和响应计算中部分 I/O 操作。"
 
 #: ../../source/contents/modelchemistries/autoci.md:18
 msgid "Introduction"
@@ -57,6 +57,9 @@ msgid ""
 "of the selected correlation method. Its input and output share conventions "
 "with `orca_mdci`."
 msgstr ""
+"这些实现由 ORCA-AGE（ORCA 自动代码生成环境）生成。{cite}`krupicka2017ORCA_AGE,lechner2024code`"
+" ORCA-AGE 将符号化的多体方程转换为数值程序，并编译进 ORCA。分子计算使用这些编译后的程序。AUTOCI "
+"模块读取参考波函数并求解所选相关方法的方程。其输入和输出与 `orca_mdci` 共享约定。"
 
 #: ../../source/contents/modelchemistries/autoci.md:28
 msgid ""
@@ -68,6 +71,9 @@ msgid ""
 "corresponding numerical routines, which are combined with perturbation "
 "integrals and iterative solvers at runtime."
 msgstr ""
+"ORCA-GRAF "
+"将此方法扩展到解析梯度和响应性质。一种方法由其能量和定义其参数的方程来指定。对平稳拉格朗日量进行微分可得到振幅、乘子和响应方程，以及性质评估所需的密度系数。ORCA-"
+"AGE 生成相应的数值程序，并在运行时将其与微扰积分和迭代求解器相结合。"
 
 #: ../../source/contents/modelchemistries/autoci.md:38
 msgid "Basis Usage / List of Features"
@@ -246,6 +252,9 @@ msgid ""
 "more details. The limits can be lifted by the user, e.g. under Linux with "
 "`ulimit -s unlimited`. The exact recipe depends on the operating system."
 msgstr ""
+"某些模块（例如 FIC-MRCCSD）会在栈上分配较大的内存块，这可能会超过某些操作系统上的默认栈大小限制。有关更多详细信息，请参阅 "
+"[栈大小限制](sec:essentials.stacksize) 一节。用户可以解除这些限制，例如在 Linux 下使用 `ulimit -s "
+"unlimited`。具体操作取决于操作系统。"
 
 #: ../../source/contents/modelchemistries/autoci.md:103
 msgid ""
@@ -287,7 +296,7 @@ msgstr "线性化"
 
 #: ../../source/contents/modelchemistries/autoci.md:105
 msgid "RIC-MRCCSD"
-msgstr ""
+msgstr "RIC-MRCCSD"
 
 #: ../../source/contents/modelchemistries/autoci.md:105
 msgid "FIC-DDCI3"
@@ -310,7 +319,7 @@ msgstr "FIC-NEVPT4(SD)"
 #: ../../source/contents/modelchemistries/autoci.md:105
 #: ../../source/contents/modelchemistries/autoci.md:1346
 msgid "FIC-NEVPTX(SD)"
-msgstr ""
+msgstr "FIC-NEVPTX(SD)"
 
 #: ../../source/contents/modelchemistries/autoci.md:120
 msgid ""
@@ -366,6 +375,11 @@ msgid ""
 "Unrelaxed or relaxed one-particle densities can be requested with `Density "
 "Unrelaxed` or `Density Relaxed`, respectively:"
 msgstr ""
+"对于基于 RHF 和 UHF 的 CC2、CCSD、CCSD(T)、CC3 和 CCSDT，ORCA 7 提供解析核梯度以及电偶极矩和四极矩。对于 "
+"UHF "
+"参考波函数，费米接触项和自旋偶极超精细项也可从自旋密度中获得。自旋轨道超精细项需要进行响应计算，并具有下文列出的单独方法覆盖范围。零场分裂的电子自旋-"
+"自旋贡献使用五重态密度，如 {ref}`sec:spectroscopyproperties.epr.d.autoci` 中所述。可以通过 "
+"`Density Unrelaxed` 或 `Density Relaxed` 分别请求非弛豫或弛豫的单粒子密度："
 
 #: ../../source/contents/modelchemistries/autoci.md:175
 msgid ""
@@ -382,19 +396,19 @@ msgid ""
 "The following coupled-cluster property combinations are available in ORCA 7."
 " First-order properties are included to distinguish density calculations "
 "from second-order response calculations."
-msgstr ""
+msgstr "ORCA 7 中提供了以下耦合簇性质组合。包含一阶性质是为了将密度计算与二阶响应计算区分开来。"
 
 #: ../../source/contents/modelchemistries/autoci.md:184
 msgid "Property"
-msgstr ""
+msgstr "性质"
 
 #: ../../source/contents/modelchemistries/autoci.md:184
 msgid "Order"
-msgstr ""
+msgstr "阶数"
 
 #: ../../source/contents/modelchemistries/autoci.md:184
 msgid "Nuclear gradient"
-msgstr ""
+msgstr "核梯度"
 
 #: ../../source/contents/modelchemistries/autoci.md:184
 #: ../../source/contents/modelchemistries/autoci.md:190
@@ -408,15 +422,15 @@ msgstr "1"
 
 #: ../../source/contents/modelchemistries/autoci.md:184
 msgid "RHF, UHF"
-msgstr ""
+msgstr "RHF, UHF"
 
 #: ../../source/contents/modelchemistries/autoci.md:184
 msgid "Dipole and quadrupole moments"
-msgstr ""
+msgstr "偶极矩和四极矩"
 
 #: ../../source/contents/modelchemistries/autoci.md:184
 msgid "Static dipole polarizability, length and velocity gauges"
-msgstr ""
+msgstr "静态偶极极化率，长度和速度规范"
 
 #: ../../source/contents/modelchemistries/autoci.md:184
 #: ../../source/contents/modelchemistries/autoci.md:190
@@ -426,35 +440,35 @@ msgstr "2"
 
 #: ../../source/contents/modelchemistries/autoci.md:184
 msgid "GIAO nuclear shielding"
-msgstr ""
+msgstr "GIAO 核屏蔽"
 
 #: ../../source/contents/modelchemistries/autoci.md:184
 msgid "Nuclear spin-spin coupling $J$, FC only"
-msgstr ""
+msgstr "核自旋-自旋耦合 $J$，仅 FC"
 
 #: ../../source/contents/modelchemistries/autoci.md:190
 msgid "Disabled"
-msgstr ""
+msgstr "已禁用"
 
 #: ../../source/contents/modelchemistries/autoci.md:190
 msgid "Not available"
-msgstr ""
+msgstr "不可用"
 
 #: ../../source/contents/modelchemistries/autoci.md:190
 msgid "Electronic g-tensor"
-msgstr ""
+msgstr "电子 g-张量"
 
 #: ../../source/contents/modelchemistries/autoci.md:190
 msgid "Hyperfine coupling, FC and SD"
-msgstr ""
+msgstr "超精细耦合，FC 和 SD"
 
 #: ../../source/contents/modelchemistries/autoci.md:190
 msgid "Hyperfine coupling, SO"
-msgstr ""
+msgstr "超精细耦合，SO"
 
 #: ../../source/contents/modelchemistries/autoci.md:190
 msgid "Electron spin-spin zero-field splitting $D^{\\mathrm{SS}}$"
-msgstr ""
+msgstr "电子自旋-自旋零场分裂 $D^{\\mathrm{SS}}$"
 
 #: ../../source/contents/modelchemistries/autoci.md:196
 msgid ""
@@ -470,6 +484,11 @@ msgid ""
 "implementation does not provide the spin-orbit contribution to zero-field "
 "splitting."
 msgstr ""
+"勾号表示在 ORCA 7 中可用。空单元格表示此版本中不可用的性质。对于基于 RHF 和 UHF 的 CC2、CCSD、CCSD(T) 和 "
+"CC3，也提供静态偶极-四极和四极-四极极化率。FC、SD 和 SO 分别表示费米接触、自旋偶极和自旋轨道贡献。仅 FC 的 $J$ "
+"实现对于闭壳层分子也使用 UHF 参考。目前仅 CCSD 可用于 CC $J$ 耦合：由于 "
+"{ref}`sec:spectroscopyproperties.nmr.j.autoci` 中描述的已知错误，CC2/CC3 非弛豫公式已被禁用。新的"
+" $D^{\\mathrm{SS}}$ 实现不提供零场分裂的自旋轨道贡献。"
 
 #: ../../source/contents/modelchemistries/autoci.md:208
 #, python-brace-format
@@ -485,6 +504,11 @@ msgid ""
 "GIAO calculations require fully analytic one- and two-electron GIAO "
 "integrals, which are selected by default for AUTOCI NMR/EPR."
 msgstr ""
+"静态电极化率支持轨道非弛豫和轨道弛豫处理，但受限于当前 CC2/CC3 非弛豫公式被禁用的限制。GIAO 屏蔽示例使用 `Density "
+"Relaxed`。对于 CC g-张量，推荐的方案是轨道非弛豫 CCSD，并在自旋密度中心处使用公共规范原点以及 SOMF 算符 (`SOCFlags "
+"1,4,4,0`)。通过 `%autoci SOC2 true` 选择的显式双电子 SOC 处理仅在具有公共规范原点时可用。有关输入，请参阅 "
+"{ref}`sec:spectroscopyproperties.epr.g.autoci`。GIAO 计算需要完全解析的单电子和双电子 GIAO "
+"积分，AUTOCI NMR/EPR 默认选择这些积分。"
 
 #: ../../source/contents/modelchemistries/autoci.md:220
 msgid ""
@@ -496,6 +520,8 @@ msgid ""
 "contributions. Explicit two-electron property operators require two-particle"
 " densities or their responses even in an orbital-unrelaxed calculation."
 msgstr ""
+"所需的方程和密度取决于性质及其公式。一阶性质使用未微扰的振幅、乘子和有效密度。非对称二阶导数公式也使用对一个微扰的振幅和乘子响应。轨道弛豫计算包括相关的轨道响应和"
+" Z-向量贡献。即使在轨道非弛豫计算中，显式双电子性质算符也需要双粒子密度或其响应。"
 
 #: ../../source/contents/modelchemistries/autoci.md:228
 msgid ""
@@ -505,6 +531,8 @@ msgid ""
 "corrections are adjoined as independent parameters with their defining "
 "constraints before differentiation."
 msgstr ""
+"ORCA-GRAF 使用共轭完备拉格朗日量来处理磁响应的复杂参数依赖性，包括诸如 CCSD(T) "
+"之类的微扰校正。在微分之前，进入此类校正的共轭振幅作为具有定义约束的独立参数被附加。"
 
 #: ../../source/contents/modelchemistries/autoci.md:235
 msgid "Unperturbed Parameters"
@@ -521,6 +549,9 @@ msgid ""
 "Lagrangian is written as in the [`MDCI` "
 "section](sec:modelchemistries.mdci.densities):"
 msgstr ""
+"以下方程说明了传统的投影 CCSD 响应理论，其中 $\\bar{H}=e^{-T}H e^{T}$ 且 $T=T_1+T_2$。CC2、CC3 "
+"和微扰校正模型需要它们自己的能量和约束表达式；显示的 CCSD 表达式并非这些模型的定义。包含轨道约束后，传统的 CCSD 拉格朗日量写为 "
+"[`MDCI` 节](sec:modelchemistries.mdci.densities) 中的形式："
 
 #: ../../source/contents/modelchemistries/autoci.md:245
 msgid ""
@@ -617,6 +648,8 @@ msgid ""
 "amplitude and multiplier equations; this stationarity does not provide a "
 "Rayleigh–Ritz upper bound."
 msgstr ""
+"对于平稳拉格朗日量导数，维格纳的 $2n+1$ 规则规定，直到 $n$ 阶的波函数参数足以用于直到 $2n+1$ 阶的能量导数。相应的 $2n+2$ "
+"规则适用于拉格朗日乘子。CC 拉格朗日量在振幅和乘子方程的解处是平稳的；这种平稳性不提供瑞利-里兹上限。"
 
 #: ../../source/contents/modelchemistries/autoci.md:292
 #, python-brace-format
@@ -629,6 +662,9 @@ msgid ""
 "contributions are discussed in "
 "{ref}`sec:modelchemistries.autoci.autociresp.relaxation`."
 msgstr ""
+"ORCA-GRAF 实现了对称和非对称二阶导数公式。它们的计算成本取决于每个微扰的分量数。对于 CCSD 说明，两个微扰 $x$ 和 $y$ "
+"的对称表达式如下所示。显示的表达式描述了固定轨道下的相关贡献；轨道响应贡献在 "
+"{ref}`sec:modelchemistries.autoci.autociresp.relaxation` 中讨论。"
 
 #: ../../source/contents/modelchemistries/autoci.md:300
 msgid ""
@@ -720,6 +756,8 @@ msgid ""
 " right-hand side. Sharing this Jacobian does not imply that different "
 "properties have the same right-hand side or response solution."
 msgstr ""
+"表达式和数值程序由代码生成器产生。对于固定的相关方法和参考波函数，振幅-"
+"响应雅可比矩阵由电微扰和磁微扰共享。微扰积分和轨道弛豫的处理决定了右侧项。共享此雅可比矩阵并不意味着不同的性质具有相同的右侧项或响应解。"
 
 #: ../../source/contents/modelchemistries/autoci.md:348
 msgid ""
@@ -729,6 +767,7 @@ msgid ""
 "particle density response. Its use is not restricted to orbital-relaxed "
 "calculations."
 msgstr ""
+"双粒子密度进入轨道弛豫以及与显式双电子导数积分的收缩中。特别是，g-张量的显式双电子 SOC 贡献需要相应的双粒子密度响应。其使用不限于轨道弛豫计算。"
 
 #: ../../source/contents/modelchemistries/autoci.md:355
 msgid "Orbital Relaxation"
@@ -813,6 +852,9 @@ msgid ""
 "a separate orbital-response equation for each nuclear displacement. It is an"
 " adjoint [CPSCF](sec:essentials.cpscf) equation:"
 msgstr ""
+"其次，弛豫密度包括与 HF 轨道约束相关的 $z$-向量贡献。相关能量对于 HF 轨道的占据-"
+"虚轨道旋转不是平稳的。$z$-向量方程在不为每个核位移求解单独的轨道响应方程的情况下，在一阶导数中考虑了这种依赖性。它是一个伴随的 "
+"[CPSCF](sec:essentials.cpscf) 方程："
 
 #: ../../source/contents/modelchemistries/autoci.md:401
 msgid "\\left(\\mathbf{A}^{\\mathrm{SCF}}\\right)^T\\mathbf{z} = \\mathbf{X}"
@@ -826,6 +868,8 @@ msgid ""
 "second-derivative formulation, the response of this equation is also "
 "required."
 msgstr ""
+"其中 $\\mathbf{A}^{\\mathrm{SCF}}$ 是 CPSCF 矩阵，$\\mathbf{X}$ 是 "
+"$L_{\\mathrm{CC}}$ 的振幅和乘子部分的负占据-虚轨道梯度。在非对称轨道弛豫二阶导数公式中，也需要此方程的响应。"
 
 #: ../../source/contents/modelchemistries/autoci.md:410
 #, python-brace-format
@@ -836,6 +880,9 @@ msgid ""
 "origin at the spin-density center and SOMF, as specified in "
 "{ref}`sec:spectroscopyproperties.epr.g.autoci`."
 msgstr ""
+"轨道非弛豫性质和轨道弛豫性质之间的选择取决于性质本身。NMR 屏蔽示例使用弛豫处理。推荐的 CC g-张量方案使用非弛豫 "
+"CCSD、自旋密度中心处的公共规范原点和 SOMF，如 {ref}`sec:spectroscopyproperties.epr.g.autoci` "
+"中所指定。"
 
 #: ../../source/contents/modelchemistries/autoci.md:416
 #, python-brace-format
@@ -845,6 +892,8 @@ msgid ""
 "correlated energy, as they would be in orbital-optimized coupled-cluster "
 "methods (see {ref}`sec:modelchemistries.mdci.densities`)."
 msgstr ""
+"此处的轨道弛豫是指 HF 参考轨道对微扰的响应。轨道并未针对相关能量进行优化，正如在轨道优化耦合簇方法中那样（参见 "
+"{ref}`sec:modelchemistries.mdci.densities`）。"
 
 #: ../../source/contents/modelchemistries/autoci.md:423
 msgid "Input Options"
@@ -859,23 +908,27 @@ msgid ""
 "[`eprnmr`](sec:spectroscopyproperties.properties.eprnmr). Some useful "
 "options are gathered below."
 msgstr ""
+"波函数的输入参数由 [`%autoci`](sec:modelchemistries.autoci.keywords) "
+"块控制，而与性质相关的参数由相应的性质块控制，例如 "
+"[`elprop`](sec:spectroscopyproperties.elprop.keywords) 和 "
+"[`eprnmr`](sec:spectroscopyproperties.properties.eprnmr)。下面汇总了一些有用的选项。"
 
 #: ../../source/contents/modelchemistries/autoci.md:467
 msgid ""
 "The CC multiplier and response equations have separate solver selectors:"
-msgstr ""
+msgstr "CC 乘子和响应方程具有单独的求解器选择器："
 
 #: ../../source/contents/modelchemistries/autoci.md:469
 msgid "Keyword in `%autoci`"
-msgstr ""
+msgstr "`%autoci` 中的关键字"
 
 #: ../../source/contents/modelchemistries/autoci.md:469
 msgid "Available solvers"
-msgstr ""
+msgstr "可用求解器"
 
 #: ../../source/contents/modelchemistries/autoci.md:469
 msgid "Equation"
-msgstr ""
+msgstr "方程"
 
 #: ../../source/contents/modelchemistries/autoci.md:469
 #: ../../source/contents/modelchemistries/autoci.md:1772
@@ -889,7 +942,7 @@ msgstr "`DIIS`, `POPLE`, `BHP22`"
 
 #: ../../source/contents/modelchemistries/autoci.md:471
 msgid "Unperturbed CC multipliers"
-msgstr ""
+msgstr "未微扰 CC 乘子"
 
 #: ../../source/contents/modelchemistries/autoci.md:471
 #: ../../source/contents/modelchemistries/autoci.md:1775
@@ -903,7 +956,7 @@ msgstr "`DIIS`, `POPLE`, `BHP22`, `GMRES`"
 
 #: ../../source/contents/modelchemistries/autoci.md:472
 msgid "CC response"
-msgstr ""
+msgstr "CC 响应"
 
 #: ../../source/contents/modelchemistries/autoci.md:474
 msgid ""
@@ -914,6 +967,9 @@ msgid ""
 "difficult UHF magnetic-response calculations. GMRES is an alternative for "
 "non-Hermitian response equations when convergence is difficult:"
 msgstr ""
+"`BHP22` 选择 Davidson 型线性求解器。Pople 是默认的响应求解器。ORCA 7 "
+"改进了对迭代变换中与置换对称性相关的数值噪声的控制。这也改善了现有 Pople 求解器的收敛性，特别是在困难的 UHF "
+"磁响应计算中。当收敛困难时，GMRES 是非厄米响应方程的替代方案："
 
 #: ../../source/contents/modelchemistries/autoci.md:488
 #, python-brace-format, python-format
@@ -924,6 +980,9 @@ msgid ""
 "{ref}`sec:spectroscopyproperties.epr.d.autoci` and "
 "{ref}`sec:spectroscopyproperties.epr.g.autoci`, respectively."
 msgstr ""
+"这些选择器控制 CC 方程。`%elprop` 和 `%eprnmr` 中的 `Solver` 关键字控制 CPSCF 方程。五重态密度和显式双电子 "
+"SOC 选项分别在 {ref}`sec:spectroscopyproperties.epr.d.autoci` 和 "
+"{ref}`sec:spectroscopyproperties.epr.g.autoci` 中描述。"
 
 #: ../../source/contents/modelchemistries/autoci.md:495
 msgid "Input Examples"
@@ -942,15 +1001,18 @@ msgid ""
 " effective nuclear-charge SOC operator (see "
 "{ref}`sec:spectroscopyproperties.soc`):"
 msgstr ""
+"推荐的非弛豫 CCSD/公共规范/SOMF 输入在 {ref}`sec:spectroscopyproperties.epr.g.autoci` "
+"中给出。以下示例说明了使用有效核电荷 SOC 算符的 NH 分子的轨道弛豫 GIAO-CCSD(T) g-张量（参见 "
+"{ref}`sec:spectroscopyproperties.soc`）："
 
 #: ../../source/contents/modelchemistries/autoci.md:554
 #, python-format
 msgid "For the SOMF operator, replace the `%rel` block with:"
-msgstr ""
+msgstr "对于 SOMF 算符，将 `%rel` 块替换为："
 
 #: ../../source/contents/modelchemistries/autoci.md:564
 msgid "Excited States with EOM-CCSD"
-msgstr ""
+msgstr "用 EOM-CCSD 计算激发态"
 
 #: ../../source/contents/modelchemistries/autoci.md:566
 #, python-brace-format
@@ -963,11 +1025,16 @@ msgid ""
 " in Refs. "
 "{cite}`stantonbartlett1993eomcc,stanton1993grad,kallaygauss2004eomprop`."
 msgstr ""
+"EOM-CCSD 方法在 ORCA-AGE "
+"中实现。在此框架内，可以获得激发态能量、吸收强度、解析核梯度、激发态几何优化以及来自解析梯度的数值频率。上述功能均可使用 RHF 和 UHF "
+"参考波函数。该实现遵循 Refs. "
+"{cite}`stantonbartlett1993eomcc,stanton1993grad,kallaygauss2004eomprop` "
+"中描述的理论。"
 
 #: ../../source/contents/modelchemistries/autoci.md:568
 msgid ""
 "The method can be requested on the simple input line or through `CIType`:"
-msgstr ""
+msgstr "该方法可以在简单的输入行上或通过 `CIType` 请求："
 
 #: ../../source/contents/modelchemistries/autoci.md:580
 msgid ""
@@ -975,10 +1042,12 @@ msgid ""
 "[Excited States via EOM-CCSD](sec:spectroscopyproperties.eom)). The two use "
 "different keywords and blocks."
 msgstr ""
+"该模块独立于 `%mdci` 中的 EOM-CCSD 实现（参见 [通过 EOM-CCSD "
+"计算激发态](sec:spectroscopyproperties.eom)）。两者使用不同的关键字和块。"
 
 #: ../../source/contents/modelchemistries/autoci.md:583
 msgid "Excited State Wavefunction and Energy"
-msgstr ""
+msgstr "激发态波函数和能量"
 
 #: ../../source/contents/modelchemistries/autoci.md:585
 msgid ""
@@ -989,6 +1058,9 @@ msgid ""
 "`MaxIter` and `EOMCC_MaxDim`. These are explained below in the keyword "
 "section."
 msgstr ""
+"要求解的激发态数量可以使用 `NRoots` 设置。AUTOCI-EOM-CCSD 在 AUTOCI CCSD 基态计算之后触发。CCSD 步骤由关键字"
+" `STol`、`ETol`、`MaxIter`、`MaxDIIS` 和 `DIISStartIter` 控制，而 EOMCCSD 步骤使用关键字 "
+"`EOMCC_RTol`、`MaxIter` 和 `EOMCC_MaxDim`。这些将在下文的关键字部分中解释。"
 
 #: ../../source/contents/modelchemistries/autoci.md:587
 #, python-brace-format
@@ -1004,10 +1076,14 @@ msgid ""
 "correlates all electrons, thus input should be limited with the usage of "
 "keyword `NoFrozenCore`."
 msgstr ""
+"对于闭壳层分子，RHF 参考波函数仅给出单重激发态，而 UHF 参考波函数同时给出单重态和三重态。下面显示了一个使用水分子的简单示例。使用 RHF "
+"参考波函数时，请求五个单重激发态；如果需要三重态，则可以使用 UHF 参考波函数。对于开壳层分子，UHF 参考波函数是唯一可用的选项（参见 "
+"{ref}`sec:modelchemistries.autoci.eomcc.absorption` 中具有双重态基态的 NH₂ 示例）。基于 "
+"AUTOCI EOM-CCSD 的功能不支持冻结芯近似，并关联所有电子，因此输入应限制使用关键字 `NoFrozenCore`。"
 
 #: ../../source/contents/modelchemistries/autoci.md:732
 msgid "One-photon Absorption Spectrum"
-msgstr ""
+msgstr "单光子吸收光谱"
 
 #: ../../source/contents/modelchemistries/autoci.md:734
 msgid ""
@@ -1022,6 +1098,10 @@ msgid ""
 " moments in the one-photon spectrum are unrelaxed, the response of the "
 "cluster amplitudes are not included."
 msgstr ""
+"AUTOCI EOMCCSD 与单光子光谱（OPS）工具相连（参见 "
+"[单光子光谱](sec:spectroscopyproperties.ops)）。光谱计算会求解基态 lambda "
+"方程以及对应于右矢特征向量解的左矢特征向量（仅能量计算则求解右矢特征向量）。随后，它会构建从基态到每个激发态根的左右跃迁密度。这些跃迁密度矩阵随后被馈送至"
+" OPS 工具以获得矩和吸收强度。此外需要提及的是，单光子光谱中的跃迁矩是未弛豫的，未包含簇振幅的响应。"
 
 #: ../../source/contents/modelchemistries/autoci.md:737
 msgid ""
@@ -1029,10 +1109,12 @@ msgid ""
 "block of `%autoci`. Below is an input and output snippet for the absorption "
 "spectrum of the open-shell molecule NH₂."
 msgstr ""
+"要计算 UV/Vis 吸收光谱，请在 `%autoci` 的 `OPS` 子块中设置 `DoUV true`。以下是开壳层分子 NH₂ "
+"吸收光谱的输入和输出片段。"
 
 #: ../../source/contents/modelchemistries/autoci.md:782
 msgid "Excited-State Geometry Optimization"
-msgstr ""
+msgstr "激发态几何优化"
 
 #: ../../source/contents/modelchemistries/autoci.md:784
 msgid ""
@@ -1044,6 +1126,9 @@ msgid ""
 "and the state of interest is selected using `IRoot`. Because the target "
 "state must be among the computed roots, `NRoots` must be at least `IRoot`."
 msgstr ""
+"EOMCCSD 解析梯度可以在此 AUTOCI 模块中计算。梯度和几何优化设置方式与 [CIS/RPA/TDDFT "
+"激发态几何优化](sec:spectroscopyproperties.tddft.geometry) 相同。要计算更高激发态的梯度，需计算 "
+"`NRoots` 个激发态，并使用 `IRoot` 选择目标态。由于目标态必须在计算出的根之中，因此 `NRoots` 必须至少等于 `IRoot`。"
 
 #: ../../source/contents/modelchemistries/autoci.md:793
 msgid ""
@@ -1056,6 +1141,10 @@ msgid ""
 "the orbital relaxation part, the convergence tolerance for the CP-SCF "
 "equations can be set as"
 msgstr ""
+"对于梯度计算，会计算 `NRoots` 个 R 特征向量及其对应的 L 特征向量。然后，对于通过 `IRoot` 选择的状态，计算弛豫的 1 粒子和 2"
+" 粒子密度。基态 CCSD T 振幅和分子轨道均会弛豫。T 振幅弛豫部分使用与 CCSD 相同的 DIIS 求解器求解，因此使用与 CCSD "
+"相同的关键字（`STol`、`MaxIter`、`MaxDIIS` 和 `DIISStartIter`）。对于轨道弛豫部分，CP-SCF "
+"方程的收敛容差可以设置为"
 
 #: ../../source/contents/modelchemistries/autoci.md:801
 msgid ""
@@ -1072,6 +1161,11 @@ msgid ""
 "densities are kept. The following is an input example for an excited state "
 "geometry optimization run."
 msgstr ""
+"激发态的能量顺序可能会在几何迭代过程中发生变化，因此同一个根索引在整个优化过程中可能并不指向同一个状态。轨道顺序也可能发生变化，因此 R 系数和 T "
+"振幅在不同几何构型之间也无法直接比较。因此，`FollowIRoot`（默认 "
+"`true`）会根据几何构型之间跃迁密度的相似性来追踪状态。在第一个几何构型处，使用请求的 `IRoot`。在随后的每个几何构型处，`IRoot` "
+"被设置为其左右跃迁密度与前一个几何构型重叠度最大的根。`FIRSThresh`（默认 0.5）是可接受的最小重叠度。如果没有根达到该值，则保留之前的 "
+"`IRoot` 和保存的密度。以下是激发态几何优化计算的输入示例。"
 
 #: ../../source/contents/modelchemistries/autoci.md:824
 #: ../../source/contents/modelchemistries/autoci.md:1679
@@ -1080,7 +1174,7 @@ msgstr "关键字"
 
 #: ../../source/contents/modelchemistries/autoci.md:829
 msgid "`%autoci` Block Input Keywords for EOM Excited States."
-msgstr ""
+msgstr "`%autoci` 块中用于 EOM 激发态的输入关键字。"
 
 #: ../../source/contents/modelchemistries/autoci.md:833
 #: ../../source/contents/modelchemistries/autoci.md:1717
@@ -1108,7 +1202,7 @@ msgstr "`NRoots`"
 
 #: ../../source/contents/modelchemistries/autoci.md:840
 msgid "`NRoots` excited states are computed"
-msgstr ""
+msgstr "计算 `NRoots` 个激发态"
 
 #: ../../source/contents/modelchemistries/autoci.md:841
 #: ../../source/contents/modelchemistries/autoci.md:1766
@@ -1123,7 +1217,7 @@ msgstr "50"
 #: ../../source/contents/modelchemistries/autoci.md:844
 msgid ""
 "Maximum number of iterations for the Davidson diagonalization algorithm"
-msgstr ""
+msgstr "Davidson 对角化算法的最大迭代次数"
 
 #: ../../source/contents/modelchemistries/autoci.md:845
 msgid "`EOMCC_Guess`"
@@ -1139,7 +1233,7 @@ msgstr "`CIS`, `ORBEDIFF`"
 
 #: ../../source/contents/modelchemistries/autoci.md:848
 msgid "Guess vectors"
-msgstr ""
+msgstr "猜测向量"
 
 #: ../../source/contents/modelchemistries/autoci.md:849
 msgid "`EOMCC_MaxDim`"
@@ -1151,7 +1245,7 @@ msgstr "10"
 
 #: ../../source/contents/modelchemistries/autoci.md:852
 msgid "Sets the Davidson expansion space i.e., `EOMCC_MaxDim` * `NRoots`"
-msgstr ""
+msgstr "设置 Davidson 展开子空间，即 `EOMCC_MaxDim` * `NRoots`"
 
 #: ../../source/contents/modelchemistries/autoci.md:853
 msgid "`EOMCC_RTol`"
@@ -1163,7 +1257,7 @@ msgstr "1e-5"
 
 #: ../../source/contents/modelchemistries/autoci.md:856
 msgid "Residual convergence tolerance"
-msgstr ""
+msgstr "残差收敛容差"
 
 #: ../../source/contents/modelchemistries/autoci.md:857
 msgid "`IRoot`"
@@ -1171,11 +1265,11 @@ msgstr "`IRoot`"
 
 #: ../../source/contents/modelchemistries/autoci.md:859
 msgid "`1` … `NRoots`"
-msgstr ""
+msgstr "`1` … `NRoots`"
 
 #: ../../source/contents/modelchemistries/autoci.md:860
 msgid "The state to be optimized"
-msgstr ""
+msgstr "待优化的态"
 
 #: ../../source/contents/modelchemistries/autoci.md:861
 msgid "`FollowIRoot`"
@@ -1191,7 +1285,7 @@ msgstr "true/false"
 
 #: ../../source/contents/modelchemistries/autoci.md:864
 msgid "Update `IRoot` from the transition-density overlap"
-msgstr ""
+msgstr "根据跃迁密度重叠度更新 `IRoot`"
 
 #: ../../source/contents/modelchemistries/autoci.md:865
 msgid "`FIRSThresh`"
@@ -1204,7 +1298,7 @@ msgstr "0.5"
 
 #: ../../source/contents/modelchemistries/autoci.md:868
 msgid "Follow IRoot overlap threshold"
-msgstr ""
+msgstr "Follow IRoot 重叠度阈值"
 
 #: ../../source/contents/modelchemistries/autoci.md:872
 msgid "Fully Internally Contracted MRCI (FIC-MRCI)"
@@ -1318,7 +1412,7 @@ msgstr ""
 msgid ""
 "Currently, the program is capable of computing total energies and vertical "
 "excitation energies."
-msgstr ""
+msgstr "目前，该程序能够计算总能量和垂直激发能。"
 
 #: ../../source/contents/modelchemistries/autoci.md:960
 #: ../../source/contents/modelchemistries/autoci.md:1064
@@ -1527,10 +1621,13 @@ msgid ""
 "limits can be lifted by the user, e.g. under Linux with `ulimit -s "
 "unlimited`. The exact recipe depends on the operating system."
 msgstr ""
+"该模块在栈上分配较大的内存块，这可能会超过某些操作系统上的默认栈大小限制。有关更多详细信息，请参阅 "
+"[栈大小限制](sec:essentials.stacksize) 一节。用户可以解除这些限制，例如在 Linux 下使用 `ulimit -s "
+"unlimited`。具体操作取决于操作系统。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1135
 msgid "Renormalized Internally Contracted MRCC (RIC-MRCCSD)"
-msgstr ""
+msgstr "重整化内部收缩多参考耦合簇 (RIC-MRCCSD)"
 
 #: ../../source/contents/modelchemistries/autoci.md:1137
 #, python-brace-format
@@ -1549,6 +1646,12 @@ msgid ""
 "vitamin B12 model comprising 809 orbitals using a CAS(12, 12) was obtained "
 "in under four days using a single 32-core CPU.{cite}`szenes2026ricmrcc`"
 msgstr ""
+"由 Feldmann 和 Reiher{cite}`feldmann2024ricmrcc` 引入的重整化内部收缩多参考耦合簇方法（RIC-"
+"MRCCSD）是一种高效的**尺寸一致性**多参考耦合簇理论表述。与分别需要高达四体和五体约化密度矩阵（RDM）的 NEVPT2 和 FIC-MRCC "
+"不同，RIC-MRCCSD 仅需要高达**三体 RDM**，这使其特别适用于大活性空间计算。Szenes "
+"等人{cite}`szenes2026ricmrcc` 描述的 ORCA 中的无自旋实现保留了与 **RHF-CCSD** "
+"**相同**的正式计算**标度**，从而允许将其应用于具有大量轨道的系统。作为其计算效率的证明，使用单个 32 核 CPU 在不到四天的时间内获得了包含"
+" 809 个轨道的维生素 B12 模型在 CAS(12, 12) 下的基态能量{cite}`szenes2026ricmrcc`。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1142
 #, python-brace-format
@@ -1557,10 +1660,12 @@ msgid ""
 "second-order perturbation theory such as CASPT2 and NEVPT2 as illustrated in"
 " {numref}`fig:autoci.ricmrcc.tm`."
 msgstr ""
+"在精度方面，RIC-MRCC 通常表现优于传统的二阶微扰理论（如 CASPT2 和 NEVPT2），如 "
+"{numref}`fig:autoci.ricmrcc.tm` 所示。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1145
 msgid "Excitation-energy errors for transition-metal ions."
-msgstr ""
+msgstr "过渡金属离子的激发能误差。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1149
 #, python-brace-format
@@ -1573,6 +1678,10 @@ msgid ""
 "Cu(III). That MAD is therefore computed over the remaining 44 of the 56 "
 "states. Adapted from Szenes et al.{cite}`szenes2026ricmrcc`"
 msgstr ""
+"针对 14 种过渡金属离子的激发能误差以及相对于实验值的总平均绝对偏差（MAD），比较了多参考方法和具有不同流参数 $s$ 值的 RIC-MRCCSD "
+"在两种活性空间大小下的结果。*对于 $s = 0.5$ 的 CAS(3d + 4d) 活性空间，RIC-MRCCSD 未能对 "
+"Co(III)、Ni(III) 和 Cu(III) 收敛。因此，该 MAD 是在 56 个状态中剩余的 44 个状态上计算得出的。改编自 Szenes "
+"等人{cite}`szenes2026ricmrcc`"
 
 #: ../../source/contents/modelchemistries/autoci.md:1152
 #, python-brace-format
@@ -1590,6 +1699,11 @@ msgid ""
 "this case, the calculation should be restarted with a smaller flow "
 "parameter."
 msgstr ""
+"然而，MRCC 的多体表述（如 RIC-MRCC）容易出现收敛问题。在 RIC-MRCC 中，这通过对振幅进行正则化来缓解，这反过来引入了一个自由参数 "
+"$s$，默认设置为 $s=0.5$。该参数允许在初始 CASSCF ($s=0$) 和精确 MRCC ($s\\to\\infty$) "
+"解之间平滑过渡。较小的值提高了稳定性和收敛性，而较大的值以较慢或可能失败的收敛为代价提高了精度{cite}`szenes2026ricmrcc`。这在 "
+"{numref}`fig:autoci.ricmrcc.tm` 中得到了说明，其中包含双 d 壳层的大活性空间在 $s=0.5$ "
+"时某些状态无法收敛。在这种情况下，应使用较小的流参数重新启动计算。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1160
 msgid "Theory"
@@ -1606,6 +1720,9 @@ msgid ""
 "form{cite}`kutzelnigg1997wick` with respect to the CAS reference "
 "wavefunction"
 msgstr ""
+"RIC-MRCC 是 Evangelista 的驱动相似性重整化群（DSRG）{cite}`li2019multiref` "
+"到非幺正相似变换的扩展。它依赖于如 Eq. {eq}`eq:MRCC-ansatz` 中的内部收缩 "
+"ansatz，其中簇算符限制为单激发和双激发，并相对于 CAS 参考波函数以广义正规序形式{cite}`kutzelnigg1997wick`书写。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1165
 msgid ""
@@ -1628,13 +1745,15 @@ msgid ""
 "virtual). Excitations involving only active indices are neglected in our "
 "formalism."
 msgstr ""
+"其中 $\\mathbb{H}$ 表示由所有部分占据轨道（内部和活性）组成的空穴空间，而 $\\mathbb{P}$ "
+"指由所有部分未占据轨道（活性和虚轨道）组成的粒子空间。我们的形式体系中忽略了仅涉及活性索引的激发。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1172
 msgid ""
 "The Hamiltonian is similarity transformed by the cluster operator and "
 "expanded by the Baker--Campbell--Hausdorff expansion truncated at the second"
 " commutator"
-msgstr ""
+msgstr "哈密顿量通过簇算符进行相似变换，并由截断在二阶对易子的 Baker--Campbell--Hausdorff 展开式展开"
 
 #: ../../source/contents/modelchemistries/autoci.md:1174
 msgid ""
@@ -1649,7 +1768,7 @@ msgstr ""
 msgid ""
 "which is an established approximation in "
 "MRCC.{cite}`hanauer2011icmrcc,evangelista2011icmrcc`"
-msgstr ""
+msgstr "这是 MRCC 中的一种既定近似{cite}`hanauer2011icmrcc,evangelista2011icmrcc`。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1180
 #, python-brace-format
@@ -1660,6 +1779,8 @@ msgid ""
 "the excitation manifold. RIC-MRCC avoids this issue by expanding "
 "$\\overline{H}$ in terms of many-body operators"
 msgstr ""
+"传统的 CC 理论通过将薛定谔方程投影到激发组态上来定义残差，由于激发流形中的线性相关性，这是多参考情况下不稳定的主要来源。RIC-MRCC 通过将 "
+"$\\overline{H}$ 展开为多体算符来避免此问题"
 
 #: ../../source/contents/modelchemistries/autoci.md:1183
 msgid ""
@@ -1684,30 +1805,34 @@ msgid ""
 "space.{cite}`feldmann2024ricmrcc` This makes the method particularly "
 "suitable to large active space calculations."
 msgstr ""
+"并令单个矩阵元素 $\\overline{H}^{p}_{q}$ 和 $\\overline{H}^{pq}_{rs}$ "
+"消失，从而定义该方法的残差。注意，所得方程仅在多参考情况下有所不同，因为它们会退化为单参考波函数的投影方程。此外，为了降低该方法的成本，一些昂贵的方程已被审慎地舍弃，使得仅需从活性空间中获取高达三体的约化密度矩阵{cite}`feldmann2024ricmrcc`。这使得该方法特别适用于大活性空间计算。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1192
 msgid ""
 "RIC-MRCC expects orbitals in semicanonical form in the occupied, active and "
 "virtual spaces. ORCA automatically performs this canonicalization for each "
 "reference state."
-msgstr ""
+msgstr "RIC-MRCC 要求占据空间、活性空间和虚空间中的轨道呈半正则形式。ORCA 会自动为每个参考态执行此正则化。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1197
 msgid "Flow Parameter and Convergence"
-msgstr ""
+msgstr "流参数与收敛"
 
 #: ../../source/contents/modelchemistries/autoci.md:1199
 msgid ""
 "Small energy denominators are regularized through the flow parameter $s$. "
 "Denoting an amplitude and its many-body residual by $t_\\nu$ and $r_\\nu$, "
 "respectively, the amplitude update is given by"
-msgstr ""
+msgstr "小的能量分母通过流参数 $s$ 进行正则化。将振幅及其多体残差分别记为 $t_\\nu$ 和 $r_\\nu$，则振幅更新公式为"
 
 #: ../../source/contents/modelchemistries/autoci.md:1203
 msgid ""
 "t_{\\nu} \\leftarrow (t_{\\nu}\\Delta_{\\nu} + r_{\\nu}) \\frac{1 - "
 "e^{-s\\Delta_{\\nu}^{2}}}{\\Delta_{\\nu}}"
 msgstr ""
+"t_{\\nu} \\leftarrow (t_{\\nu}\\Delta_{\\nu} + r_{\\nu}) \\frac{1 - "
+"e^{-s\\Delta_{\\nu}^{2}}}{\\Delta_{\\nu}}"
 
 #: ../../source/contents/modelchemistries/autoci.md:1207
 msgid ""
@@ -1721,17 +1846,22 @@ msgid ""
 "recovers more correlation but also raises the chance of instabilities in the"
 " iterative scheme. The regularization admits two important limits:"
 msgstr ""
+"其中 $\\Delta_\\nu = \\epsilon_k + \\epsilon_l + \\ldots - \\epsilon_c - "
+"\\epsilon_d$ 指广义 Møller--Plesset 分母，$\\nu$ "
+"对应于复合索引。当分母趋于零时，乘以分子的因子趋于零，从而防止发散更新。然而，该方程引入了一个自由参数 $s$（称为“流”），继承自 DSRG "
+"理论，其作用是通过阻尼侵入态的振幅来缓解它们。这带来了一个权衡：增加 $s$ "
+"可以恢复更多的相关性，但也增加了迭代方案中不稳定的可能性。该正则化承认两个重要的极限："
 
 #: ../../source/contents/modelchemistries/autoci.md:1212
 msgid ""
 "At $s = 0$ all amplitudes vanish and the reference CAS energy is recovered"
-msgstr ""
+msgstr "在 $s = 0$ 时，所有振幅消失，恢复参考 CAS 能量"
 
 #: ../../source/contents/modelchemistries/autoci.md:1213
 msgid ""
 "As $s \\rightarrow \\infty$ regularization is entirely eliminated, the full "
 "many-body MRCC equations are recovered"
-msgstr ""
+msgstr "当 $s \\rightarrow \\infty$ 时，正则化被完全消除，恢复完整的全多体 MRCC 方程"
 
 #: ../../source/contents/modelchemistries/autoci.md:1215
 #, python-brace-format
@@ -1743,6 +1873,8 @@ msgid ""
 " be necessary to ensure the convergence of the "
 "scheme.{cite}`szenes2026ricmrcc`"
 msgstr ""
+"ORCA 中的 `%autoci` 关键字 `Flow` 指定了 $s$。遗憾的是，没有普遍最优的流参数。经验表明，默认值 $s=0.5$ "
+"在精度和稳定性之间表现出良好的平衡，但对于高度简并的活性空间，可能需要较小的值以确保方案的收敛{cite}`szenes2026ricmrcc`。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1222
 #, python-format
@@ -1754,10 +1886,13 @@ msgid ""
 "example computes the singlet ground-state energy of N$_2$ with a CAS(6,6) "
 "reference:"
 msgstr ""
+"RIC-MRCCSD 通过 `%autoci` 块中的 `CIType RIC-MRCCSD` 或简单的输入关键字 `! RIC-MRCCSD` "
+"选择。与其他多参考 AUTOCI 方法一样，活性空间和根从 `%casscf` 块复制，除非在 `%autoci` 中明确指定。以下示例计算了具有 "
+"CAS(6,6) 参考的 N$_2$ 的单重态基态能量："
 
 #: ../../source/contents/modelchemistries/autoci.md:1248
 msgid "Fully Internally Contracted NEVPT (SD)"
-msgstr ""
+msgstr "完全内部收缩 NEVPT (SD)"
 
 #: ../../source/contents/modelchemistries/autoci.md:1252
 #, python-brace-format
@@ -1782,6 +1917,15 @@ msgid ""
 " In terms of computation time, the FIC-NEVPT4(SD) is as expensive as FIC-"
 "NEVPT3 or a single iteration of the FIC-MRCI method."
 msgstr ""
+"微扰理论是上述 FIC-MRCI 和 FIC-MRCC 方法的一种经济高效的替代方案。通常，在展开的二阶就已经可以获得对电子相关的合理描述。CASSCF"
+" 模块具有二阶方法的高效实现，能够处理大分子和活性空间。有关二阶变体的更多详细信息和参考文献，请参阅专门的 "
+"{ref}`sec:modelchemistries.nevpt2` 一节。在下一节中，重点是 AUTOCI 框架内可用的高阶 n "
+"电子价态微扰理论（NEVPT）。在此，所有积分均在磁盘上计算并保存，这限制了约 700 "
+"个原子轨道（AO）的应用。高阶约化密度矩阵的出现是内部收缩方法的一个共同特征。与 FIC-NEVPT2 "
+"一样，限制在单激发和双激发（SD）的高阶理论最多需要四阶约化密度矩阵。其计算可以通过 "
+"{ref}`sec:modelchemistries.nevpt2` "
+"一节中讨论的预筛选方法进行加速{cite}`guo_nevpt2_approx1_2021,guo_nevpt2_approx2_2021`。在计算时间方面，FIC-"
+"NEVPT4(SD) 与 FIC-NEVPT3 或 FIC-MRCI 方法的一次迭代一样昂贵。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1266
 msgid ""
@@ -1790,6 +1934,8 @@ msgid ""
 "(RAS), occupation restricted multiple active spaces (ORMAS), and arbitrary "
 "sets of individually selected reference configurations (CFGs)."
 msgstr ""
+"从 ORCA 7.0 开始，AUTOCI "
+"框架还支持不完全活性空间参考波函数，包括限制性活性空间（RAS）、占据限制性多活性空间（ORMAS）以及任意的单独选择的参考组态（CFG）集合。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1271
 msgid ""
@@ -1799,12 +1945,14 @@ msgid ""
 "electronic states and magnetic properties within the fully internally "
 "contracted multireference framework."
 msgstr ""
+"此外，AUTOCI "
+"模块连接到通用的单光子光谱（OPS）和准简并微扰理论（QDPT）驱动程序。这允许在完全内部收缩的多参考框架内计算光学光谱、相对论修正的电子态和磁性质。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1277
 msgid ""
 "The corresponding properties are requested through the `OPS` and `REL` "
 "subblocks of `%autoci`, respectively."
-msgstr ""
+msgstr "相应的性质分别通过 `%autoci` 的 `OPS` 和 `REL` 子块请求。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1280
 #, python-brace-format
@@ -1813,6 +1961,8 @@ msgid ""
 "treatment, we refer to {ref}`sec:spectroscopyproperties.ops` and "
 "{ref}`sec:spectroscopyproperties.qdpt_magnetic_properties.autoci`."
 msgstr ""
+"关于光谱性质和相对论处理的更多细节，请参阅 {ref}`sec:spectroscopyproperties.ops` 和 "
+"{ref}`sec:spectroscopyproperties.qdpt_magnetic_properties.autoci`。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1287
 #, python-brace-format
@@ -1842,6 +1992,9 @@ msgid ""
 " by Kempfer et al.{cite}`kempfer_nevpt4sd`  Denoting the second order wave "
 "function with $\\Psi^{(2)}$, the fourth order energy is readily expressed as"
 msgstr ""
+"四阶微扰理论需要二阶波函数，原则上它涉及定义二阶相互作用空间的三激发和四激发。把后者包含进来在计算上代价很高。下面我们给出一个近似解，称为 FIC-"
+"NEVPT4(SD)，它局限于一阶相互作用空间——相对于参考波函数的单激发和双激发。该方法由 Kempfer 等人报道并作了更详细的分析 "
+"{cite}`kempfer_nevpt4sd`。记二阶波函数为 $\\Psi^{(2)}$，四阶能量可方便地表示为"
 
 #: ../../source/contents/modelchemistries/autoci.md:1299
 #, python-brace-format
@@ -1873,6 +2026,8 @@ msgid ""
 "expense of speed, the latter allows larger active spaces to be handled with "
 "a smaller memory footprint."
 msgstr ""
+"4-RDM 默认被构建并保留在内存中。遵循 Kollmar 等人 {cite}`kollmar_d4efficient_2021` "
+"的方案，可以使用关键字 `D4Step efficient` 避免显式的 4-RDM 构建。以速度为代价，后者允许以更小的内存占用处理更大的活性空间。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1349
 #, python-brace-format
@@ -1885,6 +2040,9 @@ msgid ""
 "$\\Psi^{(n)}$ at hand, the Wigner $2n+1$ relation yields the even and the "
 "odd energy contributions"
 msgstr ""
+"FIC-NEVPTX(SD) 将 FIC-NEVPT4(SD) 扩展到任意阶数。波函数在 CASSCF 参考的内部收缩单激发和双激发中展开——与 "
+"FIC-NEVPT2 中的空间相同。Sivalingam 和 Neese {cite}`sivalingam2026nevptx` "
+"对该方法论进行了详细说明。在得到波函数修正 $\\Psi^{(n)}$ 后，Wigner $2n+1$ 关系给出了偶数阶和奇数阶的能量贡献"
 
 #: ../../source/contents/modelchemistries/autoci.md:1353
 #, python-brace-format
@@ -1907,6 +2065,9 @@ msgid ""
 "about $m/2$ sigma-vector evaluations in addition to the initial FIC-NEVPT2 "
 "step."
 msgstr ""
+"递归从 FIC-NEVPT2 的一阶波函数开始，并持续到达到目标阶数。计算上要求最高的一步是 sigma 向量，$\\sigma_K = "
+"\\langle K|V|\\Psi^{(n)} \\rangle$，它最多涉及四阶约化密度矩阵。由于向量在各阶之间循环使用，因此 $m$ "
+"阶能量除了初始的 FIC-NEVPT2 步骤外，仅需约 $m/2$ 次 sigma 向量评估。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1361
 #, python-brace-format
@@ -1921,12 +2082,17 @@ msgid ""
 "{numref}`fig:autoci.ficnevpt.nevptx.n2` shows this convergence for the N$_2$"
 " ground state."
 msgstr ""
+"与 FIC-NEVPT4(SD) 一样，忽略了重整化项，这使得该方法在每一阶都近似保持尺寸一致性。在无穷阶极限下，展开式趋近于 [FIC-"
+"CEPA(0)](sec:modelchemistries.autoci.ficmrci) 波函数。该序列的 5 到 10 阶已经提供了介于 "
+"MRCCSD 和 FIC-CEPA(0) 值之间的能量，并且从第 7 阶开始，实际上已经达到了 FIC-CEPA(0) 极限 "
+"{cite}`sivalingam2026nevptx`。{numref}`fig:autoci.ficnevpt.nevptx.n2` 展示了 "
+"N$_2$ 基态的这种收敛性。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1367
 msgid ""
 "Convergence of the FIC-NEVPTX(SD) series for the N2 ground state towards the"
 " FIC-CEPA(0) limit."
-msgstr ""
+msgstr "FIC-NEVPTX(SD) 序列对于 N2 基态向 FIC-CEPA(0) 极限的收敛。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1371
 #, python-brace-format
@@ -1936,6 +2102,8 @@ msgid ""
 "order $n$. The approximate full-CI (ICE) and  MRCCSD energies are shown for "
 "reference. The inset magnifies the convergence region."
 msgstr ""
+"N$_2$ 基态（CAS(6,6)，cc-pVDZ，$r = R_\\mathrm{e}$）的 FIC-NEVPTX(SD) 相关能随微扰阶数 $n$ "
+"增加的收敛情况。近似全组态相互作用（ICE）和 MRCCSD 能量作为参考显示。插图放大了收敛区域。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1375
 msgid ""
@@ -1944,18 +2112,20 @@ msgid ""
 "NEVPTX(SD)` in the `%autoci` block, and the  maximum energy order is "
 "requested with the `NEVPTOrder` keyword:"
 msgstr ""
+"与 FIC-NEVPT3 和 FIC-NEVPT4(SD) 变体不同，必须指定理论的阶数。FIC-NEVPTX(SD) 通过 `%autoci` 块中的"
+" `CIType FIC-NEVPTX(SD)` 选择，最大能量阶数通过 `NEVPTOrder` 关键字请求："
 
 #: ../../source/contents/modelchemistries/autoci.md:1413
 msgid ""
 "The output reports the energy contribution of every order together with the "
 "cumulative correlation energy (EC) and the total energy (ETOT):"
-msgstr ""
+msgstr "输出报告了每一阶的能量贡献，以及累积相关能（EC）和总能量（ETOT）："
 
 #: ../../source/contents/modelchemistries/autoci.md:1435
 msgid ""
 "Here, the energy of order 2 corresponds to the FIC-NEVPT2 correlation "
 "energy, the one of order 4 to FIC-NEVPT4(SD), and so on."
-msgstr ""
+msgstr "此处，2 阶能量对应于 FIC-NEVPT2 相关能，4 阶对应于 FIC-NEVPT4(SD)，依此类推。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1437
 msgid "FIC Ansatz: Unrelaxed Densities and Natural Orbitals"
@@ -1972,6 +2142,11 @@ msgid ""
 "reflect its multiplicity, root count and the actual method. Below is an "
 "example snippet of the \"orca_plot jobname.densities\" call:"
 msgstr ""
+"FIC-NEVPT4(SD)、FIC-NEVPTX(SD)、FIC-MRCC 和 FIC-MRCI "
+"变体在其波函数中具有一组共同的激发参数。对于这些方法，可提供（线性化的）未弛豫密度（`density unrelaxed`）。使用 "
+"`!KeepDens` 时，密度会存储在密度容器（磁盘上的 **.densities** 文件）中，可用 [`orca_plot` "
+"程序](sec:utilities.plot) 读取。密度的名称反映其多重度、根数和实际方法。下面是 “orca_plot "
+"jobname.densities” 调用的示例片段："
 
 #: ../../source/contents/modelchemistries/autoci.md:1462
 msgid ""
@@ -1990,7 +2165,7 @@ msgstr ""
 
 #: ../../source/contents/modelchemistries/autoci.md:1477
 msgid "Incomplete Active Spaces and Spectroscopic Properties"
-msgstr ""
+msgstr "不完整活性空间与光谱性质"
 
 #: ../../source/contents/modelchemistries/autoci.md:1479
 #, python-format
@@ -1998,27 +2173,27 @@ msgid ""
 "In addition to complete active-space (CAS) reference wave functions, the "
 "AUTOCI framework supports more general reference spaces defined through the "
 "`refs` subblock of `%casscf`."
-msgstr ""
+msgstr "除了完全活性空间（CAS）参考波函数外，AUTOCI 框架还支持通过 `%casscf` 的 `refs` 子块定义的更通用的参考空间。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1483
 msgid "The following reference-space definitions are available:"
-msgstr ""
+msgstr "可以使用以下参考空间定义："
 
 #: ../../source/contents/modelchemistries/autoci.md:1485
 msgid "Complete active spaces (CAS)."
-msgstr ""
+msgstr "完全活性空间（CAS）。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1486
 msgid "Restricted active spaces (RAS)."
-msgstr ""
+msgstr "限制性活性空间（RAS）。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1487
 msgid "Occupation restricted multiple active spaces (ORMAS)."
-msgstr ""
+msgstr "占据受限多重活性空间（ORMAS）。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1488
 msgid "Arbitrary sets of individual reference configurations (CFGs)."
-msgstr ""
+msgstr "任意的独立参考组态集（CFGs）。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1490
 #, python-format
@@ -2027,7 +2202,7 @@ msgid ""
 "AUTOCI module. This allows for the application of fully internally "
 "contracted multireference correlation methods to selected electronic "
 "configurations and restricted excitation manifolds."
-msgstr ""
+msgstr "参考空间定义由 AUTOCI 模块从 `%casscf` 块继承。这允许将完全内部收缩的多参考相关方法应用于选定的电子组态和受限激发流形。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1495
 msgid ""
@@ -2036,6 +2211,8 @@ msgid ""
 "true`. This formulation accounts for the additional higher-order reduced "
 "density matrix contributions arising from the incomplete reference space."
 msgstr ""
+"对于基于不完整活性空间参考的微扰理论计算，使用 `CASCI_Approx true` "
+"请求全秩公式。该公式考虑了由不完整参考空间引起的额外高阶约化密度矩阵贡献。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1501
 msgid "Restricted Active Space (RAS)"
@@ -2045,14 +2222,14 @@ msgstr "限制性活性空间（RAS）"
 msgid ""
 "For a reference space consisting of 12 electrons distributed among 8 active "
 "orbitals, one may define the following RAS partitioning:"
-msgstr ""
+msgstr "对于由分布在 8 个活性轨道上的 12 个电子组成的参考空间，可以定义以下 RAS 分区："
 
 #: ../../source/contents/modelchemistries/autoci.md:1523
 msgid ""
 "In this example, the first four orbitals constitute RAS1, allowing at most "
 "one hole, while the remaining four orbitals constitute RAS2. No RAS3 "
 "orbitals are defined."
-msgstr ""
+msgstr "在此示例中，前四个轨道构成 RAS1，允许最多一个空穴，而其余四个轨道构成 RAS2。未定义 RAS3 轨道。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1527
 msgid "Occupation Restricted Multiple Active Spaces (ORMAS)"
@@ -2062,7 +2239,7 @@ msgstr "占据受限多重活性空间（ORMAS）"
 msgid ""
 "Alternatively, the reference space can be defined using the more general "
 "ORMAS partitioning:"
-msgstr ""
+msgstr "或者，可以使用更通用的 ORMAS 分区来定义参考空间："
 
 #: ../../source/contents/modelchemistries/autoci.md:1549
 msgid ""
@@ -2070,24 +2247,24 @@ msgid ""
 "first group contains between 7 and 8 electrons, while the second group "
 "contains between 4 and 5 electrons, subject to the constraint of 12 active "
 "electrons in total."
-msgstr ""
+msgstr "此处，活性空间被划分为两组，每组四个轨道。第一组包含 7 到 8 个电子，第二组包含 4 到 5 个电子，受总共 12 个活性电子的约束。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1554
 msgid ""
 "For this particular choice of occupation restrictions, the RAS and ORMAS "
 "definitions generate equivalent reference configuration spaces."
-msgstr ""
+msgstr "对于这种特定的占据限制选择，RAS 和 ORMAS 定义生成等效的参考组态空间。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1557
 msgid "Individually Selected Reference Configurations"
-msgstr ""
+msgstr "独立选择的参考组态"
 
 #: ../../source/contents/modelchemistries/autoci.md:1559
 msgid ""
 "For applications requiring more specific restrictions on the reference wave "
 "function, individual configurations can be explicitly defined in the `refs` "
 "subblock."
-msgstr ""
+msgstr "对于需要对参考波函数进行更具体限制的应用，可以在 `refs` 子块中显式定义单个组态。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1563
 msgid ""
@@ -2095,49 +2272,49 @@ msgid ""
 " orbitals. All spin-adapted configuration state functions (CSFs) compatible "
 "with the specified configurations and requested spin multiplicities are "
 "included in the reference CI expansion."
-msgstr ""
+msgstr "每个组态通过活性轨道的占据数来指定。所有与指定组态和所请求自旋多重度兼容的自旋适配组态态函数（CSFs）都包含在参考 CI 展开中。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1568
 msgid ""
 "This is particularly useful for spectroscopic applications in which specific"
 " classes of electronic excitations, such as ligand-field, charge-transfer or"
 " core-excited configurations, are of interest."
-msgstr ""
+msgstr "这对于光谱应用特别有用，在这些应用中，人们对特定类别的电子激发感兴趣，例如配体场、电荷转移或芯激发组态。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1572
 msgid "Optical Spectroscopy and Magnetic Properties"
-msgstr ""
+msgstr "光学光谱与磁性质"
 
 #: ../../source/contents/modelchemistries/autoci.md:1574
 msgid ""
 "The AUTOCI module is connected to both the common One Photon Spectroscopy "
 "(OPS) and Quasi-Degenerate Perturbation Theory (QDPT) drivers."
-msgstr ""
+msgstr "AUTOCI 模块连接到通用的单光子光谱（OPS）和准简并微扰理论（QDPT）驱动程序。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1578
 msgid ""
 "Optical absorption and circular dichroism spectra can be requested through "
 "the `OPS` subblock:"
-msgstr ""
+msgstr "光学吸收和圆二色谱可以通过 `OPS` 子块请求："
 
 #: ../../source/contents/modelchemistries/autoci.md:1592
 msgid ""
 "Spin-orbit coupling and magnetic properties can be requested through the "
 "`REL` subblock:"
-msgstr ""
+msgstr "自旋轨道耦合和磁性质可以通过 `REL` 子块请求："
 
 #: ../../source/contents/modelchemistries/autoci.md:1608
 msgid ""
 "Both subblocks can be used within the same AUTOCI calculation, allowing for "
 "a combined investigation of optical and magnetic properties."
-msgstr ""
+msgstr "两个子块可以在同一次 AUTOCI 计算中使用，从而允许对光学和磁性质进行联合研究。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1612
 #, python-brace-format
 msgid ""
 "For a detailed description of the available spectroscopic options, we refer "
 "to {ref}`sec:spectroscopyproperties.ops`."
-msgstr ""
+msgstr "有关可用光谱选项的详细描述，请参阅 {ref}`sec:spectroscopyproperties.ops`。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1615
 #, python-brace-format
@@ -2146,6 +2323,8 @@ msgid ""
 "magnetic properties and magnetic circular dichroism, we refer to "
 "{ref}`sec:spectroscopyproperties.qdpt_magnetic_properties.autoci`."
 msgstr ""
+"关于相对论修正电子态、磁性质和磁圆二色谱的计算，请参阅 "
+"{ref}`sec:spectroscopyproperties.qdpt_magnetic_properties.autoci`。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1621
 msgid "Miscellaneous"
@@ -2161,6 +2340,9 @@ msgid ""
 " CCSD level, running AutoCI UHF CCSD module, with orbitals obtained from the"
 " ROHF SCF calculation):"
 msgstr ""
+"对于 [ROHF 参考](sec:modelchemistries.hftype.rohf)，当前版本只能进行 CISD 计算。不过，可以通过将 "
+"`RunROHFasUHF` 标志设为 true，以 ROHF 参考来运行 UHF 计算。请注意，这只有在参考确实是 ROHF 时才有意义，例如（在 "
+"CCSD 水平下计算超精细耦合（HFC）的各向同性部分，运行 AutoCI UHF CCSD 模块，使用由 ROHF SCF 计算得到的轨道）："
 
 #: ../../source/contents/modelchemistries/autoci.md:1643
 msgid ""
@@ -2170,17 +2352,19 @@ msgid ""
 "checks only whether the dimension of the integrals on disk match the problem"
 " actually solved, i.e. the user is responsible for valid data."
 msgstr ""
+"如果用户希望对该模块本身进行试验，且参考波函数保持不变，则可以将变换后的 MO "
+"积分存储到磁盘上（`KeepInts`）并重复使用（`UseOldInts`）。程序只检查磁盘上积分的维度是否与实际求解的问题相符，也就是说，数据的有效性由用户自行负责。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1648
 msgid "Import MO Integrals"
-msgstr ""
+msgstr "导入 MO 积分"
 
 #: ../../source/contents/modelchemistries/autoci.md:1650
 #, python-brace-format
 msgid ""
 "For AUTOCI energy calculations, integrals in the molecular orbital basis can"
 " also be imported from files in FCIDUMP format.{cite}`Knowles1989`"
-msgstr ""
+msgstr "对于 AUTOCI 能量计算，分子轨道基下的积分也可以从 FCIDUMP 格式的文件中导入 {cite}`Knowles1989`。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1658
 msgid ""
@@ -2189,6 +2373,8 @@ msgid ""
 "orbitals.  Such an active orbital window is specified by giving the first "
 "active internal and last active virtual orbital:"
 msgstr ""
+"这绕过了从 AO 到 MO 基的积分变换，在为少量活性轨道运行 AUTOCI "
+"计算时非常方便。这种活性轨道窗口通过给出第一个活性内部轨道和最后一个活性虚轨道来指定："
 
 #: ../../source/contents/modelchemistries/autoci.md:1666
 #, python-format
@@ -2197,12 +2383,16 @@ msgid ""
 "the active orbital window has been provided already in the [`%scf` "
 "block](sec:essentials.scf.leanscf.trah.orbitalwindow)."
 msgstr ""
+"如果已经在 [`%scf` 块](sec:essentials.scf.leanscf.trah.orbitalwindow) 中提供了活性轨道窗口，则"
+" AUTOCI 使用与 [SCF 程序](sec:essentials.scf) 相同的窗口。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1668
 msgid ""
 "Note that you can write FCIDUMP files using the CASSCF program together with"
 " the [dry-run option](sec:modelchemistries.casscf.basic.externalci)."
 msgstr ""
+"请注意，您可以使用 CASSCF 程序配合 [干运行选项](sec:modelchemistries.casscf.basic.externalci) "
+"来编写 FCIDUMP 文件。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1670
 #, python-brace-format
@@ -2213,6 +2403,10 @@ msgid ""
 "are transformed on-the-fly from the initial MO basis, e.g. provided by "
 "[MORead](sec:essentials.initialguess.restart), into the final UHF MO basis."
 msgstr ""
+"请注意，FCIDUMP 文件 {cite}`Knowles1989` 中提供的积分仅针对 "
+"[限制性波函数](sec:modelchemistries.hftype) 计算。对于**非限制性** UHF AUTOCI "
+"能量计算，导入的积分会从初始 MO 基（例如由 [MORead](sec:essentials.initialguess.restart) "
+"提供）即时变换到最终的 UHF MO 基中。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1673
 msgid ""
@@ -2221,6 +2415,9 @@ msgid ""
 "[MORead](sec:essentials.initialguess.restart) matches the MO basis of the "
 "integrals in the FCIDUMP file!"
 msgstr ""
+"为了正确地从 FCIDUMP 文件导入 MO 积分以进行 UHF 计算，请确保您由 "
+"[MORead](sec:essentials.initialguess.restart) 提供的初始 MO 基与 FCIDUMP 文件中的积分 MO "
+"基相匹配！"
 
 #: ../../source/contents/modelchemistries/autoci.md:1686
 msgid "Simple input keywords for AUTOCI methods."
@@ -2242,7 +2439,7 @@ msgstr "`CID`"
 #: ../../source/contents/modelchemistries/autoci.md:1722
 #, python-brace-format
 msgid "{rspan}`31` Correlation method"
-msgstr ""
+msgstr "{rspan}`31` 相关方法"
 
 #: ../../source/contents/modelchemistries/autoci.md:1723
 msgid "`CISD`"
@@ -2387,7 +2584,7 @@ msgstr "`Flow`"
 
 #: ../../source/contents/modelchemistries/autoci.md:1759
 msgid "RIC-MRCCSD flow parameter $s$."
-msgstr ""
+msgstr "RIC-MRCCSD 流参数 $s$。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1760
 msgid "`NEVPTOrder`"
@@ -2399,7 +2596,7 @@ msgstr "`<integer>`"
 
 #: ../../source/contents/modelchemistries/autoci.md:1762
 msgid "Maximum energy order of the FIC-NEVPTX(SD) expansion."
-msgstr ""
+msgstr "FIC-NEVPTX(SD) 展开的最大能量阶数。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1763
 msgid "`LevelShift`"
@@ -2431,11 +2628,11 @@ msgstr "DIIS 记忆深度"
 
 #: ../../source/contents/modelchemistries/autoci.md:1774
 msgid "Solver for the unperturbed CC multiplier equations"
-msgstr ""
+msgstr "未微扰 CC 乘子方程的求解器"
 
 #: ../../source/contents/modelchemistries/autoci.md:1777
 msgid "Solver for the CC response equations; Pople is the default"
-msgstr ""
+msgstr "CC 响应方程的求解器；Pople 是默认值"
 
 #: ../../source/contents/modelchemistries/autoci.md:1778
 msgid "`SOC2`"
@@ -2449,7 +2646,7 @@ msgstr "`true`"
 msgid ""
 "Request explicit two-electron SOC for the CC g-tensor; requires a common "
 "gauge origin"
-msgstr ""
+msgstr "请求 CC g-张量的显式双电子 SOC；需要一个公共规范原点"
 
 #: ../../source/contents/modelchemistries/autoci.md:1781
 msgid "`DIISStartIter`"
@@ -2566,7 +2763,7 @@ msgid ""
 "Avoids the explicit construction of the 4-RDM, reducing the memory demand at"
 " the expense of computation time (default: 4-RDM kept in memory). Only "
 "available for FIC-NEVPT4(SD)."
-msgstr ""
+msgstr "避免显式构建 4-RDM，以计算时间为代价减少内存需求（默认：4-RDM 保留在内存中）。仅适用于 FIC-NEVPT4(SD)。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1814
 msgid "`PrintLevel`"
@@ -2672,7 +2869,7 @@ msgstr "`QuintetDensity`"
 msgid ""
 "Request the orbital-relaxed quintet density for `%eprnmr DTensor ss` with "
 "`DSS quintet`"
-msgstr ""
+msgstr "请求用于 `%eprnmr DTensor ss` 和 `DSS quintet` 的轨道弛豫五重态密度"
 
 #: ../../source/contents/modelchemistries/autoci.md:1845
 msgid "`KeepDens2`"
@@ -2680,7 +2877,7 @@ msgstr "`KeepDens2`"
 
 #: ../../source/contents/modelchemistries/autoci.md:1847
 msgid "Prevent 2RDM files from being removed from disk after a calculation"
-msgstr ""
+msgstr "防止 2RDM 文件在计算后从磁盘中删除"
 
 #: ../../source/contents/modelchemistries/autoci.md:1848
 msgid "`NatOrbs`"
@@ -2703,7 +2900,7 @@ msgstr "`<int>`"
 msgid ""
 "First internal orbital (default: -1, deactivated). Orbital numbering starts "
 "from 0."
-msgstr ""
+msgstr "第一个内部轨道（默认：-1，已停用）。轨道编号从 0 开始。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1854
 msgid "`FC_LastVirtual`"
@@ -2713,7 +2910,7 @@ msgstr "`FC_LastVirtual`"
 msgid ""
 "Last virtual orbital (default: -1, deactivated). Orbital numbering starts "
 "from 0."
-msgstr ""
+msgstr "最后一个虚轨道（默认：-1，已停用）。轨道编号从 0 开始。"
 
 #: ../../source/contents/modelchemistries/autoci.md:1857
 msgid "`FCIDumpFile`"
@@ -2725,7 +2922,7 @@ msgstr "`<string>`"
 
 #: ../../source/contents/modelchemistries/autoci.md:1859
 msgid "name of file with MO integrals in FCIDUMP format"
-msgstr ""
+msgstr "FCIDUMP 格式的 MO 积分文件名"
 
 #: ../../source/contents/modelchemistries/autoci.md:1864
 #, python-brace-format

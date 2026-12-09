@@ -126,15 +126,15 @@ msgstr "为 Boys-Bernardi 反校正计算的各能量，以及最终的二聚化
 
 #: ../../source/contents/essentials/counterpoise.md:128
 msgid "Component"
-msgstr ""
+msgstr "组分"
 
 #: ../../source/contents/essentials/counterpoise.md:129
 msgid "E [a.u.]"
-msgstr ""
+msgstr "能量 [a.u.]"
 
 #: ../../source/contents/essentials/counterpoise.md:130
 msgid "E [kcal/mol]"
-msgstr ""
+msgstr "能量 [kcal/mol]"
 
 #: ../../source/contents/essentials/counterpoise.md:132
 #, python-brace-format
@@ -247,6 +247,8 @@ msgid ""
 "section {ref}`sec:essentials.fragmentation` for different ways of defining "
 "fragments."
 msgstr ""
+"也可以使用 `GhostFrags` 关键字将整个片段设为幽灵原子，如下所示。定义片段的各种方式见 "
+"{ref}`sec:essentials.fragmentation` 一节。"
 
 #: ../../source/contents/essentials/counterpoise.md:200
 msgid ""
@@ -383,11 +385,11 @@ msgstr ""
 
 #: ../../source/contents/essentials/counterpoise.md:254
 msgid "Parametrized basis set"
-msgstr ""
+msgstr "参数化基组"
 
 #: ../../source/contents/essentials/counterpoise.md:255
 msgid "Definition"
-msgstr ""
+msgstr "定义"
 
 #: ../../source/contents/essentials/counterpoise.md:256
 msgid "HF"
@@ -400,7 +402,7 @@ msgstr "DFT"
 #: ../../source/contents/essentials/counterpoise.md:259
 #: ../../source/contents/essentials/counterpoise.md:260
 msgid "MINIS"
-msgstr ""
+msgstr "MINIS"
 
 #: ../../source/contents/essentials/counterpoise.md:261
 #: ../../source/contents/essentials/counterpoise.md:262
@@ -420,7 +422,7 @@ msgstr "是"
 #: ../../source/contents/essentials/counterpoise.md:264
 #: ../../source/contents/essentials/counterpoise.md:265
 msgid "SV"
-msgstr ""
+msgstr "SV"
 
 #: ../../source/contents/essentials/counterpoise.md:269
 msgid "6-31G(d)"
@@ -428,15 +430,15 @@ msgstr "6-31G(d)"
 
 #: ../../source/contents/essentials/counterpoise.md:270
 msgid "631GD"
-msgstr ""
+msgstr "631GD"
 
 #: ../../source/contents/essentials/counterpoise.md:274
 msgid "6-31G(d) + LANL2DZ (Sc-Zn)"
-msgstr ""
+msgstr "6-31G(d) + LANL2DZ (Sc-Zn)"
 
 #: ../../source/contents/essentials/counterpoise.md:275
 msgid "LANL"
-msgstr ""
+msgstr "LANL"
 
 #: ../../source/contents/essentials/counterpoise.md:276
 #: ../../source/contents/essentials/counterpoise.md:281
@@ -449,7 +451,7 @@ msgstr "def2-SV(P)"
 
 #: ../../source/contents/essentials/counterpoise.md:280
 msgid "SV(P)"
-msgstr ""
+msgstr "SV(P)"
 
 #: ../../source/contents/essentials/counterpoise.md:284
 msgid "def2-SVP"
@@ -465,7 +467,7 @@ msgstr "def2-TZVP"
 
 #: ../../source/contents/essentials/counterpoise.md:290
 msgid "TZ"
-msgstr ""
+msgstr "TZ"
 
 #: ../../source/contents/essentials/counterpoise.md:296
 #, python-format
@@ -545,7 +547,7 @@ msgstr ""
 
 #: ../../source/contents/essentials/counterpoise.md:437
 msgid "General Advice"
-msgstr ""
+msgstr "一般性建议"
 
 #: ../../source/contents/essentials/counterpoise.md:439
 msgid ""
@@ -651,7 +653,7 @@ msgstr "`GCP(<level>)`"
 msgid ""
 "Activates the gCP correction for a specified level of theory defined as "
 "`<level>`"
-msgstr ""
+msgstr "激活指定为 `<level>` 的理论水平的 gCP 校正"
 
 #: ../../source/contents/essentials/counterpoise.md:483
 msgid "`%method` block input keywords and options for the gCP correction."
@@ -672,7 +674,7 @@ msgstr "`true`/`false`"
 
 #: ../../source/contents/essentials/counterpoise.md:493
 msgid "Activate/deactivate the gCP correction"
-msgstr ""
+msgstr "激活/停用 gCP 校正"
 
 #: ../../source/contents/essentials/counterpoise.md:495
 msgid "`GCPMETHOD`"
@@ -684,7 +686,7 @@ msgstr "`<level>`"
 
 #: ../../source/contents/essentials/counterpoise.md:497
 msgid "Define the gCP level string, e.g. `dft/svp`"
-msgstr ""
+msgstr "定义 gCP 理论水平字符串，例如 `dft/svp`"
 
 #: ../../source/contents/essentials/counterpoise.md:500
 msgid "`hf/minis`"
@@ -692,7 +694,7 @@ msgstr "`hf/minis`"
 
 #: ../../source/contents/essentials/counterpoise.md:501
 msgid "Parameterization for HF with MINIS basis set"
-msgstr ""
+msgstr "HF 使用 MINIS 基组的参数化"
 
 #: ../../source/contents/essentials/counterpoise.md:504
 msgid "`hf/sv`"
@@ -700,7 +702,7 @@ msgstr "`hf/sv`"
 
 #: ../../source/contents/essentials/counterpoise.md:505
 msgid "Parameterization for HF with SV basis set"
-msgstr ""
+msgstr "HF 使用 SV 基组的参数化"
 
 #: ../../source/contents/essentials/counterpoise.md:508
 msgid "`hf/631gd`"
@@ -708,7 +710,7 @@ msgstr "`hf/631gd`"
 
 #: ../../source/contents/essentials/counterpoise.md:509
 msgid "Parameterization for HF with 6-31G(d) basis set"
-msgstr ""
+msgstr "HF 使用 6-31G(d) 基组的参数化"
 
 #: ../../source/contents/essentials/counterpoise.md:512
 msgid "`hf/svp`"
@@ -716,7 +718,7 @@ msgstr "`hf/svp`"
 
 #: ../../source/contents/essentials/counterpoise.md:513
 msgid "Parameterization for HF with def2-SVP basis set"
-msgstr ""
+msgstr "HF 使用 def2-SVP 基组的参数化"
 
 #: ../../source/contents/essentials/counterpoise.md:516
 msgid "`hf/tz`"
@@ -724,7 +726,7 @@ msgstr "`hf/tz`"
 
 #: ../../source/contents/essentials/counterpoise.md:517
 msgid "Parameterization for HF with def2-TZVP basis set"
-msgstr ""
+msgstr "HF 使用 def2-TZVP 基组的参数化"
 
 #: ../../source/contents/essentials/counterpoise.md:520
 msgid "`dft/minis`"
@@ -732,7 +734,7 @@ msgstr "`dft/minis`"
 
 #: ../../source/contents/essentials/counterpoise.md:521
 msgid "Parameterization for DFT with MINIS basis set"
-msgstr ""
+msgstr "DFT 使用 MINIS 基组的参数化"
 
 #: ../../source/contents/essentials/counterpoise.md:524
 msgid "`dft/sv`"
@@ -740,7 +742,7 @@ msgstr "`dft/sv`"
 
 #: ../../source/contents/essentials/counterpoise.md:525
 msgid "Parameterization for DFT with SV basis set"
-msgstr ""
+msgstr "DFT 使用 SV 基组的参数化"
 
 #: ../../source/contents/essentials/counterpoise.md:528
 msgid "`dft/631gd`"
@@ -748,7 +750,7 @@ msgstr "`dft/631gd`"
 
 #: ../../source/contents/essentials/counterpoise.md:529
 msgid "Parameterization for DFT with 6-31G(d) basis set"
-msgstr ""
+msgstr "DFT 使用 6-31G(d) 基组的参数化"
 
 #: ../../source/contents/essentials/counterpoise.md:532
 msgid "`dft/lanl`"
@@ -757,7 +759,7 @@ msgstr "`dft/lanl`"
 #: ../../source/contents/essentials/counterpoise.md:533
 msgid ""
 "Parameterization for DFT with mixed 6-31G(d) + LANL2DZ (Sc-Zn) basis set"
-msgstr ""
+msgstr "DFT 使用混合 6-31G(d) + LANL2DZ (Sc-Zn) 基组的参数化"
 
 #: ../../source/contents/essentials/counterpoise.md:536
 msgid "`dft/sv(p)`"
@@ -765,7 +767,7 @@ msgstr "`dft/sv(p)`"
 
 #: ../../source/contents/essentials/counterpoise.md:537
 msgid "Parameterization for DFT with def2-SV(P) basis set"
-msgstr ""
+msgstr "DFT 使用 def2-SV(P) 基组的参数化"
 
 #: ../../source/contents/essentials/counterpoise.md:540
 msgid "`dft/svp`"
@@ -773,7 +775,7 @@ msgstr "`dft/svp`"
 
 #: ../../source/contents/essentials/counterpoise.md:541
 msgid "Parameterization for DFT with def2-SVP basis set"
-msgstr ""
+msgstr "DFT 使用 def2-SVP 基组的参数化"
 
 #: ../../source/contents/essentials/counterpoise.md:544
 msgid "`dft/tz`"
@@ -781,7 +783,7 @@ msgstr "`dft/tz`"
 
 #: ../../source/contents/essentials/counterpoise.md:545
 msgid "Parameterization for DFT with def2-TZVP basis set"
-msgstr ""
+msgstr "DFT 使用 def2-TZVP 基组的参数化"
 
 #: ../../source/contents/essentials/counterpoise.md:548
 msgid "`file`"
@@ -789,7 +791,7 @@ msgstr "`file`"
 
 #: ../../source/contents/essentials/counterpoise.md:549
 msgid "Read parameters from external parameterfile `$HOME/.gcppar`"
-msgstr ""
+msgstr "从外部参数文件 `$HOME/.gcppar` 读取参数"
 
 #: ../../source/contents/essentials/counterpoise.md:551
 msgid "`GCP.D3MINIS`"
@@ -797,4 +799,4 @@ msgstr "`GCP.D3MINIS`"
 
 #: ../../source/contents/essentials/counterpoise.md:553
 msgid "Use special DFT-D3 refit for HF/MINIS (default=true)"
-msgstr ""
+msgstr "对 HF/MINIS 使用特殊的 DFT-D3 重拟合（默认=true）"
