@@ -1,0 +1,681 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:5
+msgid "Excited States Calculations"
+msgstr "激发态计算"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:7
+msgid ""
+"A plethora of methods to compute excited states exists in ORCA. Here we give"
+" a brief overview of the main methods, with focus on the basic usage  and "
+"current capabilities of each. Detailed documentation for each method is "
+"indicated in each subsection."
+msgstr ""
+"ORCA 提供了大量计算激发态的方法。这里我们对主要方法做简要概述，重点介绍每种方法的基本用法和现有功能。每种方法的详细文档在相应小节中指出。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:12
+#, python-brace-format
+msgid ""
+"Multi-reference methods, such as NEVPT2 or MRCI, are described elsewhere "
+"({ref}`sec:modelchemistries.nevpt2`, {ref}`sec:modelchemistries.mrci`) in "
+"the manual."
+msgstr ""
+"多参考方法（如 NEVPT2 或 "
+"MRCI）在本手册的其他部分（{ref}`sec:modelchemistries.nevpt2`、{ref}`sec:modelchemistries.mrci`）描述。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:18
+msgid "Excited States with RPA, CIS, TD-DFT and SF-TDA"
+msgstr "用 RPA、CIS、TD-DFT 和 SF-TDA 计算激发态"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:20
+#, python-brace-format
+msgid ""
+"ORCA features a module to perform TD-DFT, single-excitation CI (CIS) and "
+"RPA. The module works with either closed-shell (RHF or RKS) or unrestricted "
+"(UHF or UKS) reference wavefunctions. For DFT models the module "
+"automatically chooses TD-DFT and for HF wavefunctions the CIS model. If the "
+"RI approximation is used in the SCF part it will also be used in the excited"
+" states calculation. A detailed documentation is provided in section "
+"{ref}`sec:spectroscopyproperties.tddft`"
+msgstr ""
+"ORCA 提供一个执行 TD-DFT、单激发 CI（CIS）和 RPA 的模块。该模块既可用于闭壳层（RHF 或 "
+"RKS）参考波函数，也可用于非限制性（UHF 或 UKS）参考波函数。对于 DFT 模型，模块自动选择 TD-DFT；对于 HF 波函数，则选择 CIS"
+" 模型。如果 SCF 部分使用了 RI 近似，激发态计算中也会使用它。详细文档见 "
+"{ref}`sec:spectroscopyproperties.tddft` 一节"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:27
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:290
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:537
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:699
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:844
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:1037
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:1198
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:1335
+msgid "General Use"
+msgstr "一般用法"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:29
+msgid ""
+"In its simplest form it is only necessary to provide the number of roots "
+"sought:"
+msgstr "在最简单的形式下，只需提供所求的根数："
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:48
+msgid "Which gives the following output:"
+msgstr "这会给出如下输出："
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:99
+msgid "and the triplets:"
+msgstr "以及三重态："
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:141
+msgid ""
+"By default, it also prints the dipole absorption and circular dichroism "
+"spectra:"
+msgstr "默认情况下，它还会打印偶极吸收光谱和圆二色谱："
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:201
+#, python-brace-format
+msgid "Which can be processed with {ref}`sec:utilities.mapspc` for plotting."
+msgstr "可以用 {ref}`sec:utilities.mapspc` 对其进行处理以作图。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:218
+msgid ""
+"The triplets parameter is only valid for closed-shell references. If chosen "
+"as true the program will also determine the triplet excitation energies in "
+"addition to the singlets."
+msgstr "triplets 参数仅对闭壳层参考有效。如果将其设为 true，程序除单重态外还会计算三重态激发能。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:222
+msgid ""
+"The collinear spin-flip version of CIS/TDA (always starting from an open-"
+"shell reference!) can be invoked in a similar manner, using:"
+msgstr "CIS/TDA 的共线自旋翻转版本（总是从开壳层参考出发！）可以用类似的方式调用："
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:232
+#, python-brace-format
+msgid ""
+"Please check the section {ref}`sec:spectroscopyproperties.sftddft.dft` for "
+"more details on how to use it, and how to understand its results."
+msgstr ""
+"关于如何使用它以及如何理解其结果的更多细节，请查阅 {ref}`sec:spectroscopyproperties.sftddft.dft` 一节。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:235
+msgid ""
+"If one wants to compute transient spectra, or transition dipoles starting "
+"from a given excited state, the option `DOTRANS` must be set to TRUE and an "
+"IROOT should be given for the initial state (the default is 1). If `DOTRANS "
+"ALL` is requested instead, the transition dipoles between all states are "
+"computed. The transient transition dipoles will then be printed after the "
+"normal spectra."
+msgstr ""
+"如果想计算瞬态光谱，或从某个给定激发态出发的跃迁偶极矩，必须将选项 `DOTRANS` 设为 TRUE，并为初始态给定一个 IROOT（默认为 "
+"1）。如果改为请求 `DOTRANS ALL`，则会计算所有态之间的跃迁偶极矩。瞬态跃迁偶极矩将在常规光谱之后打印。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:242
+msgid ""
+"This option is currently only available for CIS/TDA and is done using the "
+"expectation value formalism, as the other transition dipole moments in ORCA."
+msgstr "该选项目前仅适用于 CIS/TDA，并且与 ORCA 中的其他跃迁偶极矩一样，采用期望值形式计算。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:255
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:510
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:658
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:801
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:1010
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:1170
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:1317
+msgid "Capabilities"
+msgstr "功能"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:257
+#, python-brace-format
+msgid ""
+"Currently, the TD-DFT/CIS module is able to calculate excitation energies, "
+"absorption spectra and circular dichroism spectra. Within the TD-DFT method,"
+" magnetic circular dichroism (see {ref}`sec:spectroscopyproperties.mcd`) and"
+" transient spectra can also be calculated."
+msgstr ""
+"目前，TD-DFT/CIS 模块能够计算激发能、吸收光谱和圆二色谱。在 TD-DFT 方法框架内，还可以计算磁圆二色性（见 "
+"{ref}`sec:spectroscopyproperties.mcd`）和瞬态光谱。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:261
+#, python-brace-format
+msgid ""
+"Analytical gradients are available for TD-DFT in both restricted and "
+"unrestricted  formalisms and also for the collinear spin-flip variant, which"
+" allows for geometry optimizations of excited states as described in "
+"{ref}`sec:spectroscopyproperties.tddft.geometry`."
+msgstr ""
+"TD-DFT 在限制性和非限制性两种形式下都有解析梯度可用，共线自旋翻转变体也有解析梯度，这使得可以对激发态进行几何优化，如 "
+"{ref}`sec:spectroscopyproperties.tddft.geometry` 所述。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:270
+msgid "Excited States with Restricted Open-shell CIS - ROCIS"
+msgstr "用限制性开壳层 CIS（ROCIS）计算激发态"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:272
+#, python-brace-format
+msgid ""
+"In addition to the CIS/TD-DFT description of excited states, ORCA features "
+"the ROCIS method{cite}`roemelt2013`, {cite}`roemelt2013b`, which performs  "
+"configuration interaction with single excitations calculations using a "
+"restricted open-shell Hartree-Fock (ROHF) reference."
+msgstr ""
+"除 CIS/TD-DFT 对激发态的描述之外，ORCA 还提供 ROCIS 方法{cite}`roemelt2013`, "
+"{cite}`roemelt2013b`，该方法使用限制性开壳层哈特里-福克（ROHF）参考进行单激发组态相互作用计算。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:277
+#, python-brace-format
+msgid ""
+"Starting from ORCA 6.0, the general-spin ROCIS (`GS-ROCIS`) "
+"{cite}`gouveia2025JPCA` implementation is available. This new implementation"
+" can handle CSFs with arbitrary spin couplings obtained via the `CSF-ROHF` "
+"method as references."
+msgstr ""
+"从 ORCA 6.0 开始，提供了通用自旋 ROCIS（`GS-ROCIS`）{cite}`gouveia2025JPCA` "
+"的实现。这一新实现可以处理通过 `CSF-ROHF` 方法得到的、具有任意自旋耦合的 CSF 作为参考。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:281
+msgid ""
+"The main scope of ROCIS is to calculate L-edge and M-edge X-ray absorption "
+"spectra (XAS) as well as X-ray magnetic circular dichroism (XMCD) and "
+"resonant inelastic X-ray scattering (RIXS). The computational costs are "
+"usually larger than TD-DFT, but significantly smaller than coupled-cluster "
+"based methods. Together with the pair natural orbital approach (`PNO-"
+"ROCIS`), spectra of medium to large molecular sizes are feasible to be "
+"calculated."
+msgstr ""
+"ROCIS 的主要用途是计算 L 边和 M 边 X 射线吸收谱（XAS），以及 X 射线磁圆二色谱（XMCD）和共振非弹性 X "
+"射线散射（RIXS）。其计算成本通常高于 TD-DFT，但明显低于基于耦合簇的方法。结合对自然轨道方法（`PNO-"
+"ROCIS`），中等大小乃至大分子的光谱计算也是可行的。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:287
+#, python-brace-format
+msgid ""
+"For a detailed documentation check {ref}`sec:spectroscopyproperties.rocis`."
+msgstr "详细文档请查阅 {ref}`sec:spectroscopyproperties.rocis`。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:292
+#, python-format
+msgid ""
+"The method is invoked by providing the number of roots sought in the "
+"`%rocis` block of the input file:"
+msgstr "通过在输入文件的 `%rocis` 块中提供所求的根数来调用该方法："
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:331
+msgid ""
+"By default, the original `ROCIS` implementation is invoked, which is capable"
+" of dealing only with high-spin `ROHF` references, giving the following "
+"output:"
+msgstr "默认调用原始的 `ROCIS` 实现，它只能处理高自旋 `ROHF` 参考，输出如下："
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:394
+msgid "The general-spin version `GS-ROCIS` can be requested via:"
+msgstr "通用自旋版本 `GS-ROCIS` 可通过以下方式请求："
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:418
+msgid ""
+"The output gives the resulting spin coupling in addition to orbital "
+"information:"
+msgstr "除轨道信息外，输出还给出所得到的自旋耦合："
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:481
+msgid ""
+"`GS-ROCIS` requires a valid `ROHF` solution as reference (either high-spin "
+"or a specific CSF). For this, one would use the `CSF-ROHF` method to obtain "
+"the reference wavefunction for  which `GS-ROCIS` will be performed:"
+msgstr ""
+"`GS-ROCIS` 需要一个有效的 `ROHF` 解作为参考（高自旋或某个特定 CSF）。为此，可以使用 `CSF-ROHF` "
+"方法获得参考波函数，然后在其基础上进行 `GS-ROCIS` 计算："
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:492
+#, python-brace-format
+msgid ""
+"For more details on the `CSF-ROHF` method, check "
+"{ref}`sec:modelchemistries.hftype.rohf`."
+msgstr "关于 `CSF-ROHF` 方法的更多细节，请查阅 {ref}`sec:modelchemistries.hftype.rohf`。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:494
+msgid "The parametrized `ROCIS/DFT` formulation can be requested by:"
+msgstr "参数化的 `ROCIS/DFT` 形式可通过以下方式请求："
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:505
+msgid ""
+"Currently, `ROCIS/DFT` is not implemented for the general-spin (`GS-ROCIS`) "
+"procedure."
+msgstr "目前，`ROCIS/DFT` 尚未在通用自旋（`GS-ROCIS`）流程中实现。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:512
+msgid ""
+"At the present, ROCIS can be used to calculate excitation energies, "
+"absorption, circular dichroism and magnetic circular dichroism spectra. It "
+"is also capable of calculating resonant inelastic X-ray scattering (RIXS) "
+"spectra. Magnetic properties such as g-tensors, zero-field splittings, "
+"hyperfine couplings and electric field gradients are also available."
+msgstr ""
+"目前，ROCIS 可用于计算激发能、吸收光谱、圆二色谱和磁圆二色谱。它还能计算共振非弹性 X 射线散射（RIXS）光谱。此外还可以计算 g "
+"张量、零场分裂、超精细耦合和电场梯度等磁性质。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:522
+msgid ""
+"Excited States for Open-Shell Molecules with CASSCF Linear Response (MC-RPA)"
+msgstr "用 CASSCF 线性响应（MC-RPA）计算开壳层分子的激发态"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:524
+#, python-brace-format
+msgid ""
+"ORCA has the possibility to calculate excitation energies, oscillator and "
+"rotatory strengths for CASSCF wave functions within the response theory (MC-"
+"RPA) formalism.{cite}`Yeager1979,Joergensen1988,Helmich-Paris2019a` The main"
+" scope of MC-RPA is to simiulate UV/Vis and ECD absorption spectra of open-"
+"shell molecules like transition metal complexes and organic radicals. MC-RPA"
+" absorption spectra are usually more accurate than those obtained from the "
+"state-averaged CASSCF ansatz as orbital relaxation effects for excited "
+"states are taken into account. The computational costs are ususally larger "
+"than those of SA-CASSCF and should be comparable to a TD-DFT calculation for"
+" feasible active space sizes."
+msgstr ""
+"ORCA 可以在响应理论（MC-RPA）框架下计算 CASSCF "
+"波函数的激发能、振子强度和旋光强度。{cite}`Yeager1979,Joergensen1988,Helmich-Paris2019a` MC-"
+"RPA 的主要用途是模拟开壳层分子（如过渡金属配合物和有机自由基）的 UV/Vis 和 ECD 吸收光谱。MC-RPA 吸收光谱通常比由态平均 "
+"CASSCF 拟设得到的光谱更准确，因为它考虑了激发态的轨道弛豫效应。其计算成本通常高于 SA-CASSCF，在可行的活性空间大小下应与 TD-DFT "
+"计算相当。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:539
+msgid ""
+"MC-RPA needs a converged state-specific CASSCF calculation of the electronic"
+" ground state. The only necessary information that the user has to provide "
+"is the desired number of excited states (roots). All other keywords are just"
+" needed to control the Davidson algorithm or post process the results. A "
+"minimal input for calculating the four lowest singlet excited states of "
+"ethylene could like the following:"
+msgstr ""
+"MC-RPA 需要对电子基态进行一次收敛的特定态（state-specific）CASSCF "
+"计算。用户唯一必须提供的信息是所需的激发态数目（根数）。其他所有关键字只是用于控制 Davidson "
+"算法或对结果进行后处理。计算乙烯四个最低单重激发态的最简输入可能如下所示："
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:604
+msgid ""
+"After the residual norm is below a user-given threshold `TolR` we get the "
+"following information"
+msgstr "当残差范数低于用户给定的阈值 `TolR` 后，我们得到如下信息"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:623
+msgid "and the absorption and ECD spectrum"
+msgstr "以及吸收光谱和 ECD 光谱"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:660
+#, python-format
+msgid ""
+"At the moment, we can simulate UV/Vis and ECD absorption spectra by "
+"computing excitation energies, oscillator and rotatory strengths  (check "
+"section {ref}`sec:spectroscopyproperties.ops` for more information). The "
+"code is parallelized and the computational bottleneck is the integral direct"
+" AO-Fock matrix construction. All intermediates that depend on the number of"
+" states are stored on disk, which makes the MC-RPA implementation suitable "
+"for computing many low-lying electronic states of larger molecules. Abelian "
+"point-group symmetry can be exploited in the calculation (up to "
+"D$_{\\textrm{2h} }$). But there are no calculations of spin-flip excitations"
+" possible at the moment. That means all excited states will have the same "
+"spin as the reference state, which is specified in the `%casscf` input "
+"block."
+msgstr ""
+"目前，我们可以通过计算激发能、振子强度和旋光强度来模拟 UV/Vis 和 ECD 吸收光谱（更多信息请查阅 "
+"{ref}`sec:spectroscopyproperties.ops` 一节）。代码已并行化，计算瓶颈是积分直接 AO-Fock "
+"矩阵的构建。所有依赖于态数的中间量都存储在磁盘上，这使得 MC-RPA 实现适合计算较大分子的许多低能电子态。计算中可以利用阿贝尔点群对称性（最高至 "
+"D$_{\\textrm{2h} }$）。但目前尚无法进行自旋翻转激发的计算。这意味着所有激发态都将与参考态具有相同的自旋，参考态在 `%casscf`"
+" 输入块中指定。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:673
+#, python-brace-format
+msgid ""
+"It is also possible to analyze and visualize the ground-to-excited-state "
+"transitions by means of natural transition orbitals{cite}`Martin2003` (NTO),"
+" which is explained in more detail in section "
+"{ref}`sec:spectroscopyproperties.excitedstates.mcrpa`."
+msgstr ""
+"还可以借助自然跃迁轨道{cite}`Martin2003`（NTO）来分析和可视化从基态到激发态的跃迁，详见 "
+"{ref}`sec:spectroscopyproperties.excitedstates.mcrpa` 一节。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:678
+#, python-brace-format
+msgid ""
+"For further details, please study our recent publications{cite}`Helmich-"
+"Paris2019a,Helmich-Paris2019b`."
+msgstr "更多细节请参阅我们最近的论文{cite}`Helmich-Paris2019a,Helmich-Paris2019b`。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:685
+msgid "Excited States with ADC2"
+msgstr "用 ADC2 计算激发态"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:687
+#, python-brace-format
+msgid ""
+"Among the various approximate correlation methods available for excited "
+"states, one of the most popular one is algebraic diagrammatic construction "
+"(ADC) method. The ADC has it origin in the Green's function theory. It "
+"expands the energy and wave-function in perturbation order and can directly "
+"calculate the excitation energy, ionization potential and electron affinity,"
+" similar to that in the EOM-CCSD method. Because of the symmetric eigenvalue"
+" problem in ADC, the calculation of properties are more straight forward to "
+"calculate than EOM-CCSD. In ORCA, only the second-order approximation to ADC"
+" (ADC2) is implemented. It scales as O($N^{5}$) power of the basis set."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:701
+msgid ""
+"The simplest way to perform an ADC2 calculation is via the usage of the "
+"`ADC2` keyword, together with the specification of the desired number of "
+"roots:"
+msgstr "执行 ADC2 计算的最简单方式是使用 `ADC2` 关键字，并指定所需的根数："
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:720
+msgid ""
+"The above input will call the ADC2 routine with default settings. The main "
+"output is a list of excitation energies, augmented with some further state "
+"specific data. The integral transformation in the ADC2 implementation of "
+"ORCA is done using the density-fitting approximation. Therefore, one need to"
+" specify an auxiliary basis. For the above input, the following output is "
+"obtained:"
+msgstr ""
+"上面的输入将以默认设置调用 ADC2 例程。主要输出是激发能列表，并附有一些进一步的特定态数据。ORCA 的 ADC2 "
+"实现中的积分变换采用密度拟合近似完成。因此，需要指定一个辅助基组。对于上面的输入，得到的输出如下："
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:769
+msgid ""
+"The transition moment for ADC2 in ORCA is calculated using an EOM-like "
+"expectation value approach, unlike the traditionally used intermediate state"
+" representation. However, the two approaches gives almost identical result."
+msgstr "ORCA 中 ADC2 的跃迁矩采用类 EOM 的期望值方法计算，不同于传统使用的中间态表示。不过，两种方法给出的结果几乎完全相同。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:797
+msgid ""
+"The IP and EA versions can be called using the keywords IP-ADC2 and EA-ADC2,"
+" respectively."
+msgstr "IP 和 EA 版本可分别使用关键字 IP-ADC2 和 EA-ADC2 调用。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:803
+msgid ""
+"At present, the ADC2 module is able to perform excited, ionized and electron"
+" attached state calculations, only for closed-shell systems. No open-shell "
+"version of the ADC2 is currently available. Below are all the parameters "
+"that influence the ADC2 module."
+msgstr ""
+"目前，ADC2 模块只能对闭壳层体系进行激发态、电离态和电子附着态计算。ADC2 目前没有开壳层版本。以下是影响 ADC2 模块的所有参数。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:824
+#, python-brace-format
+msgid ""
+"One can notice that features available in the ADC2 module is quite limited "
+"as compared to the EOM module and the option to specifically target the "
+"core-orbitals are yet not available. A word of caution, **The 'second order "
+"black magic' of ADC2 can fail in many of the cases.** The readers are "
+"encouraged to try the DLPNO based EOM-CCSD "
+"methods({ref}`sec:spectroscopyproperties.excitedstates.dlpnoeom`) which are "
+"much more accurate and computationally efficient."
+msgstr ""
+"可以注意到，与 EOM 模块相比，ADC2 模块的可用功能相当有限，而且目前尚无专门针对芯轨道的选项。需要提醒的是，**ADC2 "
+"的“二阶黑魔法”在很多情形下都会失效。** 建议读者尝试基于 DLPNO 的 EOM-CCSD "
+"方法（{ref}`sec:spectroscopyproperties.excitedstates.dlpnoeom`），它们要精确得多，计算效率也更高。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:836
+msgid "Excited States with STEOM-CCSD"
+msgstr "用 STEOM-CCSD 计算激发态"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:838
+#, python-brace-format
+msgid ""
+"The STEOM-CCSD method provides an efficient way to calculate excitation "
+"energies, with an accuracy comparable to the EOM-CCSD approach, at a nominal"
+" cost. A detailed description will be given in Section "
+"{ref}`sec:spectroscopyproperties.steom`."
+msgstr ""
+"STEOM-CCSD 方法提供了一种高效的激发能计算途径，其精度与 EOM-CCSD 方法相当，而名义计算成本更低。详细描述将在 "
+"{ref}`sec:spectroscopyproperties.steom` 一节给出。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:846
+msgid ""
+"The simplest way to perform a STEOM calculation is using the `STEOM-CCSD` "
+"keyword, together with the specification of the desired number of roots "
+"(`NRoots`):"
+msgstr "执行 STEOM 计算的最简单方式是使用 `STEOM-CCSD` 关键字，并指定所需的根数（`NRoots`）："
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:882
+msgid ""
+"The above input calls the STEOM routine with default settings, where, for "
+"instance, the doubly excited states are eliminated (`DoDbFilter true`). The "
+"main output is a list of excitation energies, augmented with some further "
+"state specific data. The STEOMCC approach in ORCA uses state-averaged CIS "
+"natural transition orbitals (NTO) for the selection of the active space. For"
+" the above input, the following output is obtained:"
+msgstr ""
+"上面的输入以默认设置调用 STEOM 例程，例如其中会剔除双激发态（`DoDbFilter "
+"true`）。主要输出是激发能列表，并附有一些进一步的特定态数据。ORCA 中的 STEOMCC 方法使用态平均 CIS "
+"自然跃迁轨道（NTO）来选择活性空间。对于上面的输入，得到的输出如下："
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:1005
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:1165
+msgid ""
+"The first set of excitation amplitudes, printed for each root, have been "
+"calculated in the CIS NTO (Natural Transition Orbitals) basis. The second "
+"set of amplitudes have been evaluated in the RHF canonical basis."
+msgstr "对每个根打印的第一组激发振幅是在 CIS NTO（自然跃迁轨道）基下计算的。第二组振幅则在 RHF 正则基下求值。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:1012
+#, python-brace-format
+msgid ""
+"At present, the STEOM routine is able to calculate excitation energies, for "
+"both closed- or open-shell systems, using an RHF or UHF reference function, "
+"respectively. It can be used for both serial and parallel calculations. The "
+"method is available in the back-tranformed PNO and DLPNO framework allowing "
+"the calculation of large molecules (Section "
+"{ref}`sec:spectroscopyproperties.excitedstates.dleom.capabilities` and "
+"{ref}`sec:spectroscopyproperties.excitedstates.dlpnoeom`). In the closed-"
+"shell case (RHF), a lower scaling version can be invoked by setting the "
+"`CCSD2` keyword to true in the %mdci section, which sets a second order "
+"approximation to the exact parent approach. The transition moments can also "
+"be obtained for closed- and open-shell systems. For more details see Section"
+" {ref}`sec:spectroscopyproperties.steom`."
+msgstr ""
+"目前，STEOM 例程能够分别使用 RHF 或 UHF 参考函数计算闭壳层或开壳层体系的激发能。它既可用于串行计算，也可用于并行计算。该方法在反变换 "
+"PNO 和 DLPNO 框架下可用，从而可以计算大分子（见 "
+"{ref}`sec:spectroscopyproperties.excitedstates.dleom.capabilities` 和 "
+"{ref}`sec:spectroscopyproperties.excitedstates.dlpnoeom` "
+"一节）。在闭壳层情形（RHF）下，可以通过在 %mdci 部分把 `CCSD2` 关键字设为 true "
+"来调用标度更低的版本，它是对精确母方法的一个二阶近似。闭壳层和开壳层体系的跃迁矩也都可以得到。更多细节见 "
+"{ref}`sec:spectroscopyproperties.steom` 一节。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:1028
+msgid "Excited States with IH-FSMR-CCSD"
+msgstr "用 IH-FSMR-CCSD 计算激发态"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:1030
+#, python-brace-format
+msgid ""
+"The intermediate Hamiltonian Fock-space coupled cluster method (IH-FSMR-"
+"CCSD) provides an alternate way to calculate excitation energies, with an "
+"accuracy comparable to the STEOM-CCSD approach. A detailed description is "
+"given in Section {ref}`sec:spectroscopyproperties.ihfsmrcc`."
+msgstr ""
+"中间哈密顿量 Fock 空间耦合簇方法（IH-FSMR-CCSD）提供了另一种计算激发能的途径，其精度与 STEOM-CCSD 方法相当。详细描述见 "
+"{ref}`sec:spectroscopyproperties.ihfsmrcc` 一节。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:1039
+msgid ""
+"The IH-FSMR-CCSD calculation is called using the simple input keyword `IH-"
+"FSMR-CCSD` and specifying the desired number of excited states (`NRoots`) in"
+" the %mdci block.:"
+msgstr ""
+"通过简单输入关键字 `IH-FSMR-CCSD` 并在 %mdci 块中指定所需的激发态数目（`NRoots`）来调用 IH-FSMR-CCSD 计算。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:1073
+msgid ""
+"The above input will call the IH-FSMR-CCSD routine with default settings. "
+"The main output is a list of excitation energies, augmented with some "
+"further state specific data. The IH-FSMR-CCSD approach in ORCA uses state-"
+"averaged CIS natural transition orbitals(NTO) for the selection of the "
+"active space - similar to STEOM-CCSD. For the above input, the following "
+"output is obtained:"
+msgstr ""
+"上面的输入将以默认设置调用 IH-FSMR-CCSD 例程。主要输出是激发能列表，并附有一些进一步的特定态数据。ORCA 中的 IH-FSMR-CCSD"
+" 方法使用态平均 CIS 自然跃迁轨道（NTO）来选择活性空间——与 STEOM-CCSD 类似。对于上面的输入，得到的输出如下："
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:1172
+msgid ""
+"At present, the IH-FSMR-CCSD routine is able to calculate excitation "
+"energies, for only closed shell systems using an RHF reference. It can be "
+"used for both serial and parallel calculations. In the closed-shell case "
+"(RHF), a lower scaling version can be invoked by using bt-PNO approximation."
+" The transition moments and solvation correction can be obtained using the "
+"CIS approximation."
+msgstr ""
+"目前，IH-FSMR-CCSD 例程只能对使用 RHF "
+"参考的闭壳层体系计算激发能。它既可用于串行计算，也可用于并行计算。在闭壳层情形（RHF）下，可以使用 bt-PNO "
+"近似调用标度更低的版本。跃迁矩和溶剂化校正可以用 CIS 近似得到。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:1182
+msgid "Excited States with PNO based coupled cluster methods"
+msgstr "用基于 PNO 的耦合簇方法计算激发态"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:1184
+msgid ""
+"The methods described in the previous section are performed over a canonical"
+" CCSD or MP2 ground state. The use of canonical CCSD amplitudes restricts "
+"the use of EOM-CC and STEOM-CC methods to small molecules. The use of MP2 "
+"amplitudes is possible (e.g. the EOM-CCSD(2) or STEOM-CCSD(2) approaches), "
+"but it seriously compromises the accuracy of the method."
+msgstr ""
+"上一节所述的方法是在正则 CCSD 或 MP2 基态的基础上进行的。使用正则 CCSD 振幅把 EOM-CC 和 STEOM-CC "
+"方法的适用范围限制在小分子。使用 MP2 振幅是可能的（例如 EOM-CCSD(2) 或 STEOM-CCSD(2) 方法），但会严重损害方法的精度。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:1190
+#, python-brace-format
+msgid ""
+"The bt-PNO-EOM-CCSD methods gives an economical compromise between accuracy "
+"and computational cost by replacing the most expensive ground state CCSD "
+"calculation with a DLPNO based CCSD calculation. The typical deviation of "
+"the results from the canonical EOM-CCSD results is around 0.01 eV. A "
+"detailed description will be given in "
+"{ref}`sec:spectroscopyproperties.dleom`."
+msgstr ""
+"bt-PNO-EOM-CCSD 方法通过用基于 DLPNO 的 CCSD 计算取代最昂贵的基态 CCSD "
+"计算，在精度和计算成本之间给出了一种经济的折中。其结果与正则 EOM-CCSD 结果的典型偏差约为 0.01 eV。详细描述将在 "
+"{ref}`sec:spectroscopyproperties.dleom` 中给出。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:1200
+msgid ""
+"The simplest way to perform a PNO based EOM calculation is via the usage of "
+"the bt-PNO-EOM-CCSD keyword, together with the specification of the desired "
+"number of roots. The specification of an auxilary basis set is also "
+"required, just as for ground state DLPNO-CCSD calculations."
+msgstr ""
+"执行基于 PNO 的 EOM 计算的最简单方式是使用 bt-PNO-EOM-CCSD 关键字，并指定所需的根数。与基态 DLPNO-CCSD "
+"计算一样，还需要指定辅助基组。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:1235
+msgid "The output is similar to that from a canonical EOM-CCSD calculation:"
+msgstr "输出与正则 EOM-CCSD 计算的输出类似："
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:1311
+msgid ""
+"The IP and EA versions can be called by using the keywords bt-PNO-IP-EOM-"
+"CCSD and bt-PNO-EA-EOM-CCSD, respectively. Furthermore, the STEOM version "
+"can be invoked by using the keywords bt-PNO-STEOM-CCSD."
+msgstr ""
+"IP 和 EA 版本可分别使用关键字 bt-PNO-IP-EOM-CCSD 和 bt-PNO-EA-EOM-CCSD 调用。此外，STEOM "
+"版本可使用关键字 bt-PNO-STEOM-CCSD 调用。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:1319
+msgid ""
+"All of the features of canonical EOM-CC and STEOM-CC are available in the "
+"PNO based approaches for both closed- and open-shell systems."
+msgstr "基于 PNO 的方法对闭壳层和开壳层体系都提供正则 EOM-CC 和 STEOM-CC 的全部功能。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:1325
+msgid "Excited States with DLPNO based coupled cluster methods"
+msgstr "用基于 DLPNO 的耦合簇方法计算激发态"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:1327
+msgid ""
+"The DLPNO-STEOM-CCSD method uses the full potential of DLPNO to reduce the "
+"computational scaling while keeping the accuracy of STEOM-CCSD."
+msgstr "DLPNO-STEOM-CCSD 方法充分利用 DLPNO 的潜力来降低计算标度，同时保持 STEOM-CCSD 的精度。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:1331
+msgid "DLPNO-STEOM-CCSD is currently only available for closed-shell systems!"
+msgstr "DLPNO-STEOM-CCSD 目前仅适用于闭壳层体系！"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:1337
+msgid ""
+"The simplest way to perform a DLPNO based STEOM calculation is via the usage"
+" of the `STEOM-DLPNO-CCSD` keyword, together with the specification of the "
+"desired number of roots. The specification of an auxiliary basis set is also"
+" required, just as for ground state DLPNO-CCSD calculations."
+msgstr ""
+"执行基于 DLPNO 的 STEOM 计算的最简单方式是使用 `STEOM-DLPNO-CCSD` 关键字，并指定所需的根数。与基态 DLPNO-"
+"CCSD 计算一样，还需要指定辅助基组。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:1342
+msgid ""
+"As any CCSD methods, it is important to allow ORCA to access a significant "
+"amount of memory. In terms of scaling the limiting factor of the method is "
+"the size of temporary files and thus the disk space. For molecules above "
+"1500 basis functions it starts to increase exponentially up to several "
+"teraoctets."
+msgstr ""
+"与任何 CCSD 方法一样，让 ORCA 能够使用大量内存十分重要。就标度而言，该方法的限制因素是临时文件的大小，也就是磁盘空间。对于基函数数超过 "
+"1500 的分子，临时文件开始呈指数增长，可达数个 TB。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:1348
+#, python-brace-format
+msgid ""
+"Here is the standard input we would recommend for STEOM-DLPNO-CCSD "
+"calculations. More information on the different keywords and other "
+"capabilities are available in the detailed part of the manual "
+"{ref}`sec:spectroscopyproperties.steom`, "
+"{ref}`sec:spectroscopyproperties.dlpno-steom`. The following publications "
+"referenced some applications for this method either in organic molecules "
+"{cite}`Berraud-Pache2020`, {cite}`Sirohiwal2020` or for Semiconductors "
+"{cite}`Dittmer2019`."
+msgstr ""
+"以下是我们推荐用于 STEOM-DLPNO-CCSD 计算的标准输入。关于不同关键字和其他功能的更多信息，见手册的详细部分 "
+"{ref}`sec:spectroscopyproperties.steom`、{ref}`sec:spectroscopyproperties.dlpno-"
+"steom`。下面的文献给出了该方法的一些应用，涉及有机分子 {cite}`Berraud-"
+"Pache2020`、{cite}`Sirohiwal2020` 以及半导体 {cite}`Dittmer2019`。"
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:1405
+msgid ""
+"The output is similar to that from a canonical DLPNO-STEOM-CCSD calculation:"
+msgstr "输出与正则 DLPNO-STEOM-CCSD 计算的输出类似："
+
+#: ../../source/contents/spectroscopyproperties/excitedstates.md:1501
+msgid ""
+"The IP and EA versions can be called by using the keywords IP-EOM-DLPNO-CCSD"
+" and EA-EOM-DLPNO-CCSD, respectively. As in canonical STEOM-CCSD, the first "
+"set of excitation amplitudes, printed for each root, are calculated in the "
+"CIS NTO (Natural Transition Orbitals) basis, while the second set is "
+"evaluated in the RHF canonical basis."
+msgstr ""
+"IP 和 EA 版本可分别使用关键字 IP-EOM-DLPNO-CCSD 和 EA-EOM-DLPNO-CCSD 调用。与正则 STEOM-CCSD "
+"一样，对每个根打印的第一组激发振幅在 CIS NTO（自然跃迁轨道）基下计算，而第二组则在 RHF 正则基下求值。"

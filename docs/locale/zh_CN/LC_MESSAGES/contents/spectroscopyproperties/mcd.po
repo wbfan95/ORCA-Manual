@@ -1,0 +1,317 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/spectroscopyproperties/mcd.md:5
+msgid "Simulation of (Magnetic) Circular Dichroism and Absorption Spectra"
+msgstr "（磁）圆二色性与吸收光谱的模拟"
+
+#: ../../source/contents/spectroscopyproperties/mcd.md:8
+msgid "General description of the program"
+msgstr "程序的一般描述"
+
+#: ../../source/contents/spectroscopyproperties/mcd.md:10
+#, python-brace-format
+msgid ""
+"ORCA can now simulate optical spectra that include spin-orbit coupling "
+"contributions at all levels of theory by using a common implementation. "
+"{cite}`foglia_mcd_2022`"
+msgstr "ORCA 现在可以通过一个共用的实现，在所有理论水平下模拟包含自旋轨道耦合贡献的光学光谱。{cite}`foglia_mcd_2022`"
+
+#: ../../source/contents/spectroscopyproperties/mcd.md:14
+#, python-brace-format
+msgid ""
+"Following the energy-loss approach, the absorption cross section for a "
+"transition between states $\\tilde{P}$ and $\\tilde{Q}$ can be expressed as:"
+msgstr "依照能量损失方法，态 $\\tilde{P}$ 与 $\\tilde{Q}$ 之间跃迁的吸收截面可表示为："
+
+#: ../../source/contents/spectroscopyproperties/mcd.md:18
+msgid ""
+"\\begin{split}\n"
+"     \\sigma_{\\tilde{P}\\tilde{Q} } = \\frac{4 \\pi^2}{c (E_{\\tilde{Q} }-E_{\\tilde{P} }) } |T_{\\tilde{P}\\tilde{Q} }|^2,\n"
+"\\end{split}"
+msgstr ""
+"\\begin{split}\n"
+"     \\sigma_{\\tilde{P}\\tilde{Q} } = \\frac{4 \\pi^2}{c (E_{\\tilde{Q} }-E_{\\tilde{P} }) } |T_{\\tilde{P}\\tilde{Q} }|^2,\n"
+"\\end{split}"
+
+#: ../../source/contents/spectroscopyproperties/mcd.md:22
+msgid ""
+"where c is the speed of light; $E_{\\tilde{P} }$ and $E_{\\tilde{Q} }$ are "
+"the energy of the states ${\\tilde{P} }$ and ${\\tilde{Q} }$, respectively;"
+"  $T_{{\\tilde{P} }{\\tilde{Q} }}$ is the transition moment between states "
+"${\\tilde{P} }$ and ${\\tilde{Q} }$ and it can be computed with different "
+"expressions based on the applied approximation."
+msgstr ""
+"其中 c 为光速；$E_{\\tilde{P} }$ 和 $E_{\\tilde{Q} }$ 分别是态 ${\\tilde{P} }$ 与 "
+"${\\tilde{Q} }$ 的能量；$T_{{\\tilde{P} }{\\tilde{Q} }}$ 是态 ${\\tilde{P} }$ 与 "
+"${\\tilde{Q} }$ 之间的跃迁矩，可根据所采用的近似用不同的表达式计算。"
+
+#: ../../source/contents/spectroscopyproperties/mcd.md:28
+msgid ""
+"Under a dipolar approximation to the light-matter interaction, the "
+"transition moment takes the form:"
+msgstr "在光与物质相互作用的偶极近似下，跃迁矩的形式为："
+
+#: ../../source/contents/spectroscopyproperties/mcd.md:31
+msgid ""
+"\\begin{split}\n"
+"     T_{{\\tilde{P} }{\\tilde{Q} }} =& { \\sum_{i=1}^N  \\bra{{\\tilde{P} }}\n"
+"     \\mathcal{E} \\cdot \\hat{\\textbf{p} }_i\n"
+"     %\n"
+"     \\ket{{\\tilde{Q} }} }, \\\\\n"
+"\\end{split}"
+msgstr ""
+"\\begin{split}\n"
+"     T_{{\\tilde{P} }{\\tilde{Q} }} =& { \\sum_{i=1}^N  \\bra{{\\tilde{P} }}\n"
+"     \\mathcal{E} \\cdot \\hat{\\textbf{p} }_i\n"
+"     %\n"
+"     \\ket{{\\tilde{Q} }} }, \\\\\n"
+"\\end{split}"
+
+#: ../../source/contents/spectroscopyproperties/mcd.md:38
+msgid ""
+"where the sum runs over all electrons $i$; $\\hat{\\textbf{p} }_i$ is the "
+"linear momentum operator; and $\\mathcal{E}$ is the polarization vector of "
+"the incident light."
+msgstr "其中求和遍历所有电子 $i$；$\\hat{\\textbf{p} }_i$ 是线性动量算符；$\\mathcal{E}$ 是入射光的偏振矢量。"
+
+#: ../../source/contents/spectroscopyproperties/mcd.md:42
+#, python-brace-format
+msgid ""
+"In order to take into account all the electric and magnetic mechanisms in "
+"the transition, it is necessary to use the full field-matter  interaction "
+"operator (FFMIO). For transition moment, it leads to the  equation "
+"{eq}`eqn:exactTM`."
+msgstr ""
+"为了考虑跃迁中所有电与磁的机制，必须使用完整的场-物质相互作用算符（FFMIO）。对跃迁矩而言，由此得到方程 {eq}`eqn:exactTM`。"
+
+#: ../../source/contents/spectroscopyproperties/mcd.md:47
+msgid ""
+"\\begin{split}\n"
+"     T_{{\\tilde{P} }{\\tilde{Q} }} =& \\frac{e}{m_e} \\sum_{i=1}^N  \\bra{{\\tilde{P} }}\n"
+"     \\mathcal{E} \\cdot \\Big[     e^{i\\textbf{k}\\cdot \\hat{\\textbf{r} }_i }\n"
+"     %\\textbf{\\hat{r}_i} }\n"
+"     %\n"
+"     \\hat{\\textbf{p} }_i \\Big]\\ket{{\\tilde{Q} }}\n"
+"     %\n"
+"\\end{split}"
+msgstr ""
+"\\begin{split}\n"
+"     T_{{\\tilde{P} }{\\tilde{Q} }} =& \\frac{e}{m_e} \\sum_{i=1}^N  \\bra{{\\tilde{P} }}\n"
+"     \\mathcal{E} \\cdot \\Big[     e^{i\\textbf{k}\\cdot \\hat{\\textbf{r} }_i }\n"
+"     %\\textbf{\\hat{r}_i} }\n"
+"     %\n"
+"     \\hat{\\textbf{p} }_i \\Big]\\ket{{\\tilde{Q} }}\n"
+"     %\n"
+"\\end{split}"
+
+#: ../../source/contents/spectroscopyproperties/mcd.md:57
+#, python-brace-format
+msgid ""
+"where $\\hat{r}_i$ is the position operator of i-th electron and "
+"$\\textbf{k}$ is the wave vector that points in the direction of the light "
+"propagation whose  magnitude is related to the wavelength by $\\lambda = 2 "
+"\\pi / |\\textbf{k}|$."
+msgstr ""
+"其中 $\\hat{r}_i$ 是第 i 个电子的位置算符，$\\textbf{k}$ 是指向光传播方向的波矢，其大小与波长通过 $\\lambda ="
+" 2 \\pi / |\\textbf{k}|$ 相联系。"
+
+#: ../../source/contents/spectroscopyproperties/mcd.md:61
+#, python-brace-format
+msgid ""
+"For free-rotating molecules, it is necessary to consider all possible "
+"orientations of the molecule with respect to the direction of the incident "
+"light. In some cases, such as the absorption of linear-polarized light under"
+" a dipolar approximation,  the effect of the orientation can be averaged "
+"analytically. However, numerical  integration over some selected molecular "
+"orientations, labeled as $o$ in equation {eq}`eqn:OrientAver`, is generally "
+"necessary."
+msgstr ""
+"对于自由转动的分子，需要考虑分子相对于入射光方向的所有可能取向。在某些情形（例如偶极近似下对线偏振光的吸收）中，取向效应可以解析地平均。然而，一般需要对若干选定的分子取向进行数值积分，即方程"
+" {eq}`eqn:OrientAver` 中标记为 $o$ 的取向。"
+
+#: ../../source/contents/spectroscopyproperties/mcd.md:68
+msgid ""
+"\\begin{split}\n"
+"     <\\sigma_{{\\tilde{P} }{\\tilde{Q} }}> = \\sum_o w_o \\frac{4 \\pi^2}{c (E_{{\\tilde{Q} }}(o)-E_{\\tilde{P} }(o)) } |T_{{\\tilde{P} }{\\tilde{Q} }}(o)|^2\n"
+"\\end{split}"
+msgstr ""
+"\\begin{split}\n"
+"     <\\sigma_{{\\tilde{P} }{\\tilde{Q} }}> = \\sum_o w_o \\frac{4 \\pi^2}{c (E_{{\\tilde{Q} }}(o)-E_{\\tilde{P} }(o)) } |T_{{\\tilde{P} }{\\tilde{Q} }}(o)|^2\n"
+"\\end{split}"
+
+#: ../../source/contents/spectroscopyproperties/mcd.md:73
+msgid "where $w_o$ is the weight of the orientation in the quadrature."
+msgstr "其中 $w_o$ 是该取向在求积中的权重。"
+
+#: ../../source/contents/spectroscopyproperties/mcd.md:75
+#, python-brace-format
+msgid ""
+"The implementation has been designed to compute the absorption of "
+"circularly-polarized light on systems under the effect of an additional "
+"external magnetic field, B, which modifies the states $\\tilde{P}$ and "
+"$\\tilde{Q}$ for each orientation $o$ through a Zeeman perturbation. The "
+"computed results are presented as the difference in the absorption of the "
+"left (-) and right (+) circularly-polarized light ($\\Delta$f$_{osc}$) and "
+"as the sum of the oscillator strength (f$_{osc}$), which corresponds to the "
+"linearly-polarized light absorption. The molecular orientations are "
+"constructed by using rotation matrices with three Euler angles: $\\chi$, "
+"$\\theta$, and $\\phi$. Herein, $\\chi$ (the rotation angle on a plane "
+"perpendicular to the direction of external magnetic field/incident light) is"
+" integrated analytically whereas $\\theta$ and $\\phi$ are taken on a grid."
+msgstr ""
+"该实现设计用于计算体系在外加磁场 B 作用下对圆偏振光的吸收，该磁场通过 Zeeman 微扰对每个取向 $o$ 的态 $\\tilde{P}$ 和 "
+"$\\tilde{Q}$ "
+"进行修正。计算结果以左旋（-）与右旋（+）圆偏振光吸收之差（$\\Delta$f$_{osc}$）以及振子强度之和（f$_{osc}$，对应线偏振光的吸收）两种形式给出。分子取向通过带三个欧拉角"
+" $\\chi$、$\\theta$ 和 $\\phi$ 的旋转矩阵构造。其中 "
+"$\\chi$（在与外磁场/入射光方向垂直的平面上的旋转角）被解析积分，而 $\\theta$ 和 $\\phi$ 则在网格上取值。"
+
+#: ../../source/contents/spectroscopyproperties/mcd.md:89
+msgid ""
+"Finally, the states $\\tilde{P}$ and $\\tilde{Q}$ are obtained from QDPT by "
+"expanding the states over non-relativistic eigenstates of $\\hat{H}_{0}$ "
+"($\\{I,J\\}$) and the coefficients of the expansion ($d_{I\\tilde{Q} }$) are"
+" obtained from the diagonalization of the complex matrix, which contains "
+"$\\hat{H}_{0}$ as well as the SOC and Zeeman contributions (and SSC, if it "
+"is implemented in the selected electronic structure theory) expressed in "
+"$\\{I,J\\}$."
+msgstr ""
+"最后，态 $\\tilde{P}$ 和 $\\tilde{Q}$ 通过 QDPT 得到：将态在 $\\hat{H}_{0}$ "
+"的非相对论本征态（$\\{I,J\\}$）上展开，展开系数（$d_{I\\tilde{Q} }$）由复矩阵的对角化获得，该矩阵以 $\\{I,J\\}$"
+" 表示，包含 $\\hat{H}_{0}$ 以及 SOC 和 Zeeman 贡献（若所选电子结构理论中实现了 SSC，则还包括 SSC）。"
+
+#: ../../source/contents/spectroscopyproperties/mcd.md:97
+msgid ""
+"\\begin{split}\n"
+"    \\bra{\\Psi_I^{SM} }\\hat{H}_{0}+\\hat{H}_{SOC}+\\hat{H}_{Zeeman}\\ket{\\Psi_J^{S'M'} }= \\delta_{IJ}\\delta_{SS'}\\delta_{MM'}E_I^S +  \\bra{\\Psi_I^{SM} }\\hat{H}_{SOC}+\\hat{H}_{Zeeman}\\ket{\\Psi_J^{S'M'} }\n"
+"\\end{split}    "
+msgstr ""
+"\\begin{split}\n"
+"    \\bra{\\Psi_I^{SM} }\\hat{H}_{0}+\\hat{H}_{SOC}+\\hat{H}_{Zeeman}\\ket{\\Psi_J^{S'M'} }= \\delta_{IJ}\\delta_{SS'}\\delta_{MM'}E_I^S +  \\bra{\\Psi_I^{SM} }\\hat{H}_{SOC}+\\hat{H}_{Zeeman}\\ket{\\Psi_J^{S'M'} }\n"
+"\\end{split}    "
+
+#: ../../source/contents/spectroscopyproperties/mcd.md:103
+msgid "Running and analyzing MCD calculations in TDDFT module"
+msgstr "在 TDDFT 模块中运行并分析 MCD 计算"
+
+#: ../../source/contents/spectroscopyproperties/mcd.md:105
+msgid ""
+"A minimum input to compute the Magnetic Circular Dichroism (MCD) requires "
+"setting the keyword DoMCD to true and to include an intensity for the "
+"external magnetic field B (in Gauss). An example input for the TD-DFT module"
+" is as follows:"
+msgstr ""
+"计算磁圆二色性（MCD）的最简输入要求将关键字 DoMCD 设为 true，并给出外磁场强度 B（单位为 Gauss）。TD-DFT "
+"模块的输入示例如下："
+
+#: ../../source/contents/spectroscopyproperties/mcd.md:134
+#, python-brace-format
+msgid ""
+"In the output file of this job, the estimated oscillator strengths "
+"(f$_{osc}$) and the difference between left and right circularly polarized "
+"light absorption ($\\Delta$f$_{osc}$) are provided:"
+msgstr "在该任务的输出文件中，会给出估计的振子强度（f$_{osc}$）以及左旋与右旋圆偏振光吸收之差（$\\Delta$f$_{osc}$）："
+
+#: ../../source/contents/spectroscopyproperties/mcd.md:158
+msgid ""
+"These results may not be accurate when the energetic order of the states "
+"changes with respect to the relative orientation between the molecule and "
+"the external magnetic field. To obtain accurate results, it is necessary to "
+"perform a  post-processing step for all orientations using the `orca_mapspc`"
+" program, which saves the results in a file that has the `.cis-el.dipole-"
+"length.1.mcd` extension:"
+msgstr ""
+"当态的能量顺序随分子与外磁场的相对取向而改变时，这些结果可能不准确。为获得准确结果，需要对所有取向使用 `orca_mapspc` "
+"程序进行后处理，该程序将结果保存到扩展名为 `.cis-el.dipole-length.1.mcd` 的文件中："
+
+#: ../../source/contents/spectroscopyproperties/mcd.md:168
+#, python-brace-format
+msgid ""
+"In this example, we generate the spectrum (M$^{-1}$) between 50000 and 55000"
+" cm$^{-1}$ (-x050000 -x155000), using 10000 points (-n10000) and including a"
+" broadened normalized Gaussian function with a full width at half maximum of"
+" 2000cm$^{-1}$ (-w2000)."
+msgstr ""
+"在此例中，我们生成 50000 至 55000 cm$^{-1}$ 之间的光谱（M$^{-1}$）（-x050000 -x155000），使用 "
+"10000 个点（-n10000），并加入半高全宽为 2000cm$^{-1}$ 的展宽归一化高斯函数（-w2000）。"
+
+#: ../../source/contents/spectroscopyproperties/mcd.md:173
+msgid ""
+"Multiple MCD calculations can be performed in one run by setting multiple "
+"values for B. Transition moments can be also obtained through ED velocity  "
+"formulation and FFMIO operator by setting the keywords `DoDipoleVelocity` "
+"and `DoFullSemiClassical` to true, respectively:"
+msgstr ""
+"通过为 B 设置多个数值，可以在一次运行中执行多个 MCD 计算。分别将关键字 `DoDipoleVelocity` 和 "
+"`DoFullSemiClassical` 设为 true，还可以通过 ED 速度表示和 FFMIO 算符获得跃迁矩："
+
+#: ../../source/contents/spectroscopyproperties/mcd.md:192
+msgid ""
+"The results are printed separately in the output file for each setting:"
+msgstr "每种设置的结果在输出文件中分别打印："
+
+#: ../../source/contents/spectroscopyproperties/mcd.md:231
+msgid ""
+"Post-processing results are saved in the files having the `.cis-el.dipole-"
+"length.1.mcd`,  `.cis-el.dipole-vel.1.mcd`, and `.cis-el.exact.1.mcd` "
+"extensions."
+msgstr ""
+"后处理结果保存在扩展名为 `.cis-el.dipole-length.1.mcd`、`.cis-el.dipole-vel.1.mcd` 和 "
+"`.cis-el.exact.1.mcd` 的文件中。"
+
+#: ../../source/contents/spectroscopyproperties/mcd.md:234
+#, python-brace-format
+msgid ""
+"$\\textbf{NOTE:}$ It is worth emphasizing that the computed values of "
+"$\\Delta$f$_{osc}$ correspond to the difference in absorption between left "
+"and right circularly polarized light for the selected transition moments. In"
+" the case of both ED approximations, $\\Delta$f$_{osc}$ corresponds to the "
+"MCD signal. The sum of natural circular dichroism and magnetic-induced "
+"circular dichroism is obtained when the FFMIO is requested. To obtain only "
+"the  MCD spectrum in an FFMIO scheme, it is necessary to subtract the "
+"natural circular dichroism by setting B to 0.0."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/mcd.md:244
+msgid "Running MCD calculations in other modules"
+msgstr "在其他模块中运行 MCD 计算"
+
+#: ../../source/contents/spectroscopyproperties/mcd.md:248
+msgid ""
+"The MCD implementation can also be used in other modules such as  STEOM-"
+"CCSD, CAS, ROCIS, and MRCI (see the input file examples given below) by "
+"using the same keywords as those described for the TDDFT module."
+msgstr ""
+"MCD 实现也可以用于其他模块，例如 STEOM-CCSD、CAS、ROCIS 和 MRCI（参见下文给出的输入文件示例），所用关键字与 TDDFT "
+"模块中描述的相同。"
+
+#: ../../source/contents/spectroscopyproperties/mcd.md:301
+msgid ""
+"It is important to keep in mind that the calculation of the MCD relies on "
+"the proper description of the transition moments and angular momentum for "
+"calculating the Zeeman perturbation. Therefore, the user is responsible for "
+"selecting the proper electronic structure method."
+msgstr "需要牢记的是，MCD 的计算依赖于对跃迁矩以及用于计算 Zeeman 微扰的角动量的正确描述。因此，用户需负责选择合适的电子结构方法。"
+
+#: ../../source/contents/spectroscopyproperties/mcd.md:307
+msgid "List of related keywords"
+msgstr "相关关键字列表"

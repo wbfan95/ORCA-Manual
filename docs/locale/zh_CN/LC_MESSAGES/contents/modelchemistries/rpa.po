@@ -1,0 +1,414 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/modelchemistries/rpa.md:4
+msgid "Resolution of the Identity-Random Phase Approximation (RI-RPA)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:6
+#, python-brace-format
+msgid ""
+"The random phase approximation (RPA) is a method for describing electron "
+"correlation within the Adiabatic-Connection Fluctuation-Dissipation (ACFD) "
+"framework "
+"{cite}`langreth1975excmetal,gunnarsson1976exc,langreth1977wavevector`. It "
+"expresses the correlation energy in terms of the frequency-dependent density"
+" response of the electronic system. The post-self-consistent-field (post-"
+"SCF) version of RPA, typically based on a Kohn-Sham DFT reference, is "
+"computationally more demanding than standard DFT but offers an attractive, "
+"non-empirical description of electron correlation. Its strengths include the"
+" description of long-range dispersion interactions and collective electronic"
+" response. The seminal work that established RPA in a quantum chemical "
+"context is due to Furche {cite}`Furche2001rpaexc,Furche2008rpaks` and is "
+"based on the foundational work of Langreth and Perdew "
+"{cite}`langreth1975excmetal`."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:8
+#, python-brace-format
+msgid ""
+"The resolution of the identity ([RI](sec:essentials.ri), or density fitting,"
+" DF) approximation reduces the scaling of RPA to "
+"$\\mathcal{O}\\left(N^{4}\\right)$ by approximating the electron-repulsion "
+"integrals. In ORCA, the RI-RPA energy implementation closely follows the "
+"work of Görling and co-workers {cite}`TrushinJCP2021sigma`, whose "
+"contributions and assistance with the implementation are gratefully "
+"acknowledged. In addition, $\\sigma$-functional corrections "
+"{cite}`TrushinJCP2021sigma` to the RPA correlation energy can substantially "
+"improve the accuracy while retaining the computational scaling of the "
+"underlying RI-RPA method. These corrections have demonstrated promising "
+"performance in chemical accuracy across different benchmarking datasets e.g."
+" 1kcal/mol chemical accuracy in reaction and transition state energies "
+"{cite}`TrushinJCP2021sigma`."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:10
+#, python-brace-format
+msgid ""
+"ORCA provides relaxed densities and analytical nuclear gradients for regular"
+" RI-RPA and for RI-RPA with $\\sigma$-functional corrections. The "
+"implementation of analytical gradients for regular RI-RPA follows the work "
+"of Burow and co-workers {cite}`burow2014analytical`, while the gradients for"
+" the $\\sigma$-functional-corrected method follow the approach of Neiss and "
+"co-workers {cite}`NeissJCP2023sigmagrad`. In addition, RI-RPA and "
+"$\\sigma$-functional-corrected RI-RPA energies and first-order molecular "
+"properties are available with solvent effects described using the conductor-"
+"like polarizable continuum model "
+"[(CPCM)](sec:essentials.solvationmodels.cpcm.detailed) and the solvation "
+"model based on density [(SMD)](sec:essentials.solvationmodels.smd.detailed)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:14
+msgid "Theory"
+msgstr "理论"
+
+#: ../../source/contents/modelchemistries/rpa.md:15
+#, python-brace-format
+msgid ""
+"The regular RI-RPA correlation energy $\\left(E_{RI-RPA}^{C}\\right)$ is "
+"calculated using a set of reference orbitals and orbitals energies. In "
+"practice, PBE orbitals and energies are recommended but not limited to this "
+"reference. The calculation proceeds by a numerical integration over "
+"frequencies:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:17
+msgid ""
+"E_{RI-RPA}^{C} \\approx "
+"\\frac{1}{2\\pi}\\sum_{g}^{}{w_{g}\\sum_{K}^{}h_{K}}\\left( \\omega_{g} "
+"\\right)"
+msgstr ""
+"E_{RI-RPA}^{C} \\approx "
+"\\frac{1}{2\\pi}\\sum_{g}^{}{w_{g}\\sum_{K}^{}h_{K}}\\left( \\omega_{g} "
+"\\right)"
+
+#: ../../source/contents/modelchemistries/rpa.md:21
+#, python-brace-format
+msgid "h_{K}(\\omega) = \\log\\left( 1 + \\sigma_{K}(\\omega) \\right) - \\sigma_{K}(\\omega)"
+msgstr ""
+"h_{K}(\\omega) = \\log\\left( 1 + \\sigma_{K}(\\omega) \\right) - "
+"\\sigma_{K}(\\omega)"
+
+#: ../../source/contents/modelchemistries/rpa.md:25
+#, python-brace-format
+msgid ""
+"where $\\sigma_{K}$ are the eigenvalues of the RPA response matrix "
+"$Q(\\omega)$ expressed in an auxiliary fitting basis (an auxiliary basis of "
+"the `/C` type)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:27
+msgid ""
+"Q_{KL}(\\omega) = 2\\sum_{\\eta}^{\\{\\alpha, "
+"\\beta\\}}\\sum_{i}^{}\\sum_{a}^{}X_{aK}^{i, \\eta}\\cdot\\lambda_{ia} "
+"(\\omega) \\cdot X_{aL}^{i, \\eta}"
+msgstr ""
+"Q_{KL}(\\omega) = 2\\sum_{\\eta}^{\\{\\alpha, "
+"\\beta\\}}\\sum_{i}^{}\\sum_{a}^{}X_{aK}^{i, \\eta}\\cdot\\lambda_{ia} "
+"(\\omega) \\cdot X_{aL}^{i, \\eta}"
+
+#: ../../source/contents/modelchemistries/rpa.md:31
+msgid "with"
+msgstr "其中"
+
+#: ../../source/contents/modelchemistries/rpa.md:33
+#, python-brace-format
+msgid "X_{aK}^{i, \\eta}\\mathbf{=}\\left( ia\\eta|K \\right)"
+msgstr "X_{aK}^{i, \\eta}\\mathbf{=}\\left( ia\\eta|K \\right)"
+
+#: ../../source/contents/modelchemistries/rpa.md:37
+msgid "and,"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:39
+msgid ""
+"\\lambda_{ia\\eta} = \\frac{\\left(\\epsilon_{a\\eta} - "
+"\\epsilon_{i\\eta}\\right)}{\\left( \\epsilon_{a\\eta} - \\epsilon_{i\\eta} "
+"\\right)^{2} + \\omega^{2}}"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:43
+#, python-brace-format
+msgid ""
+"Here $\\epsilon_{i},\\epsilon_{a}$ are occupied and virtual orbital energies"
+" from the SCF calculation, $(ia \\eta| K)$ is an orthonormalized three-index"
+" electron repulsion integral in the MO basis for $\\eta$ spin."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:45
+#, python-brace-format
+msgid ""
+"The $\\sigma$-functional corrections to energies are added using the "
+"reported {cite}`TrushinJCP2021sigma, fauser2021chemical, erhard2022scaled` "
+"optimized functional $H^{\\sigma_f}$:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:47
+msgid ""
+"E_{RI-RPA+\\sigma}^{C} \\approx "
+"\\frac{1}{2\\pi}\\sum_{g}^{}{w_{g}\\sum_{K}^{}h_{K}}\\left( \\omega_{g} "
+"\\right) -  H^{\\sigma_f}\\left[\\sigma_K\\left( \\omega_{g} "
+"\\right)\\right]"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:52
+msgid "The numerical integration is carried out using two schemes:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:54
+#, python-brace-format
+msgid ""
+"**A**. Gauss-Legendre quadrature using the weights and frequencies given by "
+"{cite}`TrushinJCP2021sigma`:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:56
+msgid "w_{g} = w_{g0}\\frac{5}{\\left( 1 - \\omega_{g0} \\right)^{2}}"
+msgstr "w_{g} = w_{g0}\\frac{5}{\\left( 1 - \\omega_{g0} \\right)^{2}}"
+
+#: ../../source/contents/modelchemistries/rpa.md:60
+msgid ""
+"\\omega_{g} = \\frac{5}{2}\\left( \\frac{1 + \\omega_{g0}}{1 - \\omega_{g0}}"
+" \\right)"
+msgstr ""
+"\\omega_{g} = \\frac{5}{2}\\left( \\frac{1 + \\omega_{g0}}{1 - \\omega_{g0}}"
+" \\right)"
+
+#: ../../source/contents/modelchemistries/rpa.md:64
+#, python-brace-format
+msgid ""
+"where $w_{g0}$ and $\\omega_{g0}$ are the Gauss-Legendre weights and roots "
+"mapped on the interval -1 to 1, and,"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:66
+#, python-brace-format
+msgid ""
+"**B**. Minimax grid {cite}`kaltak2014low,azizi2023minimax` which is a "
+"specialized grid optimized for the RI-RPA correlation energy type of "
+"integrand (Eq. {eq}`eqn:modelchemistries.rpa.lambda`) requiring only 10-20 "
+"grid points to get energy convergence."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:68
+msgid ""
+"The Gauss-Legendre grid needs a higher number of points to reach "
+"convergence. By default, the more efficient Minimax grid with 15 grid points"
+" is employed for regular RI-RPA calculation. For the RI-RPA+$\\sigma$ "
+"calculations, a default of 50 Gauss-Legendre grid points are set since "
+"Minimax grids are not optimized for it."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:71
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/contents/modelchemistries/rpa.md:73
+msgid "Regular RI-RPA"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:75
+msgid ""
+"The inclusion of RI-RPA correlation in ORCA calculation can be either "
+"invoked via the `!RPAC` simple input keyword (with a preceding reference DFT"
+" or HF calculation)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:87
+msgid "or, via the `%method` block"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:96
+#, python-brace-format
+msgid ""
+"Since, the $\\mathcal{O}(N^4)$ scaling RI-RPA is achieved by employing "
+"Resolution of the identity/density fitting approach, an auxillary basis `/C`"
+" is imperative in the ORCA input for an RI-RPA calculation."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:99
+msgid "RI-RPA with $\\sigma$-functional Correction"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:101
+msgid ""
+"To add $\\sigma$-functional correction, `RPA_Sigma` has to be invoked in the"
+" `%method` block:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:110
+#, python-brace-format
+msgid ""
+"The default optimized $\\sigma$-functional parameter datasets "
+"{cite}`fauser2021chemical, erhard2022scaled` for the choice of Kohn-Sham DFT"
+" reference are `\"PBE_S1\"`, `\"PBE0_S1\"`, `\"TPSS_W1\"`, `\"B3LYP_W1\"` "
+"for PBE, PBE0, TPSS and B3LYP respectively. Use of non-default datasets can "
+"be specified in the method section with `Sigma_DataSet` keyword:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:122
+msgid "Analytical Gradient and Solvent Models"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:124
+msgid ""
+"The analytical nuclear gradient can be calculated by the `!EnGrad` keyword "
+"as used in a typical ORCA calculation. Solvent effects through `CPCM` can be"
+" added using the keyword:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:134
+#, python-brace-format
+msgid ""
+"The method requires an integral transformation with scaling "
+"$\\mathcal{O}\\left(N^4\\right)$ and on the order of 50 diagonalizations "
+"(for `RPA_Sigma`) of the response matrix which is of the dimension of RI "
+"basis (`NAuxC`). This can become expensive for large molecules."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:135
+msgid ""
+"For regular RI-RPA, Minimax grid is employed with 15 (default) integration "
+"points upto a maximum `RPACNPoints` of 30, beyond that the Gauss-Legendre "
+"quadrature takes over."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:139
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/modelchemistries/rpa.md:144
+msgid "Simple input keywords for the RI-RPA method."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:148
+#: ../../source/contents/modelchemistries/rpa.md:162
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/modelchemistries/rpa.md:149
+#: ../../source/contents/modelchemistries/rpa.md:164
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/modelchemistries/rpa.md:151
+msgid "`RPAC`"
+msgstr "`RPAC`"
+
+#: ../../source/contents/modelchemistries/rpa.md:152
+msgid "Activate the random phase approximation correlation energy"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:158
+msgid "`%method` block input keywords for the RI-RPA method."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:163
+msgid "Option"
+msgstr "选项"
+
+#: ../../source/contents/modelchemistries/rpa.md:166
+msgid "`DFTRPAC`"
+msgstr "`DFTRPAC`"
+
+#: ../../source/contents/modelchemistries/rpa.md:167
+msgid "`true`/`RPA_Default`"
+msgstr "`true`/`RPA_Default`"
+
+#: ../../source/contents/modelchemistries/rpa.md:168
+msgid "Activate regular RI-RPA correlation"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:171
+msgid "`RPA_Sigma`"
+msgstr "`RPA_Sigma`"
+
+#: ../../source/contents/modelchemistries/rpa.md:172
+msgid "Activate RI-RPA correlation with $\\sigma$-functional correction"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:174
+msgid "`RPACNPoints`"
+msgstr "`RPACNPoints`"
+
+#: ../../source/contents/modelchemistries/rpa.md:175
+msgid "`15`"
+msgstr "`15`"
+
+#: ../../source/contents/modelchemistries/rpa.md:176
+msgid ""
+"Number of numerical integration points for the RI-RPA frequency quadrature "
+"(default = `15` (Minimax) for regular RI-RPA, `50` (Gauss-Legendre) for RI-"
+"RPA+$\\sigma$.)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:178
+msgid "`Density`"
+msgstr "`Density`"
+
+#: ../../source/contents/modelchemistries/rpa.md:179
+msgid "`0`/`1`/`2`"
+msgstr "`0`/`1`/`2`"
+
+#: ../../source/contents/modelchemistries/rpa.md:180
+msgid ""
+"Density to be produced (default = `0` for energy calculations (SCF density),"
+" `1` for SCF + Unrelaxed and `2` for total RI-RPA densities)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:182
+msgid "`Sigma_DataSet`"
+msgstr "`Sigma_DataSet`"
+
+#: ../../source/contents/modelchemistries/rpa.md:183
+msgid "`\"PBE_S1\"` `\"PBE_S2\"` `\"PBE_W1\"` `\"PBE_P1\"`"
+msgstr "`\"PBE_S1\"` `\"PBE_S2\"` `\"PBE_W1\"` `\"PBE_P1\"`"
+
+#: ../../source/contents/modelchemistries/rpa.md:187
+msgid ""
+"Choice of $\\sigma$-functional parameter datasets (S1, S2, W1 and P1) for "
+"PBE (default = `\"PBE_S1\"`)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:190
+msgid "`\"PBE0_S1\"` `\"PBE0_S2\"` `\"PBE0_W1\"` `\"PBE0_W2\"` `\"PBE0_W3\"`"
+msgstr "`\"PBE0_S1\"` `\"PBE0_S2\"` `\"PBE0_W1\"` `\"PBE0_W2\"` `\"PBE0_W3\"`"
+
+#: ../../source/contents/modelchemistries/rpa.md:195
+msgid "(S1, S2, W1, W2 and W3) for PBE0 (default = `\"PBE0_S1\"`)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:198
+msgid "`\"TPSS_W1\"`"
+msgstr "`\"TPSS_W1\"`"
+
+#: ../../source/contents/modelchemistries/rpa.md:199
+msgid "(W1) for TPSS."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/rpa.md:202
+msgid "`\"B3LYP_W1\"`"
+msgstr "`\"B3LYP_W1\"`"
+
+#: ../../source/contents/modelchemistries/rpa.md:203
+msgid "(W1) for B3LYP."
+msgstr ""

@@ -1,0 +1,953 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:5
+msgid "N-Electron Valence State Perturbation Theory (NEVPT2)"
+msgstr "N 电子价态微扰理论（NEVPT2）"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:6
+#, python-brace-format
+msgid ""
+"The N-electron valence state perturbation theory (NEVPT) belongs to the "
+"family of internally contracted methods and applies to a CASSCF/CAS-CI type "
+"reference wave functions. The NEVPT2 methodology developed  by Angeli et al "
+"exists in two formulations namely the strongly-contracted NEVPT2 (SC-NEVPT2)"
+" and the partially contracted NEVPT2 (PC-NEVPT2). "
+"{cite}`angeli2001journal,angeli2001chemical,angeli2002journal` Irrespective "
+"of the name \\\"partially contracted\\\" coined by Angeli et al, the latter "
+"approach employs a fully internally contracted wave function (FIC). Hence, "
+"we use the term \"FIC-NEVPT2\" in place of PC-NEVPT2. NEVPT2 has many "
+"desirable properties - among them:"
+msgstr ""
+"N 电子价态微扰理论（NEVPT）属于内收缩（internally contracted）方法家族，适用于 CASSCF/CAS-CI "
+"型参考波函数。Angeli 等人发展的 NEVPT2 方法有两种形式，即强收缩（strongly contracted）NEVPT2（SC-"
+"NEVPT2）和部分收缩 NEVPT2（PC-"
+"NEVPT2）。{cite}`angeli2001journal,angeli2001chemical,angeli2002journal` 尽管 "
+"Angeli 等人将其命名为“部分收缩”，但后一种方法实际采用的是完全内收缩（fully internally "
+"contracted，FIC）波函数。因此，我们使用“FIC-NEVPT2”一词代替 PC-NEVPT2。NEVPT2 具有许多优良性质，其中包括："
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:15
+#, python-brace-format
+msgid ""
+"It is **intruder state free** due to the choice of the Dyall Hamiltonian "
+"{cite}`dyall1995journal` as the 0th order Hamiltonian."
+msgstr "得益于选用 Dyall 哈密顿量 {cite}`dyall1995journal` 作为零阶哈密顿量，它**不受侵入态困扰**。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:18
+msgid ""
+"The **0th order Hamiltonian is diagonal** in the perturber space. Therefore "
+"no linear equation system needs to be solved."
+msgstr "在微扰空间中，**零阶哈密顿量是对角的**。因此无需求解线性方程组。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:21
+msgid ""
+"It is **strictly size consistent**. The total energy of two non-interacting "
+"systems is equal to the sum of two isolated systems."
+msgstr "它**严格满足尺寸一致性**。两个无相互作用体系的总能量等于两个孤立体系能量之和。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:24
+msgid ""
+"It is **invariant under unitary transformations** within the active "
+"subspaces."
+msgstr "对于活性子空间内的酉变换，它**保持不变**。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:27
+msgid ""
+"\"**strongly contracted**\": Perturber functions only interact via their "
+"active part. Different subspaces are orthogonal and hence no time is wasted "
+"on orthogonalization issues."
+msgstr "“**强收缩**”：微扰函数仅通过其活性部分相互作用。不同子空间相互正交，因此不会在正交化问题上浪费时间。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:31
+msgid ""
+"\"**fully internally contracted**\": Invariant to rotations of the inactive "
+"and virtual subspaces."
+msgstr "“**完全内收缩**”：对非活性子空间和虚子空间的旋转保持不变。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:34
+#, python-brace-format
+msgid ""
+"Both methods produces energies of similar quality as the CASPT2 "
+"approach.{cite}`havenith_calibration_2004,schapiro_assessment_2013`  The "
+"strongly and fully internally contracted NEVPT2 methods are implemented in "
+"ORCA,  along with a range of approximations that significantly enhance the "
+"methodology's scalability  and make it highly attractive for large-scale "
+"applications. This includes the ability to handle  [large basis "
+"sets](sec:modelchemistries.nevpt2.f12), [big "
+"molecules](sec:modelchemistries.nevpt2.dlpno), and [extended active "
+"spaces](sec:modelchemistries.nevpt2.ice)."
+msgstr ""
+"这两种方法给出的能量与 CASPT2 "
+"方法质量相当。{cite}`havenith_calibration_2004,schapiro_assessment_2013` 强收缩与完全内收缩 "
+"NEVPT2 方法均已在 ORCA "
+"中实现，同时还配备了一系列能显著提升方法可扩展性的近似，使其对大规模应用极具吸引力。这包括处理[大基组](sec:modelchemistries.nevpt2.f12)、[大分子](sec:modelchemistries.nevpt2.dlpno)和[扩展活性空间](sec:modelchemistries.nevpt2.ice)的能力。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:41
+#, python-brace-format
+msgid ""
+"In addition to corrections to the correlation energy, ORCA features a range "
+"of spectroscopic properties  for NEVPT2, including UV, IR, CD, and MCD "
+"spectra, as well as EPR parameters. These properties are computed using the "
+"\"quasi-degenerate perturbation theory\" that is described in section "
+"{ref}`sec:modelchemistries.casscf.properties`. The NEVPT2 corrections enter "
+"as \"improved diagonal energies\" in this formalism. ORCA also offers the "
+"multi-state extension ([QD-NEVPT2](sec:modelchemistries.nevpt2.qdnev) for "
+"the strongly contracted NEVPT2 variant.{cite}`angeli_qdnevpt2,vanvleck` "
+"Here, the reference wave function is revised in the presence of dynamical "
+"correlation. For systems, where such reference relaxation is important, the "
+"computed spectroscopic properties will improve."
+msgstr ""
+"除相关能校正外，ORCA 还为 NEVPT2 提供一系列光谱性质，包括 UV、IR、CD 和 MCD 光谱，以及 EPR "
+"参数。这些性质采用“准简并微扰理论”计算，该理论在 {ref}`sec:modelchemistries.casscf.properties` "
+"一节中描述。NEVPT2 校正以“改进的对角能量”的形式进入该框架。ORCA 还为强收缩 NEVPT2 变体提供了多态扩展（[QD-"
+"NEVPT2](sec:modelchemistries.nevpt2.qdnev)。{cite}`angeli_qdnevpt2,vanvleck` "
+"此处，参考波函数会在存在动态相关的情况下得到修正。对于参考弛豫较为重要的体系，计算所得的光谱性质将得到改善。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:53
+msgid "**NEVPT2 requires a single keyword on top of a working CASSCF input**."
+msgstr "**在可正常运行的 CASSCF 输入基础上，NEVPT2 只需再加一个关键字**。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:61
+msgid ""
+"Alternatively, the methods are called within the CASSCF block and detailed "
+"settings can be adjusted in the `PTSettings` subblock."
+msgstr "另一种做法是在 CASSCF 块中调用这些方法，详细设置可在 `PTSettings` 子块中调整。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:64
+#, python-brace-format
+msgid ""
+"We will go through some of the [detailed "
+"setting](sec:modelchemistries.nevpt2.keywords) in the next few subsections. "
+"For historical reasons, a few features, such as the quasi-degenerate NEVPT2,"
+" are only available for the strongly contracted NEVPT2. As shown elsewhere, "
+"the strong contraction is not a good starting point for linear scaling "
+"approaches.{cite}`sivalingam_comparison_2016` Thus newer additions such as "
+"the DLPNO and the F12 correction rely on the FIC variant. "
+"{cite}`guo_sparsemapssystematic_2016,guo_nevpt2_f12_2017,guo_dlpnof12_2021` "
+"[]{#nevpt2frozen label=\"nevpt2frozen\"} Note that ORCA by default employs "
+"the frozen core approximation, which can be disabled with the simple keyword"
+" `!NoFrozenCore`. A complete description of the frozecore settings can be "
+"found in section {ref}`sec:essentials.frozencore`."
+msgstr ""
+"我们将在接下来几小节中介绍部分[详细设置](sec:modelchemistries.nevpt2.keywords)。出于历史原因，一些特性（如准简并"
+" NEVPT2）仅适用于强收缩 "
+"NEVPT2。如其他地方所示，强收缩并不是线性标度方法的良好起点。{cite}`sivalingam_comparison_2016` 因此，DLPNO"
+" 和 F12 校正等较新的功能都依赖于 FIC "
+"变体。{cite}`guo_sparsemapssystematic_2016,guo_nevpt2_f12_2017,guo_dlpnof12_2021`"
+" []{#nevpt2frozen label=\\\"nevpt2frozen\\\"} 请注意，ORCA "
+"默认采用冻结芯（FC）近似，可通过简单关键字 `!NoFrozenCore` 关闭。冻结芯设置的完整说明见 "
+"{ref}`sec:essentials.frozencore` 一节。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:79
+msgid "A simple Example: $N_2$ Ground State"
+msgstr "简单示例：$N_2$ 基态"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:80
+#, python-format
+msgid ""
+"Let us consider the ground state of the nitrogen molecule as a simple "
+"example.  After defining the computational details of our CASSCF "
+"calculation, we insert \"`!SC-NEVPT2`\" as simple input or specify "
+"\"`PTMethod SC_NEVPT2`\" in the `%casscf` block. Please note the difference "
+"in the two keywords' spelling: Simple input uses hyphen, block input uses "
+"underscore for technical reasons."
+msgstr ""
+"让我们以氮分子的基态作为一个简单示例。在确定 CASSCF 计算的计算细节后，在简单输入中插入“`!SC-NEVPT2`”，或在 `%casscf` "
+"块中指定“`PTMethod SC_NEVPT2`”。请注意这两个关键字拼写上的差异：出于技术原因，简单输入使用连字符，块输入使用下划线。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:104
+msgid ""
+"For better control over the program flow, it is recommended to split  the "
+"calculation into two distinct parts. First, converge the CASSCF wave  "
+"function and inspect the resulting orbitals. Then, in a second step, read  "
+"the converged orbitals and run the actual NEVPT2 calculation."
+msgstr ""
+"为了更好地控制程序流程，建议将计算分为两个独立的步骤：先收敛 CASSCF 波函数并检查所得轨道；然后在第二步中读取收敛的轨道并运行实际的 NEVPT2"
+" 计算。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:147
+msgid ""
+"Introducing dynamic correlation with the SC-NEVPT2 approach lowers the "
+"energy by 150 mEh. ORCA also prints the contribution of each \"excitation "
+"class V\" to the first order wave function. We note that in the case of a "
+"single reference wave function corresponding to a CAS(0,0), the `V0_ijab` "
+"excitation class produces the exact MP2 correlation energy."
+msgstr ""
+"用 SC-NEVPT2 方法引入动态相关后，能量降低了 150 mEh。ORCA 还会打印每个“激发类 "
+"V”对一阶波函数的贡献。需要指出，当参考波函数为对应 CAS(0,0) 的单参考波函数时，`V0_ijab` 激发类给出的正是精确的 MP2 相关能。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:153
+#, python-brace-format, python-format
+msgid ""
+"In section {ref}`sec:modelchemistries.casscf.breakingbonds` the dissociation"
+" of the N$_{2}$ molecule has been investigated with the CASSCF method. "
+"Inserting `PTMethod SC_NEVPT2` into the `%casscf` block we obtain the NEVPT2"
+" correction as additional information."
+msgstr ""
+"在 {ref}`sec:modelchemistries.casscf.breakingbonds` 一节中，我们已用 CASSCF 方法研究了 "
+"N$_{2}$ 分子的解离。在 `%casscf` 块中插入 `PTMethod SC_NEVPT2`，即可将 NEVPT2 校正作为附加信息获得。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:180
+msgid ""
+"Potential Energy Surface of the N$_2$ molecule from CASSCF(6,6) and NEVPT2 "
+"calculations (def2-SVP)."
+msgstr "CASSCF(6,6) 和 NEVPT2 计算（def2-SVP）得到的 N$_2$ 分子势能面。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:184
+msgid ""
+"All of the options available in CASSCF can in principle be applied to "
+"NEVPT2. Since NEVPT2 is implemented as a submodule of CASSCF, it will "
+"inherit all settings from CASSCF (`!tightscf`, `!UseSym`, `!RIJCOSX`,...)."
+msgstr ""
+"原则上，CASSCF 中可用的所有选项都可应用于 NEVPT2。由于 NEVPT2 是作为 CASSCF 的子模块实现的，它将继承 CASSCF "
+"的所有设置（`!tightscf`、`!UseSym`、`!RIJCOSX` 等）。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:189
+msgid "RI, RIJK and RIJCOSX Approximation"
+msgstr "RI、RIJK 与 RIJCOSX 近似"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:191
+msgid ""
+"Setting the RI approximation on the "
+"[CASSCF](sec:modelchemistries.casscf.basic.ri) level, will set the RI "
+"options for NEVPT2 respectively. The three index integrals are computed and "
+"partially stored on disk. Three index integral with two internal labels are "
+"kept in main memory. The two-electron integrals are assembled on the fly. "
+"The auxiliary basis must be large enough to fit the integrals appearing in "
+"the CASSCF orbital gradient/Hessian and the NEVPT2 part. The auxiliary basis"
+" set of the type /J does not suffice here."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:207
+#, python-brace-format
+msgid ""
+"Additional speedups can be achieved by approximating the Fock operator using"
+"  the `!RIJCOSX` or `!RIJK` techniques. When using `RIJCOSX`, an additional "
+"auxiliary  basis must be specified for the `AuxJ` auxiliary basis slot.  For"
+" more information on basis set slots, see section "
+"{ref}`sec:essentials.basisset.builtin`."
+msgstr ""
+"使用 `!RIJCOSX` 或 `!RIJK` 技术近似 Fock 算符可获得额外的加速。使用 `RIJCOSX` 时，必须为 `AuxJ` "
+"辅助基组槽位指定额外的辅助基组。有关基组槽位的更多信息，参见 {ref}`sec:essentials.basisset.builtin` 一节。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:223
+msgid ""
+"Whereas the `RIJK` requires a single auxiliary basis set (`AuxJK` slot), "
+"that is large enough to fit integrals in the Fock-matrix construction, "
+"orbital gradient/Hessian and the correlation part. In contrast to COSX, the "
+"calculation can also be carried out in `conv` mode (storing the AO integrals"
+" on disk)."
+msgstr ""
+"而 `RIJK` 则只需要一个辅助基组（`AuxJK` 槽位），但该基组必须足够大，以容纳 Fock 矩阵构建、轨道梯度/Hessian "
+"以及相关部分中的积分。与 COSX 不同，该计算也可以在 `conv` 模式下进行（将 AO 积分存储在磁盘上）。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:239
+msgid ""
+"The described methodology allows the computation of systems with up to 2000 "
+"basis functions. Even larger molecules are accessible in the framework of "
+"DLPNO-NEVPT2 described in the next subsection. Several examples can be found"
+" in the [CASSCF "
+"tutorial](https://orcaforum.kofo.mpg.de/filebase/index.php?file/55-casscf-"
+"tutorial/)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:245
+msgid "Beyond the RI approximation: DLPNO-NEVPT2"
+msgstr "超越 RI 近似：DLPNO-NEVPT2"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:247
+#, python-brace-format, python-format
+msgid ""
+"For systems with more than 80 atoms, we recommend the DLPNO-NEVPT2 method,  "
+"which combines the DLPNO ansatz with the FIC-NEVPT2 "
+"approach.{cite}`guo_sparsemapssystematic_2016` This method is particularly  "
+"effective, as it recovers 99.9% of the FIC-NEVPT2 correlation energies, even"
+" for large systems.  The input structure for DLPNO-NEVPT2 is similar to that"
+" of its parent FIC-NEVPT2 method.  Below, we provide an example input for "
+"the Fe(II)-complex depicted in {numref}`fig:DLPNONEVFe`, where the active "
+"space consists of the metal-3d orbitals. The example takes about 9 hour "
+"(including 3 hour for one CASSCF iteration) using 8 cores (2.60GHz Intel "
+"E5-2670 CPU) for the calculation to finish. A detailed description of the "
+"DLPNO-NEVPT2 methodology can be found in our "
+"article.{cite}`guo_sparsemapssystematic_2016`. A number of DLPNO specific "
+"parameters can  be set in the `PTSettings` sub-block. The respective "
+"keywords are otherwise identical with the  [DLPNO Coupled Cluster ansatz "
+"described elsewhere in the "
+"manual](sec:modelchemistries.mdci.localcorrelation). The most important "
+"parameters are `TCutPNO`, `TCutMKN`and `TCutDO`. However, it is recommended"
+"  to use the simple keywords `!TightPNO`, `!NormalPNO` or `!LoosePNO` to "
+"adjust the accuracy. In contrast to the canonical FIC-NEVPT2 method, the "
+"DLPNO amplitude equations require the solution of a set of linear equations."
+"  The latter are solved iteratively via a DIIS solver, which comes with its "
+"own set of control parameters."
+msgstr ""
+"对于原子数超过 80 的体系，我们推荐使用 DLPNO-NEVPT2 方法，它将 DLPNO 拟设（ansatz）与 FIC-NEVPT2 "
+"方法相结合。{cite}`guo_sparsemapssystematic_2016` 该方法特别有效，即使对于大体系也能回收 99.9% 的 FIC-"
+"NEVPT2 相关能。DLPNO-NEVPT2 的输入结构与其母方法 FIC-NEVPT2 类似。下面，我们为 "
+"{numref}`fig:DLPNONEVFe` 所示的 Fe(II) 配合物提供一个示例输入，其活性空间由金属 3d 轨道组成。该示例使用 8 "
+"核（2.60GHz Intel E5-2670 CPU）进行计算，约需 9 小时（其中包括一次 CASSCF 迭代的 3 小时）才能完成。DLPNO-"
+"NEVPT2 方法学的详细描述见我们的文章。{cite}`guo_sparsemapssystematic_2016` 许多 DLPNO 专用参数可在 "
+"`PTSettings` 子块中设置；这些关键字与[手册其他部分所述的 DLPNO "
+"耦合簇拟设](sec:modelchemistries.mdci.localcorrelation)中的相同。最重要的参数是 "
+"`TCutPNO`、`TCutMKN` 和 `TCutDO`。不过，建议使用简单关键字 `!TightPNO`、`!NormalPNO` 或 "
+"`!LoosePNO` 来调整精度。与正则 FIC-NEVPT2 方法不同，DLPNO 振幅方程需要求解一组线性方程；后者通过 DIIS "
+"求解器迭代求解，该求解器自带一组控制参数。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:306
+#, python-brace-format
+msgid ""
+"Just like RI-NEVPT2, the calculations requires an auxiliary basis. The aux-"
+"basis should be of /C or /JK type (more accurate). Aside from the paper of "
+"Guo et al,{cite}`guo_sparsemapssystematic_2016` a concise report of the "
+"accuracy can be found in the [CASSCF "
+"tutorial](https://orcaforum.kofo.mpg.de/filebase/index.php?file/55-casscf-"
+"tutorial/), where we compute exchange coupling parameters. Note that in the "
+"snippet above, we have commented out the default setting in the `PTSettings`"
+" sub-block."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:313
+msgid ""
+"As mentioned earlier, the CASSCF step can be accelerated with the RIJK or "
+"RIJCOSX approximation. Both options are equally valid for the DLPNO-NEVPT2. "
+"The RIJK variant typically produces more accurate results than RIJCOSX. The "
+"input file is almost the same as before, except for the keyword line:"
+msgstr ""
+"如前所述，CASSCF 步骤可以用 RIJK 或 RIJCOSX 近似加速。这两个选项对 DLPNO-NEVPT2 同样有效。RIJK 变体通常比 "
+"RIJCOSX 给出更精确的结果。除关键字行外，输入文件与之前几乎相同："
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:327
+#, python-brace-format
+msgid "Structure of the FeC$_{72}$N$_{2}$H$_{100}$"
+msgstr "FeC$_{72}$N$_{2}$H$_{100}$ 的结构"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:332
+msgid "Explicit Correlation: NEVPT2-F12 and DLPNO-NEVPT2-F12"
+msgstr "显式相关：NEVPT2-F12 与 DLPNO-NEVPT2-F12"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:336
+#, python-brace-format
+msgid ""
+"Like in the single-reference MP2 theory, the NEVPT2 correlation energy "
+"converges slowly with the basis set. Aside from basis set extrapolation, the"
+" R12/F12 method are popular methods to reach the basis set limit. For "
+"comparison of F12 and extrapolation techniques, we refer to the study of "
+"Liakos et al.{cite}`liakos2013basissetMP2` ORCA features an F12 correction "
+"for the FIC-NEVPT2 wave function using the RI "
+"approximation.{cite}`guo_nevpt2_f12_2017` The RI approximation is mandatory "
+"as the involved integrals are expensive. In complete analogy to the single "
+"reference MP2-F12, the input requires an [F12 "
+"basis](sec:essentials.basisset.builtin.f12), an [F12-cabs "
+"basis](sec:essentials.basisset.aux.cabs) and a sufficiently large RI basis "
+"(/JK or /C). It should be noted, that  the CASSCF wave function itself is "
+"also affected by basis set incompleteness. When `F12` is invoked, a "
+"perturbative correction for  CASSCF reference, denoted as CABS singles "
+"correction, is added.{cite}`kong_perturbative_2010`"
+msgstr ""
+"与单参考 MP2 理论一样，NEVPT2 相关能随基组的收敛较慢。除基组外推外，R12/F12 方法也是达到基组极限的常用方法。关于 F12 "
+"与外推技术的比较，可参见 Liakos 等人的研究。{cite}`liakos2013basissetMP2` ORCA 为使用 RI 近似的 FIC-"
+"NEVPT2 波函数提供了 F12 校正。{cite}`guo_nevpt2_f12_2017` 由于所涉积分计算代价高昂，RI 近似是必需的。与单参考"
+" MP2-F12 完全类似，输入需要 [F12 基组](sec:essentials.basisset.builtin.f12)、[F12-cabs "
+"基组](sec:essentials.basisset.aux.cabs)和足够大的 RI 基组（/JK 或 /C）。应当注意，CASSCF "
+"波函数本身也受基组不完备性的影响。调用 `F12` 时，会加入针对 CASSCF 参考的微扰校正，称为 CABS 单激发校正（CABS singles "
+"correction）。{cite}`kong_perturbative_2010`"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:369
+#, python-brace-format
+msgid ""
+"A linear scaling version of NEVPT2-F12, the DLPNO-NEVPT2-F12, allows to "
+"tackle systems with several thousand of basis "
+"functions.{cite}`guo_dlpnof12_2021,guo_nevpt2_f12_2017`  With the exception "
+"of the `DLPNO_NEVPT2` keyword, the input structure is otherwise identical to"
+" NEVPT2-F12 method."
+msgstr ""
+"NEVPT2-F12 的线性标度版本 DLPNO-NEVPT2-F12 "
+"可用于处理含数千个基函数的体系。{cite}`guo_dlpnof12_2021,guo_nevpt2_f12_2017` 除 "
+"`DLPNO_NEVPT2` 关键字外，输入结构与 NEVPT2-F12 方法完全相同。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:394
+msgid ""
+"Note that the DLPNO-NEVPT2-F12 algorithm is unitary invariant with respect "
+"to subspace rotation of inactive and active orbitals. By tightening the "
+"DLPNO truncation thresholds (`TCutPNO`,`TCutDO`, `TCutCMO` and `TCutDOij`),"
+"  the canonical NEVPT2-F12 can be reproduced, even with localized internal "
+"and active molecular orbitals."
+msgstr ""
+"请注意，DLPNO-NEVPT2-F12 算法对非活性轨道和活性轨道的子空间旋转是酉不变的。通过收紧 DLPNO "
+"截断阈值（`TCutPNO`、`TCutDO`、`TCutCMO` 和 `TCutDOij`），即使内部分子轨道和活性分子轨道采用定域形式，也能复现正则"
+" NEVPT2-F12 的结果。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:400
+msgid "Handling of Reduced Density Matrices"
+msgstr "约化密度矩阵的处理"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:401
+#, python-brace-format
+msgid ""
+"NEVPT2 calculations involve the computation of higher order reduced density "
+"matrices (RDMs), which can quickly become a major bottleneck for active "
+"spaces of CAS(10,10) and larger. Using Dyall's rank-reduction "
+"scheme,{cite}`dyall_choice_1995` the standard implementation involves at "
+"most the fourth order reduced density matrix "
+"(4-RDM).{cite}`angeli2002journal`  In contrast, omitting the rank-reduction "
+"scheme, the full rank NEVPT2 (FR-NEVPT2) requires the 5-RDM and its "
+"contractions.{cite}`guo_nevpt2_approx2_2021`  The latter should be used in "
+"the context of [approximate CAS-CI reference wave functions such as the "
+"ICE](sec:modelchemistries.nevpt2.ice)."
+msgstr ""
+"NEVPT2 计算涉及高阶约化密度矩阵（RDM）的计算，对于 CAS(10,10) 及更大的活性空间，这很快会成为主要瓶颈。采用 Dyall "
+"的降秩方案，{cite}`dyall_choice_1995` "
+"标准实现最多涉及四阶约化密度矩阵（4-RDM）。{cite}`angeli2002journal` 相比之下，若不采用降秩方案，满秩 "
+"NEVPT2（FR-NEVPT2）则需要 5-RDM 及其收缩。{cite}`guo_nevpt2_approx2_2021` 后者应在[诸如 "
+"ICE（迭代组态展开）这样的近似 CAS-CI 参考波函数](sec:modelchemistries.nevpt2.ice)的情形下使用。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:407
+#, python-brace-format
+msgid ""
+"ORCA uses an efficient reformulation of the NEVPT2 method, that avoids the "
+"explicit 4-RDM and 5-RDM construction.{cite}`kollmar_d4efficient_2021` The "
+"basic idea is similar to a recent development reported by Sokolov and "
+"coworkers.{cite}`sokolov_mradc_2020` The algorithm requires a memory-intense"
+" intermediates, that scales with the number of configuration state functions"
+" (CSFs) in the CAS-CI. With the option `D4Step fly`, the memory demands are "
+"reduced at the expense of computation time omitting the aforementioned "
+"intermediate."
+msgstr ""
+"ORCA 采用 NEVPT2 方法的一种高效重构形式，避免了显式构建 4-RDM 和 "
+"5-RDM。{cite}`kollmar_d4efficient_2021` 其基本思想与 Sokolov "
+"等人近期报道的一项进展类似。{cite}`sokolov_mradc_2020` 该算法需要一个内存占用极大的中间量，其规模随 CAS-CI "
+"中组态态函数（CSF）数目的增加而增长。使用 `D4Step fly` 选项可省略上述中间量，从而以计算时间为代价降低内存需求。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:430
+msgid "PS Approximation (default)"
+msgstr "PS 近似（默认）"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:431
+#, python-brace-format
+msgid ""
+"To accelerate the evaluation of the higher-order RDMs, ORCA uses a "
+"prescreening approximation (PS) for the reference wave "
+"function.{cite}`guo_nevpt2_approx1_2021`  Only configurations with a weight "
+"larger than a specified parameter `D4TPre` are taken into account. The same "
+"reduction is available for the third  order density matrix using the keyword"
+" `D3TPre`. Both parameters can be adjusted within the `PTSettings` sub-block"
+" of the CASSCF module.  The exact NEVPT2 energy is recovered with the "
+"parameters set to zero. The approximation is available for all variants of "
+"NEVPT2 (SC, FIC and DPLNO-FIC). The default thresholds, `D4TPre 1e-12` and "
+"`D3TPre=1e-14`, are chosen very conservative as lowering might lead to false"
+" intruder states.{cite}`guo_nevpt2_approx1_2021,guo_nevpt2_approx2_2021`"
+msgstr ""
+"为加速高阶 RDM 的求值，ORCA 对参考波函数采用预筛选近似（PS）。{cite}`guo_nevpt2_approx1_2021` "
+"只有权重大于指定参数 `D4TPre` 的组态才会被纳入。使用关键字 `D3TPre` 可对三阶密度矩阵作同样的约化。这两个参数均可在 CASSCF "
+"模块的 `PTSettings` 子块中调整。将参数设为零即可恢复精确的 NEVPT2 能量。该近似适用于 NEVPT2 的所有变体（SC、FIC 和 "
+"DPLNO-FIC）。默认阈值 `D4TPre 1e-12` 和 `D3TPre=1e-14` "
+"的选取非常保守，因为降低阈值可能导致虚假侵入态。{cite}`guo_nevpt2_approx1_2021,guo_nevpt2_approx2_2021`"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:437
+msgid ""
+"These approximations naturally affect the \"configuration RI\" as well. In "
+"this context, it should be noted that a configuration corresponds to a set "
+"of CSFs with identical orbital occupation. For each state the dimension of "
+"the CI and and RI space is printed."
+msgstr ""
+"这些近似自然也会影响“组态 RI”。在此应当指出，一个组态对应于一组具有相同轨道占据的 CSF。程序会为每个态打印 CI 与 RI 空间的维数。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:449
+msgid "Cumulant Approximation (optional)"
+msgstr "累积量近似（可选）"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:450
+#, python-brace-format
+msgid ""
+"Large computational savings can be achieved with the cumulant expansion, "
+"which have been recently re-evaluated.{cite}`guo_nevpt2_approx1_2021` The "
+"results should be treated with care as false intruder states can "
+"emerge.{cite}`falseintruder` In these cases, the imaginary level shift is "
+"the only mitigation tool.{cite}`forsberg_ishift_1997` Note that the "
+"imaginary shift is only implemented for FIC-NEVPT2."
+msgstr ""
+"累积量展开可大幅节省计算量，该方法最近已被重新评估。{cite}`guo_nevpt2_approx1_2021` "
+"由于可能出现虚假侵入态，对结果应谨慎对待。{cite}`falseintruder` "
+"在这些情况下，虚数能级移动是唯一的缓解手段。{cite}`forsberg_ishift_1997` 请注意，虚数能级移动仅针对 FIC-NEVPT2 "
+"实现。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:464
+msgid "False Intruder States and Imaginary Shift"
+msgstr "虚假侵入态与虚数能级移动"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:465
+#, python-brace-format
+msgid ""
+"False intruder states are introduced by crude approximations of the reduced "
+"density matrices or the reference wave "
+"function.{cite}`guo_nevpt2_approx1_2021,guo_nevpt2_approx2_2021` The "
+"occurance is highly system-specific. Indications are unreasonable "
+"correlation energy contributions from the 1-hole excitation class (denoted "
+"as \"V_i\" or \"ITUV\") or the 1-particle excitation class (denoted as "
+"\"V_a\" or \"TUVA\"), e.g., positive or large correlation energies compared "
+"to the 2-hole-2-particle excitation class (denoted as \"V_ijab\" or "
+"\"IJAB\").  For transparency, ORCA prints warnings when the Koopmans "
+"energies or the energy denominators are negative."
+msgstr ""
+"虚假侵入态源于对约化密度矩阵或参考波函数的粗糙近似。{cite}`guo_nevpt2_approx1_2021,guo_nevpt2_approx2_2021`"
+" "
+"其出现高度依赖具体体系。迹象包括来自单空穴激发类（记为“V_i”或“ITUV”）或单粒子激发类（记为“V_a”或“TUVA”）的异常相关能贡献，例如与双空穴-"
+"双粒子激发类（记为“V_ijab”或“IJAB”）相比为正或过大的相关能。为保持透明，当 Koopmans 能量或能量分母为负时，ORCA 会打印警告。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:485
+msgid ""
+"To avoid flooding the output, the number of warnings are limited by "
+"`MaxWarnings` (default=5). When faced with these warnings, it is advised  to"
+" inspect the approximations of the reduced density matrices. For example, in"
+" the case of the PS approximation, tightening the thresholds "
+"(`D4TPre=1e-14`) should  immediately alleviate the issue. The cumulant "
+"approximation in particular is prone to false intruder states and should "
+"thus be avoided."
+msgstr ""
+"为避免输出被刷屏，警告数量由 `MaxWarnings`（默认=5）限制。遇到这些警告时，建议检查约化密度矩阵的近似情况。例如，对于 PS "
+"近似，收紧阈值（`D4TPre=1e-14`）应能立即缓解该问题。尤其是累积量近似容易出现虚假侵入态，因此应避免使用。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:489
+#, python-brace-format
+msgid ""
+"As a last resort, an imaginary shift can be added to mitigate intruder "
+"states.{cite}`forsberg_ishift_1997` Note that imaginary shifts (default=0.0 "
+") are restricted to the canonical FIC-NEVPT2 implementation."
+msgstr ""
+"作为最后手段，可以加入虚数能级移动来缓解侵入态。{cite}`forsberg_ishift_1997` 请注意，虚数能级移动（默认=0.0）仅限于正则"
+" FIC-NEVPT2 实现。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:499
+msgid "Large Active Spaces: ICE-NEVPT2"
+msgstr "大活性空间：ICE-NEVPT2"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:504
+#, python-brace-format
+msgid ""
+"Standard CAS-CI solver can perform routine calculation up to a CAS(14,14) "
+"active space. Larger active spaces are accessible with the [ICE "
+"ansatz](sec:modelchemistries.iceci.cistep).{cite}`chilkuri_ice1,chilkuri_ice1`"
+" With a recent extension of the FIC-NEVPT2 methodology, which also allows an"
+" ICE reference wave functions, calculation with active spaces up to "
+"CAS(34,34) are possible.{cite}`guo_icenevpt2_2025`  As shown in the paper by"
+" Guo et al, for an approximate CAS-CI solution, the canonical "
+"implementation, that uses Dyall's rank reduction scheme,  cannot be applied "
+"without introducing false intruder states. Hence, for an ICE reference wave "
+"function, ORCA defaults to the full-rank  NEVPT2 formulation (FR-NEVPT2), "
+"where additional 5-RDM contributions are accounted for. The latter are "
+"enabled with `CASCI_Approx true`. While the default ICE parameter `TVar` is "
+"designed for the ICE-CASSCF-Iterations, it is less ideal for the NEVPT2 "
+"approach. Here, the computation of the higher-order RMDs is a major "
+"bottleneck  and not feasible with the same threshold. As demonstrated by Guo"
+" et al, a parameter of `TVar 1e-7` (=TGen x $10^{-3}$) already leads to "
+"reasonable results that balance accuracy and efficiency.  Following the "
+"reciple from the paper, it is recommended to split the calculation into two "
+"parts. First converge the ICE-CASSCF solution with the default parameters "
+"and inspect the resulting orbitals.  Then, in a second step, run the FIC-"
+"NEVPT2 with a larger `TVar` reading the converged orbitals from the first "
+"step. For these type of calculation, we recommend to use the `D4Step fly` "
+"algorithm as it avoids memory-intense intermedidates processing the RDMs."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:540
+msgid "Large Active Spaces: DMRG-NEVPT2"
+msgstr "大活性空间：DMRG-NEVPT2"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:541
+#, python-brace-format
+msgid ""
+"An alternative for larger active spaces is offered by the DMRG ansatz. It is"
+" possible to run DMRG-NEVPT2 calculations for the FIC-NEVPT2 and SC-NEVPT2 "
+"ansatz using the methodology developed by the Chan "
+"group.{cite}`guo_dmrg_nevpt2_2016` Here, the reduced density matrices are "
+"provided by the [BLOCK program](https://github.com/sanshar/Block).  It "
+"should be noted that the latter is platform dependent and several crashes "
+"have been reported in the past. For troubleshooting, please contact the "
+"BLOCK developers directly. Aside from the usual [DMRG "
+"input](sec:modelchemistries.dmrg), the program requires an additional "
+"parameter (`nevpt2_MaxM`) in the DMRG block."
+msgstr ""
+"DMRG 拟设为更大的活性空间提供了另一种选择。利用 Chan 课题组发展的方法学，可以对 FIC-NEVPT2 和 SC-NEVPT2 拟设运行 "
+"DMRG-NEVPT2 计算。{cite}`guo_dmrg_nevpt2_2016` 此处，约化密度矩阵由 [BLOCK "
+"程序](https://github.com/sanshar/Block)提供。需要注意的是，该程序依赖平台，过去曾报告过多次崩溃。如遇问题，请直接联系"
+" BLOCK 开发者。除常规的 [DMRG 输入](sec:modelchemistries.dmrg)外，程序还需要在 DMRG "
+"块中设置一个额外参数（`nevpt2_MaxM`）。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:560
+msgid "Selecting or Specific States for NEVPT2"
+msgstr "为 NEVPT2 选择特定态"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:562
+msgid ""
+"ORCA by default computes all states defined in the CASSCF block input with "
+"the NEVPT2 approach. There are cases, where this is not desired and the user"
+" wants to skip some of these states. The input mask of "
+"`SelectedRoots[block]` allows to select only few states for the computation,"
+" where \"block\" refers to numbering of the multiplicity blocks. The "
+"enumeration of blocks and roots starts with 0."
+msgstr ""
+"默认情况下，ORCA 会对 CASSCF 块输入中定义的所有态执行 NEVPT2 "
+"计算。有些情况下并不希望如此，用户可能想跳过其中某些态。`SelectedRoots[block]` "
+"的输入格式允许只为少数几个态进行计算，其中“block”指多重性块的编号。块与根的编号从 0 开始。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:587
+msgid "Unrelaxed Densities and Natural Orbitals"
+msgstr "未弛豫密度与自然轨道"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:589
+msgid ""
+"For the FIC-NEVPT2 ansatz, it is possible to request state-specific "
+"unrelaxed densities"
+msgstr "对于 FIC-NEVPT2 拟设，可以请求特定态（state-specific）的未弛豫密度"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:591
+msgid "\\gamma(p,q)=\\langle\\Psi_I|E^p_q|\\Psi_I\\rangle,"
+msgstr "\\gamma(p,q)=\\langle\\Psi_I|E^p_q|\\Psi_I\\rangle,"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:593
+msgid ""
+"where $\\Psi_I$ refers to NEVPT2 wave function of the I'th state and "
+"consists of the zeroth- and first-order wave function"
+msgstr "其中 $\\Psi_I$ 指第 I 个态的 NEVPT2 波函数，由零阶和一阶波函数组成"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:595
+msgid " \\Psi_I = |0\\rangle + |1\\rangle."
+msgstr " \\Psi_I = |0\\rangle + |1\\rangle."
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:597
+#, python-brace-format
+msgid ""
+"The code is implemented using the ORCA AGE tool-"
+"chain.{cite}`lechner2024code`  The exact unrelaxed density requires higher-"
+"order reduced density matrices (RDMs) of the  the CAS-CI reference wave "
+"function.  The latter can be avoided, when the unrelaxed density is "
+"approximated at first order using the keyword `FirstOrder`.  In that case, "
+"the expensive second-order contribution $\\langle 1|E^p_q)|1\\rangle$ is "
+"omitted. A cost-effective alternative, that keeps the second-order term, is "
+"the cumulant approximation `Cu4` and `Cu34`. Here, the 4-RDM and optionally "
+"the 3-RDM themselves  are approximated to accelerate their computation."
+msgstr ""
+"该代码使用 ORCA AGE 工具链实现。{cite}`lechner2024code` 精确的未弛豫密度需要 CAS-CI "
+"参考波函数的高阶约化密度矩阵（RDM）。使用关键字 `FirstOrder` 把未弛豫密度近似到一阶即可避免这一点；此时，计算代价高昂的二阶贡献 "
+"$\\langle 1|E^p_q)|1\\rangle$ 被省略。保留二阶项的一种高性价比替代方案是累积量近似 `Cu4` 和 `Cu34`：此处 "
+"4-RDM 以及可选的 3-RDM 本身被近似，以加速其计算。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:605
+#, python-brace-format
+msgid ""
+"The unrelaxed density can be used to generate natural orbitals with the "
+"keyword `NatOrbs true`.  For each state, ORCA stores the resulting orbitals "
+"in a separate GBW file with the suffix \".mult.A.root.B.pt2.nat\", where "
+"\"A\" flags its multiplicity and \"B\" its root count. In case of "
+"`!UseSymmetry`, the suffix will also include the irreducible representation "
+"of the state.  NEVPT2 natural orbital are mandatory for various analysis "
+"tools, for instance the [MultiWFN "
+"program](https://pubs.aip.org/aip/jcp/article/161/8/082503/3309709/A-comprehensive-"
+"electron-wavefunction-analysis). The orbitals can also be used for natural "
+"orbital iterations (`!MORead NoIter`) or to systematically extend the active"
+" space.{cite}`nevpt2natorbs`"
+msgstr ""
+"可以使用关键字 `NatOrbs true` 由未弛豫密度生成自然轨道。对于每个态，ORCA 将所得轨道存储在一个单独的 GBW "
+"文件中，后缀为“.mult.A.root.B.pt2.nat”，其中“A”标记其多重性，“B”为其根的序号。使用 `!UseSymmetry` "
+"时，后缀还将包含该态的不可约表示。多种分析工具都需要 NEVPT2 自然轨道，例如 [MultiWFN "
+"程序](https://pubs.aip.org/aip/jcp/article/161/8/082503/3309709/A-comprehensive-"
+"electron-wavefunction-analysis)。这些轨道还可用于自然轨道迭代（`!MORead "
+"NoIter`）或系统地扩展活性空间。{cite}`nevpt2natorbs`"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:631
+#, python-brace-format
+msgid ""
+"Note that ORCA repeats the population analysis for each state. With the "
+"added keyword `!KeepDens` the NEVPT2 density is stored in the density "
+"container (**.densities** file on disk) with the prefix \"Tdens-CASNEV\".  "
+"The latter can be used to create density plots interactively (see Section "
+"{ref}`sec:utilities.plot`)."
+msgstr ""
+"请注意，ORCA 会为每个态重复布居分析。加上关键字 `!KeepDens` 后，NEVPT2 密度会以“Tdens-"
+"CASNEV”为前缀存储在密度容器中（即磁盘上的 **.densities** 文件）。后者可用于交互式地创建密度图（参见 "
+"{ref}`sec:utilities.plot` 一节）。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:636
+msgid "Below is a snapshot of a typical output:"
+msgstr "下面是典型输出的快照："
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:677
+msgid "State-averaged SC-NEVPT2"
+msgstr "态平均 SC-NEVPT2"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:681
+#, python-brace-format
+msgid ""
+"In the definition of the Dyall Hamiltonian,{cite}`dyall1995journal` the "
+"CASSCF orbitals are chosen to diagonalize the Fock operator (pseudo-"
+"canonicalized). Therefore, using a state-averaged CASSCF wave function, the "
+"NEVPT2 procedure involves the construction and diagonalization of the "
+"\"state-specific\" Fock operators and is thus resulting in a unique set of "
+"orbitals for each state. This becomes quickly inefficient for large numbers "
+"of states or larger molecules  since each orbital set implies an integral "
+"transformation. This is the **default** setting for NEVPT2 and is printed in"
+" the output"
+msgstr ""
+"在 Dyall 哈密顿量的定义中，{cite}`dyall1995journal` CASSCF 轨道被选为使 Fock "
+"算符对角化（赝正则化，pseudo-canonicalized）。因此，使用态平均 CASSCF 波函数时，NEVPT2 "
+"流程需要构建并对角化“特定态”Fock "
+"算符，从而为每个态得到一组独有的轨道。当态数很多或分子较大时，这很快变得低效，因为每组轨道都意味着一次积分变换。这是 NEVPT2 "
+"的**默认**设置，并会在输出中打印"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:696
+msgid ""
+"For the **SC-NEVPT2**, other orbital options can be set using the keyword "
+"`canonstep`."
+msgstr "对于 **SC-NEVPT2**，可以使用关键字 `canonstep` 设置其他轨道选项。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:713
+msgid ""
+"The final orbitals of the state-averaged CASSCF diagonalize the state-"
+"averaged Fock operator. Large computational savings can be made if these "
+"orbitals are employed for all of the states. `canonstep 0` chooses orbital "
+"energies as diagonal elements of the state-specific Fock operators. In "
+"release versions ORCA 3.0 and older, this has been the default setting. "
+"These options work best if the averaged states are similar in nature. For "
+"SC-NEVPT2, we have implemented two more `canonsteps`, which trade accuracy "
+"for speed and *vice versa*. `canonstep averaged` is more approximate and "
+"employs orbital energies from the state-averaged calculation. Thus there is "
+"no contribution to excitation energies from the 2-hole-2-particle perturber "
+"class (denoted as \"V_ijab\" or \"IJAB\")  at this level of approximation."
+msgstr ""
+"态平均 CASSCF 的最终轨道使态平均 Fock 算符对角化。若所有态都采用这组轨道，可大幅节省计算量。`canonstep 0` "
+"选择轨道能量作为特定态 Fock 算符的对角元。在 ORCA 3.0 及更早的发行版本中，这一直是默认设置。这些选项在平均各态性质相近时效果最好。对于 "
+"SC-NEVPT2，我们还实现了另外两种 `canonsteps`，它们以精度换速度，*反之亦然*。`canonstep averaged` "
+"更为近似，采用态平均计算得到的轨道能量。因此在该近似水平上，双空穴-双粒子微扰类（记为“V_ijab”或“IJAB”）对激发能没有贡献。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:726
+#, python-brace-format
+msgid ""
+"If the states under consideration are substantially different, these "
+"approximations will be of poor quality and should be turned off. Better "
+"results can be achieved, if the state-averaged orbitals are partially "
+"relaxed for each state before the actual SC-NEVPT2 calculation. "
+"{cite}`domingo2012tca` Often it is not possible to optimize the orbitals  of"
+" each excited state separately. Thus, `canonstep relaxed` will try a single "
+"steepest descent step for each state before running the actual SC-NEVPT2 "
+"calculation with canonicalized orbitals. Optionally, instead of a steepest "
+"descent using an approximate diagonal Hessian, a single Newton-Raphson step "
+"can be made."
+msgstr ""
+"如果所考虑的各态差异很大，这些近似的质量会很差，应当关闭。如果在实际 SC-NEVPT2 "
+"计算之前，针对每个态对态平均轨道进行部分弛豫，可以获得更好的结果。{cite}`domingo2012tca` "
+"通常无法对每个激发态分别优化轨道。因此，`canonstep relaxed` 会在以正则化轨道运行实际 SC-NEVPT2 "
+"计算之前，为每个态尝试一步最陡下降。可选地，也可以不使用基于近似对角 Hessian 的最陡下降，而是执行一步 Newton-Raphson。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:750
+msgid ""
+"Despite a converged state-averaged calculation, the gradient for the "
+"individual states can be surprisingly large. As a consequence, the orbital "
+"relaxation may fail, when both methods are outside their convergence radius."
+" ORCA will retry the relaxation with an increased damping. If the orbital "
+"update still fails, the program will stick with the initial orbitals. "
+"Setting an overall damping manually may help the relaxation procedure."
+msgstr ""
+"尽管态平均计算已经收敛，单个态的梯度仍可能大得惊人。因此，当两种方法都超出其收敛半径时，轨道弛豫可能失败。ORCA "
+"会增大阻尼并重试弛豫；如果轨道更新仍然失败，程序将沿用初始轨道。手动设置整体阻尼可能有助于弛豫过程。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:770
+msgid "Quasi-Degenerate SC-NEVPT2"
+msgstr "准简并 SC-NEVPT2"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:774
+#, python-brace-format
+msgid ""
+"The NEVPT2 approach presented in the previous subsections follows the recipe"
+" of \"diagonalize and perturb\". The 0th order wave function is determined "
+"by the diagonalization of the CAS-CI matrix. The space spanned by the CAS-CI"
+" vectors is often referred to as \"model space\". The subsequent "
+"perturbation theory is constructed based on the assumption that the states "
+"under consideration are well described within the model space. Consequently,"
+" the first order correction to the wave function $\\Psi^{(1) }_I$ does not "
+"affect the composition of the reference state $\\left|I\\right\\rangle$. "
+"Corrections to the wave function and energy arise from the interaction of "
+"the reference state with the functions $\\left|k\\right\\rangle$ of the "
+"contributing first order interacting space"
+msgstr ""
+"前面几小节介绍的 NEVPT2 方法遵循“先对角化、再微扰”的路线。零阶波函数由 CAS-CI 矩阵的对角化确定。CAS-CI "
+"向量所张成的空间通常称为“模型空间”。随后的微扰理论建立在“所考虑的态在模型空间内已得到很好描述”这一假设之上。因此，波函数的一阶校正 "
+"$\\Psi^{(1) }_I$ 不会影响参考态 $\\left|I\\right\\rangle$ "
+"的组成；波函数和能量的校正来自参考态与贡献的一阶相互作用空间中的函数 $\\left|k\\right\\rangle$ 之间的相互作用"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:786
+#, python-brace-format
+msgid "\\Psi^{(1) }_I = \\sum_{K} C_K \\left|K\\right\\rangle"
+msgstr "\\Psi^{(1) }_I = \\sum_{K} C_K \\left|K\\right\\rangle"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:788
+msgid ""
+"E^{(2) }_I = \\sum_{K} \\frac{\\left\\langle "
+"I\\left|H\\right|K\\right\\rangle\\left\\langle "
+"K\\left|H\\right|I\\right\\rangle}{E^{(0) }_I-E_K}"
+msgstr ""
+"E^{(2) }_I = \\sum_{K} \\frac{\\left\\langle "
+"I\\left|H\\right|K\\right\\rangle\\left\\langle "
+"K\\left|H\\right|I\\right\\rangle}{E^{(0) }_I-E_K}"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:790
+msgid ""
+"This is problematic, when the interaction/mixing of states are falsely "
+"described at the CASSCF level. A typical example is the dissociation of "
+"lithium fluoride."
+msgstr "当 CASSCF 层面对态间的相互作用/混合描述有误时，这就会成为问题。一个典型例子是氟化锂的解离。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:815
+msgid ""
+"Here, the ground and first excited state of $\\Sigma^+$ should not cross. "
+"However, at the NEVPT2 level, an erratic double crossing is observed "
+"instead."
+msgstr "这里，$\\Sigma^+$ 的基态和第一激发态不应相交；然而在 NEVPT2 水平上，却观察到了反常的双重交叉。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:822
+msgid ""
+"SC-NEVPT2 and QD-SC-NEVPT2 Li-F dissociation curves of the ground and first "
+"excited states for a CAS(2,2) reference"
+msgstr "CAS(2,2) 参考下基态与第一激发态的 SC-NEVPT2 和 QD-SC-NEVPT2 Li-F 解离曲线"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:827
+msgid ""
+"A re-organizing of the reference states can be introduced in the framework "
+"of quasi-degenerate perturbation theory. In practice, an effective "
+"Hamiltonian is constructed allowing \"off-diagonal\" corrections to the "
+"second-order energy"
+msgstr "在准简并微扰理论的框架内，可以引入参考态的重新组合。实践中，通过构建有效哈密顿量，允许对二阶能量进行“非对角”校正"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:832
+msgid ""
+"H_{IJ}=\\delta_{IJ}E^{(0) }_I + \\sum_{K} \\frac{\\left\\langle "
+"I\\left|H\\right|K\\right\\rangle\\left\\langle "
+"K\\left|H\\right|J\\right\\rangle}{E^{(0) }_I-E_K}"
+msgstr ""
+"H_{IJ}=\\delta_{IJ}E^{(0) }_I + \\sum_{K} \\frac{\\left\\langle "
+"I\\left|H\\right|K\\right\\rangle\\left\\langle "
+"K\\left|H\\right|J\\right\\rangle}{E^{(0) }_I-E_K}"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:834
+#, python-brace-format
+msgid ""
+"Diagonalization of this eff. Hamiltonian yields improved energies and a "
+"rotation matrix (right eigenvectors) that introduces the desired re-mixing "
+"of the reference states. The quasi-degenerate extension to SC-NEVPT2 "
+"{cite}`AngeliQDNEV` can be switched on with the keyword `QDType`."
+msgstr ""
+"对该有效哈密顿量进行对角化，可得到改进的能量以及一个旋转矩阵（右本征向量），后者引入所需的参考态重新混合。SC-NEVPT2 的准简并扩展 "
+"{cite}`AngeliQDNEV` 可通过关键字 `QDType` 开启。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:858
+msgid ""
+"ORCA will print the eff. Hamiltonian matrix and its eigenvectors at the end "
+"of the calculation for `PrintLevel 4`."
+msgstr "在 `PrintLevel 4` 下，ORCA 会在计算结束时打印有效哈密顿量矩阵及其本征向量。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:894
+msgid ""
+"By construction the Hamiltonian is non-Hermitian (`QDType QD_Bloch`). Hence,"
+" the computation of properties with the revised wave function, e.g., "
+"expectation values require left- and right eigenvectors. The diagonalization"
+"  of the general matrices appearing in the  Bloch formulations may "
+"occasionally lead to complex eigenpairs - an undesirable artifact. Although,"
+" the eigenvalues have typically only a small imaginary component, the "
+"results are not reliable and ORCA prints a warning."
+msgstr ""
+"从构造上看，该哈密顿量是非厄米的（`QDType QD_Bloch`）。因此，用修正后的波函数计算性质（例如期望值）需要左本征向量和右本征向量。对 "
+"Bloch 形式中出现的一般矩阵进行对角化，偶尔会得到复本征对——这是不希望出现的伪影。尽管本征值通常只有很小的虚部，结果并不可靠，ORCA "
+"会打印警告。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:909
+#, python-brace-format
+msgid ""
+"The `QD_VanVleck` option avoids the general eigenvalue decomposition. The "
+"equations are derived from second-order Van Vleck perturbation theory, which"
+" results in a Hermitian effective Hamiltonian.{cite}`vanvleck` The "
+"methodology is equivalent to the symmetrization of the Bloch Hamiltonian. "
+"The solution is always real and properties are easily accessible. Thus, "
+"**`QD_VanVleck` is the recommended approach in ORCA**. For a more detailed "
+"comparison of the different eff. Hamiltonian theories, we refer to the "
+"literature.{cite}`redmond,brandow`\\ In all formulations, the energy "
+"denominator in the quasi-degenerate NEVPT2 is very sensitive to "
+"approximations. The canonicalization options with averaged orbitals and "
+"orbitals energies (`canonstep 0/2`) have the tendency to lessen the energy "
+"denominator. To avoid artifacts, the calculation is restricted to `canonstep"
+" 1`, where each state has its own set of orbitals."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:924
+msgid ""
+"If properties are requested within the casscf module, i.e. [zero-field "
+"splitting](sec:modelchemistries.casscf.properties), there will be an "
+"additional printing with the revised CI vectors and energies."
+msgstr ""
+"如果在 casscf "
+"模块中请求性质，例如[零场分裂](sec:modelchemistries.casscf.properties)，则会额外打印修正后的 CI "
+"向量和能量。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:928
+msgid ""
+"In addition, with `QDPopulationAnalysis true` the population analysis is "
+"repeated with the  unrelaxed densities using the revised reference wave "
+"function. Using the directive `!KeepDens` these densities are stored and "
+"kept in the density container as \"Tdens-CAS-DPDICPT2\" together with  a "
+"suffix containing the state details (multiplicity and root). Following the "
+"ORCA convention, the suffix ends with \".p\" and \".r\" for densities   and "
+"spin-densities respectively. For clarity, we added a snapshot of the density"
+" container (\"orca_plot jobname.densities\"). Note that "
+"[properties](sec:orcaarchitecture.architecture.properties), such as "
+"[Mössbauer](sec:spectroscopyproperties.moessbauer),  that are processed in "
+"`orca_prop`, will be re-computed with the revised densities, when it is "
+"available/allowed."
+msgstr ""
+"此外，使用 `QDPopulationAnalysis true` 时，布居分析会以修正后参考波函数的未弛豫密度重复进行。使用指令 "
+"`!KeepDens`，这些密度会以“Tdens-CAS-DPDICPT2”为名存储并保留在密度容器中，并附带包含态信息（多重性和根序号）的后缀。按照 "
+"ORCA 惯例，密度与自旋密度的后缀分别以“.p”和“.r”结尾。为清晰起见，我们附上了密度容器（“orca_plot "
+"jobname.densities”）的快照。请注意，在 `orca_prop` "
+"中处理的[性质](sec:orcaarchitecture.architecture.properties)（如 "
+"[Mössbauer](sec:spectroscopyproperties.moessbauer)），在可用/允许时会用修正后的密度重新计算。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:950
+msgid ""
+"The revised densities can also be used to form natural orbitals setting "
+"`QDNatorbs true`. The resulting orbitals are stored in a GBW file with the "
+"suffix \"mult.A.iroot.B.QD-NEVPT2.natorbs\", where \"A\" denotes the "
+"multiplicity  and \"B\" the root count."
+msgstr ""
+"修正后的密度也可用于构造自然轨道，只需设置 `QDNatorbs true`。所得轨道存储在一个后缀为“mult.A.iroot.B.QD-"
+"NEVPT2.natorbs”的 GBW 文件中，其中“A”表示多重性，“B”表示根的序号。"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:956
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/modelchemistries/NEVPT2.md:961
+#, python-format
+msgid ""
+"NEVPT2 can also be set using the `PTMethod` keyword in the `%casscf` block. "
+"Beware of the underscore in the keywords using the block input.  Refined "
+"settings are adjusted in the `PTSettings` subblock. The methods require "
+"higher order reduced density matrices, which are not implemented for all of "
+"the CISteps. In addition to the default CIStep, `CSFCI`, `ACCCI`, `ICE` and "
+"`DMRGCI` are supported."
+msgstr ""

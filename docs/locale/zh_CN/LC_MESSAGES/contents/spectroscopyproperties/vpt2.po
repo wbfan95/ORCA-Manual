@@ -1,0 +1,337 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:5
+msgid ""
+"Anharmonic Analysis and Vibrational Corrections using VPT2/GVPT2 and "
+"`orca_vpt2`"
+msgstr "使用 VPT2/GVPT2 与 `orca_vpt2` 进行非谐分析与振动校正"
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:7
+msgid ""
+"Building upon (analytical) harmonic calculations of the Hessian, it is "
+"possible to calculate the cubic plus semi-quartic force field as well as "
+"higher-order property derivatives. For this purpose, the VPT2 module will "
+"compute the Hessian and then generate two displaced geometries for each "
+"degree of freedom and for each displacement another Hessian (and another "
+"property in case of vibrational corrections) will be computed. These are "
+"required for an anharmonic analysis according to second-order vibrational "
+"perturbation theory. So overall, using VPT2 is costly due to the number of "
+"calculations required for the numerical derivatives and is very sensitive to"
+" numerical noise due to convergence, approximations and other settings. The "
+"VPT2 calculation can be initiated either via the simple input command "
+"`!VPT2` or via the VPT2 keyword in the `%vpt2` block. Finer control can be "
+"achieved through the `%VPT2` block, as exemplified in this analysis of "
+"water."
+msgstr ""
+"在（解析）Hessian 简谐计算的基础上，可以计算三次加半四次力场以及更高阶的性质导数。为此，VPT2 模块会先计算 "
+"Hessian，然后为每个自由度生成两个位移几何结构，并对每个位移再计算一个 "
+"Hessian（在振动校正的情形下还计算一个性质）。这些是按照振动二阶微扰理论进行非谐分析所必需的。总体而言，由于数值导数需要大量计算，使用 VPT2 "
+"成本较高，并且对收敛、近似及其他设置引起的数值噪声非常敏感。VPT2 计算既可以通过简单输入命令 `!VPT2` 启动，也可以通过 `%vpt2` "
+"块中的 VPT2 关键字启动。通过 `%VPT2` 块可以实现更精细的控制，如下面对水的分析示例所示。"
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:57
+msgid ""
+"After the analysis, a `<basename>.vpt2` file should be present in the "
+"working directory. Within that file all the force field and property "
+"derivatives are saved. It is used as an input for the `orca_vpt2` programme "
+"which is called automatically after the initial displacement calculations. "
+"The programme can also be called separately with the command `orca_vpt2 "
+"<basename>.vpt2`."
+msgstr ""
+"分析完成后，工作目录中应存在一个 `<basename>.vpt2` 文件。该文件保存了所有力场和性质导数。它用作 `orca_vpt2` "
+"程序的输入，该程序会在初始位移计算完成后自动调用。也可以用命令 `orca_vpt2 <basename>.vpt2` 单独调用该程序。"
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:65
+msgid "***A few remarks about VPT2 calculations:***"
+msgstr "***关于 VPT2 计算的几点说明：***"
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:67
+#, python-format
+msgid ""
+"A VPT2 starting geometry **should always be tightly converged**. For small "
+"molecules the `!TightOPT` option is not good enough ! Depending on your "
+"structure, you might want to experiment with the `TolE`, `TolRMSG` and "
+"`TolMaxG` keywords of the `%geom` block."
+msgstr ""
+"VPT2 的起始几何结构**应当始终严格收敛**。对小分子而言，`!TightOPT` 选项也不够好！根据您的结构，可能需要尝试 `%geom` 块中的"
+" `TolE`、`TolRMSG` 和 `TolMaxG` 关键字。"
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:72
+msgid ""
+"Similarly, a well converged SCF is required. The use of the `ExtremeSCF` "
+"keyword or at least `VeryTightSCF` is recommended."
+msgstr "同样，需要一个收敛良好的 SCF。建议使用 `ExtremeSCF` 关键字，或至少使用 `VeryTightSCF`。"
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:75
+#, python-brace-format
+msgid ""
+"The CP-SCF equations should be converged to at least $10^{-12}$ (modified "
+"via the `Z_Tol` setting in the `%method` block."
+msgstr "CP-SCF 方程应至少收敛至 $10^{-12}$（可通过 `%method` 块中的 `Z_Tol` 设置进行修改）。"
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:78
+msgid ""
+"For DFT calculations, tight grids like `DEFGRID3` are strongly recommended."
+msgstr "对于 DFT 计算，强烈建议使用 `DEFGRID3` 这类精细网格。"
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:80
+msgid "**Linear molecules are not supported yet**"
+msgstr "**目前尚不支持线性分子**"
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:82
+msgid ""
+"Currently, only methods for which analytical Hessians are available are "
+"supported. Furthermore, **VPT2 calculations with DFT functionals which do "
+"not provide analytical Hessians cannot be carried out**."
+msgstr "目前仅支持具有解析 Hessian 的方法。此外，**使用不提供解析 Hessian 的 DFT 泛函无法进行 VPT2 计算**。"
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:86
+#, python-brace-format
+msgid ""
+"By default, updated atomic masses are used to generate the semi-quartic "
+"force field (see "
+"{ref}`sec:structurereactivity.frequencies.massdependencies`). The masses are"
+" also printed in the `<basename>.vpt2` file"
+msgstr ""
+"默认情况下，使用更新后的原子质量来生成半四次力场（参见 "
+"{ref}`sec:structurereactivity.frequencies.massdependencies`）。这些质量也会打印在 "
+"`<basename>.vpt2` 文件中"
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:91
+msgid ""
+"A VPT2 analysis can be repeated on a previous calculation by running "
+"`orca_vpt2 <basename>.vpt2`."
+msgstr "可以通过运行 `orca_vpt2 <basename>.vpt2` 对之前的计算重复进行 VPT2 分析。"
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:94
+msgid ""
+"VPT2 does have limited restart capabilities. If the directory in which the "
+"VPT2 run is carried out already contains `<basename>.hess` or "
+"`<basename>_eprnmr.property.txt` files, the program will skip these points "
+"and use the information provided in the files."
+msgstr ""
+"VPT2 具有有限的重启（续算）能力。如果运行 VPT2 的目录中已存在 `<basename>.hess` 或 "
+"`<basename>_eprnmr.property.txt` 文件，程序将跳过这些计算点并使用文件中提供的信息。"
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:99
+#, python-brace-format
+msgid ""
+"For molecules with Fermi resonances or cases with small normal mode "
+"frequencies (carefully check your geometry, see above !) the de-perturbation"
+" scheme of GVPT2 is applied using several thresholds (in cm$^{-1}$) that can"
+" be controlled via the VPT2 input block (see example above)."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:106
+msgid "VPT2 provides a vibrational analysis and thus access to :"
+msgstr "VPT2 提供振动分析，因此可以得到："
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:107
+msgid "mean and mean square displacement expectation values"
+msgstr "平均位移和均方位移期望值"
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:108
+msgid "centrifugal distortion constants"
+msgstr "离心畸变常数"
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:109
+msgid ""
+"Watson's symmetrically and asymmetrically reduced Hamiltonian parameters"
+msgstr "Watson 对称约化与非对称约化哈密顿量参数"
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:110
+msgid "anharmonic constants"
+msgstr "非谐常数"
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:111
+msgid "Fermi resonance analysis"
+msgstr "费米共振分析"
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:112
+msgid "rotational and vibrational-rotational constants"
+msgstr "转动常数和振转常数"
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:113
+msgid "fundamental transition (anharmonic frequencies)"
+msgstr "基频跃迁（非谐频率）"
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:114
+msgid "zero-point ro-vibrational energies"
+msgstr "零点振转能量"
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:115
+msgid ""
+"overtones and combination bands with intensities (in contrast to NEARIR with"
+" full VPT2/GVBT2 treatment)"
+msgstr "带强度的泛频与合频带（不同于 NEARIR，此处有完整的 VPT2/GVBT2 处理）"
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:117
+msgid "dedicated file interface for codes like SPCAT"
+msgstr "面向 SPCAT 等程序的专用文件接口"
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:119
+#, python-format
+msgid ""
+"If the computed data should be used for the simulation of spectra  with "
+"codes like SPCAT, ORCA can provide a dedicated file that  can serve as a "
+"basis for an input. This is triggered in the  `%output` block when a VPT2 "
+"calculation is run:"
+msgstr ""
+"如果计算数据要用于 SPCAT 等程序的光谱模拟，ORCA 可以提供一个专用文件作为输入的基础。这通过在运行 VPT2 计算时在 `%output` "
+"块中触发："
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:130
+msgid ""
+"This way, ORCA will generate a file called `pickett.txt` that contains  the "
+"computed data and templates for `.var` which can be modified  to serve as "
+"input for codes like SPCAT. Please note that this feature is still being "
+"refined and extended."
+msgstr ""
+"这样，ORCA 将生成一个名为 `pickett.txt` 的文件，其中包含计算数据以及 `.var` 的模板，经修改后可作为 SPCAT "
+"等程序的输入。请注意，此功能仍在完善和扩展之中。"
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:136
+msgid "Vibrational corrections of molecular properties using VPT2"
+msgstr "使用 VPT2 进行分子性质的振动校正"
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:140
+#, python-format
+msgid ""
+"Using VPT2 it is also possible to compute zero-point vibrational corrections"
+" to molecular properties. Currently, this is available for NMR chemical "
+"shieldings, spin-spin coupling constants, g- and A-tensors and requires two "
+"successive calculations. The first calculation is a VPT2 calculation just as"
+" shown above (`<basename>.inp`) that contains the `VPT2` command and the "
+"level of theory at which the Hessians are computed. The second calculation "
+"(let's call it `<basename>_Prop.inp` will compute the property derivatives "
+"with a final call to VPT2. In order for this to work, the property "
+"derivative calculation needs to read the `<basename>.hess` and "
+"`<basename>.vpt2` file from the forcefield calculation. This is done by "
+"specifying the `%geom inhess read` with the command `inhessname "
+"\"<basename>.hess\"`. This scheme is necessary as properties other than "
+"energies, geometries or frequencies often require specialized methods and "
+"basis sets. For the numerical calculation of the force field and property "
+"derivatives different stepsizes can be used by specifying `AnharmDisp` and "
+"`PropDisp` in the VPT2 input block. The defaults are 0.05, and after the "
+"calculation, the displaced geometries are stored in files named "
+"`myjob_DH001.xyz` and `myjob_DP001.xyz` etc."
+msgstr ""
+"利用 VPT2 还可以计算分子性质的零点振动校正。目前可用于 NMR 化学位移、自旋-自旋耦合常数以及 g 张量和 A "
+"张量，并需要进行两次连续计算。第一次计算就是如上所示的 VPT2 计算（`<basename>.inp`），其中包含 `VPT2` 命令以及计算各 "
+"Hessian 的理论水平。第二次计算（不妨记为 `<basename>_Prop.inp`）将在最后一次调用 VPT2 "
+"时计算性质导数。为此，性质导数计算需要读取力场计算产生的 `<basename>.hess` 和 `<basename>.vpt2` 文件。这通过指定 "
+"`%geom inhess read` 并使用命令 `inhessname \"<basename>.hess\"` "
+"来实现。之所以需要这一方案，是因为能量、几何结构或频率之外的性质通常需要专门的方法和基组。在数值计算力场和性质导数时，可以通过在 VPT2 输入块中指定"
+" `AnharmDisp` 和 `PropDisp` 来使用不同的步长。默认值均为 0.05；计算完成后，位移几何结构存储在 "
+"`myjob_DH001.xyz` 和 `myjob_DP001.xyz` 等文件中。"
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:160
+#, python-brace-format
+msgid ""
+"A typical example for calculating the vibrational correction to the $^{13}$C"
+" NMR chemical shifts of methanol with a B3LYP/def2-TZVP anharmonic "
+"forcefield and TPSS/pcSseg-2 shielding tensors would look like the "
+"following: the standard input file, in our case `vpt2_methanol_FF.inp` with "
+"the level of theory for the Hessian and the VPT2 input block :"
+msgstr ""
+"一个典型的例子是用 B3LYP/def2-TZVP 非谐力场和 TPSS/pcSseg-2 屏蔽张量计算甲醇 $^{13}$C NMR "
+"化学位移的振动校正，其形式如下：标准输入文件（在本例中为 `vpt2_methanol_FF.inp`），包含计算 Hessian 的理论水平和 "
+"VPT2 输入块："
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:183
+msgid ""
+"and the next input file, say `vpt2_methanol_NMR.inp` with the same geometry "
+"and the level of theory for the shielding tensor will look like this:"
+msgstr "而下一个输入文件（比如 `vpt2_methanol_NMR.inp`）使用相同的几何结构和计算屏蔽张量的理论水平，如下所示："
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:214
+msgid ""
+"Running ORCA successively on both of these input files in the same directory"
+" will yield an output that contains the zero-point vibrational corrections "
+"to the shielding tensors for each atom. For Atom 0, which is the carbon in "
+"methanol, it looks like this:"
+msgstr "在同一目录下依次对这两个输入文件运行 ORCA，将得到包含每个原子屏蔽张量零点振动校正的输出。对于原子 0（即甲醇中的碳），输出如下所示："
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:246
+msgid ""
+"So the absolute shielding constant of carbon in methanol needs to be "
+"corrected by -4.8 ppm due to zero-point vibration. From the mean and mean "
+"square displacements and the first and second derivatives of the shieldings "
+"with respect to the normal modes, one can also identify degrees of freedom "
+"which give rise to larger contributions of the vibrational correction."
+msgstr ""
+"因此，由于零点振动，甲醇中碳的绝对屏蔽常数需要 -4.8 ppm "
+"的校正。根据平均位移和均方位移以及屏蔽对简正振动模式的一阶和二阶导数，还可以识别出对振动校正贡献较大的自由度。"
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:253
+msgid ""
+"A similar input for the HH spin-spin coupling constants would look like this"
+" :"
+msgstr "计算 HH 自旋-自旋耦合常数的类似输入如下所示："
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:295
+msgid ""
+"As mentioned above, the exact same procedure is also available for "
+"A-tensors. Here is an example for the NH$_2$ radical with the VPT2 input "
+"file `vpt2_NH2_FF.inp` :"
+msgstr "如上所述，完全相同的步骤也适用于 A 张量。下面是 NH$_2$ 自由基的例子，VPT2 输入文件为 `vpt2_NH2_FF.inp`："
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:317
+msgid ""
+"and the input file - something like `vpt2_NH2_A.inp` - for the level of "
+"theory that will be used in the A-tensor computation:"
+msgstr "以及用于 A 张量计算所用理论水平的输入文件——比如 `vpt2_NH2_A.inp`："
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:344
+#, python-format
+msgid ""
+"and similarly for the g-tensor if `Atensor` is replaced by `Gtensor` in the "
+"`%vpt2`  block (the `%eprnmr` block can be omitted then)."
+msgstr ""
+"如果在 `%vpt2` 块中将 `Atensor` 替换为 `Gtensor`，则对 g 张量也类似（此时可省略 `%eprnmr` 块）。"
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:347
+msgid ""
+"Note that a convenient way to compute vibrational corrections is the usage "
+"of a compound script. With an input file called `NH2.inp` :"
+msgstr "请注意，使用 compound 脚本是计算振动校正的一种便捷方式。输入文件名为 `NH2.inp`："
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:360
+msgid "and the corresponding compound script `NH2.cmp`:"
+msgstr "以及相应的 compound 脚本 `NH2.cmp`："
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:408
+msgid "a similar result can be obtained in one calculation."
+msgstr "即可在一次计算中得到类似结果。"
+
+#: ../../source/contents/spectroscopyproperties/vpt2.md:411
+msgid ""
+"Make sure the correct hessian file names are given and the input files MUST "
+"not contain a compound block. You can also rerun the VPT2 analysis using "
+"`orca_vpt2` directly. If you have an anharmonic force field calculation "
+"named `myjob_ff` and a property derivative calculation named `myjob_prop` "
+"just call `orca_vpt myjob_ff.vpt2 myjob_prop.vpt2`."
+msgstr ""
+"请确保给出正确的 Hessian 文件名，并且输入文件中绝对不能包含 compound 块。也可以直接使用 `orca_vpt2` 重新运行 VPT2 "
+"分析。如果您有一个名为 `myjob_ff` 的非谐力场计算和一个名为 `myjob_prop` 的性质导数计算，只需调用 `orca_vpt "
+"myjob_ff.vpt2 myjob_prop.vpt2` 即可。"

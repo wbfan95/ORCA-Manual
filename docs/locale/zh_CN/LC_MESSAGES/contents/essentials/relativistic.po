@@ -1,0 +1,1896 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/essentials/relativistic.md:4
+msgid "Relativistic Calculations"
+msgstr "相对论计算"
+
+#: ../../source/contents/essentials/relativistic.md:6
+msgid ""
+"ORCA features three different approximations to cover relativistic effects:"
+msgstr "ORCA 提供三种不同的近似来处理相对论效应："
+
+#: ../../source/contents/essentials/relativistic.md:8
+msgid ""
+"The „Exact 2 component“ ([X2C](sec:essentials.relativistic.x2c)) Hamiltonian"
+msgstr "“精确二分量”（[X2C](sec:essentials.relativistic.x2c)）哈密顿量"
+
+#: ../../source/contents/essentials/relativistic.md:9
+msgid ""
+"The Douglas-Kroll-Hess ([DKH](sec:essentials.relativistic.dkh)) Hamiltonian "
+"to second order"
+msgstr "二阶 Douglas-Kroll-Hess（[DKH](sec:essentials.relativistic.dkh)）哈密顿量"
+
+#: ../../source/contents/essentials/relativistic.md:10
+msgid ""
+"The 0th order regular approximation "
+"([ZORA](sec:essentials.relativistic.regularapprox)) with a model potential"
+msgstr "带模型势的零阶正则近似（[ZORA](sec:essentials.relativistic.regularapprox)）"
+
+#: ../../source/contents/essentials/relativistic.md:12
+msgid ""
+"Earlier versions of ORCA offered a number of additional approximations, "
+"which are no longer supported."
+msgstr "ORCA 的早期版本提供了若干其他近似，但现已不再支持。"
+
+#: ../../source/contents/essentials/relativistic.md:14
+msgid ""
+"The main relativistic Hamiltonian that will be pursued in further "
+"development is the X2C Hamiltonian. Of the three alternatives, we believe "
+"that X2C has the best feature set and we recommend to all of our users to "
+"preferentially use this method."
+msgstr ""
+"在后续开发中将继续发展的主要相对论哈密顿量是 X2C 哈密顿量。在这三种选择中，我们认为 X2C 拥有最佳的功能组合，我们建议所有用户优先使用该方法。"
+
+#: ../../source/contents/essentials/relativistic.md:16
+msgid ""
+"All three relativistic model Hamiltonians are implemented for scalar "
+"relativistic energy calculations and these are carried through consistently "
+"through the entire program. Scalar relativity shows up as an additional "
+"effective potential that is added to the one-electron matrix. Scalar "
+"relativistic corrections to the two-electron interaction are not available "
+"in ORCA. Furthermore, self-consistent field calculations (HF, DFT, CASSCF) "
+"with inclusion of spin-orbit-coupling (SOC) are also not available in ORCA "
+"but we will not exclude the possibility to add this feature in a future "
+"version of the program."
+msgstr ""
+"这三种相对论模型哈密顿量均已实现用于标量相对论能量计算，并且在整个程序中得到一致的处理。标量相对论表现为一个附加的有效势，被加到单电子矩阵上。ORCA "
+"中不提供对双电子相互作用的标量相对论校正。此外，包含自旋轨道耦合（SOC）的自洽场计算（HF、DFT、CASSCF）在 ORCA "
+"中同样不可用，但我们不排除在程序的未来版本中添加该功能的可能性。"
+
+#: ../../source/contents/essentials/relativistic.md:19
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/contents/essentials/relativistic.md:21
+#, python-brace-format, python-format
+msgid ""
+"The relativistic methods in ORCA are implemented in a fairly straightforward"
+" way but do require some caution from the user. The basic options are "
+"available via simple input keywords and finer control is possible through "
+"the `%rel` block -- see {numref}`sec:essentials.relativistic.keywords` for a"
+" full list of keywords. There are also settings specific to each Hamiltonian"
+" -- these are explained in the respective section below."
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:23
+msgid ""
+"The following three (mutually exclusive) input lines request, respectively:"
+msgstr "下面三行（互斥的）输入分别请求："
+
+#: ../../source/contents/essentials/relativistic.md:24
+msgid ""
+"a TPSS optimization with the ZORA Hamiltonian,  together with the "
+"[relativistically recontracted `ZORA-"
+"def2-TZVP`](sec:essentials.basisset.builtin.rel.def2) basis set and the "
+"`SARC/J` [auxiliary basis set](sec:essentials.basisset.aux.auxj);"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:26
+msgid ""
+"a DLPNO-CCSD(T) energy calculation with the second order DKH Hamiltonian "
+"with, together with a matching [correlation-consistent basis "
+"set](sec:essentials.basisset.builtin.rel.cc) and suitable "
+"[`AuxC`](sec:essentials.basisset.aux.auxc);"
+msgstr ""
+"使用二阶 DKH 哈密顿量的 DLPNO-CCSD(T) "
+"能量计算，配合相匹配的[相关一致基组](sec:essentials.basisset.builtin.rel.cc)和合适的 "
+"[`AuxC`](sec:essentials.basisset.aux.auxc)；"
+
+#: ../../source/contents/essentials/relativistic.md:28
+msgid ""
+"a double-hybrid DFT NMR calculation with the X2C Hamiltonian  and "
+"[appropriate basis sets](sec:essentials.basisset.builtin.rel.karlsruhex2c)."
+msgstr ""
+"使用 X2C 哈密顿量并配合[合适基组](sec:essentials.basisset.builtin.rel.karlsruhex2c)的双杂化 "
+"DFT NMR 计算。"
+
+#: ../../source/contents/essentials/relativistic.md:39
+#, python-brace-format
+msgid ""
+"See {numref}`sec:essentials.relativistic.basissets` for an explanation of "
+"the basis set requirements in relativistic calculations and "
+"{numref}`sec:essentials.basisset.builtin.rel` for a list of available basis "
+"sets."
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:42
+msgid ""
+"Older versions of ORCA made extensive use of automatic basis set "
+"substitution and aliasing when the use of the DKH or ZORA Hamiltonians was "
+"detected. This is no longer the case! Relativistic versions of basis sets "
+"now have to be requested explicitly with the appropriate prefix. SARC basis "
+"sets also have to be requested explicitly for elements beyond Kr."
+msgstr ""
+"ORCA 的旧版本在检测到使用 DKH 或 ZORA "
+"哈密顿量时，会大量使用基组自动替换与别名机制。现在情况已不再如此！基组的相对论版本现在必须使用相应的前缀显式请求。对于 Kr 之后的元素，SARC "
+"基组也必须显式请求。"
+
+#: ../../source/contents/essentials/relativistic.md:43
+msgid ""
+"Geometry optimizations with DKH and ZORA (but not X2C) automatically use the"
+" [one-center approximation](sec:essentials.relativistic.hamiltonian.1c). "
+"When computing relative energies, do not mix energies from single-point "
+"calculations without the one-center approximation with those from geometry "
+"optimizations that do make use of this feature."
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:47
+msgid "Scalar-Relativistic Gradients and Properties"
+msgstr "标量相对论梯度与性质"
+
+#: ../../source/contents/essentials/relativistic.md:49
+msgid ""
+"Of the three model Hamiltonians, only X2C features analytic gradients. "
+"Hence, for geometry optimizations this is also the preferred method. For DKH"
+" and ZORA, the program automatically switches to the [one-center "
+"approximation](sec:essentials.relativistic.hamiltonian.1c). This requires "
+"some attention by the users since final single point energies obtained with "
+"the one-center approximation are inconsistent with energies obtained without"
+" it. The one-center approximation is usually of sufficient accuracy but we "
+"have observed cases in actual applications where it leads to clearly wrong "
+"geometries. Hence, we strongly recommend to use the X2C Hamiltonian (or even"
+" an ECP-based calculation) in this realm."
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:51
+#, python-format
+msgid ""
+"If relativistic calculations are used for molecular properties there is a "
+"potential mismatch between non-relativistically calculated property "
+"integrals and the relativistic Hamiltonian. The procedure to remove these "
+"inconsistencies is referred to as \"picture change\". It is controlled by "
+"the keyword `PictureChange` in `%rel` and is activated by default in most "
+"calculations."
+msgstr ""
+"如果将相对论计算用于分子性质，非相对论方式计算的性质积分与相对论哈密顿量之间可能出现不匹配。消除这些不一致的做法称为“表象变换”（picture "
+"change）。它由 `%rel` 中的 `PictureChange` 关键字控制，并且在大多数计算中默认启用。"
+
+#: ../../source/contents/essentials/relativistic.md:61
+#, python-brace-format
+msgid ""
+"Picture change effects are implemented for DKH and X2C and to some extent "
+"also for ZORA. However, they are not implemented for all properties that "
+"ORCA can calculate. Please pay attention to the output of the property "
+"integral and property programs. Both programs will explicitly state which "
+"picture change effects are included in the molecular integrals. For more "
+"details, see {numref}`sec:essentials.relativistic.picturechange`. The "
+"example above also invokes the finite nucleus model -- see "
+"{numref}`sec:essentials.relativistic.finnuc`."
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:64
+msgid "Approximate Relativistic Hamiltonians"
+msgstr "近似相对论哈密顿量"
+
+#: ../../source/contents/essentials/relativistic.md:66
+msgid ""
+"In the relativistic domain, calculations are based on the one-electron, "
+"stationary Dirac equation in atomic units (rest mass subtracted)"
+msgstr "在相对论领域，计算基于原子单位下的单电子定态 Dirac 方程（已扣除静止质量）"
+
+#: ../../source/contents/essentials/relativistic.md:68
+msgid ""
+"h_{D} \\Psi =\\left({ \\left({ \\beta -1} \\right)c^{2}+c "
+"\\boldsymbol\\alpha \\cdot \\boldsymbol p +V} \\right)\\Psi =E\\Psi ."
+msgstr ""
+"h_{D} \\Psi =\\left({ \\left({ \\beta -1} \\right)c^{2}+c "
+"\\boldsymbol\\alpha \\cdot \\boldsymbol p +V} \\right)\\Psi =E\\Psi ."
+
+#: ../../source/contents/essentials/relativistic.md:72
+msgid ""
+"The spinor $\\Psi$ can be decomposed in its so-called large and small "
+"components"
+msgstr "旋量 $\\Psi$ 可以分解为其所谓的大分量和小分量"
+
+#: ../../source/contents/essentials/relativistic.md:74
+#, python-brace-format
+msgid ""
+"\\Psi =\n"
+"\\begin{pmatrix}\n"
+"\\Psi_L \\\\\n"
+"\\Psi_S\n"
+"\\end{pmatrix}"
+msgstr ""
+"\\Psi =\n"
+"\\begin{pmatrix}\n"
+"\\Psi_L \\\\\n"
+"\\Psi_S\n"
+"\\end{pmatrix}"
+
+#: ../../source/contents/essentials/relativistic.md:82
+#, python-brace-format
+msgid ""
+"These are obviously coupled through the Dirac equation. More precisely, upon"
+" solving for $\\Psi_{S}$, the following relation is obtained:"
+msgstr "二者显然通过 Dirac 方程相互耦合。更确切地说，对 $\\Psi_{S}$ 求解可得如下关系："
+
+#: ../../source/contents/essentials/relativistic.md:84
+msgid ""
+"\\Psi_{S} =\\frac{1}{2c}\\left(1+\\frac{E-V}{2c^{2} } "
+"\\right)^{-1}\\boldsymbol\\sigma\\cdot\\boldsymbol p \\Psi_{L} =R\\Psi_{L}"
+msgstr ""
+"\\Psi_{S} =\\frac{1}{2c}\\left(1+\\frac{E-V}{2c^{2} } "
+"\\right)^{-1}\\boldsymbol\\sigma\\cdot\\boldsymbol p \\Psi_{L} =R\\Psi_{L}"
+
+#: ../../source/contents/essentials/relativistic.md:88
+msgid "Through the unitary transformation"
+msgstr "通过幺正变换"
+
+#: ../../source/contents/essentials/relativistic.md:90
+#, python-brace-format
+msgid ""
+"U=\n"
+"\\begin{pmatrix}\n"
+"\\Omega_+ & - R^+\\Omega \\\\\n"
+"R\\Omega_+ & \\Omega_-\n"
+"\\end{pmatrix}"
+msgstr ""
+"U=\n"
+"\\begin{pmatrix}\n"
+"\\Omega_+ & - R^+\\Omega \\\\\n"
+"R\\Omega_+ & \\Omega_-\n"
+"\\end{pmatrix}"
+
+#: ../../source/contents/essentials/relativistic.md:98
+#: ../../source/contents/essentials/relativistic.md:270
+msgid "with"
+msgstr "其中"
+
+#: ../../source/contents/essentials/relativistic.md:100
+msgid ""
+"\\Omega_{+} =\\frac{1}{\\sqrt{1+R^{+}R} },\\Omega_{-} =\\frac{1}{\\sqrt{ "
+"1+RR^{+} } }"
+msgstr ""
+"\\Omega_{+} =\\frac{1}{\\sqrt{1+R^{+}R} },\\Omega_{-} =\\frac{1}{\\sqrt{ "
+"1+RR^{+} } }"
+
+#: ../../source/contents/essentials/relativistic.md:104
+msgid "the Hamiltonian can be brought into block-diagonal form"
+msgstr "可以将哈密顿量化为块对角形式"
+
+#: ../../source/contents/essentials/relativistic.md:106
+#, python-brace-format
+msgid ""
+"U^{+}h_{D} U=\n"
+"\\begin{pmatrix}\n"
+"\\tilde h_{++} & 0 \\\\\n"
+"0 & \\tilde h_{--}\n"
+"\\end{pmatrix}"
+msgstr ""
+"U^{+}h_{D} U=\n"
+"\\begin{pmatrix}\n"
+"\\tilde h_{++} & 0 \\\\\n"
+"0 & \\tilde h_{--}\n"
+"\\end{pmatrix}"
+
+#: ../../source/contents/essentials/relativistic.md:113
+msgid ""
+"The (electronic) large component thus has to satisfy the following relation"
+msgstr "（电子的）大分量因此必须满足如下关系"
+
+#: ../../source/contents/essentials/relativistic.md:115
+msgid ""
+"h_{++} \\Psi_{L} =\\Omega_{+} \\left({ h_{++} +h_{\\pm } R+R^{+}\\left({ h_{\\mp\n"
+"} +h_{--} R} \\right)} \\right)\\Omega_{+} \\Psi_{L} =E_{+} \\Psi_{L} ."
+msgstr ""
+"h_{++} \\Psi_{L} =\\Omega_{+} \\left({ h_{++} +h_{\\pm } R+R^{+}\\left({ h_{\\mp\n"
+"} +h_{--} R} \\right)} \\right)\\Omega_{+} \\Psi_{L} =E_{+} \\Psi_{L} ."
+
+#: ../../source/contents/essentials/relativistic.md:120
+#, python-brace-format
+msgid ""
+"The approximate relativistic schemes implemented in ORCA (DKH and ZORA) use "
+"different methods to substitute the exact relation "
+"{eq}`eqn:essentials.relativistic.hamiltonian.largecomponent` with "
+"approximate ones, while the X2C formalism solves the model one-electron "
+"problem exactly."
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:123
+msgid "One-Center Approximation"
+msgstr "单中心近似"
+
+#: ../../source/contents/essentials/relativistic.md:125
+#, python-brace-format
+msgid ""
+"In the one-center approximation, which can be applied to any of the DKH, "
+"ZORA, or X2C methods, the model potential $V$ in "
+"{eq}`eqn:essentials.relativistic.hamiltonian.dirac` only contains one-center"
+" terms, i.e. interactions with other atoms are ignored. This has several "
+"benefits:"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:126
+#, python-brace-format
+msgid ""
+"The unitary decoupling transformation "
+"{eq}`eqn:essentials.relativistic.hamiltonian.unitarydecoupling` only needs "
+"to be solved for each atom type, within the atomic basis, not for the whole "
+"system."
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:127
+msgid "There are no gauge noninvariance errors in ZORA or IORA."
+msgstr "在 ZORA 或 IORA 中不存在由规范不不变性引起的误差。"
+
+#: ../../source/contents/essentials/relativistic.md:128
+msgid ""
+"Most importantly, there are no [picture-change "
+"effects](sec:essentials.relativistic.picturechange) for geometric "
+"perturbations (i.e. gradients/Hessians), because the relativistic correction"
+" is independent of the molecular geometry. Thus, all relativistic methods "
+"can be used for geometry optimizations and frequency calculations at "
+"negligible computational effort, relative to the non-relativistic "
+"calculation."
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:130
+#, python-format
+msgid ""
+"Several papers in the literature show that this approximation is fairly "
+"accurate for the calculation of structural parameters and vibrational "
+"frequencies. Thus, it is enabled by default for DKH and ZORA calculations "
+"that require analytic gradients or Hessians, and indeed such calculations "
+"are not implemented without it (although fully numerical gradients/Hessians "
+"are available). For X2C, picture-change corrections for geometric "
+"perturbations are implemented, so the one-center approximation is not "
+"enabled by default. The approximation can be controlled explicitly via the "
+"simple keywords `!Rel1C` (on) and `!RelFull` (off), or the `OneCenter` "
+"keyword in the `%rel` block."
+msgstr ""
+"文献中的多篇论文表明，该近似对于结构参数和振动频率的计算相当准确。因此，对于需要解析梯度或 Hessian 的 DKH 和 ZORA "
+"计算，默认启用该近似；事实上，不采用该近似时，这类解析导数计算尚未实现（尽管可以使用完全数值的梯度/Hessian）。对于 "
+"X2C，几何微扰的表象变换校正已实现，因此默认不启用单中心近似。该近似可以通过简单关键字 `!Rel1C`（开启）和 "
+"`!RelFull`（关闭）显式控制，也可以通过 `%rel` 块中的 `OneCenter` 关键字控制。"
+
+#: ../../source/contents/essentials/relativistic.md:133
+msgid ""
+"Energies obtained with and without the one-center approximation not "
+"comparable!"
+msgstr "使用与不使用单中心近似得到的能量不可比较！"
+
+#: ../../source/contents/essentials/relativistic.md:139
+msgid "The Regular Approximation"
+msgstr "正则近似"
+
+#: ../../source/contents/essentials/relativistic.md:141
+#, python-brace-format
+msgid ""
+"In the regular approximation, "
+"{eq}`eqn:essentials.relativistic.hamiltonian.largecomponent` is approximated"
+" by"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:143
+msgid "R=\\frac{c}{2c^{2}-V} \\boldsymbol\\sigma \\cdot \\boldsymbol p."
+msgstr "R=\\frac{c}{2c^{2}-V} \\boldsymbol\\sigma \\cdot \\boldsymbol p."
+
+#: ../../source/contents/essentials/relativistic.md:147
+#, python-brace-format
+msgid ""
+"At the zeroth-order level (ZORA), $\\Omega_{\\pm } =1$, so that the ZORA "
+"transformation is simply"
+msgstr "在零阶级别（ZORA）下，$\\Omega_{\\pm } =1$，因此 ZORA 变换简单地取为"
+
+#: ../../source/contents/essentials/relativistic.md:149
+msgid ""
+"U_{\\mathrm{ZORA} } =\n"
+"\\begin{pmatrix}\n"
+"1 & -R^+ \\\\\n"
+"R & 1\n"
+"\\end{pmatrix}"
+msgstr ""
+"U_{\\mathrm{ZORA} } =\n"
+"\\begin{pmatrix}\n"
+"1 & -R^+ \\\\\n"
+"R & 1\n"
+"\\end{pmatrix}"
+
+#: ../../source/contents/essentials/relativistic.md:157
+msgid "and the corresponding Hamiltonian given by"
+msgstr "相应的哈密顿量为"
+
+#: ../../source/contents/essentials/relativistic.md:159
+msgid ""
+"\\tilde{{h} }_{++}^{\\mathrm{ZORA} } =V+c \\boldsymbol\\sigma \\cdot "
+"\\boldsymbol p \\frac{1}{2c^{2}-V}c\\boldsymbol\\sigma \\cdot \\boldsymbol "
+"p."
+msgstr ""
+"\\tilde{{h} }_{++}^{\\mathrm{ZORA} } =V+c \\boldsymbol\\sigma \\cdot "
+"\\boldsymbol p \\frac{1}{2c^{2}-V}c\\boldsymbol\\sigma \\cdot \\boldsymbol "
+"p."
+
+#: ../../source/contents/essentials/relativistic.md:163
+#, python-brace-format
+msgid ""
+"At the infinite-order level (IORA), $\\Omega_{\\pm }$is taken into account, "
+"so that"
+msgstr "在无限阶级别（IORA）下，$\\Omega_{\\pm }$ 也被考虑在内，因此"
+
+#: ../../source/contents/essentials/relativistic.md:165
+msgid ""
+"U_{\\mathrm{IORA} } =U_{\\mathrm{ZORA} }\n"
+"\\begin{pmatrix}\n"
+"\\Omega_+ & 0 \\\\\n"
+"0 & \\Omega_-\n"
+"\\end{pmatrix}"
+msgstr ""
+"U_{\\mathrm{IORA} } =U_{\\mathrm{ZORA} }\n"
+"\\begin{pmatrix}\n"
+"\\Omega_+ & 0 \\\\\n"
+"0 & \\Omega_-\n"
+"\\end{pmatrix}"
+
+#: ../../source/contents/essentials/relativistic.md:173
+msgid "and"
+msgstr "而"
+
+#: ../../source/contents/essentials/relativistic.md:175
+msgid ""
+"\\tilde{{h} }_{++}^{\\mathrm{IORA} } =\\Omega_{+} \\left({ V+c "
+"\\boldsymbol\\sigma \\cdot \\boldsymbol p \\frac{1}{2c^{2}-V}c "
+"\\boldsymbol\\sigma \\cdot \\boldsymbol p} \\right)\\Omega_{+}"
+msgstr ""
+"\\tilde{{h} }_{++}^{\\mathrm{IORA} } =\\Omega_{+} \\left({ V+c "
+"\\boldsymbol\\sigma \\cdot \\boldsymbol p \\frac{1}{2c^{2}-V}c "
+"\\boldsymbol\\sigma \\cdot \\boldsymbol p} \\right)\\Omega_{+}"
+
+#: ../../source/contents/essentials/relativistic.md:179
+msgid ""
+"is the corresponding Hamiltonian. Note that despite the name -- *infinite-"
+"order* regular approximation -- this is still *not* exact."
+msgstr "是相应的哈密顿量。请注意，尽管名为 *无限阶* 正则近似，它仍然 *并非* 精确。"
+
+#: ../../source/contents/essentials/relativistic.md:181
+msgid ""
+"In ORCA, the spin-free (scalar-relativistic) variant of ZORA and IORA are "
+"implemented. These are obtained from those above through the replacement"
+msgstr "ORCA 中实现的是 ZORA 和 IORA 的无自旋（标量相对论）变体。它们由上面的式子经如下替换得到"
+
+#: ../../source/contents/essentials/relativistic.md:183
+msgid ""
+"\\boldsymbol\\sigma \\cdot \\boldsymbol p \\frac{1}{2c^{2}-V} "
+"\\boldsymbol\\sigma \\cdot \\boldsymbol p \\to \\boldsymbol p "
+"\\frac{1}{2c^{2}-V} \\boldsymbol p."
+msgstr ""
+"\\boldsymbol\\sigma \\cdot \\boldsymbol p \\frac{1}{2c^{2}-V} "
+"\\boldsymbol\\sigma \\cdot \\boldsymbol p \\to \\boldsymbol p "
+"\\frac{1}{2c^{2}-V} \\boldsymbol p."
+
+#: ../../source/contents/essentials/relativistic.md:187
+#, python-brace-format
+msgid ""
+"The regular Hamiltonians contain only part of the Darwin term and no mass-"
+"velocity term. A problem with relations "
+"{eq}`eqn:essentials.relativistic.regularapprox.hiora` and "
+"{eq}`eqn:essentials.relativistic.regularapprox.hzora` is that due to the "
+"non-linear dependence of the resulting regular Hamiltonians on $V$, a "
+"constant change of $V$, which in the Dirac and Schrödinger equations will "
+"result in a corresponding change of energy"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:189
+#, python-brace-format
+msgid "E\\to E+\\text{const}"
+msgstr "E\\to E+\\text{const}"
+
+#: ../../source/contents/essentials/relativistic.md:192
+msgid ""
+"does not so in the regular approximation. Several attempts have been made to"
+" circumvent this problem. The scaled ZORA variant is one such procedure. "
+"Another one is given through the introduction of model potentials replacing "
+"$V$. Both approaches are available in ORCA."
+msgstr ""
+"在正则近似中却并非如此。已有多种尝试来规避这一问题，标度 ZORA 变体就是其中之一；另一种做法是引入模型势来替换 $V$。这两种方法在 ORCA "
+"中均可用。"
+
+#: ../../source/contents/essentials/relativistic.md:195
+msgid "The Scaled ZORA Variant"
+msgstr "标度 ZORA 变体"
+
+#: ../../source/contents/essentials/relativistic.md:197
+#, python-brace-format
+msgid ""
+"This variant goes back to van Lenthe et al. {cite}`vanlenthe1994jcp`. The "
+"central observation is that the Hamiltonian"
+msgstr "该变体源自 van Lenthe 等人 {cite}`vanlenthe1994jcp`。其核心观察是：哈密顿量"
+
+#: ../../source/contents/essentials/relativistic.md:199
+msgid ""
+"h_{\\mathrm{scaledZORA} } =\\frac{h_{\\mathrm{ZORA} } }{1+\\left\\langle { \\Psi_{L} \\left|{c \\boldsymbol\\sigma \\cdot \\boldsymbol p \\frac{1}{\\left({ 2c^{2}-V}\n"
+"\\right)^{2} }c \\boldsymbol\\sigma \\cdot \\boldsymbol p} \\right|\\Psi_{L} } \\right\\rangle}"
+msgstr ""
+"h_{\\mathrm{scaledZORA} } =\\frac{h_{\\mathrm{ZORA} } }{1+\\left\\langle { \\Psi_{L} \\left|{c \\boldsymbol\\sigma \\cdot \\boldsymbol p \\frac{1}{\\left({ 2c^{2}-V}\n"
+"\\right)^{2} }c \\boldsymbol\\sigma \\cdot \\boldsymbol p} \\right|\\Psi_{L} } \\right\\rangle}"
+
+#: ../../source/contents/essentials/relativistic.md:203
+#, python-brace-format
+msgid ""
+"produces constant energy-shifts $E\\to E+\\text{const}$ when the potential "
+"$V$ is changed by a constant -- *for hydrogenic ions*. For many-electron "
+"systems, the scaled-ZORA Hamiltonian still does not yield simple, constant "
+"energy shift for $V\\to V+\\text{const}$. But it produces the exact Dirac "
+"energy for hydrogen-like atoms and performs better than the first-order "
+"regular approximation for atomic ionization energies."
+msgstr ""
+"当势 $V$ 发生常数变化时，会产生恒定的能量平移 $E\\to E+\\text{const}$——*对类氢离子而言*。对多电子体系，标度 ZORA "
+"哈密顿量在 $V\\to V+\\text{const}$ 时仍不能给出简单的恒定能量平移。但它能给出类氢原子的精确 Dirac "
+"能量，并且在原子电离能方面优于一阶正则近似。"
+
+#: ../../source/contents/essentials/relativistic.md:206
+msgid "The Regular Approximation with Model Potential"
+msgstr "带模型势的正则近似"
+
+#: ../../source/contents/essentials/relativistic.md:208
+#, python-brace-format
+msgid ""
+"The idea of this approach goes back to Van Wüllen {cite}`vanwuellen1998jcp`,"
+" who suggested the procedure for DFT. However we also use it for other "
+"methods. The scalar relativistic ZORA self-consistent field equation is in "
+"our implementation (in atomic units):"
+msgstr ""
+"这一思路源自 Van Wüllen {cite}`vanwuellen1998jcp`，他针对 DFT "
+"提出了这一做法；不过我们也将其用于其他方法。在我们的实现中（原子单位下），标量相对论 ZORA 自洽场方程为："
+
+#: ../../source/contents/essentials/relativistic.md:210
+msgid ""
+"\\left[{ \\mathrm{\\mathbf{p} }\\frac{c^{2} }{2c^{2}-V }\\mathrm{\\mathbf{p}"
+" }+V_{\\mathrm{eff} } } \\right]\\psi_{i} =\\varepsilon_{i} \\psi_{i}"
+msgstr ""
+"\\left[{ \\mathrm{\\mathbf{p} }\\frac{c^{2} }{2c^{2}-V }\\mathrm{\\mathbf{p}"
+" }+V_{\\mathrm{eff} } } \\right]\\psi_{i} =\\varepsilon_{i} \\psi_{i}"
+
+#: ../../source/contents/essentials/relativistic.md:214
+msgid ""
+"where $c$ is the speed of light. It looks like the normal nonrelativistic "
+"Kohn--Sham equation with the KS potential $V_{\\mathrm{eff} }$:"
+msgstr "其中 $c$ 为光速。它看起来就像带有 KS 势 $V_{\\mathrm{eff} }$ 的常规非相对论 Kohn–Sham 方程："
+
+#: ../../source/contents/essentials/relativistic.md:216
+msgid ""
+"V_{\\mathrm{eff} } \\left({ \\mathrm{\\mathbf{r} }} "
+"\\right)=-\\sum\\limits_A { \\frac{Z_{A} }{\\left|{\\mathrm{\\mathbf{r} "
+"}-\\mathrm{\\mathbf{R} }_{A} } \\right|} } +\\int \\frac{\\rho "
+"\\left(\\mathrm{\\mathbf{r}'} \\right)}{\\left| \\mathrm{\\mathbf{r} } - "
+"\\mathrm{\\mathbf{r}'} \\right|} d\\mathrm{\\mathbf{r}'} + V_{\\text{xc} } "
+"\\left[ \\rho \\right](\\mathbf r)"
+msgstr ""
+"V_{\\mathrm{eff} } \\left({ \\mathrm{\\mathbf{r} }} "
+"\\right)=-\\sum\\limits_A { \\frac{Z_{A} }{\\left|{\\mathrm{\\mathbf{r} "
+"}-\\mathrm{\\mathbf{R} }_{A} } \\right|} } +\\int \\frac{\\rho "
+"\\left(\\mathrm{\\mathbf{r}'} \\right)}{\\left| \\mathrm{\\mathbf{r} } - "
+"\\mathrm{\\mathbf{r}'} \\right|} d\\mathrm{\\mathbf{r}'} + V_{\\text{xc} } "
+"\\left[ \\rho \\right](\\mathbf r)"
+
+#: ../../source/contents/essentials/relativistic.md:220
+#, python-brace-format
+msgid ""
+"($Z_{A}$ is the charge of nucleus $A$ and $R_{A}$ is its position; $\\rho "
+"(r)$ is the total electron density and $V_{xc} \\left[ \\rho \\right]$ the "
+"exchange-correlation potential -- the functional derivative of the exchange-"
+"correlation energy with respect to the density). The kinetic energy operator"
+" $T=-\\frac{1}{2}\\nabla^{2}$ of the nonrelativistic treatment is simply "
+"replaced by the ZORA kinetic energy operator:"
+msgstr ""
+"（$Z_{A}$ 为原子核 $A$ 的电荷，$R_{A}$ 为其位置；$\\rho (r)$ 为总电子密度，$V_{xc} \\left[ \\rho "
+"\\right]$ 为交换相关势——即交换相关能对密度的泛函导数）。非相对论处理中的动能算符 $T=-\\frac{1}{2}\\nabla^{2}$ "
+"直接被 ZORA 动能算符取代："
+
+#: ../../source/contents/essentials/relativistic.md:222
+msgid ""
+"T^{\\mathrm{ZORA} }=\\mathrm{\\mathbf{p} }\\frac{c^{2} }{2c^{2}-V "
+"}\\mathrm{\\mathbf{p} }"
+msgstr ""
+"T^{\\mathrm{ZORA} }=\\mathrm{\\mathbf{p} }\\frac{c^{2} }{2c^{2}-V "
+"}\\mathrm{\\mathbf{p} }"
+
+#: ../../source/contents/essentials/relativistic.md:226
+msgid ""
+"Clearly, in the regions where the potential $V$ is small compared to "
+"$c^{2}$, this operator reduces to the nonrelativistic kinetic energy. $V$ "
+"could be the actual KS potential. However, this would require to solve the "
+"ZORA equations in a special way which demands recalculation of the kinetic "
+"energy in every SCF cycle. This becomes expensive and is also undesirable "
+"since the ZORA method is not gauge invariant and one obtains fairly large "
+"errors from such a procedure unless special precaution is taken. Van Wüllen "
+"{cite}`vanwuellen1998jcp` has therefore argued that it is a reasonable "
+"approximation to replace the potential $V$ with a model potential "
+"$\\tilde{{V} }_{\\mathrm{model} }$ which is constructed as follows:"
+msgstr ""
+"显然，在势 $V$ 相比 $c^{2}$ 很小的区域，该算符退化为非相对论动能。$V$ 可以取实际的 KS 势。然而，这将需要以特殊方式求解 ZORA "
+"方程，要求在每个 SCF 循环中重新计算动能。这既昂贵也不可取，因为 ZORA "
+"方法不是规范不变的，若不采取特殊防范措施，这种做法会带来相当大的误差。因此 Van Wüllen {cite}`vanwuellen1998jcp` "
+"认为，用一个按下述方式构造的模型势 $\\tilde{{V} }_{\\mathrm{model} }$ 来替换势 $V$ 是一种合理的近似："
+
+#: ../../source/contents/essentials/relativistic.md:228
+msgid ""
+"\\tilde{{V} }_{\\mathrm{model} } =-\\sum\\limits_A { \\frac{Z_{A} }{\\left|{"
+" \\mathrm{\\mathbf{r} } -\\mathrm{\\mathbf{R} }_{A} } \\right|} } +\\int "
+"\\frac{\\rho_{\\mathrm{model} } \\left(\\mathrm{\\mathbf{r}'} "
+"\\right)}{\\left| \\mathrm{\\mathbf{r} } -\\mathrm{\\mathbf{r}'} \\right|} "
+"d\\mathrm{\\mathbf{r}'} +V_{\\text{xc} }^{\\text{LDA} } \\left[{ "
+"\\rho^{\\mathrm{model} }} \\right](\\mathbf r)"
+msgstr ""
+"\\tilde{{V} }_{\\mathrm{model} } =-\\sum\\limits_A { \\frac{Z_{A} }{\\left|{"
+" \\mathrm{\\mathbf{r} } -\\mathrm{\\mathbf{R} }_{A} } \\right|} } +\\int "
+"\\frac{\\rho_{\\mathrm{model} } \\left(\\mathrm{\\mathbf{r}'} "
+"\\right)}{\\left| \\mathrm{\\mathbf{r} } -\\mathrm{\\mathbf{r}'} \\right|} "
+"d\\mathrm{\\mathbf{r}'} +V_{\\text{xc} }^{\\text{LDA} } \\left[{ "
+"\\rho^{\\mathrm{model} }} \\right](\\mathbf r)"
+
+#: ../../source/contents/essentials/relativistic.md:232
+msgid ""
+"The model density is constructed as a sum over spherically symmetric "
+"(neutral) atomic densities:"
+msgstr "模型密度由球对称的（中性）原子密度求和构造而成："
+
+#: ../../source/contents/essentials/relativistic.md:234
+msgid ""
+"\\rho_{\\mathrm{model} } \\left({ \\mathrm{\\mathbf{r} }} "
+"\\right)=\\sum\\limits_A { \\rho ^{A}\\left({ \\mathrm{\\mathbf{r} }} "
+"\\right)}"
+msgstr ""
+"\\rho_{\\mathrm{model} } \\left({ \\mathrm{\\mathbf{r} }} "
+"\\right)=\\sum\\limits_A { \\rho ^{A}\\left({ \\mathrm{\\mathbf{r} }} "
+"\\right)}"
+
+#: ../../source/contents/essentials/relativistic.md:238
+msgid ""
+"Thus, this density neither has the correct number of electrons (for charged "
+"species) nor any spin polarization. Yet, in the regions close to the "
+"nucleus, where the relativistic effects matter, it is a reasonable "
+"approximation. The atomic density is expanded in a sum of s-type Gaussian "
+"functions like:"
+msgstr ""
+"因此，该密度既不具有正确的电子数（对带电体系而言），也不包含任何自旋极化。然而，在靠近原子核、相对论效应起作用的区域，它是一种合理的近似。原子密度按下式用"
+" s 型高斯函数的和展开："
+
+#: ../../source/contents/essentials/relativistic.md:240
+msgid ""
+"\\rho^{A}\\left({ \\mathrm{\\mathbf{r} }} \\right)=\\sum\\limits_i { d_{i} "
+"\\exp \\left({-\\alpha_{i} \\left|{ \\mathrm{\\mathbf{r} "
+"}-\\mathrm{\\mathbf{R} }_{A} } \\right|^{2} } \\right)}"
+msgstr ""
+"\\rho^{A}\\left({ \\mathrm{\\mathbf{r} }} \\right)=\\sum\\limits_i { d_{i} "
+"\\exp \\left({-\\alpha_{i} \\left|{ \\mathrm{\\mathbf{r} "
+"}-\\mathrm{\\mathbf{R} }_{A} } \\right|^{2} } \\right)}"
+
+#: ../../source/contents/essentials/relativistic.md:244
+#, python-brace-format
+msgid ""
+"The fit coefficients were determined in three different ways by near basis "
+"set limit scalar relativistic atomic HF calculations and are stored as a "
+"library in the program. The fitting densities are available for elements up "
+"to Rn, as well as the actinoids. Through the variable `ModelDens` the user "
+"can choose between these fits and study the dependence of the results in "
+"this choice (it should be fairly small except, perhaps, with the heavier "
+"elements and the HF densities which are not recommended). The individual "
+"components of the model potential (eq. "
+"{eq}`eqn:essentials.relativistic.zora.modelpot`) can be turned on or off "
+"through the use of the variable `ModelPot`. The available options for these "
+"keywords are listed in {numref}`sec:essentials.relativistic.keywords`. For "
+"example:"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:256
+#, python-brace-format
+msgid ""
+"The ZORA method is highly dependent on numerical integration and it is very "
+"important to pay attention to the subject of radial integration accuracy! By"
+" default, from ORCA 5.0 we consider that during the grid construction and "
+"the defaults should work very well. Only for very problematic cases, "
+"consider using a higher [`IntAcc` "
+"parameter](sec:essentials.numericalintegration.radgrid) or at least to "
+"increase the radial integration accuracy around the heavy atoms using "
+"`SpecialGridAtoms` and `SpecialGridIntAcc` (see "
+"{numref}`sec:essentials.numericalintegration.furtheroptions.specialgrid`)."
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:262
+msgid "The Douglas-Kroll-Hess Method"
+msgstr "Douglas-Kroll-Hess 方法"
+
+#: ../../source/contents/essentials/relativistic.md:264
+#, python-brace-format
+msgid ""
+"The Douglas-Kroll-Hess (DKH) method expands the exact relation "
+"{eq}`eqn:essentials.relativistic.hamiltonian.largecomponent` in the external"
+" potential V. In ORCA the first- and second-order DKH methods are "
+"implemented. The first-order DKH Hamiltonian is given by"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:266
+#, python-brace-format
+msgid "\\tilde{h}_{++}^{(1) } =E_{p} +A_{p} VA_{p} +B_{p} V^{(p) }B_{p},"
+msgstr "\\tilde{h}_{++}^{(1) } =E_{p} +A_{p} VA_{p} +B_{p} V^{(p) }B_{p},"
+
+#: ../../source/contents/essentials/relativistic.md:272
+msgid ""
+"E_{P} =\\sqrt{ c^{4}+c^{2}p^{2} }, \\, A_{p} =\\sqrt{\\frac{E_{p} +c^{2} "
+"}{2E_{p} }}, \\, B_{p} =\\frac{c}{\\sqrt{ 2E_{p} (E_{p} +c^{2}) } }"
+msgstr ""
+"E_{P} =\\sqrt{ c^{4}+c^{2}p^{2} }, \\, A_{p} =\\sqrt{\\frac{E_{p} +c^{2} "
+"}{2E_{p} }}, \\, B_{p} =\\frac{c}{\\sqrt{ 2E_{p} (E_{p} +c^{2}) } }"
+
+#: ../../source/contents/essentials/relativistic.md:276
+msgid "At second order, it reads"
+msgstr "在二阶时，其形式为"
+
+#: ../../source/contents/essentials/relativistic.md:278
+msgid ""
+"\\tilde{{h} }_{++}^{(2) } =\\tilde{{h} }_{++}^{(1) } +\\frac{1}{2}\\left[{ "
+"W_{p},O} \\right]"
+msgstr ""
+"\\tilde{{h} }_{++}^{(2) } =\\tilde{{h} }_{++}^{(1) } +\\frac{1}{2}\\left[{ "
+"W_{p},O} \\right]"
+
+#: ../../source/contents/essentials/relativistic.md:282
+msgid "where"
+msgstr "其中"
+
+#: ../../source/contents/essentials/relativistic.md:284
+msgid ""
+"\\left\\{{ W_{p},E_{p} } \\right\\}=\\beta O, \\, O=A_{p} \\left[{ R_{p},V} "
+"\\right]A_{p}, \\, R_{p} =\\frac{c\\sigma p}{E_{p} +c^{2} }"
+msgstr ""
+"\\left\\{{ W_{p},E_{p} } \\right\\}=\\beta O, \\, O=A_{p} \\left[{ R_{p},V} "
+"\\right]A_{p}, \\, R_{p} =\\frac{c\\sigma p}{E_{p} +c^{2} }"
+
+#: ../../source/contents/essentials/relativistic.md:288
+msgid ""
+"define the second-order contribution. In ORCA, the spin-free part of "
+"$\\tilde{{h} }_{++}^{(2) }$ is implemented."
+msgstr "它们定义了二阶贡献。ORCA 中实现的是 $\\tilde{{h} }_{++}^{(2) }$ 的无自旋部分。"
+
+#: ../../source/contents/essentials/relativistic.md:290
+#, python-brace-format
+msgid ""
+"The occurrence of the relativistic kinetic energy, $E_{P}$, which is not "
+"well-defined in position space, makes a transformation to the "
+"$p^{2}$-eigenspace necessary. Thus any DKH calculation will start with a "
+"decontraction of the basis set, to ensure a good resolution of the identity."
+" Then the non-relativistic kinetic energy is diagonalized and the "
+"$E_{P}$-dependent operators calculated in that space. The potential $V$ and "
+"$V^{(p) }$ are transformed to $p^{2}$-eigenspace. After all contributions "
+"are multiplied to yield the (first- or second-order) Hamiltonian, the "
+"transformation back to AO space is carried out and the basis is "
+"recontracted."
+msgstr ""
+"相对论动能 $E_{P}$ 在位置空间中没有良定义，因此必须变换到 $p^{2}$ 本征空间。因此，任何 DKH "
+"计算都从基组的去收缩开始，以确保恒等算符分解具有良好的精度。随后将非相对论动能对角化，并在该空间中计算依赖 $E_{P}$ 的算符。势 $V$ 与 "
+"$V^{(p) }$ 被变换到 $p^{2}$ 本征空间。在所有贡献相乘得到（一阶或二阶）哈密顿量之后，再变换回 AO 空间，并将基组重新收缩。"
+
+#: ../../source/contents/essentials/relativistic.md:292
+msgid ""
+"The (spin-free) DKH-Hamiltonians contain all spin-free, relativistic "
+"correction terms, e.g. the mass-velocity and Darwin terms. As the potential "
+"enters linearly, no scaling or model potential is necessary to introduce the"
+" correct behaviour of the energy under a change"
+msgstr ""
+"（无自旋的）DKH 哈密顿量包含全部无自旋相对论校正项，例如质量速度项和 Darwin "
+"项。由于势是线性进入的，因此无需标度或模型势即可正确体现能量的如下变化"
+
+#: ../../source/contents/essentials/relativistic.md:294
+#, python-brace-format
+msgid "V\\to V+\\text{const}."
+msgstr "V\\to V+\\text{const}."
+
+#: ../../source/contents/essentials/relativistic.md:297
+msgid ""
+"In all these respects the DKH Hamiltonians are much cleaner than the regular"
+" approximation Hamiltonians."
+msgstr "在这些方面，DKH 哈密顿量都比正则近似哈密顿量干净得多。"
+
+#: ../../source/contents/essentials/relativistic.md:299
+msgid ""
+"The first- or second-order DKH method be requested via the simple input "
+"keywords `DKH1` or `DKH2`, respectively (`DKH` is an alias for the latter), "
+"together with appropriate basis sets:"
+msgstr "一阶或二阶 DKH 方法可分别通过简单输入关键字 `DKH1` 或 `DKH2` 请求（`DKH` 是后者的别名），并配合合适的基组："
+
+#: ../../source/contents/essentials/relativistic.md:305
+#, python-brace-format
+msgid ""
+"For most calculations, no other settings are needed. A full list of "
+"available keywords is given in "
+"{numref}`sec:essentials.relativistic.keywords`."
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:308
+msgid "Magnetic Properties with DKH"
+msgstr "DKH 下的磁性质"
+
+#: ../../source/contents/essentials/relativistic.md:310
+msgid ""
+"For magnetic properties, the DKH transformation and consequently the DKH "
+"Hamiltonian and the corresponding property operators are not unique. "
+"Depending on whether the magnetic field is included in the free-particle "
+"Foldy--Wouthuysen (fpFW) transformation carried out in the first step of the"
+" DKH protocol or not, two different Hamiltonians result. If the magnetic "
+"field is included in the fpFW transformation, the resulting Hamiltonian is a"
+" function of the gauge invariant momentum"
+msgstr ""
+"对于磁性质，DKH 变换以及随之而来的 DKH 哈密顿量和相应性质算符并不唯一。根据磁场是否包含在 DKH 流程第一步所进行的自由粒子 "
+"Foldy–Wouthuysen（fpFW）变换中，会得到两种不同的哈密顿量。若磁场包含在 fpFW 变换中，所得哈密顿量便是规范不变动量的函数"
+
+#: ../../source/contents/essentials/relativistic.md:312
+#, python-brace-format
+msgid "\\boldsymbol{\\pi}=\\textbf{p}+\\textbf{A}."
+msgstr "\\boldsymbol{\\pi}=\\textbf{p}+\\textbf{A}."
+
+#: ../../source/contents/essentials/relativistic.md:314
+#, python-brace-format
+msgid ""
+"It is therefore gauge invariant under gauge transformations of the magnetic "
+"vector potential $\\mathbf A$ and thus are the property operators derived "
+"from it. This is referred to as f$\\pi$FW DKH Hamiltonian. If the magnetic "
+"field is not included in the FW transformation, the resulting Hamiltonian is"
+" a function of the kinetic momentum $\\textbf{p}$ only and thus is not gauge"
+" invariant. The latter Hamiltonian is referred to as fpFW DKH Hamiltonian. A"
+" comparison of both Hamiltonians is given in Table "
+"{numref}`tab:essentials.relativistic.dkh.compare`."
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:319
+#, python-brace-format
+msgid ""
+"Comparison of the properties of the fpFW and fπFW DKH Hamiltonians. For "
+"details see Ref. {cite}`sandhoefer2012jcp`."
+msgstr "fpFW 与 fπFW DKH 哈密顿量性质的比较。详情参见文献 {cite}`sandhoefer2012jcp`。"
+
+#: ../../source/contents/essentials/relativistic.md:323
+msgid "Criterion"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:324
+msgid "fpFW Hamiltonian"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:325
+msgid "fπFW Hamiltonian"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:327
+msgid "Convergence of Eigenvalues to Dirac Eigenvalues"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:328
+msgid "`?`"
+msgstr "`?`"
+
+#: ../../source/contents/essentials/relativistic.md:329
+#: ../../source/contents/essentials/relativistic.md:333
+#: ../../source/contents/essentials/relativistic.md:337
+#: ../../source/contents/essentials/relativistic.md:341
+msgid "`yes`"
+msgstr "`yes`"
+
+#: ../../source/contents/essentials/relativistic.md:331
+msgid "1st order is bounded"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:332
+#: ../../source/contents/essentials/relativistic.md:336
+#: ../../source/contents/essentials/relativistic.md:340
+#: ../../source/contents/essentials/relativistic.md:344
+#: ../../source/contents/essentials/relativistic.md:345
+msgid "`no`"
+msgstr "`no`"
+
+#: ../../source/contents/essentials/relativistic.md:335
+msgid "Reproduces Pauli Hamiltonian"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:339
+msgid "Gauge invariance"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:343
+msgid "Lorentz invariance"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:349
+#, python-brace-format
+msgid ""
+"From this Table, it becomes clear that the f$\\pi$FW DKH Hamiltonian is "
+"clearly preferred over the fpFW Hamiltonian. To obtain the property "
+"operators, it is however necessary to take the derivatives of these "
+"Hamiltonians. It turns out that in the case of the hyperfine-coupling "
+"tensor, the necessary derivatives produce divergent property operators in "
+"the case of the f$\\pi$FW DKH Hamiltonian. This may be due to the unphysical"
+" assumption of a point-dipole as a source of the magnetic field of the "
+"nucleus. As a physical description of the magnetization distribution of the "
+"nucleus is not available due to a lack of experimental data, the "
+"magnetization distribution is assumed to be the same as the charge "
+"distribution of the nucleus, see Section "
+"{ref}`sec:essentials.relativistic.finnuc`. This is unphysical as the "
+"magnetization is caused by the one unpaired nucleon in the nucleus whereas "
+"the charge distribution is generated by the protons in the nucleus. So, "
+"physically, the magnetization should occupy a larger volume in space than "
+"the charge. This might also be the reason why the resulting finite-nucleus "
+"model is insufficient to remedy the divergences in the f$\\pi$FW hyperfine-"
+"coupling tensor. Consequently, the hyperfine-coupling tensor is only "
+"implemented in the version resulting from the fpFW DKH Hamiltonian. In the "
+"case of the g-tensor both versions are implemented and accessible via the "
+"keyword"
+msgstr ""
+"从该表可以清楚地看出，f$\\pi$FW DKH 哈密顿量明显优于 fpFW "
+"哈密顿量。然而，要得到性质算符，必须对这些哈密顿量求导。结果表明，对于超精细耦合张量，在 f$\\pi$FW DKH "
+"哈密顿量的情形下，所需的求导会产生发散的性质算符。这可能是由于把点偶极作为原子核磁场来源这一非物理假设所致。由于缺乏实验数据，无法对核的磁化分布给出物理描述，因此假定磁化分布与核的电荷分布相同，参见"
+" {ref}`sec:essentials.relativistic.finnuc` "
+"节。这是非物理的，因为磁化由核中的一个未配对核子产生，而电荷分布则由核中的质子产生。因此从物理上讲，磁化应在空间中占据比电荷更大的体积。这或许也解释了为什么所得的有限核模型不足以消除"
+" f$\\pi$FW 超精细耦合张量中的发散。因此，超精细耦合张量只实现了由 fpFW DKH 哈密顿量得到的版本。对于 g "
+"张量，两个版本均已实现，并可通过关键字"
+
+#: ../../source/contents/essentials/relativistic.md:357
+#, python-brace-format
+msgid ""
+"By default, this keyword is set to `true`. A detailed form of the property "
+"operators used for the g-tensor and hyperfine-tensors can be found in Ref. "
+"{cite}`sandhoefer2012jcp`."
+msgstr ""
+"默认情况下，该关键字被设置为 `true`。用于 g 张量和超精细张量的性质算符的详细形式见文献 {cite}`sandhoefer2012jcp`。"
+
+#: ../../source/contents/essentials/relativistic.md:362
+msgid "Exact Two-Component Theory (X2C)"
+msgstr "精确二分量理论（X2C）"
+
+#: ../../source/contents/essentials/relativistic.md:364
+#, python-brace-format
+msgid ""
+"The X2C implementation in ORCA closely follows that of Franzke, Weigend, and"
+" their coworkers, described in the references: {cite}`Peng2013` (energy), "
+"{cite}`Franzke2018` (gradient), {cite}`Franzke2022` (EPR hyperfine "
+"coupling), {cite}`Franzke2021a` (NMR spin--spin coupling), "
+"{cite}`Franzke2019` (NMR shielding). These are also consistent with the work"
+" of Gauss and coworkers in refs: {cite}`Cheng2011` (gradient, electric "
+"properties), {cite}`Cheng2011a` (Hessian), {cite}`Cheng2013` (NMR "
+"shielding). However, despite the name, only a scalar relativistic (spin-"
+"free) version is available at present, resulting effectively in a one-"
+"component method (more aptly called \"SF-X2C-1e\"), very similar to the DKH "
+"and ZORA approaches described above. The main difference to the latter two "
+"is that the decoupling of the one-electron Dirac Hamiltonian is exact, "
+"rather than approximate. SF-X2C-1e is implemented in ORCA for energies, "
+"gradients, and various properties (see below) with both a point- and finite "
+"nucleus model."
+msgstr ""
+"ORCA 中的 X2C 实现紧密遵循 Franzke、Weigend "
+"及其合作者的工作，见如下参考文献：{cite}`Peng2013`（能量）、{cite}`Franzke2018`（梯度）、{cite}`Franzke2022`（EPR"
+" 超精细耦合）、{cite}`Franzke2021a`（NMR 自旋-自旋耦合）、{cite}`Franzke2019`（NMR 屏蔽）。这些工作也与"
+" Gauss "
+"及其合作者在下列文献中的工作一致：{cite}`Cheng2011`（梯度、电学性质）、{cite}`Cheng2011a`（Hessian）、{cite}`Cheng2013`（NMR"
+" 屏蔽）。然而，尽管其名称如此，目前只有标量相对论（无自旋）版本可用，实际上这是一种单分量方法（更贴切的名称是“SF-X2C-1e”），与上文所述的 "
+"DKH 和 ZORA 方法非常相似。与后两者的主要区别在于，单电子 Dirac 哈密顿量的解耦是精确的，而非近似的。SF-X2C-1e 在 ORCA "
+"中实现了能量、梯度以及多种性质（见下文）的计算，并同时支持点核模型和有限核模型。"
+
+#: ../../source/contents/essentials/relativistic.md:366
+msgid ""
+"We briefly describe the working equations here, using the notation of the "
+"aforementioned references, which differs somewhat from that in the previous "
+"sections. The one-electron Dirac equation is solved directly:"
+msgstr "这里我们简要描述其工作方程，采用上述文献中的记号，它与前几节的记号略有不同。单电子 Dirac 方程被直接求解："
+
+#: ../../source/contents/essentials/relativistic.md:368
+#, python-brace-format
+msgid ""
+"\\mathbb{D C} = \\mathbb{M C E},\n"
+"\\quad \\mathbb{C} = \\begin{pmatrix} \\mathbf C^{\\mathrm L}_{+} & \\mathbf C^{\\mathrm L}_{-} \\\\ \\mathbf C^{\\mathrm S}_{+} & \\mathbf C^{\\mathrm S}_{-} \\\\ \\end{pmatrix}"
+msgstr ""
+"\\mathbb{D C} = \\mathbb{M C E},\n"
+"\\quad \\mathbb{C} = \\begin{pmatrix} \\mathbf C^{\\mathrm L}_{+} & \\mathbf C^{\\mathrm L}_{-} \\\\ \\mathbf C^{\\mathrm S}_{+} & \\mathbf C^{\\mathrm S}_{-} \\\\ \\end{pmatrix}"
+
+#: ../../source/contents/essentials/relativistic.md:372
+msgid "to obtain the unitary transformation matrix:"
+msgstr "从而得到幺正变换矩阵："
+
+#: ../../source/contents/essentials/relativistic.md:374
+msgid ""
+"\\begin{aligned} \\mathbb{U} &= \\begin{pmatrix} \\mathbf U_{++} & \\mathbf "
+"U_{+-} \\\\ \\mathbf U_{-+} & \\mathbf U_{--} \\\\ \\end{pmatrix} = "
+"\\begin{pmatrix} \\mathbf 1 & -\\mathbf X^\\dagger \\\\ \\mathbf X & "
+"\\mathbf 1 \\\\ \\end{pmatrix} \\begin{pmatrix} \\mathbf R & \\mathbf 0 \\\\"
+" \\mathbf 0 & \\mathbf R' \\\\ \\end{pmatrix} \\\\ \\mathbf X &= \\mathbf "
+"C^{\\mathrm S}_{+} \\left(\\mathbf C^{\\mathrm L}_{+} \\right)^{-1}\\\\ "
+"\\mathbf R &= \\mathbf S^{-\\frac{1}{2} } \\left(\\mathbf S^{-\\frac{1}{2} "
+"}\\tilde{\\mathbf S} \\mathbf S^{-\\frac{1}{2} }\\right)^{-\\frac{1}{2} } "
+"\\mathbf S^{\\frac{1}{2} }\\\\ \\tilde{\\mathbf S} &= \\mathbf S + "
+"\\frac{1}{2c^2}\\mathbf X^\\dagger \\mathbf T \\mathbf X \\end{aligned}"
+msgstr ""
+"\\begin{aligned} \\mathbb{U} &= \\begin{pmatrix} \\mathbf U_{++} & \\mathbf "
+"U_{+-} \\\\ \\mathbf U_{-+} & \\mathbf U_{--} \\\\ \\end{pmatrix} = "
+"\\begin{pmatrix} \\mathbf 1 & -\\mathbf X^\\dagger \\\\ \\mathbf X & "
+"\\mathbf 1 \\\\ \\end{pmatrix} \\begin{pmatrix} \\mathbf R & \\mathbf 0 \\\\"
+" \\mathbf 0 & \\mathbf R' \\\\ \\end{pmatrix} \\\\ \\mathbf X &= \\mathbf "
+"C^{\\mathrm S}_{+} \\left(\\mathbf C^{\\mathrm L}_{+} \\right)^{-1}\\\\ "
+"\\mathbf R &= \\mathbf S^{-\\frac{1}{2} } \\left(\\mathbf S^{-\\frac{1}{2} "
+"}\\tilde{\\mathbf S} \\mathbf S^{-\\frac{1}{2} }\\right)^{-\\frac{1}{2} } "
+"\\mathbf S^{\\frac{1}{2} }\\\\ \\tilde{\\mathbf S} &= \\mathbf S + "
+"\\frac{1}{2c^2}\\mathbf X^\\dagger \\mathbf T \\mathbf X \\end{aligned}"
+
+#: ../../source/contents/essentials/relativistic.md:377
+msgid "which exactly block-diagonalizes the Hamiltonian:"
+msgstr "它将哈密顿量精确块对角化："
+
+#: ../../source/contents/essentials/relativistic.md:379
+#, python-brace-format
+msgid ""
+"\\mathbb{U^\\dagger D U} =\n"
+"  \\begin{pmatrix}\n"
+"  \\mathbf h^{+} & \\mathbf 0 \\\\\n"
+"  \\mathbf 0 & \\mathbf h^{-} \\\\\n"
+"  \\end{pmatrix}"
+msgstr ""
+"\\mathbb{U^\\dagger D U} =\n"
+"  \\begin{pmatrix}\n"
+"  \\mathbf h^{+} & \\mathbf 0 \\\\\n"
+"  \\mathbf 0 & \\mathbf h^{-} \\\\\n"
+"  \\end{pmatrix}"
+
+#: ../../source/contents/essentials/relativistic.md:386
+#, python-brace-format
+msgid ""
+"\\mathbf h^{+} = \n"
+"  \\mathbf R^\\dagger \\mathbf L \\mathbf R"
+msgstr ""
+"\\mathbf h^{+} = \n"
+"  \\mathbf R^\\dagger \\mathbf L \\mathbf R"
+
+#: ../../source/contents/essentials/relativistic.md:391
+#, python-brace-format
+msgid ""
+"\\mathbf L = \\mathbf V + \\mathbf T \\mathbf X + \\mathbf X^\\dagger \\mathbf T \n"
+" +\\mathbf X^\\dagger \\left(\\frac{1}{4c^2} \\mathbf W - \\mathbf T\\right) \\mathbf X"
+msgstr ""
+"\\mathbf L = \\mathbf V + \\mathbf T \\mathbf X + \\mathbf X^\\dagger \\mathbf T \n"
+" +\\mathbf X^\\dagger \\left(\\frac{1}{4c^2} \\mathbf W - \\mathbf T\\right) \\mathbf X"
+
+#: ../../source/contents/essentials/relativistic.md:396
+#, python-brace-format
+msgid ""
+"where $\\mathbf V$, $\\mathbf T$, $\\mathbf S$, and $\\mathbf W$ are the "
+"potential, kinetic, overlap, and relativistic potential ($\\hat p\\,\\hat "
+"V\\hat p$) integral matrices. $\\mathbf h^{+}$ is thus the matrix form of "
+"the relativistically-corrected one-electron Hamiltonian used for the rest of"
+" the calculation."
+msgstr ""
+"其中 $\\mathbf V$、$\\mathbf T$、$\\mathbf S$ 和 $\\mathbf W$ "
+"分别是势、动能、重叠和相对论势（$\\hat p\\,\\hat V\\hat p$）积分矩阵。$\\mathbf h^{+}$ "
+"就是后续计算中所使用的经相对论校正的单电子哈密顿量的矩阵形式。"
+
+#: ../../source/contents/essentials/relativistic.md:398
+#, python-format
+msgid ""
+"Note that the potential operator $\\hat V$ used in the above equations only "
+"includes the electron--nuclear Coulomb interaction. External point charges "
+"may optionally be included via `%rel ModelPot[4]=1` (default 0). This option"
+" affects energy and NMR shielding calculations but it is presently not "
+"available for gradients or Hessians."
+msgstr ""
+"请注意，上述方程中使用的势算符 $\\hat V$ 只包含电子-原子核库仑相互作用。可以选择通过 `%rel ModelPot[4]=1`（默认为 "
+"0）包含外部点电荷。该选项影响能量和 NMR 屏蔽计算，但目前不适用于梯度或 Hessian。"
+
+#: ../../source/contents/essentials/relativistic.md:400
+msgid ""
+"In the simplest case, it is sufficient to add the `X2C` simple keyword to "
+"the input and choose an appropriate basis set:"
+msgstr "在最简单的情况下，只需在输入中加入 `X2C` 简单关键字并选择合适的基组即可："
+
+#: ../../source/contents/essentials/relativistic.md:407
+msgid "DLU Approximation"
+msgstr "DLU 近似"
+
+#: ../../source/contents/essentials/relativistic.md:409
+#, python-brace-format
+msgid ""
+"The diagonal local approximation to the unitary transformation matrix (DLU),"
+" as introduced by Peng and Reiher,{cite}`Peng2012` reduces the computational"
+" cost of the X2C transformation by approximating $\\mathbb U$ (i.e., "
+"$\\mathbf R$ and $\\mathbf X$) as an atomic-block-diagonal matrix. It leads "
+"to very minor loss of accuracy and is particularly suited for "
+"gradient/Hessian calculations."
+msgstr ""
+"Peng 和 Reiher 提出的幺正变换矩阵对角局域近似（DLU）{cite}`Peng2012` 通过把 $\\mathbb U$（即 "
+"$\\mathbf R$ 和 $\\mathbf X$）近似为原子块对角矩阵，降低了 X2C "
+"变换的计算成本。它只带来极小的精度损失，特别适合梯度/Hessian 计算。"
+
+#: ../../source/contents/essentials/relativistic.md:411
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"  \\mathbf R &\\approx \\bigoplus_A \\mathbf R_A\n"
+"&\n"
+"  \\mathbf X &\\approx \\bigoplus_A \\mathbf X_A\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"  \\mathbf R &\\approx \\bigoplus_A \\mathbf R_A\n"
+"&\n"
+"  \\mathbf X &\\approx \\bigoplus_A \\mathbf X_A\\end{aligned}"
+
+#: ../../source/contents/essentials/relativistic.md:416
+#, python-brace-format
+msgid ""
+"where $\\bigoplus_A$ denotes a direct sum of atomic diagonal blocks. Eqs "
+"{eq}`eqn:essentials.relativistic.x2c.dirac`--{eq}`eqn:essentials.relativistic.x2c.lmatrix`"
+" can then be solved independently for diagonal atomic blocks $\\mathbf "
+"h^+_{AA}$. Off-diagonal blocks $\\mathbf h^+_{AB}$ are obtained as:"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:418
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"\\mathbf h^+_{AB} &= \\mathbf R^\\dagger_A \\mathbf L_{AB} \\mathbf R_B \\\\ \\mathbf L_{AB} &= \\mathbf V_{AB} + \\mathbf T_{AB} \\mathbf X_B + \\mathbf X^\\dagger_A \\mathbf T_{AB} + \\mathbf X^\\dagger_A \\left(\\frac{1}{4c^2}\\mathbf W_{AB} - \\mathbf T_{AB}\\right) \\mathbf X_B\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"\\mathbf h^+_{AB} &= \\mathbf R^\\dagger_A \\mathbf L_{AB} \\mathbf R_B \\\\ \\mathbf L_{AB} &= \\mathbf V_{AB} + \\mathbf T_{AB} \\mathbf X_B + \\mathbf X^\\dagger_A \\mathbf T_{AB} + \\mathbf X^\\dagger_A \\left(\\frac{1}{4c^2}\\mathbf W_{AB} - \\mathbf T_{AB}\\right) \\mathbf X_B\\end{aligned}"
+
+#: ../../source/contents/essentials/relativistic.md:421
+msgid ""
+"It is also possible to approximate light atoms $a,b$ (below a certain atomic"
+" number) as non-relativistic:"
+msgstr "也可以将轻原子 $a,b$（低于某一原子序数）近似为非相对论的："
+
+#: ../../source/contents/essentials/relativistic.md:423
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"  \\mathbf X_a &= \\mathbf R_a = \\mathbf I\n"
+"\\\\\n"
+"  \\mathbf W_{ab} &= \\mathbf W_{aB} = \\mathbf 0\n"
+"\\\\\n"
+"  \\mathbf h^+_{ab} &= \\mathbf V_{ab} + \\mathbf T_{ab}\n"
+"\\\\\n"
+"  \\mathbf h^+_{aB} &= \\left(\\mathbf V_{aB} + \\mathbf T_{aB} \\mathbf X_B\\right) \\mathbf R_B\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"  \\mathbf X_a &= \\mathbf R_a = \\mathbf I\n"
+"\\\\\n"
+"  \\mathbf W_{ab} &= \\mathbf W_{aB} = \\mathbf 0\n"
+"\\\\\n"
+"  \\mathbf h^+_{ab} &= \\mathbf V_{ab} + \\mathbf T_{ab}\n"
+"\\\\\n"
+"  \\mathbf h^+_{aB} &= \\left(\\mathbf V_{aB} + \\mathbf T_{aB} \\mathbf X_B\\right) \\mathbf R_B\\end{aligned}"
+
+#: ../../source/contents/essentials/relativistic.md:432
+msgid ""
+"Unlike the one center approximation (which is also available for X2C), all "
+"nuclei are included in the potential operator $\\hat V$."
+msgstr "与单中心近似（它同样可用于 X2C）不同，势算符 $\\hat V$ 中包含所有原子核。"
+
+#: ../../source/contents/essentials/relativistic.md:434
+#, python-brace-format, python-format
+msgid ""
+"The DLU approximation can be requested via the simple input keyword "
+"`!DLU-X2C`. Additional options are available in the `%rel` block (see also "
+"{numref}`sec:essentials.relativistic.keywords`):"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:445
+msgid "X2C Derivatives and Properties"
+msgstr "X2C 导数与性质"
+
+#: ../../source/contents/essentials/relativistic.md:447
+#, python-brace-format
+msgid ""
+"As discussed in {numref}`sec:essentials.relativistic.picturechange`, when "
+"computing properties with relativistic methods, derivatives need to be taken"
+" of the correct Hamiltonian, namely $\\mathbf h^+$ (eq. "
+"{eq}`eqn:essentials.relativistic.x2c.hplus`) in the X2C case. These include "
+"contributions due to the derivatives of $\\mathbf R$ and $\\mathbf X$, which"
+" are often small. Therefore, it is possible to neglect them and save some "
+"computational time via the following option:"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:457
+msgid ""
+"The same setting is applied to all properties for which the X2C correction "
+"is implemented. Currently, these are: geometric gradients, electric dipoles,"
+" quadrupoles, and polarizabilities, electric field gradients, EPR hyperfine "
+"couplings, and NMR shieldings and spin--spin couplings. For the Hessian, the"
+" X2C correction is implemented in a semi-numeric fashion. The DLU "
+"approximation is applied throughout, if requested, and reduces the "
+"computational effort dramatically. Note that for magnetic properties, the "
+"restricted magnetic balance (RMB) for the small component basis functions is"
+" used whenever GIAOs are requested (e.g. NMR shielding), while the "
+"restricted kinetic balance (RKB) is used otherwise (e.g. NMR coupling). The "
+"spin--orbit coupling integrals used for various properties only include a "
+"relativistic correction to the one-electron term, as is the case for DKH."
+msgstr ""
+"该设置适用于所有已实现 X2C 校正的性质。目前包括：几何梯度、电偶极矩、四极矩和极化率、电场梯度、EPR 超精细耦合，以及 NMR 屏蔽和自旋-"
+"自旋耦合。对于 Hessian，X2C 校正以半数值方式实现。若请求了 DLU "
+"近似，则在整个过程中应用它，并可大幅减少计算量。请注意，对于磁性质，只要请求了 GIAO（例如 NMR "
+"屏蔽），小分量基函数就使用受限磁平衡（RMB）；否则使用受限动能平衡（RKB）（例如 NMR "
+"耦合）。用于各种性质的自旋轨道耦合积分只包含对单电子项的相对论校正，DKH 也是如此。"
+
+#: ../../source/contents/essentials/relativistic.md:459
+msgid ""
+"For second derivative properties whose number is proportional to the number "
+"of atoms, e.g. the DSO term of NMR couplings, first derivatives of various "
+"intermediate quantities required for the full X2C second derivative are "
+"stored on disk. The storage requirements can be reduced via the "
+"`StorageLevel` keyword and the missing intermediates will be recomputed on-"
+"the-fly, which of course increases the computation time."
+msgstr ""
+"对于数目正比于原子数的二阶导数性质，例如 NMR 耦合的 DSO 项，完整 X2C 二阶导数所需的各中间量的一阶导数会存储在磁盘上。可以通过 "
+"`StorageLevel` 关键字降低存储需求，缺失的中间量将被即时重新计算，这当然会增加计算时间。"
+
+#: ../../source/contents/essentials/relativistic.md:473
+msgid "Basis Sets in Relativistic Calculations"
+msgstr "相对论计算中的基组"
+
+#: ../../source/contents/essentials/relativistic.md:475
+#, python-brace-format
+msgid ""
+"The different scalar relativistic potentials have different shapes in the "
+"core region. Consequently, each one of them requires specialized all "
+"electron basis sets that are optimized for the Hamiltonian at hand. Such "
+"basis sets have been designed, both as DKH and ZORA recontractions of the "
+"[Ahlrichs](sec:essentials.basisset.builtin.rel.ahlrichs) and "
+"[Karlsruhe](sec:essentials.basisset.builtin.rel.def2) basis sets for "
+"elements up to Kr (for which the original non-relativistic versions are all-"
+"electron), and as purpose-built segmented all-electron relativistically "
+"contracted (SARC) basis sets for elements beyond "
+"Kr.{cite}`Pantazis2008,Buehl2008,Pantazis2009,Pantazis2011,Pantazis2012,Rolfes2020`"
+" For X2C calculations, the [\"x2c-XVPall\" basis "
+"sets](sec:essentials.basisset.builtin.rel.karlsruhex2c) and their variants "
+"are available.{cite}`Weigend2017-x2c-XVP,Weigend2019-x2c-XVP-s` All "
+"available built-in choices are listed in the section "
+"{ref}`sec:essentials.basisset.builtin.rel`."
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:477
+msgid ""
+"An uncontracted all-electron basis set of sufficient size will always work. "
+"Likewise, uncontracted fitting basis sets in all forms of RI calculations "
+"are always appropriate. Use the [`!Decontract` "
+"keyword](par:essentials.basisset.basicusage.decontract) to decontract the "
+"chosen basis set and make it suitable for any relativistic Hamiltonian, as "
+"well as comparisons between them."
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:479
+#, python-brace-format
+msgid ""
+"If large, uncontracted basis sets are used in scalar relativistic "
+"calculations, there is a distinct danger of variational collapse. This "
+"behavior is related to the fact that the relativistic orbitals will diverge "
+"for a point nucleus. ORCA features the Gaussian finite nucleus model of "
+"Dyall and Visscher for DKH and X2C. We recommend to always use this feature "
+"(`FiniteNuc`) in relativistic calculations (see "
+"{numref}`sec:essentials.relativistic.finnuc`)."
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:481
+msgid ""
+"Given the fact relativistic all-electron calculations on heavy element "
+"compounds feature very steep core basis functions, numeric integration, such"
+" as in DFT and COSX, may be challenging. ORCA features automatic procedures "
+"that adapt the integration grids for the presence of steep basis functions. "
+"However, in case you experience strange results, the numeric integration is "
+"one potential source of problem. The cure is to go to larger integration "
+"grids and, in particular, increase the [radial integration "
+"accuracy](sec:essentials.numericalintegration.radgrid) (`IntAcc`)."
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:486
+msgid "Picture-Change Effects"
+msgstr "表象变换效应"
+
+#: ../../source/contents/essentials/relativistic.md:488
+msgid ""
+"Irrespective of which Hamiltonian has been used in the determination of the "
+"wave function, the calculation of properties requires some special care. "
+"This can be understood in two ways: First of all, we changed from the "
+"ordinary Schrödinger Hamiltonian to a more complicated Hamiltonian. As "
+"properties are defined as derivatives of the energy, it is clear that a new "
+"Hamiltonian will yield a new expression for the energy and thus a new and "
+"different expression for the property in question. Another way of seeing "
+"this is that through the transformation $U$, we changed not only the "
+"Hamiltonian but also the wave function. To obtain the property at hand as "
+"the expectation value of the property operator with the wave function, we "
+"have to make sure that property operator and wave function are actually "
+"given in the same space. This is done through a transformation of either the"
+" property operator or the wave function."
+msgstr ""
+"无论在确定波函数时使用了哪种哈密顿量，性质的计算都需要特别小心。这可以从两个方面来理解：首先，我们从普通的 Schrödinger "
+"哈密顿量换成了更复杂的哈密顿量。由于性质被定义为能量的导数，显然新的哈密顿量将给出新的能量表达式，从而给出所论性质的一个新的、不同的表达式。看待这一问题的另一种方式是：通过变换"
+" "
+"$U$，我们不仅改变了哈密顿量，还改变了波函数。要把所论性质表示为性质算符与波函数的期望值，必须确保性质算符与波函数确实处于同一空间中。这通过对性质算符或波函数进行变换来完成。"
+
+#: ../../source/contents/essentials/relativistic.md:490
+#, python-format
+msgid ""
+"In any case, the difference between the non-relativistic and (quasi) "
+"relativistic property operator, evaluated over the (quasi) relativistic wave"
+" function, is called the _picture-change effect_. From what was said above, "
+"this is clearly not a physical effect. It describes how consistently the "
+"quasi relativistic calculation is carried out. A fully consistent "
+"calculation requires the determination of the wave function on the (quasi) "
+"relativistic level as well, as the use of the (quasi) relativistic property "
+"operator. This is obtained by enabling the `PictureChange` option in the "
+"`%rel` block:"
+msgstr ""
+"无论如何，在（准）相对论波函数上求值时，非相对论性质算符与（准）相对论性质算符之间的差别被称为 "
+"_表象变换效应_。从上述内容可以清楚地看出，这显然不是一种物理效应。它描述的是准相对论计算执行的一致程度。完全一致的计算要求既在（准）相对论水平上确定波函数，也使用（准）相对论性质算符。这可以通过启用"
+" `%rel` 块中的 `PictureChange` 选项来实现："
+
+#: ../../source/contents/essentials/relativistic.md:498
+msgid ""
+"It may be that the (quasi) relativistic and non-relativistic property "
+"operator do produce similar results. In this case, a calculation with "
+"picture-change turned off (`PictureChange=0`) may be a good approximation. "
+"This is often the case for valence shell-dominated properties, such as the "
+"eletric dipole and polarizability. On the other hand, property calculations "
+"involving operators that carry inverse powers of the electron-nucleus "
+"distance can be wildly inaccurate if picture change effects are ignored. It "
+"is therefore highly recommended to turn on picture-change in all (quasi) "
+"relativistic property calculations!"
+msgstr ""
+"（准）相对论性质算符与非相对论性质算符可能确实给出相似的结果。在这种情况下，关闭表象变换（`PictureChange=0`）的计算可能是很好的近似。对于以价壳层为主的性质，例如电偶极矩和极化率，情况往往如此。另一方面，对于涉及含电子-"
+"原子核距离负幂次算符的性质计算，如果忽略表象变换效应，结果可能严重不准。因此，强烈建议在所有（准）相对论性质计算中开启表象变换！"
+
+#: ../../source/contents/essentials/relativistic.md:500
+msgid ""
+"For DKH2, the fully consistent picture-change effects are obtained using the"
+" same transformation order for the property operator as for the one-electron"
+" Hamiltonian, i.e. setting `PictureChange=2`, while with `PictureChange=1` "
+"only first-order changes on the property operators are taken into account, "
+"which reduces the computational cost. However, since this is in no way a "
+"significant reduction, this choice is not recommended."
+msgstr ""
+"对于 DKH2，对性质算符采用与单电子哈密顿量相同的变换阶数即可得到完全一致的表象变换效应，即设置 `PictureChange=2`；而使用 "
+"`PictureChange=1` 时只考虑性质算符上的一阶变化，这会降低计算成本。但由于这丝毫算不上显著的节省，因此不推荐这种选择。"
+
+#: ../../source/contents/essentials/relativistic.md:502
+#, python-brace-format
+msgid ""
+"A similar argument applies to X2C, where `PictureChange=2` is the formally "
+"correct approach and `PictureChange=1` is an approximate treatment (see "
+"{ref}`sec:essentials.relativistic.x2c.props`)."
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:504
+msgid ""
+"By default, ORCA tries to choose the most appropriate value  of the "
+"`PictureChange` variable depending on the requested properties, as described"
+" below (and issues a warning at the start of the output), but explicit user "
+"input is always respected."
+msgstr ""
+"默认情况下，ORCA 会根据所请求的性质尝试为 `PictureChange` "
+"变量选择最合适的取值，如下所述（并在输出开头发出警告），但用户显式指定的取值始终得到遵循。"
+
+#: ../../source/contents/essentials/relativistic.md:505
+msgid ""
+"For geometric perturbations with DKH or ZORA the [one-center "
+"approximation](sec:essentials.relativistic.hamiltonian.1c) is activated and "
+"picture-change corrections are not needed. With X2C, `PictureChange=1` is "
+"chosen, because it significantly reduces the computational cost."
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:506
+msgid ""
+"For other properties, in particular core-sensitive ones (i.e. in EPR/NMR), "
+"the full picture-change correction is applied."
+msgstr "对于其他性质，特别是对芯区敏感的性质（即 EPR/NMR 中的性质），则施加完整的表象变换校正。"
+
+#: ../../source/contents/essentials/relativistic.md:507
+msgid ""
+"Certain combinations of relativistic Hamiltonian and property operator are "
+"not implemented, in which case ORCA prints a warning, or aborts entirely if "
+"picture change effects are expected to be significant."
+msgstr "某些相对论哈密顿量与性质算符的组合尚未实现，此时 ORCA 会打印警告；若预计表象变换效应显著，则会完全中止。"
+
+#: ../../source/contents/essentials/relativistic.md:510
+msgid "Finite Nucleus Model"
+msgstr "有限核模型"
+
+#: ../../source/contents/essentials/relativistic.md:512
+#, python-brace-format, python-format
+msgid ""
+"Composite particles like nuclei have, as opposed to elementary particles, a "
+"certain spatial extent. While the point-charge approximation for nuclei is "
+"in general very good in nonrelativistic calculations, in relativistic "
+"calculations it might lead to non-negligible errors. A finite-nucleus model "
+"is implemented in ORCA -- the Gaussian nucleus model of Ref. "
+"{cite}`visscher1997atom` -- and is available for DKH and X2C (but not ZORA) "
+"calculations in the ORCA program package. It is accessible from the `%rel` "
+"block via"
+msgstr ""
+"与基本粒子不同，像原子核这样的复合粒子具有一定的空间延展。虽然在非相对论计算中，原子核的点电荷近似通常非常好，但在相对论计算中，它可能导致不可忽略的误差。ORCA"
+" 中实现了一种有限核模型——文献 {cite}`visscher1997atom` 的高斯核模型——在 ORCA 程序包中可用于 DKH 和 "
+"X2C（但不包括 ZORA）计算。可通过 `%rel` 块如下访问："
+
+#: ../../source/contents/essentials/relativistic.md:520
+msgid ""
+"By default, this keyword is set to `false`. If the keyword is set to `true`,"
+" finite-nucleus effects are considered in the following integrals:"
+msgstr "默认情况下，该关键字被设置为 `false`。若将该关键字设为 `true`，则在下列积分中考虑有限核效应："
+
+#: ../../source/contents/essentials/relativistic.md:522
+msgid "nucleus potential $V$ and its nuclear derivatives;"
+msgstr "核势 $V$ 及其核导数；"
+
+#: ../../source/contents/essentials/relativistic.md:523
+#, python-brace-format
+msgid "relativistic potential integral $V^{(p) }$ in DKH and X2C;"
+msgstr "DKH 和 X2C 中的相对论势积分 $V^{(p) }$；"
+
+#: ../../source/contents/essentials/relativistic.md:524
+msgid "one-electron part of the spin-orbit (SOC) integrals;"
+msgstr "自旋轨道（SOC）积分的单电子部分；"
+
+#: ../../source/contents/essentials/relativistic.md:525
+msgid "electric-field gradient (EFG);"
+msgstr "电场梯度（EFG）；"
+
+#: ../../source/contents/essentials/relativistic.md:526
+msgid "contact density integral;"
+msgstr "接触密度积分；"
+
+#: ../../source/contents/essentials/relativistic.md:527
+msgid ""
+"Fermi-contact and spin-dipole terms of the EPR hyperfine coupling; and NMR "
+"indirect spin-spin coupling tensors;"
+msgstr "EPR 超精细耦合的 Fermi 接触项和自旋偶极项；以及 NMR 间接自旋-自旋耦合张量；"
+
+#: ../../source/contents/essentials/relativistic.md:528
+msgid "nucleus-orbit coupling integral;"
+msgstr "核–轨道耦合积分；"
+
+#: ../../source/contents/essentials/relativistic.md:529
+msgid "angular-momentum integral;"
+msgstr "角动量积分；"
+
+#: ../../source/contents/essentials/relativistic.md:530
+msgid "NMR shielding integrals over GIAOs."
+msgstr "基于 GIAO 的 NMR 屏蔽积分。"
+
+#: ../../source/contents/essentials/relativistic.md:533
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/essentials/relativistic.md:538
+msgid "Simple input keywords for relativistic methods."
+msgstr "相对论方法的简单输入关键字。"
+
+#: ../../source/contents/essentials/relativistic.md:542
+#: ../../source/contents/essentials/relativistic.md:584
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/essentials/relativistic.md:543
+#: ../../source/contents/essentials/relativistic.md:586
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/essentials/relativistic.md:545
+msgid "`DKH1`"
+msgstr "`DKH1`"
+
+#: ../../source/contents/essentials/relativistic.md:546
+msgid "Activate the first-order DKH Hamiltonian"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:548
+msgid "`DKH2`"
+msgstr "`DKH2`"
+
+#: ../../source/contents/essentials/relativistic.md:549
+#: ../../source/contents/essentials/relativistic.md:552
+msgid "Activate the second-order DKH Hamiltonian"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:551
+#: ../../source/contents/essentials/relativistic.md:589
+msgid "`DKH`"
+msgstr "`DKH`"
+
+#: ../../source/contents/essentials/relativistic.md:554
+#: ../../source/contents/essentials/relativistic.md:593
+msgid "`ZORA`"
+msgstr "`ZORA`"
+
+#: ../../source/contents/essentials/relativistic.md:555
+msgid "Activate the ZORA Hamiltonian"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:557
+#: ../../source/contents/essentials/relativistic.md:597
+msgid "`IORA`"
+msgstr "`IORA`"
+
+#: ../../source/contents/essentials/relativistic.md:558
+msgid "Activate the IORA Hamiltonian"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:560
+#: ../../source/contents/essentials/relativistic.md:605
+msgid "`X2C`"
+msgstr "`X2C`"
+
+#: ../../source/contents/essentials/relativistic.md:561
+msgid "Activate the X2C Hamiltonian"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:563
+msgid "`DLU-X2C`"
+msgstr "`DLU-X2C`"
+
+#: ../../source/contents/essentials/relativistic.md:564
+msgid "Activate the X2C Hamiltonian in the DLU approximation"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:566
+msgid "`RelDLU`"
+msgstr "`RelDLU`"
+
+#: ../../source/contents/essentials/relativistic.md:567
+msgid ""
+"Enable the [DLU approximation](sec:essentials.relativistic.x2c.dlu) (X2C "
+"only)"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:569
+msgid "`Rel1C`"
+msgstr "`Rel1C`"
+
+#: ../../source/contents/essentials/relativistic.md:570
+msgid ""
+"Enable the [one-center "
+"approximation](sec:essentials.relativistic.hamiltonian.1c)"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:572
+msgid "`RelFull`"
+msgstr "`RelFull`"
+
+#: ../../source/contents/essentials/relativistic.md:573
+msgid "Disable the one-center and DLU approximations"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:581
+#, python-format
+msgid "`%rel` block input keywords for relativistic methods."
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:585
+msgid "Options"
+msgstr "选项"
+
+#: ../../source/contents/essentials/relativistic.md:588
+msgid "`Method`"
+msgstr "`Method`"
+
+#: ../../source/contents/essentials/relativistic.md:590
+msgid "Aktivate DKH scalar relativistic Hamiltonian"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:594
+msgid "Aktivate ZORA scalar relativistic Hamiltonian"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:598
+msgid "Aktivate IORA scalar relativistic Hamiltonian"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:601
+msgid "`IORAmm`"
+msgstr "`IORAmm`"
+
+#: ../../source/contents/essentials/relativistic.md:602
+msgid ""
+"Aktivate IORA scalar relativistic Hamiltonian with van Wuellens modified "
+"metric"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:606
+msgid "Aktivate X2C scalar relativistic Hamiltonian"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:608
+msgid "`ModelPot`"
+msgstr "`ModelPot`"
+
+#: ../../source/contents/essentials/relativistic.md:609
+msgid "`1,1,1,1,0`"
+msgstr "`1,1,1,1,0`"
+
+#: ../../source/contents/essentials/relativistic.md:610
+msgid ""
+"`<VeN>, <VC>, <VXa>, <VLDA>, <VPC>` Flags for model potential (1: included, "
+"0: not included). `<VeN>`: nuclear attraction;  `<VC>`: Coulomb (ZORA/IORA "
+"only);  `<VXa>`: Xalpha (ZORA/IORA only);  `<VLDA>`: VWN-5 correlation "
+"(ZORA/IORA only);  `<VPC>`: point charges (X2C only)"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:618
+msgid "`ModelDens`"
+msgstr "`ModelDens`"
+
+#: ../../source/contents/essentials/relativistic.md:619
+msgid "`rhoDKH`"
+msgstr "`rhoDKH`"
+
+#: ../../source/contents/essentials/relativistic.md:620
+msgid ""
+"Use DKH4 model densities (default). Defines the type of fitted atomic "
+"density that enters the Coulomb potential part of the model potential (has "
+"no effect when using DKH)."
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:623
+msgid "`rhoZORA`"
+msgstr "`rhoZORA`"
+
+#: ../../source/contents/essentials/relativistic.md:624
+msgid "Use ZORA model densities."
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:627
+msgid "`rhoHF`"
+msgstr "`rhoHF`"
+
+#: ../../source/contents/essentials/relativistic.md:628
+msgid "Use Hartree-Fock model densities."
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:630
+msgid "`OneCenter`"
+msgstr "`OneCenter`"
+
+#: ../../source/contents/essentials/relativistic.md:631
+msgid "`false`"
+msgstr "`false`"
+
+#: ../../source/contents/essentials/relativistic.md:632
+msgid ""
+"If true, use the [one-center "
+"approximation](sec:essentials.relativistic.hamiltonian.1c). Results in an "
+"approximate treat-ment of relativistic effects but enables geometry "
+"optimizations with all methods and potentials. In addition one gets no gauge"
+" noninvariance errors in ZORA or IORA."
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:634
+msgid "`C`"
+msgstr "`C`"
+
+#: ../../source/contents/essentials/relativistic.md:635
+msgid "`137.0359895`"
+msgstr "`137.0359895`"
+
+#: ../../source/contents/essentials/relativistic.md:636
+msgid "Specify speed of light used (in a.u.). Synonyms: `VELIT`, `Velocity`"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:638
+msgid "`PictureChange`"
+msgstr "`PictureChange`"
+
+#: ../../source/contents/essentials/relativistic.md:639
+#: ../../source/contents/essentials/relativistic.md:687
+#: ../../source/contents/essentials/relativistic.md:691
+msgid "`0`"
+msgstr "`0`"
+
+#: ../../source/contents/essentials/relativistic.md:640
+msgid ""
+"No [picture change](sec:essentials.relativistic.picturechange) for "
+"properties. Determined automatically by default."
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:643
+#: ../../source/contents/essentials/relativistic.md:656
+#: ../../source/contents/essentials/relativistic.md:695
+msgid "`1`"
+msgstr "`1`"
+
+#: ../../source/contents/essentials/relativistic.md:644
+msgid ""
+"Include [picture change](sec:essentials.relativistic.picturechange) for "
+"properties."
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:648
+#: ../../source/contents/essentials/relativistic.md:662
+#: ../../source/contents/essentials/relativistic.md:699
+msgid "`2`"
+msgstr "`2`"
+
+#: ../../source/contents/essentials/relativistic.md:649
+#, python-brace-format
+msgid ""
+"For DKH use second-order DKH transformation (see section [picture "
+"change](sec:essentials.relativistic.picturechange)). For X2C include the "
+"response of the unitary decoupling transformation (see section "
+"{ref}`sec:essentials.relativistic.x2c`)"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:651
+msgid "`FiniteNuc`"
+msgstr "`FiniteNuc`"
+
+#: ../../source/contents/essentials/relativistic.md:652
+#: ../../source/contents/essentials/relativistic.md:673
+#: ../../source/contents/essentials/relativistic.md:683
+msgid "`false`/`true`"
+msgstr "`false`/`true`"
+
+#: ../../source/contents/essentials/relativistic.md:653
+msgid ""
+"Whether to use the [finite nucleus "
+"model](sec:essentials.relativistic.finnuc) (DKH or X2C). Default = `false`."
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:655
+msgid "`PrintLevel`"
+msgstr "`PrintLevel`"
+
+#: ../../source/contents/essentials/relativistic.md:657
+#, python-format
+msgid ""
+"How much relativistics-related output to print (0-4). Alias for `%output "
+"Print[P_Rel]`"
+msgstr "打印多少与相对论相关的输出（0-4）。`%output Print[P_Rel]` 的别名"
+
+#: ../../source/contents/essentials/relativistic.md:659
+#, python-brace-format
+msgid "{cspan}`2` *DKH specific:*"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:661
+msgid "`Order`"
+msgstr "`Order`"
+
+#: ../../source/contents/essentials/relativistic.md:663
+msgid "Set order of DKH Hamiltonian (1 or 2)"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:665
+msgid "`fpFWtrafo`"
+msgstr "`fpFWtrafo`"
+
+#: ../../source/contents/essentials/relativistic.md:666
+msgid "`true` / `false`"
+msgstr "`true` / `false`"
+
+#: ../../source/contents/essentials/relativistic.md:667
+#, python-brace-format
+msgid ""
+"Kind of Foldy-Wouthuysen transformation used for EPR with DKH (see "
+"{numref}`sec:essentials.relativistic.dkh.magnetic`).  `true`: fpFW; `false`:"
+" fπFW"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:670
+#, python-brace-format
+msgid "{cspan}`2` *ZORA specific:*"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:672
+msgid "`ScaleZORA`"
+msgstr "`ScaleZORA`"
+
+#: ../../source/contents/essentials/relativistic.md:674
+msgid "Whether to scale the orbital energies (single points only)"
+msgstr "是否对轨道能量进行标度（仅限单点计算）"
+
+#: ../../source/contents/essentials/relativistic.md:676
+msgid "`Xalpha`"
+msgstr "`Xalpha`"
+
+#: ../../source/contents/essentials/relativistic.md:677
+msgid "`0.7`"
+msgstr "`0.7`"
+
+#: ../../source/contents/essentials/relativistic.md:678
+msgid "Default value for Xalpha potential. Has effect only if VXa is included"
+msgstr "Xalpha 势的默认值。仅在包含 VXa 时有效"
+
+#: ../../source/contents/essentials/relativistic.md:680
+#, python-brace-format
+msgid "{cspan}`2` *X2C specific:*"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:682
+msgid "`DLU`"
+msgstr "`DLU`"
+
+#: ../../source/contents/essentials/relativistic.md:684
+msgid ""
+"If true, use the [DLU approximation](sec:essentials.relativistic.x2c.dlu) "
+"for X2C (mutually exclusive with `OneCenter`)"
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:686
+msgid "`LightAtomThresh`"
+msgstr "`LightAtomThresh`"
+
+#: ../../source/contents/essentials/relativistic.md:688
+msgid ""
+"Highest atomic number treated as non-relativistic in the [DLU "
+"approximation](sec:essentials.relativistic.x2c.dlu)."
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:690
+msgid "`StorageLevel`"
+msgstr "`StorageLevel`"
+
+#: ../../source/contents/essentials/relativistic.md:692
+msgid ""
+"X2C intermediate storage level. `0` = do not store anything (not always "
+"available)."
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:696
+msgid "Store integral derivatives."
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:700
+msgid "`1` + derivatives of R and X (default, minimum for DLU)."
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:703
+msgid "`3`"
+msgstr "`3`"
+
+#: ../../source/contents/essentials/relativistic.md:704
+msgid "`2` + derivatives of L."
+msgstr ""
+
+#: ../../source/contents/essentials/relativistic.md:707
+msgid "`4`"
+msgstr "`4`"
+
+#: ../../source/contents/essentials/relativistic.md:708
+#, python-brace-format
+msgid "`3` + derivatives of \\tilde{S}."
+msgstr "`3` + derivatives of \\tilde{S}."
+
+#: ../../source/contents/essentials/relativistic.md:711
+msgid "`5`"
+msgstr "`5`"
+
+#: ../../source/contents/essentials/relativistic.md:712
+msgid "`4` + derivatives of of D and M."
+msgstr ""

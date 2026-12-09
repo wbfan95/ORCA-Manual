@@ -1,0 +1,2802 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/modelchemistries/mrci.md:5
+msgid ""
+"Multireference Configuration Interaction and Pertubation Theory "
+"(uncontracted)"
+msgstr "多参考组态相互作用与微扰理论（非收缩）"
+
+#: ../../source/contents/modelchemistries/mrci.md:7
+msgid ""
+"The multireference correlation module (`orca_mrci`) is designed for "
+"traditional (uncontracted) approaches (configuration interaction, MR-CI, and"
+" perturbation theory, MR-PT), which is the main focus of this section. For "
+"clarification, these approaches have in common that they consider "
+"excitations from each and every configuration state function (CSF) of the "
+"reference wavefunction. Hence, the  computational cost of such approaches "
+"grows rapidly with the size of the reference space (e.g. CAS-CI). "
+"Furthermore, all integrals must be kept in memory to be efficient, which "
+"further  limits the field of application."
+msgstr ""
+"多参考相关模块（`orca_mrci`）是为传统（非收缩）方法——组态相互作用 MR-CI 与微扰理论 MR-"
+"PT——设计的，这也是本节的重点。需要说明的是，这些方法的共同之处在于：它们考虑从参考波函数的每一个组态态函数（CSF）出发的激发。因此，此类方法的计算成本随参考空间的增大而迅速增长（例如"
+" CAS-CI）。此外，为保证效率，所有积分都必须保存在内存中，这进一步限制了其应用范围。"
+
+#: ../../source/contents/modelchemistries/mrci.md:16
+msgid ""
+"Internally contracted multireference approaches, such as [N-electron Valence"
+" State Perturbation Theory (NEVPT2)](sec:modelchemistries.nevpt2), do not "
+"share these bottlenecks. Here, excitations are defined with respect to the "
+"entire reference wavefunction. A number of internally contracted approaches "
+"([NEVPT2](sec:modelchemistries.nevpt2), "
+"[NEVPT4(SD)](sec:modelchemistries.autoci.ficnevpt.nevpt4), [FIC-"
+"MRCC](sec:modelchemistries.autoci.ficmrcc2), [RIC-"
+"MRCC](sec:modelchemistries.autoci.ricmrcc) and [FIC-"
+"MRCI](#sec:modelchemistries.autoci.ficmrci)) are available and described "
+"elsewhere in the manual."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mrci.md:22
+msgid ""
+"NEVPT2 is typically the method of choice as it is fast and easy to use. It "
+"is highly recommended to check the respective section, when new to the "
+"field. The following chapter focuses on the traditional multi-reference "
+"approaches as part of the `orca_mrci` module."
+msgstr ""
+"NEVPT2 通常是首选方法，因为它快速且易于使用。强烈建议初涉该领域的读者阅读相应章节。下一章将重点介绍作为 `orca_mrci` "
+"模块一部分的传统多参考方法。"
+
+#: ../../source/contents/modelchemistries/mrci.md:29
+msgid "Introductory Remarks"
+msgstr "概述"
+
+#: ../../source/contents/modelchemistries/mrci.md:30
+msgid ""
+"All of the approaches in `orca_mrci`are uncontracted and start with  a "
+"reference wavefunction that consists of multiple configurations (orbital "
+"occupation patterns). While the molecular orbitals typically arise from a "
+"CASSCF calculation, the reference wavefunction is not restricted to a "
+"complete active space (CAS). Restrictive active spaces (RAS) or arbitrary "
+"list of configurations can be defined in the `refs`sub-block."
+msgstr ""
+"`orca_mrci` 中的所有方法都是非收缩的，它们从一个由多个组态（轨道占据模式）构成的参考波函数出发。分子轨道通常来自 CASSCF "
+"计算，但参考波函数并不限于完全活性空间（CAS）。限制性活性空间（RAS）或任意的组态列表可以在 `refs` 子块中定义。"
+
+#: ../../source/contents/modelchemistries/mrci.md:35
+#, python-brace-format
+msgid ""
+"The total wavefunction is constructed by considering single and double "
+"excitations out of the reference configurations. These excited "
+"configurations are then used to generate configuration state functions (CSF)"
+" that have the proper spin and spatial symmetry. The number of wavefunction "
+"parameters rapidly grows with the number of reference functions. The "
+"orca_mrci module features a set of truncation criteria (`TSel, TPre, TNat`) "
+"that help to reduce the number of wavefunction parameters. Furthermore, by "
+"default, the program only considers reference configurations that already "
+"have the target spin and spatial symmetry. There are situations, where this "
+"is undesired and the restrictions can be lifted with the keyword "
+"`rejectinvalidrefs false`. For more information on the theory, the program "
+"module as well as its usage we recommend the review article by Neese et "
+"al.{cite}`neese_advanced_2007`. A tutorial type introduction to the subject "
+"is presented in chapter {ref}`sec:modelchemistries.mrci` of the manual and "
+"more examples in the CASSCF tutorial."
+msgstr ""
+"总波函数通过考虑参考组态的单激发与双激发来构建。这些激发组态随后被用来生成具有正确自旋和空间对称性的组态态函数（CSF）。波函数参数的数目随参考函数数目的增加而迅速增长。orca_mrci"
+" 模块提供了一组截断判据（`TSel, TPre, "
+"TNat`），有助于减少波函数参数的数目。此外，程序默认只考虑已具有目标自旋和空间对称性的参考组态。某些情况下这是不符合需要的，此时可以用关键字 "
+"`rejectinvalidrefs false` 解除这些限制。关于理论、程序模块及其用法的更多信息，我们推荐阅读 Neese "
+"等人的综述文章{cite}`neese_advanced_2007`。手册第 {ref}`sec:modelchemistries.mrci` "
+"章对该主题作了教程式介绍，CASSCF 教程中还有更多示例。"
+
+#: ../../source/contents/modelchemistries/mrci.md:53
+msgid ""
+"Although there has been quite a bit of experience with it, this part of the "
+"program is still somewhat hard to use and requires patience and careful "
+"testing before the results should be accepted. While we try to make your "
+"life as easy as possible, you have to be aware that ultimately any "
+"meaningful multireference *ab initio* calculation requires more insight and "
+"planning from the user side than standard SCF or DFT calculation or single "
+"reference correlation approaches like MP2 -- so don't be fainthearted! You "
+"should also be aware that with multireference methods it is very easy to let"
+" a large computer run for a long time and still to not produce a meaningful "
+"result -- your insight is a key ingredient to a successful application! "
+"Below a few examples illustrate some basic uses of the `orca_mrci` module."
+msgstr ""
+"尽管已积累了相当多的使用经验，程序的这一部分仍然不太容易上手，在结果被接受之前需要耐心和仔细的测试。虽然我们尽力让用户用得轻松，但必须意识到，任何有实际意义的多参考"
+" *ab initio* 计算终究比标准 SCF 或 DFT 计算、或 MP2 "
+"之类的单参考相关方法需要用户投入更多的洞察与规划——所以不要畏难！还应当意识到，使用多参考方法时，很容易让大型计算机长时间运行却得不到有意义的结果——用户的洞察力是成功应用的关键要素！下面几个示例展示了"
+" `orca_mrci` 模块的一些基本用法。"
+
+#: ../../source/contents/modelchemistries/mrci.md:66
+msgid "RI-approximation"
+msgstr "RI 近似"
+
+#: ../../source/contents/modelchemistries/mrci.md:68
+msgid ""
+"First of all, it is important to understand that the default mode of the MR-"
+"CI module in its present implementation performs a full integral "
+"transformation from the AO to the MO basis. This becomes very laborious and "
+"extremely memory intensive beyond approximately 200 MOs that are included in"
+" the CI. Alternatively, one can construct molecular electron-electron "
+"repulsion integrals from the resolution of the identity (RI) approximation. "
+"*Thus a meaningful auxiliary basis set must be provided if this option is "
+"chosen*. We recommend the fitting bases developed by the TurboMole "
+"developers for MP2 calculations. These give accurate transition energies; "
+"however, the error in the total energies is somewhat higher and may be on "
+"the order of 1 mEh or so. Check `IntMode` to change the default mode for the"
+" integral transformation. Note that in either way, the individually "
+"selecting MRCI module requires to have all integrals in memory which sets a "
+"limit on the size of the molecule that can be studied."
+msgstr ""
+"首先需要理解，在目前的实现中，MR-CI 模块的默认模式会执行从 AO 基到 MO 基的完整积分变换。当 CI 中包含的 MO 数超过约 200 "
+"时，这一步会变得非常费力且极其耗内存。另一种做法是利用恒等算符分解（RI）近似来构造分子的电子-"
+"电子排斥积分。*因此，如果选择该选项，必须提供合适的辅助基组*。我们推荐 TurboMole 开发者为 MP2 "
+"计算开发的拟合基组。它们能给出准确的跃迁能；但总能量误差略高，可能在 1 mEh 的量级。可通过 `IntMode` "
+"更改积分变换的默认模式。请注意，无论采用哪种方式，逐个选择（individually selecting）的 MRCI "
+"模块都要求把所有积分存放在内存中，这就限制了可研究分子的大小。"
+
+#: ../../source/contents/modelchemistries/mrci.md:84
+msgid "Individual Selection"
+msgstr "逐个选择"
+
+#: ../../source/contents/modelchemistries/mrci.md:86
+msgid ""
+"Secondly, it is important to understand that the MR-CI module is of the "
+"*individually selecting* type. Thus, only those excited configuration state "
+"functions (CSFs) which interact more strongly than a given threshold (**T** "
+"$_{\\mathbf{sel} })$ with the 0$^{\\text{th} }$ order approximations to the "
+"target states will be included in the variational procedure. The effect of "
+"the rejected CSFs is estimated using second order perturbation theory. The "
+"0$^{\\text{th} }$ order approximations to the target states are obtained "
+"from the diagonalization of the reference space configurations. A further "
+"approximation is to reduce the size of this reference space through another "
+"selection -- all initial references which contribute less than a second "
+"threshold (**T** $_{\\mathbf{pre} })$ to the 0$^{\\text{th} }$ order states "
+"are rejected from the reference space."
+msgstr ""
+"其次需要理解，MR-CI 模块属于*逐个选择*类型。也就是说，只有与目标态的 0$^{\\text{th} }$ 阶近似相互作用强于给定阈值（**T**"
+" $_{\\mathbf{sel} })$ 的那些激发组态态函数（CSF）才会被纳入变分处理。被剔除的 CSF 的影响用二阶微扰理论来估计。目标态的 "
+"0$^{\\text{th} }$ 阶近似由参考空间组态的对角化得到。进一步的近似是通过另一次选择来缩减该参考空间的大小——对 "
+"0$^{\\text{th} }$ 阶态贡献小于第二个阈值（**T** $_{\\mathbf{pre} })$ "
+"的所有初始参考组态都被从参考空间中剔除。"
+
+#: ../../source/contents/modelchemistries/mrci.md:100
+msgid "Single excitations"
+msgstr "单激发"
+
+#: ../../source/contents/modelchemistries/mrci.md:102
+msgid ""
+"One important aspect concerns the single excitations. If the reference "
+"orbitals come from a CASSCF calculation the matrix elements between the "
+"reference state and the single excitations vanishes and the singles will not"
+" be selected. However, they contribute to fourth and higher orders in "
+"perturbation theory and may be important for obtaining smooth potential "
+"energy surfaces and accurate molecular properties. Hence, the default mode "
+"of the MRCI module requires to include all of the single excitations via the"
+" flag `AllSingles =true`. This may lead to lengthy computations if the "
+"reference spaces becomes large!"
+msgstr ""
+"一个重要方面与单激发有关。如果参考轨道来自 CASSCF "
+"计算，参考态与单激发之间的矩阵元为零，单激发将不会被选中。然而，它们在微扰理论中贡献于第四阶及更高阶，对于获得光滑的势能面和准确的分子性质可能很重要。因此，MRCI"
+" 模块的默认模式要求通过标志 `AllSingles =true` 包含所有单激发。如果参考空间变大，这可能导致计算非常耗时！"
+
+#: ../../source/contents/modelchemistries/mrci.md:112
+msgid "Reference Spaces"
+msgstr "参考空间"
+
+#: ../../source/contents/modelchemistries/mrci.md:114
+msgid ""
+"Third, the reference spaces in the MR-CI module can be of the complete "
+"active space (**CAS(n-electrons,m-orbitals)** ) or restricted active space "
+"(**RAS**, explained later) type. It is important to understand that the "
+"program uses the orbitals around the HOMO-LUMO gap as provided by the user "
+"to build up the reference space! Thus, if the orbitals that you want to put "
+"in the active space are not coming \"naturally\" from your SCF calculation "
+"in the right place you have to reorder them using the \"`moread`\" and "
+"\"`rotate`\" features together with the `NoIter` directive. To select the "
+"most meaningful and economic reference space is the most important step in a"
+" multireference calculation. It *always* requires insight from the user side"
+" and also care and, perhaps, a little trial and error."
+msgstr ""
+"第三，MR-CI 模块中的参考空间可以是完全活性空间（**CAS(n-electrons,m-orbitals)** "
+"）或限制性活性空间（**RAS**，后文说明）类型。必须理解：程序是用用户提供的 HOMO-LUMO "
+"能隙附近的轨道来构建参考空间的！因此，如果想要放进活性空间的轨道没有“自然地”出现在 SCF "
+"计算的合适位置，就必须借助“`moread`”与“`rotate`”功能并结合 `NoIter` "
+"指令对轨道重新排序。选择最有意义且最经济的参考空间是多参考计算中最重要的一步。它*始终*需要用户的洞察力，还需要细心，也许还要一点试错。"
+
+#: ../../source/contents/modelchemistries/mrci.md:127
+#: ../../source/contents/modelchemistries/mrci.md:1988
+msgid "Size Consistency"
+msgstr "尺寸一致性"
+
+#: ../../source/contents/modelchemistries/mrci.md:129
+msgid ""
+"Fourth, it is important to understand that CI type methods are *not* size "
+"consistent. Practically speaking the energy of the supermolecule A-B with "
+"noninteracting A and B fragments is not equal to the energies of isolated A "
+"and isolated B. There are approximate ways to account for this (**ACPF, "
+"AQCC** and **CEPA** methods) but the effect will be present in the energies,"
+" the more so the more electrons are included in the treatment. The same is "
+"*not* true for the perturbation theory based methods which are size "
+"consistent as long as the reference wavefunction is."
+msgstr ""
+"第四，必须理解 CI 类方法*不*具备尺寸一致性。实际地说，由无相互作用的 A、B 两个片段组成的超分子 A-B 的能量并不等于孤立 A 和孤立 B "
+"的能量。有一些近似方法可以处理这一问题（**ACPF、AQCC** 与 **CEPA** "
+"方法），但该效应仍会体现在能量中，且纳入处理的电子越多越明显。基于微扰理论的方法则*并非*如此：只要参考波函数具有尺寸一致性，它们就是尺寸一致的。"
+
+#: ../../source/contents/modelchemistries/mrci.md:139
+msgid "Performance"
+msgstr "性能"
+
+#: ../../source/contents/modelchemistries/mrci.md:141
+msgid ""
+"There are many flags that control the performance of the MR-CI program. "
+"Please refer to chapter 0 for a description of possible flags, thresholds "
+"and cut-offs. The most important thresholds are T$_{\\text{sel} }$ and "
+"T$_{\\text{pre} }$, and for SORCI also T$_{\\text{nat} }$."
+msgstr ""
+"控制 MR-CI 程序性能的标志有很多。可能的标志、阈值和截断值的描述请参阅第 0 章。最重要的阈值是 T$_{\\text{sel} }$ 和 "
+"T$_{\\text{pre} }$，对 SORCI 而言还有 T$_{\\text{nat} }$。"
+
+#: ../../source/contents/modelchemistries/mrci.md:152
+msgid "Zwitter-ionic form of Serine."
+msgstr "丝氨酸的两性离子形式。"
+
+#: ../../source/contents/modelchemistries/mrci.md:155
+msgid ""
+"For some methods, like ACPF, it is possible to compare the performance of "
+"the MRCI module with the performance of the MDCI module. The MDCI module has"
+" been written to provide optimum performance if no approximations are "
+"introduced. The MRCI module has ben written more with the idea of "
+"flexibility rather than the idea of performance. Let us compare the "
+"performance of the two programs in a slightly nontrivial calculation -- the "
+"zwitter-ionic form of serine. We compare the selecting MRCI approach with "
+"the approximation free MDCI module. The molecular size is such that still "
+"all four index integrals can be stored in memory."
+msgstr ""
+"对于某些方法（如 ACPF），可以把 MRCI 模块的性能与 MDCI 模块的性能进行比较。MDCI "
+"模块的编写目标是在不引入任何近似的情况下提供最佳性能，而 MRCI "
+"模块的编写更多着眼于灵活性而非性能。让我们在一个略微不平凡的计算——丝氨酸的两性离子形式——中比较这两个程序的性能。我们把选择型 MRCI "
+"方法与无近似的 MDCI 模块进行比较。分子尺寸的选择使得所有四指标积分仍能存入内存。"
+
+#: ../../source/contents/modelchemistries/mrci.md:167
+msgid ""
+"Comparison of the performance of the MRCI and MDCI modules for a single "
+"reference calculation with the bn-ANO-DZP basis set on the zwitter-ionic "
+"form of serine (14 atoms, 133 basis functions)."
+msgstr ""
+"在丝氨酸的两性离子形式（14 个原子、133 个基函数）上用 bn-ANO-DZP 基组进行单参考计算时，MRCI 与 MDCI 模块的性能比较。"
+
+#: ../../source/contents/modelchemistries/mrci.md:177
+#, python-format
+msgid ""
+"The selecting ACPF calculation selects about 15% of the possible double "
+"excitations and solves a secular problem of size $\\approx$ 360,000 CSFs. "
+"The MDCI module ACPF calculation optimizes approximately 2.5 million "
+"wavefunction amplitudes --- and this is not a large molecule or a large "
+"basis set! Despite the fact that the MDCI module makes no approximation, it "
+"runs twice as fast as the *selected* MRCI module and an estimated 50 times "
+"faster than the *unselected* MRCI module! This will become even more "
+"pronounced for the larger and more accurate basis sets that one should use "
+"in such calculations anyways. The error of the selection is on the order of "
+"3 mEh or 2 kcal/mol in the total energy. One can hope that at least part of "
+"this error cancels upon taking energy differences.[^1] The more rigorous "
+"CCSD calculation takes about a factor of two longer than the ACPF "
+"calculation which seems reasonable. The triples add another factor of "
+"roughly 2 in this example but this will increase for larger calculations "
+"since it has a steeper scaling with the system size. The ACPF energy is "
+"intermediate between CCSD and CCSD(T) which is typical --- ACPF overshoots "
+"the effects of disconnected quadruples which partially compensates for the "
+"neglect of triples."
+msgstr ""
+"选择型 ACPF 计算从所有可能的双激发中选出约 15%，并求解规模 $\\approx$ 360,000 个 CSF 的久期问题。MDCI 模块的 "
+"ACPF 计算要优化约 250 万个波函数振幅——而这还不是大分子或大基组！尽管 MDCI 模块不做任何近似，它的运行速度却是*选择型* MRCI "
+"模块的两倍，估计比*未选择*的 MRCI 模块快约 50 "
+"倍！对于这类计算本来就应该使用的更大、更准确的基组，这一优势还会更加明显。选择带来的误差在总能量中约为 3 mEh 即 2 kcal/mol "
+"的量级。可以期望，在取能量差时该误差至少部分抵消。[^1] 更严格的 CCSD 计算耗时约为 ACPF "
+"计算的两倍，这看起来是合理的。在此例中，三激发又带来约 2 倍的开销，但对于更大的计算这一倍数还会增加，因为三激发对体系大小的标度更陡。ACPF "
+"能量介于 CCSD 与 CCSD(T) 之间，这是典型行为——ACPF 高估了不相连四激发的效应，从而部分补偿了对三激发的忽略。"
+
+#: ../../source/contents/modelchemistries/mrci.md:196
+msgid ""
+"These timings will strongly depend on the system that you run the "
+"calculation on. Nevertheless, what you should take from this example are the"
+" message that if you can use the MDCI module, do it."
+msgstr "这些计时结果将在很大程度上取决于运行计算的机器。尽管如此，从这个例子中应当得到的信息是：如果可以使用 MDCI 模块，就用它。"
+
+#: ../../source/contents/modelchemistries/mrci.md:200
+msgid ""
+"The MDCI module can avoid a full integral transformation for larger systems "
+"while the MRCI module can use selection and the RI approximation for larger "
+"systems. Both types of calculation will become very expensive very quickly! "
+"Approximate MDCI calculations are under development."
+msgstr ""
+"对于较大的体系，MDCI 模块可以避免完整积分变换，而 MRCI 模块可以利用选择和 RI 近似。但两类计算都会很快变得非常昂贵！近似 MDCI "
+"计算正在开发中。"
+
+#: ../../source/contents/modelchemistries/mrci.md:205
+msgid "Symmetry"
+msgstr "对称性"
+
+#: ../../source/contents/modelchemistries/mrci.md:207
+msgid ""
+"The MRCI program really takes advantage of symmetry adapted orbitals. In "
+"this case the MRCI matrix can be blocked according to irreducible "
+"representations and be diagonalized irrep by irrep. This is a big "
+"computational advantage and allows one to converge on specific excited "
+"states much more readily than if symmetry is not taken into account."
+msgstr ""
+"MRCI 程序能充分利用对称适配轨道。此时 MRCI "
+"矩阵可以按不可约表示分块，并逐个不可约表示进行对角化。这是很大的计算优势，使得与不考虑对称性时相比，更容易收敛到特定的激发态。"
+
+#: ../../source/contents/modelchemistries/mrci.md:213
+msgid "The syntax is relatively easy. If you specify:"
+msgstr "语法比较简单。如果指定："
+
+#: ../../source/contents/modelchemistries/mrci.md:222
+#, python-brace-format
+msgid ""
+"Then the \"\\*\" indicates that this is to be repeated in each irrep of the "
+"point group. Thus, in C$_{2v}$ the program would calculate 8 singlet roots "
+"in each of the four irreps of the C$_{2v}$ point group thus leading to a "
+"total of 32 states."
+msgstr ""
+"其中“\\*”表示该设置要在点群的每个不可约表示中重复。于是，在 C$_{2v}$ 中程序会在 C$_{2v}$ 点群的四个不可约表示中各计算 8 "
+"个单重态根，从而总共得到 32 个态。"
+
+#: ../../source/contents/modelchemistries/mrci.md:227
+msgid ""
+"Alternatively, you can calculate just a few roots in the desired irreps:"
+msgstr "另外，也可以只在所需的不可约表示中计算少数几个根："
+
+#: ../../source/contents/modelchemistries/mrci.md:244
+#, python-brace-format
+msgid ""
+"In this example, we would calculate 3 singlet roots in the irrep \"0\" "
+"(which is A$_{1})$, then five roots in irrep \"2\" (which is B$_{1})$ and "
+"then 1 triplet root in irrep 1 (which is B$_{2})$."
+msgstr ""
+"在此例中，我们会在不可约表示“0”（即 A$_{1})$ ）中计算 3 个单重态根，然后在不可约表示“2”（即 B$_{1})$ ）中计算 5 "
+"个根，再在不可约表示 1（即 B$_{2})$ ）中计算 1 个三重态根。"
+
+#: ../../source/contents/modelchemistries/mrci.md:248
+msgid ""
+"Obviously, the results with and without symmetry will differ slightly. This "
+"is due to the fact that without symmetry the reference space will contain "
+"references that belong to \"wrong\" symmetry but will carry with them "
+"excited configurations of \"right\" symmetry. Hence, the calculation without"
+" use of symmetry will have more selected CSFs and hence a slightly lower "
+"energy. This appears to be unavoidable. However, the effects should not be "
+"very large for well designed reference spaces since the additional CSFs do "
+"not belong to the first order interacing space."
+msgstr ""
+"显然，使用与不使用对称性的结果会略有不同。这是因为在不使用对称性时，参考空间会包含属于“错误”对称性的参考组态，而它们会带有属于“正确”对称性的激发组态。因此，不使用对称性的计算会选出更多的"
+" CSF，能量也略低。这一点似乎不可避免。不过，对于设计良好的参考空间，这种影响应该不大，因为额外的 CSF 并不属于一级相互作用空间。"
+
+#: ../../source/contents/modelchemistries/mrci.md:259
+msgid "A Tutorial Type Example of a MR Calculation"
+msgstr "MR 计算的教程式示例"
+
+#: ../../source/contents/modelchemistries/mrci.md:263
+msgid ""
+"Perhaps, the most important use of the MR-CI module is for the calculation "
+"of transition energies and optical spectra. Let us first calculate the first"
+" excited singlet and triplet state of the formaldehyde molecule using the "
+"MR-CI method together with the Davidson correction to approximately account "
+"for the effect of unlinked quadruple substitutions. We deliberately choose a"
+" somewhat small basis set for this calculation which is already reasonable "
+"since we only look at a valence excited state and want to demonstrate the "
+"principle."
+msgstr ""
+"MR-CI 模块最重要的用途也许是跃迁能与光学光谱的计算。让我们首先用 MR-CI 方法并结合 Davidson "
+"校正来计算甲醛分子的第一激发单重态与三重态，以近似考虑不相连四重取代的效应。我们有意为该计算选择了一个偏小的基组，这已经足够合理，因为我们只关注一个价层激发态，且意在演示原理。"
+
+#: ../../source/contents/modelchemistries/mrci.md:272
+#, python-brace-format
+msgid ""
+"Suppose that we already know from a ground state calculation that the HOMO "
+"of H$_{2}$CO is an oxygen lone pair orbitals and the LUMO the $\\pi^{\\ast "
+"}$ MO. Thus, we want to calculate the singlet and triplet n$\\to \\pi "
+"^{\\ast }$ transitions and nothing else. Consequently, we only need to "
+"correlate two electrons in two orbitals suggesting a CAS(2,2) reference "
+"space."
+msgstr ""
+"假设我们从基态计算中已经知道 H$_{2}$CO 的 HOMO 是氧上的孤对轨道，而 LUMO 是 $\\pi^{\\ast }$ "
+"分子轨道。于是，我们只想计算单重态与三重态的 n$\\to \\pi ^{\\ast }$ "
+"跃迁，别无其他。因此，我们只需要关联两个轨道中的两个电子，这提示采用 CAS(2,2) 参考空间。"
+
+#: ../../source/contents/modelchemistries/mrci.md:327
+msgid ""
+"This input -- which is much more than what is really required - needs some "
+"explanations: First of all, we choose a standard RHF calculation with the "
+"SVP basis set and we assign the SV/C fitting basis although it is not used "
+"in the SCF procedure at all. In the `%mrci` block all details of the MR-CI "
+"procedure are specified. First, `EWin` (`%method frozencore fc_ewin`) "
+"selects the MOs within the given orbital energy range to be included in the "
+"correlation treatment. The `CIType` variable selects the type of "
+"multireference treatment. Numerous choices are possible and MRCI is just the"
+" one selected for this application."
+msgstr ""
+"这份输入——远超实际所需——需要一些解释：首先，我们选择使用 SVP 基组的标准 RHF 计算，并指定 SV/C 拟合基组，尽管它在 SCF "
+"过程中完全没有用到。在 `%mrci` 块中指定 MR-CI 过程的所有细节。第一，`EWin`（`%method frozencore "
+"fc_ewin`）选取处于给定轨道能量范围内的 MO 纳入关联处理。`CIType` 变量选择多参考处理的类型。可选的设置很多，MRCI "
+"只是本应用中选用的那一种。"
+
+#: ../../source/contents/modelchemistries/mrci.md:338
+msgid ""
+"<i>The CIType statement selects several default values for other variables. "
+"So it is a very good idea to place this statement at the beginning of the "
+"MR-CI block and possibly overwrite the program selected defaults "
+"<u>later</u></i>. If you place the `CIType` statement after one of the "
+"values which it selects by default your input will simply be overwritten!"
+msgstr ""
+"<i>CIType 语句会为其他若干变量选择默认值。因此，最好把这条语句放在 MR-CI "
+"块的开头，并在<u>之后</u>视需要覆盖程序选择的默认值</i>。如果把 `CIType` 语句放在它默认所选的某个值之后，你的输入就会被直接覆盖！"
+
+#: ../../source/contents/modelchemistries/mrci.md:341
+msgid ""
+"The variables `EUnselOpt` and `DavidsonOpt` control the corrections to the "
+"MR-CI energies. `EUnselOpt` specifies the way in which the MR-CI energies "
+"are extrapolated to zero threshold T$_{\\text{Sel} }$. Here we choose a full"
+" MR-MP2 calculation of the missing contributions to be done *after* the "
+"variational step, i.e. using the relaxed part of the reference wavefunction "
+"as a 0$^{\\text{th} }$ order state for MR-PT. The `DavidsonOpt` controls the"
+" type of estimate made for the effect of higher substitutions. Again, "
+"multiple choices (Davidson1 {cite}`davidson-1` , Davidson2 "
+"{cite}`davidson-2`, Siegbahn {cite}`siegbahn_correction` and Pople "
+"{cite}`pople_correction`, see below) are possible but the most commonly used"
+" one (despite some real shortcomings) is certainly the choice `Davidson1` "
+"(see also {cite}`Duch_CI_extensivity_corrections` for a comparison of the "
+"different options). The flag `UseIVOs` instructs the program to use "
+"\"improved virtual orbitals\". These are virtual orbitals obtained from a "
+"diagonalization of the Fock operator from which one electron has been "
+"removed in an averaged way from the valence orbitals. Thus, these orbitals "
+"\"see\" only a $N-1$ electron potential (as required) and are not as diffuse"
+" as the standard virtual orbitals from Hartree-Fock calculations. If you "
+"input DFT orbitals in the MR-CI moldule (which is perfectly admittable and "
+"also recommended in some cases, for example for transition metal complexes) "
+"then it is recommended to turn that flag off since the DFT orbitals are "
+"already o.k. in this respect. The two thresholds `Tsel` and `Tpre` are "
+"already explained above and represent the selection criteria for the first "
+"order interacting space and the reference space respectively. `Tsel` is "
+"given in units of Eh and refers to the second order MR-MP2 energy "
+"contribution from a given excited CSF. 10$^{-6}$ Eh is a pretty good value. "
+"Reliable results for transition energies start with $\\approx 10^{-5}$; "
+"however, the total energy is converging pretty slowly with this parameter "
+"and this is one of the greatest drawbacks of individually selecting CI "
+"procedures! (see below). `Tpre` is dimensionless and refers to the *weight* "
+"of a given initial reference after diagonalization of the given initial "
+"reference space (10$^{-4\\, }$is a pretty good value and there is little "
+"need to go much lower. Aggressive values such as 10$^{-2}$ only select the "
+"truly leading configurations for a given target state which can be time "
+"saving. Intermediate values are not really recommended). The parameters "
+"`MaxMemInt` and `MaxMemVec` tell the program how much memory (in MB) it is "
+"allowed to allocate for integrals and for trial and sigma-vectors "
+"respectively."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mrci.md:381
+msgid ""
+"The flag `IntMode` tells the program to perform a full integral "
+"transformation. This is possible for small cases with less than, say, 100--"
+"200 MOs. In this case that it is possible it speeds up the calculations "
+"considerably. For larger molecules you *have to* set this flag to `RITrafo` "
+"which means that integrals are recomputed on the fly using the RI "
+"approximation which is more expensive but the only way to do the "
+"calculation. To switch between the possible modes use:"
+msgstr ""
+"标志 `IntMode` 告诉程序执行完整积分变换。对于 MO 数少于（比方说）100--200 "
+"的小体系，这是可行的；可行时它会显著加速计算。对于较大的分子，你*必须*把该标志设为 `RITrafo`，即使用 RI "
+"近似即时重新计算积分——这更昂贵，却是完成计算的唯一途径。在可能的模式之间切换可用："
+
+#: ../../source/contents/modelchemistries/mrci.md:394
+msgid ""
+"For small molecules or if high accuracy in the total energies is required it"
+" is much better to use the exact four index transformation. The limitations "
+"are that you will run out of disk space or main memory with more than "
+"ca. 200--300 MOs."
+msgstr ""
+"对于小分子，或当总能量需要高精度时，使用精确四指标变换要好得多。其限制在于：当 MO 数超过约 200--300 时，磁盘空间或内存将会耗尽。"
+
+#: ../../source/contents/modelchemistries/mrci.md:399
+msgid ""
+"The variable `Solver` can be `diag` (for Davidson type diagonalization) or "
+"`DIIS` for multirrot DIIS type treatments."
+msgstr "变量 `Solver` 可取 `diag`（Davidson 型对角化）或 `DIIS`（多根 DIIS 型处理）。"
+
+#: ../../source/contents/modelchemistries/mrci.md:407
+msgid ""
+"For CI methods, the diag solver is usually preferable. For methods like ACPF"
+" that contain nonlinear terms, DIIS is imperative."
+msgstr "对于 CI 方法，通常首选 diag 求解器。对于像 ACPF 这种包含非线性项的方法，则必须使用 DIIS。"
+
+#: ../../source/contents/modelchemistries/mrci.md:410
+msgid ""
+"Next in the input comes the definition of what CI matrices are to be "
+"constructed and diagonalized. Each multiplicity defines a *block* of the CI "
+"matrix which is separately specified. Here we ask for two blocks -- singlet "
+"and triplet. The general syntax is:"
+msgstr ""
+"输入中的下一项是要构造并对角化哪些 CI 矩阵的定义。每个自旋多重度定义 CI "
+"矩阵的一个*块*，需分别指定。这里我们要求两个块——单重态与三重态。一般语法为："
+
+#: ../../source/contents/modelchemistries/mrci.md:423
+msgid ""
+"Now that all input is understood let us look at the outcome of this "
+"calculation:"
+msgstr "现在所有输入都已清楚，让我们来看这次计算的结果："
+
+#: ../../source/contents/modelchemistries/mrci.md:426
+msgid ""
+"The first thing that happens after the SCF calculation is the preparation of"
+" the frozen core Fock matrix and the improved virtual orbitals by the "
+"program `orca_ciprep`. From the output the energies of the IVOs can be seen."
+" In this case the LUMO comes down to --8.2 eV which is much more reasonable "
+"than the SCF value of $+$3.... eV. Concomitantly, the shape of this MO will "
+"be much more realistic and this important since this orbital is in the "
+"reference space!"
+msgstr ""
+"SCF 计算之后发生的第一件事是由程序 `orca_ciprep` 制备冻结芯 Fock 矩阵和改进虚轨道（IVOs）。从输出中可以看到 IVO "
+"的能量。在此例中，LUMO 的能量降至 --8.2 eV，比 SCF 值 $+$3.... eV 合理得多。同时，该 MO "
+"的形状也会真实得多，这一点很重要，因为该轨道在参考空间中！"
+
+#: ../../source/contents/modelchemistries/mrci.md:502
+msgid ""
+"The next step is to transform the electron-electron repulsion integrals into"
+" the MO basis:"
+msgstr "下一步是将电子-电子排斥积分变换到 MO 基："
+
+#: ../../source/contents/modelchemistries/mrci.md:543
+msgid ""
+"This will result in a few additional disk files required by `orca_mrci`. The"
+" program then tells you which multiplicities will be treated in this MRCI "
+"run:"
+msgstr "这会生成 `orca_mrci` 所需的几个额外磁盘文件。程序随后会告知本次 MRCI 运行将处理哪些自旋多重度："
+
+#: ../../source/contents/modelchemistries/mrci.md:602
+msgid ""
+"Now that all the setup tasks have been accomplished the MRCI calculation "
+"itself begins."
+msgstr "所有准备工作完成后，MRCI 计算本身开始。"
+
+#: ../../source/contents/modelchemistries/mrci.md:646
+msgid ""
+"In the first step, the reference space is diagonalized. From this CI, the "
+"most important configurations are selected with `Tpre`:"
+msgstr "第一步是对参考空间进行对角化。在此 CI 的基础上，用 `Tpre` 选出最重要的组态："
+
+#: ../../source/contents/modelchemistries/mrci.md:680
+msgid ""
+"In this case, the CAS space only has 2 correctly symmetry adapted CSFs one "
+"of which (the closed-shell determinant) is selected. In general, larger CAS "
+"spaces usually carry around a lot of unnecessary CSFs which are not needed "
+"for anything and then the selection is important to reduce the computational"
+" effort. The result of the second reference space CI is printed:"
+msgstr ""
+"在此例中，CAS 空间只有 2 个正确的对称适配 CSF，其中一个（闭壳层行列式）被选中。一般而言，较大的 CAS "
+"空间通常携带大量对任何目的都无用的多余 CSF，此时选择对于减少计算量就很重要。第二次参考空间 CI 的结果打印如下："
+
+#: ../../source/contents/modelchemistries/mrci.md:700
+msgid ""
+"**`Energy`** is the total energy in Eh. In the present case we can compare "
+"to the SCF energy `-113.778810014 Eh` and find that the reference space CI "
+"energy is identical, as it has to be since the lowest state coincides with "
+"the reference space. **`RefWeight`** gives the weight of the reference "
+"configurations in a CI state. This is 1.0 in the present case since there "
+"were only reference configurations. The number `1.000` is the weight of the "
+"following configuration in the CI vector. The description of the "
+"configuration **`h—h—[20]p—p— `** is understood as follows:[^2] The "
+"occupation of the active orbitals is explicitly given in square brackets. "
+"Since the HOMO orbitals is number 7 from the SCF procedure, this refers to "
+"MOs 7 and 8 in the present example since we have two active orbitals. The "
+"`2` means doubly occupied, the `0` means empty. Any number (instead of `—`) "
+"appearing after an `h` gives the index of an internal orbital in which a "
+"hole is located. Simarly, any number after a `p` gives the index of an "
+"virtual (external) MO where a particle is located. Thus `h—h—[20] ` is a "
+"closed shell configuration and it coincides with the SCF configuration---"
+"this was of course to be expected. The second root (in CI-Block 2) `h—h—[11]"
+" ` by comparison refers to the configuration in which one electron has been "
+"promoted from the HOMO to the LUMO and is therefore the desired state that "
+"we wanted to calculate. Things are happy therefore and we can proceed to "
+"look at the output."
+msgstr ""
+"**`Energy`** 是以 Eh 为单位的总能量。在本例中可以与 SCF 能量 `-113.778810014 Eh` 比较，发现参考空间 CI "
+"能量与之相同——这是必然的，因为最低态与参考空间相重合。**`RefWeight`** 给出参考组态在某个 CI 态中的权重。本例中为 "
+"1.0，因为只存在参考组态。数字 `1.000` 是下一个组态在 CI 向量中的权重。组态 **`h—h—[20]p—p— `** 的含义如下：[^2]"
+" 活性轨道的占据情况明确地写在方括号中。由于 HOMO 是 SCF 过程中的第 7 号轨道，而本例有两个活性轨道，因此这里指的是 MO 7 和 "
+"8。`2` 表示双占据，`0` 表示空。`h` 之后出现的任何数字（代替 `—`）给出空穴所在的内部轨道的索引。类似地，`p` "
+"之后的任何数字给出粒子所在的虚（外部）MO 的索引。于是，`h—h—[20] ` 是一个闭壳层组态，它与 SCF "
+"组态一致——这当然在预料之中。相比之下，第二个根（CI 块 2 中）`h—h—[11] ` 指的是一个电子从 HOMO 被提升到 LUMO "
+"的组态，因此正是我们要计算的目标态。所以一切顺利，我们可以继续查看输出。"
+
+#: ../../source/contents/modelchemistries/mrci.md:723
+msgid ""
+"The next step is the generation of excited configurations and their "
+"selection based on `Tsel`:"
+msgstr "下一步是生成激发组态，并基于 `Tsel` 对其进行选择："
+
+#: ../../source/contents/modelchemistries/mrci.md:769
+#, python-brace-format
+msgid ""
+"Here, the program loops through classes of excitations. For each excitation "
+"it produces the excited configurations (CFGs) and from it the linearly "
+"independent spin functions (CSFs) which are possible within the "
+"configuration. It then calculates the interaction with the contracted "
+"$0^{th}$ order roots and includes all CSFs belonging to a given CFG in the "
+"variational space if the largest second order perturbation energy is larger "
+"or equal to `Tsel`. In the present case $\\approx$136,000 CSFs are produced "
+"of which 25% are selected. For larger molecules and basis sets it is not "
+"uncommon to produce $10^{9}$--$10^{10}$ configurations and then there is no "
+"choice but to select a much smaller fraction than 20%. For your enjoyment, "
+"the program also prints the total energies of each state after selection:"
+msgstr ""
+"在这里，程序遍历各类激发。对每个激发，它生成激发组态（CFG），并由此生成该组态内可能的线性无关自旋函数（CSF）。然后它计算与收缩的 $0^{th}$"
+" 阶根的相互作用，如果最大二阶微扰能量大于或等于 `Tsel`，就把属于给定 CFG 的所有 CSF 纳入变分空间。本例中生成了 "
+"$\\approx$136,000 个 CSF，其中 25% 被选中。对于更大的分子和基组，产生 $10^{9}$--$10^{10}$ "
+"个组态并不罕见，那时别无选择，只能选出远小于 20% 的比例。为增添趣味，程序还会在选择后打印每个态的总能量："
+
+#: ../../source/contents/modelchemistries/mrci.md:790
+msgid ""
+"You can ignore this output if you want. In cases that the perturbation "
+"procedure is divergent (not that uncommon!) the total energies look strange"
+"---don't worry---the following variational calculation is still OK. The "
+"second order perturbation energy is here divided into a selected part "
+"`E2(sel)` and the part procedure by the unselected configurations "
+"`E2(unsel)`. Depending on the mode of `EUnselOpt` this value may already be "
+"used later as an estimate of the energetic contribution of the unselected "
+"CSFs.[^3]"
+msgstr ""
+"愿意的话可以忽略这部分输出。在微扰过程发散的情形（并不罕见！），这些总能量看起来会很奇怪——别担心——随后的变分计算仍然没问题。这里，二阶微扰能量被分为已选择部分"
+" `E2(sel)` 和由未选择组态产生的部分 `E2(unsel)`。根据 `EUnselOpt` 的模式，该值随后可能已被用作未选择 CSF "
+"能量贡献的估计。[^3]"
+
+#: ../../source/contents/modelchemistries/mrci.md:799
+msgid ""
+"Now we have $\\approx$ 4,200 CSFs in the variational space of CI block 1 and"
+" proceed to diagonalize the Hamiltonian over these CSFs using a Davidson or "
+"DIIS type procedure:"
+msgstr ""
+"现在 CI 块 1 的变分空间中有 $\\approx$ 4,200 个 CSF，接下来用 Davidson 或 DIIS 类型的流程在这些 CSF "
+"上对角化哈密顿量："
+
+#: ../../source/contents/modelchemistries/mrci.md:867
+msgid ""
+"The procedure converges on all roots simultaneously and finishes after six "
+"iterations which is reasonable. Now the program calculates the Davidson "
+"correction (`DavidsonOpt`) which is printed for each root."
+msgstr "该流程同时对所有根收敛，六次迭代后结束，这是合理的。随后程序计算 Davidson 校正（`DavidsonOpt`），并对每个根打印。"
+
+#: ../../source/contents/modelchemistries/mrci.md:876
+msgid ""
+"Already in this small example the correction is pretty large, ca. 27 mEh for"
+" the ground state (and $\\approx 36$ mEh for the excited state, later in the"
+" output). Thus, a contribution of $\\approx 9$ mEh = 0.25 eV is obtained for"
+" the transition energy which is certainly significant. Unfortunately, the "
+"correction becomes unreliable as the reference space weight drops or the "
+"number of correlated electrons becomes large. Here 0.912 and 0.888 are still"
+" OK and the system is small enough to expect good results from the Davidson "
+"correction."
+msgstr ""
+"即使在这个小例子中，校正也相当大：基态约 27 mEh（激发态 $\\approx 36$ mEh，见后面的输出）。因此，跃迁能中获得 "
+"$\\approx 9$ mEh = 0.25 eV 的贡献，这无疑是显著的。遗憾的是，当参考空间权重下降或被关联电子数增多时，该校正变得不可靠。此处 "
+"0.912 和 0.888 仍属正常，而且体系足够小，可以期待 Davidson 校正给出好结果。"
+
+#: ../../source/contents/modelchemistries/mrci.md:885
+msgid ""
+"The next step is to estimate the correction for the unselected "
+"configurations:"
+msgstr "下一步是估计未选择组态的校正："
+
+#: ../../source/contents/modelchemistries/mrci.md:902
+msgid ""
+"In the present case this is below 1 mEh and also very similar for all three "
+"states such that it is not important for the transition energy."
+msgstr "在本例中该值低于 1 mEh，且对三个态都非常接近，因此对跃迁能并不重要。"
+
+#: ../../source/contents/modelchemistries/mrci.md:919
+msgid ""
+"The final ground state energy is `-114.113096211` which is an estimate of "
+"the full CI energy in this basis set. The leading configuration is still the"
+" closed-shell configuration with a weight of $\\approx$ 91%. However, a "
+"double excitation *outside* the reference space contributes some 1%. This is"
+" the excitation MO6,MO6 $\\to$LUMO,LUMO. This indicates that more accurate "
+"results are expected once MO6 is also included in the reference space (this "
+"is the HOMO-1). The excited state is dominated by the HOMO-LUMO transition "
+"(as desired) but a few other single- and double- excitations also show up in"
+" the final CI vector."
+msgstr ""
+"最终基态能量为 `-114.113096211`，这是该基组下完全 CI 能量的估计值。主导组态仍是闭壳层组态，权重 $\\approx$ "
+"91%。不过，一个参考空间*之外*的双激发贡献了约 1%，即 MO6,MO6 $\\to$LUMO,LUMO 激发。这表明一旦把 MO6（即 "
+"HOMO-1）也纳入参考空间，预期能得到更准确的结果。激发态由 HOMO-LUMO 跃迁主导（正如所愿），但最终 CI "
+"向量中还出现了一些其他的单激发和双激发。"
+
+#: ../../source/contents/modelchemistries/mrci.md:929
+msgid ""
+"Now that all CI vectors are known we can order the states according to "
+"increasing energy and print (vertical) transition energies:"
+msgstr "现在所有 CI 向量都已求出，可以按能量升序排列各态并打印（垂直）跃迁能："
+
+#: ../../source/contents/modelchemistries/mrci.md:945
+msgid ""
+"This result is already pretty good and the transition energies are within "
+"$\\approx 0.1$ eV of their experimental gas phase values ($\\approx 3.50$ "
+"and $\\approx 4.00$ eV) and may be compared to the CIS values of 3.8 and 4.6"
+" eV which are considerably in error."
+msgstr ""
+"这个结果已经相当不错，跃迁能与实验气相值（$\\approx 3.50$ 和 $\\approx 4.00$ eV）相差在 $\\approx 0.1$"
+" eV 以内；相比之下，CIS 值为 3.8 和 4.6 eV，误差相当大。"
+
+#: ../../source/contents/modelchemistries/mrci.md:950
+msgid ""
+"In the next step the densities and transition densities are evaluated and "
+"the absorption and CD spectra are calculated (in the dipole length "
+"formalism) for the spin-allowed transitions together with state dipole "
+"moments:"
+msgstr "下一步计算密度和跃迁密度，并对自旋允许的跃迁计算吸收光谱和 CD 光谱（采用偶极长度形式），同时给出各态的偶极矩："
+
+#: ../../source/contents/modelchemistries/mrci.md:984
+msgid ""
+"Here the transition is symmetry forbidden and therefore has no oscillator "
+"strength. The state dipole moment for the ground state is 2.33 Debye which "
+"is somewhat lower than 2.87 Debye from the SCF calculation. Thus, the effect"
+" of correlation is to reduce the polarity consistent with the interpretation"
+" that the ionicity of the bonds, which is always overestimated by HF theory,"
+" is reduced by the correlation. Finally, you also get a detailed population "
+"analysis for each generated state density which may be compared to the "
+"corresponding SCF analysis in the preceding part of the output."
+msgstr ""
+"此处该跃迁因对称性禁阻而没有振子强度。基态的态偶极矩为 2.33 Debye，略低于 SCF 计算的 2.87 "
+"Debye。因此，关联的效应是降低极性，这与如下解释一致：键的离子性在 HF "
+"理论中总被高估，而关联使其降低。最后，对每个生成的态密度还会给出详细的布居分析，可与输出前面部分相应的 SCF 分析比较。"
+
+#: ../../source/contents/modelchemistries/mrci.md:994
+msgid ""
+"This concludes the initial example on the use of the MR-CI module. The "
+"module leaves several files on disk most of which are not yet needed but in "
+"the future will allow more analysis and restart and the like. The `.ivo` "
+"file is a standard `.gbw` type file and the orbitals therein can be used for"
+" visualization. This is important in order to figure out the identity of the"
+" generated IVOs. Perhaps they are not the ones you wanted and then you need "
+"to re-run the MR-CI with the IVOs as input, `NoIter` and the IVO feature in "
+"the new run turned off! We could use the IVOs as input for a state averaged "
+"CASSCF calculation:"
+msgstr ""
+"至此，MR-CI 模块用法的第一个示例结束。该模块会在磁盘上留下若干文件，其中大多数暂时还用不到，但将来可用于更多的分析、续算等。`.ivo` "
+"文件是标准的 `.gbw` 类型文件，其中的轨道可用于可视化。这对于弄清生成的 IVO 是什么轨道很重要。也许它们并非你想要的轨道，那就需要以 IVO "
+"为输入、设置 `NoIter` 并在新运行中关闭 IVO 功能，重新运行 MR-CI！我们可以把 IVO 用作态平均 CASSCF 计算的输入："
+
+#: ../../source/contents/modelchemistries/mrci.md:1016
+msgid ""
+"If we based a MR-ACPF calculation on this reference space we will find that "
+"the calculated transition energies are slightly poorer than in the MRCI+Q "
+"calculation. This is typical of approximate cluster methods that usually "
+"require somewhat larger reference spaces for accurate results. A similar "
+"result is obtained with SORCI."
+msgstr ""
+"如果在该参考空间的基础上进行 MR-ACPF 计算，会发现算得的跃迁能略差于 MRCI+Q "
+"计算。这是近似簇方法的典型表现，它们通常需要稍大一些的参考空间才能得到准确结果。SORCI 也得到类似结果。"
+
+#: ../../source/contents/modelchemistries/mrci.md:1051
+#: ../../source/contents/modelchemistries/mrci.md:1125
+msgid "This gives:"
+msgstr "这给出："
+
+#: ../../source/contents/modelchemistries/mrci.md:1060
+msgid ""
+"This is systematically 0.4 eV too high. But let us look at the approximate "
+"average natural orbital (AANOs) occupation numbers:"
+msgstr "结果系统性地偏高 0.4 eV。但让我们看看近似平均自然轨道（AANOs）的占据数："
+
+#: ../../source/contents/modelchemistries/mrci.md:1082
+msgid ""
+"This shows that there is a low-occupancy orbital (MO6) that has not been "
+"part of the reference space. Thus, we try the same calculation again but now"
+" with one more active orbital and two more active electrons:"
+msgstr "这表明有一个低占据轨道（MO6）尚未纳入参考空间。于是，我们再次尝试同样的计算，但这次多加一个活性轨道和两个活性电子："
+
+#: ../../source/contents/modelchemistries/mrci.md:1134
+msgid ""
+"Which is now fine since all essential physics has been in the reference "
+"space. Inspection of the occupation numbers show that there is no suspicious"
+" orbital any more. Note that this is still a much more compact calculation "
+"that the MRCI+Q."
+msgstr ""
+"现在结果正常了，因为所有本质的物理都已包含在参考空间中。检查占据数可以发现不再有可疑轨道。注意，这仍是一个比 MRCI+Q 紧凑得多的计算。"
+
+#: ../../source/contents/modelchemistries/mrci.md:1139
+msgid ""
+"Likewise, we get an accurate result from MRACPF with the extended reference "
+"space."
+msgstr "同样，用扩展后的参考空间，MRACPF 也给出了准确的结果。"
+
+#: ../../source/contents/modelchemistries/mrci.md:1149
+msgid ""
+"However, the SORCI calculation is *much* more compact. For larger molecules "
+"the difference becomes more and more pronounced and SORCI or even MRDDCI2 "
+"(with or without +Q) maybe the only feasible methods---if at all."
+msgstr ""
+"不过，SORCI 计算要*紧凑得多*。对更大的分子，这一差别越来越明显，SORCI 甚至 MRDDCI2（带或不带 "
+"+Q）也许才是仅剩的可行方法——如果还算可行的话。"
+
+#: ../../source/contents/modelchemistries/mrci.md:1155
+msgid "Excitation Energies between Different Multiplicities"
+msgstr "不同自旋多重度之间的激发能"
+
+#: ../../source/contents/modelchemistries/mrci.md:1157
+#, python-brace-format
+msgid ""
+"As an example for a relatively accurate MRCI+Q calculation consider the "
+"following job which calculates the triplet- ground and as the first excited "
+"singlet states of O$_{2}$."
+msgstr "作为较准确的 MRCI+Q 计算的一个例子，考虑下面的作业，它计算 O$_{2}$ 的三重态基态与第一激发单重态。"
+
+#: ../../source/contents/modelchemistries/mrci.md:1197
+#, python-brace-format
+msgid ""
+"Note that the linear molecule is run in D$_{2h}$. This creates a slight "
+"problem as the CASSCF procedure necessarily breaks the symmetry of the "
+"$^{1}\\Delta$ state."
+msgstr "注意该线性分子是在 D$_{2h}$ 下运行的。这带来一个小问题，因为 CASSCF 过程必然会破坏 $^{1}\\Delta$ 态的对称性。"
+
+#: ../../source/contents/modelchemistries/mrci.md:1210
+msgid "The result of the MRCI+Q is:"
+msgstr "MRCI+Q 的结果为："
+
+#: ../../source/contents/modelchemistries/mrci.md:1226
+#, python-brace-format
+msgid ""
+"These excitation energies are accurate to within a few hundred wavenumbers. "
+"Note that the $\\approx 200$ wavenumber splitting in the degenerate "
+"$^{1}\\Delta$ state is due to the symmetry breaking of the CAS and the "
+"individual selection. Repeating the calculation with the MP2 natural "
+"orbitals gives an almost indistinguishable result and a ground state energy "
+"that is even lower than what was found with the CASSCF orbitals. Thus, such "
+"natural orbitals (that might often be easier to get) are a good substitute "
+"for CASSCF orbitals and at the same time the symmetry breaking due to the "
+"use of symmetry appears to be difficult to avoid."
+msgstr ""
+"这些激发能准确到几百个波数以内。注意，简并 $^{1}\\Delta$ 态中 $\\approx 200$ 波数的分裂源于 CAS "
+"的对称性破缺和逐个选择。用 MP2 自然轨道重复该计算，得到几乎无法区分的结果，且基态能量甚至低于用 CASSCF "
+"轨道所得。因此，这类自然轨道（往往更容易获得）是 CASSCF 轨道的良好替代；同时，由使用对称性引起的对称性破缺似乎难以避免。"
+
+#: ../../source/contents/modelchemistries/mrci.md:1252
+msgid "Correlation Energies"
+msgstr "相关能"
+
+#: ../../source/contents/modelchemistries/mrci.md:1254
+#, python-brace-format
+msgid ""
+"The logic we are following here is the following: CID minus SCF gives the "
+"effect of the doubles; going to CISD gives the effect of the singles; "
+"QCISD(=CCD) minus CID gives the effect of the disconnected quadruples. QCISD"
+" minus QCID gives simultaneously the effect of the singles and the "
+"disconnected triples. They are a bit difficult to separate but if one looks "
+"at the singles alone and compares with singles + disconnected triples, a "
+"fair estimate is probably obtained. Finally, QCISD(T) minus QCISD gives the "
+"effect of the connected triples. One could of course also use CCSD instead "
+"of QCISD but I felt that the higher powers of T$_{1}$ obscure the picture a "
+"little bit---but this is open to discussion of course."
+msgstr ""
+"我们在这里遵循的逻辑如下：CID 减去 SCF 给出双激发的效应；改用 CISD 则给出单激发的效应；QCISD（=CCD）减去 CID "
+"给出不相连四激发的效应。QCISD 减去 QCID 同时给出单激发与不相连三激发的效应。这两者有些难以分开，但如果只看单激发，再与“单激发 + "
+"不相连三激发”相比较，大概可以得到一个合理的估计。最后，QCISD(T) 减去 QCISD 给出相连三激发的效应。当然也可以用 CCSD 代替 "
+"QCISD，但我觉得 T$_{1}$ 的更高次幂会把图像弄得有些模糊——当然这一点可以讨论。"
+
+#: ../../source/contents/modelchemistries/mrci.md:1266
+msgid ""
+"First H$_{2}$O/TZVPP at its MP2/TZVPP equilibrium geometry ($T_{\\text{pre}}"
+" \\hspace{0.5mm} = \\hspace{0.5mm} 10^{-6}$ and $T_{\\text{sel} } "
+"\\hspace{0.5mm} = \\hspace{0.5mm} 10^{-9}$ Eh for the MRCI and MRACPF "
+"calculations):"
+msgstr ""
+"首先是处于其 MP2/TZVPP 平衡几何的 H$_{2}$O/TZVPP（在 MRCI 与 MRACPF 计算中 $T_{\\text{pre}} "
+"\\hspace{0.5mm} = \\hspace{0.5mm} 10^{-6}$、$T_{\\text{sel} } \\hspace{0.5mm}"
+" = \\hspace{0.5mm} 10^{-9}$ Eh）："
+
+#: ../../source/contents/modelchemistries/mrci.md:1271
+#: ../../source/contents/modelchemistries/mrci.md:1294
+#, python-brace-format
+msgid "[**Excitation class** ]{style=\"color: white\"}"
+msgstr "[**激发类别** ]{style=\"color: white\"}"
+
+#: ../../source/contents/modelchemistries/mrci.md:1271
+#: ../../source/contents/modelchemistries/mrci.md:1294
+#, python-brace-format
+msgid "[**Energy (Eh)** ]{style=\"color: white\"}"
+msgstr "[**能量（Eh）** ]{style=\"color: white\"}"
+
+#: ../../source/contents/modelchemistries/mrci.md:1271
+#: ../../source/contents/modelchemistries/mrci.md:1294
+#, python-brace-format
+msgid "[**Delta-Energy (mEh)** ]{style=\"color: white\"}"
+msgstr "[**能量差（mEh）** ]{style=\"color: white\"}"
+
+#: ../../source/contents/modelchemistries/mrci.md:1271
+msgid "None (RHF)"
+msgstr "无（RHF）"
+
+#: ../../source/contents/modelchemistries/mrci.md:1271
+msgid "-76.0624"
+msgstr "-76.0624"
+
+#: ../../source/contents/modelchemistries/mrci.md:1271
+#: ../../source/contents/modelchemistries/mrci.md:1294
+msgid "Doubles (CID)"
+msgstr "双激发（CID）"
+
+#: ../../source/contents/modelchemistries/mrci.md:1271
+msgid "-76.3174"
+msgstr "-76.3174"
+
+#: ../../source/contents/modelchemistries/mrci.md:1271
+msgid "255"
+msgstr "255"
+
+#: ../../source/contents/modelchemistries/mrci.md:1271
+#: ../../source/contents/modelchemistries/mrci.md:1294
+msgid "+Singles (CISD)"
+msgstr "+单激发（CISD）"
+
+#: ../../source/contents/modelchemistries/mrci.md:1271
+msgid "-76.3186"
+msgstr "-76.3186"
+
+#: ../../source/contents/modelchemistries/mrci.md:1271
+#: ../../source/contents/modelchemistries/mrci.md:1294
+msgid "1"
+msgstr "1"
+
+#: ../../source/contents/modelchemistries/mrci.md:1271
+#: ../../source/contents/modelchemistries/mrci.md:1294
+msgid "+Disconnected Quadruples (QCID)"
+msgstr "+不相连四激发（QCID）"
+
+#: ../../source/contents/modelchemistries/mrci.md:1271
+msgid "-76.3282"
+msgstr "-76.3282"
+
+#: ../../source/contents/modelchemistries/mrci.md:1271
+msgid "11"
+msgstr "11"
+
+#: ../../source/contents/modelchemistries/mrci.md:1271
+#: ../../source/contents/modelchemistries/mrci.md:1294
+msgid "+Disconnected Triples (QCISD)"
+msgstr "+不相连三激发（QCISD）"
+
+#: ../../source/contents/modelchemistries/mrci.md:1271
+msgid "-76.3298"
+msgstr "-76.3298"
+
+#: ../../source/contents/modelchemistries/mrci.md:1271
+msgid "2"
+msgstr "2"
+
+#: ../../source/contents/modelchemistries/mrci.md:1271
+#: ../../source/contents/modelchemistries/mrci.md:1294
+msgid "+Connected Triples (QCISD(T))"
+msgstr "+相连三激发（QCISD(T)）"
+
+#: ../../source/contents/modelchemistries/mrci.md:1271
+msgid "**-76.3372**"
+msgstr "**-76.3372**"
+
+#: ../../source/contents/modelchemistries/mrci.md:1278
+msgid "7"
+msgstr "7"
+
+#: ../../source/contents/modelchemistries/mrci.md:1278
+msgid "CASSCF(8,6)"
+msgstr "CASSCF(8,6)"
+
+#: ../../source/contents/modelchemistries/mrci.md:1278
+msgid "-76.1160"
+msgstr "-76.1160"
+
+#: ../../source/contents/modelchemistries/mrci.md:1278
+msgid "CASSCF(8,6) + MRCI"
+msgstr "CASSCF(8,6) + MRCI"
+
+#: ../../source/contents/modelchemistries/mrci.md:1278
+msgid "-76.3264"
+msgstr "-76.3264"
+
+#: ../../source/contents/modelchemistries/mrci.md:1278
+msgid "210"
+msgstr "210"
+
+#: ../../source/contents/modelchemistries/mrci.md:1278
+msgid "CASSCF(8,6) + MRCI+Q"
+msgstr "CASSCF(8,6) + MRCI+Q"
+
+#: ../../source/contents/modelchemistries/mrci.md:1278
+msgid "**-76.3359**"
+msgstr "**-76.3359**"
+
+#: ../../source/contents/modelchemistries/mrci.md:1281
+msgid "10"
+msgstr "10"
+
+#: ../../source/contents/modelchemistries/mrci.md:1281
+msgid "CASSCF(8,6) + MRACPF"
+msgstr "CASSCF(8,6) + MRACPF"
+
+#: ../../source/contents/modelchemistries/mrci.md:1281
+msgid "**-76.3341**"
+msgstr "**-76.3341**"
+
+#: ../../source/contents/modelchemistries/mrci.md:1282
+msgid "218"
+msgstr "218"
+
+#: ../../source/contents/modelchemistries/mrci.md:1284
+msgid ""
+"One observes quite good agreement between single- and multireference "
+"approaches. In particular, the contribution of the disconnected triples and "
+"singles is very small. The estimate for the disconnected quadruples is "
+"fairly good from either the multireference Davidson correction or the ACPF "
+"and the agreement between CCSD(T) and these MR methods is 2-3 mEh in the "
+"total energy which is roughly within chemical accuracy."
+msgstr ""
+"可以看到单参考与多参考方法之间吻合得相当好。特别地，不相连三激发与单激发的贡献非常小。无论从多参考 Davidson 校正还是从 ACPF "
+"得到的不相连四激发估计都相当不错，CCSD(T) 与这些 MR 方法在总能量上的偏差为 2-3 mEh，大致在化学精度以内。"
+
+#: ../../source/contents/modelchemistries/mrci.md:1291
+msgid ""
+"In order to also have an open-shell molecule let us look at NH with a N-H "
+"distance of 1.0 Å using the TZVPP basis set."
+msgstr "为了也考察一个开壳层分子，让我们用 TZVPP 基组研究 N-H 距离为 1.0 Å 的 NH。"
+
+#: ../../source/contents/modelchemistries/mrci.md:1294
+msgid "None (UHF)"
+msgstr "无（UHF）"
+
+#: ../../source/contents/modelchemistries/mrci.md:1294
+msgid "-54.9835"
+msgstr "-54.9835"
+
+#: ../../source/contents/modelchemistries/mrci.md:1294
+msgid "-55.1333"
+msgstr "-55.1333"
+
+#: ../../source/contents/modelchemistries/mrci.md:1294
+msgid "150"
+msgstr "150"
+
+#: ../../source/contents/modelchemistries/mrci.md:1294
+msgid "-55.1344"
+msgstr "-55.1344"
+
+#: ../../source/contents/modelchemistries/mrci.md:1294
+msgid "-55.1366"
+msgstr "-55.1366"
+
+#: ../../source/contents/modelchemistries/mrci.md:1294
+msgid "3"
+msgstr "3"
+
+#: ../../source/contents/modelchemistries/mrci.md:1294
+msgid "-55.1378"
+msgstr "-55.1378"
+
+#: ../../source/contents/modelchemistries/mrci.md:1294
+msgid "**-55.1414**"
+msgstr "**-55.1414**"
+
+#: ../../source/contents/modelchemistries/mrci.md:1301
+msgid "4"
+msgstr "4"
+
+#: ../../source/contents/modelchemistries/mrci.md:1301
+msgid "CASSCF(6,5)"
+msgstr "CASSCF(6,5)"
+
+#: ../../source/contents/modelchemistries/mrci.md:1301
+msgid "-55.0004"
+msgstr "-55.0004"
+
+#: ../../source/contents/modelchemistries/mrci.md:1301
+msgid "CASSCF(6,5) + MRCI"
+msgstr "CASSCF(6,5) + MRCI"
+
+#: ../../source/contents/modelchemistries/mrci.md:1301
+msgid "-55.1373"
+msgstr "-55.1373"
+
+#: ../../source/contents/modelchemistries/mrci.md:1301
+msgid "137"
+msgstr "137"
+
+#: ../../source/contents/modelchemistries/mrci.md:1301
+msgid "CASSCF(6,5) + MRCI+Q"
+msgstr "CASSCF(6,5) + MRCI+Q"
+
+#: ../../source/contents/modelchemistries/mrci.md:1301
+msgid "**-55.1429**"
+msgstr "**-55.1429**"
+
+#: ../../source/contents/modelchemistries/mrci.md:1304
+msgid "6"
+msgstr "6"
+
+#: ../../source/contents/modelchemistries/mrci.md:1304
+msgid "CASSCF(6,5) + MRACPF"
+msgstr "CASSCF(6,5) + MRACPF"
+
+#: ../../source/contents/modelchemistries/mrci.md:1304
+msgid "**-55.1413**"
+msgstr "**-55.1413**"
+
+#: ../../source/contents/modelchemistries/mrci.md:1305
+msgid "141"
+msgstr "141"
+
+#: ../../source/contents/modelchemistries/mrci.md:1307
+msgid ""
+"Again, the agreement is fairly good and show that both single- and multiple "
+"reference approaches converge to the same limit."
+msgstr "同样，吻合程度相当好，表明单参考与多参考方法收敛到相同的极限。"
+
+#: ../../source/contents/modelchemistries/mrci.md:1311
+msgid "Thresholds"
+msgstr "阈值"
+
+#: ../../source/contents/modelchemistries/mrci.md:1313
+msgid ""
+"Now we choose the CO molecule (1.128 Ångström) with the SVP basis set and "
+"study the convergence of the results with respect to the selection "
+"threshold. Comparison to high level single-reference approaches is feasible "
+"(The SCF energy is `-112.645 946 Eh`)."
+msgstr ""
+"现在我们选取 CO 分子（1.128 Å），使用 SVP 基组，研究结果对选择阈值的收敛性。与高水平单参考方法的比较是可行的（SCF 能量为 "
+"`-112.645 946 Eh`）。"
+
+#: ../../source/contents/modelchemistries/mrci.md:1319
+msgid "Reference Values for Total Energies"
+msgstr "总能量的参考值"
+
+#: ../../source/contents/modelchemistries/mrci.md:1321
+msgid "The single-reference values are:"
+msgstr "单参考值为："
+
+#: ../../source/contents/modelchemistries/mrci.md:1333
+msgid ""
+"The calculations without connected triples (BD, CCSD, QCISD) are about the "
+"best what can be achieved without explicitly considering triple excitations."
+" The CCSD is probably the best in this class. As soon as connected triples "
+"are included the CCSD(T), QCISD(T) and BD(T) values are close and from "
+"experience they are also close to the full CI values which is then expected "
+"somewhere between --112.950 and --112.952 Eh."
+msgstr ""
+"不含相连三激发的计算（BD、CCSD、QCISD）大约是不显式考虑三激发所能达到的最好结果。CCSD "
+"可能是这一类中最好的。一旦包含相连三激发，CCSD(T)、QCISD(T) 与 BD(T) 的值彼此接近，且根据经验它们也接近完全 CI "
+"值——后者预期在 --112.950 至 --112.952 Eh 之间。"
+
+#: ../../source/contents/modelchemistries/mrci.md:1341
+msgid ""
+"Convergence of Single Reference Approaches with Respect to T$_{\\text{sel} "
+"}$"
+msgstr "单参考方法对 T$_{\\text{sel} }$ 的收敛性"
+
+#: ../../source/contents/modelchemistries/mrci.md:1343
+msgid ""
+"Next it is studied how these single reference methods converge with "
+"T$_{\\text{sel} }$:"
+msgstr "接下来研究这些单参考方法如何随 T$_{\\text{sel} }$ 收敛："
+
+#: ../../source/contents/modelchemistries/mrci.md:1359
+#, python-brace-format
+msgid ""
+"It is clear that the convergence is erratic if the singles are not "
+"automatically included. This is the reason for making this the default from "
+"release 2.6.35 on. In the present case singles will only be selected due to "
+"round-off errors since by Brillouin's theorem the singles have zero-"
+"interaction with the ground state determinant. Thus, for individually "
+"selecting single-reference methods it is a good idea to automatically "
+"include all single-excitations in order to get converged results. The "
+"alternative would be a different singles selection procedure which has not "
+"yet been developed however. The selection of doubles appear to converge the "
+"total energies reasonably well. It is seen that the selection selects most "
+"CSFs between 10$^{-5}$ and 10$^{-7}$ Eh. Already a threshold of 10$^{-6}$ Eh"
+" yields an error of less than 0.1 mEh which is negligible in relation to "
+"reaction energies and the like. Even 10$^{-5}$ Eh gives an error of less "
+"than 0.1 kcal/mol."
+msgstr ""
+"显然，如果不自动包含单激发，收敛会很不规则。这正是从 2.6.35 版起把这一做法设为默认的原因。在本例中，单激发只会因舍入误差而被选中，因为根据 "
+"Brillouin "
+"定理，单激发与基态行列式的相互作用为零。因此，对于逐个选择的单参考方法，自动包含所有单激发以获得收敛结果是明智的。另一种做法是采用别的单激发选择流程，但这尚未开发。双激发的选择看起来能使总能量收敛得相当好。可以看到，选择所挑出的"
+" CSF 大多分布在 10$^{-5}$ 与 10$^{-7}$ Eh 之间。阈值取 10$^{-6}$ Eh 就已使误差小于 0.1 "
+"mEh，相对于反应能等而言可以忽略。即使 10$^{-5}$ Eh，误差也小于 0.1 kcal/mol。"
+
+#: ../../source/contents/modelchemistries/mrci.md:1376
+msgid ""
+"Convergence of Multireference Approaches with Respect to T$_{\\text{pre} }$"
+msgstr "多参考方法对 T$_{\\text{pre} }$ 的收敛性"
+
+#: ../../source/contents/modelchemistries/mrci.md:1378
+msgid ""
+"We next turn to multireference treatments. Here we want to correlate all "
+"valence electrons in all valence orbitals and therefore a CAS(10,8) is the "
+"appropriate choice. We first ask for the converged value of T$_{\\text{pre} "
+"}$ by using T$_{\\text{sel} }=$10$^{-14}$ and obtain for MRCI$+$Q:"
+msgstr ""
+"接下来转向多参考处理。这里我们想关联所有价层轨道中的所有价电子，因此 CAS(10,8) 是合适的选择。我们首先用 T$_{\\text{sel} "
+"}=$10$^{-14}$ 考察 T$_{\\text{pre} }$ 的收敛值，对 MRCI$+$Q 得到："
+
+#: ../../source/contents/modelchemistries/mrci.md:1394
+msgid ""
+"Thus, pretty good convergence is obtained for T$_{\\text{pre} "
+"}=10^{-4}-10^{-6}$. Hence $10^{-4}$ is the default."
+msgstr "因此，T$_{\\text{pre} }=10^{-4}-10^{-6}$ 时已得到相当好的收敛。故默认值为 $10^{-4}$。"
+
+#: ../../source/contents/modelchemistries/mrci.md:1397
+msgid "To show a convenient input consider the following:"
+msgstr "为展示一种方便的输入写法，考虑下例："
+
+#: ../../source/contents/modelchemistries/mrci.md:1440
+msgid ""
+"This job computes at the same time all of the below and demonstrates once "
+"more the agreement between consequent single- and multireference correlation"
+" methods"
+msgstr "该作业同时计算以下所有内容，并再次展示了相继的单参考与多参考相关方法之间的一致性"
+
+#: ../../source/contents/modelchemistries/mrci.md:1454
+msgid "Energy Differences - Bond Breaking"
+msgstr "能量差——键断裂"
+
+#: ../../source/contents/modelchemistries/mrci.md:1456
+msgid ""
+"For the calculation of energy differences we start again with the reference "
+"CCSD(T) calculation; this method is one of the few which can claim chemical "
+"accuracy in practical applications:"
+msgstr "对于能量差的计算，我们再次从作为参考的 CCSD(T) 计算开始；在实际应用中，该方法是为数不多可以声称达到化学精度的方法之一："
+
+#: ../../source/contents/modelchemistries/mrci.md:1473
+msgid ""
+"The basis set is of course not suitable for quantitative comparison to "
+"experimental values. However, this is not the point here in these "
+"calculations which are illustrative in nature. The SVP basis is just good "
+"enough to allow for a method assessment without leading to excessively "
+"expensive calculations."
+msgstr ""
+"该基组当然不适合与实验值作定量比较，但这并不是这些计算的重点，它们本质上是示例性的。SVP 基组刚好足以支持方法评估，又不至于导致过于昂贵的计算。"
+
+#: ../../source/contents/modelchemistries/mrci.md:1479
+msgid ""
+"This is now to be compared with the corresponding energy differences "
+"computed with some single-reference approaches. A typical input is (this is "
+"a somewhat old-fashioned example -- in the present program version you would"
+" do a full valence CASSCF(10,8) or CASSCF(6,6) and invoke the MR-methods "
+"with a single keyword):"
+msgstr ""
+"现在将其与用一些单参考方法算得的相应能量差进行比较。典型输入如下（这是一个略显过时的例子——在目前的程序版本中，你会做一个全价 CASSCF(10,8)"
+" 或 CASSCF(6,6)，然后用一个关键字调用 MR 方法）："
+
+#: ../../source/contents/modelchemistries/mrci.md:1549
+msgid "The results are:"
+msgstr "结果为："
+
+#: ../../source/contents/modelchemistries/mrci.md:1565
+msgid ""
+"With exception is CEPA1 and CEPA3, the results are OK. The reason for the "
+"poor performance of these methods is simply that the formalism implemented "
+"is only correct for closed shells -- open shells require a different "
+"formalism which we do not have available in the MRCI module (but in the "
+"single reference MDCI module). Due to the simple approximations made in "
+"CEPA2 it should also be valid for open shells and the numerical results are "
+"in support of that."
+msgstr ""
+"除 CEPA1 和 CEPA3 外，结果都还可以。这些方法表现不佳的原因很简单：所实现的公式体系只对闭壳层正确——开壳层需要不同的公式体系，而 MRCI"
+" 模块中没有提供（单参考的 MDCI 模块中则有）。由于 CEPA2 所做的近似简单，它应当也适用于开壳层，数值结果也支持这一点。"
+
+#: ../../source/contents/modelchemistries/mrci.md:1573
+msgid ""
+"Next we turn to the multireference methods and take a CAS(10,8) reference as"
+" for CO in order to correlate all valence electrons. [^4]"
+msgstr "接下来转向多参考方法，与 CO 一样采用 CAS(10,8) 参考，以关联所有价电子。[^4]"
+
+#: ../../source/contents/modelchemistries/mrci.md:1586
+msgid ""
+"This test calculation pleasingly shows the high consistency of "
+"multireference approaches which all converge more or less to the same result"
+" which must be accurate."
+msgstr "这一测试计算令人欣喜地展示了多参考方法的高度一致性：它们都或多或少收敛到同一结果，而该结果必然是准确的。"
+
+#: ../../source/contents/modelchemistries/mrci.md:1591
+msgid "Energy Differences - Spin Flipping"
+msgstr "能量差——自旋翻转"
+
+#: ../../source/contents/modelchemistries/mrci.md:1593
+msgid ""
+"There are a number of interesting situations in which one is interested in a"
+" small energy difference which arises from two states of different "
+"multiplicity but same orbital configuration. This is the phenomenon met in "
+"diradicals or in magnetic coupling in transition metal complexes. As a "
+"primitive model for such cases one may consider the hypothetical molecule "
+"H-Ne-H in a linear configuration which will be used as a model in this "
+"section."
+msgstr ""
+"有不少有趣的情形，人们关心的是自旋多重度不同但轨道组态相同的两个态之间的小能量差。这就是双自由基或过渡金属配合物磁耦合中遇到的现象。作为这类情形的初步模型，可以考虑线型构型的假想分子"
+" H-Ne-H，本节将把它用作模型。"
+
+#: ../../source/contents/modelchemistries/mrci.md:1601
+msgid ""
+"The reference value is obtained by a MR-ACPF calculation with all valence "
+"electrons active (again, this example is somewhat old fashioned -- in the "
+"present program version you would do a CASSCF calculation followed by MR "
+"methods with a single keyword):"
+msgstr ""
+"参考值由所有价电子都为活性的 MR-ACPF 计算得到（同样，这个例子略显过时——在目前的程序版本中，你会先做 CASSCF 计算，再用一个关键字调用 "
+"MR 方法）："
+
+#: ../../source/contents/modelchemistries/mrci.md:1642
+#, python-brace-format
+msgid ""
+"which gives the reference value 108 cm$^{-1}$. We now compare that to "
+"several other methods which only have the two \"magnetic\" orbitals (the "
+"1s's on the hydrogens) in the active space:"
+msgstr "由此得到参考值 108 cm$^{-1}$。现在我们将其与其他几种只在活性空间中包含两个“磁性”轨道（氢上的 1s）的方法比较："
+
+#: ../../source/contents/modelchemistries/mrci.md:1662
+msgid "This gives the result:"
+msgstr "结果如下："
+
+#: ../../source/contents/modelchemistries/mrci.md:1677
+msgid ""
+"All these methods give good results with SORCI leading to a somewhat larger "
+"error than the others. The (difference dedicated CI) DDCI2 method slightly "
+"underestimates the coupling which is characteristic of this method. It is "
+"nice in a way that DDCI3 gives the same result as SORCI since SORCI is "
+"supposed to approximate the DDCI3 (or better the IDDCI3) result which it "
+"obviously does."
+msgstr ""
+"这些方法都给出好结果，其中 SORCI 的误差略大于其他方法。（差分专用 CI）DDCI2 方法略微低估耦合，这是该方法的特征。从某种角度看，DDCI3"
+" 给出与 SORCI 相同的结果是件好事，因为 SORCI 本应近似 DDCI3（或更确切地说是 IDDCI3）的结果，而它显然做到了。"
+
+#: ../../source/contents/modelchemistries/mrci.md:1684
+msgid ""
+"This splitting can also be studied using broken symmetry HF and DFT methods "
+"as explained elsewhere in this manual:"
+msgstr "这一分裂也可以用对称破缺 HF 与 DFT 方法来研究，手册其他地方有说明："
+
+#: ../../source/contents/modelchemistries/mrci.md:1698
+msgid ""
+"This confirms the usual notions; UHF underestimates the coupling and DFT "
+"overestimates it, less so for hybrid functionals than for GGAs. The BP86 is "
+"worse than PW91 or PBE. The PBE0 hybrid may be the best of the DFT methods. "
+"For some reason most of the DFT methods give the best results if the BS "
+"state is simply taken as an approximation for the true open-shell singlet. "
+"This is, in our opinion, not backed up by theory but has been observed by "
+"other authors too."
+msgstr ""
+"这证实了一般的看法：UHF 低估耦合，DFT 高估耦合；杂化泛函的这种高估比 GGA 轻。BP86 比 PW91 或 PBE 差。PBE0 "
+"杂化泛函也许是 DFT 方法中最好的。出于某种原因，如果直接把 BS 态当作真实开壳层单重态的近似，大多数 DFT "
+"方法都会给出最好的结果。我们认为这并没有理论依据，但其他作者也观察到了这一现象。"
+
+#: ../../source/contents/modelchemistries/mrci.md:1706
+msgid ""
+"Now let us study the dependence on T$_{\\text{sel} }$ as this is supposed to"
+" be critical (we use the DDCI3 method):"
+msgstr "现在让我们研究对 T$_{\\text{sel} }$ 的依赖性，因为这被认为是关键的（我们使用 DDCI3 方法）："
+
+#: ../../source/contents/modelchemistries/mrci.md:1721
+msgid "The convergence is excellent once `AllSingles` are included."
+msgstr "一旦包含 `AllSingles`，收敛性极好。"
+
+#: ../../source/contents/modelchemistries/mrci.md:1724
+msgid "Potential Energy Surfaces"
+msgstr "势能面"
+
+#: ../../source/contents/modelchemistries/mrci.md:1726
+msgid ""
+"Another situation where multireference approaches are necessary is when bond"
+" breaking is studied and one wants to calculate a full potential energy "
+"surface. Say we want to compute the potential energy surface of the CH "
+"molecule. First we have to figure out which states to include. Hence, let us"
+" first determine a significant number of roots for the full valence CASSCF "
+"reference state (we use a small basis set in order to make the job fast)."
+msgstr ""
+"多参考方法必不可少的另一种情形是研究键断裂并想计算完整势能面。比方说，我们想计算 CH 分子的势能面。首先必须弄清要包含哪些态。因此，让我们先为全价 "
+"CASSCF 参考态确定相当多的根（为使作业快速完成，我们使用小基组）。"
+
+#: ../../source/contents/modelchemistries/mrci.md:1762
+msgid "This yields:"
+msgstr "这给出："
+
+#: ../../source/contents/modelchemistries/mrci.md:1790
+msgid ""
+"Thus, if we want to focus on the low-lying states we should include five "
+"doublet and one quartet root. Now we run a second job with these roots and "
+"scan the internuclear distance."
+msgstr "因此，如果想聚焦于低能态，就应包含 5 个二重态根和 1 个四重态根。现在我们用这些根运行第二个作业，并扫描核间距。"
+
+#: ../../source/contents/modelchemistries/mrci.md:1813
+#, python-brace-format
+msgid ""
+"The surfaces obtained in this run are shown in {numref}`fig:16`. You can "
+"nicely see the crossing of the $^{2}\\Sigma$ and $^{2}\\Delta$ states fairly"
+" close to the equilibrium distance and also the merging of the $^{4}\\Sigma$"
+" state with $^{2}\\Pi$ and $^{2}\\Sigma$ towards the asymptote that where "
+"C-H dissociates in a neutral C-atom in its $^{3}$P ground state and a "
+"neutral hydrogen atom in its $^{2}$S ground state. You can observe that once"
+" `AllSingles` is set to true (the default), the default settings of the MRCI"
+" module yield fairly smooth potential energy surfaces."
+msgstr ""
+"此次运行得到的势能面如 {numref}`fig:16` 所示。可以清楚地看到 $^{2}\\Sigma$ 与 $^{2}\\Delta$ "
+"态在相当接近平衡距离处发生交叉，还能看到 $^{4}\\Sigma$ 态与 $^{2}\\Pi$ 和 $^{2}\\Sigma$ 态向渐近线汇聚，即 "
+"C-H 解离为一个处于 $^{3}$P 基态的中性 C 原子和一个处于 $^{2}$S 基态的中性 H 原子。可以观察到，一旦 `AllSingles`"
+" 设为 true（默认值），MRCI 模块的默认设置就能给出相当光滑的势能面。"
+
+#: ../../source/contents/modelchemistries/mrci.md:1827
+msgid ""
+"Potential energy surfaces for some low-lying states of CH using the MRCI+Q "
+"method"
+msgstr "用 MRCI+Q 方法得到的 CH 若干低能态的势能面"
+
+#: ../../source/contents/modelchemistries/mrci.md:1831
+#, python-brace-format
+msgid ""
+"In many cases one will focus on the region around the minimum where the "
+"surface is nearly quadratic. In this case one can still perform a few (2, 3,"
+" 5, ) point polynomial fitting from which the important parameters can be "
+"determined. The numerical accuracy and the behavior with respect to "
+"$T_\\text{sel}$ has to be studied in these cases since the selection "
+"produces some noise in the procedure. We illustrate this with a calculation "
+"on the HF molecule:"
+msgstr ""
+"许多情况下，人们关注的是表面近似为二次型的极小值附近区域。此时仍可做少数几个点（2、3、5 "
+"个等）的多项式拟合，从中确定重要参数。在这类情形中，必须研究数值精度以及对 $T_\\text{sel}$ "
+"的行为，因为选择会在流程中产生一些噪声。我们以 HF 分子的计算为例加以说明："
+
+#: ../../source/contents/modelchemistries/mrci.md:1861
+msgid "The output contains the result of a Morse fit:"
+msgstr "输出中包含 Morse 拟合的结果："
+
+#: ../../source/contents/modelchemistries/mrci.md:1870
+msgid ""
+"Which may be compared with the CCSD(T) values calculated with the same basis"
+" set:"
+msgstr "可与用相同基组计算的 CCSD(T) 值比较："
+
+#: ../../source/contents/modelchemistries/mrci.md:1880
+msgid "The agreement between MRCI+Q and CCSD(T) results is fairly good."
+msgstr "MRCI+Q 与 CCSD(T) 结果的吻合程度相当好。"
+
+#: ../../source/contents/modelchemistries/mrci.md:1883
+msgid "Multireference Systems - Ozone"
+msgstr "多参考体系——臭氧"
+
+#: ../../source/contents/modelchemistries/mrci.md:1885
+msgid ""
+"The ozone molecule is a rather classical multireference system due to its "
+"diradical character. Let us look at the three highest occupied and lowest "
+"unoccupied MO (the next occupied MO is some 6 eV lower in energy and the "
+"next virtual MO some 10 eV higher in energy):"
+msgstr ""
+"臭氧分子因其双自由基特征而是一个相当经典的多参考体系。让我们考察三个最高占据 MO 和最低未占据 MO（再往下的占据 MO 能量约低 6 "
+"eV，再往上的虚 MO 能量约高 10 eV）："
+
+#: ../../source/contents/modelchemistries/mrci.md:1895
+msgid "(a) MO-9"
+msgstr "(a) MO-9"
+
+#: ../../source/contents/modelchemistries/mrci.md:1895
+msgid "(b) MO-10"
+msgstr "(b) MO-10"
+
+#: ../../source/contents/modelchemistries/mrci.md:1895
+msgid "(c) MO 11(HOMO)"
+msgstr "(c) MO 11(HOMO)"
+
+#: ../../source/contents/modelchemistries/mrci.md:1895
+msgid "(d) MO 12(LUMO)"
+msgstr "(d) MO 12(LUMO)"
+
+#: ../../source/contents/modelchemistries/mrci.md:1900
+msgid "Frontier MOs of the Ozone Molecule."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mrci.md:1904
+#, python-brace-format
+msgid ""
+"These MOs are two $\\sigma$ lone pairs which are high in energy and then the"
+" symmetric and antisymmetric combinations of the oxygen $\\pi$ lone pairs. "
+"In particular, the LUMO is low lying and will lead to strong correlation "
+"effects since the (HOMO)$^{2} \\to $ (LUMO)$^{2}$ excitation will show up "
+"with a large coefficient. Physically speaking this is testimony of the large"
+" diradical character of this molecule which is roughly represented by the "
+"structure $\\uparrow$O-O-O$\\downarrow$. Thus, the minimal active space to "
+"treat this molecule correctly is a CAS(2,2) space which includes the HOMO "
+"and the LUMO. We illustrate the calculation by looking at the RHF, MP2 "
+"MRACPF calculations of the two-dimensional potential energy surface along "
+"the O--O bond distance and the O-O-O angle (experimental values are 1.2717 Å"
+" and 116.78${^\\circ}$)."
+msgstr ""
+"这些 MO 是两个能量较高的 $\\sigma$ 孤对，以及氧 $\\pi$ 孤对的对称与反对称组合。特别是，LUMO 能量较低，将导致强关联效应，因为"
+" (HOMO)$^{2} \\to $ (LUMO)$^{2}$ "
+"激发会以很大的系数出现。从物理上讲，这正是该分子具有很大双自由基特征的证明，该特征大致可用 $\\uparrow$O-O-O$\\downarrow$ "
+"结构来表示。因此，正确处理该分子所需的最小活性空间是包含 HOMO 和 LUMO 的 CAS(2,2) 空间。我们通过考察沿 O--O 键长和 "
+"O-O-O 角的二维势能面的 RHF、MP2 与 MRACPF 计算来说明（实验值为 1.2717 Å 和 116.78${^\\circ}$）。"
+
+#: ../../source/contents/modelchemistries/mrci.md:1941
+msgid ""
+"This is a slightly lengthy calculation due to the 441 energy evaluations "
+"required. RHF does not find any meaningful minimum within the range of "
+"examined geometries. MP2 is much better and comes close to the desired "
+"minimum but underestimates the O--O distance by some 0.03 Å. CCSD(T) gives a"
+" very good angle but a O--O distance that is too long. In fact, the largest "
+"doubles amplitude is $\\approx$ 0.2 in these calculations (the HOMO--LUMO "
+"double excitation) which indicates a near degeneracy calculation that even "
+"CCSD(T) has problems to deal with. Already the CAS(2,2) calculation is in "
+"qualitative agreement with experiment and the MRCI$+$Q calculation then "
+"gives almost perfect agreement."
+msgstr ""
+"由于需要 441 次能量求值，这是一个略为耗时的计算。RHF 在所考察的几何范围内找不到任何有意义的极小值。MP2 好得多，接近目标极小值，但把 O--"
+"O 距离低估了约 0.03 Å。CCSD(T) 给出非常好的键角，但 O--O 距离偏长。事实上，在这些计算中最大的双激发振幅 $\\approx$ "
+"0.2（HOMO--LUMO 双激发），这表明这是一个接近简并的计算，连 CCSD(T) 都难以处理。CAS(2,2) 计算已与实验定性一致，而 "
+"MRCI$+$Q 计算则给出几乎完美的吻合。"
+
+#: ../../source/contents/modelchemistries/mrci.md:1953
+msgid ""
+"The difference between the CCSD(T) and MRCI$+$Q surfaces shows that the "
+"CCSD(T) is a bit lower than the MRCI$+$Q one suggesting that it treats more "
+"correlation. However, CCSD(T) does it in an unbalanced way. The MRCI "
+"calculation employs single and double excitations on top of the HOMO-LUMO "
+"double excitation, which results in triples and quadruples that apparently "
+"play an important role in balancing the MR calculation. These excitations "
+"are treated to all orders explicitly in the MRCI calculation but only "
+"approximately (quadruples as simultaneous pair excitations and triples "
+"perturbatively) in the coupled-cluster approach. Thus, despite the "
+"considerable robustness of CC theory in electronically difficult situations "
+"it is not applicable to genuine multireference problems."
+msgstr ""
+"CCSD(T) 与 MRCI$+$Q 势能面之差表明 CCSD(T) 略低于 MRCI$+$Q，暗示它处理了更多的关联。然而，CCSD(T) "
+"的处理方式并不均衡。MRCI 计算在 HOMO-LUMO 双激发之上再采用单激发与双激发，由此产生的三激发与四激发显然在平衡 MR "
+"计算方面起着重要作用。这些激发在 MRCI "
+"计算中被显式地处理到所有阶，而在耦合簇方法中只是近似处理（四激发作为同时的双对激发，三激发则作微扰处理）。因此，尽管 CC "
+"理论在电子结构困难的情形下相当稳健，它并不适用于真正的多参考问题。"
+
+#: ../../source/contents/modelchemistries/mrci.md:1966
+msgid ""
+"This is a nice result despite the too small basis set used and shows how "
+"important it can be to go to a multireference treatment with a physically "
+"reasonable active space (even if is only $2 \\times 2$) in order to get "
+"qualitatively and quantitatively correct results."
+msgstr ""
+"尽管所用基组过小，这仍是一个不错的结果，并表明：为了得到定性和定量都正确的结果，采用物理上合理的活性空间（哪怕只有 $2 \\times "
+"2$）进行多参考处理可能非常重要。"
+
+#: ../../source/contents/modelchemistries/mrci.md:1976
+msgid "(a) RHF"
+msgstr "(a) RHF"
+
+#: ../../source/contents/modelchemistries/mrci.md:1976
+msgid "(b)  CASSCF(2,2)"
+msgstr "(b)  CASSCF(2,2)"
+
+#: ../../source/contents/modelchemistries/mrci.md:1976
+msgid "(c) MP2"
+msgstr "(c) MP2"
+
+#: ../../source/contents/modelchemistries/mrci.md:1976
+msgid "(d) CCSD(T)"
+msgstr "(d) CCSD(T)"
+
+#: ../../source/contents/modelchemistries/mrci.md:1976
+msgid "(e) MRCI+Q"
+msgstr "(e) MRCI+Q"
+
+#: ../../source/contents/modelchemistries/mrci.md:1976
+msgid "(f) Difference CCSD(T)/MRCI+Q"
+msgstr "(f) CCSD(T)/MRCI+Q 差值"
+
+#: ../../source/contents/modelchemistries/mrci.md:1983
+msgid ""
+"2D potential energy surface for the $ O_3 $ molecule calculated with "
+"different methods"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mrci.md:1990
+msgid ""
+"Finally, we want to study the size consistency errors of the methods. For "
+"this we study two non-interacting HF molecules at the single reference level"
+" and compare to the energy of a single HF molecule. This should give a "
+"reasonably fair idea of the typical performance of each method (energies in "
+"Eh)[^5]:"
+msgstr ""
+"最后，我们想研究各方法的尺寸一致性误差。为此，我们在单参考水平研究两个无相互作用的 HF（氟化氢）分子，并与单个 HF "
+"分子的能量比较。这应当能对每种方法的典型表现给出相当公允的认识（能量单位为 Eh）[^5]："
+
+#: ../../source/contents/modelchemistries/mrci.md:2004
+msgid ""
+"The results are roughly as expected -- CISD+Q has a relatively large error, "
+"ACPF and ACPF/2 are perfect for this type of example; AQCC is not expected "
+"to be size consistent and is (only) about a factor of 10 better than CISD+Q "
+"in this respect. CEPA-0 is also size consistent."
+msgstr ""
+"结果与预期大致相符——CISD+Q 的误差相对较大；对此类例子，ACPF 和 ACPF/2 是完美的；AQCC "
+"本不预期具有尺寸一致性，在这方面它（只）比 CISD+Q 好约 10 倍。CEPA-0 也是尺寸一致的。"
+
+#: ../../source/contents/modelchemistries/mrci.md:2010
+msgid "Efficient MR-MP2 Calculations for Larger Molecules"
+msgstr "较大分子的高效 MR-MP2 计算"
+
+#: ../../source/contents/modelchemistries/mrci.md:2012
+#, python-brace-format
+msgid ""
+"Uncontracted MR-MP2 approaches are nowadays outdated. They are much more "
+"expensive than internally contracted e.g. the NEVPT2 method described in "
+"section {ref}`sec:modelchemistries.nevpt2`. Moreover, MR-MP2 is prone to "
+"intruder states, which is a major obstacle for practical applications. For "
+"historical reasons, this section is dedicated to the traditional MR-MP2 "
+"approach that is available since version 2.7.0 ORCA. The implementation "
+"avoids the full integral transformation for MR-MP2 which leads to "
+"significant savings in terms of time and memory. Thus, relatively large RI-"
+"MR-MP2 calculations can be done with fairly high efficiency. However, the "
+"program still uses an uncontracted first order wavefunction which means that"
+" for very large reference space, the calculations still become untractable."
+msgstr ""
+"非收缩的 MR-MP2 方法如今已经过时。它们比内收缩方法（例如 {ref}`sec:modelchemistries.nevpt2` 一节所述的 "
+"NEVPT2 方法）昂贵得多。此外，MR-MP2 容易出现侵入态，这是实际应用的主要障碍。出于历史原因，本节介绍自 ORCA 2.7.0 版起可用的传统"
+" MR-MP2 方法。该实现避免了 MR-MP2 的完整积分变换，从而在时间和内存方面节省显著。因此，规模较大的 RI-MR-MP2 "
+"计算可以相当高效地完成。然而，程序仍使用非收缩的一级波函数，这意味着对于非常大的参考空间，计算仍然会变得难以处理。"
+
+#: ../../source/contents/modelchemistries/mrci.md:2026
+msgid ""
+"Consider for example the rotation of the stilbene molecule around the "
+"central double bond"
+msgstr "例如考虑芪（stilbene）分子绕中心双键的旋转"
+
+#: ../../source/contents/modelchemistries/mrci.md:2034
+msgid "(a) "
+msgstr "(a) "
+
+#: ../../source/contents/modelchemistries/mrci.md:2034
+msgid "(b)  "
+msgstr "(b)  "
+
+#: ../../source/contents/modelchemistries/mrci.md:2037
+msgid ""
+"Rotation of stilbene around the central double bond using a CASSCF(2,2) "
+"reference and correlating the reference with MR-MP2."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mrci.md:2042
+msgid ""
+"The input for this calculation is shown below. The calculation has more than"
+" 500 basis functions and still runs through in less than one hour per step "
+"(CASSCF-MR-MP2). The program takes care of the reduced number of two-"
+"electron integrals relative to the parent MRCI method and hence can be "
+"applied to larger molecules as well. Note that we have taken a \"JK\" "
+"fitting basis in order to fit the Coulomb and the dynamic correlation "
+"contributions both with sufficient accuracy. Thus, this example demonstrates"
+" that MR-MP2 calculations for not too large reference spaces can be done "
+"efficiently with ORCA (as a minor detail note that the calculations were "
+"started at a dihedral angle of 90 degrees in order to make sure that the "
+"correct two orbitals are in the active space, namely the central carbon "
+"p-orbitals that would make up the pi-bond in the coplanar structure)."
+msgstr ""
+"该计算的输入如下所示。该计算有超过 500 个基函数，每步（CASSCF-MR-MP2）仍能在一小时内完成。程序利用了相对于母体 MRCI "
+"方法而言减少的双电子积分数目，因此也可用于更大的分子。注意，我们采用了“JK”拟合基组，以便以足够的精度同时拟合 Coulomb "
+"贡献和动态相关贡献。因此，本例表明，对不太大的参考空间，ORCA 可以高效地完成 MR-MP2 计算（一个细节：计算从 90 "
+"度二面角开始，以确保正确的两个轨道位于活性空间中，即在共面结构中构成 π 键的中心碳 p 轨道）。"
+
+#: ../../source/contents/modelchemistries/mrci.md:2106
+msgid "Properties Calculation Using the SOC Submodule"
+msgstr "使用 SOC 子模块进行性质计算"
+
+#: ../../source/contents/modelchemistries/mrci.md:2109
+msgid "Zero-Field Splitting"
+msgstr "零场分裂"
+
+#: ../../source/contents/modelchemistries/mrci.md:2113
+#, python-brace-format
+msgid ""
+"The spin-orbit coupling (SOC) and spin-spin coupling (SSC) contributions to "
+"the zero-field splitting (ZFS) can be calculated very accurately using a "
+"wavefunction obtained from a multiconfigurational calculation of a multi-"
+"reference type such as CASSCF, MRCI, or MRPT as is described in QDPT "
+"Magnetic Properties Section "
+"{ref}`sec:spectroscopyproperties.qdpt_magnetic_properties`."
+msgstr ""
+"利用多参考型多组态计算（如 CASSCF、MRCI 或 MRPT）得到的波函数，可以非常准确地计算自旋轨道耦合（SOC）与自旋-"
+"自旋耦合（SSC）对零场分裂（ZFS）的贡献，如 "
+"{ref}`sec:spectroscopyproperties.qdpt_magnetic_properties` 的“QDPT 磁性质”一节所述。"
+
+#: ../../source/contents/modelchemistries/mrci.md:2139
+msgid ""
+"Those transition energies can be substituted by a more accurate energies "
+"provided in the input file as follows:"
+msgstr "这些跃迁能可以用输入文件中提供的更准确的能量来替换，如下所示："
+
+#: ../../source/contents/modelchemistries/mrci.md:2155
+msgid ""
+"Accurate diagonal energies generally improve the accuracy of the SOC and SSC"
+" splittings."
+msgstr "准确的对角能量通常会提高 SOC 与 SSC 分裂的精度。"
+
+#: ../../source/contents/modelchemistries/mrci.md:2159
+msgid "Local Zero-Field Splitting"
+msgstr "局域零场分裂"
+
+#: ../../source/contents/modelchemistries/mrci.md:2161
+#, python-brace-format
+msgid ""
+"The submodule can also be used to calculate the local ZFS splitting "
+"parameters of atomic centers. The method, referred to as local complete "
+"active space configuration interaction (L-CASCI), can be used to separate "
+"into atomic contributions the SOC part of the total ZFS tensor. The rational"
+" behind it and additional details are described in the original publication "
+"{cite}`retegan_first-principles_2014`; below are listed only the steps "
+"required to reproduce the calculation for the dimer complex presented there."
+msgstr ""
+"该子模块还可用于计算原子中心的局域 ZFS 分裂参数。该方法称为局域完全活性空间组态相互作用（L-CASCI），可用于把总 ZFS 张量的 SOC "
+"部分分解为原子贡献。其基本原理和更多细节见原始文献 {cite}`retegan_first-"
+"principles_2014`；下面仅列出复现该文献中二聚体配合物计算所需的步骤。"
+
+#: ../../source/contents/modelchemistries/mrci.md:2170
+msgid ""
+"1\\. The first step consists in obtaining the molecular orbitals that are "
+"going to be used in the configuration interaction (CI) procedure. A good set"
+" of orbitals can be obtained from a restricted open-shell spin-averaged "
+"Hartree-Fock (SAHF) calculation. The relevant part of the input is listed "
+"below:"
+msgstr ""
+"1\\. 第一步是获得将用于组态相互作用（CI）过程的分子轨道。一组合适的轨道可以从限制性开壳层自旋平均 Hartree-"
+"Fock（SAHF）计算得到。输入的相关部分列于下面："
+
+#: ../../source/contents/modelchemistries/mrci.md:2188
+msgid ""
+"For the present Mn(II)Mn(III) dimer there are a total of 9 electrons "
+"distributed into 10 d-orbitals."
+msgstr "对于当前的 Mn(II)Mn(III) 二聚体，共有 9 个电子分布在 10 个 d 轨道中。"
+
+#: ../../source/contents/modelchemistries/mrci.md:2191
+msgid ""
+"2\\. Next, the molecular orbitals are localized using one of the implemented"
+" localization schemes. Below is the `orca_loc` input used in this case:"
+msgstr "2\\. 接下来，用已实现的某种定域化方案对分子轨道进行定域化。下面是此例使用的 `orca_loc` 输入："
+
+#: ../../source/contents/modelchemistries/mrci.md:2208
+msgid ""
+"3\\. Following this, the localized orbitals are made locally canonical by "
+"block diagonalizing the Fock matrix using the `orca_blockf` utility."
+msgstr "3\\. 随后，用 `orca_blockf` 工具对 Fock 矩阵作分块对角化，使定域轨道成为局域正则轨道。"
+
+#: ../../source/contents/modelchemistries/mrci.md:2215
+msgid ""
+"The first two numbers define the range of molecular orbitals localized on "
+"one center; the last two are for the second center."
+msgstr "前两个数字定义定域在一个中心上的分子轨道的范围；后两个数字对应第二个中心。"
+
+#: ../../source/contents/modelchemistries/mrci.md:2218
+msgid ""
+"4\\. The recanonicalized orbitals stored in the `sahf.loc` file can be then "
+"used to calculate the SOC contribution to the local ZFS of the Mn(III) "
+"center using the following MRCI input:"
+msgstr ""
+"4\\. 存储在 `sahf.loc` 文件中的重新正则化轨道随后可用于计算 Mn(III) 中心局域 ZFS 的 SOC 贡献，所用 MRCI "
+"输入如下："
+
+#: ../../source/contents/modelchemistries/mrci.md:2295
+msgid ""
+"5\\. The three second order ZFS components printed at the end of the "
+"calculation (`Second order D-tensor: component 0`, etc.) are scaled using "
+"the *S* value for the complex, which in this case is 4.5 (9 electrons "
+"$\\times$ 0.5). In order to obtain the correct local value of the ZFS, the "
+"three matrices have to be rescaled using the *S* value for Mn(III), which is"
+" to 2. Note that the three matrices have different scaling prefactors, and "
+"the dependence on *S* is not the same:"
+msgstr ""
+"5\\. 计算结束时打印的三个二阶 ZFS 分量（`Second order D-tensor: component 0` 等）是用配合物的 *S* "
+"值（此处为 4.5，即 9 个电子 $\\times$ 0.5）来标度的。为了得到正确的 ZFS 局域值，必须用 Mn(III) 的 *S* 值（即 "
+"2）对这三个矩阵重新标度。注意，三个矩阵的标度前因子不同，对 *S* 的依赖也不相同："
+
+#: ../../source/contents/modelchemistries/mrci.md:2303
+#, python-brace-format
+msgid "$\\mathbf{D}^{SOC-(0) } \\propto \\frac{1}{S^2}$"
+msgstr "$\\mathbf{D}^{SOC-(0) } \\propto \\frac{1}{S^2}$"
+
+#: ../../source/contents/modelchemistries/mrci.md:2305
+#, python-brace-format
+msgid "$\\mathbf{D}^{SOC-(-1) } \\propto \\frac{1}{S(2S-1) }$"
+msgstr "$\\mathbf{D}^{SOC-(-1) } \\propto \\frac{1}{S(2S-1) }$"
+
+#: ../../source/contents/modelchemistries/mrci.md:2307
+#, python-brace-format
+msgid "$\\mathbf{D}^{SOC-(+1) } \\propto \\frac{1}{(S+1)(2S+1) }$"
+msgstr "$\\mathbf{D}^{SOC-(+1) } \\propto \\frac{1}{(S+1)(2S+1) }$"
+
+#: ../../source/contents/modelchemistries/mrci.md:2309
+msgid ""
+"These equations can be used to calculate the required prefactors. For "
+"example in the case of the *SOC*-(0) the prefactor is equal to:"
+msgstr "这些方程可用于计算所需的前因子。例如对 *SOC*-(0) 的情形，前因子为："
+
+#: ../../source/contents/modelchemistries/mrci.md:2312
+msgid ""
+"$\\mathbf{D}_{\\mathrm{Mn(III) }}^{SOC-(0) } = "
+"\\frac{4.5^2}{2^2}\\cdot\\mathbf{D}_{\\mathrm{dimer} }^{SOC-(0) } = 5.0625 "
+"\\cdot \\mathbf{D}_{\\mathrm{dimer} }^{SOC-(0) }$"
+msgstr ""
+"$\\mathbf{D}_{\\mathrm{Mn(III) }}^{SOC-(0) } = "
+"\\frac{4.5^2}{2^2}\\cdot\\mathbf{D}_{\\mathrm{dimer} }^{SOC-(0) } = 5.0625 "
+"\\cdot \\mathbf{D}_{\\mathrm{dimer} }^{SOC-(0) }$"
+
+#: ../../source/contents/modelchemistries/mrci.md:2314
+msgid ""
+"The final step is to scale the two remaining matrices using the appropriate "
+"prefactors, sum all three of them up, diagonalize the resulting the matrix, "
+"and use its eigenvalues to calculate the *D* and *E* parameters. These "
+"represent the local ZFS parameters of the Mn(III) center."
+msgstr ""
+"最后一步是用相应的前因子对其余两个矩阵进行标度，把三个矩阵相加，对所得矩阵进行对角化，并用其本征值计算 *D* 和 *E* 参数。它们代表 "
+"Mn(III) 中心的局域 ZFS 参数。"
+
+#: ../../source/contents/modelchemistries/mrci.md:2321
+msgid "Zero-Field Splitting from an excited Multiplet"
+msgstr "来自激发多重态的零场分裂"
+
+#: ../../source/contents/modelchemistries/mrci.md:2323
+msgid ""
+"For an excited state Multiplet the Calculationof ZFS can be requested by"
+msgstr "对于激发态多重态，可通过如下方式请求 ZFS 计算"
+
+#: ../../source/contents/modelchemistries/mrci.md:2384
+msgid "g-Tensor"
+msgstr "g 张量"
+
+#: ../../source/contents/modelchemistries/mrci.md:2388
+#, python-brace-format
+msgid ""
+"The `orca_mrci` program contains an option to calculate g-tensors using MRCI"
+" wavefunctions. For a system with an odd number of electrons, the doubly "
+"degenerate eigenvalues obtained from the QDPT procedure represent Kramers "
+"pairs, which are used to build the matrix elements of the total spin "
+"operator and the total angular momentum operator from the Zeeman "
+"Hamiltonian. Denoting $\\Psi$ as a solution and $\\bar{\\Psi}$ as its "
+"Kramers partner and using matrix element notations"
+msgstr ""
+"`orca_mrci` 程序包含用 MRCI 波函数计算 g 张量的选项。对于电子数为奇数的体系，QDPT 流程得到的二重简并本征值代表 Kramers"
+" 对，可用它们构建来自 Zeeman 哈密顿量的总自旋算符与总角动量算符的矩阵元。记 $\\Psi$ 为一个解、$\\bar{\\Psi}$ 为其 "
+"Kramers 伙伴，并采用矩阵元记号"
+
+#: ../../source/contents/modelchemistries/mrci.md:2396
+msgid ""
+"\\Phi_{11}^{k} =\\left\\langle\\Psi \\right|\\hat{{L} }_{k} +g_{e} \\hat{{S} }_{k}\n"
+"\\left| \\Psi \\right\\rangle,\\, \\Phi_{12}^{k} =\\left\\langle\\Psi\n"
+"\\right|\\hat{{L} }_{k} +g_{e} \\hat{{S} }_{k} \\left| \\bar{\\Psi} \\right\\rangle,\\, k=x,y,z"
+msgstr ""
+"\\Phi_{11}^{k} =\\left\\langle\\Psi \\right|\\hat{{L} }_{k} +g_{e} \\hat{{S} }_{k}\n"
+"\\left| \\Psi \\right\\rangle,\\, \\Phi_{12}^{k} =\\left\\langle\\Psi\n"
+"\\right|\\hat{{L} }_{k} +g_{e} \\hat{{S} }_{k} \\left| \\bar{\\Psi} \\right\\rangle,\\, k=x,y,z"
+
+#: ../../source/contents/modelchemistries/mrci.md:2401
+msgid "The elements of g-matrix are obtained as:"
+msgstr "g 矩阵的元素由下式得到："
+
+#: ../../source/contents/modelchemistries/mrci.md:2403
+msgid ""
+"g_{kz} =2\\Phi_{11}^{k} ,\\, g_{ky} =-2\\Im\\left({ \\Phi_{12}^{k} }\n"
+"\\right) ,\\, g_{kx} =2\\Re\\left({ \\Phi_{12}^{k} } \\right)"
+msgstr ""
+"g_{kz} =2\\Phi_{11}^{k} ,\\, g_{ky} =-2\\Im\\left({ \\Phi_{12}^{k} }\n"
+"\\right) ,\\, g_{kx} =2\\Re\\left({ \\Phi_{12}^{k} } \\right)"
+
+#: ../../source/contents/modelchemistries/mrci.md:2406
+msgid "Then, the true tensor G is built from g-matrices:"
+msgstr "然后，由 g 矩阵构造真正的张量 G："
+
+#: ../../source/contents/modelchemistries/mrci.md:2408
+#, python-brace-format
+msgid "G=gg^{T}"
+msgstr "G=gg^{T}"
+
+#: ../../source/contents/modelchemistries/mrci.md:2411
+msgid ""
+"G is subjected further to diagonalization yielding positive eigenvalues, the"
+" square roots of which give the principal values of g-matrix."
+msgstr "随后对 G 进一步作对角化，得到正本征值，其平方根给出 g 矩阵的主值。"
+
+#: ../../source/contents/modelchemistries/mrci.md:2414
+msgid ""
+"g_{xx} =\\sqrt{ G_{xx} } ,\\, g_{yy} =\\sqrt{ G_{yy} } ,\\, g_{zz} =\\sqrt{ "
+"G_{zz} }"
+msgstr ""
+"g_{xx} =\\sqrt{ G_{xx} } ,\\, g_{yy} =\\sqrt{ G_{yy} } ,\\, g_{zz} =\\sqrt{ "
+"G_{zz} }"
+
+#: ../../source/contents/modelchemistries/mrci.md:2417
+msgid ""
+"A typical mrci block of the input file for a g-tensor calculation should "
+"(e.g. for a S=3/2 problem) look as the following:"
+msgstr "用于 g 张量计算的输入文件中典型的 mrci 块（例如对 S=3/2 的问题）应如下所示："
+
+#: ../../source/contents/modelchemistries/mrci.md:2445
+msgid "The result for the first Kramers pair is printed as follows:"
+msgstr "第一个 Kramers 对的结果打印如下："
+
+#: ../../source/contents/modelchemistries/mrci.md:2480
+msgid ""
+"Here for the $L$ and $S$ matrix elements indices 1 and 2 are assumed to "
+"denote Kramers partners, and three numbers in the first row stand for $x, y,"
+" z$ contributions."
+msgstr ""
+"此处对于 $L$ 和 $S$ 矩阵元，索引 1 和 2 被假定为表示 Kramers 伙伴，第一行中的三个数字代表 $x, y, z$ 贡献。"
+
+#: ../../source/contents/modelchemistries/mrci.md:2484
+msgid ""
+"In addition the g-tensor is calculated within the Effective Hamiltonian "
+"formalism."
+msgstr "此外，g 张量还在有效哈密顿量框架内计算。"
+
+#: ../../source/contents/modelchemistries/mrci.md:2512
+#, python-brace-format
+msgid ""
+"Finally and only within the MRCI module the g-tensor is evaluated by using "
+"the Sum Over States formalism{cite}`neese2003sos-gtensors`:"
+msgstr ""
+"最后，仅在 MRCI 模块内，g 张量用态求和（Sum Over States）形式体系计算{cite}`neese2003sos-gtensors`："
+
+#: ../../source/contents/modelchemistries/mrci.md:2609
+msgid ""
+"Note that within the SOS formalism in addition to the second order (SOC) "
+"contributions the bilinear to the field terms: Relativistic mass correction "
+"and diamagnetic spin-orbit term (Gauge) are evaluated. As can be seen these "
+"corrections are rather negligible in comparison to the second order SOC "
+"contributions and most of the time can be safely omitted. Moreover further "
+"insight is obtained by printing the individual contribution of each excited "
+"state to the g-tensor. In the example above the first excited state "
+"contributes to the $g_z$ component while the next two to both the $g_x$ and "
+"$g_y$ components, respectively."
+msgstr ""
+"注意，在 SOS 形式体系中，除二阶（SOC）贡献外，还计算与场呈双线性的项：相对论质量校正和抗磁自旋轨道项（规范项）。可以看到，与二阶 SOC "
+"贡献相比，这些校正是相当可忽略的，大多数情况下可以放心省略。此外，打印每个激发态对 g 张量的单独贡献可以获得更深入的认识。在上例中，第一激发态贡献于 "
+"$g_z$ 分量，而接下来的两个态分别贡献于 $g_x$ 和 $g_y$ 分量。"
+
+#: ../../source/contents/modelchemistries/mrci.md:2619
+msgid ""
+"So to summarize the g-tensor calculations in the framework of wavefunction "
+"based methods like MRCI and/or CASSCF can be evaluated:"
+msgstr "总结一下，在 MRCI 和/或 CASSCF 这类基于波函数的方法框架内，g 张量可通过以下方式计算："
+
+#: ../../source/contents/modelchemistries/mrci.md:2622
+#, python-brace-format
+msgid ""
+"via the QDPT approach within an individual Kramers doublet. This is valid "
+"analysis only for non-integer spin cases. In particular for systems with "
+"well isolated Kramers doublets where the EPR spectrum originates only from "
+"one Kramers doublet defined within the pseudo spin 1/2 formalism. This "
+"analysis has been proven useful in determining the sign of the ZFS and the "
+"electronic structure of the system under "
+"investigation.{cite}`maganas2011zfs`"
+msgstr ""
+"通过 QDPT 方法在单个 Kramers 二重态内进行。这种分析只对非整数自旋情形有效，特别是对于具有良好隔离的 Kramers 二重态、且 EPR "
+"谱仅来自赝自旋 1/2 形式体系中定义的一个 Kramers 二重态的体系。这一分析已被证明有助于确定所研究体系的 ZFS "
+"符号与电子结构。{cite}`maganas2011zfs`"
+
+#: ../../source/contents/modelchemistries/mrci.md:2630
+#, python-brace-format
+msgid ""
+"within the effective Hamiltonian approach. This is a valid analysis for all "
+"spin cases as it provides the principal g-values of the system under "
+"investigation evaluated in the molecular axis frame. These g-values can be "
+"directly compared with the experimentally determined "
+"ones.{cite}`maganas2015zfs`"
+msgstr ""
+"在有效哈密顿量方法框架内进行。这种分析对所有自旋情形都有效，因为它给出在分子轴坐标系中求得的所研究体系的主 g 值。这些 g "
+"值可与实验测定值直接比较。{cite}`maganas2015zfs`"
+
+#: ../../source/contents/modelchemistries/mrci.md:2636
+msgid ""
+"within the sum over states formalism (SOS). As above this analysis is valid "
+"for all spin cases and is only available via the MRCI module."
+msgstr "在态求和（SOS）形式体系内进行。与上面一样，这种分析对所有自旋情形都有效，且只能通过 MRCI 模块实现。"
+
+#: ../../source/contents/modelchemistries/mrci.md:2641
+msgid "Magnetization and Magnetic Susceptibility"
+msgstr "磁化强度与磁化率"
+
+#: ../../source/contents/modelchemistries/mrci.md:2645
+msgid ""
+"The MRCI and CASSCF modules of ORCA allow for the calculation of "
+"magnetization and magnetic susceptibility curves at different fields and "
+"temperatures by differentiation of the QDPT Hamiltonian with respect to the "
+"magnetic field. For magnetic susceptibility, calculations are performed in "
+"two ways when a static field different from zero is defined: (i) as the "
+"second derivative of energy with respect to the magnetic field and (ii) as "
+"the magnetization divided by the magnetic field. Although the first method "
+"corresponds to the definition of magnetic susceptibility, the second "
+"approach is widely used in the experimental determination of $\\chi*T$ "
+"curves. If the static field is low, both formulas tend to provide similar "
+"values."
+msgstr ""
+"ORCA 的 MRCI 与 CASSCF 模块可以通过对 QDPT "
+"哈密顿量关于磁场求导，计算不同场强和温度下的磁化强度与磁化率曲线。对于磁化率，当定义了非零静态场时，计算以两种方式进行：(i) "
+"作为能量对磁场的二阶导数；(ii) 作为磁化强度除以磁场。虽然第一种方法符合磁化率的定义，第二种方法在实验测定 $\\chi*T$ "
+"曲线中被广泛采用。若静态场较低，两种公式往往会给出相近的值。"
+
+#: ../../source/contents/modelchemistries/mrci.md:2657
+msgid "The full list of keywords is presented below."
+msgstr "关键字的完整列表如下。"
+
+#: ../../source/contents/modelchemistries/mrci.md:2693
+msgid ""
+"The same keywords apply for CASSCF calculations in rel block (instead of soc"
+" in MRCI). Although different aspects of integration and grid precision can "
+"be modified through keywords, default values should provide an accurate "
+"description of both properties. Calculated magnetization and susceptibility "
+"are printed in .sus and .mag files, respectively and also in the output "
+"file."
+msgstr ""
+"相同的关键字也适用于 rel 块中的 CASSCF 计算（对应 MRCI 中的 "
+"soc）。尽管可以通过关键字修改积分与网格精度的不同方面，但默认值应能准确描述这两种性质。计算得到的磁化强度和磁化率分别打印在 .sus 和 .mag "
+"文件中，也打印在输出文件中。"
+
+#: ../../source/contents/modelchemistries/mrci.md:2757
+msgid ""
+"Note that the CASSCF module also supports the calculation of susceptibility "
+"tensors at non-zero user-defined magnetic fields. This is not yet possible "
+"with the MRCI module."
+msgstr "注意，CASSCF 模块还支持在用户自定义的非零磁场下计算磁化率张量。MRCI 模块尚不支持这一点。"
+
+#: ../../source/contents/modelchemistries/mrci.md:2762
+msgid "MCD and Absorption Spectra"
+msgstr "MCD 与吸收光谱"
+
+#: ../../source/contents/modelchemistries/mrci.md:2766
+#, python-brace-format
+msgid ""
+"The MRCI module of the ORCA program allows calculating MCD spectra and the "
+"SOC effects on absorption spectra. The formalism is described in detail by "
+"Ganyushin and Neese{cite}`ganyushin2008`. The approach is based on the "
+"direct calculation of the transition energies and transition probabilities "
+"between the magnetic levels. Namely, the differential absorption of LCP- and"
+" RCP photons for transitions from a manifold of initial states $A$ to a "
+"manifold of final states $J$. Using Fermi's golden rule, the Franck-Condon "
+"approximation, assuming a pure electronic dipole mechanism and accounting "
+"for the Boltzmann populations of the energy levels, the basic equation of "
+"MCD spectroscopy may be written as (atomic units are used throughout):"
+msgstr ""
+"ORCA 程序的 MRCI 模块可以计算 MCD 光谱以及 SOC 对吸收光谱的影响。Ganyushin 和 "
+"Neese{cite}`ganyushin2008` 详细描述了该形式体系。该方法基于对磁能级之间跃迁能与跃迁概率的直接计算，即从初始态流形 $A$ "
+"到末态流形 $J$ 的跃迁对左旋圆偏振（LCP）与右旋圆偏振（RCP）光子的差分吸收。利用 Fermi 黄金定则和 Franck-Condon "
+"近似，假设纯电子偶极机制并考虑能级的 Boltzmann 布居，MCD 光谱学的基本方程可写为（全文使用原子单位）："
+
+#: ../../source/contents/modelchemistries/mrci.md:2778
+msgid ""
+"\\frac{\\Delta \\varepsilon }{E}=\\gamma \\sum\\limits_{a,j} { \\left({N_{a}"
+" -N_{j} } \\right)\\left({ \\left|{ \\left\\langle { \\Psi_{a} "
+"\\left|{m_{\\text{LCP} } } \\right|\\Psi_{j} } \\right\\rangle} "
+"\\right|^{2}-\\left|{\\left\\langle { \\Psi_{a} \\left|{ m_{\\text{RCP} } } "
+"\\right|\\Psi_{j} } \\right\\rangle} \\right|^{2} } \\right)f\\left( E "
+"\\right)}"
+msgstr ""
+"\\frac{\\Delta \\varepsilon }{E}=\\gamma \\sum\\limits_{a,j} { \\left({N_{a}"
+" -N_{j} } \\right)\\left({ \\left|{ \\left\\langle { \\Psi_{a} "
+"\\left|{m_{\\text{LCP} } } \\right|\\Psi_{j} } \\right\\rangle} "
+"\\right|^{2}-\\left|{\\left\\langle { \\Psi_{a} \\left|{ m_{\\text{RCP} } } "
+"\\right|\\Psi_{j} } \\right\\rangle} \\right|^{2} } \\right)f\\left( E "
+"\\right)}"
+
+#: ../../source/contents/modelchemistries/mrci.md:2781
+msgid ""
+"Here $a$ and $j$ label members of the initial and state manifold probed in "
+"the experiments."
+msgstr "这里 $a$ 和 $j$ 标记实验所探测的初始态流形与末态流形中的成员。"
+
+#: ../../source/contents/modelchemistries/mrci.md:2784
+msgid ""
+"N_{a} \\left({ B,T} \\right)=\\frac{\\exp \\left({ -E_{a} /kT}\n"
+"\\right)}{\\sum\\limits_i { \\exp \\left({ -E_{i} /kT} \\right)} }"
+msgstr ""
+"N_{a} \\left({ B,T} \\right)=\\frac{\\exp \\left({ -E_{a} /kT}\n"
+"\\right)}{\\sum\\limits_i { \\exp \\left({ -E_{i} /kT} \\right)} }"
+
+#: ../../source/contents/modelchemistries/mrci.md:2788
+#, python-brace-format
+msgid ""
+"denotes the Boltzmann population and if the $a$-th ground state sublevel at "
+"energy $E_{a}$, $f\\left( E \\right)$ stands for a line shape function, and "
+"$\\gamma$ denotes a collection of constants. The electric dipole operators "
+"are given by:"
+msgstr ""
+"表示 Boltzmann 布居，其中 $a$ 为能量为 $E_{a}$ 的基态子能级；$f\\left( E \\right)$ "
+"代表线型函数，$\\gamma$ 表示一组常数。电偶极算符由下式给出："
+
+#: ../../source/contents/modelchemistries/mrci.md:2793
+msgid "m_{\\text{LCP} } \\equiv m_{x} -im_{y}"
+msgstr "m_{\\text{LCP} } \\equiv m_{x} -im_{y}"
+
+#: ../../source/contents/modelchemistries/mrci.md:2796
+msgid "m_{\\text{RCP} } \\equiv m_{x} +im_{y}"
+msgstr "m_{\\text{RCP} } \\equiv m_{x} +im_{y}"
+
+#: ../../source/contents/modelchemistries/mrci.md:2799
+msgid "They represent linear combinations of the dipole moment operator:"
+msgstr "它们是偶极矩算符的线性组合："
+
+#: ../../source/contents/modelchemistries/mrci.md:2801
+msgid ""
+"\\vec{{m} }=\\sum\\limits_N { Z_{N} \\vec{{R} }_{N} } -\\sum\\limits_i { "
+"\\vec{{r} }_{i} }"
+msgstr ""
+"\\vec{{m} }=\\sum\\limits_N { Z_{N} \\vec{{R} }_{N} } -\\sum\\limits_i { "
+"\\vec{{r} }_{i} }"
+
+#: ../../source/contents/modelchemistries/mrci.md:2804
+msgid ""
+"where $N$ and $i$ denotes summations of nuclei (at positions $\\vec{{R} "
+"}_{N}$ with charges $Z_{N})$ and electrons (at positions $\\vec{{r} }_{i} )$"
+" respectively. The calculated transition dipole moment are subjected to the "
+"space averaging over the Euler angles which is performed by a simple "
+"summation over three angular grids."
+msgstr ""
+"式中 $N$ 和 $i$ 分别表示对原子核（位于 $\\vec{{R} }_{N}$，电荷为 $Z_{N})$ ）和电子（位于 $\\vec{{r} "
+"}_{i} )$ ）的求和。计算得到的跃迁偶极矩还要对 Euler 角作空间平均，这通过对三个角度网格的简单求和来完成。"
+
+#: ../../source/contents/modelchemistries/mrci.md:2810
+msgid ""
+"\\left({ \\frac{\\Delta \\varepsilon }{E} } \\right)_{ev} =\\frac{1}{8\\pi\n"
+"^{2} }\\int\\limits_{\\psi =0}^{2\\pi } { \\int\\limits_{\\phi =0}^{2\\pi }\n"
+"{\\int\\limits_{\\theta =0}^\\pi{ \\left({ \\frac{\\Delta \\varepsilon }{E} }\n"
+"\\right)\\sin \\theta d\\theta d\\phi d\\psi } } } \\approx \\sum\\limits_{\\mu \\eta\n"
+"\\tau } { \\left({ \\frac{\\Delta \\varepsilon }{E} } \\right)_{\\mu \\eta \\tau } }\n"
+"\\sin \\theta_{\\tau }"
+msgstr ""
+"\\left({ \\frac{\\Delta \\varepsilon }{E} } \\right)_{ev} =\\frac{1}{8\\pi\n"
+"^{2} }\\int\\limits_{\\psi =0}^{2\\pi } { \\int\\limits_{\\phi =0}^{2\\pi }\n"
+"{\\int\\limits_{\\theta =0}^\\pi{ \\left({ \\frac{\\Delta \\varepsilon }{E} }\n"
+"\\right)\\sin \\theta d\\theta d\\phi d\\psi } } } \\approx \\sum\\limits_{\\mu \\eta\n"
+"\\tau } { \\left({ \\frac{\\Delta \\varepsilon }{E} } \\right)_{\\mu \\eta \\tau } }\n"
+"\\sin \\theta_{\\tau }"
+
+#: ../../source/contents/modelchemistries/mrci.md:2818
+msgid ""
+"Finally, every transition is approximated by a Gaussian curve with a "
+"definite Gaussian shape width parameter. Hence, the final calculated MCD "
+"spectrum arises from the superposition of these curves."
+msgstr "最后，每个跃迁都用具有确定 Gauss 线型宽度参数的 Gauss 曲线来近似。因此，最终计算的 MCD 光谱由这些曲线叠加而成。"
+
+#: ../../source/contents/modelchemistries/mrci.md:2822
+#, python-brace-format
+msgid ""
+"As an illustration, consider calculation of a classical example of MCD "
+"spectrum of \\[Fe(CN) $_{6}$\\]$^{3-}$. The mrci block of the input file is "
+"presented below."
+msgstr "作为示例，考虑经典 MCD 光谱例子 \\[Fe(CN) $_{6}$\\]$^{3-}$ 的计算。输入文件的 mrci 块如下所示。"
+
+#: ../../source/contents/modelchemistries/mrci.md:2862
+msgid ""
+"The parameters B and Temperature can be assigned in pairs, i.e. B $=$ 1000, "
+"2000, 3000..., Temperature $=$ 4, 10, 300.... The program calculates the MCD"
+" and absorption spectra for every pair. Now for every point of the "
+"integration grid the program prints out the Euler angles, the orientation of"
+" the magnetic field in the coordinate system of a molecule, and the energy "
+"levels."
+msgstr ""
+"参数 B 和 Temperature 可以成对赋值，即 B $=$ 1000、2000、3000...，Temperature $=$ "
+"4、10、300....。程序为每一对参数计算 MCD 与吸收光谱。对于积分网格的每个点，程序会打印 Euler 角、磁场在分子坐标系中的取向以及能级。"
+
+#: ../../source/contents/modelchemistries/mrci.md:2901
+msgid ""
+"In the next lines, ORCA calculates the strength of LCP and RCP transitions "
+"and prints the transition energies, the difference between LCP and RCP "
+"transitions (denoted as C), and sum of LCP and RCP transitions (denoted as "
+"D), and C by D ratio."
+msgstr ""
+"在接下来的几行中，ORCA 计算 LCP 与 RCP 跃迁的强度，并打印跃迁能、LCP 与 RCP 跃迁之差（记作 C）、LCP 与 RCP "
+"跃迁之和（记作 D），以及 C 与 D 之比。"
+
+#: ../../source/contents/modelchemistries/mrci.md:2935
+msgid ""
+"All C and D values are copied additionally into the text files input.1.mcd, "
+"input.2.mcd..., for every pair of Temperature and B parameters. These files "
+"contain the energies and C and D values for every calculated transition. "
+"These files are used by the program `orca_mapspc` to calculate the spectra "
+"lines. The `orca_mapspc` program generates from the raw transitions data "
+"into spectra lines. The main parameters of the `orca_mapspc` program are "
+"described in section 7.18.1. A typical usage of the `orca_mapspc` program "
+"for MCD spectra calculation for the current example may look as the "
+"following:"
+msgstr ""
+"对每一对 Temperature 和 B 参数，所有 C 和 D 值还会额外复制到文本文件 "
+"input.1.mcd、input.2.mcd...中。这些文件包含每个计算跃迁的能量以及 C 和 D 值。程序 `orca_mapspc` "
+"用这些文件计算谱线。`orca_mapspc` 程序把原始跃迁数据转换为谱线。`orca_mapspc` 程序的主要参数在 7.18.1 "
+"节中描述。对当前例子计算 MCD 光谱时，`orca_mapspc` 程序的典型用法可能如下："
+
+#: ../../source/contents/modelchemistries/mrci.md:2949
+#, python-brace-format
+msgid ""
+"Here the interval for the spectra generation is set from 20000 cm$^{-1}$ to "
+"50000 cm$^{-1}$, and the line shape parameter is set to 2000 cm$^{-1}$."
+msgstr "此处光谱生成区间设为从 20000 cm$^{-1}$ 到 50000 cm$^{-1}$，线型参数设为 2000 cm$^{-1}$。"
+
+#: ../../source/contents/modelchemistries/mrci.md:2953
+#, python-brace-format
+msgid ""
+"Very often, it is desirable to assign different line width parameters to "
+"different peaks of the spectra to obtain a better fitting to experiment. "
+"`orca_mapspc` can read the line shape parameters from a simple text file "
+"named as input.1.mcd.inp. This file should contain the energy intervals (in "
+"cm$^{-1})$ and the line shape parameters for this energy interval in the "
+"form of:"
+msgstr ""
+"很多时候，希望给光谱的不同峰指定不同的线宽参数，以便更好地拟合实验。`orca_mapspc` 可以从一个名为 input.1.mcd.inp "
+"的简单文本文件读取线型参数。该文件应包含能量区间（单位 cm$^{-1})$ ）以及该能量区间的线型参数，格式如下："
+
+#: ../../source/contents/modelchemistries/mrci.md:2966
+msgid ""
+"This file should not be specified in the executing command; `orca_mapspc` "
+"checks for its presence automatically:"
+msgstr "该文件不应在执行命令中指定；`orca_mapspc` 会自动检查其是否存在："
+
+#: ../../source/contents/modelchemistries/mrci.md:2979
+msgid ""
+"Finally, the `orca_mapspc` program generates the output text file "
+"input.1.mcd.dat which contains seven columns of numbers: transition "
+"energies, intensities of MCD transitions (the MCD spectrum), intensities of "
+"absorption transitions (the absorption spectrum), the ratio between the MCD "
+"and absorption intensities, and the last three columns represent the "
+"\"sticks\" of the corresponding transitions."
+msgstr ""
+"最后，`orca_mapspc` 程序生成输出文本文件 input.1.mcd.dat，其中包含七列数字：跃迁能、MCD 跃迁强度（MCD "
+"光谱）、吸收跃迁强度（吸收光谱）、MCD 与吸收强度之比，最后三列为相应跃迁的“棒状谱线”（sticks）。"
+
+#: ../../source/contents/modelchemistries/mrci.md:2996
+msgid ""
+"Now the MCD and the absorption spectra can be plotted with a suitable "
+"graphical program, for instance with the Origin program."
+msgstr "现在可以用合适的图形程序绘制 MCD 与吸收光谱，例如用 Origin 程序。"
+
+#: ../../source/contents/modelchemistries/mrci.md:3002
+#, python-brace-format
+msgid ""
+"Calculated MCD and absorption spectra of [Fe(CN) $_6$]$^{3-}$ (dash lines) "
+"compared to experimental spectra (solid lines)."
+msgstr "计算得到的 [Fe(CN) $_6$]$^{3-}$ 的 MCD 与吸收光谱（虚线）与实验光谱（实线）的比较。"
+
+#: ../../source/contents/modelchemistries/mrci.md:3008
+msgid "Addition of Magnetic Fields"
+msgstr "加入磁场"
+
+#: ../../source/contents/modelchemistries/mrci.md:3010
+msgid ""
+"The inclusion of the Zeeman contribution into the QDPT procedure allows to "
+"obtain the splittings of the magnetic levels in an external magnetic field. "
+"The switch for this calculation and the magnetic field strength are defined "
+"in the soc subblock of the mrci block. Optionally the wave function "
+"decomposition can be printed for `MagneticField_PrintLevel` larger 0. The "
+"latter employs the thresh `TPrint` to omit small contributions from the "
+"printing:"
+msgstr ""
+"把 Zeeman 贡献纳入 QDPT 流程可以求得外磁场中磁能级的分裂。该计算的开关和磁场强度在 mrci 块的 soc 子块中定义。当 "
+"`MagneticField_PrintLevel` 大于 0 时，可选择打印波函数分解。后者利用阈值 `TPrint` 在打印时省略小贡献："
+
+#: ../../source/contents/modelchemistries/mrci.md:3035
+msgid ""
+"Then, the output contains three sets of data of splittings of the magnetic "
+"levels with the magnetic field applied parallel to x, y, and z directions:"
+msgstr "于是，输出包含三组磁能级分裂的数据，分别对应磁场平行于 x、y 和 z 方向的情形："
+
+#: ../../source/contents/modelchemistries/mrci.md:3062
+#, python-brace-format
+msgid ""
+"Here the number in a row represents the strength of the magnetic field (in "
+"Gauss), and the following pairs of numbers denote the energy of the magnetic"
+" level (in cm$^{-1})$ with its occupation number. This table can be readily "
+"plotted with any suitable graphical program."
+msgstr ""
+"此处每行中的数字表示磁场强度（单位为 Gauss），随后的数字对表示磁能级的能量（单位 cm$^{-1})$ "
+"）及其占据数。该表可以用任何合适的图形程序方便地绘制。"
+
+#: ../../source/contents/modelchemistries/mrci.md:3068
+msgid ""
+"Relativistic Picture Change in Douglas-Kroll-Hess SOC and Zeeman Operators"
+msgstr "Douglas-Kroll-Hess SOC 与 Zeeman 算符中的相对论表象变换"
+
+#: ../../source/contents/modelchemistries/mrci.md:3072
+msgid ""
+"The DKH correction to the SOC operator is implemented in ORCA as a "
+"correction to the one-electron part of the SOMF operator. The DKH "
+"transformation is performed up to the second order, and the two-electron "
+"part in our implementation is left untransformed. However, the electronic "
+"density employed for evaluating the SOMF matrix elements is obtained from a "
+"scalar relativistic calculation. The inclusion of the DKH correction is "
+"controlled by the picturechange key in the rel block:"
+msgstr ""
+"ORCA 中对 SOC 算符的 DKH 校正是作为 SOMF 算符单电子部分的校正实现的。DKH "
+"变换进行到二阶，在我们的实现中双电子部分不作变换。不过，用于计算 SOMF 矩阵元的电子密度取自标量相对论计算。DKH 校正的启用由 rel 块中的 "
+"picturechange 键控制："
+
+#: ../../source/contents/modelchemistries/mrci.md:3086
+msgid ""
+"The \"picturechange\" key can be set to 0, 1, and 2 for no picture change, "
+"the first order, and the second order DKH transformations of the SOC "
+"operator."
+msgstr "“picturechange”键可设为 0、1 和 2，分别对应不对 SOC 算符作表象变换、一阶 DKH 变换和二阶 DKH 变换。"
+
+#: ../../source/contents/modelchemistries/mrci.md:3090
+msgid ""
+"With \"picturechange\" set to 1 or 2 the DKH correction are applied in the "
+"first order to the Zeeman operator. This correction has a visible effect on "
+"calculated g-tensors for molecules containing third-row and heavier atoms."
+msgstr ""
+"当“picturechange”设为 1 或 2 时，DKH 校正以一阶形式应用于 Zeeman 算符。对于含有第三周期及更重原子的分子，该校正对计算的"
+" g 张量有明显影响。"
+
+#: ../../source/contents/modelchemistries/mrci.md:3096
+msgid "X-ray Spectroscopy"
+msgstr "X 射线光谱学"
+
+#: ../../source/contents/modelchemistries/mrci.md:3100
+#, python-brace-format
+msgid ""
+"Likewise to the CASCI/NEVPT2 computational protocol presented in section "
+"{ref}`sec:casscf.CoreExitedStates.detailed` starting from ORCA 4.2 the MRCI "
+"module can be used to compute core excited spectra, namely X-ray absorption "
+"(XAS) and resonant inelastic scattering (RIXS) spectra."
+msgstr ""
+"与 {ref}`sec:casscf.CoreExitedStates.detailed` 一节介绍的 CASCI/NEVPT2 计算流程类似，从 "
+"ORCA 4.2 起，MRCI 模块可用于计算芯激发光谱，即 X 射线吸收（XAS）与共振非弹性X射线散射（RIXS）光谱。"
+
+#: ../../source/contents/modelchemistries/mrci.md:3105
+#, python-brace-format
+msgid ""
+"As discussed in the case of CASCI/NEVPT2 protocol "
+"{ref}`sec:casscf.CoreExitedStates.detailed` a similar strategy is followed "
+"to compute XAS/RIXS spectra within the MRCI module. In principle the "
+"XAS/RIXS spectra calculations require two steps:"
+msgstr ""
+"如 {ref}`sec:casscf.CoreExitedStates.detailed` 所讨论的 CASCI/NEVPT2 流程情形，在 MRCI "
+"模块内计算 XAS/RIXS 光谱采用类似的策略。原则上，XAS/RIXS 光谱计算需要两步："
+
+#: ../../source/contents/modelchemistries/mrci.md:3110
+msgid ""
+"In a first step one needs to optimize the valence active space orbitals in "
+"the framework of SA-CASSCF calculations, e.g. including valence excited "
+"states in the range between 6 to 15 eV."
+msgstr "第一步，需要在 SA-CASSCF 计算的框架下优化价层活性空间轨道，例如纳入 6 至 15 eV 范围内的价层激发态。"
+
+#: ../../source/contents/modelchemistries/mrci.md:3114
+msgid ""
+"In a second step the relevant core orbitals are rotated into the active "
+"space and the MRCI problem is solved by saturating the excitation space with"
+" singly core-excited electronic configurations using the previously "
+"optimized sets of orbitals."
+msgstr "第二步把相关的芯轨道旋入活性空间，利用先前优化的轨道组，通过用单芯激发电子组态使激发空间饱和来求解 MRCI 问题。"
+
+#: ../../source/contents/modelchemistries/mrci.md:3119
+msgid ""
+"The core orbitals are also included in the XASMOs definition. The use of "
+"this keyword is two fold. At first it effecteively reduces the number of the"
+" generated configuration state functions (CSFs) to those that exclusively "
+"contain contributions from the defined core orbitals. In the case of RIXS "
+"also XES (see below) the specified XASMOs are used to define intermediate or"
+" core ionized states."
+msgstr ""
+"芯轨道也包含在 XASMOs 定义中。该关键字的作用有两个方面。首先，它有效地把生成的组态态函数（CSF）数目缩减为仅含所定义芯轨道贡献的那些。在 "
+"RIXS 以及 XES（见下文）的情形中，指定的 XASMOs 用于定义中间态或芯电离态。"
+
+#: ../../source/contents/modelchemistries/mrci.md:3126
+msgid "A representative input for the case of Fe(Cl) $_4$ is provided bellow:"
+msgstr "Fe(Cl) $_4$ 情形的一个代表性输入如下："
+
+#: ../../source/contents/modelchemistries/mrci.md:3128
+msgid ""
+"In the first step one performs a SA-CASSCF calculation for the 5 and 15 "
+"quintet and triplet states (FeIICl4.casscf.inp)."
+msgstr "第一步对 5 个五重态和 15 个三重态进行 SA-CASSCF 计算（FeIICl4.casscf.inp）。"
+
+#: ../../source/contents/modelchemistries/mrci.md:3162
+msgid ""
+"In a second step the core orbitals are rotated in the active space and the "
+"MRCI problem is solved by saturating the excitation space with all the "
+"quintet and triplet states that involve single excitations from the core "
+"orbitals (FeIICl4-mrci.inp)"
+msgstr ""
+"第二步把芯轨道旋入活性空间，通过用所有涉及来自芯轨道的单激发的五重态和三重态使激发空间饱和来求解 MRCI 问题（FeIICl4-mrci.inp）"
+
+#: ../../source/contents/modelchemistries/mrci.md:3232
+#, python-brace-format
+msgid ""
+"In a similar fashion Multireference Equation of Motion Couple Cluster MR-"
+"EOM-CC (see next section) can also be used to compute X-ray spectra. Further"
+" information can be found in reference{cite}`2019xasmrcimreom`"
+msgstr ""
+"类似地，多参考运动方程耦合簇 MR-EOM-CC（见下一节）也可用于计算 X 射线光谱。更多信息见文献{cite}`2019xasmrcimreom`"
+
+#: ../../source/contents/modelchemistries/mrci.md:3236
+msgid ""
+"As it is explicitly described in the respective ROCIS section RIXS spectra "
+"can be requested by the following keywords:"
+msgstr "正如相应 ROCIS 一节中明确描述的那样，可以通过以下关键字请求 RIXS 光谱："
+
+#: ../../source/contents/modelchemistries/mrci.md:3245
+#, python-brace-format
+msgid ""
+"Please consult section {ref}`sec:spectroscopyproperties.rocis.rixs` for "
+"processing and analyzing the generated spectra"
+msgstr "生成光谱的处理与分析请参阅 {ref}`sec:spectroscopyproperties.rocis.rixs` 一节"
+
+#: ../../source/contents/modelchemistries/mrci.md:3249
+#, python-brace-format
+msgid ""
+"Likewise to TDDFT ({ref}`sec:spectroscopyproperties.tddft`) ROCIS "
+"({ref}`sec:spectroscopyproperties.excitedstates.rocis`) and CASSCF "
+"({ref}`sec:casscf.CoreExitedStates.detailed`) the computed transition "
+"densities also in the presence of SOC can be taken beyond the dipole "
+"approximation by using the [OPS tool](#sec:spectroscopyproperties.ops) for "
+"details."
+msgstr ""
+"与 "
+"TDDFT（{ref}`sec:spectroscopyproperties.tddft`）、ROCIS（{ref}`sec:spectroscopyproperties.excitedstates.rocis`）和"
+" CASSCF（{ref}`sec:casscf.CoreExitedStates.detailed`）一样，计算得到的跃迁密度即使在存在 SOC "
+"时也可以借助 [OPS 工具](#sec:spectroscopyproperties.ops)（详见该节）超越偶极近似。"
+
+#: ../../source/contents/modelchemistries/mrci.md:3256
+msgid "by performing a multipolar expantion"
+msgstr "通过进行多极展开"
+
+#: ../../source/contents/modelchemistries/mrci.md:3258
+msgid "by computing the full semiclassical transition moments"
+msgstr "通过计算完整的半经典跃迁矩"
+
+#: ../../source/contents/modelchemistries/mrci.md:3260
+msgid ""
+"The whole set of spectroscopy tables can be requested with the following "
+"commands:"
+msgstr "整套光谱表可以用以下命令请求："
+
+#: ../../source/contents/modelchemistries/mrci.md:3271
+#, python-brace-format
+msgid ""
+"More details can be found in TDDFT ({ref}`sec:spectroscopyproperties.tddft`)"
+" ROCIS ({ref}`sec:spectroscopyproperties.excitedstates.rocis`) and CASSCF "
+"({ref}`sec:casscf.CoreExitedStates.detailed`) sections."
+msgstr ""
+"更多细节见 "
+"TDDFT（{ref}`sec:spectroscopyproperties.tddft`）、ROCIS（{ref}`sec:spectroscopyproperties.excitedstates.rocis`）和"
+" CASSCF（{ref}`sec:casscf.CoreExitedStates.detailed`）各节。"
+
+#: ../../source/contents/modelchemistries/mrci.md:3276
+#, python-brace-format
+msgid ""
+"Starting from ORCA 4.2 the previously reported RASCI-XES protocol "
+"reference{cite}`2014xesrasci`, which can compute K$_\\beta$ Mainline XES "
+"spectra, can be processed entirely within the ORCA modules. In ORCA 5.0 a "
+"similar protocol (CASCI-XES) exist in the CASSCF module "
+"({ref}`sec:casscf.CoreExitedStates.detailed`)"
+msgstr ""
+"从 ORCA 4.2 起，先前报道的可计算 K$_\\beta$ 主线 XES 光谱的 RASCI-XES "
+"流程（文献{cite}`2014xesrasci`）已可以完全在 ORCA 模块内完成。ORCA 5.0 中，CASSCF "
+"模块（{ref}`sec:casscf.CoreExitedStates.detailed`）存在类似的流程（CASCI-XES）"
+
+#: ../../source/contents/modelchemistries/mrci.md:3282
+msgid ""
+"Like above or in the CASCI/NEVPT2 case in a first step one needs to optimize"
+" the valence active space orbitals in the framework of SA-CASSCF "
+"calculations, e.g. including valence excited states in the range between 6 "
+"to 15 eV for the N electron system."
+msgstr ""
+"与上面或 CASCI/NEVPT2 情形一样，第一步需要在 SA-CASSCF 计算的框架内优化价层活性空间轨道，例如对 N 电子体系包含 6 到 15"
+" eV 范围内的价层激发态。"
+
+#: ../../source/contents/modelchemistries/mrci.md:3287
+msgid ""
+"In a second step the metal 1s and 3p orbitals are rotated in the active "
+"space and the 1s MO is defined in the XASMOs list"
+msgstr "第二步把金属 1s 和 3p 轨道旋入活性空间，并将 1s MO 定义在 XASMOs 列表中"
+
+#: ../../source/contents/modelchemistries/mrci.md:3290
+msgid ""
+"Computes the XES spectrum in the RASCI framework for the N-1 electron system"
+" in the presence of SOC if the XESSOC keyword for all the states that are "
+"dominated by 3p-1s electron decays."
+msgstr ""
+"若给出 XESSOC 关键字，则在 RASCI 框架内对 N-1 电子体系、在存在 SOC 的情况下，计算所有以 3p-1s 电子衰减为主的态的 XES"
+" 光谱。"
+
+#: ../../source/contents/modelchemistries/mrci.md:3294
+msgid ""
+"A representative input sequence for the case of Fe(Cl) $_6$ is provided "
+"bellow:"
+msgstr "Fe(Cl) $_6$ 情形的代表性输入序列如下："
+
+#: ../../source/contents/modelchemistries/mrci.md:3297
+#, python-brace-format
+msgid ""
+"As described in reference{cite}`2014xesrasci` at first for a CAS(5,5) the "
+"excitation space is saturated by the sextet as well as the 24 quartet and "
+"the 75 doublet states which are optimized in the SA-CASSCF fashion."
+msgstr ""
+"如文献{cite}`2014xesrasci` 所述，首先对 CAS(5,5)，激发空间由六重态以及 24 个四重态和 75 个二重态来饱和，这些态以 "
+"SA-CASSCF 方式优化。"
+
+#: ../../source/contents/modelchemistries/mrci.md:3331
+msgid ""
+"In following the 1s and 3p Fe based MOs are rotated in the active space and "
+"the XES spectra are computed for the \\[Fe(Cl) $_6$\\]$^+$ system for the 4 "
+"septet and 81 quintet states."
+msgstr ""
+"随后，把 Fe 的 1s 和 3p MO 旋入活性空间，对 \\[Fe(Cl) $_6$\\]$^+$ 体系的 4 个七重态和 81 个五重态计算 "
+"XES 光谱。"
+
+#: ../../source/contents/modelchemistries/mrci.md:3400
+msgid ""
+"As a result the X-ray emission spectrum is calculated and the intensities "
+"are computed on the basis of the transition electric dipole moments"
+msgstr "由此计算出 X 射线发射光谱，其强度基于跃迁电偶极矩计算"
+
+#: ../../source/contents/modelchemistries/mrci.md:3429
+msgid ""
+"The resulted XES spectrum can be visualized by processing the above output "
+"file with the `orca_mapspc`"
+msgstr "用 `orca_mapspc` 处理上述输出文件，即可将所得 XES 光谱可视化"
+
+#: ../../source/contents/modelchemistries/mrci.md:3436
+msgid ""
+"It is in general not recomended to compute rasci XES spectra on the basis of"
+" mrci module."
+msgstr "一般不建议基于 mrci 模块计算 rasci XES 光谱。"
+
+#: ../../source/contents/modelchemistries/mrci.md:3438
+#, python-brace-format
+msgid ""
+"In fact $K_{\\alpha}$: $\\mathrm{Fe}\\ 2p \\rightarrow \\mathrm{Fe}\\ 1s$ "
+"and  $K_{\\alpha}$: $\\mathrm{Fe}\\ 2p \\rightarrow \\mathrm{Fe}\\ 1s$ "
+"(Mainline XES) spectra are extreme state  demanding and require a large "
+"number of releativistic transition densities to be generate which brings  a "
+"lot of stress to the mrci module."
+msgstr ""
+"事实上，$K_{\\alpha}$: $\\mathrm{Fe}\\ 2p \\rightarrow \\mathrm{Fe}\\ 1s$ 与  "
+"$K_{\\alpha}$: $\\mathrm{Fe}\\ 2p \\rightarrow \\mathrm{Fe}\\ 1s$（主线 "
+"XES）光谱对态数的要求极高，需要生成大量相对论跃迁密度，这给 mrci 模块带来很大压力。"
+
+#: ../../source/contents/modelchemistries/mrci.md:3443
+#, python-brace-format, python-format
+msgid ""
+"A more direct and computationally efficient alternative is provided by the "
+"rasci xes protocol via the %casscf module as described in "
+"{ref}`sec:modelchemistries.casscf.XES`.  This in principle provides suitable"
+" protocols for the computation of all X-ray emission"
+msgstr ""
+"如 {ref}`sec:modelchemistries.casscf.XES` 所述，通过 %casscf 模块的 rasci xes "
+"流程提供了更直接、计算上更高效的替代方案。这原则上为所有 X 射线发射的计算提供了合适的流程"
+
+#: ../../source/contents/modelchemistries/mrci.md:3446
+#, python-brace-format
+msgid "$K_{\\alpha}$: $\\mathrm{Fe}\\ 2p \\rightarrow \\mathrm{Fe}\\ 1s$"
+msgstr "$K_{\\alpha}$: $\\mathrm{Fe}\\ 2p \\rightarrow \\mathrm{Fe}\\ 1s$"
+
+#: ../../source/contents/modelchemistries/mrci.md:3447
+msgid ""
+"$K_{\\beta_{1,3}}$: $\\mathrm{Fe}\\ 3p \\rightarrow \\mathrm{Fe}\\ 1s$ "
+"(Mainline XES)"
+msgstr "$K_{\\beta_{1,3}}$: $\\mathrm{Fe}\\ 3p \\rightarrow \\mathrm{Fe}\\ 1s$（主线 XES）"
+
+#: ../../source/contents/modelchemistries/mrci.md:3448
+msgid ""
+"$K_{\\beta_{2,5}}$ / $K_{\\beta'}$: $(\\mathrm{Cl}\\ 2p + \\mathrm{Fe}\\ 3d)"
+" \\rightarrow \\mathrm{Fe}\\ 1s$ (VtC-XES)"
+msgstr ""
+"$K_{\\beta_{2,5}}$ / $K_{\\beta'}$: $(\\mathrm{Cl}\\ 2p + \\mathrm{Fe}\\ 3d)"
+" \\rightarrow \\mathrm{Fe}\\ 1s$（VtC-XES）"
+
+#: ../../source/contents/modelchemistries/mrci.md:3450
+msgid "as well the respective resonant XES (RIXS) spectra."
+msgstr "以及相应的共振 XES（RIXS）光谱。"
+
+#: ../../source/contents/modelchemistries/mrci.md:3452
+#, python-brace-format
+msgid ""
+"We also recall that within the limits of their applicability XES and RIXS "
+"spectra can also be computed on the basis  of Static Ground State DFT (SGS-"
+"DFT), see discussion in {ref}`sec:spectroscopyproperties.xes` and ROCIS "
+"family of methods, see discussion in "
+"{ref}`sec:spectroscopyproperties.rocis.rixs`."
+msgstr ""
+"我们还提醒，在适用范围内，XES 与 RIXS 光谱也可以基于静态基态 DFT（SGS-DFT）计算，讨论见 "
+"{ref}`sec:spectroscopyproperties.xes`；也可以用 ROCIS 系列方法计算，讨论见 "
+"{ref}`sec:spectroscopyproperties.rocis.rixs`。"
+
+#: ../../source/contents/modelchemistries/mrci.md:3455
+#, python-brace-format
+msgid ""
+"A general discussion regarding X-ray spectroscopy experiements and how to "
+"approach them on the basis of modern computational  spectroscopy "
+"methodologies is provided in reference {cite}`MatheNatRevChem2025`"
+msgstr "关于 X 射线光谱实验以及如何以现代计算光谱学方法处理这些实验的一般性讨论，见文献 {cite}`MatheNatRevChem2025`"
+
+#: ../../source/contents/modelchemistries/mrci.md:3459
+#, python-brace-format
+msgid ""
+"Hence by processing the above spectra one obtains the exact similar spectrum"
+" as presented in  {numref}`fig:FeCl6_RASCI_K_beta_XES`"
+msgstr "因此，处理上述光谱后得到的光谱与 {numref}`fig:FeCl6_RASCI_K_beta_XES` 中呈现的光谱完全相似"
+
+#: ../../source/contents/modelchemistries/mrci.md:3464
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/modelchemistries/mrci.md:3469
+msgid "The MRCI program is considered legacy."
+msgstr "MRCI 程序被视为遗留（legacy）程序。"
+
+#: ../../source/contents/modelchemistries/mrci.md:3472
+#, python-brace-format
+msgid ""
+"Simple input keywords for the MRCI module are given in  "
+"{numref}`tab:modelchemistries.mrci.keywords.simple`. Note that if these are "
+"used,  all information about reference spaces, number of roots etc.  is "
+"taken from the CASSCF module that is assumed to be run in advance.  In "
+"general, these calculations are of the individually selecting type  and are "
+"very time consuming.  Very many flags can be set and modified for these "
+"methods  and in general using these methods requires expert users!  See the "
+"variables `Tsel`, `Tpre` and `Tnat` that define the individual selection "
+"process. All of these methods can be used with RI integrals by using "
+"`RI-<Method>` etc.  However, then the calculations become even more time "
+"consuming  since integrals are made one- by one on the fly.  Non-RI "
+"calculations will be pretty much limited to about 200-300 orbitals  included"
+" in the CI. A reasonably complete list of `%mrci` block keywords and their "
+"meaning follows below."
+msgstr ""
+"MRCI 模块的简单输入关键字见 "
+"{numref}`tab:modelchemistries.mrci.keywords.simple`。注意，如果使用这些关键字，参考空间、根数等所有信息都取自假定事先运行过的"
+" CASSCF "
+"模块。一般而言，这些计算属于逐个选择类型，非常耗时。这些方法可以设置和修改的标志非常多，使用它们通常需要专家级用户！定义逐个选择过程的变量见 "
+"`Tsel`、`Tpre` 和 `Tnat`。所有这些方法都可以通过 `RI-<Method>` 等方式使用 RI "
+"积分。然而，这样计算会变得更加耗时，因为积分需要逐个即时生成。非 RI 计算则基本上限于 CI 中包含约 200-300 个轨道的情形。下面给出 "
+"`%mrci` 块关键字及其含义的一份相当完整的列表。"
+
+#: ../../source/contents/modelchemistries/mrci.md:3494
+msgid "Simple input keywords for the MRCI module."
+msgstr "MRCI 模块的简单输入关键字。"
+
+#: ../../source/contents/modelchemistries/mrci.md:3497
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/modelchemistries/mrci.md:3498
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/modelchemistries/mrci.md:3499
+msgid "`MRCI`"
+msgstr "`MRCI`"
+
+#: ../../source/contents/modelchemistries/mrci.md:3500
+msgid ""
+"Initiates a multireference configuration interaction calculation with single"
+" and double excitations"
+msgstr "启动包含单激发和双激发的多参考组态相互作用计算"
+
+#: ../../source/contents/modelchemistries/mrci.md:3502
+msgid "`MRCI+Q`"
+msgstr "`MRCI+Q`"
+
+#: ../../source/contents/modelchemistries/mrci.md:3503
+msgid "Same with multireference Davidson correction for unlinked quadruples"
+msgstr "同上，另加针对不相连四激发的多参考 Davidson 校正"
+
+#: ../../source/contents/modelchemistries/mrci.md:3505
+msgid "`MRACPF`"
+msgstr "`MRACPF`"
+
+#: ../../source/contents/modelchemistries/mrci.md:3506
+msgid "Average coupled-pair functional"
+msgstr "平均耦合对泛函（average coupled-pair functional）"
+
+#: ../../source/contents/modelchemistries/mrci.md:3507
+msgid "`MRAQCC`"
+msgstr "`MRAQCC`"
+
+#: ../../source/contents/modelchemistries/mrci.md:3508
+msgid "Average quadratic coupled-cluster"
+msgstr "平均二次耦合簇（average quadratic coupled-cluster）"
+
+#: ../../source/contents/modelchemistries/mrci.md:3509
+msgid "`MRDDCI1`"
+msgstr "`MRDDCI1`"
+
+#: ../../source/contents/modelchemistries/mrci.md:3510
+msgid "Difference dedicated CI with one degree of freedom"
+msgstr "具有一个自由度的差分专用 CI（difference dedicated CI）"
+
+#: ../../source/contents/modelchemistries/mrci.md:3511
+msgid "`MRDDCI2`"
+msgstr "`MRDDCI2`"
+
+#: ../../source/contents/modelchemistries/mrci.md:3512
+msgid "Same with two degrees of freedom"
+msgstr "同上，但具有两个自由度"
+
+#: ../../source/contents/modelchemistries/mrci.md:3513
+msgid "`MRDDCI3`"
+msgstr "`MRDDCI3`"
+
+#: ../../source/contents/modelchemistries/mrci.md:3514
+msgid "Same with three degrees of freedom"
+msgstr "同上，但具有三个自由度"
+
+#: ../../source/contents/modelchemistries/mrci.md:3515
+msgid "`MRDDCI<n>+Q`"
+msgstr "`MRDDCI<n>+Q`"
+
+#: ../../source/contents/modelchemistries/mrci.md:3516
+msgid "MRDDCI with Davidson correction (`n` = 1--3)"
+msgstr "带 Davidson 校正的 MRDDCI（`n` = 1--3）"
+
+#: ../../source/contents/modelchemistries/mrci.md:3517
+msgid "`SORCI`"
+msgstr "`SORCI`"
+
+#: ../../source/contents/modelchemistries/mrci.md:3518
+msgid "Spectroscopy oriented CI"
+msgstr "面向光谱的 CI（spectroscopy oriented CI）"
+
+#: ../../source/contents/modelchemistries/mrci.md:3849
+msgid ""
+"Depending on whether one wants to take a pessimistic or an optimistic view "
+"one could either say that this result shows what can be achieved with a code"
+" that is dedicated to a single determinant reference. Alternatively one "
+"could (and perhaps should) complain about the high price one pays for the "
+"generality of the MRCI approach. In any case, the name of the game would be "
+"to develop MR approaches that are equally efficient to single reference "
+"approaches. See FIC-MRCI chapter for more information."
+msgstr ""
+"取决于持悲观还是乐观的看法，可以说这一结果表明了专用于单行列式参考的代码所能达到的水平；也可以（或许应该）抱怨为 MRCI "
+"方法的通用性所付出的高昂代价。无论如何，关键在于发展出与单参考方法同样高效的多参考方法。更多信息参见 FIC-MRCI 一章。"
+
+#: ../../source/contents/modelchemistries/mrci.md:3858
+msgid ""
+"Note that for printing we always sum over all linearly independent spin "
+"couplings of a given spatial configuration and only print the summed up "
+"weight for the configuration rather than for each individual CSF of the "
+"configuration."
+msgstr "注意，打印时我们总是对给定空间组态的所有线性无关自旋耦合求和，只打印该组态的总权重，而不是组态中每个单独 CSF 的权重。"
+
+#: ../../source/contents/modelchemistries/mrci.md:3863
+#, python-brace-format
+msgid ""
+"In this case the maximum overlap of the $0^{th}$ order states with the final"
+" CI vectors is computed and the perturbation energy is added to the \"most "
+"similar root\". This is of course a rather crude approximation and a better "
+"choice is to recomputed the second order energy of the unselected "
+"configurations rigorously as is done with `EUnselOpt = FullMP2`."
+msgstr ""
+"此时会计算 $0^{th}$ 阶态与最终 CI 向量的最大重叠，并把微扰能量加到“最相似”的根上。这当然是相当粗糙的近似，更好的选择是像 "
+"`EUnselOpt = FullMP2` 那样严格地重新计算未选择组态的二阶能量。"
+
+#: ../../source/contents/modelchemistries/mrci.md:3870
+msgid ""
+"Most of these results have been obtained with a slightly earlier version for"
+" which the MR energies are a little different from that what the present "
+"version gives. The energy differences will not be affected."
+msgstr "这些结果大多是用稍早的版本得到的，其 MR 能量与当前版本给出的略有不同。能量差不受影响。"
+
+#: ../../source/contents/modelchemistries/mrci.md:3875
+msgid ""
+"Most of these numbers were obtained with a slightly older version but will "
+"not change too much in the present version."
+msgstr "这些数字大多是用稍旧的版本得到的，但在当前版本中变化不大。"

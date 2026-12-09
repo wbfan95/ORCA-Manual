@@ -1,0 +1,86 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/workflowsautomation/orcapythoninterface.md:4
+msgid "ORCA Python Interface (OPI)"
+msgstr "ORCA Python 接口（OPI）"
+
+#: ../../source/contents/workflowsautomation/orcapythoninterface.md:7
+msgid ""
+"**For comprehensive information on OPI, please refer to the [OPI "
+"documentation](https://www.faccts.de/docs/opi/docs),the [OPI GitHub "
+"repository](https://github.com/faccts/opi) and the [OPI "
+"publication](https://doi.org/10.1021/acs.jctc.5c02141).**"
+msgstr ""
+
+#: ../../source/contents/workflowsautomation/orcapythoninterface.md:9
+msgid "Please cite OPI as:"
+msgstr ""
+
+#: ../../source/contents/workflowsautomation/orcapythoninterface.md:19
+msgid ""
+"The ORCA Python interface (OPI) is a versatile tool that provides seamless "
+"access to ORCA calculations through Python. The OPI library offers many "
+"functions and classes to easily define calculation settings, perform "
+"different kinds of ORCA calculations, and process the resulting output data."
+" It is open-source and freely available at "
+"[GitHub](https://github.com/faccts/opi). For detailed installation "
+"instructions and usage examples, please refer to the official [OPI "
+"documentation](https://www.faccts.de/docs/opi/docs)."
+msgstr ""
+"ORCA Python 接口（OPI）是一个功能多样的工具，可通过 Python 无缝访问 ORCA 计算。OPI "
+"库提供了许多函数和类，可用于轻松定义计算设置、执行不同类型的 ORCA 计算以及处理所得的输出数据。它是开源的，可在 "
+"[GitHub](https://github.com/faccts/opi) 免费获取。有关详细的安装说明和使用示例，请参阅官方 [OPI "
+"文档](https://www.faccts.de/docs/opi/docs)。"
+
+#: ../../source/contents/workflowsautomation/orcapythoninterface.md:22
+msgid ""
+"The first version of OPI was released with ORCA 6.1. Please note that OPI’s "
+"open-source development is managed independently of the ORCA software "
+"itself. For the latest updates and changes, consult the [OPI GitHub "
+"repository](https://github.com/faccts/opi) and the [OPI "
+"documentation](https://www.faccts.de/docs/opi/docs)."
+msgstr ""
+"OPI 的第一个版本随 ORCA 6.1 发布。请注意，OPI 的开源开发独立于 ORCA 软件本身进行管理。最新的更新和变更请查阅 [OPI "
+"GitHub 仓库](https://github.com/faccts/opi)和 [OPI "
+"文档](https://www.faccts.de/docs/opi/docs)。"
+
+#: ../../source/contents/workflowsautomation/orcapythoninterface.md:26
+msgid "Installation"
+msgstr "安装"
+
+#: ../../source/contents/workflowsautomation/orcapythoninterface.md:28
+msgid "OPI can either be installed directly from PyPI:"
+msgstr "OPI 可以直接从 PyPI 安装："
+
+#: ../../source/contents/workflowsautomation/orcapythoninterface.md:34
+msgid "or from GitHub:"
+msgstr "或从 GitHub 安装："
+
+#: ../../source/contents/workflowsautomation/orcapythoninterface.md:44
+msgid ""
+"In order to use OPI properly we recommend to install it in a venv "
+"environment. For more instructions refer to the [OPI "
+"documentation](https://www.faccts.de/docs/opi/docs)."
+msgstr ""
+"为了正确使用 OPI，我们建议将其安装在 venv 环境中。更多说明请参阅 [OPI "
+"文档](https://www.faccts.de/docs/opi/docs)。"

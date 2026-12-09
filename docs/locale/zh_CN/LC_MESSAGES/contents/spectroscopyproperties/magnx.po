@@ -1,0 +1,473 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:5
+msgid "Broken-Symmetry Wavefunctions and Exchange Couplings"
+msgstr "对称破缺波函数与交换耦合"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:7
+msgid ""
+"A popular way to estimate the phenomenological parameter $J_{\\mathrm{AB} }$"
+" that enters the Heisenberg--Dirac--van Vleck Hamiltonian which "
+"parameterizes the interaction between two spin systems is the \"broken-"
+"symmetry\" formalism. The phenomenological Hamiltonian is:"
+msgstr ""
+"估计 Heisenberg--Dirac--van Vleck 哈密顿量中表征两个自旋体系之间相互作用的现象学参数 $J_{\\mathrm{AB} "
+"}$ 的一种常用方法是\"对称破缺\"形式体系。该现象学哈密顿量为："
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:12
+msgid ""
+"H_{\\mathrm{HDvV} } = -2J_{\\mathrm{AB} } \\vec{{S} }_{\\mathrm{A} } "
+"\\vec{{S} }_{\\mathrm{B} }"
+msgstr ""
+"H_{\\mathrm{HDvV} } = -2J_{\\mathrm{AB} } \\vec{{S} }_{\\mathrm{A} } "
+"\\vec{{S} }_{\\mathrm{B} }"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:15
+msgid ""
+"It is easy to show that such a Hamiltonian leads to a \"ladder\" of spin "
+"states from $S=S_{\\mathrm{A} } + S_{\\mathrm{B} }$ down to $S=\\left|{ "
+"S_{\\mathrm{A} } - S_{\\mathrm{B} }} \\right|$. If the parameter "
+"$J_{\\mathrm{AB} }$ is positive the systems \"A\" and \"B\" are said to be "
+"*ferromagnetically* coupled because the highest spin-state is lowest in "
+"energy while in the case that $J_{\\mathrm{AB} }$ is negative the coupling "
+"is *antiferromagnetic* and the lowest spin state is lowest in energy."
+msgstr ""
+"容易证明，这样的哈密顿量给出一个自 $S=S_{\\mathrm{A} } + S_{\\mathrm{B} }$ 直至 $S=\\left|{ "
+"S_{\\mathrm{A} } - S_{\\mathrm{B} }} \\right|$ 的自旋态\"阶梯\"。若参数 "
+"$J_{\\mathrm{AB} }$ 为正，则体系 \"A\" 与 \"B\" 称为*铁磁*耦合，因为最高自旋态能量最低；而当 "
+"$J_{\\mathrm{AB} }$ 为负时，耦合为*反铁磁*，最低自旋态能量最低。"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:24
+msgid ""
+"In the broken symmetry formalism one tries to obtain a wavefunction that "
+"breaks spatial (and spin) symmetry. It may be thought of as a \"poor man's "
+"MC-SCF\" that simulates a multideterminantal character within a single "
+"determinant framework. Much could be said about the theoretical advantages, "
+"disadvantages, problems and assumptions that underly this approach. Here, we"
+" only want to show how this formalism is applied within ORCA."
+msgstr ""
+"在对称破缺形式体系中，人们试图获得一个破坏空间（及自旋）对称性的波函数。它可以被视为一种\"简易版 MC-"
+"SCF\"，即在单行列式框架内模拟多行列式的特性。关于这种方法的理论优点、缺点、存在的问题及其背后的假设，可以讨论的有很多。这里我们只想展示该形式体系在"
+" ORCA 中是如何应用的。"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:32
+msgid ""
+"For $N_{\\mathrm{A} }$ unpaired electrons localized on \"site A\" and "
+"$N_{\\mathrm{B} }$ unpaired electrons localized on a \"site B\" one can "
+"calculate the parameter $J_{\\mathrm{AB} }$ from two separate spin-"
+"unrestricted SCF calculations: (a) the calculation for the high-spin state "
+"with $S=\\frac{\\left({ N_{\\mathrm{A} } + N_{\\mathrm{B} }} \\right)}{2}$ "
+"and (b) the \"broken symmetry\" calculation with $M_{S} = \\frac{\\left({ "
+"N_{\\mathrm{A} } -N_{\\mathrm{B} } } \\right)}{2}$ that features "
+"$N_{\\mathrm{A} }$ spin-up electrons that are quasi-localized on \"site A\" "
+"and $N_{\\mathrm{B} }$ spin-down electrons that are quasi-localized on "
+"\"site B\". Several formalisms exist to extract $J_{\\mathrm{AB} }$: "
+"{cite}`GinsbergJACS1980,NoodlemanJCP1981,NoodlemanCP1986,BenciniJACS1980,Yamaguchi1986,SodaCPL2000`."
+msgstr ""
+"对于 $N_{\\mathrm{A} }$ 个定域在\"位点 A\"上的未配对电子和 $N_{\\mathrm{B} }$ 个定域在\"位点 "
+"B\"上的未配对电子，可以通过两次独立的非限制自旋 SCF 计算得到参数 $J_{\\mathrm{AB} }$：(a) "
+"$S=\\frac{\\left({ N_{\\mathrm{A} } + N_{\\mathrm{B} }} \\right)}{2}$ "
+"的高自旋态计算；(b) $M_{S} = \\frac{\\left({ N_{\\mathrm{A} } -N_{\\mathrm{B} } } "
+"\\right)}{2}$ 的\"对称破缺\"计算，其特征是 $N_{\\mathrm{A} }$ 个自旋向上的电子准定域在\"位点 A\"上，而 "
+"$N_{\\mathrm{B} }$ 个自旋向下的电子准定域在\"位点 B\"上。提取 $J_{\\mathrm{AB} }$ "
+"的形式体系有若干种：{cite}`GinsbergJACS1980,NoodlemanJCP1981,NoodlemanCP1986,BenciniJACS1980,Yamaguchi1986,SodaCPL2000`。"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:46
+msgid ""
+"J_{\\mathrm{AB} } = - \\frac{\\left({ E_{\\mathrm{HS} } -E_{\\mathrm{BS} } }"
+" \\right)}{\\left({ S_{\\mathrm{A} } +S_{\\mathrm{B} } } \\right)^{2} }"
+msgstr ""
+"J_{\\mathrm{AB} } = - \\frac{\\left({ E_{\\mathrm{HS} } -E_{\\mathrm{BS} } }"
+" \\right)}{\\left({ S_{\\mathrm{A} } +S_{\\mathrm{B} } } \\right)^{2} }"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:49
+msgid ""
+"J_{\\mathrm{AB} } = -\\frac{\\left({ E_{\\mathrm{HS} } -E_{\\mathrm{BS} } } "
+"\\right)}{\\left({ S_{\\mathrm{A} } +S_{\\mathrm{B} } } \\right)\\left({ "
+"S_{\\mathrm{A} } +S_{\\mathrm{B} } +1} \\right)}"
+msgstr ""
+"J_{\\mathrm{AB} } = -\\frac{\\left({ E_{\\mathrm{HS} } -E_{\\mathrm{BS} } } "
+"\\right)}{\\left({ S_{\\mathrm{A} } +S_{\\mathrm{B} } } \\right)\\left({ "
+"S_{\\mathrm{A} } +S_{\\mathrm{B} } +1} \\right)}"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:52
+msgid ""
+"J_{\\mathrm{AB} } =-\\frac{\\left({ E_{\\mathrm{HS} } -E_{\\mathrm{BS} } } "
+"\\right)}{\\left\\langle { S^{2} } \\right\\rangle_{\\mathrm{HS} } "
+"-\\left\\langle { S^{2} } \\right\\rangle_{\\mathrm{BS} } }"
+msgstr ""
+"J_{\\mathrm{AB} } =-\\frac{\\left({ E_{\\mathrm{HS} } -E_{\\mathrm{BS} } } "
+"\\right)}{\\left\\langle { S^{2} } \\right\\rangle_{\\mathrm{HS} } "
+"-\\left\\langle { S^{2} } \\right\\rangle_{\\mathrm{BS} } }"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:55
+#, python-brace-format
+msgid ""
+"We prefer the last definition (Eq. {eq}`eqn:J_Yamaguchi`) because it is "
+"approximately valid over the whole coupling strength regime while the first "
+"equation implies the weak coupling limit and the second the strong coupling "
+"limit."
+msgstr ""
+"我们更倾向于最后一个定义（式 "
+"{eq}`eqn:J_Yamaguchi`），因为它在整个耦合强度范围内都近似成立，而第一个方程隐含弱耦合极限，第二个隐含强耦合极限。"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:60
+msgid "In order to apply the broken symmetry formalism use:"
+msgstr "要应用对称破缺形式体系，可使用："
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:67
+msgid ""
+"The program will then go through a number of steps. Essentially it computes "
+"an energy and wavefunction for the high-spin state, localizes the orbitals "
+"and reconverges to the broken symmetry state."
+msgstr "随后程序将经过若干步骤：实质上，它会计算高自旋态的能量和波函数，将轨道定域化，然后重新收敛到对称破缺态。"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:72
+#: ../../source/contents/spectroscopyproperties/magnx.md:238
+msgid ""
+"Make sure that in your input coordinates \"site A\" is the site that "
+"contains the larger number of unpaired electrons!"
+msgstr "请确保在输入坐标中，\"位点 A\"是未配对电子较多的那个位点！"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:76
+msgid ""
+"Most often the formalism is applied to spin coupling in transition metal "
+"complexes or metal-radical coupling or to the calculation of the potential "
+"energy surfaces in the case of homolytic bond cleavage. In general, hybrid "
+"DFT methods appear to give reasonable semiquantitative results for the "
+"experimentally observed splittings."
+msgstr ""
+"该形式体系最常用于过渡金属配合物中的自旋耦合、金属-自由基耦合，或均裂情形下势能面的计算。总体而言，对于实验观测到的分裂，杂化 DFT "
+"方法看来能给出合理的半定量结果。"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:82
+#, python-brace-format
+msgid ""
+"As an example consider the following simple calculation of the singlet--"
+"triplet splitting in a stretched Li$_{2}$ molecule:"
+msgstr "作为示例，考虑对被拉伸的 Li$_{2}$ 分子中单重态–三重态分裂的如下简单计算："
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:98
+msgid ""
+"There is a second mechanism for generating broken-symmetry solutions in "
+"ORCA. This mechanism uses the individual spin densities and is invoked with "
+"the keywords `FlipSpin` and `FinalMs`. The strategy is to exchange the "
+"$\\alpha$ and $\\beta$ spin blocks of the density on certain user-defined "
+"centers after converging the high-spin wavefunction. With this method "
+"arbitrary spin topologies should be accessible. The use is simple:"
+msgstr ""
+"ORCA 中还有第二种生成对称破缺解的机制。该机制利用各自的自旋密度，通过关键字 `FlipSpin` 和 `FinalMs` "
+"调用。其策略是在收敛高自旋波函数之后，在某些用户定义的中心上交换密度的 $\\alpha$ 和 $\\beta$ "
+"自旋块。使用该方法应可获得任意的自旋拓扑。用法很简单："
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:127
+#, python-brace-format
+msgid ""
+"Finally, you may attempt to break the symmetry by using the SCF stability "
+"analysis feature (see Section {ref}`sec:essentials.stabilityanalysis`). The "
+"ground spin state can be obtained by diagonalizing the above spin "
+"Hamiltonian through **ORCA-ECA** utility (see {ref}`sec:utilities.eca`)."
+msgstr ""
+"最后，用户还可以尝试利用 SCF 稳定性分析功能来破坏对称性（参见 {ref}`sec:essentials.stabilityanalysis` "
+"一节）。通过 **ORCA-ECA** 工具对上述自旋哈密顿量进行对角化，即可得到基态自旋态（参见 {ref}`sec:utilities.eca`）。"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:134
+msgid "Approximate Spin Projection Method"
+msgstr "近似自旋投影方法"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:136
+#, python-brace-format
+msgid ""
+"The approximate spin projection (AP) method, proposed by Yamaguchi and co-"
+"workers, is a technique to remove the spin contamination from exchange "
+"coupling constants.{cite}`Yamaguchi1986,Yamaguchi1988,Saito2010` In this "
+"scheme, the energy of a system is given by"
+msgstr ""
+"由 Yamaguchi "
+"等人提出的近似自旋投影（AP）方法是一种消除交换耦合常数中自旋污染的技术。{cite}`Yamaguchi1986,Yamaguchi1988,Saito2010`"
+" 在该方案中，体系的能量由下式给出"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:141
+msgid ""
+"E_{\\mathrm{AP} }=\\alpha E_{\\mathrm{BS} }-\\left(\\alpha - "
+"1\\right)E_{\\mathrm{HS} }"
+msgstr ""
+"E_{\\mathrm{AP} }=\\alpha E_{\\mathrm{BS} }-\\left(\\alpha - "
+"1\\right)E_{\\mathrm{HS} }"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:145
+msgid "The parameter $\\alpha$ is calculated as"
+msgstr "参数 $\\alpha$ 按下式计算"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:147
+msgid ""
+"\\alpha=\\frac{S^{\\mathrm{HS} }\\left(S^{\\mathrm{HS} }+1\\right) - "
+"S_Z^{\\mathrm{BS} }\\left(S_Z^{\\mathrm{BS} "
+"}+1\\right)}{\\langle\\hat{\\mathbf{S} }^2\\rangle^{\\mathrm{HS} "
+"}-\\langle\\hat{\\mathbf{S} }^2\\rangle^{\\mathrm{BS} }}"
+msgstr ""
+"\\alpha=\\frac{S^{\\mathrm{HS} }\\left(S^{\\mathrm{HS} }+1\\right) - "
+"S_Z^{\\mathrm{BS} }\\left(S_Z^{\\mathrm{BS} "
+"}+1\\right)}{\\langle\\hat{\\mathbf{S} }^2\\rangle^{\\mathrm{HS} "
+"}-\\langle\\hat{\\mathbf{S} }^2\\rangle^{\\mathrm{BS} }}"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:151
+msgid ""
+"Here, $S_Z^{\\mathrm{BS} }$ is the $z$-component of the total spin for the "
+"BS state ($S_Z^{\\mathrm{BS} }=(N_{\\alpha}-N_{\\beta})/2$). Alternatively, "
+"one can adopt Noodleman's scheme,{cite}`NoodlemanCP1986` where $\\alpha$ is "
+"calculated as follows"
+msgstr ""
+"其中 $S_Z^{\\mathrm{BS} }$ 是 BS 态总自旋的 $z$ 分量（$S_Z^{\\mathrm{BS} "
+"}=(N_{\\alpha}-N_{\\beta})/2$）。另外也可以采用 Noodleman "
+"方案{cite}`NoodlemanCP1986`，其中 $\\alpha$ 按下式计算"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:156
+msgid ""
+"\\alpha=\\frac{S^{\\mathrm{HS} }\\left(S^{\\mathrm{HS} }+1\\right) - "
+"S_Z^{\\mathrm{BS} }\\left(S_Z^{\\mathrm{BS} "
+"}+1\\right)}{\\left(S^{\\mathrm{HS} }\\right)^2}"
+msgstr ""
+"\\alpha=\\frac{S^{\\mathrm{HS} }\\left(S^{\\mathrm{HS} }+1\\right) - "
+"S_Z^{\\mathrm{BS} }\\left(S_Z^{\\mathrm{BS} "
+"}+1\\right)}{\\left(S^{\\mathrm{HS} }\\right)^2}"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:160
+#, python-brace-format
+msgid "or Ruiz's scheme,{cite}`Ruiz_BS_1999` with $\\alpha$ equal to"
+msgstr "或采用 Ruiz 方案{cite}`Ruiz_BS_1999`，$\\alpha$ 取为"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:162
+msgid ""
+"\\alpha=\\frac{S^{\\mathrm{HS} }\\left(S^{\\mathrm{HS} }+1\\right) - "
+"S_Z^{\\mathrm{BS} }\\left(S_Z^{\\mathrm{BS} }+1\\right)}{S^{\\mathrm{HS} "
+"}\\left(S^{\\mathrm{HS} }+1\\right)}"
+msgstr ""
+"\\alpha=\\frac{S^{\\mathrm{HS} }\\left(S^{\\mathrm{HS} }+1\\right) - "
+"S_Z^{\\mathrm{BS} }\\left(S_Z^{\\mathrm{BS} }+1\\right)}{S^{\\mathrm{HS} "
+"}\\left(S^{\\mathrm{HS} }+1\\right)}"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:166
+#, python-format
+msgid "The AP method is requested via the tag `APMethod` in the `%scf` block:"
+msgstr "通过 `%scf` 块中的 `APMethod` 标签请求 AP 方法："
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:176
+#, python-brace-format
+msgid ""
+"The default is `APMethod 0`, which corresponds to a normal BS calculation. "
+"Yamaguchi's AP method is available for single point energy calculations and "
+"geometry optimizations. If we run a geometry optimization in the context of "
+"Yamaguchi's AP method, then, the gradient of equation {eq}`eq_eap` w.r.t a "
+"nuclear displacement $X$ reads as"
+msgstr ""
+"默认值为 `APMethod 0`，对应普通的 BS 计算。Yamaguchi 的 AP 方法可用于单点能量计算和几何优化。如果在 Yamaguchi "
+"AP 方法下进行几何优化，则方程 {eq}`eq_eap` 对核位移 $X$ 的梯度为"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:182
+msgid ""
+"\\frac{\\partial E_{\\mathrm{AP} }}{\\partial X}=\\alpha\\frac{\\partial "
+"E_{\\mathrm{BS} }}{\\partial X}-\\left(\\alpha-1\\right)\\frac{\\partial "
+"E_{\\mathrm{HS} }}{\\partial X}+\\frac{\\partial\\alpha}{\\partial "
+"X}\\left(E_{\\mathrm{BS} } - E_{\\mathrm{HS} }\\right)"
+msgstr ""
+"\\frac{\\partial E_{\\mathrm{AP} }}{\\partial X}=\\alpha\\frac{\\partial "
+"E_{\\mathrm{BS} }}{\\partial X}-\\left(\\alpha-1\\right)\\frac{\\partial "
+"E_{\\mathrm{HS} }}{\\partial X}+\\frac{\\partial\\alpha}{\\partial "
+"X}\\left(E_{\\mathrm{BS} } - E_{\\mathrm{HS} }\\right)"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:186
+#, python-brace-format
+msgid ""
+"The last term contains the derivative $\\frac{\\partial\\alpha}{\\partial "
+"X}$. ORCA uses the formalism proposed by Saito and Thiel, which involves "
+"solving the CP-SCF equations in each geometry optimization "
+"cycle.{cite}`Saito2012` The cost of such a calculation is higher than using "
+"Noodleman's or Ruiz's schemes, where $\\frac{\\partial\\alpha}{\\partial "
+"X}=0$."
+msgstr ""
+"最后一项包含导数 $\\frac{\\partial\\alpha}{\\partial X}$。ORCA 采用 Saito 和 Thiel "
+"提出的形式体系，需要在每个几何优化循环中求解 CP-SCF 方程。{cite}`Saito2012` 这种计算的成本高于使用 Noodleman 或 "
+"Ruiz 方案的情形，后两者中 $\\frac{\\partial\\alpha}{\\partial X}=0$。"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:194
+msgid "Decomposition of the Magnetic Exchange Coupling"
+msgstr "磁交换耦合的分解"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:198
+#, python-brace-format
+msgid ""
+"The Decomposition method "
+"({cite}`DecompositionPath_2013,DecompositionPath_2015,DecompositionPath_2020,DecompositionPath_2023a`)"
+" aims to extract the main physical contributions to the magnetic exchange "
+"coupling $J_{ab}$ between two magnetic sites $A$ and $B$ based on successive"
+" relaxation of high-spin (HS) and broken symmetry determinants. The present "
+"implementation in ORCA refers to systems involving two magnetic centres and "
+"is based on the use of the Yamaguchi formula. For systems involving more "
+"centres, the Yamaguchi formula is invalid, and the decomposition implies a "
+"different strategy for which an input file generator to perform the "
+"decomposition with ORCA is available "
+"[here](https://gitlab.com/gdavid123/input-files-"
+"generator).({cite}`DecompositionPath_2023b,DecompositionPath_2024`)"
+msgstr ""
+"分解（Decomposition）方法（{cite}`DecompositionPath_2013,DecompositionPath_2015,DecompositionPath_2020,DecompositionPath_2023a`）旨在基于高自旋（HS）与对称破缺行列式的逐步弛豫，提取两个磁性位点"
+" $A$ 和 $B$ 之间磁交换耦合 $J_{ab}$ 的主要物理贡献。ORCA 中目前的实现针对涉及两个磁性中心的体系，并基于 Yamaguchi "
+"公式。对于涉及更多中心的体系，Yamaguchi 公式不再适用，其分解意味着不同的策略；用 ORCA "
+"执行该分解所需的输入文件生成器可在[此处](https://gitlab.com/gdavid123/input-files-"
+"generator)获取。({cite}`DecompositionPath_2023b,DecompositionPath_2024`)"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:202
+msgid "Based on the Heisenberg-Dirac-van Vleck Hamiltonian,"
+msgstr "基于 Heisenberg-Dirac-van Vleck 哈密顿量，"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:204
+#, python-brace-format
+msgid "H_\\text {HDvV} = -2J_{AB}\\vec{S}_A\\vec{S}_B"
+msgstr "H_\\text {HDvV} = -2J_{AB}\\vec{S}_A\\vec{S}_B"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:206
+#, python-brace-format
+msgid ""
+"magnetic exchange coupling may be decomposed into three main physical "
+"contributions: i) the ferromagnetic direct exchange $J_0$  between the "
+"magnetic centres, ii) the antiferromagnetic kinetic exchange contribution "
+"$\\Delta J_\\text {KE}$ reflecting the relaxation  of the magnetic centres "
+"in the low-spin state, and iii) the spin polarisation effects $\\Delta "
+"J_\\text {SP}$ which corresponds to the differential response of the core "
+"(non-magnetic) orbitals in the HS and BS determinants and which may be "
+"ferro- or antiferromagnetic, depending on the system."
+msgstr ""
+"磁交换耦合可以分解为三个主要的物理贡献：i) 磁性中心之间的铁磁直接交换 $J_0$；ii) 反铁磁的动能交换贡献 $\\Delta J_\\text "
+"{KE}$，反映低自旋态下磁性中心的弛豫；iii) 自旋极化效应 $\\Delta J_\\text {SP}$，对应 HS 和 BS "
+"行列式中芯（非磁性）轨道的差分响应，依体系而定，可能是铁磁或反铁磁的。"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:209
+msgid ""
+"To extract these contributions from DFT or HF calculations, a set of "
+"starting orbital is obtained from an HS state calculation, either in the "
+"restricted open-shell formalism (HS.RO) or the quasi-restricted open-shell "
+"formalism (HS.qRO). This defines a set of doubly occupied molecular orbitals"
+" and a set of singly-occupied orbitals (SOMOs) according to the number of "
+"unpaired electrons. The SOMOs are then localised using by default the Pipek-"
+"Mezey method resulting in a set of localised magnetic orbitals. By flipping "
+"the spin of the electrons associated with one centre, a first BS determinant"
+" is obtained for which the energy is computed without optimising any orbital"
+" (BS.NOpt). Using the HS.RO and BS.NOpt determinants, the first direct "
+"exchange contribution may be calculated as,"
+msgstr ""
+"为了从 DFT 或 HF 计算中提取这些贡献，首先由 HS "
+"态计算得到一组初始轨道，采用限制性开壳层形式（HS.RO）或准限制性开壳层形式（HS.qRO）。根据未配对电子的数目，这定义了一组双占据分子轨道和一组单占据轨道（SOMOs）。随后默认使用"
+" Pipek-Mezey 方法对 SOMOs 进行定域化，得到一组定域磁轨道。通过翻转与其中一个中心相关的电子的自旋，得到第一个 BS "
+"行列式，其能量在不优化任何轨道的情况下计算（BS.NOpt）。利用 HS.RO 和 BS.NOpt 行列式，第一个直接交换贡献可按下式计算，"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:211
+msgid ""
+"J_0 = -\\frac{E_\\text{HS.RO}-E_\\text{BS.NOpt} }{\\left < S^{2} \\right "
+">_\\text{HS.RO} - \\left < S^{2} \\right >_\\text{BS.NOpt } }"
+msgstr ""
+"J_0 = -\\frac{E_\\text{HS.RO}-E_\\text{BS.NOpt} }{\\left < S^{2} \\right "
+">_\\text{HS.RO} - \\left < S^{2} \\right >_\\text{BS.NOpt } }"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:213
+msgid "Or with the HS.qRO,"
+msgstr "或者采用 HS.qRO 时，"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:215
+msgid ""
+"J_0 = -\\frac{E_\\text{HS.qRO}-E_\\text{BS.NOpt} }{\\left < S^{2} \\right "
+">_\\text{HS.qRO} - \\left < S^{2} \\right >_\\text{BS.NOpt} }"
+msgstr ""
+"J_0 = -\\frac{E_\\text{HS.qRO}-E_\\text{BS.NOpt} }{\\left < S^{2} \\right "
+">_\\text{HS.qRO} - \\left < S^{2} \\right >_\\text{BS.NOpt} }"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:217
+msgid ""
+"To compute the second kinetic exchange contribution, from the BS.NOpt "
+"determinant, magnetic orbitals are relaxed in the field of the frozen core "
+"(non-magnetic) orbitals, resulting in a new BS frozen core determinant "
+"(BS.FC).  Using the BS.FC and HS.RO or HS.qRO determinants and retrieving "
+"the direct exchange contribution, the kinetic exchange may be computed,"
+msgstr ""
+"为计算第二个动能交换贡献，从 BS.NOpt 行列式出发，在冻结芯（非磁性）轨道的场中弛豫磁轨道，得到新的 BS 冻结芯行列式（BS.FC）。利用 "
+"BS.FC 与 HS.RO 或 HS.qRO 行列式并扣除直接交换贡献，即可计算动能交换，"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:219
+msgid ""
+"\\Delta J_\\text{KE} = -\\frac{E_\\text{HS.(q)RO}-E_\\text{BS.FC} }{\\left <"
+" S^{2} \\right >_\\text{HS.(q)RO} - \\left < S^{2} \\right >_\\text{BS.FC} }"
+" - J_0"
+msgstr ""
+"\\Delta J_\\text{KE} = -\\frac{E_\\text{HS.(q)RO}-E_\\text{BS.FC} }{\\left <"
+" S^{2} \\right >_\\text{HS.(q)RO} - \\left < S^{2} \\right >_\\text{BS.FC} }"
+" - J_0"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:220
+msgid ""
+"The contribution from the spin polarisation effects is computed by allowing "
+"the relaxation of the core orbitals while keeping the magnetic orbitals "
+"frozen (FM) from the HS.RO/HS.qRO and the BS.NOpt determinants, resulting in"
+" the HS.FM and BS.FM determinants, respectively. Using these two new "
+"determinants and retrieving the direct exchange contribution, the spin "
+"polarisation effects may be evaluated as,"
+msgstr ""
+"自旋极化效应的贡献按如下方式计算：从 HS.RO/HS.qRO 和 BS.NOpt 行列式出发，让芯轨道弛豫而保持磁轨道冻结（FM），分别得到 "
+"HS.FM 和 BS.FM 行列式。利用这两个新行列式并扣除直接交换贡献，自旋极化效应可按下式求值，"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:222
+msgid ""
+"\\Delta J_\\text{SP} = -\\frac{E_\\text{HS.FM }-E_\\text{BS.FM} }{\\left < "
+"S^{2} \\right >_\\text{HS.(q)RO} - \\left < S^{2} \\right >_\\text{BS.Nopt} "
+"} - J_0"
+msgstr ""
+"\\Delta J_\\text{SP} = -\\frac{E_\\text{HS.FM }-E_\\text{BS.FM} }{\\left < "
+"S^{2} \\right >_\\text{HS.(q)RO} - \\left < S^{2} \\right >_\\text{BS.Nopt} "
+"} - J_0"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:224
+msgid ""
+"In addition to the usual use of the Yamaguchi formula with fully relaxed HS "
+"and BS determinants, the magnetic exchange coupling may be evaluated by "
+"summing these three contributions up, the so-called Recomposition method,"
+msgstr ""
+"除了通常将 Yamaguchi 公式用于完全弛豫的 HS 和 BS 行列式之外，磁交换耦合还可以通过将这三个贡献相加来求值，即所谓的 "
+"Recomposition（重组）方法，"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:226
+#, python-brace-format
+msgid " J_\\Sigma = J_0 + \\Delta J_\\text{KE} + \\Delta J_\\text{SP}"
+msgstr " J_\\Sigma = J_0 + \\Delta J_\\text{KE} + \\Delta J_\\text{SP}"
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:228
+msgid "In order to use the decomposition:"
+msgstr "要使用该分解："
+
+#: ../../source/contents/spectroscopyproperties/magnx.md:234
+msgid ""
+"with `NA` and `NB` the number of unpaired eletrons in the sites $A$ and $B$,"
+" respectively. The program will then go through several steps to perform the"
+" decomposition as described above. To use the HS.RO as reference definition "
+"of the orbitals, HFTyp=ROHF must be used whilst, for HS.qRO, it must be "
+"HFTyp=UHF."
+msgstr ""
+"其中 `NA` 和 `NB` 分别是位点 $A$ 和 $B$ 上未配对电子的数目。随后程序将按上述描述经过若干步骤执行分解。要使用 HS.RO "
+"作为轨道的参考定义，必须使用 HFTyp=ROHF；而对于 HS.qRO，则必须使用 HFTyp=UHF。"

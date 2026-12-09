@@ -1,0 +1,3338 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/structurereactivity/optimizations.md:5
+msgid "Geometry Optimizations"
+msgstr "几何优化"
+
+#: ../../source/contents/structurereactivity/optimizations.md:7
+#, python-brace-format
+msgid ""
+"ORCA is able to calculate equilibrium structures (minima and transition "
+"states) using the quasi Newton update procedure with the well known BFGS "
+"update "
+"{cite}`schlegel1987ab,schlegel1995modern,schlegel1998encyclopedia,eckert1997comp,horn1991comp,baker1986comp`,"
+" the Powell or the Bofill update. The optimization can be carried out in "
+"either redundant internal (recommended in most cases) or Cartesian "
+"displacement coordinates. As initial Hessian the user can choose between a "
+"diagonal initial Hessian, several model Hessians (`Swart`, `Lindh`, "
+"`Almloef`, `Schlegel`), an exact Hessian and a partially exact Hessian (both"
+" recommended for transition state optimization) for both coordinate types. "
+"In redundant internal coordinates several options for the type of step to be"
+" taken exist. The user can define constraints via two different paths. He "
+"can either define them directly (as bond length, angle, dihedral, Cartesian,"
+" or generalized redundant constraints) or he can define several fragments "
+"and constrain the fragments internally and with respect to other fragments. "
+"The ORCA optimizer can be used as an external optimizer, i.e.the energy and "
+"gradient calculations done by ORCA."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:25
+msgid ""
+"The usage of analytic gradients is necessary for efficient geometry "
+"optimization. In ORCA 5.0, the following methods provide analytic first "
+"derivatives"
+msgstr "要实现高效的几何优化，必须使用解析梯度。在 ORCA 5.0 中，以下方法提供解析一阶导数"
+
+#: ../../source/contents/structurereactivity/optimizations.md:29
+msgid ""
+"Hartree-Fock (HF) and DFT (including the RI, RIJK and RIJCOSX "
+"approximations)"
+msgstr "哈特里-福克（HF）与 DFT（包括 RI、RIJK 和 RIJCOSX 近似）"
+
+#: ../../source/contents/structurereactivity/optimizations.md:32
+msgid "MP2, RI-MP2 and DLPNO-MP2"
+msgstr "MP2、RI-MP2 和 DLPNO-MP2"
+
+#: ../../source/contents/structurereactivity/optimizations.md:34
+msgid "TD-DFT for excited states"
+msgstr "用于激发态的 TD-DFT"
+
+#: ../../source/contents/structurereactivity/optimizations.md:36
+msgid "CAS-SCF"
+msgstr "CAS-SCF"
+
+#: ../../source/contents/structurereactivity/optimizations.md:38
+msgid ""
+"When the analytic gradients are not available, it is possible to evaluate "
+"the first derivatives numerically by finite displacements. This is available"
+" for all methods."
+msgstr "当解析梯度不可用时，可以通过有限位移以数值方式计算一阶导数。这适用于所有方法。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:46
+msgid ""
+"Some methods for locating transition states (TS) require second derivative "
+"matrices (Hessian), implemented analytically for HF, DFT and MP2. "
+"Additionally, several approaches to construct an initial approximate Hessian"
+" for TS optimization are available. A very useful feature for locating "
+"complicated TSs is the Nudged-Elastic Band method in combination with the TS"
+" finding algorithm (NEB-TS, ZOOM-NEB-TS). An essential feature for chemical "
+"processes involving excited states is the conical intersection optimizer. "
+"Another interesting feature are MECP (Minimum Energy Crossing Point) "
+"optimizations."
+msgstr ""
+"一些用于定位过渡态（TS）的方法需要二阶导数矩阵（Hessian 矩阵），对 HF、DFT 和 MP2 已实现解析计算。此外，还有多种构建 TS "
+"优化初始近似 Hessian 的方法可用。对于定位复杂的过渡态，将轻推弹性带（Nudged-Elastic Band）方法与 TS "
+"搜索算法相结合（NEB-TS、ZOOM-NEB-"
+"TS）是非常有用的功能。对于涉及激发态的化学过程，锥形交叉点优化器是一项必不可少的功能。另一个有趣的功能是 MECP（最低能量交叉点）优化。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:56
+msgid ""
+"For very large systems ORCA provides a very efficient L-BFGS optimizer, "
+"which makes use of the orca_md module. It can also be invoked via simple "
+"keywords described at the end of this section."
+msgstr ""
+"对于非常大的体系，ORCA 提供了一个非常高效的 L-BFGS 优化器，它利用 orca_md 模块。也可以通过本节末尾所述的简单关键字来调用。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:64
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/contents/structurereactivity/optimizations.md:66
+msgid ""
+"The use of the geometry optimization module is relatively "
+"straightforward.[^1] Here are some typical examples:"
+msgstr "几何优化模块的使用相对简单直接。[^1] 以下是一些典型示例："
+
+#: ../../source/contents/structurereactivity/optimizations.md:78
+msgid ""
+"ORCA employs the [RIJ](../essentials/ri.md) by default. If this is not "
+"wanted, RI can be deactivated generally by using the `!NoRI` keyword."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:81
+msgid "An optimization of the first excited state of ethylene:"
+msgstr "乙烯第一激发态的优化："
+
+#: ../../source/contents/structurereactivity/optimizations.md:104
+msgid "Optimizing Only Selected Atoms"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:106
+#, python-format
+msgid ""
+"By default, all atoms are optimized. To optimize only a subset of the atoms,"
+" define the atoms that should be relaxed as `ActiveAtoms` in the `%geom` "
+"block:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:136
+msgid ""
+"For a normal geometry optimization with the `ActiveAtoms` keyword, only the "
+"active atoms are optimized. Atoms outside the list are held at their "
+"starting Cartesian positions by constraints. Their nuclear coordinates do "
+"not change during the optimization."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:139
+#, python-brace-format
+msgid ""
+"The energy and gradient are still computed for the full system. The "
+"optimizer uses the gradient components of the extended active region, so the"
+" active atoms feel the static field of the fixed atoms even though the fixed"
+" atoms do not move. Atom indices and ranges are specified as for other atom "
+"selections, e.g. `{0 2 5:8}`, and several entries can be combined."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:147
+#, python-brace-format
+msgid ""
+"For multiscale simulations and molecular dynamics, define the active region "
+"in the `%qmmm` block instead (see {ref}`sec:multiscalesimulations.qmmm-"
+"active`)."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:153
+#, python-brace-format, python-format
+msgid ""
+"If `ActiveAtoms` is defined in the `%geom` block and a frequency calculation"
+" is requested in the same job, e.g. with `!Opt Freq` or `!Freq`, the "
+"frequency calculation is performed as a Partial Hessian Vibrational Analysis"
+" (PHVA). See {ref}`sec:structurereactivity.geomopt.partialhess` "
+"{cite}`li2002theor` for details. This applies to pure QM calculations as "
+"well, not only to multiscale calculations. Remove `ActiveAtoms` from `%geom`"
+" if frequencies of the full system are required."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:164
+msgid "Geometry Optimization Thresholds"
+msgstr "几何优化收敛阈值"
+
+#: ../../source/contents/structurereactivity/optimizations.md:166
+#, python-brace-format, python-format
+msgid ""
+"The convergence thresholds for geometry optimizations can generally be "
+"controlled via the `%geom` block (see "
+"{ref}`sec:structurereactivity.optimization.keywords`). For convenience, ORCA"
+" offers some simple input keywords to choose reasonable sets of thresholds. "
+"The respective keywords are `!CrudeOpt`, `!SloppyOpt`, `!LooseOpt`, "
+"`!Opt`/`!NormalOpt` (default), `!TightOpt`, and `!VeryTightOpt`. The "
+"tolerance settings toggled by these keywords are summarized in "
+"{numref}`tab:structurereactivity.optimization.thresholds`. Individual "
+"keywords and more options to control the optimization thresholds can be "
+"found in {numref}`tab:structurereactivity.optimization.keywords.geom`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:176
+msgid "Thresholds for geometry optimization convergence keywords."
+msgstr "几何优化收敛关键字的阈值。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:181
+msgid "Variable"
+msgstr "变量"
+
+#: ../../source/contents/structurereactivity/optimizations.md:182
+msgid "Value"
+msgstr "取值"
+
+#: ../../source/contents/structurereactivity/optimizations.md:183
+msgid "Comment"
+msgstr "说明"
+
+#: ../../source/contents/structurereactivity/optimizations.md:185
+#, python-brace-format
+msgid "{cspan}`2` *Crude* (`!CrudeOpt`/`Convergence crude`)"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:187
+#: ../../source/contents/structurereactivity/optimizations.md:208
+#: ../../source/contents/structurereactivity/optimizations.md:229
+#: ../../source/contents/structurereactivity/optimizations.md:250
+#: ../../source/contents/structurereactivity/optimizations.md:271
+#: ../../source/contents/structurereactivity/optimizations.md:292
+#: ../../source/contents/structurereactivity/optimizations.md:2329
+msgid "`TolE`"
+msgstr "`TolE`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:188
+msgid "4e-4"
+msgstr "4e-4"
+
+#: ../../source/contents/structurereactivity/optimizations.md:189
+#: ../../source/contents/structurereactivity/optimizations.md:210
+#: ../../source/contents/structurereactivity/optimizations.md:231
+#: ../../source/contents/structurereactivity/optimizations.md:252
+#: ../../source/contents/structurereactivity/optimizations.md:273
+#: ../../source/contents/structurereactivity/optimizations.md:294
+msgid "Max. allowed energy change in a.u."
+msgstr "允许的最大能量变化（a.u.）"
+
+#: ../../source/contents/structurereactivity/optimizations.md:190
+#: ../../source/contents/structurereactivity/optimizations.md:211
+#: ../../source/contents/structurereactivity/optimizations.md:232
+#: ../../source/contents/structurereactivity/optimizations.md:253
+#: ../../source/contents/structurereactivity/optimizations.md:274
+#: ../../source/contents/structurereactivity/optimizations.md:295
+#: ../../source/contents/structurereactivity/optimizations.md:2335
+msgid "`TolMaxG`"
+msgstr "`TolMaxG`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:191
+#: ../../source/contents/structurereactivity/optimizations.md:239
+msgid "1e-2"
+msgstr "1e-2"
+
+#: ../../source/contents/structurereactivity/optimizations.md:192
+#: ../../source/contents/structurereactivity/optimizations.md:213
+#: ../../source/contents/structurereactivity/optimizations.md:234
+#: ../../source/contents/structurereactivity/optimizations.md:255
+#: ../../source/contents/structurereactivity/optimizations.md:276
+#: ../../source/contents/structurereactivity/optimizations.md:297
+msgid "Max. allowed gradient component in a.u."
+msgstr "允许的最大梯度分量（a.u.）"
+
+#: ../../source/contents/structurereactivity/optimizations.md:193
+#: ../../source/contents/structurereactivity/optimizations.md:214
+#: ../../source/contents/structurereactivity/optimizations.md:235
+#: ../../source/contents/structurereactivity/optimizations.md:256
+#: ../../source/contents/structurereactivity/optimizations.md:277
+#: ../../source/contents/structurereactivity/optimizations.md:298
+#: ../../source/contents/structurereactivity/optimizations.md:2332
+msgid "`TolRMSG`"
+msgstr "`TolRMSG`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:194
+#: ../../source/contents/structurereactivity/optimizations.md:212
+msgid "5e-3"
+msgstr "5e-3"
+
+#: ../../source/contents/structurereactivity/optimizations.md:195
+#: ../../source/contents/structurereactivity/optimizations.md:216
+#: ../../source/contents/structurereactivity/optimizations.md:237
+#: ../../source/contents/structurereactivity/optimizations.md:258
+#: ../../source/contents/structurereactivity/optimizations.md:279
+#: ../../source/contents/structurereactivity/optimizations.md:300
+msgid "Max. allowed RMS gradient in a.u."
+msgstr "允许的最大 RMS 梯度（a.u.）"
+
+#: ../../source/contents/structurereactivity/optimizations.md:196
+#: ../../source/contents/structurereactivity/optimizations.md:217
+#: ../../source/contents/structurereactivity/optimizations.md:238
+#: ../../source/contents/structurereactivity/optimizations.md:259
+#: ../../source/contents/structurereactivity/optimizations.md:280
+#: ../../source/contents/structurereactivity/optimizations.md:301
+#: ../../source/contents/structurereactivity/optimizations.md:2341
+msgid "`TolMaxD`"
+msgstr "`TolMaxD`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:197
+#: ../../source/contents/structurereactivity/optimizations.md:200
+#: ../../source/contents/structurereactivity/optimizations.md:203
+msgid "1000"
+msgstr "1000"
+
+#: ../../source/contents/structurereactivity/optimizations.md:198
+#: ../../source/contents/structurereactivity/optimizations.md:219
+#: ../../source/contents/structurereactivity/optimizations.md:240
+#: ../../source/contents/structurereactivity/optimizations.md:261
+#: ../../source/contents/structurereactivity/optimizations.md:282
+#: ../../source/contents/structurereactivity/optimizations.md:303
+msgid "Max. allowed displacement in a.u."
+msgstr "允许的最大位移（a.u.）"
+
+#: ../../source/contents/structurereactivity/optimizations.md:199
+#: ../../source/contents/structurereactivity/optimizations.md:220
+#: ../../source/contents/structurereactivity/optimizations.md:241
+#: ../../source/contents/structurereactivity/optimizations.md:262
+#: ../../source/contents/structurereactivity/optimizations.md:283
+#: ../../source/contents/structurereactivity/optimizations.md:304
+#: ../../source/contents/structurereactivity/optimizations.md:2338
+msgid "`TolRMSD`"
+msgstr "`TolRMSD`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:201
+#: ../../source/contents/structurereactivity/optimizations.md:222
+#: ../../source/contents/structurereactivity/optimizations.md:243
+#: ../../source/contents/structurereactivity/optimizations.md:264
+#: ../../source/contents/structurereactivity/optimizations.md:285
+#: ../../source/contents/structurereactivity/optimizations.md:306
+msgid "Max. allowed RMS displacement in a.u."
+msgstr "允许的最大 RMS 位移（a.u.）"
+
+#: ../../source/contents/structurereactivity/optimizations.md:202
+#: ../../source/contents/structurereactivity/optimizations.md:223
+#: ../../source/contents/structurereactivity/optimizations.md:244
+#: ../../source/contents/structurereactivity/optimizations.md:265
+#: ../../source/contents/structurereactivity/optimizations.md:286
+#: ../../source/contents/structurereactivity/optimizations.md:307
+msgid "`TolESC`"
+msgstr "`TolESC`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:204
+#: ../../source/contents/structurereactivity/optimizations.md:225
+#: ../../source/contents/structurereactivity/optimizations.md:246
+#: ../../source/contents/structurereactivity/optimizations.md:267
+#: ../../source/contents/structurereactivity/optimizations.md:288
+#: ../../source/contents/structurereactivity/optimizations.md:309
+msgid "Max. allowed energy difference in surface crossing opt."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:206
+#, python-brace-format
+msgid "{cspan}`2` *Sloppy* (`!SloppyOpt`/`Convergence sloppy`)"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:209
+msgid "8e-5"
+msgstr "8e-5"
+
+#: ../../source/contents/structurereactivity/optimizations.md:215
+#: ../../source/contents/structurereactivity/optimizations.md:245
+#: ../../source/contents/structurereactivity/optimizations.md:281
+msgid "1e-3"
+msgstr "1e-3"
+
+#: ../../source/contents/structurereactivity/optimizations.md:218
+msgid "3e-2"
+msgstr "3e-2"
+
+#: ../../source/contents/structurereactivity/optimizations.md:221
+msgid "2e-2"
+msgstr "2e-2"
+
+#: ../../source/contents/structurereactivity/optimizations.md:224
+msgid "3e-3"
+msgstr "3e-3"
+
+#: ../../source/contents/structurereactivity/optimizations.md:227
+#, python-brace-format
+msgid "{cspan}`2` *Loose* (`!LooseOpt`/`Convergence loose`)"
+msgstr "{cspan}`2` *宽松*（`!LooseOpt`/`Convergence loose`）"
+
+#: ../../source/contents/structurereactivity/optimizations.md:230
+#: ../../source/contents/structurereactivity/optimizations.md:278
+#: ../../source/contents/structurereactivity/optimizations.md:296
+msgid "3e-5"
+msgstr "3e-5"
+
+#: ../../source/contents/structurereactivity/optimizations.md:233
+#: ../../source/contents/structurereactivity/optimizations.md:263
+msgid "2e-3"
+msgstr "2e-3"
+
+#: ../../source/contents/structurereactivity/optimizations.md:236
+msgid "5e-4"
+msgstr "5e-4"
+
+#: ../../source/contents/structurereactivity/optimizations.md:242
+msgid "7e-3"
+msgstr "7e-3"
+
+#: ../../source/contents/structurereactivity/optimizations.md:248
+#, python-brace-format
+msgid "{cspan}`2` *Normal* (`!Opt`/`Convergence normal`)"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:251
+msgid "5e-6"
+msgstr "5e-6"
+
+#: ../../source/contents/structurereactivity/optimizations.md:254
+msgid "3e-4"
+msgstr "3e-4"
+
+#: ../../source/contents/structurereactivity/optimizations.md:257
+#: ../../source/contents/structurereactivity/optimizations.md:266
+#: ../../source/contents/structurereactivity/optimizations.md:275
+#: ../../source/contents/structurereactivity/optimizations.md:305
+msgid "1e-4"
+msgstr "1e-4"
+
+#: ../../source/contents/structurereactivity/optimizations.md:260
+msgid "4e-3"
+msgstr "4e-3"
+
+#: ../../source/contents/structurereactivity/optimizations.md:269
+#, python-brace-format
+msgid "{cspan}`2` *Tight* (`!TightOpt`/`Convergence tight`)"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:272
+msgid "1e-6"
+msgstr "1e-6"
+
+#: ../../source/contents/structurereactivity/optimizations.md:284
+msgid "6e-4"
+msgstr "6e-4"
+
+#: ../../source/contents/structurereactivity/optimizations.md:287
+msgid "2e-5"
+msgstr "2e-5"
+
+#: ../../source/contents/structurereactivity/optimizations.md:290
+#, python-brace-format
+msgid "{cspan}`2` *VeryTight* (`!VeryTightOpt`/`Convergence verytight`)"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:293
+msgid "2e-7"
+msgstr "2e-7"
+
+#: ../../source/contents/structurereactivity/optimizations.md:299
+msgid "8e-6"
+msgstr "8e-6"
+
+#: ../../source/contents/structurereactivity/optimizations.md:302
+msgid "2e-4"
+msgstr "2e-4"
+
+#: ../../source/contents/structurereactivity/optimizations.md:308
+msgid "4e-6"
+msgstr "4e-6"
+
+#: ../../source/contents/structurereactivity/optimizations.md:319
+msgid "Initial Hessian for Minimization"
+msgstr "用于极小化的初始 Hessian"
+
+#: ../../source/contents/structurereactivity/optimizations.md:321
+#, python-brace-format
+msgid ""
+"The convergence of a geometry optimization crucially depends on the quality "
+"of the initial Hessian. In the simplest case it is taken as a unit matrix "
+"(in redundant internal coordinates we use 0.5 for bonds, 0.2 for angles and "
+"0.1 for dihedrals and improper torsions). However, simple model force-fields"
+" like the ones proposed by Schlegel, Lindh, Swart or Almlöf are available "
+"and lead to much better convergence. The different guess Hessians can be set"
+" via the `InHess` option which can be either `unit`, `Almloef`, `Lindh`, "
+"`Swart` or `Schlegel` in redundant internal coordinates, further shown in "
+"the keywords list found within Section "
+"{ref}`sec:structurereactivity.optimization.keywords`. Since version 2.5.30, "
+"these model force-fields (built up in internal coordinates) can also be used"
+" in optimizations in Cartesian coordinates."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:333
+msgid ""
+"For minimizations we recommend the `Almloef` Hessian, which is the default "
+"for minimizations. The `Lindh` and `Schlegel` Hessian yield a similar "
+"convergence behaviour. There is also the option for the `Swart` model "
+"Hessian, which is less parametrized and should improve for weakly "
+"interacting and/or unusual structures. Of course the best Hessian is the "
+"exact one. `Read` may be used to input an exact Hessian or one that has been"
+" calculated at a lower level of theory (or a \"faster\" level of theory). "
+"From version 2.5.30 on this option is also available in redundant internal "
+"coordinates. But we have to point out that the use of the exact Hessian as "
+"initial one is only of little help, since in these cases the convergence is "
+"usually only slightly faster, while at the same time much more time is spent"
+" in the calculation of the initial Hessian."
+msgstr ""
+"对于极小化，我们推荐 `Almloef` Hessian，它也是极小化的默认选择。`Lindh` 和 `Schlegel` Hessian "
+"给出相近的收敛行为。还有 `Swart` 模型 Hessian 可供选择，其参数化程度较低，对于弱相互作用和/或不寻常的结构应当有所改进。当然，最好的 "
+"Hessian 是精确 Hessian。`Read` 可用于输入一个精确 Hessian，或在较低理论水平（或“更快”的理论水平）下计算的 "
+"Hessian。自 2.5.30 版起，该选项在冗余内坐标中同样可用。但必须指出，使用精确 Hessian 作为初始 Hessian "
+"帮助甚微，因为此时收敛通常只是略快，而计算初始 Hessian 却要多花多得多的时间。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:347
+msgid ""
+"To sum it up: we advise to use one of the simple model force-fields for "
+"minimizations."
+msgstr "总结起来：对于极小化，我们建议使用这些简单模型力场之一。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:353
+msgid "Coordinate Systems for Optimizations"
+msgstr "优化的坐标系"
+
+#: ../../source/contents/structurereactivity/optimizations.md:355
+#, python-format
+msgid ""
+"The coordinate system for the optimization can be chosen by the `coordsys` "
+"variable that can be set to `cartesian` or `redundant`within the `%geom` "
+"block. The default is the redundant internal coordinate system. If the "
+"optimization with `redundant` fails, you can still try `cartesian`. If the "
+"optimization is then carried out in Cartesian displacement coordinates with "
+"a simple model force-field Hessian, the convergence will be only slightly "
+"slower. With a unit matrix initial Hessian very slow convergence will "
+"result."
+msgstr ""
+"优化所用的坐标系可以通过 `coordsys` 变量选择，在 `%geom` 块中可将其设为 `cartesian` 或 "
+"`redundant`。默认为冗余内坐标系。如果使用 `redundant` 的优化失败，仍可以尝试 "
+"`cartesian`。此时，如果在笛卡尔位移坐标中使用简单模型力场 Hessian 进行优化，收敛只会略慢一些；而使用单位矩阵初始 Hessian "
+"则会导致非常慢的收敛。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:364
+msgid ""
+"A compound job `two_step_opt.inp` that first computes a semi-empirical "
+"Hessian to start from is shown below:"
+msgstr "下面展示一个 compound 任务 `two_step_opt.inp`，它首先计算一个半经验 Hessian 作为优化的起点："
+
+#: ../../source/contents/structurereactivity/optimizations.md:399
+msgid ""
+"For transition metal complexes MNDO, AM1 or PM3 Hessians are not available. "
+"You can use ZINDO/1 or NDDO/1 Hessians instead. They are of lower quality "
+"than MNDO, AM1 or PM3 for organic molecules but they are still far better "
+"than the standard unit matrix choice."
+msgstr ""
+"对于过渡金属配合物，没有可用的 MNDO、AM1 或 PM3 Hessian。可以改用 ZINDO/1 或 NDDO/1 "
+"Hessian。对有机分子而言，它们的质量不如 MNDO、AM1 或 PM3，但仍远好于标准的单位矩阵选择。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:404
+msgid ""
+"If the quality of the initial semi-empirical Hessian is not sufficient you "
+"may use a \"quick\" RI-DFT job (e.g. `BP def2-sv(p) defgrid1`)"
+msgstr ""
+"如果初始半经验 Hessian 的质量不够理想，可以使用一个“快速”的 RI-DFT 任务（例如 `BP def2-sv(p) defgrid1`）"
+
+#: ../../source/contents/structurereactivity/optimizations.md:408
+msgid ""
+"In semi-empirical geometry optimizations on larger molecules or in general "
+"when the molecules become larger the redundant internal space may become "
+"large and the relaxation step may take a significant fraction of the total "
+"computing time."
+msgstr "在对较大分子进行半经验几何优化时，或者一般地说当分子变大时，冗余内坐标空间可能变得很大，弛豫步骤可能占总计算时间的相当大一部分。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:414
+#, python-brace-format
+msgid ""
+"For condensed molecular systems and folded molecules (e.g. a U-shaped carbon"
+" chain) atoms can get very close in space, while they are distant in terms "
+"of number of bonds connecting them. As damping of optimization steps in "
+"internal coordinates might not work well for these cases, convergence can "
+"slow down. ORCA's automatic internal coordinate generation takes care of "
+"this problem by assigning bonds to atom pairs that are close in real space, "
+"but distant in terms of number of bonds connecting them. See keywords "
+"`AddExtraBonds`, `AddExtraBonds_MaxLength`, and `AddExtraBonds_MaxDist` "
+"within the keyword list found in Section "
+"{ref}`sec:structurereactivity.optimization.keywords`."
+msgstr ""
+"对于凝聚的分子体系和折叠的分子（例如 U "
+"形碳链），空间上非常接近的原子之间可能隔着很多个键。由于在内坐标中对优化步的阻尼在这些情况下可能效果不佳，收敛可能变慢。ORCA "
+"的自动内坐标生成功能会为真实空间中相近、但按成键数目相距很远的原子对指派键，从而解决这一问题。参见 "
+"{ref}`sec:structurereactivity.optimization.keywords` 一节关键字列表中的 "
+"`AddExtraBonds`、`AddExtraBonds_MaxLength` 和 `AddExtraBonds_MaxDist` 关键字。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:423
+#, python-format
+msgid ""
+"For solid systems modeled as embedded solids the automatically generated set"
+" of internal coordinates might become very large, rendering the computing "
+"time spent in the optimization routine unnecessarily large. Usually, in such"
+" calculations the cartesian positions of outer atoms, coreless ECPs and "
+"point charges are constrained during the optimization - thus most of their "
+"internal coordinates are not needed. By requesting `ReduceRedInts true` "
+"within the `%geom` block only the required needed internal coordinates (of "
+"the constrained atoms) are generated."
+msgstr ""
+"对于按嵌入固体方式建模的固体体系，自动生成的内坐标集合可能非常庞大，使优化例程所耗费的计算时间不必要地变长。通常在这类计算中，外层原子、无芯 ECP "
+"和点电荷的笛卡尔坐标在优化过程中是被约束的，因此它们的大部分内坐标并不需要。通过在 `%geom` 块中设置 `ReduceRedInts "
+"true`，将只生成（受约束原子的）所需的内坐标。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:432
+msgid ""
+"OBS: If the step in `redundant` fails badly and only Cartesian constrains "
+"are set (or no constrains), ORCA will fallback to a `cartesian` step "
+"automatically. This can be turned off by setting CARTFALLBACK to FALSE."
+msgstr ""
+"注意：如果 `redundant` 下的步进严重失败，且只设置了笛卡尔约束（或未设置约束），ORCA 将自动回退到 `cartesian` 步进。将 "
+"CARTFALLBACK 设为 FALSE 可关闭该行为。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:439
+msgid "Redundant Internal Coordinates"
+msgstr "冗余内坐标"
+
+#: ../../source/contents/structurereactivity/optimizations.md:441
+msgid ""
+"Redundant internal coordinates work in a space of internal coordinates "
+"(stretches, bends, dihedral angles, and improper torsions), with an "
+"additional  type of bend used when a normal bend would be close to "
+"180$^{\\circ}$. In redundant internal coordinates the full primitive set is "
+"retained,  and the Hessian and gradient are transformed into this -- "
+"potentially large -- space. In redundant internal coordinates, this space "
+"may be 2-4 times larger than the nonredundant subspace, which has a "
+"dimension of 3$N_{\\mathrm{atoms} }-6(5)$. Since diagonalization or "
+"inversion scales cubically, the computational overhead relative to "
+"nonredundant coordinates can easily reach a factor of 8--64. As a result, "
+"redundant internal coordinates involve many unnecessary operations, which "
+"can become time-consuming when the number of primitive internal coordinates "
+"exceeds ~2000 (a not uncommon situation). This timing issue can be "
+"particularly severe in semiempirical calculations, where energy and gradient"
+" evaluations are relatively inexpensive."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:457
+msgid ""
+"We briefly outline the theoretical background which is not difficult to "
+"understand:"
+msgstr "我们简要介绍其理论背景，这并不难理解："
+
+#: ../../source/contents/structurereactivity/optimizations.md:460
+msgid ""
+"Suppose, we have a set of $n_{I}$ (redundant) primitive internal coordinates"
+" $\\mathrm{\\mathbf{q} }$ constructed by some recipe and a set of $n_{C} "
+"=3N_{\\mathrm{atoms} }$ Cartesian coordinates $\\mathrm{\\mathbf{x} }$. The "
+"B-matrix is defined as:"
+msgstr ""
+"假设我们有一组按某种规则构造的 $n_{I}$ 个（冗余）原始内坐标 $\\mathrm{\\mathbf{q} }$，以及一组 $n_{C} "
+"=3N_{\\mathrm{atoms} }$ 个笛卡尔坐标 $\\mathrm{\\mathbf{x} }$。B 矩阵定义为："
+
+#: ../../source/contents/structurereactivity/optimizations.md:466
+msgid "B_{ij} =\\frac{\\partial q_{i} }{\\partial x_{j} }"
+msgstr "B_{ij} =\\frac{\\partial q_{i} }{\\partial x_{j} }"
+
+#: ../../source/contents/structurereactivity/optimizations.md:469
+msgid ""
+"This matrix is rectangular. In order to compute the internal gradient one "
+"needs to compute the \"generalized inverse\" of $\\mathrm{\\mathbf{B} }$. "
+"However, since the set of primitive internals is redundant the matrix is "
+"rank-deficient and one has to be careful. In practice one first computes the"
+" $n_{I} \\times n_{I}$ matrix $\\mathrm{\\mathbf{G} }$:"
+msgstr ""
+"该矩阵是长方形的。为了计算内坐标梯度，需要计算 $\\mathrm{\\mathbf{B} }$ "
+"的“广义逆”。然而，由于原始内坐标集是冗余的，该矩阵是亏秩的，必须小心处理。实际操作中，先计算 $n_{I} \\times n_{I}$ 矩阵 "
+"$\\mathrm{\\mathbf{G} }$："
+
+#: ../../source/contents/structurereactivity/optimizations.md:476
+msgid "\\mathrm{\\mathbf{G} } = \\mathrm{\\mathbf{BB} }^{T}"
+msgstr "\\mathrm{\\mathbf{G} } = \\mathrm{\\mathbf{BB} }^{T}"
+
+#: ../../source/contents/structurereactivity/optimizations.md:479
+msgid ""
+"The generalized inverse of $\\mathrm{\\mathbf{G} }$ is denoted "
+"$\\mathrm{\\mathbf{G} }^{-}$ and is defined in terms of the eigenvalues and "
+"eigenvectors of $\\mathrm{\\mathbf{G} }$:"
+msgstr ""
+"$\\mathrm{\\mathbf{G} }$ 的广义逆记为 $\\mathrm{\\mathbf{G} }^{-}$，并由 "
+"$\\mathrm{\\mathbf{G} }$ 的本征值和本征向量定义："
+
+#: ../../source/contents/structurereactivity/optimizations.md:483
+msgid ""
+"\\mathrm{\\mathbf{G} }^{-}=\n"
+"\\begin{pmatrix}\n"
+"\\mathbf{U} \\\\\n"
+"\\mathbf{R}\n"
+"\\end{pmatrix}^{T}\n"
+"\\begin{pmatrix}\n"
+"\\boldsymbol{\\Lambda^{-1}} & \\mathbf{0} \\\\\n"
+"\\mathbf{0} & \\mathbf{0}\n"
+"\\end{pmatrix}\n"
+"\\begin{pmatrix}\n"
+"    \\mathbf{U}\\\\\n"
+"    \\mathbf{R}\n"
+"\\end{pmatrix}"
+msgstr ""
+"\\mathrm{\\mathbf{G} }^{-}=\n"
+"\\begin{pmatrix}\n"
+"\\mathbf{U} \\\\\n"
+"\\mathbf{R}\n"
+"\\end{pmatrix}^{T}\n"
+"\\begin{pmatrix}\n"
+"\\boldsymbol{\\Lambda^{-1}} & \\mathbf{0} \\\\\n"
+"\\mathbf{0} & \\mathbf{0}\n"
+"\\end{pmatrix}\n"
+"\\begin{pmatrix}\n"
+"    \\mathbf{U}\\\\\n"
+"    \\mathbf{R}\n"
+"\\end{pmatrix}"
+
+#: ../../source/contents/structurereactivity/optimizations.md:498
+msgid ""
+"Here $\\mathrm{\\mathbf{U} }$ are the eigenvectors belonging to the nonzero "
+"eigenvalues $\\mathrm{\\boldsymbol{\\Lambda}}$ which span the nonredundant "
+"space and $\\mathrm{\\mathbf{R} }$ are the eigenvectors of the redundant "
+"subspace of the primitive internal space. If the set of primitive internals "
+"is carefully chosen, then there are exactly 3$N_{\\mathrm{atoms} }-6(5)$ "
+"nonzero eigenvalues of $\\mathrm{\\mathbf{G} }$. Using this matrix, the "
+"gradient in internal coordinates can be readily computed from the (known) "
+"Cartesian gradient:"
+msgstr ""
+"这里 $\\mathrm{\\mathbf{U} }$ 是属于非零本征值 $\\mathrm{\\boldsymbol{\\Lambda}}$ "
+"的本征向量，它们张成非冗余空间；$\\mathrm{\\mathbf{R} }$ "
+"则是原始内坐标空间中冗余子空间的本征向量。如果原始内坐标集经过精心挑选，$\\mathrm{\\mathbf{G} }$ 就恰好有 "
+"3$N_{\\mathrm{atoms} }-6(5)$ 个非零本征值。利用该矩阵，内坐标下的梯度可以方便地由（已知的）笛卡尔梯度算得："
+
+#: ../../source/contents/structurereactivity/optimizations.md:507
+msgid "\\mathrm{\\mathbf{g} }_{q} =\\mathrm{\\mathbf{G} }^{-} \\mathrm{\\mathbf{Bg} }_{x}"
+msgstr ""
+"\\mathrm{\\mathbf{g} }_{q} =\\mathrm{\\mathbf{G} }^{-} \\mathrm{\\mathbf{Bg}"
+" }_{x}"
+
+#: ../../source/contents/structurereactivity/optimizations.md:510
+msgid ""
+"The initial Hessian is formed directly in the redundant internal space and "
+"then itself or its inverse is updated during the geometry optimization."
+msgstr "初始 Hessian 直接在冗余内坐标空间中构建，随后在几何优化过程中对 Hessian 本身或其逆进行更新。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:514
+#, python-brace-format
+msgid ""
+"Before generating the Newton step we have to ensure that the displacements "
+"take place only in the nonredundant part of the internal coordinate space. "
+"For this purpose a projector ${P}'$:"
+msgstr "在生成牛顿步之前，必须确保位移只发生在内坐标空间的非冗余部分。为此，使用投影算符 ${P}'$："
+
+#: ../../source/contents/structurereactivity/optimizations.md:518
+msgid "\\mathbf{{P}'=GG^{-}=G^{-}G}"
+msgstr "\\mathbf{{P}'=GG^{-}=G^{-}G}"
+
+#: ../../source/contents/structurereactivity/optimizations.md:521
+msgid "is applied on both the gradient and the Hessian:"
+msgstr "将其同时作用于梯度和 Hessian："
+
+#: ../../source/contents/structurereactivity/optimizations.md:523
+msgid "\\boldsymbol{\\tilde{g}_{q} = { P}'g_{q} }"
+msgstr "\\boldsymbol{\\tilde{g}_{q} = { P}'g_{q} }"
+
+#: ../../source/contents/structurereactivity/optimizations.md:526
+msgid ""
+"\\boldsymbol{\\tilde{H}_{q} = { P}'H_{q} { P}'}+\\alpha \\left({ "
+"\\mathbf{1-{P}'} } \\right)"
+msgstr ""
+"\\boldsymbol{\\tilde{H}_{q} = { P}'H_{q} { P}'}+\\alpha \\left({ "
+"\\mathbf{1-{P}'} } \\right)"
+
+#: ../../source/contents/structurereactivity/optimizations.md:528
+msgid ""
+"The second term for $\\tilde{{H} }$ sets the matrix elements of the "
+"redundant part of the internal coordinate space to very large values "
+"($\\alpha =1000$)."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:533
+msgid "Modifying Redundant Internal Coordinates"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:535
+msgid ""
+"ORCA automatically builds a set of redundant internal coordinates from the "
+"initial geometry provided. This default set can, however, be customized by "
+"the user through the manual addition or removal of selected coordinates "
+"using specific input directives. Introducing particular redundant "
+"coordinates can be advantageous--or even necessary-- in certain cases. For "
+"example, explicitly adding key bonds may significantly accelerate "
+"[transition-state geometry "
+"optimizations](#sec:structurereactivity.optimizatiom.transitionstate.coords),"
+"  while a generalized redundant coordinate must be defined when performing  "
+"[constrained optimizations](#sec:structurereactivity.geomopt.constrained) or"
+"  [scans](#sec:structurereactivity.optimization.relaxedsurfacegic) along a "
+"given coordinate."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:545
+#, python-brace-format, python-format
+msgid ""
+"Simple internal coordinate modifications can be requested via the "
+"`modify_internal` block within `%geom`. Each coordinate specification is "
+"enclosed in curly braces `{}`. The first character indicates the coordinate "
+"type: `B`(ond), `A`(ngle), `D`(ihedral),  `C`(artesian X, Y, and Z "
+"components), or `X`, `Y`, `Z` for individual Cartesian  components. This is "
+"followed by the atomic indices involved (counting from zero),   as required "
+"by the coordinate type. The wildcard `*` may be used to denote any   atom. "
+"Finally, the action to be performed is specified as `A`(dd) or `R`(emove)."
+"   Some representative examples are:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:580
+#, python-brace-format
+msgid ""
+"The `modify_internal` input is limited to 200 pairs of curly braces `{}`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:581
+msgid ""
+"The total number of redundant internal coordinates is limited to 20.000 "
+"bonds and Cartesian coordinates, 40.000 angles, and 60.000 dihedrals. Use "
+"wildcards `*` with caution, as they may generate a very large number of "
+"coordinates."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:585
+msgid ""
+"Any angle close to linearity will be automatically excluded when using `*` "
+"together with `A`(dd)."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:587
+msgid ""
+"When a model Hessian is used, Cartesian components are obtained by "
+"transforming the Hessian back from internal coordinates. Removing `B`(ond), "
+"`A`(ngle), or `D`(ihedral) coordinates may therefore affect the model "
+"Hessian values assigned to Cartesian components. (if all Bonds, Angles, and "
+"Dihedrals are removed Model Hessian defaults to identity)"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:592
+#, python-format
+msgid ""
+"A user-defined value for the initial Hessian on Cartesian components can be "
+"specified by setting `DCARTINHESS true` and `DCARTIHESS` to the desired "
+"value in the `%geom` block."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:595
+msgid ""
+"Modifications to redundant internal coordinates are applied sequentially, in"
+" the order specified within the `modify_internal` block."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:597
+msgid ""
+"Redundant coordinates are constructed in internal-coordinate space by "
+"default; therefore, Cartesian coordinates cannot be removed."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:602
+msgid ""
+"Modifying redundant internal coordinates is an advanced feature. Removing "
+"essential coordinates may lead to convergence problems or even program "
+"crashes if matrices become zero-dimensional."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:610
+msgid "Including Generalized Internal Coordinates"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:612
+#, python-brace-format, python-format
+msgid ""
+"ORCA additionally accepts user-defined generalized internal coordinates "
+"(GICs) expressed as linear combinations of up to eight terms involving "
+"bonds, angles, dihedrals, and/or Cartesian components. These definitions "
+"must be provided within the `Add_GIC` (add generalized internal coordinate) "
+"block in `%geom`. In this case,  each GIC is defined within a pair of curly "
+"braces `{}`, inside which the corresponding  linear combination is "
+"specified."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:619
+msgid ""
+"For example, the difference between the bond distances 0–4 and 0–5 may be  "
+"included as follows:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:628
+msgid ""
+"This coordinate can be found in the ORCA output at the end of the Redundant "
+"Internal Coordinates table."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:646
+#, python-brace-format
+msgid ""
+"In the same manner, angle terms are specified using the format `{A - - - }`,"
+" dihedral terms using `{D - - - - }`, and Cartesian components using `{X - "
+"}`,  `{Y - }`, and `{Z - }`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:650
+msgid ""
+"Multiple GICs can be defined within a single `Add_GIC` block, and multiple  "
+"`Add_GIC` blocks can be included in a single input. For example, the input  "
+"below:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:663
+msgid "Produces the following output:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:691
+msgid ""
+"The definition of `Add_GIC` requires the user to provide a numerical "
+"coefficient for every component of the linear combination. Therefore, "
+"definitions like `{ {B 0 4} - {B 0 5} }` or using parentheses, as in `{ 0.5 "
+"({B 0 4} - {B 0 5}) }`, are **not** allowed. In this case, the coefficients "
+"must be explicit; for example: `{ 0.5 {B 0 4} - 0.5 {B 0 5} }`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:696
+msgid ""
+"Each GIC definition may contain up to 8 terms in the linear combination."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:697
+msgid ""
+"ORCA does not check for duplicate GICs; it is the user’s responsibility to "
+"ensure that no duplicates are defined."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:699
+msgid ""
+"Unlike Redundant Internal Coordinates, GICs have no hard limit in ORCA. "
+"However, the components included in a GIC are automatically included as "
+"Redundant Internal Coordinates, which effectively imposes a soft limit on "
+"the total number of coordinates that can be used."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:703
+msgid ""
+"Inclusion of angles that are close to linearity is not allowed, as the "
+"corresponding Internal Coordinate become problematic."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:705
+msgid ""
+"GICs may duplicate Redundant Internal Coordinates. For example, defining "
+"`Add_GIC { 1.0 {B 0 4} } end` results in the duplication of Bond 0–4. This "
+"is not entirely harmless, as the geometry optimization step in redundant "
+"coordinates will be distributed between the duplicated coordinates, "
+"potentially leading to numerical differences in the geometry optimization "
+"results."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:714
+msgid "Coordinate Steps"
+msgstr "坐标步进"
+
+#: ../../source/contents/structurereactivity/optimizations.md:716
+msgid ""
+"A Quasi-Newton (QN) step is the simplest choice to update the coordinates "
+"and is given by:"
+msgstr "准牛顿（QN）步是更新坐标的最简单选择，其表达式为："
+
+#: ../../source/contents/structurereactivity/optimizations.md:719
+msgid "\\boldsymbol{\\Delta q = -\\tilde{H}_{q}^{-1}\\tilde{g}_{q} }"
+msgstr "\\boldsymbol{\\Delta q = -\\tilde{H}_{q}^{-1}\\tilde{g}_{q} }"
+
+#: ../../source/contents/structurereactivity/optimizations.md:722
+msgid ""
+"A more sophisticated step is the rational function optimization step which "
+"proceeds by diagonalizing the augmented Hessian:"
+msgstr "更精细的步进是有理函数优化（RFO）步，它通过增广 Hessian 的对角化来进行："
+
+#: ../../source/contents/structurereactivity/optimizations.md:725
+#, python-brace-format
+msgid ""
+"\\begin{pmatrix}\n"
+"\\mathbf{H}_{q} & \\mathbf{g}_{q}\\\\\n"
+"\\mathbf{g}_{q} & 0\n"
+"\\end{pmatrix}\n"
+"\\begin{pmatrix}\n"
+"\\Delta \\mathbf{q} \\\\\n"
+" 1\n"
+"\\end{pmatrix}\n"
+"= v\n"
+"\\begin{pmatrix}\n"
+"\\Delta \\mathbf{q} \\\\\n"
+" 1\n"
+"\\end{pmatrix}"
+msgstr ""
+"\\begin{pmatrix}\n"
+"\\mathbf{H}_{q} & \\mathbf{g}_{q}\\\\\n"
+"\\mathbf{g}_{q} & 0\n"
+"\\end{pmatrix}\n"
+"\\begin{pmatrix}\n"
+"\\Delta \\mathbf{q} \\\\\n"
+" 1\n"
+"\\end{pmatrix}\n"
+"= v\n"
+"\\begin{pmatrix}\n"
+"\\Delta \\mathbf{q} \\\\\n"
+" 1\n"
+"\\end{pmatrix}"
+
+#: ../../source/contents/structurereactivity/optimizations.md:740
+msgid ""
+"The lowest eigenvalue $\\nu_{0}$ approaches zero as the equilibrium geometry"
+" is approached and the nice side effect of the optimization is a step size "
+"control. Towards convergence, the RFO step is approaching the quasi-Newton "
+"step and before it leads to a damped step is taken. In any case, each "
+"individual element of $\\Delta \\mathrm{\\mathbf{q} }$ is restricted to "
+"magnitude `MaxStep` and the total length of the step is restricted to "
+"`Trust`. In the RFO case, this is achieved by minimizing the predicted "
+"energy on the hypersphere of radius `Trust` which also modifies the "
+"direction of the step while in the quasi-Newton step, the step vector is "
+"simply scaled down."
+msgstr ""
+"当接近平衡几何时，最低本征值 $\\nu_{0}$ 趋于零，优化的一个不错的附带效果是步长控制。随着收敛的临近，RFO "
+"步趋近于准牛顿步；在此之前，它给出的是受阻尼的步进。无论如何，$\\Delta \\mathrm{\\mathbf{q} }$ 的每个分量都被限制在 "
+"`MaxStep` 的幅度以内，步的总长度被限制在 `Trust` 以内。在 RFO 情形中，这是通过在半径为 `Trust` "
+"的超球面上使预测能量最小来实现的，这同时还会改变步进方向；而在准牛顿步中，步进矢量只是被简单地按比例缩小。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:751
+msgid "Thus, the new geometry is given by:"
+msgstr "于是，新的几何结构由下式给出："
+
+#: ../../source/contents/structurereactivity/optimizations.md:753
+msgid ""
+"\\mathrm{\\mathbf{q} }_{\\text{new} } =\\mathrm{\\mathbf{q} }_{\\text{old} }"
+" +\\Delta \\mathrm{\\mathbf{q} }"
+msgstr ""
+"\\mathrm{\\mathbf{q} }_{\\text{new} } =\\mathrm{\\mathbf{q} }_{\\text{old} }"
+" +\\Delta \\mathrm{\\mathbf{q} }"
+
+#: ../../source/contents/structurereactivity/optimizations.md:756
+msgid ""
+"However, which Cartesian coordinates belong to the new redundant internal "
+"set? This is a somewhat complicated problem since the relation between "
+"internals and Cartesians is very nonlinear and the step in internal "
+"coordinates is not infinitesimal. Thus, an iterative procedure is taken to "
+"update the Cartesian coordinates. First of all consider the first (linear) "
+"step:"
+msgstr ""
+"然而，哪些笛卡尔坐标对应于新的冗余内坐标集呢？这是一个颇为复杂的问题，因为内坐标与笛卡尔坐标之间的关系高度非线性，而且内坐标下的步进并非无穷小。因此，需要通过迭代过程来更新笛卡尔坐标。首先考虑第一步（线性步）："
+
+#: ../../source/contents/structurereactivity/optimizations.md:763
+msgid "\\Delta \\mathrm{\\mathbf{x} }=\\mathrm{\\mathbf{A} }\\Delta \\mathrm{\\mathbf{q} }"
+msgstr "\\Delta \\mathrm{\\mathbf{x} }=\\mathrm{\\mathbf{A} }\\Delta \\mathrm{\\mathbf{q} }"
+
+#: ../../source/contents/structurereactivity/optimizations.md:766
+msgid ""
+"with $\\mathrm{\\mathbf{A} }=\\mathrm{\\mathbf{B} }^{T}\\mathrm{\\mathbf{G} "
+"}^{-}$. With the new Cartesian coordinates $\\mathrm{\\mathbf{x} }_{k+1} "
+"=\\mathrm{\\mathbf{x} }_{k} +\\Delta \\mathrm{\\mathbf{x} }$ a trial set of "
+"internals $\\mathrm{\\mathbf{q} }_{k+1}$ can be computed. This new set "
+"should ideally coincide with $\\mathrm{\\mathbf{q} }_{\\text{new} }$ but in "
+"fact it usually will not. Thus, one can refine the Cartesian step by forming"
+msgstr ""
+"其中 $\\mathrm{\\mathbf{A} }=\\mathrm{\\mathbf{B} }^{T}\\mathrm{\\mathbf{G} "
+"}^{-}$。由新的笛卡尔坐标 $\\mathrm{\\mathbf{x} }_{k+1} =\\mathrm{\\mathbf{x} }_{k} "
+"+\\Delta \\mathrm{\\mathbf{x} }$ 可以计算一组试探内坐标 $\\mathrm{\\mathbf{q} "
+"}_{k+1}$。理想情况下，这组新内坐标应当与 $\\mathrm{\\mathbf{q} }_{\\text{new} }$ "
+"一致，但实际上通常并非如此。于是，可以通过构造"
+
+#: ../../source/contents/structurereactivity/optimizations.md:775
+msgid ""
+"\\Delta \\Delta \\mathrm{\\mathbf{q} }=\\mathrm{\\mathbf{q} }_{\\text{new} }"
+" -\\mathrm{\\mathbf{q} }_{k+1}"
+msgstr ""
+"\\Delta \\Delta \\mathrm{\\mathbf{q} }=\\mathrm{\\mathbf{q} }_{\\text{new} }"
+" -\\mathrm{\\mathbf{q} }_{k+1}"
+
+#: ../../source/contents/structurereactivity/optimizations.md:778
+msgid ""
+"which should approach zero. This leads to a new set of Cartesians $\\Delta "
+"\\mathrm{\\mathbf{x}'}=\\mathrm{\\mathbf{A} }\\Delta \\Delta "
+"\\mathrm{\\mathbf{q} }$ which in turn leads to a new set of internals and "
+"the procedure is iterated until the Cartesians do not change and the output "
+"internals equal $\\mathrm{\\mathbf{q} }_{new}$ within a given tolerance "
+"(10$^{-7}$ RMS deviation in both quantities is imposed in ORCA)."
+msgstr ""
+"其应趋于零。由此得到一组新的笛卡尔坐标 $\\Delta \\mathrm{\\mathbf{x}'}=\\mathrm{\\mathbf{A} "
+"}\\Delta \\Delta \\mathrm{\\mathbf{q} "
+"}$，进而又得到一组新的内坐标；如此迭代，直到笛卡尔坐标不再变化，且输出的内坐标在给定容差内等于 $\\mathrm{\\mathbf{q} "
+"}_{new}$（ORCA 中对两个量都施加 10$^{-7}$ 的 RMS 偏差要求）。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:789
+msgid "Constrained Optimization"
+msgstr "约束优化"
+
+#: ../../source/contents/structurereactivity/optimizations.md:791
+#, python-brace-format
+msgid ""
+"Constraints on the redundant internal coordinates can be imposed by "
+"modifying the above projector ${P}'$ with a projector for the constraints "
+"$C$:"
+msgstr "可以用约束投影算符 $C$ 修改上述投影算符 ${P}'$，从而对冗余内坐标施加约束："
+
+#: ../../source/contents/structurereactivity/optimizations.md:795
+msgid ""
+"\\mathbf{P}=\\mathbf{{P}'-{P}'C}\\left({ \\mathbf{CPC} }\n"
+"\\right)^{\\mathbf{-1} }\\mathbf{C{P}'}"
+msgstr ""
+"\\mathbf{P}=\\mathbf{{P}'-{P}'C}\\left({ \\mathbf{CPC} }\n"
+"\\right)^{\\mathbf{-1} }\\mathbf{C{P}'}"
+
+#: ../../source/contents/structurereactivity/optimizations.md:799
+msgid ""
+"$C$ is a diagonal matrix with 1's for the constraints and 0's elsewhere. The"
+" gradient and the Hessian are projected with the modified projector:"
+msgstr "$C$ 是一个对角矩阵，对应约束的元素为 1，其余为 0。梯度和 Hessian 用修改后的投影算符进行投影："
+
+#: ../../source/contents/structurereactivity/optimizations.md:802
+msgid "\\tilde{{g} }_{q} =Pg_{q}"
+msgstr "\\tilde{{g} }_{q} =Pg_{q}"
+
+#: ../../source/contents/structurereactivity/optimizations.md:805
+msgid "\\tilde{{H} }_{q} =PH_{q} P+\\alpha \\left({ 1-P} \\right)"
+msgstr "\\tilde{{H} }_{q} =PH_{q} P+\\alpha \\left({ 1-P} \\right)"
+
+#: ../../source/contents/structurereactivity/optimizations.md:808
+msgid "Running Constrained Optimizations - Examples"
+msgstr "运行约束优化——示例"
+
+#: ../../source/contents/structurereactivity/optimizations.md:810
+msgid ""
+"You can perform constrained optimizations which can, at times, be extremely "
+"helpful. This works as shown in the following example:"
+msgstr "可以进行约束优化，这有时会极其有用。具体做法如下例所示："
+
+#: ../../source/contents/structurereactivity/optimizations.md:841
+#, python-brace-format
+msgid ""
+"Like for normal optimizations you can use numerical gradients (see "
+"{ref}`sec:essentials.numericalgradients.numgrads`.) for constrained "
+"optimizations. In this case the numerical gradient will be evaluated only "
+"for non-constrained coordinates, saving a lot of computational effort, if a "
+"large part of the structure is constrained."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:847
+msgid ""
+"\"value\" in the constraint input is optional. If you do not give a value, "
+"the present value in the structure is constrained. For cartesian constraints"
+" you can't give a value, but always the initial position is constrained."
+msgstr "约束输入中的“value”是可选的。如果不给出数值，则约束结构中的当前值。对于笛卡尔约束，不能给出数值，此时总是约束初始位置。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:852
+msgid ""
+"It is recommended to use a value not too far away from your initial "
+"structure."
+msgstr "建议给出的数值不要与初始结构相差太远。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:855
+msgid ""
+"For GIC constraints, the coordinate should be defined in the "
+"[`Add_GIC`](#sec:structurereactivity.geomopt.incgic) block, and `N1` refers "
+"to the GIC number, counted from zero."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:859
+msgid ""
+"For GIC constraints, positions and distances should be expressed in "
+"angstroms, and angles in radians."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:862
+msgid ""
+"For bonds, angles, and dihedrals, it is possible to constrain entire sets of"
+" coordinates using `*` as a wildcard."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:875
+msgid ""
+"For Cartesian constraints (full or X/Y/Z-only) lists of atoms can be "
+"defined:"
+msgstr "对于笛卡尔约束（完全约束或仅限 X/Y/Z 方向），可以定义原子列表："
+
+#: ../../source/contents/structurereactivity/optimizations.md:882
+msgid ""
+"If there are only a few coordinates that have to be optimized you can use "
+"the `invertConstraints` option:"
+msgstr "如果只有少数坐标需要优化，可以使用 `invertConstraints` 选项："
+
+#: ../../source/contents/structurereactivity/optimizations.md:892
+msgid ""
+"In some cases it is advantageous to optimize only the positions of the "
+"hydrogen atoms and let the remaining molecule skeleton fixed:"
+msgstr "在某些情况下，只优化氢原子的位置而让其余分子骨架保持固定会更有利："
+
+#: ../../source/contents/structurereactivity/optimizations.md:900
+msgid ""
+"In the special case of a fragment optimization (see next point) the "
+"`optimizehydrogens` keyword does not fix the heteroatoms, but ensures that "
+"all hydrogen positions are relaxed."
+msgstr "在片段优化（见下一点）的特殊情形下，`optimizehydrogens` 关键字并不固定杂原子，而是确保所有氢原子位置都被弛豫。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:904
+msgid "In Cartesian optimization, only Cartesian constraints are allowed."
+msgstr "在笛卡尔优化中，只允许使用笛卡尔约束。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:909
+msgid "Constrained Fragments and Molecular Cluster Optimization"
+msgstr "约束片段与分子簇优化"
+
+#: ../../source/contents/structurereactivity/optimizations.md:911
+msgid ""
+"The constrained fragments option was implemented in order to provide a "
+"convenient way to handle constraints for systems consisting of several "
+"molecules. The difference to a common optimization lies in the coordinate "
+"setup. In a common coordinate setup the internal coordinates are built up as"
+" described in the following:"
+msgstr ""
+"约束片段选项的实现，是为了给由多个分子组成的体系提供一种处理约束的便捷方式。它与普通优化的区别在于坐标的构建方式。在普通坐标构建中，内坐标按如下方式建立："
+
+#: ../../source/contents/structurereactivity/optimizations.md:917
+#, python-brace-format
+msgid ""
+"In a first step, bonds are constructed between atom pairs which fulfill "
+"certain (atom type specific) distance criteria. If there are fragments in "
+"the system, which are not connected to each other (this is the case when "
+"there are two or more separate molecules), an additional bond is assigned to"
+" the nearest atom pair between the nonbonded fragments. All other internal "
+"coordinates are constructed on the basis of this set of bonds. Here, in a "
+"second step, bond angles are constructed between the atoms of directly "
+"neighboured bonds. If such an angle reaches more than 175$^{\\circ}$, a "
+"special type of linear angles is constructed. In a third step, dihedral "
+"angles (and improper torsions) are constructed between the atoms of directly"
+" neighbouring angles."
+msgstr ""
+"第一步，在满足某些（依原子类型而定的）距离判据的原子对之间构建键。如果体系中存在彼此不相连的片段（即有两个或更多独立分子的情况），则在不相连片段之间距离最近的原子对之间额外指派一个键。所有其他内坐标都在这组键的基础上构建。第二步，在直接相邻的键所涉及的原子之间构建键角。如果某个键角超过"
+" 175$^{\\circ}$，则构建一种特殊类型的线性角。第三步，在直接相邻的键角所涉及的原子之间构建二面角（和非正常二面角）。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:929
+msgid ""
+"If the constrained fragments option is switched on, the set of bonds is "
+"constructed in a different way. The user defines a number of fragments "
+"(details on fragments definition can be found in [Fragment "
+"Specification](#sec:essentials.fragmentation) section."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:934
+msgid ""
+"For each fragment a full set of bonds (not seeing the atoms of the other "
+"fragments) is constructed as described above. When using this option, the "
+"user also has to define which fragments are to be connected. The connection "
+"between these fragments can either be user-defined or automatically chosen. "
+"If the user defines the connecting atoms N1 and N2, then the interfragmental"
+" bond is the one between N1 and N2. If the user does not define the "
+"interfragmental bond, it is constructed between the atom pair with nearest "
+"distance between the two fragments. Then the angles and dihedrals are "
+"constructed upon this (different) set of bonds in the already described "
+"fashion."
+msgstr ""
+"对于每个片段，按上述方式构建一整套键（不考虑其他片段的原子）。使用该选项时，用户还必须定义哪些片段要相互连接。这些片段之间的连接既可以由用户定义，也可以自动选择。如果用户定义了连接原子"
+" N1 和 N2，则片段间键就是 N1 与 N2 "
+"之间的键。如果用户未定义片段间键，则会在两个片段间距离最近的原子对之间构建。随后，键角和二面角按前述方式在这套（不同的）键的基础上构建。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:945
+msgid ""
+"Now let us regard the definition of the fragment constraints: A fragment is "
+"constrained internally by constraining all internal coordinates that contain"
+" only atoms of the respective fragment. The connection between two fragments"
+" A and B is constrained by constraining specific internal coordinates that "
+"contain atoms of both fragments. For bonds, one atom has to belong to "
+"fragment A and the other atom has to belong to fragment B. Regarding angles,"
+" two atoms have to belong to fragment A and one to fragment B and vice "
+"versa. With respect to dihedrals, only those are constrained where two atoms"
+" belong to fragment A and the other two belong to fragment B."
+msgstr ""
+"下面来看片段约束的定义：片段内部的约束是通过约束所有仅包含该片段原子的内坐标来实现的。两个片段 A 和 B "
+"之间的连接约束，则是通过约束同时包含两个片段原子的特定内坐标来实现的。对于键，要求一个原子属于片段 A，另一个原子属于片段 "
+"B。对于键角，要求两个原子属于片段 A、一个原子属于片段 B，或者相反。对于二面角，只有当两个原子属于片段 A、另外两个原子属于片段 B 时才加以约束。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:956
+msgid ""
+"Here is an example : if you want to study systems, which consist of several "
+"molecules (e.g. the active site of a protein) with constraints, then you can"
+" either use cartesian constraints (see above) or use ORCA's fragment "
+"constraint option. ORCA allows the user to define fragments in the system. "
+"For each fragment one can then choose separately whether it should be "
+"optimized or constrained. Furthermore, it is possible to choose fragment "
+"pairs whose distance and orientation with respect to each other should be "
+"constrained. Here, the user can either define the atoms which make up the "
+"connection between the fragments, or the program chooses the atom pair "
+"automatically via a closest distance criterion. ORCA then chooses the "
+"respective constrained coordinates automatically. An example for this "
+"procedure is shown below."
+msgstr ""
+"下面是一个例子：如果想研究由多个分子组成的体系（例如蛋白质的活性位点）并施加约束，既可以使用笛卡尔约束（见上文），也可以使用 ORCA "
+"的片段约束选项。ORCA "
+"允许用户在体系中定义片段，然后对每个片段单独选择是优化还是约束。此外，还可以选择需要约束彼此间距离和取向的片段对。此时，用户既可以自行定义构成片段间连接的原子，也可以让程序按最近距离判据自动选择原子对。随后"
+" ORCA 会自动选择相应的受约束坐标。该流程的示例如下所示。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:973
+msgid ""
+"The coordinates are taken from a crystal structure \\[PDB-code 2FRJ\\]. In "
+"our gas phase model we choose only a small part of the protein, which is "
+"important for its spectroscopic properties. Our selection consists of a "
+"heme-group (fragment 1), important residues around the reaction site (lysine"
+" (fragment 2) and histidine (fragment 3)), an important water molecule "
+"(fragment 4), the NO-ligand (fragment 5) and part of a histidine (fragment "
+"6) coordinated to the heme-iron. In this constrained optimization we want to"
+" maintain the position of the heteroatoms of the heme group. Since the "
+"protein backbone is missing, we have to constrain the orientation of lysine "
+"and histidine (fragments 2 and 3) side chains to the heme group. All other "
+"fragments (the ones which are directly bound to the heme-iron and the water "
+"molecule) are fully optimized internally and with respect to the other "
+"fragments. Since the crystal structure does not reliably resolve the "
+"hydrogen positions, we relax also the hydrogen positions of the heme group."
+msgstr ""
+"坐标取自一个晶体结构 \\[PDB-code 2FRJ\\]。在气相模型中，我们只选取蛋白质中对光谱性质重要的一个小部分，包括一个血红素基团（片段 "
+"1）、反应位点周围的重要残基（赖氨酸（片段 2）和组氨酸（片段 3））、一个重要的水分子（片段 4）、NO 配体（片段 "
+"5）以及与血红素铁配位的一部分组氨酸（片段 "
+"6）。在这项约束优化中，我们希望保持血红素基团杂原子的位置。由于蛋白质骨架缺失，我们必须约束赖氨酸和组氨酸（片段 2 和 "
+"3）侧链相对于血红素基团的取向。其余所有片段（直接与血红素铁相连的片段以及水分子）都在片段内部以及相对于其他片段的方向上充分优化。由于晶体结构无法可靠地分辨氢原子位置，我们也对血红素基团的氢原子位置进行弛豫。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1093
+msgid ""
+"You have to connect the fragments in such a way that the whole system is "
+"connected."
+msgstr "必须以使整个体系连通的方式连接各片段。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1096
+msgid "You can divide a molecule into several fragments."
+msgstr "可以将一个分子划分为若干片段。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1098
+msgid ""
+"Since the initial Hessian for the optimization is based upon the internal "
+"coordinates: Connect the fragments in a way that their real interaction is "
+"reflected."
+msgstr "由于优化的初始 Hessian 基于内坐标构建：连接片段的方式应能反映它们之间的真实相互作用。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1102
+#, python-brace-format
+msgid ""
+"This option can be combined with the definition of constraints, scan "
+"coordinates(see [Surface Scans](./optimizations_scans.md)) and the "
+"`optimizeHydrogens` option (but: its meaning in this context is different to"
+" its meaning in a normal optimization run, relatively straightforward see "
+"section {ref}`sec:structurereactivity.optimization`)."
+msgstr ""
+"该选项可以与约束的定义、扫描坐标（参见 [势能面扫描](./optimizations_scans.md)）以及 `optimizeHydrogens`"
+" 选项组合使用（但：其在此处的含义与在普通优化运行中的含义不同，较为直观的说明见 "
+"{ref}`sec:structurereactivity.optimization` 一节）。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1108
+msgid ""
+"Can be helpful in the location of complicated transition states (with "
+"relaxed surface scans), see [Surface Scans](./optimizations_scans.md)."
+msgstr "有助于定位复杂的过渡态（结合弛豫势能面扫描），参见 [势能面扫描](./optimizations_scans.md)。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1111
+#, python-format
+msgid ""
+"Since constraints must be defined manually, [Automatic "
+"Fragmentation](#sec:essentials.fragmentation.automatic) will not be enabled "
+"automatically if there are unassigned atoms to fragments. However, it can be"
+" activated by including a `%frag` block."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1121
+msgid "Optimization Assuming a Rigid Body"
+msgstr "刚体假设下的优化"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1123
+msgid ""
+"If you want to optimize one or multiple fragments assuming these as a "
+"\"rigid bodies\", i.e. only allowing for movements of the center of mass and"
+" pure rotations for each fragment, the keyword `!RIGIDBODYOPT` can be used."
+msgstr "如果想在优化一个或多个片段时把它们当作“刚体”，即只允许每个片段作质心平动和纯转动，可以使用关键字 `!RIGIDBODYOPT`。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1125
+msgid ""
+"It needs to be combined with one of the optimization flags, such as `!OPT "
+"RIGIDBODYOPT` or `!L-OPT RIGIDBODYOPT`, and all fragments which were defined"
+" in any way will be treated as such."
+msgstr ""
+"它需要与某个优化标志组合使用，例如 `!OPT RIGIDBODYOPT` 或 `!L-OPT "
+"RIGIDBODYOPT`，所有以任何方式定义的片段都将按刚体处理。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1127
+#, python-brace-format
+msgid ""
+"For a more fine control, whenever fragments are defined for the system, each"
+" fragment can be optimized differently (similar to the fragment optimization"
+" described above). The following options are available: "
+"`FixFrags`,`RelaxHFrags`,`RelaxFrags`, and `RigidFrags` shown within Section"
+" {ref}`sec:structurereactivity.optimization.keywords`."
+msgstr ""
+"如需更精细的控制，只要为体系定义了片段，每个片段就可以采用不同的优化方式（类似于上文所述的片段优化）。可用选项有 "
+"`FixFrags`、`RelaxHFrags`、`RelaxFrags` 和 `RigidFrags`，见 "
+"{ref}`sec:structurereactivity.optimization.keywords` 一节。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1130
+msgid "A more complex example is depicted in the following:"
+msgstr "下面给出一个更复杂的示例："
+
+#: ../../source/contents/structurereactivity/optimizations.md:1153
+msgid ""
+"The manual definition of fragments have to be done after the coordinate "
+"input."
+msgstr "片段的手动定义必须在坐标输入之后进行。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1157
+msgid ""
+"If there are atoms not assigned to any fragment, [Automatic "
+"Fragmentation](#sec:essentials.fragmentation.automatic) will be enabled by "
+"default. Users can explicitly control this behavior, as described in "
+"[Fragment Specification](#sec:essentials.fragmentation)."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1158
+msgid ""
+"Fragment enumeration will be reordered if manual assignments exceed the "
+"total number of fragments and [Automatic "
+"Fragmentation](#sec:essentials.fragmentation.automatic) is enabled. However,"
+" the values of `RelaxFrags` and `RigidFrags` will not be updated "
+"accordingly."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1164
+msgid "Bias Potentials"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1166
+msgid ""
+"For some applications, it might be interesting to add arbitrary bias "
+"potentials during the geometry optimization. For example, if you want to "
+"optimize an intermolecular complex and need that both structures stick "
+"together, without one flying away during the optimization, you might want to"
+" add a wall bias. Or you might need a bond bias to guide the DOCKER to dock "
+"structures onto certain specific regions of others."
+msgstr ""
+"对于某些应用，在几何优化过程中添加任意偏势可能很有用。例如，如果想优化一个分子间复合物，并需要两个结构结合在一起、在优化过程中不致彼此飞离，可以添加壁偏势；又或者需要一个键偏势来引导"
+" DOCKER 把结构对接到其他结构的特定区域上。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1171
+msgid ""
+"All these walls and biases are integrated with the other electronic-"
+"structure methods in ORCA, including their Hessian."
+msgstr "所有这些壁势和偏势都与 ORCA 中的其他电子结构方法集成在一起，包括它们的 Hessian。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1175
+msgid "Bond Bias Potentials"
+msgstr "键偏势"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1177
+msgid ""
+"From ORCA 6.1, we introduced a bond bias potential that can be added between"
+" two arbitrary atoms. It will effectively create a fictitious bond between "
+"atoms A and B,  using a symmetric Morse-like potential:"
+msgstr ""
+"从 ORCA 6.1 起，我们引入了一种键偏势，它可以加在任意两个原子之间。它实际上会在原子 A 和 B 之间产生一个虚拟键，采用对称的 Morse "
+"型势："
+
+#: ../../source/contents/structurereactivity/optimizations.md:1181
+msgid ""
+"\\begin{aligned}\n"
+"    V = E_{AB}(1-e^{-\\alpha(R_{AB}-R_{min}})^2)\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"    V = E_{AB}(1-e^{-\\alpha(R_{AB}-R_{min}})^2)\\end{aligned}"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1184
+#, python-brace-format, python-format
+msgid ""
+"where $E_{AB}$ is the energy difference from the bottom of the well to the "
+"top, $R_{min}$ is the equilibrium distance. $\\alpha$ is a decay parameter "
+"that will be automatically  determined if not given such as to ensure 50% "
+"intensity at $2 \\times R_{min}$. In practice,  it looks like this:"
+msgstr ""
+"其中 $E_{AB}$ 是从势阱底到势阱顶的能量差，$R_{min}$ 是平衡距离。$\\alpha$ 是衰减参数；如果不给出，将自动确定，以保证在 "
+"$2 \\times R_{min}$ 处强度为 50%。实际效果如下："
+
+#: ../../source/contents/structurereactivity/optimizations.md:1194
+msgid "The input to create a simple bias between atoms 0 and 1 is:"
+msgstr "在原子 0 和 1 之间创建简单偏势的输入如下："
+
+#: ../../source/contents/structurereactivity/optimizations.md:1202
+#, python-brace-format
+msgid ""
+"Up to three other parameters can be given: $R_{min}$ in $\\mathring{A}$, "
+"$E_{AB}$ in kcal/mol  and the alpha. If none of those are given the default "
+"values are: sum of Van der Walls radii,  25 kcal/mol and $\\alpha$ will be "
+"chosen as described above."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1206
+#, python-brace-format
+msgid ""
+"In order to define a bond with $R_{min}=1.5~\\mathring{A}$ and a "
+"$E_{AB}=100kcal/mol$, for example:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1214
+msgid ""
+"If a star symbol (*) is used for any of those three, that quantity will be "
+"taken from the defaults. For example, in order to set the energy depth, but "
+"not the distance, simply use:"
+msgstr "如果这三个参数中的任何一个使用星号（*），该量将取默认值。例如，要设置能量深度而不设置距离，只需使用："
+
+#: ../../source/contents/structurereactivity/optimizations.md:1222
+msgid ""
+"It is also possible to define multiple bias potentials. Take a look at the "
+"optimization of the water molecule with a bias potential on each of the O-H "
+"bonds:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1249
+#, python-brace-format
+msgid ""
+"A negative number on the $E_{AB}$ will create the inverse, repulsive "
+"potential instead!"
+msgstr "若 $E_{AB}$ 取负数，则将生成相反的排斥势！"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1253
+#, python-brace-format
+msgid ""
+"The ORCA DOCKER has its own `BIAS` block and needs a different input than "
+"this to work there, please check Section "
+"{ref}`sec:structurereactivity.docker.bondbias` for more details."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1259
+msgid "Wall Potentials"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1264
+msgid "Smooth Wall Potentials"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1266
+#, python-format
+msgid ""
+"Various kinds of arbitrary wall potentials can be defined via the `%geom` "
+"block. The type of wall potential is defined via the `WallType` variable "
+"where the default is `WallType Smooth`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1274
+msgid ""
+"For this `WallType`, ellipsoid or sphere wall potentials take the form of"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1276
+msgid "  V = \\left(\\frac{|\\mathbf{R} - \\mathbf{O}|}{ radius}\\right)^{\\alpha}"
+msgstr "  V = \\left(\\frac{|\\mathbf{R} - \\mathbf{O}|}{ radius}\\right)^{\\alpha}"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1280
+#, python-brace-format
+msgid "with the origin $\\mathbf{O}$ and the wall-exponent $\\alpha$."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1282
+msgid "Rectangular box potentials with six walls take the form"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1284
+msgid "  V = e^{5(\\mathbf{R}-wall)}."
+msgstr "  V = e^{5(\\mathbf{R}-wall)}."
+
+#: ../../source/contents/structurereactivity/optimizations.md:1288
+msgid ""
+"The wall-exponent $\\alpha$ (default = 30) can be defined via the "
+"`WallExponent` variable."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1296
+msgid ""
+"The wall potential can finally be defined in two ways. By explicitly "
+"defining the origin of the potential and its limits in Ångström, e.g:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1306
+msgid ""
+"where the first three numbers are the center and the last is the radius for "
+"the sphere (or a,b and c for the ellipsoid) and the max and min x,y and z "
+"dimensions of the box."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1308
+msgid ""
+"The second option is only defining a single number. In this case, the walls "
+"will be automatically centered around the centroid of the molecule and the "
+"number will be added to the minimum sphere or box that is necessary to "
+"contain the molecule. For example:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1317
+msgid ""
+"will build a minimum wall centered on the centroid that encloses the "
+"molecule and add 2 Å on top of it. Still on the sphere case, a negative "
+"number like"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1325
+msgid ""
+"will fix the total radius of the sphere to the respective positive value, in"
+" this case 2 Å."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1328
+msgid ""
+"This will apply to regular geometry optimizations, as well as to the Global "
+"Optimizer (GOAT), NEB, etc."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1331
+msgid ""
+"The DOCKER and the SOLVATOR have their own internal ways of automatically "
+"building the walls based on a fixed radius/dimension and the centroid of the"
+" system. The **only** way to force a single fixed wall is to give it using "
+"the complete coordinate description, so full center + dimensions. Even in "
+"that case, the SOLVATOR might scale it in case the solvent molecules start "
+"to hit the predefined wall to create space for the new ones."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1338
+msgid "Reflective Wall Potentials"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1340
+msgid ""
+"A less continuous, reflective wall potential that has no influence inside "
+"the wall, only if the atoms move outside can be defined as well."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1342
+msgid "This potential takes the following form for all cases:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1344
+#, python-brace-format
+msgid "V = k \\left(R - O\\right)^{\\alpha}"
+msgstr "V = k \\left(R - O\\right)^{\\alpha}"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1348
+#, python-format
+msgid "This `WallType Reflect` can be invoked in the `%geom` block:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1356
+msgid ""
+"As for the other `WallType`, the wall exponent $\\alpha$ can be set using "
+"the `WallExponent` variable (default = 30). The wall force constant $k$ is "
+"controlled via the `WallForceK` variable (default = 25 au)."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1367
+msgid ""
+"The wall force constant $k$ only applies to the reflective wall potentials "
+"and won't influence the default `WallType Smooth`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1371
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1376
+#, python-format
+msgid ""
+"`%geom` block input keywords for the definition of wall bias potentials."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1380
+#: ../../source/contents/structurereactivity/optimizations.md:2135
+#: ../../source/contents/structurereactivity/optimizations.md:2187
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1381
+msgid "Options"
+msgstr "选项"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1382
+#: ../../source/contents/structurereactivity/optimizations.md:2136
+#: ../../source/contents/structurereactivity/optimizations.md:2189
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1384
+msgid "`WallType`"
+msgstr "`WallType`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1385
+msgid "`Smooth`"
+msgstr "`Smooth`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1386
+msgid ""
+"Use [smooth](sec:structurereactivity.optimization.wallbias.smooth) wall "
+"potential type (default)."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1389
+msgid "`Reflect`"
+msgstr "`Reflect`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1390
+msgid ""
+"Use [reflective](sec:structurereactivity.optimization.wallbias.reflective) "
+"wall potential type."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1392
+msgid "`WallExponent`"
+msgstr "`WallExponent`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1393
+msgid "`30`"
+msgstr "`30`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1394
+msgid "Set wall exponent $\\alpha$ (default = 30)."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1396
+msgid "`WallForceK`"
+msgstr "`WallForceK`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1397
+msgid "`25`"
+msgstr "`25`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1398
+msgid ""
+"Set wall force constant $k$ (default = 25). Only influences `WallType "
+"Reflect`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1400
+msgid "`EllipsePot`"
+msgstr "`EllipsePot`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1401
+#: ../../source/contents/structurereactivity/optimizations.md:2492
+msgid "`0,0,0,5,3,4`"
+msgstr "`0,0,0,5,3,4`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1402
+msgid ""
+"Set origin (first three values) and extent (next three values) for an "
+"ellipsoid wall potential."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1404
+msgid "`SpherePot`"
+msgstr "`SpherePot`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1405
+#: ../../source/contents/structurereactivity/optimizations.md:2495
+msgid "`0,0,0,5`"
+msgstr "`0,0,0,5`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1406
+msgid ""
+"Set origin (first three values) and radius for an spherical wall potential."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1409
+#: ../../source/contents/structurereactivity/optimizations.md:1417
+msgid "`2`"
+msgstr "`2`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1410
+msgid ""
+"Giving only one value will build a minimum wall centered on the centroid "
+"that encloses the molecule and add the value in Å on top of it. A negative "
+"value will fix the extent to the positive of this value."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1412
+msgid "`BoxPot`"
+msgstr "`BoxPot`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1413
+#: ../../source/contents/structurereactivity/optimizations.md:2498
+msgid "`0,0,0,4,-4,3,-3,6,-6`"
+msgstr "`0,0,0,4,-4,3,-3,6,-6`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1414
+#, python-brace-format
+msgid ""
+"Set origin (first three values) and $x_{max}$, $x_{min}$, $y_{max}$, "
+"$y_{min}$, $z_{max}$, $z_{min}$."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1418
+msgid ""
+"Giving only one value will build a minimum wall centered on the centroid "
+"that encloses the molecule and add the value in Å on top of it. A negative "
+"value will fix the extents to the positive of this value."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1424
+msgid "Constant External Force - Mechanochemistry"
+msgstr "恒定外力——力化学"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1426
+#, python-brace-format
+msgid ""
+"Constant external force can be applied on the molecule within the EFEI "
+"formalism{cite}`marx:ChemRev2012` by pulling on the two defined atoms. To "
+"apply the external force, use the POTENTIALS in the geom block. The "
+"potential type is C for Constant force, indexes of two atoms (zero-based) "
+"and the value of force in nN."
+msgstr ""
+"可以在 EFEI 形式框架{cite}`marx:ChemRev2012`下通过对两个指定原子施加拉拽，将恒定外力作用在分子上。要施加外力，请使用 "
+"geom 块中的 POTENTIALS。势类型为 C 表示恒力，其后是两个原子的索引（从零开始编号）和以 nN 为单位的力值。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1448
+msgid ""
+"The results are seen in the output of the SCF procedure, where the total "
+"energy already contains the force term."
+msgstr "结果可以在 SCF 过程的输出中看到，其中的总能量已包含外力项。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1465
+msgid "Printing Hessian in Internal Coordinates"
+msgstr "以内坐标打印 Hessian"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1467
+msgid ""
+"When a Hessian is available, it can be printed out in redundant internal "
+"coordinates as in the following example:"
+msgstr "当有可用的 Hessian 时，可以像下面的示例那样以冗余内坐标将其打印出来："
+
+#: ../../source/contents/structurereactivity/optimizations.md:1484
+msgid ""
+"The Hessian in internal coordinates is (for the input `printHess.inp`) "
+"stored in the file `printHess_internal.hess`."
+msgstr "内坐标下的 Hessian（对于输入 `printHess.inp`）存储在文件 `printHess_internal.hess` 中。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1487
+msgid ""
+"The corresponding lists of redundant internals is stored in `printHess.opt`."
+msgstr "相应的冗余内坐标列表存储在 `printHess.opt` 中。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1490
+msgid ""
+"Although the `!Opt` keyword is necessary, an optimization is not carried "
+"out. ORCA exits after storing the Hessian in internal coordinates."
+msgstr "尽管必须使用 `!Opt` 关键字，但并不会真正执行优化。ORCA 在把 Hessian 以内坐标形式存储后即退出。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1499
+msgid "Using Model Hessian from Previous Calculations"
+msgstr "使用来自先前计算的模型 Hessian"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1501
+msgid ""
+"If you had a geometry optimization interrupted, or for some reason want to "
+"use the model Hessian updated from a previous calculation, you can do that "
+"by passing a `basename.opt` file, a `basename.carthess` file or the initial "
+"Hessian on a new calculation."
+msgstr ""
+"如果几何优化被中断，或者出于某种原因想使用先前计算中更新过的模型 Hessian，可以在新计算中提供 `basename.opt` "
+"文件、`basename.carthess` 文件或初始 Hessian 来实现。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1517
+msgid "Geometry Optimizations using the L-BFGS Optimizer"
+msgstr "使用 L-BFGS 优化器进行几何优化"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1519
+msgid ""
+"Optimizations using the L-BFGS optimizer are done in Cartesian coordinates. "
+"They can be invoked quite simple as in the following example:"
+msgstr "使用 L-BFGS 优化器的优化在笛卡尔坐标中进行。调用相当简单，如下例所示："
+
+#: ../../source/contents/structurereactivity/optimizations.md:1532
+msgid ""
+"Using this optimizer systems with 100s of thousands of atoms can be "
+"optimized. Of course, the energy and gradient calculations should not become"
+" the bottleneck for such calculations, thus MM or QM/MM methods should be "
+"used for such large systems."
+msgstr ""
+"使用该优化器，可以优化含有数十万个原子的体系。当然，这类计算的瓶颈不应是能量和梯度计算，因此对于这么大的体系应使用 MM 或 QM/MM 方法。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1537
+msgid ""
+"The default maximum number of iterations is 200, and can be increased as "
+"follows:"
+msgstr "默认的最大迭代次数为 200，可以按如下方式增加："
+
+#: ../../source/contents/structurereactivity/optimizations.md:1548
+msgid ""
+"Only the hydrogen positions can be optimized with the following command:"
+msgstr "使用以下命令可以只优化氢原子的位置："
+
+#: ../../source/contents/structurereactivity/optimizations.md:1554
+msgid ""
+"But also other elements can be exclusively optimized with the following "
+"command:"
+msgstr "但使用以下命令也可以只优化其他元素："
+
+#: ../../source/contents/structurereactivity/optimizations.md:1566
+msgid ""
+"If you want to use the previously (ORCA5 and ORCA6.0) available `L-Opt` "
+"option, you need to specify `MD-L-Opt` or `MD-L-OptH`."
+msgstr "如果想使用先前（ORCA5 和 ORCA6.0）可用的 `L-Opt` 选项，需要指定 `MD-L-Opt` 或 `MD-L-OptH`。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1585
+msgid "Optimizing with External Methods"
+msgstr "使用外部方法进行优化"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1587
+msgid ""
+"Although ORCA features many electronic structure models, it cannot cover all"
+" available methods. Therefore, ORCA has an interface that allows you to use "
+"ORCA's features with electronic structure methods and model potentials "
+"provided by external programs. In this way, one can utilize the latest MNDO "
+"based semi-empirical methods like PM7 or neural network potentials like "
+"AIMNet2 and UMA within the ORCA infrastructure, e.g. to [optimize "
+"structures](optimizations.md), search transition states with [NEB-"
+"TS](neb.md), or sample conformers with [GOAT](goat.md). Other calculations "
+"which exclusively rely on energies, gradients, and Hessians are also "
+"supported."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1594
+msgid ""
+"The external program infrastructure is activated via the ORCA simple input "
+"keyword `!ExtOpt`, which essentially replaces the electronic structure "
+"method used during a single point energy/gradient/Hessian calculation. This "
+"must be combined with other keywords like `!Opt`, `!GOAT`, or `!Freq` to "
+"select the specific run type. Other keywords related to the run type, such "
+"as constraints, can be used as usual."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1599
+msgid ""
+"As every program typically provides differently formatted output, individual"
+" wrapper scripts are required to link ORCA and its external optimizer "
+"infrastructure."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1603
+msgid ""
+"The [official GitHub repository](https://github.com/faccts/orca-external-"
+"tools/) contains a Python framework for wrapper scripts and already supports"
+" several programs and methods such as MOPAC, AIMNet2, and UMA. You are free "
+"to write your own wrappers to extend the available methods usable with ORCA."
+" If you do so, please contribute to the repository via pull requests to "
+"share with the community."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1610
+msgid ""
+"The full path to your wrapper script can be provided via the `%method` block"
+" in the ORCA input file:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1621
+msgid ""
+"Alternatively, you can also provide the script as a file or link named "
+"`otool_external` in the same directory as the ORCA executables, or by "
+"assigning the `EXTOPTEXE` environment variable to the *full path* to the "
+"external program."
+msgstr ""
+"或者，也可以将脚本以名为 `otool_external` 的文件或链接的形式放在 ORCA 可执行文件所在的目录中，或者通过把 `EXTOPTEXE`"
+" 环境变量设置为外部程序的*完整路径*来提供。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1624
+msgid ""
+"Regardless of which option is used, the keyword `Ext_Params` can be used to "
+"specify the additional command line arguments as a single string."
+msgstr "无论采用哪种方式，都可以使用关键字 `Ext_Params` 以单个字符串的形式指定附加的命令行参数。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1628
+msgid ""
+"Any information that you give on the electronic structure – functional, "
+"basis set, implicit solvation, etc. – is **not transferred** to the external"
+" program. Such settings, where applicable, must be given in `Ext_Params`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1635
+msgid "External Script Input Syntax"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1637
+msgid ""
+"After executing ORCA, it automatically writes an input file called "
+"`basename_EXT.extinp.tmp` in each step containing the following info:"
+msgstr "执行 ORCA 后，它会在每一步自动写入一个名为 `basename_EXT.extinp.tmp` 的输入文件，其中包含以下信息："
+
+#: ../../source/contents/structurereactivity/optimizations.md:1650
+msgid ""
+"Comments from `#` until the end of the line should be ignored. The file "
+"`basename_EXT.xyz` will also be written to the working directory. While the "
+"energy is always requested, the gradient or Hessian are only calculated when"
+" needed."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1655
+msgid "Point Charge File"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1656
+msgid "The optional point charge file has the format:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1662
+msgid ""
+"where `<Q>` is the charge value (float) in atomic units and `<X>`, `<Y>`, "
+"and `<Z>` are the Cartesian coordinates in Angstrom. If applicable, point "
+"charges must be included in the energy and gradient calculations performed "
+"by the interfaced method. For gradient calculations, the interface must also"
+" provide the point charge gradients. See below for details."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1669
+msgid "External Script Execution"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1671
+msgid "ORCA then calls:"
+msgstr "随后 ORCA 调用："
+
+#: ../../source/contents/structurereactivity/optimizations.md:1677
+msgid ""
+"Here, `args` are the optional command line arguments provided defined with "
+"the `Ext_Params` in the ORCA input. They are passed to the external program "
+"without any changes."
+msgstr "这里，`args` 是在 ORCA 输入中通过 `Ext_Params` 定义的可选命令行参数。它们将不加修改地传递给外部程序。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1681
+msgid "External Script Output Syntax"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1683
+msgid ""
+"The external script starts the energy/gradient/Hessian calculation and "
+"finally provides the results in a file called `basename_EXT.engrad` using "
+"the same `basename` as the XYZ file. This file must have the following "
+"format:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1709
+msgid ""
+"Comments from `#` until the end of the line are ignored, as are any comment-"
+"only lines."
+msgstr "从 `#` 到行末的注释将被忽略，任何纯注释行同样会被忽略。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1711
+msgid ""
+"The script may also print relevant output to `STDOUT` and/or `STDERR`. "
+"`STDOUT` will either be printed in the ORCA standard output, or redirected "
+"to a temporary file and removed afterwards, depending on the type of job "
+"(e.g., for `NumFreq` the output for the displaced geometries is always "
+"redirected) and the ORCA output settings:"
+msgstr ""
+"脚本也可以把相关输出打印到 `STDOUT` 和/或 `STDERR`。`STDOUT` 或者打印在 ORCA "
+"标准输出中，或者被重定向到临时文件并在之后删除，具体取决于任务类型（例如，对于 `NumFreq`，位移几何的输出总是被重定向）以及 ORCA "
+"的输出设置："
+
+#: ../../source/contents/structurereactivity/optimizations.md:1724
+msgid "Point Charge Gradient"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1725
+msgid ""
+"Starting with ORCA 7, if the gradient is requested and a point charge file "
+"is given, the script must also produce a `basename_EXT.pcgrad` file "
+"containing the gradient on the point charges themselves in Eh/bohr. The file"
+" has the format:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1735
+msgid ""
+"Note that ORCA currently does not support point charges together with a "
+"Hessian, so the two are mutually exclusive in practice."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1739
+msgid "Hessian File"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1741
+msgid ""
+"Starting with ORCA 7, the Hessian may be requested in the input file. If so,"
+" the script must also generate a file called `basename_EXT.hess` with the "
+"minimal contents:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1773
+msgid ""
+"The file consists of keyword lines starting with `$`, each of which may "
+"require a value in a specific format, followed by an empty line. The first "
+"keyword must be `$orca_hessian_file` and the last `$end`, neither of which "
+"has a value."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1777
+#, python-brace-format
+msgid ""
+"The other mandatory key is `$hessian`, which must be followed by the size of"
+" the Hessian matrix ($3 N_\\text{Atoms}$). The next lines are the raw "
+"Cartesian Hessian in atomic units, stored as a full symmetric matrix, with "
+"rows and columns in the same order as the gradient (Atom1X, Atom1Y, Atom1Z, "
+"Atom2X, etc.). Rows and columns are numbered, starting from 0, as in the "
+"example above. Each line contains 5 matrix columns (and the row index), "
+"except in the last block of columns which may be shorter."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1783
+msgid ""
+"Comments are only allowed between sections and must start with `#`. "
+"Additional keywords like `$atoms`, `$vibrational_frequencies`, "
+"`$dipole_derivatives`, `$ir_spectrum`, etc. are allowed but ignored by ORCA,"
+" i.e. IR/Raman/VCD spectra are currently not supported."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:1792
+msgid "Optimization FAQs"
+msgstr "优化常见问题"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1794
+msgid ""
+"I can't locate the transition state (TS) for a reaction expected to feature "
+"a low/very low barrier, what should I do?"
+msgstr "对于预期势垒很低/极低的反应，我找不到它的过渡态（TS），该怎么办？"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1796
+msgid ""
+"For such critical case of locating the TS, running a very fine (e.g. 0.01 Å "
+"increment of the bond length) relaxed scan of the key reaction coordinate is"
+" recommended, see [Surface Scans](./optimizations_scans.md). In this way the"
+" highest energy point on a very shallow surface can be identified and used "
+"for the final TS optimisation."
+msgstr ""
+"对于这类寻找过渡态的棘手情况，建议对关键反应坐标进行非常精细的弛豫势能面扫描（例如键长增量取 0.01 Å），参见 "
+"[势能面扫描](./optimizations_scans.md)。这样可以在非常平坦的势能面上确定能量最高点，并将其用于最终的 TS 优化。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1802
+msgid ""
+"During the geometry optimisation some atoms merge into each other and the "
+"optimisation fails. How can this problem be solved?"
+msgstr "在几何优化过程中，一些原子彼此重叠合并，导致优化失败。如何解决这个问题？"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1804
+msgid ""
+"This usually occurs due to the wrong or poor construction of initial "
+"molecular orbital involving some atoms. Check the basis set definition on "
+"problematic atoms and then the corresponding MOs!"
+msgstr "这通常是由于涉及某些原子的初始分子轨道构建错误或质量不佳所致。请检查有问题的原子的基组定义，然后检查相应的 MO！"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1812
+msgid "Some General Notes on Geometry Optimization"
+msgstr "关于几何优化的一些一般性说明"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1816
+msgid ""
+"`TightSCF` in the SCF part is set as default to avoid the buildup of too "
+"much numerical noise in the gradients."
+msgstr "SCF 部分默认设置 `TightSCF`，以避免梯度中积累过多的数值噪声。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1819
+msgid ""
+"Even if the optimization does not converge, the ORCA output may still end "
+"with \\\"\\*\\*\\*\\*ORCA TERMINATED NORMALLY\\*\\*\\*\\*\\\". Therefore do "
+"not rely on the presence of this line as an indicator of whether the "
+"geometry optimization is converged! Rather, one should instead rely on the "
+"fact that, an optimization job that terminates because the maximum number of"
+" iterations has been reached, will generate the following output message:"
+msgstr ""
+"即使优化没有收敛，ORCA 输出仍可能以 \\\"\\*\\*\\*\\*ORCA TERMINATED "
+"NORMALLY\\*\\*\\*\\*\\\" "
+"结束。因此，不要把这一行是否出现作为判断几何优化是否收敛的依据！相反，应当依据以下事实：因达到最大迭代次数而终止的优化任务会生成如下输出信息："
+
+#: ../../source/contents/structurereactivity/optimizations.md:1833
+msgid ""
+"While a successfully converged job will generate the following message "
+"instead:"
+msgstr "而成功收敛的任务则会生成如下信息："
+
+#: ../../source/contents/structurereactivity/optimizations.md:1844
+msgid ""
+"In rare cases the redundant internal coordinate optimization fails. In this "
+"case, you may try to use `COPT` (optimization in Cartesian coordinates). "
+"This will likely take many more steps to converge but should be stable."
+msgstr "在少数情况下，冗余内坐标优化会失败。此时可以尝试使用 `COPT`（笛卡尔坐标优化）。这很可能需要多得多的步数才能收敛，但应当是稳定的。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1849
+msgid ""
+"For optimizations in Cartesian coordinates the initial guess Hessian is "
+"constructed in internal coordinates and thus these optimizations should "
+"converge only slightly slower than those in internal coordinates. "
+"Nevertheless, if you observe a slow convergence behaviour, it may be a good "
+"idea to compute a Hessian initially (perhaps at a lower level of theory) and"
+" use `InHess read` in order to improve convergence."
+msgstr ""
+"对于笛卡尔坐标优化，初始猜测 Hessian 是在内坐标中构建的，因此这类优化的收敛应当只比内坐标优化略慢。尽管如此，如果观察到收敛缓慢，先计算一个 "
+"Hessian（可以在较低理论水平下）并使用 `InHess read` 来改善收敛可能是个好主意。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1857
+msgid ""
+"At the beginning of a TS optimization more information on the curvature of "
+"the PES is needed than a model Hessian can give. The best choice is analytic"
+" Hessian, available for HF, DFT and MP2. In other cases (e.g. CAS-SCF), the "
+"numerical evaluation is necessary. Nevertheless you do not need to calculate"
+" the full Hessian when starting such a calculation. With ORCA we have good "
+"experience with approximations to the exact Hessian. Here it is recommended "
+"to either directly combine the TS optimization with the results of a relaxed"
+" surface scan or to use the Hybrid Hessian as the initial Hessian, depending"
+" on the nature of the TS mode. Note that these approximate Hessians do never"
+" replace the exact Hessian at the end of the optimization, which is always "
+"needed to verify the minimum or first order saddle point nature of the "
+"obtained structure."
+msgstr ""
+"TS 优化在开始时需要比模型 Hessian 所能提供的更多的势能面曲率信息。最佳选择是解析 Hessian，HF、DFT 和 MP2 "
+"均可提供。在其他情况下（如 CAS-SCF），则必须采用数值计算。尽管如此，开始这类计算时并不需要计算完整的 Hessian。在 ORCA "
+"中，我们使用精确 Hessian 的近似有着良好的经验。这里建议根据 TS 模式的性质，或者直接把 TS 优化与弛豫势能面扫描的结果相结合，或者使用 "
+"Hybrid Hessian 作为初始 Hessian。请注意，这些近似 Hessian 绝不能替代优化结束时的精确 "
+"Hessian；要验证所得结构是极小值点还是一阶鞍点，始终需要精确 Hessian。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1873
+msgid "Geometry Optimization Keywords"
+msgstr "几何优化关键字"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2133
+msgid "Simple input keywords for geometry optimization."
+msgstr "几何优化的简单输入关键字。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2137
+msgid "`CrudeOpt`"
+msgstr "`CrudeOpt`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2138
+#, python-brace-format
+msgid ""
+"Optimization with very crude convergence tolerance (cf. "
+"{numref}`tab:structurereactivity.optimization.thresholds`)"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:2139
+msgid "`SloppyOpt`"
+msgstr "`SloppyOpt`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2140
+#, python-brace-format
+msgid ""
+"Optimization with sloppy convergence tolerance (cf. "
+"{numref}`tab:structurereactivity.optimization.thresholds`)"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:2141
+msgid "`LooseOpt`"
+msgstr "`LooseOpt`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2142
+#, python-brace-format
+msgid ""
+"Optimization with loose convergence tolerance (cf. "
+"{numref}`tab:structurereactivity.optimization.thresholds`)"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:2143
+msgid "`Opt`"
+msgstr "`Opt`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2144
+#, python-brace-format
+msgid ""
+"Optimization with default convergence tolerance (Alias: `NormalOpt`, cf. "
+"{numref}`tab:structurereactivity.optimization.thresholds`)"
+msgstr ""
+"以默认收敛容差进行优化（别名：`NormalOpt`，参见 "
+"{numref}`tab:structurereactivity.optimization.thresholds`）"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2145
+msgid "`TightOpt`"
+msgstr "`TightOpt`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2146
+#, python-brace-format
+msgid ""
+"Optimization with tight convergence tolerance (cf. "
+"{numref}`tab:structurereactivity.optimization.thresholds`)"
+msgstr ""
+"以严格的收敛容差进行优化（参见 {numref}`tab:structurereactivity.optimization.thresholds`）"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2147
+msgid "`VeryTightOpt`"
+msgstr "`VeryTightOpt`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2148
+#, python-brace-format
+msgid ""
+"Optimization with very tight convergence tolerance (cf. "
+"{numref}`tab:structurereactivity.optimization.thresholds`)"
+msgstr ""
+"以非常严格的收敛容差进行优化（参见 {numref}`tab:structurereactivity.optimization.thresholds`）"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2149
+msgid "`COpt`"
+msgstr "`COpt`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2150
+msgid ""
+"Optimization in Cartesian coordinates (can be combined with `TightOpt`, "
+"etc.)"
+msgstr "在笛卡尔坐标下进行优化（可与 `TightOpt` 等组合使用）"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2162
+msgid "`%method` block input keywords and options for geometry optimization."
+msgstr "`%method` 块中用于几何优化的输入关键字与选项。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2182
+#, python-format
+msgid "`%geom` block input keywords and options for geometry optimization."
+msgstr "`%geom` 块中用于几何优化的输入关键字与选项。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2188
+msgid "Option / Value"
+msgstr "选项 / 值"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2190
+msgid "`MaxIter`"
+msgstr "`MaxIter`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2191
+msgid "`50`"
+msgstr "`50`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2192
+msgid "Maximum number of geometry iterations (default max(3N, 50))."
+msgstr "几何迭代次数上限（默认 max(3N, 50)）。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2193
+msgid "`coordsys`"
+msgstr "`coordsys`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2194
+msgid "`redundant`"
+msgstr "`redundant`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2195
+msgid "Use redundant internal coordinates."
+msgstr "使用冗余内坐标。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2197
+msgid "`cartesian`"
+msgstr "`cartesian`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2198
+msgid "Use Cartesian coordinates."
+msgstr "使用笛卡尔坐标。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2199
+msgid "`cartfallback`"
+msgstr "`cartfallback`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2200
+#: ../../source/contents/structurereactivity/optimizations.md:2273
+#: ../../source/contents/structurereactivity/optimizations.md:2288
+#: ../../source/contents/structurereactivity/optimizations.md:2303
+#: ../../source/contents/structurereactivity/optimizations.md:2306
+#: ../../source/contents/structurereactivity/optimizations.md:2312
+#: ../../source/contents/structurereactivity/optimizations.md:2399
+#: ../../source/contents/structurereactivity/optimizations.md:2408
+#: ../../source/contents/structurereactivity/optimizations.md:2459
+#: ../../source/contents/structurereactivity/optimizations.md:2480
+msgid "`true`"
+msgstr "`true`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2201
+msgid "Use Cartesian step if internal coordinate step fails."
+msgstr "若内坐标步失败，则使用笛卡尔坐标步。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2203
+msgid "`modify_internal`"
+msgstr "`modify_internal`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2204
+#, python-brace-format
+msgid "`{B 10 0 A} end`"
+msgstr "`{B 10 0 A} end`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2205
+msgid ""
+"`A`(dd) `B`ond between atoms `0` and `10`. `*` may be used as a wildcard."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:2207
+#, python-brace-format
+msgid "`{B 10 0 R} end`"
+msgstr "`{B 10 0 R} end`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2208
+msgid ""
+"`R`(emove) `B`ond between atoms `0` and `10`. `*` may be used as a wildcard."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:2210
+#, python-brace-format
+msgid "`{A 8 9 10 A} end`"
+msgstr "`{A 8 9 10 A} end`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2211
+msgid ""
+"`A`(dd) the `A`ngle defined by atoms `8`-`9`-`10`. `*` may be used as a "
+"wildcard."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:2213
+#, python-brace-format
+msgid "`{A 8 9 10 R} end`"
+msgstr "`{A 8 9 10 R} end`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2214
+msgid ""
+"`R`(emove) the `A`ngle defined by atoms `8`-`9`-`10`. `*` may be used as a "
+"wildcard."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:2216
+#, python-brace-format
+msgid "`{D 7 8 9 10 A} end`"
+msgstr "`{D 7 8 9 10 A} end`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2217
+msgid ""
+"`A`(dd) the `D`ihedral angle defined by atoms `7`-`8`-`9`-`10`. `*` may be "
+"used as a wildcard."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:2219
+#, python-brace-format
+msgid "`{D 7 8 9 10 R} end`"
+msgstr "`{D 7 8 9 10 R} end`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2220
+msgid ""
+"`R`(emove) the `D`ihedral angle defined by atoms `7`-`8`-`9`-`10`. `*` may "
+"be used as a wildcard."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:2222
+#, python-brace-format
+msgid "`{C 7 A} end`"
+msgstr "`{C 7 A} end`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2223
+msgid ""
+"`A`(dd) the X, Y, and Z `C`artesian coordinates of atom `7`. `*` may be used"
+" as a wildcard."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:2225
+#, python-brace-format
+msgid "`{X 7 A} end`"
+msgstr "`{X 7 A} end`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2226
+msgid ""
+"`A`(dd) the `X` Cartesian coordinate of atom `7`. The same applies to `Y` "
+"and `Z`. `*` may be used as a wildcard."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:2227
+msgid "`Add_GIC`"
+msgstr "`Add_GIC`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2228
+msgid "`{ w1 {} + w2 {} + ... + w8 {} }`"
+msgstr "`{ w1 {} + w2 {} + ... + w8 {} }`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2229
+#, python-brace-format
+msgid ""
+"Add a generalized redundant coordinate. `w1` to `w8` should be specified as "
+"explicit floating-point numbers. The curly braces `{}` must enclose a Bond "
+"(`{B - -}`), Angle (`{A - - -}`), Dihedral (`{D - - -}`), or Cartesian "
+"component (`{X -}`, `{Y -}`, or `{Z -}`)."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:2233
+msgid "`setcartinhess`"
+msgstr "`setcartinhess`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2234
+#: ../../source/contents/structurereactivity/optimizations.md:2363
+#: ../../source/contents/structurereactivity/optimizations.md:2456
+msgid "`false`"
+msgstr "`false`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2235
+msgid ""
+"Assign diagonal elements for Cartesian components in the model Hessian?"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:2236
+msgid "`dcartinhess`"
+msgstr "`dcartinhess`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2237
+msgid "`1.0`"
+msgstr "`1.0`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2238
+msgid "Diagonal elements of Cartesian components in the model Hessian."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:2239
+msgid "`Constraints`"
+msgstr "`Constraints`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2240
+#, python-brace-format
+msgid "`{B 1 2 value C} end`"
+msgstr "`{B 1 2 value C} end`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2241
+msgid "Constrain bond between atoms 1 and N."
+msgstr "约束原子 1 和 N 之间的键。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2243
+#, python-brace-format
+msgid "`{A 1 2 3 value C} end`"
+msgstr "`{A 1 2 3 value C} end`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2244
+msgid "Constrain angle defined by atoms 1, 2, and 3."
+msgstr "约束由原子 1、2 和 3 定义的夹角。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2246
+#, python-brace-format
+msgid "`{D 1 2 3 4 value C} end`"
+msgstr "`{D 1 2 3 4 value C} end`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2247
+msgid "Constrain dihedral defined by atoms 1-4."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:2249
+#, python-brace-format
+msgid "`{C 1 C} end`"
+msgstr "`{C 1 C} end`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2250
+msgid "Constrain Cartesian position of atom 1."
+msgstr "约束原子 1 的笛卡尔坐标位置。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2252
+#, python-brace-format
+msgid "`{B 1 * C} end`"
+msgstr "`{B 1 * C} end`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2253
+msgid "Constrain all bonds involving atom 1."
+msgstr "约束所有涉及原子 1 的键。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2255
+#, python-brace-format
+msgid "`{B * * C} end`"
+msgstr "`{B * * C} end`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2256
+msgid "Constrain all bonds."
+msgstr "约束所有键。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2258
+#, python-brace-format
+msgid "`{A * 2 * C} end`"
+msgstr "`{A * 2 * C} end`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2259
+msgid "Constrain all angles with atom 2 as central."
+msgstr "约束所有以原子 2 为中心原子的键角。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2261
+#, python-brace-format
+msgid "`{A * * * C} end`"
+msgstr "`{A * * * C} end`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2262
+msgid "Constrain all angles."
+msgstr "约束所有键角。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2264
+#, python-brace-format
+msgid "`{D * 2 3 * C} end`"
+msgstr "`{D * 2 3 * C} end`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2265
+msgid "Constrain all dihedrals with 2 and 3 as central atoms."
+msgstr "约束所有以原子 2 和 3 为中心原子的二面角。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2267
+#, python-brace-format
+msgid "`{D * * * * C} end`"
+msgstr "`{D * * * * C} end`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2268
+msgid "Constrain all dihedrals."
+msgstr "约束所有二面角。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2270
+#, python-brace-format
+msgid "`{G 0 value C} end`"
+msgstr "`{G 0 value C} end`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2271
+msgid "Constrain GIC 0, defined in `Add_GIC`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:2272
+msgid "`ReduceRedInts`"
+msgstr "`ReduceRedInts`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2274
+msgid "Generates the internal coordinates of the constrains atoms."
+msgstr "生成受约束原子的内坐标。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2275
+msgid "`ConnectFragments`"
+msgstr "`ConnectFragments`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2276
+#, python-brace-format
+msgid "`{1 3 O} end`"
+msgstr "`{1 3 O} end`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2277
+msgid "Optimize internal coordinates connecting fragments 1 and 3."
+msgstr "优化连接片段 1 和 3 的内坐标。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2279
+#, python-brace-format
+msgid "`{1 3 O N1 N2} end`"
+msgstr "`{1 3 O N1 N2} end`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2280
+msgid "Connect fragments 1 and 3 via atoms N1 and N2."
+msgstr "通过原子 N1 和 N2 连接片段 1 和 3。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2281
+msgid "`ConstrainFragments`"
+msgstr "`ConstrainFragments`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2282
+#, python-brace-format
+msgid "`{1} end`"
+msgstr "`{1} end`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2283
+msgid "Constrain all internal coordinates within fragment 1."
+msgstr "约束片段 1 内的所有内坐标。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2284
+msgid "`Frags`"
+msgstr "`Frags`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2285
+#, python-brace-format
+msgid "`X {0:12}`"
+msgstr "`X {0:12}`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2286
+msgid ""
+"Defining fragment X, containing atoms 0-12. Other atoms default to fragment "
+"1."
+msgstr "定义片段 X，包含原子 0-12。其余原子默认归入片段 1。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2287
+msgid "`AUTOFRAG`"
+msgstr "`AUTOFRAG`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2289
+msgid "Automatically select fragments based on topology."
+msgstr "基于拓扑自动选择片段。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2290
+msgid "`FixFrags`"
+msgstr "`FixFrags`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2291
+#: ../../source/contents/structurereactivity/optimizations.md:2294
+#: ../../source/contents/structurereactivity/optimizations.md:2297
+#: ../../source/contents/structurereactivity/optimizations.md:2300
+#, python-brace-format
+msgid "`{1}`"
+msgstr "`{1}`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2292
+msgid "Freeze coordinates of all atoms in specified fragment(s)."
+msgstr "冻结指定片段中所有原子的坐标。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2293
+msgid "`RelaxHFrags`"
+msgstr "`RelaxHFrags`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2295
+msgid ""
+"Relax hydrogen atoms of the specified fragment(s). Default if !L-OptH is "
+"defined."
+msgstr "弛豫指定片段中的氢原子。若定义了 !L-OptH 则为默认行为。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2296
+msgid "`RelaxFrags`"
+msgstr "`RelaxFrags`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2298
+msgid ""
+"Relax all atoms of the specified fragment(s). Default if !L-Opt is defined."
+msgstr "弛豫指定片段中的所有原子。若定义了 !L-Opt 则为默认行为。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2299
+msgid "`RigidFrags`"
+msgstr "`RigidFrags`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2301
+msgid "Treat fragment(s) as rigid bodies, but relax position/orientation."
+msgstr "将片段视为刚体，但弛豫其位置/取向。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2302
+msgid "`optimizeHydrogens`"
+msgstr "`optimizeHydrogens`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2304
+msgid "Optimize coordinates involving H atoms while constraining others."
+msgstr "优化涉及 H 原子的坐标，同时约束其余坐标。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2305
+msgid "`freezeHydrogens`"
+msgstr "`freezeHydrogens`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2307
+msgid "Freeze H positions relative to heteroatoms."
+msgstr "冻结 H 原子相对于杂原子的位置。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2308
+msgid "`ActiveAtoms`"
+msgstr "`ActiveAtoms`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2309
+#, python-brace-format
+msgid "`{0:2} end`"
+msgstr "`{0:2} end`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2310
+#, python-brace-format
+msgid ""
+"Optimize only the specified atoms. See "
+"{ref}`sec:structurereactivity.optimization.activeatoms`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:2311
+msgid "`invertConstraints`"
+msgstr "`invertConstraints`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2313
+msgid "Invert the defined constraints (only for redundant internals)."
+msgstr "反转已定义的约束（仅适用于冗余内坐标）。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2314
+msgid "`Step`"
+msgstr "`Step`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2315
+msgid "`qn`"
+msgstr "`qn`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2316
+msgid "Use quasi-Newton step."
+msgstr "使用准牛顿步。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2318
+msgid "`rfo`"
+msgstr "`rfo`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2319
+msgid "Use Rational Function Optimization step (default for `!Opt`)."
+msgstr "使用有理函数优化步（`!Opt` 的默认选项）。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2321
+msgid "`prfo`"
+msgstr "`prfo`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2322
+msgid "Use partitioned RFO step (default for `!OptTS`)."
+msgstr "使用分区 RFO 步（`!OptTS` 的默认选项）。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2323
+msgid "`MaxStep`"
+msgstr "`MaxStep`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2324
+msgid "`0.3`"
+msgstr "`0.3`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2325
+msgid "Maximum step length in internal coordinates (default: 0.3 au)."
+msgstr "内坐标下的最大步长（默认：0.3 au）。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2326
+msgid "`Trust`"
+msgstr "`Trust`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2327
+msgid "`-0.3`"
+msgstr "`-0.3`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2328
+msgid "Fixed trust radius of 0.3 au (negative indicates fixed)."
+msgstr "固定信任半径 0.3 au（负值表示固定）。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2330
+msgid "`5e-6`"
+msgstr "`5e-6`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2331
+msgid "Convergence threshold for energy change (a.u.)."
+msgstr "能量变化的收敛阈值（a.u.）。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2333
+msgid "`1e-4`"
+msgstr "`1e-4`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2334
+msgid "Convergence threshold for RMS gradient (a.u.)."
+msgstr "RMS 梯度的收敛阈值（a.u.）。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2336
+msgid "`3e-4`"
+msgstr "`3e-4`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2337
+msgid "Convergence threshold for max gradient component (a.u.)."
+msgstr "最大梯度分量的收敛阈值（a.u.）。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2339
+msgid "`2e-3`"
+msgstr "`2e-3`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2340
+msgid "Convergence threshold for RMS displacement (a.u.)."
+msgstr "RMS 位移的收敛阈值（a.u.）。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2342
+msgid "`4e-3`"
+msgstr "`4e-3`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2343
+msgid "Convergence threshold for max displacement (a.u.)."
+msgstr "最大位移的收敛阈值（a.u.）。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2344
+msgid "`Convergence`"
+msgstr "`Convergence`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2345
+msgid "`crude`"
+msgstr "`crude`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2346
+msgid "Very crude convergence thresholds."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:2348
+msgid "`sloppy`"
+msgstr "`sloppy`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2349
+msgid "Sloppy convergence thresholds."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:2351
+msgid "`loose`"
+msgstr "`loose`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2352
+msgid "Loose convergence thresholds."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:2354
+msgid "`normal`"
+msgstr "`normal`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2355
+msgid "Default convergence thresholds."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:2357
+msgid "`tight`"
+msgstr "`tight`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2358
+msgid "Tight convergence thresholds."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:2360
+msgid "`verytight`"
+msgstr "`verytight`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2361
+msgid "Very tight convergence thresholds."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:2362
+msgid "`ProjectTR`"
+msgstr "`ProjectTR`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2364
+msgid ""
+"Disable translation and rotation projection (must be false for internals)."
+msgstr "禁用平动和转动投影（使用内坐标时必须为 false）。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2365
+msgid "`inhess`"
+msgstr "`inhess`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2366
+msgid "`unit`"
+msgstr "`unit`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2367
+msgid "Start optimization with a unit matrix Hessian."
+msgstr "以单位矩阵 Hessian 开始优化。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2369
+msgid "`Read`"
+msgstr "`Read`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2370
+msgid "Read Hessian from external file. Requires `InHessName`."
+msgstr "从外部文件读取 Hessian。需要 `InHessName`。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2371
+msgid "`InHessName`"
+msgstr "`InHessName`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2372
+msgid "`\"filename.hess\"`"
+msgstr "`\"filename.hess\"`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2373
+msgid "File containing the Hessian (`.hess`, `.opt`, `.carthess`)."
+msgstr "包含 Hessian 的文件（`.hess`、`.opt`、`.carthess`）。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2375
+msgid "`Lindh`"
+msgstr "`Lindh`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2376
+msgid "Use Lindh's model Hessian (only for redundant coordinates)."
+msgstr "使用 Lindh 的模型 Hessian（仅适用于冗余坐标）。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2378
+msgid "`Almloef`"
+msgstr "`Almloef`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2379
+msgid "Use Almloef's model Hessian."
+msgstr "使用 Almloef 的模型 Hessian。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2381
+msgid "`Schlegel`"
+msgstr "`Schlegel`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2382
+msgid "Use Schlegel's model Hessian."
+msgstr "使用 Schlegel 的模型 Hessian。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2384
+msgid "`Swart`"
+msgstr "`Swart`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2385
+msgid "Use Swart and Bickelhaupt's model Hessian."
+msgstr "使用 Swart 和 Bickelhaupt 的模型 Hessian。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2387
+msgid "`XTB0`"
+msgstr "`XTB0`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2388
+msgid "Use GFN0-xTB Hessian."
+msgstr "使用 GFN0-xTB Hessian。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2390
+msgid "`XTB1`"
+msgstr "`XTB1`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2391
+msgid "Use GFN1-xTB Hessian."
+msgstr "使用 GFN1-xTB Hessian。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2393
+msgid "`XTB2`"
+msgstr "`XTB2`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2394
+msgid "Use GFN2-xTB Hessian."
+msgstr "使用 GFN2-xTB Hessian。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2396
+msgid "`GFNFF`"
+msgstr "`GFNFF`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2397
+msgid "Use GFN-FF Hessian."
+msgstr "使用 GFN-FF Hessian。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2398
+msgid "`Calc_Hess`"
+msgstr "`Calc_Hess`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2400
+msgid "Calculate numerical Hessian at beginning of optimization."
+msgstr "在优化开始时计算数值 Hessian。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2401
+msgid "`Recalc_Hess`"
+msgstr "`Recalc_Hess`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2402
+#: ../../source/contents/structurereactivity/optimizations.md:2453
+#: ../../source/contents/structurereactivity/optimizations.md:2486
+msgid "`5`"
+msgstr "`5`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2403
+msgid "Recalculate Hessian every 5 cycles."
+msgstr "每 5 个循环重新计算一次 Hessian。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2404
+msgid "`Hybrid_Hess`"
+msgstr "`Hybrid_Hess`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2405
+#, python-brace-format
+msgid "`{0 1 5 6} end`"
+msgstr "`{0 1 5 6} end`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2406
+msgid "Calculate exact Hessian for specified atoms, model for rest."
+msgstr "对指定原子计算精确 Hessian，其余原子使用模型 Hessian。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2407
+msgid "`NumHess`"
+msgstr "`NumHess`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2409
+msgid "Request numerical Hessian."
+msgstr "请求计算数值 Hessian。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2410
+msgid "`Hess_Internal`"
+msgstr "`Hess_Internal`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2411
+#, python-brace-format
+msgid "`{A 3 2 1 D 2.0}`"
+msgstr "`{A 3 2 1 D 2.0}`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2412
+msgid "Set Hessian value (Eh/Bohr²) for angle between atoms 3-2-1."
+msgstr "为原子 3-2-1 间的夹角设置 Hessian 值（Eh/Bohr²）。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2414
+msgid "`reset 5`"
+msgstr "`reset 5`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2415
+msgid "Reset modified Hessian values after 5 cycles."
+msgstr "5 个循环后重置已修改的 Hessian 值。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2417
+#, python-brace-format
+msgid "`{B 1 0 C}`"
+msgstr "`{B 1 0 C}`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2418
+msgid "Coordinates for Hessian refinement after relaxed surface scan."
+msgstr "弛豫势能面扫描后用于精修 Hessian 的坐标。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2420
+msgid "`XYZ1` `\"scanName.003.xyz\"`"
+msgstr "`XYZ1` `\"scanName.003.xyz\"`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2421
+msgid "Structure file before maximum in scan."
+msgstr "扫描中极大值之前的结构文件。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2423
+msgid "`XYZ2` `\"ScanName.005.xyz\"`"
+msgstr "`XYZ2` `\"ScanName.005.xyz\"`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2424
+msgid "Structure file after maximum in scan."
+msgstr "扫描中极大值之后的结构文件。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2426
+msgid "`GBW1` `\"ScanName.003.gbw\"`"
+msgstr "`GBW1` `\"ScanName.003.gbw\"`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2427
+msgid "Optional GBW file before max in scan."
+msgstr "扫描中极大值之前的可选 GBW 文件。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2429
+msgid "`GBW2` `\"ScanName.005.xyz\"`"
+msgstr "`GBW2` `\"ScanName.005.xyz\"`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2430
+msgid "Optional GBW file after max in scan."
+msgstr "扫描中极大值之后的可选 GBW 文件。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2431
+msgid "`Update`"
+msgstr "`Update`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2432
+msgid "`Powell`"
+msgstr "`Powell`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2433
+msgid "Use Powell update for Hessian."
+msgstr "对 Hessian 使用 Powell 更新。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2435
+msgid "`Bofill`"
+msgstr "`Bofill`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2436
+msgid "Use Bofill update (default for TS optimization)."
+msgstr "使用 Bofill 更新（过渡态优化的默认选项）。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2438
+msgid "`BFGS`"
+msgstr "`BFGS`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2439
+msgid "Use BFGS update (default for geometry optimization)."
+msgstr "使用 BFGS 更新（几何优化的默认选项）。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2440
+msgid "`HESS_Modification`"
+msgstr "`HESS_Modification`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2441
+msgid "`Shift_Diag`"
+msgstr "`Shift_Diag`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2442
+msgid "Shift diagonal elements of Hessian (default)."
+msgstr "平移 Hessian 的对角元（默认）。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2444
+msgid "`EV_Reverse`"
+msgstr "`EV_Reverse`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2445
+msgid "Reverse sign of diagonal elements."
+msgstr "反转对角元的符号。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2446
+msgid "`HESS_MinEV`"
+msgstr "`HESS_MinEV`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2447
+msgid "`0.0001`"
+msgstr "`0.0001`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2448
+msgid "Minimum allowed Hessian eigenvalue."
+msgstr "允许的最小 Hessian 本征值。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2449
+msgid "`NResetHess`"
+msgstr "`NResetHess`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2450
+msgid "`20`"
+msgstr "`20`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2451
+msgid "Rebuild model Hessian after 20 steps (BFGS only)."
+msgstr "20 步后重建模型 Hessian（仅适用于 BFGS）。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2452
+msgid "`NStepsInResetHess`"
+msgstr "`NStepsInResetHess`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2454
+msgid "Number of previous steps used to inform new model Hessian."
+msgstr "用于构建新模型 Hessian 的先前步数。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2455
+msgid "`UseSOSCF`"
+msgstr "`UseSOSCF`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2457
+msgid "Use SOSCF after first point. May converge better than DIIS."
+msgstr "第一个点之后使用 SOSCF。收敛性可能优于 DIIS。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2458
+msgid "`ReducePrint`"
+msgstr "`ReducePrint`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2460
+msgid "Reduces printout after first point."
+msgstr "减少第一个点之后的打印输出。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2461
+msgid "`OptGuess`"
+msgstr "`OptGuess`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2463
+msgid "Initial guess control. Default is `MORead`."
+msgstr "初始猜测控制。默认为 `MORead`。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2465
+msgid "`OneElec`"
+msgstr "`OneElec`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2466
+msgid "Use the one-electron matrix guess."
+msgstr "使用单电子矩阵初始猜测。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2468
+msgid "`Hueckel`"
+msgstr "`Hueckel`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2469
+msgid "Use the extended Hückel guess."
+msgstr "使用扩展 Hückel 初始猜测。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2471
+msgid "`PAtom`"
+msgstr "`PAtom`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2472
+msgid "Use the PAtom guess."
+msgstr "使用 PAtom 初始猜测。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2474
+msgid "`PModel`"
+msgstr "`PModel`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2475
+msgid "Use the PModel guess."
+msgstr "使用 PModel 初始猜测。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2477
+msgid "`MORead`"
+msgstr "`MORead`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2478
+msgid "Use MOs of the previous point. Default."
+msgstr "使用上一个点的 MO。默认。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2479
+msgid "`AddExtraBonds`"
+msgstr "`AddExtraBonds`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2481
+msgid "Enable extra bonds between close atom pairs."
+msgstr "在相近的原子对之间启用额外的键。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2482
+msgid "`AddExtraBonds_MaxLength`"
+msgstr "`AddExtraBonds_MaxLength`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2483
+msgid "`10`"
+msgstr "`10`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2484
+msgid "Max number of bonds connecting two atoms for extra bonding."
+msgstr "考虑额外成键时两个原子间的最大键数。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2485
+msgid "`AddExtraBonds_MaxDist`"
+msgstr "`AddExtraBonds_MaxDist`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2487
+msgid "Max distance (Å) for considering extra bonding."
+msgstr "考虑额外成键的最大距离（Å）。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2488
+msgid "`BIAS`"
+msgstr "`BIAS`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2489
+#, python-brace-format
+msgid "`{B 0 1}`"
+msgstr "`{B 0 1}`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2490
+msgid "Fictitious bond between atoms 1 and 2 for Morse-like potential."
+msgstr "原子 1 和 2 之间用于类 Morse 势的虚拟键。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2491
+msgid "`ELLIPSEPOT`"
+msgstr "`ELLIPSEPOT`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2493
+msgid "Ellipsoidal potential centered at (0,0,0), semi-axes a=5, b=3, c=4."
+msgstr "以 (0,0,0) 为中心的椭球形势，半轴 a=5、b=3、c=4。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2494
+msgid "`SPHEREPOT`"
+msgstr "`SPHEREPOT`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2496
+msgid "Spherical potential centered at (0,0,0), radius 5."
+msgstr "以 (0,0,0) 为中心的球形势，半径 5。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2497
+msgid "`BOXPOT`"
+msgstr "`BOXPOT`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2499
+msgid "Box potential: maxx=4, minx=-4, maxy=3, miny=-3, maxz=6, minz=-6."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations.md:2500
+msgid "`OptElement`"
+msgstr "`OptElement`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2501
+msgid "`N`"
+msgstr "`N`"
+
+#: ../../source/contents/structurereactivity/optimizations.md:2502
+msgid "Optimize element \"N\" atoms only (requires L-OptH; not for internals)."
+msgstr "仅优化元素 \"N\" 的原子（需要 L-OptH；不适用于内坐标）。"
+
+#: ../../source/contents/structurereactivity/optimizations.md:1570
+msgid ""
+"But that doesn't mean that geometry optimization itself is straightforward! "
+"Sometimes, even when it is not expected the convergence can be pretty bad "
+"and it may take a better starting structure to come to a stationary point. "
+"In particular floppy structures with many possible rotations around single "
+"bonds and soft dihedral angle modes are tricky. It may sometimes be "
+"advantageous to compute a Hessian matrix at a \"cheap\" level of theory and "
+"then do the optimization in Cartesian coordinates starting from the "
+"calculated Hessian."
+msgstr ""
+"但这并不意味着几何优化本身就是一件简单的事！有时，即便在预期之外，收敛也可能相当糟糕，此时可能需要更好的初始结构才能到达驻点。尤其是那些绕单键可作多种转动、且二面角模式柔软的柔性结构，处理起来十分棘手。有时，先在“廉价”的理论水平下计算"
+" Hessian 矩阵，再从计算得到的 Hessian 出发在笛卡尔坐标下进行优化，可能会更有利。"

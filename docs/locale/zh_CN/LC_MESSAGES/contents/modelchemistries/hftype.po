@@ -1,0 +1,622 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/modelchemistries/hftype.md:4
+msgid "Wavefunction Types: RHF/RKS, UHF/UKS, ROHF/ROKS, and More"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:6
+#, python-brace-format, python-format
+msgid ""
+"The basic variable that controls the type of wavefunction to be computed is "
+"the variable `HFTyp` in the `%scf` block. If nothing is specified for "
+"`HFTyp`, the program will check the multiplicity given in the input: for "
+"closed-shell molecules with multiplicity 1, RHF/RKS is assumed; for open-"
+"shell molecules with multiplicity larger than 1, UHF/UKS is invoked. `RHF` "
+"will lead to a spin-restricted closed-shell type computation "
+"{cite}`szabo1989modern`, whereas `UHF` does a spin-unrestricted calculation."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:8
+msgid ""
+"For DFT calculations, `RKS`, `UKS`, and `ROKS` can be used as synonyms for "
+"`RHF`, `UHF`, and `ROHF`. The restricted open-shell DFT method (`ROKS`) is "
+"only operative for high-spin states that have $n$ unpaired electrons and "
+"$S=n/2$. `UKS` wavefunctions will not be spin-purified."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:19
+#, python-brace-format
+msgid ""
+"In certain cases you may want to run open-shell systems with RHF/RKS to get "
+"a \"half-electron\" type wavefunction {cite}`dewar1968am`. The total energy "
+"is not corrected. Sometimes these half-electron computations lead to "
+"acceptable convergence, and the resulting orbitals may be used as input for "
+"ROHF, UHF, or MRCI calculations. Special attention should be taken for "
+"transition-metal complexes where the RHF/RKS orbitals are quite different "
+"from ROHF or UHF orbitals, so that it is not recommended to over-interpret "
+"the wavefunctions from such calculations. The calculation is set up in the "
+"following way:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:29
+msgid "ROHF Options"
+msgstr "ROHF 选项"
+
+#: ../../source/contents/modelchemistries/hftype.md:31
+#, python-brace-format
+msgid ""
+"For ROHF calculations "
+"{cite}`mcweeny1974mol,brobowicz1977methods,carbo1978general,binkley1974mol,edwards1987theor,muller1994chem,kollmar1996chem,kollmar1997int,bofill1998comp`"
+" the program will try to figure out what type of open-shell situation is "
+"present on the basis of the initial-guess orbitals and their energies. Most "
+"\"simple\" cases are well recognized, but sometimes a little help from the "
+"user is needed."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:33
+msgid ""
+"The simplest ROHF case is the `HighSpin` case, where all unpaired electrons "
+"in the open shell are ferromagnetically coupled (parallel to each other), "
+"resulting in the highest multiplicity possible. The user can request this "
+"case as follows:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:43
+#, python-brace-format
+msgid ""
+"The ROHF code also has a very powerful feature that goes back to insights of"
+" Mike Zerner {cite}`stavrev1997int,zerner1989int`. It can average over "
+"either *all* states of a given configuration (`CAHF`) or *all states of a "
+"given spin* for a given configuration (`SAHF`). Especially, the `SAHF` "
+"feature gives you easy access to most degenerate high-symmetry situations, "
+"and the orbitals resulting from such calculations will be very convenient as"
+" input for CI calculations."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:56
+#, python-brace-format
+msgid ""
+"The hypothetical example below could represent an excited state of an "
+"octahedral d$^{3}$ transition-metal complex. In this case there are five "
+"open-shell orbitals. The first three open-shell orbitals contain two "
+"electrons and the last two one electron. The input for a SAHF calculation is"
+" identical; just replace `CAHF` with `SAHF`."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:68
+#, python-brace-format
+msgid ""
+"Another feature of the ROHF code is the ability to converge the SCF to a "
+"given Configuration State Function (`CSF-ROHF`) {cite}`gouveia2024JPCA`. In "
+"this way one can approach results from MCSCF calculations. This can be "
+"requested in two ways."
+msgstr ""
+"ROHF 代码的另一个功能是能够把 SCF 收敛到给定的组态态函数（`CSF-"
+"ROHF`）{cite}`gouveia2024JPCA`。通过这种方式可以逼近 MCSCF 计算的结果。这可以通过两种方式请求。"
+
+#: ../../source/contents/modelchemistries/hftype.md:70
+msgid "The user can give a specific coupling situation."
+msgstr "用户可以给出一个特定的耦合情况。"
+
+#: ../../source/contents/modelchemistries/hftype.md:80
+msgid ""
+"Or the user can give how many orbitals there are per shell, where each open "
+"shell will couple with antiparallel spin with the previous one."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:90
+msgid ""
+"As an example, one can think of an Fe(III) dimer, where each center is "
+"locally high spin, but they couple antiferromagnetically to each other. In "
+"order to get the ROHF solution for this system, first one needs a set of "
+"initial-guess orbitals. The guess orbitals can be obtained either from the "
+"QROs of a UHF calculation, a high-spin ROHF calculation, or even a SAHF or "
+"CAHF calculation. Independently of the method used, the orbitals need to be "
+"localized and ordered in a way that the set of 3d orbitals of each iron are "
+"grouped together in sequence. From this, one can run a CSF-ROHF calculation "
+"for the antiferromagnetic CSF as shown below:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:108
+msgid ""
+"The CSF-ROHF procedure can recognize doubly occupied and virtual orbitals in"
+" the definition of the CSF when the `User_CSF` case is invoked. When "
+"detected, these orbitals will be rotated out of the open shell defined in "
+"the ROHF method, and the calculation will run normally:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:120
+msgid ""
+"The user can also directly input the ROHF variables by means of the `ROHFOp "
+"Case User` keyword. For example, for the high-spin case with three electrons"
+" in three orbitals, it gives two operators with vector-coupling coefficients"
+" $a=1$ and $b=2$ (Zerner convention)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:136
+msgid ""
+"One awkward feature of the ROHF theory is that the Fock operator is somewhat"
+" arbitrarily defined. Different choices lead to the same wavefunction, but "
+"have different convergence properties that may vary from system to system. "
+"ORCA thus lets the user choose the desired variant. Playing around with "
+"these choices may turn a divergent or slowly converging ROHF calculation "
+"into a successful calculation."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:138
+msgid ""
+"The `ROHF_Restrict` feature is another option that may be useful. If you "
+"suspect that the ROHF calculation does not converge because an open-shell "
+"and a closed-shell orbital are flipping back and forth, you can try to avoid"
+" this behavior by choosing `ROHF_Restrict true`. Of course there is no "
+"guarantee that it will work, and no guarantee that the system stays in the "
+"desired state. However, it decreases the chances of large, uncontrolled "
+"steps."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:166
+msgid "UHF Natural Orbitals"
+msgstr "UHF 自然轨道"
+
+#: ../../source/contents/modelchemistries/hftype.md:168
+msgid ""
+"The program can produce the UHF natural orbitals (UNOs). With these, the "
+"open-shell wavefunction can be pictured conveniently. The syntax is simple:"
+msgstr "程序可以生成 UHF 自然轨道（UNO）。借助这些轨道，可以方便地对开壳层波函数进行直观呈现。语法很简单："
+
+#: ../../source/contents/modelchemistries/hftype.md:177
+#, python-brace-format
+msgid ""
+"There are various printing options for UNOs described in the output section "
+"{ref}`sec:spectroscopyproperties.pop`. The UNOs can also be plotted as "
+"described in the plots section {ref}`sec:utilities.plots`. In general the "
+"program stores a file `BaseName.uno`, where `BaseName` is by default the "
+"name of your input file with `.inp` stripped off. Accordingly, the GBW file "
+"is named `BaseName.gbw`. The `.uno` file is a normal GBW file that contains "
+"the geometry, basis set, and the UNO orbitals. It could be used, for "
+"example, to start a ROHF calculation."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:182
+msgid "UNO, UCO, and QRO Input"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:184
+msgid ""
+"For calculations on open-shell systems we recommend using the keywords `! "
+"UNO` and `! UCO` in the input line. This will generate quasi-restricted "
+"molecular orbitals (`QRO`), unrestricted natural spin orbitals (`UNSO`), "
+"unrestricted natural orbitals (`UNO`), and unrestricted corresponding "
+"orbitals (`UCO`). Moreover, it will print the UCO overlaps in the output, "
+"which can provide very clear information about the spin coupling in the "
+"system. Below, an example of the input and a section of the output is "
+"provided."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:190
+msgid "The UCO-overlap section in the output will look like:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:211
+msgid ""
+"The overlap that corresponds to a value usually less than 0.85 denotes a "
+"spin-coupled pair, whereas values close to 1.00 and 0.00 refer to the doubly"
+" occupied and singly occupied orbitals, respectively."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:214
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/modelchemistries/hftype.md:219
+msgid "Simple input keywords relevant to wavefunction-type control."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:223
+#: ../../source/contents/modelchemistries/hftype.md:244
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/modelchemistries/hftype.md:224
+#: ../../source/contents/modelchemistries/hftype.md:247
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/modelchemistries/hftype.md:226
+msgid "`AllowRHF`"
+msgstr "`AllowRHF`"
+
+#: ../../source/contents/modelchemistries/hftype.md:227
+msgid "Allow RHF/RKS calculations for open-shell systems"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:229
+msgid "`UNO`"
+msgstr "`UNO`"
+
+#: ../../source/contents/modelchemistries/hftype.md:230
+#: ../../source/contents/modelchemistries/hftype.md:272
+msgid "Generate UHF natural orbitals"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:232
+msgid "`UCO`"
+msgstr "`UCO`"
+
+#: ../../source/contents/modelchemistries/hftype.md:233
+msgid ""
+"Generate unrestricted corresponding orbitals and related open-shell analysis"
+" files"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:240
+#, python-format
+msgid ""
+"`%scf` block keywords relevant to wavefunction-type selection and analysis."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:245
+msgid "Option"
+msgstr "选项"
+
+#: ../../source/contents/modelchemistries/hftype.md:246
+msgid "Suboption"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:249
+msgid "`HFTyp`"
+msgstr "`HFTyp`"
+
+#: ../../source/contents/modelchemistries/hftype.md:250
+msgid "`RHF`"
+msgstr "`RHF`"
+
+#: ../../source/contents/modelchemistries/hftype.md:252
+msgid "Select restricted wavefunction type"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:255
+msgid "`UHF`"
+msgstr "`UHF`"
+
+#: ../../source/contents/modelchemistries/hftype.md:257
+msgid "Select unrestricted wavefunction type"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:260
+msgid "`ROHF`"
+msgstr "`ROHF`"
+
+#: ../../source/contents/modelchemistries/hftype.md:262
+msgid "Select restricted open-shell wavefunction type"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:265
+msgid "`CASSCF`"
+msgstr "`CASSCF`"
+
+#: ../../source/contents/modelchemistries/hftype.md:267
+msgid "Select CASSCF wavefunction type"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:269
+msgid "`UHFNO`"
+msgstr "`UHFNO`"
+
+#: ../../source/contents/modelchemistries/hftype.md:270
+#: ../../source/contents/modelchemistries/hftype.md:375
+msgid "`true`"
+msgstr "`true`"
+
+#: ../../source/contents/modelchemistries/hftype.md:274
+msgid "`ROHF_Case`"
+msgstr "`ROHF_Case`"
+
+#: ../../source/contents/modelchemistries/hftype.md:275
+msgid "`HighSpin`"
+msgstr "`HighSpin`"
+
+#: ../../source/contents/modelchemistries/hftype.md:277
+msgid "Select the high-spin ROHF treatment"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:280
+msgid "`CAHF`"
+msgstr "`CAHF`"
+
+#: ../../source/contents/modelchemistries/hftype.md:282
+msgid "Select the configuration-averaged HF treatment"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:285
+msgid "`SAHF`"
+msgstr "`SAHF`"
+
+#: ../../source/contents/modelchemistries/hftype.md:287
+msgid "Select the spin-averaged HF treatment"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:290
+msgid "`User_CSF`"
+msgstr "`User_CSF`"
+
+#: ../../source/contents/modelchemistries/hftype.md:292
+msgid "Select the user-defined CSF-ROHF treatment"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:295
+msgid "`AF_CSF`"
+msgstr "`AF_CSF`"
+
+#: ../../source/contents/modelchemistries/hftype.md:297
+msgid "Select the antiferromagnetically coupled CSF-ROHF treatment"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:299
+msgid "`ROHF_NEl[1]`"
+msgstr "`ROHF_NEl[1]`"
+
+#: ../../source/contents/modelchemistries/hftype.md:300
+msgid "`4`"
+msgstr "`4`"
+
+#: ../../source/contents/modelchemistries/hftype.md:302
+msgid "Number of electrons in the open shell in the `HighSpin` example"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:305
+msgid "`1,1`"
+msgstr "`1,1`"
+
+#: ../../source/contents/modelchemistries/hftype.md:307
+msgid "Number of electrons in each open shell in the CAHF/SAHF example"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:310
+#: ../../source/contents/modelchemistries/hftype.md:320
+msgid "`2,1`"
+msgstr "`2,1`"
+
+#: ../../source/contents/modelchemistries/hftype.md:312
+#, python-brace-format
+msgid ""
+"Number of electrons in each open shell in the octahedral d$^{3}$ example"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:314
+msgid "`ROHF_NumOp`"
+msgstr "`ROHF_NumOp`"
+
+#: ../../source/contents/modelchemistries/hftype.md:315
+#: ../../source/contents/modelchemistries/hftype.md:398
+#: ../../source/contents/modelchemistries/hftype.md:403
+msgid "`3`"
+msgstr "`3`"
+
+#: ../../source/contents/modelchemistries/hftype.md:317
+msgid "Number of ROHF operators in the CAHF/SAHF examples"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:319
+msgid "`ROHF_NOrb[1]`"
+msgstr "`ROHF_NOrb[1]`"
+
+#: ../../source/contents/modelchemistries/hftype.md:322
+msgid "Number of orbitals in each open shell in the CAHF/SAHF example"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:325
+msgid "`3,2`"
+msgstr "`3,2`"
+
+#: ../../source/contents/modelchemistries/hftype.md:327
+#, python-brace-format
+msgid ""
+"Number of orbitals in each open shell in the octahedral d$^{3}$ example"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:329
+msgid "`ROHF_Ref`"
+msgstr "`ROHF_Ref`"
+
+#: ../../source/contents/modelchemistries/hftype.md:330
+#, python-brace-format
+msgid "`{1 1 -1 -1} end`"
+msgstr "`{1 1 -1 -1} end`"
+
+#: ../../source/contents/modelchemistries/hftype.md:332
+msgid ""
+"User-specified CSF reference for a 2-open-shell antiferromagnetically "
+"coupled state"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:335
+#, python-brace-format
+msgid "`{1 1 1 1 1 -1 -1 -1 -1 -1} end`"
+msgstr "`{1 1 1 1 1 -1 -1 -1 -1 -1} end`"
+
+#: ../../source/contents/modelchemistries/hftype.md:337
+msgid ""
+"User-specified CSF reference for two 5-orbital open shells coupled "
+"antiparallel"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:340
+#, python-brace-format
+msgid "`{1 1 2 1 -1 -1 0 -1} end`"
+msgstr "`{1 1 2 1 -1 -1 0 -1} end`"
+
+#: ../../source/contents/modelchemistries/hftype.md:342
+msgid "User-specified CSF reference with DOMO and VMO recognition"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:344
+msgid "`ROHF_AFOrbs`"
+msgstr "`ROHF_AFOrbs`"
+
+#: ../../source/contents/modelchemistries/hftype.md:345
+msgid "`2,2`"
+msgstr "`2,2`"
+
+#: ../../source/contents/modelchemistries/hftype.md:347
+msgid "Antiparallel-coupled shell partitioning example"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:350
+msgid "`5,5`"
+msgstr "`5,5`"
+
+#: ../../source/contents/modelchemistries/hftype.md:352
+msgid "Antiparallel-coupled shell partitioning for two 5-orbital open shells"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:354
+msgid "`ROHF_Mode`"
+msgstr "`ROHF_Mode`"
+
+#: ../../source/contents/modelchemistries/hftype.md:355
+msgid "`0`"
+msgstr "`0`"
+
+#: ../../source/contents/modelchemistries/hftype.md:357
+msgid "Construct the Fock operator according to Pulay (default)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:360
+#: ../../source/contents/modelchemistries/hftype.md:408
+msgid "`1`"
+msgstr "`1`"
+
+#: ../../source/contents/modelchemistries/hftype.md:362
+msgid "Construct the Fock operator as in the GAMESS program"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:365
+#: ../../source/contents/modelchemistries/hftype.md:393
+#: ../../source/contents/modelchemistries/hftype.md:413
+#: ../../source/contents/modelchemistries/hftype.md:418
+msgid "`2`"
+msgstr "`2`"
+
+#: ../../source/contents/modelchemistries/hftype.md:367
+msgid "Construct the Fock operator according to Kollmar"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:369
+msgid "`ROHF_Restrict`"
+msgstr "`ROHF_Restrict`"
+
+#: ../../source/contents/modelchemistries/hftype.md:370
+#: ../../source/contents/modelchemistries/hftype.md:423
+msgid "`false`"
+msgstr "`false`"
+
+#: ../../source/contents/modelchemistries/hftype.md:372
+msgid ""
+"Restrict orbital interchanges and off-diagonal elements; default is `false`"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:377
+msgid "Enable restriction of orbital interchanges and off-diagonal elements"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:379
+#, python-brace-format
+msgid "{cspan}`3` **ROHF Operator Settings - ROHFOp Subblock**"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:381
+msgid "`ROHFOp` ... `end`"
+msgstr "`ROHFOp` ... `end`"
+
+#: ../../source/contents/modelchemistries/hftype.md:384
+msgid "Open and close the ROHF operators subblock"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:387
+msgid "`Case`"
+msgstr "`Case`"
+
+#: ../../source/contents/modelchemistries/hftype.md:388
+msgid "`User`"
+msgstr "`User`"
+
+#: ../../source/contents/modelchemistries/hftype.md:389
+msgid "Manually define ROHF operators and coupling parameters"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:392
+msgid "`NOp`"
+msgstr "`NOp`"
+
+#: ../../source/contents/modelchemistries/hftype.md:394
+msgid "Number of operators in the manual `ROHFOp` example"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:397
+msgid "`NOrb[1]`"
+msgstr "`NOrb[1]`"
+
+#: ../../source/contents/modelchemistries/hftype.md:399
+msgid "Number of open-shell orbitals in the manual `ROHFOp` example"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:402
+msgid "`NEl[1]`"
+msgstr "`NEl[1]`"
+
+#: ../../source/contents/modelchemistries/hftype.md:404
+msgid "Number of open-shell electrons in the manual `ROHFOp` example"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:407
+msgid "`A[1,1]`"
+msgstr "`A[1,1]`"
+
+#: ../../source/contents/modelchemistries/hftype.md:409
+msgid "Coulomb vector in the open shell in the manual `ROHFOp` example"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:412
+msgid "`B[1,1]`"
+msgstr "`B[1,1]`"
+
+#: ../../source/contents/modelchemistries/hftype.md:414
+msgid "Exchange vector in the open shell in the manual `ROHFOp` example"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:417
+msgid "`Mode`"
+msgstr "`Mode`"
+
+#: ../../source/contents/modelchemistries/hftype.md:419
+msgid "Use the Kollmar operator in the manual `ROHFOp` example"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hftype.md:422
+msgid "`Restrict`"
+msgstr "`Restrict`"
+
+#: ../../source/contents/modelchemistries/hftype.md:424
+msgid "Do not restrict in the manual `ROHFOp` example"
+msgstr ""

@@ -1,0 +1,2454 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:4
+msgid "Semiempirical Methods"
+msgstr "半经验方法"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:6
+msgid ""
+"Semiempirical quantum mechanical methods (SQM) are very useful to deal with "
+"many very large systems. They use tailored approximations to reduce the "
+"computational cost drastically while keeping a reasonable level of accuracy "
+"for large parts of the chemical space. They are specifically useful to "
+"simulate reaction paths with [NEB-TS](sec:structurereactivity.neb.nebts) or "
+"to define a SQM region in [multi-scale "
+"approaches](sec:modelchemistries.mm.orca) like ONIOM."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:11
+msgid "Neglect of Differential Overlap: CNDO, INDO, NDDO"
+msgstr "忽略微分重叠：CNDO、INDO、NDDO"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:13
+#, python-brace-format
+msgid ""
+"A number of methods based on the \"neglect of differential overlap\" "
+"{cite}`pople1970approx,sedlej1985semi` are currently implemented for "
+"energies and analytic gradients including AM1 {cite}`dewar1985am`, PM3 "
+"{cite}`stewart1989comp`, MNDO "
+"{cite}`dewar1977theor,thiel1992theor,dewar1977am` and other variants of "
+"CNDO, INDO, and NDDO. The methods MNDO, AM1, and PM3 are available for main-"
+"group elements only and arise from the work of the Dewar group. They have "
+"been optimized to reproduce molecular structure and energetics. The older "
+"CNDO/1,2 and INDO/1,2 were developed by the Pople group "
+"{cite}`pople1965chem,pople1966chem,santry1968am,santry1967chem,pople1967chem,clack1972chem,clack1974mol,clack1974theor,boehm1981theor`"
+" and were designed to roughly mimic minimal-basis *ab initio* calculations. "
+"The methods of the Zerner group (ZINDO/1,2 and ZINDO/S) are closely related "
+"to the older methods but have been well parameterized for transition metals "
+"too "
+"{cite}`ridley1973theor,bacon1979theor,zerner1980am,anderson1986inorg,anderson1990inorg,anderson1991int,zerner1990reviews,zerner1992metal,zerner1996metal,cory1991chem,kotzian1992theor`."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:15
+#, python-brace-format
+msgid ""
+"ZINDO/1 (and less so ZINDO/2) are suitable for geometry optimization. "
+"ZINDO/S gives good results for electronically excited states at moderate "
+"configuration interaction levels and is also successful for the calculation "
+"of electron and spin distributions in large transition-metal complexes "
+"{cite}`anderson1991int,zerner1990reviews,zerner1992metal,zerner1996metal,cory1991chem,kotzian1992theor`."
+" The ZNDDO/1,2 methods have been implemented into ORCA as straightforward "
+"extensions of the corresponding INDO methods without changing any parameter."
+" However, the methods benefit from the somewhat more accurate representation"
+" of the Coulomb interaction within the NDDO approximation "
+"{cite}`nieke1984theor,koehler1972zchem`. The preliminary experience with "
+"these methods is that they are better than the corresponding INDO methods "
+"for calculation of transition-metal complex structures but on the whole have"
+" also similar deficiencies. The analytic gradients are available for all of "
+"these methods and can be used to produce reasonable molecular structures at "
+"low computational cost or to get preliminary insight into the behavior of "
+"the system under investigation. However, do not try to use ZINDO/S (or "
+"CNDO/S) for structure optimizations - it does not make sense and will lead "
+"to disastrous results because there is no accurate representation of nuclear"
+" repulsion in these methods."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:18
+msgid ""
+"Even though ORCA has no implementation of newer MNDO methods like PM6 or "
+"RM1, they can be used via ORCA's [External Optimizer "
+"feature](sec:structurereactivity.optimization.externalmethods) and "
+"[MOPAC](https://github.com/openmopac/mopac). This way, "
+"[MOPAC](https://github.com/openmopac/mopac) can be interfaced to provide "
+"ORCA with energies and gradients via the respective wrapper script that can "
+"be downloaded from the [ORCA external tools GitHub "
+"repository](https://github.com/ORCAQuantumChemistry/orca-external-tools)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:22
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:24
+msgid ""
+"The NDDO-based MNDO, AM1, and PM3 methods can be invoked via the simple "
+"input keywords `!MNDO`, `!AM1`, and `!PM3`."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:38
+msgid ""
+"These and other methods can be further defined via the `%method` block, e.g."
+" INDO with the INDO/1 parameter set as:"
+msgstr "这些方法以及其他方法可通过 `%method` 块进一步定义，例如使用 INDO/1 参数集的 INDO："
+
+#: ../../source/contents/modelchemistries/semiempirical.md:47
+msgid "Or by directly invoking the respective parameterization as `Method`:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:56
+msgid ""
+"If you want you can also combine semiempirical methods with MP2 (energies "
+"only). For example use `Method AM1` and `DoMP2 true`. It is questionable if "
+"this makes the results of semiempirical calculations any better, but at "
+"least it is possible in ORCA."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:60
+msgid "Custom Parameters"
+msgstr "自定义参数"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:62
+msgid ""
+"You can change the built-in semiempirical parameters in a straightforward "
+"fashion via the `%ndoparas` block. To do so, any element-specific parameters"
+" can be defined via an array `P`:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:70
+msgid ""
+"For example, we can set the resonance integral parameter BS (s-shell beta) "
+"with the number 25 for Carbon (Z = 6) to 20 eV:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:78
+msgid ""
+"A full list of parameters that can be modified can be found below. Most of "
+"them will only be interesting for expert users. The most commonly modified "
+"parameters are the Betas (number 25 through 28). Note that most programs "
+"require a negative number here. In ORCA the resonance integrals are defined "
+"in a way that makes the Betas positive."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:83
+msgid "List of parameters that can be set in the `%ndoparas` block."
+msgstr "可在 `%ndoparas` 块中设置的参数列表。"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:88
+msgid "Parameter"
+msgstr "参数"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:89
+msgid "Number"
+msgstr "编号"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:90
+#: ../../source/contents/modelchemistries/semiempirical.md:433
+#: ../../source/contents/modelchemistries/semiempirical.md:470
+#: ../../source/contents/modelchemistries/semiempirical.md:1205
+#: ../../source/contents/modelchemistries/semiempirical.md:1257
+#: ../../source/contents/modelchemistries/semiempirical.md:1431
+#: ../../source/contents/modelchemistries/semiempirical.md:1483
+#: ../../source/contents/modelchemistries/semiempirical.md:1512
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:92
+#, python-brace-format
+msgid "{cspan}`2` *Core Integrals (in eV):*"
+msgstr "{cspan}`2` *芯积分（单位：eV）：*"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:94
+msgid "`US`"
+msgstr "`US`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:95
+msgid "`0`"
+msgstr "`0`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:98
+msgid "`UP`"
+msgstr "`UP`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:99
+msgid "`1`"
+msgstr "`1`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:102
+msgid "`UD`"
+msgstr "`UD`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:103
+msgid "`2`"
+msgstr "`2`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:106
+msgid "`UF`"
+msgstr "`UF`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:107
+msgid "`3`"
+msgstr "`3`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:110
+#, python-brace-format
+msgid "{cspan}`2` *Basis Set Parameters (double-zeta):*"
+msgstr "{cspan}`2` *基组参数（双 ζ）：*"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:112
+msgid "`NSH`"
+msgstr "`NSH`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:113
+msgid "`4`"
+msgstr "`4`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:114
+msgid "Number of shells for the element"
+msgstr "该元素的壳层数"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:116
+msgid "`NZS`"
+msgstr "`NZS`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:117
+msgid "`5`"
+msgstr "`5`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:118
+msgid "Number of Slater type orbitals for the s shell"
+msgstr "s 壳层的 Slater 型轨道数"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:120
+msgid "`ZS1`"
+msgstr "`ZS1`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:121
+msgid "`6`"
+msgstr "`6`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:122
+msgid "First exponent"
+msgstr "第一个指数"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:124
+msgid "`ZS2`"
+msgstr "`ZS2`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:125
+msgid "`7`"
+msgstr "`7`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:126
+msgid "Second exponent"
+msgstr "第二个指数"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:128
+msgid "`CS1`"
+msgstr "`CS1`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:129
+msgid "`8`"
+msgstr "`8`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:130
+msgid "First contraction coefficient"
+msgstr "第一个收缩系数"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:132
+msgid "`CS2`"
+msgstr "`CS2`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:133
+msgid "`9`"
+msgstr "`9`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:134
+msgid "Second contraction coefficient"
+msgstr "第二个收缩系数"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:136
+msgid "`NZP`"
+msgstr "`NZP`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:137
+msgid "`10`"
+msgstr "`10`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:138
+msgid "Number of Slater type orbitals for the p shell"
+msgstr "p 壳层的 Slater 型轨道数"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:140
+msgid "`ZP1`"
+msgstr "`ZP1`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:141
+msgid "`11`"
+msgstr "`11`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:144
+msgid "`ZP2`"
+msgstr "`ZP2`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:145
+msgid "`12`"
+msgstr "`12`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:148
+msgid "`CP1`"
+msgstr "`CP1`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:149
+msgid "`13`"
+msgstr "`13`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:152
+msgid "`CP2`"
+msgstr "`CP2`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:153
+msgid "`14`"
+msgstr "`14`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:156
+msgid "`NZD`"
+msgstr "`NZD`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:157
+msgid "`15`"
+msgstr "`15`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:158
+msgid "Number of Slater type orbitals for the d shell"
+msgstr "d 壳层的 Slater 型轨道数"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:160
+msgid "`ZD1`"
+msgstr "`ZD1`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:161
+msgid "`16`"
+msgstr "`16`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:164
+msgid "`ZD2`"
+msgstr "`ZD2`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:165
+msgid "`17`"
+msgstr "`17`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:168
+msgid "`CD1`"
+msgstr "`CD1`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:169
+msgid "`18`"
+msgstr "`18`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:172
+msgid "`CD2`"
+msgstr "`CD2`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:173
+msgid "`19`"
+msgstr "`19`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:176
+msgid "`NZF`"
+msgstr "`NZF`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:177
+msgid "`20`"
+msgstr "`20`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:178
+msgid "Number of Slater type orbitals for the f shell"
+msgstr "f 壳层的 Slater 型轨道数"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:180
+msgid "`ZF1`"
+msgstr "`ZF1`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:181
+msgid "`21`"
+msgstr "`21`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:184
+msgid "`ZF2`"
+msgstr "`ZF2`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:185
+msgid "`22`"
+msgstr "`22`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:188
+msgid "`CF1`"
+msgstr "`CF1`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:189
+msgid "`23`"
+msgstr "`23`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:192
+msgid "`CF2`"
+msgstr "`CF2`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:193
+msgid "`24`"
+msgstr "`24`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:196
+#, python-brace-format
+msgid "{cspan}`2` *Resonance Integral Parameters (in eV):*"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:198
+msgid "`BS`"
+msgstr "`BS`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:199
+msgid "`25`"
+msgstr "`25`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:200
+msgid "s-shell beta"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:202
+msgid "`BP`"
+msgstr "`BP`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:203
+msgid "`26`"
+msgstr "`26`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:204
+msgid "p-shell beta"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:206
+msgid "`BD`"
+msgstr "`BD`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:207
+msgid "`27`"
+msgstr "`27`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:208
+msgid "d-shell beta"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:210
+msgid "`BF`"
+msgstr "`BF`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:211
+msgid "`28`"
+msgstr "`28`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:212
+msgid "f-shell beta"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:214
+#, python-brace-format
+msgid "{cspan}`2` *Number of Electrons in the Ground State:*"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:216
+msgid "`NEL`"
+msgstr "`NEL`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:217
+msgid "`29`"
+msgstr "`29`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:218
+msgid "Total number of electrons (integer)"
+msgstr "电子总数（整数）"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:220
+msgid "`NS`"
+msgstr "`NS`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:221
+msgid "`30`"
+msgstr "`30`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:222
+msgid "Fractional occupation number of the s shell"
+msgstr "s 壳层的分数占据数"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:224
+msgid "`NP`"
+msgstr "`NP`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:225
+msgid "`31`"
+msgstr "`31`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:226
+msgid "Fractional occupation number of the p shell"
+msgstr "p 壳层的分数占据数"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:228
+msgid "`ND`"
+msgstr "`ND`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:229
+msgid "`32`"
+msgstr "`32`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:230
+msgid "Fractional occupation number of the d shell"
+msgstr "d 壳层的分数占据数"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:232
+msgid "`NF`"
+msgstr "`NF`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:233
+msgid "`33`"
+msgstr "`33`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:234
+msgid "Fractional occupation number of the f shell"
+msgstr "f 壳层的分数占据数"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:236
+#, python-brace-format
+msgid "{cspan}`2` *One-Center Repulsion (gamma) Integrals (in eV):*"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:238
+msgid "`GSS`"
+msgstr "`GSS`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:239
+msgid "`34`"
+msgstr "`34`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:242
+msgid "`GSP`"
+msgstr "`GSP`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:243
+msgid "`35`"
+msgstr "`35`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:246
+msgid "`GSD`"
+msgstr "`GSD`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:247
+msgid "`36`"
+msgstr "`36`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:250
+msgid "`GSF`"
+msgstr "`GSF`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:251
+msgid "`37`"
+msgstr "`37`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:254
+msgid "`GPP`"
+msgstr "`GPP`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:255
+msgid "`38`"
+msgstr "`38`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:258
+msgid "`GPD`"
+msgstr "`GPD`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:259
+msgid "`39`"
+msgstr "`39`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:262
+msgid "`GPF`"
+msgstr "`GPF`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:263
+msgid "`40`"
+msgstr "`40`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:266
+msgid "`GDD`"
+msgstr "`GDD`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:267
+msgid "`41`"
+msgstr "`41`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:270
+msgid "`GDF`"
+msgstr "`GDF`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:271
+msgid "`42`"
+msgstr "`42`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:274
+msgid "`GFF`"
+msgstr "`GFF`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:275
+msgid "`43`"
+msgstr "`43`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:278
+#, python-brace-format
+msgid "{cspan}`2` *Slater-Condon Parameters (in eV):*"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:280
+msgid "`F2PP`"
+msgstr "`F2PP`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:281
+msgid "`44`"
+msgstr "`44`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:284
+msgid "`F2PD`"
+msgstr "`F2PD`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:285
+msgid "`45`"
+msgstr "`45`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:288
+msgid "`F2DD`"
+msgstr "`F2DD`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:289
+msgid "`46`"
+msgstr "`46`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:292
+msgid "`F4DD`"
+msgstr "`F4DD`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:293
+msgid "`47`"
+msgstr "`47`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:296
+msgid "`G1SP`"
+msgstr "`G1SP`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:297
+msgid "`48`"
+msgstr "`48`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:300
+msgid "`G1PD`"
+msgstr "`G1PD`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:301
+msgid "`49`"
+msgstr "`49`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:304
+msgid "`G2SD`"
+msgstr "`G2SD`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:305
+msgid "`50`"
+msgstr "`50`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:308
+msgid "`G3PD`"
+msgstr "`G3PD`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:309
+msgid "`51`"
+msgstr "`51`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:312
+msgid "`R1SPPD`"
+msgstr "`R1SPPD`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:313
+msgid "`52`"
+msgstr "`52`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:316
+msgid "`R2SDPP`"
+msgstr "`R2SDPP`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:317
+msgid "`53`"
+msgstr "`53`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:320
+msgid "`R2SDDD`"
+msgstr "`R2SDDD`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:321
+msgid "`54`"
+msgstr "`54`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:324
+#, python-brace-format
+msgid "{cspan}`2` *The Nuclear Repulsion Parameters for Dewar-Type Models:*"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:326
+msgid "`NR1`"
+msgstr "`NR1`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:327
+msgid "`55`"
+msgstr "`55`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:330
+msgid "`NR2`"
+msgstr "`NR2`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:331
+msgid "`56`"
+msgstr "`56`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:334
+msgid "`NR3`"
+msgstr "`NR3`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:335
+msgid "`57`"
+msgstr "`57`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:338
+msgid "`NR4`"
+msgstr "`NR4`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:339
+msgid "`58`"
+msgstr "`58`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:342
+msgid "`NR5`"
+msgstr "`NR5`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:343
+msgid "`59`"
+msgstr "`59`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:346
+msgid "`NR6`"
+msgstr "`NR6`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:347
+msgid "`60`"
+msgstr "`60`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:350
+msgid "`NR7`"
+msgstr "`NR7`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:351
+msgid "`61`"
+msgstr "`61`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:354
+msgid "`NR8`"
+msgstr "`NR8`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:355
+msgid "`62`"
+msgstr "`62`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:358
+msgid "`NR9`"
+msgstr "`NR9`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:359
+msgid "`63`"
+msgstr "`63`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:362
+msgid "`NR10`"
+msgstr "`NR10`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:363
+msgid "`64`"
+msgstr "`64`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:366
+msgid "`NR11`"
+msgstr "`NR11`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:367
+msgid "`65`"
+msgstr "`65`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:370
+msgid "`NR12`"
+msgstr "`NR12`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:371
+msgid "`66`"
+msgstr "`66`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:374
+msgid "`NR13`"
+msgstr "`NR13`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:375
+msgid "`67`"
+msgstr "`67`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:378
+#, python-brace-format
+msgid "{cspan}`2` *Nuclear Attraction/Repulsion Parameter for MNDO/d:*"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:380
+msgid "`RHO`"
+msgstr "`RHO`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:381
+msgid "`68`"
+msgstr "`68`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:384
+#, python-brace-format
+msgid "{cspan}`2` *Spin-Orbit Coupling Parameters:*"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:386
+msgid "`SOCP`"
+msgstr "`SOCP`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:387
+msgid "`69`"
+msgstr "`69`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:388
+msgid "SOC for the p shell"
+msgstr "p 壳层的 SOC"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:390
+msgid "`SOCD`"
+msgstr "`SOCD`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:391
+msgid "`70`"
+msgstr "`70`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:392
+msgid "SOC for the d shell"
+msgstr "d 壳层的 SOC"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:394
+msgid "`SOCF`"
+msgstr "`SOCF`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:395
+msgid "`71`"
+msgstr "`71`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:396
+msgid "SOC for the f shell"
+msgstr "f 壳层的 SOC"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:400
+msgid ""
+"The \"molecular\" parameters are also set in the `%ndoparas` block using "
+"`IntFA` (\"interaction factors\"):"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:423
+#: ../../source/contents/modelchemistries/semiempirical.md:1195
+#: ../../source/contents/modelchemistries/semiempirical.md:1421
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:428
+msgid "Simple input keywords for the NDO-based methods."
+msgstr "基于 NDO 的方法的简单输入关键字。"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:432
+#: ../../source/contents/modelchemistries/semiempirical.md:468
+#: ../../source/contents/modelchemistries/semiempirical.md:1204
+#: ../../source/contents/modelchemistries/semiempirical.md:1255
+#: ../../source/contents/modelchemistries/semiempirical.md:1430
+#: ../../source/contents/modelchemistries/semiempirical.md:1481
+#: ../../source/contents/modelchemistries/semiempirical.md:1510
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:435
+#: ../../source/contents/modelchemistries/semiempirical.md:473
+#: ../../source/contents/modelchemistries/semiempirical.md:589
+msgid "`AM1`"
+msgstr "`AM1`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:436
+#: ../../source/contents/modelchemistries/semiempirical.md:474
+msgid "Activates AM1"
+msgstr "激活 AM1"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:438
+#: ../../source/contents/modelchemistries/semiempirical.md:477
+#: ../../source/contents/modelchemistries/semiempirical.md:593
+msgid "`PM3`"
+msgstr "`PM3`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:439
+#: ../../source/contents/modelchemistries/semiempirical.md:478
+msgid "Activates PM3"
+msgstr "激活 PM3"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:441
+#: ../../source/contents/modelchemistries/semiempirical.md:481
+#: ../../source/contents/modelchemistries/semiempirical.md:585
+msgid "`MNDO`"
+msgstr "`MNDO`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:442
+#: ../../source/contents/modelchemistries/semiempirical.md:482
+msgid "Activates MNDO"
+msgstr "激活 MNDO"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:444
+msgid "`ZINDO/1`"
+msgstr "`ZINDO/1`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:445
+#: ../../source/contents/modelchemistries/semiempirical.md:510
+msgid "Activates ZINDO/1"
+msgstr "激活 ZINDO/1"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:447
+msgid "`ZINDO/2`"
+msgstr "`ZINDO/2`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:448
+#: ../../source/contents/modelchemistries/semiempirical.md:514
+msgid "Activates ZINDO/2"
+msgstr "激活 ZINDO/2"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:450
+msgid "`ZINDO/S`"
+msgstr "`ZINDO/S`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:451
+#: ../../source/contents/modelchemistries/semiempirical.md:518
+msgid "Activates ZINDO/S"
+msgstr "激活 ZINDO/S"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:453
+msgid "`ZNDDO/1`"
+msgstr "`ZNDDO/1`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:454
+#: ../../source/contents/modelchemistries/semiempirical.md:522
+msgid "Activates ZNDDO/1"
+msgstr "激活 ZNDDO/1"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:456
+msgid "`ZNDDO/2`"
+msgstr "`ZNDDO/2`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:457
+#: ../../source/contents/modelchemistries/semiempirical.md:526
+msgid "Activates ZNDDO/2"
+msgstr "激活 ZNDDO/2"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:464
+msgid "`%method` block input keywords for the NDO-based methods."
+msgstr "基于 NDO 的方法的 `%method` 块输入关键字。"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:469
+#: ../../source/contents/modelchemistries/semiempirical.md:1256
+#: ../../source/contents/modelchemistries/semiempirical.md:1482
+#: ../../source/contents/modelchemistries/semiempirical.md:1511
+msgid "Options"
+msgstr "选项"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:472
+msgid "`Method`"
+msgstr "`Method`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:485
+#: ../../source/contents/modelchemistries/semiempirical.md:541
+msgid "`CNDO_1`"
+msgstr "`CNDO_1`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:486
+msgid "Activates CNDO/1"
+msgstr "激活 CNDO/1"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:489
+#: ../../source/contents/modelchemistries/semiempirical.md:545
+msgid "`CNDO_2`"
+msgstr "`CNDO_2`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:490
+msgid "Activates CNDO/2"
+msgstr "激活 CNDO/2"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:493
+#: ../../source/contents/modelchemistries/semiempirical.md:549
+msgid "`CNDO_S`"
+msgstr "`CNDO_S`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:494
+msgid "Activates CNDO/S"
+msgstr "激活 CNDO/S"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:497
+#: ../../source/contents/modelchemistries/semiempirical.md:553
+msgid "`INDO_1`"
+msgstr "`INDO_1`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:498
+msgid "Activates INDO/1"
+msgstr "激活 INDO/1"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:501
+#: ../../source/contents/modelchemistries/semiempirical.md:557
+msgid "`INDO_2`"
+msgstr "`INDO_2`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:502
+msgid "Activates INDO/2"
+msgstr "激活 INDO/2"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:505
+#: ../../source/contents/modelchemistries/semiempirical.md:561
+msgid "`INDO_S`"
+msgstr "`INDO_S`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:506
+msgid "Activates INDO/S"
+msgstr "激活 INDO/S"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:509
+#: ../../source/contents/modelchemistries/semiempirical.md:565
+msgid "`ZINDO_1`"
+msgstr "`ZINDO_1`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:513
+#: ../../source/contents/modelchemistries/semiempirical.md:569
+msgid "`ZINDO_2`"
+msgstr "`ZINDO_2`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:517
+#: ../../source/contents/modelchemistries/semiempirical.md:573
+msgid "`ZINDO_S`"
+msgstr "`ZINDO_S`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:521
+#: ../../source/contents/modelchemistries/semiempirical.md:577
+msgid "`ZNDDO_1`"
+msgstr "`ZNDDO_1`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:525
+#: ../../source/contents/modelchemistries/semiempirical.md:581
+msgid "`ZNDDO_2`"
+msgstr "`ZNDDO_2`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:529
+msgid "`CNDO`"
+msgstr "`CNDO`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:530
+msgid "Activates CNDO, requires `Version` to be set"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:533
+msgid "`INDO`"
+msgstr "`INDO`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:534
+msgid "Activates INDO, requires `Version` to be set"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:537
+msgid "`NDDO`"
+msgstr "`NDDO`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:538
+msgid "Activates NDDO, requires `Version` to be set"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:540
+msgid "`Version`"
+msgstr "`Version`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:542
+msgid "Sets the parameter set for CNDO to `CNDO_1`"
+msgstr "将 CNDO 的参数集设置为 `CNDO_1`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:546
+msgid "Sets the parameter set for CNDO to `CNDO_2`"
+msgstr "将 CNDO 的参数集设置为 `CNDO_2`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:550
+msgid "Sets the parameter set for CNDO to `CNDO_S`"
+msgstr "将 CNDO 的参数集设置为 `CNDO_S`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:554
+msgid "Sets the parameter set for INDO to `INDO_1`"
+msgstr "将 INDO 的参数集设置为 `INDO_1`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:558
+msgid "Sets the parameter set for INDO to `INDO_2`"
+msgstr "将 INDO 的参数集设置为 `INDO_2`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:562
+msgid "Sets the parameter set for INDO to `INDO_S`"
+msgstr "将 INDO 的参数集设置为 `INDO_S`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:566
+msgid "Sets the parameter set for INDO to `ZINDO_1`"
+msgstr "将 INDO 的参数集设置为 `ZINDO_1`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:570
+msgid "Sets the parameter set for INDO to `ZINDO_2`"
+msgstr "将 INDO 的参数集设置为 `ZINDO_2`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:574
+msgid "Sets the parameter set for INDO to `ZINDO_S`"
+msgstr "将 INDO 的参数集设置为 `ZINDO_S`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:578
+msgid "Sets the parameter set for NDDO to `ZNDDO_1`"
+msgstr "将 NDDO 的参数集设置为 `ZNDDO_1`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:582
+msgid "Sets the parameter set for NDDO to `ZNDDO_2`"
+msgstr "将 NDDO 的参数集设置为 `ZNDDO_2`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:586
+msgid "Sets the parameter set for NDDO to `MNDO`"
+msgstr "将 NDDO 的参数集设置为 `MNDO`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:590
+msgid "Sets the parameter set for NDDO to `AM1`"
+msgstr "将 NDDO 的参数集设置为 `AM1`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:594
+msgid "Sets the parameter set for NDDO to `PM3`"
+msgstr "将 NDDO 的参数集设置为 `PM3`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:601
+msgid "Extended Tight-Binding: GFN0-xTB, GFN1-xTB, GFN2-xTB"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:603
+#, python-brace-format
+msgid ""
+"ORCA is interfaced to the xtb program by Grimme and coworkers, allowing the "
+"user to request all kinds of calculations using the popular GFN0-xTB, "
+"GFN1-xTB, and GFN2-xTB Hamiltonians. "
+"{cite}`grimme2017xtb,grimme2019xtb,pracht2019xtb` From the technical side, "
+"the user has to provide the executable provided by the Grimme group. The xtb"
+" program package can be obtained free of charge from GitHub releases, and "
+"detailed information on the usage of the `xtb` standalone program and its "
+"utilities can be found in the `xtb` documentation. Only the file `bin/xtb` "
+"is used by ORCA. The user should copy this file into the directory where the"
+" other ORCA executables are located, and rename it as `otool_xtb`."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:606
+msgid ""
+"Please use version 6.7.1 (or any later version) of `xtb`; older versions are"
+" not fully compatible with ORCA anymore or are missing features, for example"
+" it may not be possible to invoke the solvation model. Additionally, Windows"
+" users should copy `libiomp5md.dll` from the XTB directory to the ORCA "
+"directory."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:607
+msgid ""
+"On Linux, the `xtb` interface only works if the default shell, i.e. "
+"`/bin/sh`, is POSIX-compliant, for example `bash` or `dash` but not `csh` or"
+" `tcsh`."
+msgstr ""
+"在 Linux 上，`xtb` 接口只有在默认 shell（即 `/bin/sh`）符合 POSIX 规范时才能工作，例如 `bash` 或 "
+"`dash`，而 `csh` 或 `tcsh` 则不行。"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:610
+msgid ""
+"The xTB methods can be invoked via the `GFN0-xTB`, `GFN-xTB`, and `GFN2-xTB`"
+" keywords. The GFN-FF generic force-field can be invoked via `GFN-FF`:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:633
+msgid ""
+"g-xTB is currently experimental and can only be run using its dedicated "
+"binary, which is available from the Grimme group's [GitHub "
+"repository](https://github.com/grimme-lab/g-xtb). Thus, either `otool_xtb` "
+"must be replaced by the corresponding binary or the `XTBEXE` environment "
+"variable must be set accordingly. Note that this experimental version does "
+"not provide all features available for the other xTB methods, such as "
+"solvation."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:636
+msgid "The following methods can be used in conjunction with xTB:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:638
+msgid "Single-point energy"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:639
+msgid "Energy and gradient"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:640
+msgid ""
+"Optimization, using all kinds of constraints, relaxed surface scans, etc."
+msgstr "优化，可使用各种约束、弛豫势能面扫描等"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:641
+msgid "Nudged-elastic band calculations"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:642
+msgid "Numerical frequency calculations"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:643
+msgid "Intrinsic reaction coordinate"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:644
+msgid "Molecular dynamics calculations"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:645
+msgid "QM/MM calculations"
+msgstr "QM/MM 计算"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:648
+msgid ""
+"GFN0-xTB is a non-self-consistent tight-binding method, and as such, its "
+"accuracy is generally inferior to GFN1-xTB and GFN2-xTB (and sometimes even "
+"GFN-FF), despite that it is a few times faster than GFN1-xTB and GFN2-xTB. "
+"From our experience, we only recommend GFN0-xTB when both GFN1-xTB and "
+"GFN2-xTB exhibit qualitative failures for the system of interest."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:649
+#, python-brace-format
+msgid ""
+"Please note that GFN0-xTB, GFN1-xTB, and GFN2-xTB can also be used for the "
+"initial path generation or for the calculation of an initial TS structure on"
+" the xTB level, both as input for the subsequent NEB calculation on a higher"
+" level of theory. For more details, please consult section "
+"{ref}`sec:structurereactivity.neb`."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:653
+msgid "Solvation in xTB"
+msgstr "xTB 中的溶剂化"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:655
+msgid "Three implicit solvation models can be requested in xTB calculations:"
+msgstr "在 xTB 计算中可以选用三种隐式溶剂化模型："
+
+#: ../../source/contents/modelchemistries/semiempirical.md:657
+#, python-brace-format
+msgid ""
+"the analytical linearized Poisson-Boltzmann (ALPB) {cite}`grimme2021alpb` "
+"solvation model"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:658
+#, python-brace-format
+msgid "the domain decomposition COSMO (ddCOSMO) {cite}`ddcosmo2013`"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:659
+#, python-brace-format
+msgid ""
+"the extended conductor-like polarizable continuum model (CPCM-X) "
+"{cite}`cpcmx2023`"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:661
+msgid "These models can be requested via the simple keyword input:"
+msgstr "这些模型可通过简单关键字输入来指定："
+
+#: ../../source/contents/modelchemistries/semiempirical.md:675
+#, python-brace-format
+msgid ""
+"where `solvent` is any of the solvents in "
+"{numref}`tab:modelchemistries.semiempirical.xtb.solvation.solvents`."
+msgstr ""
+"其中 `solvent` 为 "
+"{numref}`tab:modelchemistries.semiempirical.xtb.solvation.solvents` "
+"中的任意一种溶剂。"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:677
+#, python-format
+msgid ""
+"They can further be invoked via the `%xtb` block, here exemplarily shown for"
+" ALPB:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:689
+msgid ""
+"List of available solvents for the different implicit solvation methods that"
+" can be used with `xtb`."
+msgstr "可与 `xtb` 配合使用的各种隐式溶剂化方法的可用溶剂列表。"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:693
+msgid "Solvent"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:694
+msgid "ALPB"
+msgstr "ALPB"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:695
+msgid "ddCOSMO"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:696
+msgid "CPCM-X"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:698
+msgid "`1,2,4-trimethylbenzene`"
+msgstr "`1,2,4-trimethylbenzene`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:701
+#: ../../source/contents/modelchemistries/semiempirical.md:706
+#: ../../source/contents/modelchemistries/semiempirical.md:709
+#: ../../source/contents/modelchemistries/semiempirical.md:710
+#: ../../source/contents/modelchemistries/semiempirical.md:716
+#: ../../source/contents/modelchemistries/semiempirical.md:721
+#: ../../source/contents/modelchemistries/semiempirical.md:726
+#: ../../source/contents/modelchemistries/semiempirical.md:731
+#: ../../source/contents/modelchemistries/semiempirical.md:736
+#: ../../source/contents/modelchemistries/semiempirical.md:741
+#: ../../source/contents/modelchemistries/semiempirical.md:746
+#: ../../source/contents/modelchemistries/semiempirical.md:751
+#: ../../source/contents/modelchemistries/semiempirical.md:754
+#: ../../source/contents/modelchemistries/semiempirical.md:755
+#: ../../source/contents/modelchemistries/semiempirical.md:756
+#: ../../source/contents/modelchemistries/semiempirical.md:761
+#: ../../source/contents/modelchemistries/semiempirical.md:766
+#: ../../source/contents/modelchemistries/semiempirical.md:771
+#: ../../source/contents/modelchemistries/semiempirical.md:776
+#: ../../source/contents/modelchemistries/semiempirical.md:781
+#: ../../source/contents/modelchemistries/semiempirical.md:786
+#: ../../source/contents/modelchemistries/semiempirical.md:791
+#: ../../source/contents/modelchemistries/semiempirical.md:796
+#: ../../source/contents/modelchemistries/semiempirical.md:801
+#: ../../source/contents/modelchemistries/semiempirical.md:806
+#: ../../source/contents/modelchemistries/semiempirical.md:811
+#: ../../source/contents/modelchemistries/semiempirical.md:814
+#: ../../source/contents/modelchemistries/semiempirical.md:815
+#: ../../source/contents/modelchemistries/semiempirical.md:819
+#: ../../source/contents/modelchemistries/semiempirical.md:820
+#: ../../source/contents/modelchemistries/semiempirical.md:821
+#: ../../source/contents/modelchemistries/semiempirical.md:826
+#: ../../source/contents/modelchemistries/semiempirical.md:829
+#: ../../source/contents/modelchemistries/semiempirical.md:830
+#: ../../source/contents/modelchemistries/semiempirical.md:831
+#: ../../source/contents/modelchemistries/semiempirical.md:836
+#: ../../source/contents/modelchemistries/semiempirical.md:839
+#: ../../source/contents/modelchemistries/semiempirical.md:840
+#: ../../source/contents/modelchemistries/semiempirical.md:844
+#: ../../source/contents/modelchemistries/semiempirical.md:845
+#: ../../source/contents/modelchemistries/semiempirical.md:846
+#: ../../source/contents/modelchemistries/semiempirical.md:851
+#: ../../source/contents/modelchemistries/semiempirical.md:856
+#: ../../source/contents/modelchemistries/semiempirical.md:861
+#: ../../source/contents/modelchemistries/semiempirical.md:866
+#: ../../source/contents/modelchemistries/semiempirical.md:871
+#: ../../source/contents/modelchemistries/semiempirical.md:876
+#: ../../source/contents/modelchemistries/semiempirical.md:881
+#: ../../source/contents/modelchemistries/semiempirical.md:886
+#: ../../source/contents/modelchemistries/semiempirical.md:891
+#: ../../source/contents/modelchemistries/semiempirical.md:896
+#: ../../source/contents/modelchemistries/semiempirical.md:899
+#: ../../source/contents/modelchemistries/semiempirical.md:900
+#: ../../source/contents/modelchemistries/semiempirical.md:901
+#: ../../source/contents/modelchemistries/semiempirical.md:906
+#: ../../source/contents/modelchemistries/semiempirical.md:911
+#: ../../source/contents/modelchemistries/semiempirical.md:914
+#: ../../source/contents/modelchemistries/semiempirical.md:915
+#: ../../source/contents/modelchemistries/semiempirical.md:916
+#: ../../source/contents/modelchemistries/semiempirical.md:920
+#: ../../source/contents/modelchemistries/semiempirical.md:926
+#: ../../source/contents/modelchemistries/semiempirical.md:931
+#: ../../source/contents/modelchemistries/semiempirical.md:936
+#: ../../source/contents/modelchemistries/semiempirical.md:941
+#: ../../source/contents/modelchemistries/semiempirical.md:946
+#: ../../source/contents/modelchemistries/semiempirical.md:951
+#: ../../source/contents/modelchemistries/semiempirical.md:956
+#: ../../source/contents/modelchemistries/semiempirical.md:961
+#: ../../source/contents/modelchemistries/semiempirical.md:964
+#: ../../source/contents/modelchemistries/semiempirical.md:965
+#: ../../source/contents/modelchemistries/semiempirical.md:966
+#: ../../source/contents/modelchemistries/semiempirical.md:969
+#: ../../source/contents/modelchemistries/semiempirical.md:970
+#: ../../source/contents/modelchemistries/semiempirical.md:971
+#: ../../source/contents/modelchemistries/semiempirical.md:976
+#: ../../source/contents/modelchemistries/semiempirical.md:981
+#: ../../source/contents/modelchemistries/semiempirical.md:984
+#: ../../source/contents/modelchemistries/semiempirical.md:985
+#: ../../source/contents/modelchemistries/semiempirical.md:986
+#: ../../source/contents/modelchemistries/semiempirical.md:989
+#: ../../source/contents/modelchemistries/semiempirical.md:990
+#: ../../source/contents/modelchemistries/semiempirical.md:991
+#: ../../source/contents/modelchemistries/semiempirical.md:996
+#: ../../source/contents/modelchemistries/semiempirical.md:1001
+#: ../../source/contents/modelchemistries/semiempirical.md:1004
+#: ../../source/contents/modelchemistries/semiempirical.md:1005
+#: ../../source/contents/modelchemistries/semiempirical.md:1006
+#: ../../source/contents/modelchemistries/semiempirical.md:1009
+#: ../../source/contents/modelchemistries/semiempirical.md:1010
+#: ../../source/contents/modelchemistries/semiempirical.md:1011
+#: ../../source/contents/modelchemistries/semiempirical.md:1016
+#: ../../source/contents/modelchemistries/semiempirical.md:1021
+#: ../../source/contents/modelchemistries/semiempirical.md:1026
+#: ../../source/contents/modelchemistries/semiempirical.md:1029
+#: ../../source/contents/modelchemistries/semiempirical.md:1030
+#: ../../source/contents/modelchemistries/semiempirical.md:1036
+#: ../../source/contents/modelchemistries/semiempirical.md:1039
+#: ../../source/contents/modelchemistries/semiempirical.md:1040
+#: ../../source/contents/modelchemistries/semiempirical.md:1041
+#: ../../source/contents/modelchemistries/semiempirical.md:1044
+#: ../../source/contents/modelchemistries/semiempirical.md:1045
+#: ../../source/contents/modelchemistries/semiempirical.md:1046
+#: ../../source/contents/modelchemistries/semiempirical.md:1051
+#: ../../source/contents/modelchemistries/semiempirical.md:1056
+#: ../../source/contents/modelchemistries/semiempirical.md:1061
+#: ../../source/contents/modelchemistries/semiempirical.md:1066
+#: ../../source/contents/modelchemistries/semiempirical.md:1069
+#: ../../source/contents/modelchemistries/semiempirical.md:1070
+#: ../../source/contents/modelchemistries/semiempirical.md:1071
+#: ../../source/contents/modelchemistries/semiempirical.md:1076
+#: ../../source/contents/modelchemistries/semiempirical.md:1081
+#: ../../source/contents/modelchemistries/semiempirical.md:1086
+#: ../../source/contents/modelchemistries/semiempirical.md:1089
+#: ../../source/contents/modelchemistries/semiempirical.md:1090
+#: ../../source/contents/modelchemistries/semiempirical.md:1091
+#: ../../source/contents/modelchemistries/semiempirical.md:1096
+#: ../../source/contents/modelchemistries/semiempirical.md:1101
+#: ../../source/contents/modelchemistries/semiempirical.md:1106
+#: ../../source/contents/modelchemistries/semiempirical.md:1111
+#: ../../source/contents/modelchemistries/semiempirical.md:1114
+#: ../../source/contents/modelchemistries/semiempirical.md:1115
+#: ../../source/contents/modelchemistries/semiempirical.md:1121
+#: ../../source/contents/modelchemistries/semiempirical.md:1126
+#: ../../source/contents/modelchemistries/semiempirical.md:1129
+#: ../../source/contents/modelchemistries/semiempirical.md:1130
+#: ../../source/contents/modelchemistries/semiempirical.md:1136
+#: ../../source/contents/modelchemistries/semiempirical.md:1141
+#: ../../source/contents/modelchemistries/semiempirical.md:1144
+#: ../../source/contents/modelchemistries/semiempirical.md:1145
+#: ../../source/contents/modelchemistries/semiempirical.md:1146
+#: ../../source/contents/modelchemistries/semiempirical.md:1151
+#: ../../source/contents/modelchemistries/semiempirical.md:1156
+#: ../../source/contents/modelchemistries/semiempirical.md:1159
+#: ../../source/contents/modelchemistries/semiempirical.md:1160
+#: ../../source/contents/modelchemistries/semiempirical.md:1161
+#: ../../source/contents/modelchemistries/semiempirical.md:1166
+#: ../../source/contents/modelchemistries/semiempirical.md:1171
+#: ../../source/contents/modelchemistries/semiempirical.md:1176
+#: ../../source/contents/modelchemistries/semiempirical.md:1179
+#: ../../source/contents/modelchemistries/semiempirical.md:1180
+#: ../../source/contents/modelchemistries/semiempirical.md:1181
+#: ../../source/contents/modelchemistries/semiempirical.md:1186
+msgid "X"
+msgstr "X"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:703
+msgid "`1,2-dichloroethane`"
+msgstr "`1,2-dichloroethane`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:708
+msgid "`1,4-dioxane`, `dioxane`"
+msgstr "`1,4-dioxane`, `dioxane`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:713
+msgid "`1-butanol`, `butanol`"
+msgstr "`1-butanol`, `butanol`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:718
+msgid "`1-chlorohexane`, `chlorohexane`"
+msgstr "`1-chlorohexane`, `chlorohexane`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:723
+msgid "`1-decanol`, `decanol`"
+msgstr "`1-decanol`, `decanol`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:728
+msgid "`1-fluorooctane`"
+msgstr "`1-fluorooctane`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:733
+msgid "`1-heptanol`, `heptanol`"
+msgstr "`1-heptanol`, `heptanol`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:738
+msgid "`1-hexanol`, `hexanol`"
+msgstr "`1-hexanol`, `hexanol`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:743
+msgid "`1-iodohexadecane`, `hexadecyliodide`"
+msgstr "`1-iodohexadecane`, `hexadecyliodide`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:748
+msgid "`1-nonanol`, `nonanol`"
+msgstr "`1-nonanol`, `nonanol`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:753
+msgid "`1-octanol`, `octanol`"
+msgstr "`1-octanol`, `octanol`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:758
+msgid "`1-pentanol`, `pentanol`"
+msgstr "`1-pentanol`, `pentanol`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:763
+msgid "`1-propanol`, `propanol`"
+msgstr "`1-propanol`, `propanol`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:768
+msgid "`2,2,4-trimethylpentane`, `isooctane`"
+msgstr "`2,2,4-trimethylpentane`, `isooctane`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:773
+msgid "`2,6-dimethylpyridine`"
+msgstr "`2,6-dimethylpyridine`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:778
+msgid "`2-butanol`, `secbutanol`"
+msgstr "`2-butanol`, `secbutanol`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:783
+msgid "`2-methoxyethanol`, `methoxyethanol`"
+msgstr "`2-methoxyethanol`, `methoxyethanol`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:788
+msgid "`2-methyl-1-propanol`, `isobutanol`"
+msgstr "`2-methyl-1-propanol`, `isobutanol`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:793
+msgid "`2-methylpyridine`, `2methylpyridine`"
+msgstr "`2-methylpyridine`, `2methylpyridine`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:798
+msgid "`2-propanol`, `isopropanol`"
+msgstr "`2-propanol`, `isopropanol`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:803
+msgid "`4-methyl-2-pentanone`, `4methyl2pentanone`"
+msgstr "`4-methyl-2-pentanone`, `4methyl2pentanone`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:808
+msgid "`acetic acid`, `aceticacid`"
+msgstr "`acetic acid`, `aceticacid`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:813
+msgid "`acetone`"
+msgstr "`acetone`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:818
+msgid "`acetonitrile`, `mecn`, `ch3cn`"
+msgstr "`acetonitrile`, `mecn`, `ch3cn`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:823
+msgid "`acetophenone`"
+msgstr "`acetophenone`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:828
+msgid "`aniline`"
+msgstr "`aniline`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:833
+msgid "`anisole`"
+msgstr "`anisole`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:838
+msgid "`benzaldehyde`"
+msgstr "`benzaldehyde`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:843
+msgid "`benzene`"
+msgstr "`benzene`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:848
+msgid "`benzonitrile`"
+msgstr "`benzonitrile`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:853
+msgid "`benzyl alcohol`, `benzylalcohol`"
+msgstr "`benzyl alcohol`, `benzylalcohol`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:858
+msgid "`bromobenzene`"
+msgstr "`bromobenzene`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:863
+msgid "`bromoethane`"
+msgstr "`bromoethane`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:868
+msgid "`bromoform`"
+msgstr "`bromoform`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:873
+msgid "`butanone`"
+msgstr "`butanone`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:878
+msgid "`butyl ethanoate`, `butyl acetate`, `butylacetate`"
+msgstr "`butyl ethanoate`, `butyl acetate`, `butylacetate`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:883
+msgid "`n-butylbenzene`, `butylbenzene`"
+msgstr "`n-butylbenzene`, `butylbenzene`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:888
+msgid "`sec-butylbenzene`, `secbutylbenzene`"
+msgstr "`sec-butylbenzene`, `secbutylbenzene`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:893
+msgid "`tert-butylbenzene`, `tbutylbenzene`"
+msgstr "`tert-butylbenzene`, `tbutylbenzene`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:898
+msgid "`carbon disulfide`, `carbondisulfide`, `cs2`"
+msgstr "`carbon disulfide`, `carbondisulfide`, `cs2`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:903
+msgid "`carbon tetrachloride`, `ccl4`"
+msgstr "`carbon tetrachloride`, `ccl4`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:908
+msgid "`chlorobenzene`"
+msgstr "`chlorobenzene`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:913
+msgid "`chloroform`, `chcl3`"
+msgstr "`chloroform`, `chcl3`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:918
+msgid "`conductor`"
+msgstr "`conductor`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:923
+msgid "`m-cresol`, `mcresol`"
+msgstr "`m-cresol`, `mcresol`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:928
+msgid "`cyclohexane`"
+msgstr "`cyclohexane`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:933
+msgid "`cyclohexanone`"
+msgstr "`cyclohexanone`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:938
+msgid "`decalin`"
+msgstr "`decalin`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:943
+msgid "`n-decane`, `decane`"
+msgstr "`n-decane`, `decane`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:948
+msgid "`dibromomethane`"
+msgstr "`dibromomethane`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:953
+msgid "`dibutylether`"
+msgstr "`dibutylether`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:958
+msgid "`o-dichlorobenzene`, `odichlorobenzene`"
+msgstr "`o-dichlorobenzene`, `odichlorobenzene`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:963
+msgid "`dichloromethane`, `ch2cl2`, `dcm`"
+msgstr "`dichloromethane`, `ch2cl2`, `dcm`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:968
+msgid "`diethyl ether`, `diethylether`"
+msgstr "`diethyl ether`, `diethylether`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:973
+msgid "`diisopropyl ether`, `diisopropylether`"
+msgstr "`diisopropyl ether`, `diisopropylether`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:978
+msgid "`n,n-dimethylacetamide`, `dimethylacetamide`"
+msgstr "`n,n-dimethylacetamide`, `dimethylacetamide`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:983
+msgid "`n,n-dimethylformamide`, `dimethylformamide`, `dmf`"
+msgstr "`n,n-dimethylformamide`, `dimethylformamide`, `dmf`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:988
+msgid "`dimethylsulfoxide`, `dmso`"
+msgstr "`dimethylsulfoxide`, `dmso`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:993
+msgid "`diphenylether`"
+msgstr "`diphenylether`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:998
+msgid "`n-dodecane`, `dodecane`"
+msgstr "`n-dodecane`, `dodecane`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1003
+msgid "`ethanol`"
+msgstr "`ethanol`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1008
+msgid "`ethyl acetate`, `ethylacetate`, `ethanoate`"
+msgstr "`ethyl acetate`, `ethylacetate`, `ethanoate`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1013
+msgid "`ethyl phenyl ether`, `ethoxybenzene`"
+msgstr "`ethyl phenyl ether`, `ethoxybenzene`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1018
+msgid "`ethylbenzene`"
+msgstr "`ethylbenzene`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1023
+msgid "`fluorobenzene`"
+msgstr "`fluorobenzene`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1028
+msgid "`furan`, `furane`"
+msgstr "`furan`, `furane`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1033
+msgid "`n-heptane`, `heptane`"
+msgstr "`n-heptane`, `heptane`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1038
+msgid "`n-hexadecane`, `hexadecane`"
+msgstr "`n-hexadecane`, `hexadecane`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1043
+msgid "`n-hexane`, `hexane`"
+msgstr "`n-hexane`, `hexane`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1048
+msgid "`iodobenzene`"
+msgstr "`iodobenzene`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1053
+msgid "`isopropylbenzene`"
+msgstr "`isopropylbenzene`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1058
+msgid "`p-isopropyltoluene`, `isopropyltoluene`"
+msgstr "`p-isopropyltoluene`, `isopropyltoluene`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1063
+msgid "`mesitylene`"
+msgstr "`mesitylene`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1068
+msgid "`methanol`"
+msgstr "`methanol`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1073
+msgid "`n-methylformamide`, `methylformamide`"
+msgstr "`n-methylformamide`, `methylformamide`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1078
+msgid "`nitrobenzene`, `phno2`"
+msgstr "`nitrobenzene`, `phno2`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1083
+msgid "`nitroethane`"
+msgstr "`nitroethane`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1088
+msgid "`nitromethane`, `meno2`"
+msgstr "`nitromethane`, `meno2`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1093
+msgid "`o-nitrotoluene`, `onitrotoluene`"
+msgstr "`o-nitrotoluene`, `onitrotoluene`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1098
+msgid "`n-nonane`, `nonane`"
+msgstr "`n-nonane`, `nonane`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1103
+msgid "`n-octane`, `octane`"
+msgstr "`n-octane`, `octane`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1108
+msgid "`n-pentadecane`, `pentadecane`"
+msgstr "`n-pentadecane`, `pentadecane`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1113
+msgid "`octanol(wet)`, `wetoctanol`, `woctanol`"
+msgstr "`octanol(wet)`, `wetoctanol`, `woctanol`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1118
+msgid "`n-pentane`, `pentane`"
+msgstr "`n-pentane`, `pentane`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1123
+msgid "`perfluorobenzene`, `hexafluorobenzene`"
+msgstr "`perfluorobenzene`, `hexafluorobenzene`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1128
+msgid "`phenol`"
+msgstr "`phenol`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1133
+msgid "`pyridine`"
+msgstr "`pyridine`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1138
+msgid "`tetrachloroethene`, `c2cl4`"
+msgstr "`tetrachloroethene`, `c2cl4`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1143
+msgid "`tetrahydrofuran`, `thf`"
+msgstr "`tetrahydrofuran`, `thf`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1148
+msgid ""
+"`tetrahydrothiophene-s,s-dioxide`, `tetrahydrothiophenedioxide`, `sulfolane`"
+msgstr ""
+"`tetrahydrothiophene-s,s-dioxide`, `tetrahydrothiophenedioxide`, `sulfolane`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1153
+msgid "`tetralin`"
+msgstr "`tetralin`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1158
+msgid "`toluene`"
+msgstr "`toluene`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1163
+msgid "`tributylphosphate`"
+msgstr "`tributylphosphate`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1168
+msgid "`triethylamine`"
+msgstr "`triethylamine`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1173
+msgid "`n-undecane`, `undecane`"
+msgstr "`n-undecane`, `undecane`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1178
+msgid "`water`, `h2o`"
+msgstr "`water`, `h2o`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1183
+msgid "`xylene`"
+msgstr "`xylene`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1191
+msgid ""
+"If jobs are run over several nodes, the number of cores used by the XTB tool"
+" might be lower than requested via the `PAL` keyword."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1200
+msgid "Simple input keywords for the extended tight-binding methods."
+msgstr "扩展紧束缚方法的简单输入关键字。"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1207
+msgid "`XTB`"
+msgstr "`XTB`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1208
+#: ../../source/contents/modelchemistries/semiempirical.md:1223
+#: ../../source/contents/modelchemistries/semiempirical.md:1226
+msgid "Activates GFN2-xTB"
+msgstr "激活 GFN2-xTB"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1210
+msgid "`XTB0`"
+msgstr "`XTB0`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1211
+#: ../../source/contents/modelchemistries/semiempirical.md:1214
+msgid "Activates GFN0-xTB"
+msgstr "激活 GFN0-xTB"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1213
+msgid "`GFN0-XTB`"
+msgstr "`GFN0-XTB`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1216
+msgid "`XTB1`"
+msgstr "`XTB1`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1217
+#: ../../source/contents/modelchemistries/semiempirical.md:1220
+msgid "Activates GFN1-xTB"
+msgstr "激活 GFN1-xTB"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1219
+msgid "`GFN-XTB`"
+msgstr "`GFN-XTB`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1222
+msgid "`XTB2`"
+msgstr "`XTB2`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1225
+msgid "`GFN2-XTB`"
+msgstr "`GFN2-XTB`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1228
+msgid "`XTBFF`"
+msgstr "`XTBFF`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1229
+#: ../../source/contents/modelchemistries/semiempirical.md:1232
+msgid "Activates GFN-FF"
+msgstr "激活 GFN-FF"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1231
+msgid "`GFN-FF`"
+msgstr "`GFN-FF`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1234
+msgid "`g-xTB`"
+msgstr "`g-xTB`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1235
+msgid "Activates g-xTB. Experimental feature, requires explicit g-xTB binary."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1237
+#: ../../source/contents/modelchemistries/semiempirical.md:1469
+msgid "`ALPB(<solvent>)`"
+msgstr "`ALPB(<solvent>)`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1238
+#: ../../source/contents/modelchemistries/semiempirical.md:1470
+msgid "Activates ALPB solvation for a `<solvent>`, e.g. `ALPB(Water)`"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1240
+msgid "`DDCOSMO(<solvent>)`"
+msgstr "`DDCOSMO(<solvent>)`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1241
+msgid "Activates DDCOSMO solvation for a `<solvent>`, e.g. `DDCOSMO(Water)`"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1243
+msgid "`CPCMX(<solvent>)`"
+msgstr "`CPCMX(<solvent>)`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1244
+msgid "Activates CPCMX solvation for a `<solvent>`, e.g. `CPCMX(Water)`"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1251
+#, python-format
+msgid "`%xtb` block input keywords for the extended tight-binding methods."
+msgstr "扩展紧束缚方法的 `%xtb` 块输入关键字。"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1259
+msgid "`XTBInputString`"
+msgstr "`XTBInputString`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1260
+#: ../../source/contents/modelchemistries/semiempirical.md:1264
+msgid "`\"<string>\"`"
+msgstr "`\"<string>\"`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1261
+msgid "Parse a string to the `otool_xtb` call"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1263
+msgid "`XTBInputString2`"
+msgstr "`XTBInputString2`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1265
+msgid "Parse a second string to the `otool_xtb` call"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1267
+msgid "`NProcs`"
+msgstr "`NProcs`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1268
+#: ../../source/contents/modelchemistries/semiempirical.md:1272
+msgid "`<integer>`"
+msgstr "`<integer>`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1269
+msgid ""
+"Control the number of processors for the `otool_xtb` run; default is ORCA's "
+"`PAL` setting"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1271
+msgid "`MaxCore`"
+msgstr "`MaxCore`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1273
+msgid ""
+"Memory in MB reserved for the `xtb` run; default is ORCA's `maxcore` setting"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1275
+msgid "`Accuracy`"
+msgstr "`Accuracy`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1276
+#: ../../source/contents/modelchemistries/semiempirical.md:1296
+#: ../../source/contents/modelchemistries/semiempirical.md:1308
+msgid "`<real>`"
+msgstr "`<real>`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1277
+msgid ""
+"Accuracy setting for `--acc` in `otool_xtb`; default is ORCA's accuracy × "
+"1.e6"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1279
+msgid "`DoALPB`"
+msgstr "`DoALPB`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1280
+#: ../../source/contents/modelchemistries/semiempirical.md:1288
+#: ../../source/contents/modelchemistries/semiempirical.md:1300
+#: ../../source/contents/modelchemistries/semiempirical.md:1486
+#: ../../source/contents/modelchemistries/semiempirical.md:1490
+#: ../../source/contents/modelchemistries/semiempirical.md:1494
+#: ../../source/contents/modelchemistries/semiempirical.md:1515
+#: ../../source/contents/modelchemistries/semiempirical.md:1519
+msgid "`true`/`false`"
+msgstr "`true`/`false`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1281
+msgid "Activate ALPB solvation in the `xtb` run"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1283
+msgid "`ALPBSolvent`"
+msgstr "`ALPBSolvent`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1284
+#: ../../source/contents/modelchemistries/semiempirical.md:1292
+#: ../../source/contents/modelchemistries/semiempirical.md:1304
+msgid "`\"<solvent>\"`"
+msgstr "`\"<solvent>\"`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1285
+msgid "Control the `<solvent>` used for ALPB"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1287
+msgid "`DoDDCOSMO`"
+msgstr "`DoDDCOSMO`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1289
+msgid "Activate DDCOSMO solvation in the `xtb` run"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1291
+msgid "`DDCOSMOSolvent`"
+msgstr "`DDCOSMOSolvent`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1293
+msgid "Control the `<solvent>` used for DDCOSMO"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1295
+msgid "`Epsilon`"
+msgstr "`Epsilon`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1297
+msgid "Control the dielectric constant, only for ddCOSMO"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1299
+msgid "`DoCPCMX`"
+msgstr "`DoCPCMX`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1301
+msgid "Activate CPCMX solvation in the `xtb` run"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1303
+msgid "`CPCMXSolvent`"
+msgstr "`CPCMXSolvent`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1305
+msgid "Control the `<solvent>` used in CPCMX"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1307
+msgid "`ETemp`"
+msgstr "`ETemp`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1309
+msgid "Control the electronic temperature `--etemp` in `otool_xtb`"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1316
+msgid "Native GFN-xTB and GFN2-xTB"
+msgstr "原生 GFN-xTB 与 GFN2-xTB"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1319
+msgid "Native implementation of GFN1-xTB and GFN2-xTB"
+msgstr "GFN1-xTB 与 GFN2-xTB 的原生实现"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1322
+#, python-brace-format
+msgid ""
+"ORCA features its own native implementation of GFN-xTB and GFN2-xTB. Unlike "
+"the interface to the `xtb` program, the native xTB implementation can use "
+"the {ref}`SCF <sec:essentials.scf>` and {ref}`plotting "
+"<sec:utilities.plots>` infrastructure."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1324
+msgid ""
+"The native xTB methods can be invoked via the `!Native-GFN-xTB`, `!Native-"
+"GFN2-xTB` simple keywords:"
+msgstr "原生 xTB 方法可通过 `!Native-GFN-xTB`、`!Native-GFN2-xTB` 简单关键字调用："
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1335
+msgid ""
+"For a faster SCF restart based on atomic charges and multipole moments, the "
+"native xTB methods write a `basename.xtbw` file. If such an `.xtbw` file is "
+"present, it will be used for the restart instead of the `.gbw` file."
+msgstr ""
+"为了基于原子电荷和多极矩实现更快的 SCF 续算，原生 xTB 方法会写出一个 `basename.xtbw` 文件。如果存在这样的 `.xtbw` "
+"文件，续算时将使用它而非 `.gbw` 文件。"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1339
+msgid "Custom Parameterization"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1341
+msgid ""
+"The native implementations feature the use of custom semiempirical "
+"parameters by reading a JSON parameter file with the name "
+"`basename.xtb.json`. This file has the same format as the JSON file in the "
+"dxtb program ([dxtb documentation](https://dxtb.readthedocs.io/en/latest/)),"
+" and can be generated by writing the internal parameters. Reading and "
+"writing of semiempirical parameters can be turned on and off via the "
+"`%method` block:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1353
+msgid ""
+"By default the parameter file will be named according to the basename of "
+"your calculation (`basename.xtb.json`), but other names can be chosen with "
+"the `XTBParamFile` option in the `%method` block. For a dry run that just "
+"generates the parameter file from default parameters set `WriteXTBParamDry "
+"true`."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1356
+msgid ""
+"Please note that the native xTB implementation does not allow changes in the"
+" basis."
+msgstr "请注意，原生 xTB 实现不允许更改基组。"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1362
+msgid "Spin-Polarized Native xTB"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1364
+#, python-brace-format
+msgid ""
+"The energy expressions of the original GFNn-xTB methods are spin-"
+"independent. Therefore, calculations are typically performed using RHF/RKS-"
+"type wavefunctions, even for open-shell systems. Since spin does not enter "
+"the energy expression, electronic states with higher spin multiplicity will "
+"always be higher in energy compared to the respective low-spin states. This "
+"shortcoming is addressed by the spin-polarized xTB methods. The spin-"
+"polarized variants {cite}`grimme2023spxtb`, termed spGFN1-xTB and "
+"spGFN2-xTB, employ a simple on-site spin-dependent term, which can stabilize"
+" high-spin states and allows for screening of potential high-spin "
+"configurations using xTB methods."
+msgstr ""
+"原始 GFNn-xTB 方法的能量表达式与自旋无关。因此，即使对于开壳层体系，通常也采用 RHF/RKS "
+"型波函数进行计算。由于自旋不进入能量表达式，自旋多重度较高的电子态在能量上总是高于相应的低自旋态。自旋极化 xTB 方法弥补了这一不足。自旋极化变体 "
+"{cite}`grimme2023spxtb` 称为 spGFN1-xTB 和 "
+"spGFN2-xTB，它们采用一个简单的在位自旋依赖项，能够稳定高自旋态，并可用于利用 xTB 方法筛选潜在的高自旋构型。"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1366
+msgid ""
+"The native spin-polarized xTB methods can be invoked via the `!Native-"
+"spGFN1-xTB`, `!Native-spGFN2-xTB` simple keywords:"
+msgstr "原生自旋极化 xTB 方法可通过 `!Native-spGFN1-xTB`、`!Native-spGFN2-xTB` 简单关键字调用："
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1376
+msgid ""
+"Note that the spin-polarization term will only affect high-spin states. The "
+"computational cost increases compared to RHF/RKS-type calculations, as the "
+"underlying UHF/UKS-type wavefunctions require two Fock matrix "
+"diagonalizations instead of one - approximately doubling the cost."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1379
+msgid "SCF with Native xTB"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1381
+msgid ""
+"The native xTB methods, by default, employ special SCF settings that mimic "
+"the SCF procedure of the `xtb` program and override all other ORCA SCF "
+"settings. These special settings take advantage of xTB-specific features, "
+"most notably that the Fock matrix can be constructed from atomic charges and"
+" multipole moments alone. Due to these shortcuts, the special SCF settings "
+"are typically faster for xTB methods than the default ORCA SCF. However, the"
+" default SCF is more robust and may succeed in converging problematic cases "
+"where the `xtb` SCF fails."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1383
+#, python-format
+msgid ""
+"To use the standard ORCA SCF infrastructure instead, set `UseXTBMixer` to "
+"`false` in the `%scf` block:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1391
+msgid ""
+"With the ORCA default SCF infrastructure, challenging electronic structures "
+"can often be converged, but the results should be used with caution. In "
+"cases where SCF convergence has to be forced, the GFNn-xTB Hamiltonians are "
+"often not adequate to describe the system at hand. In such cases, Mulliken "
+"charges should be checked for sanity, and it might be helpful to slightly "
+"adjust the element-wise pair parameters via the parameter file described "
+"above."
+msgstr ""
+"使用 ORCA 默认 SCF 基础设施时，具有挑战性的电子结构通常也能收敛，但结果应谨慎使用。在必须强制 SCF 收敛的情况下，GFNn-xTB "
+"哈密顿量往往不足以描述所研究的体系。此时应检查 Mulliken 电荷是否合理，并且通过上述参数文件对元素对的参数稍作调整可能会有所帮助。"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1394
+msgid "Note that all SCF iterations are direct with xTB methods."
+msgstr "请注意，xTB 方法中的所有 SCF 迭代均为直接方式。"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1398
+msgid "FOD with Native xTB"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1400
+#, python-format
+msgid ""
+"To better account for static correlation, the xTB methods use [finite "
+"temperature SCF](sec:essentials.scf.leanscf.specialfeatures.finitetemp) by "
+"default, with an electronic temperature of 300 K. The corresponding "
+"[fractional occupation number weighted density "
+"(FOD)](sec:spectroscopyproperties.fod) is not printed by default, since 300 "
+"K is too low a temperature to use it as a diagnostic tool. The FOD printout "
+"can be enabled by setting `XTBFOD` to `true` in the `%scf` input block. The "
+"electronic temperature can be controlled - just as for other methods - via "
+"the `SmearTemp` keyword:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1410
+msgid "Solvation in Native xTB"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1412
+#, python-brace-format
+msgid ""
+"The native implementation of xTB includes the ALPB solvation model with the "
+"same solvents available as in the `xtb` program ({ref}`see above "
+"<tab:modelchemistries.semiempirical.xtb.solvation.solvents>`). It is "
+"controlled with the same keywords as the external ALPB via the simple "
+"keyword input:"
+msgstr ""
+"xTB 的原生实现包含 ALPB 溶剂化模型，其可用溶剂与 `xtb` 程序中相同（{ref}`see above "
+"<tab:modelchemistries.semiempirical.xtb.solvation.solvents>`）。它通过简单关键字输入进行控制，所用关键字与外置"
+" ALPB 相同："
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1418
+#, python-brace-format
+msgid ""
+"In addition, the native implementations can be used with other "
+"{ref}`solvation models <sec:essentials.solvationmodels>` available in ORCA, "
+"but one should consider that the CPCM and SMD models are quite expensive "
+"compared to an xTB calculation, and therefore the faster ALPB solvation "
+"model is recommended."
+msgstr ""
+"此外，原生实现还可以与 ORCA 中其他 {ref}`solvation models "
+"<sec:essentials.solvationmodels>` 联合使用，但应注意与 xTB 计算相比，CPCM 和 SMD "
+"模型的开销相当大，因此推荐使用更快的 ALPB 溶剂化模型。"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1426
+msgid "Simple input keywords for the native extended tight-binding methods."
+msgstr "原生扩展紧束缚方法的简单输入关键字。"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1433
+msgid "`Native-xTB`"
+msgstr "`Native-xTB`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1434
+#: ../../source/contents/modelchemistries/semiempirical.md:1458
+#: ../../source/contents/modelchemistries/semiempirical.md:1464
+msgid "Activates native GFN2-xTB"
+msgstr "激活原生 GFN2-xTB"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1436
+msgid "`Native-spxTB`"
+msgstr "`Native-spxTB`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1437
+#: ../../source/contents/modelchemistries/semiempirical.md:1461
+#: ../../source/contents/modelchemistries/semiempirical.md:1467
+msgid "Activates native spGFN2-xTB"
+msgstr "激活原生 spGFN2-xTB"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1439
+msgid "`Native-xTB1`"
+msgstr "`Native-xTB1`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1440
+#: ../../source/contents/modelchemistries/semiempirical.md:1446
+#: ../../source/contents/modelchemistries/semiempirical.md:1452
+msgid "Activates native GFN1-xTB"
+msgstr "激活原生 GFN1-xTB"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1442
+msgid "`Native-spxTB1`"
+msgstr "`Native-spxTB1`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1443
+#: ../../source/contents/modelchemistries/semiempirical.md:1449
+#: ../../source/contents/modelchemistries/semiempirical.md:1455
+msgid "Activates native spGFN1-xTB"
+msgstr "激活原生 spGFN1-xTB"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1445
+msgid "`Native-GFN-xTB`"
+msgstr "`Native-GFN-xTB`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1448
+msgid "`Native-spGFN-xTB`"
+msgstr "`Native-spGFN-xTB`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1451
+msgid "`Native-GFN1-xTB`"
+msgstr "`Native-GFN1-xTB`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1454
+msgid "`Native-spGFN1-xTB`"
+msgstr "`Native-spGFN1-xTB`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1457
+msgid "`Native-xTB2`"
+msgstr "`Native-xTB2`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1460
+msgid "`Native-spxTB2`"
+msgstr "`Native-spxTB2`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1463
+msgid "`Native-GFN2-XTB`"
+msgstr "`Native-GFN2-XTB`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1466
+msgid "`Native-spGFN2-XTB`"
+msgstr "`Native-spGFN2-XTB`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1477
+msgid ""
+"`%method` block input keywords for the native extended tight-binding "
+"methods."
+msgstr "原生扩展紧束缚方法的 `%method` 块输入关键字。"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1485
+msgid "`WriteXTBParam`"
+msgstr "`WriteXTBParam`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1487
+msgid "Write semiempirical parameters to an xtb.json file"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1489
+msgid "`WriteXTBParamDry`"
+msgstr "`WriteXTBParamDry`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1491
+msgid "Write semiempirical parameters to an xtb.json file and abort"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1493
+msgid "`ReadXTBParam`"
+msgstr "`ReadXTBParam`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1495
+msgid "Read semiempirical parameters from an xtb.json file"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1497
+msgid "`XTBParamFile`"
+msgstr "`XTBParamFile`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1498
+msgid "`\"filename.xtb.json\"`"
+msgstr "`\"filename.xtb.json\"`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1499
+msgid "Specify the xtb.json filename as `\"filename.xtb.json\"`"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1506
+#, python-format
+msgid ""
+"`%scf` block input keywords for the native extended tight-binding methods."
+msgstr "原生扩展紧束缚方法的 `%scf` 块输入关键字。"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1514
+msgid "`XTBFOD`"
+msgstr "`XTBFOD`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1516
+msgid "Enable FOD printout"
+msgstr "启用 FOD 打印输出"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1518
+msgid "`UseXTBMixer`"
+msgstr "`UseXTBMixer`"
+
+#: ../../source/contents/modelchemistries/semiempirical.md:1520
+msgid "Use special SCF settings similar to those in `xtb`"
+msgstr ""

@@ -1,0 +1,1533 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:4
+msgid "Overview on ORCA's Multiscale Implementation"
+msgstr "ORCA 多尺度实现概览"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:6
+msgid ""
+"ORCA features five primary methods suitable for diverse applications such as"
+"  proteins, DNA, large molecules, explicit solvation, and crystalline "
+"solids:"
+msgstr "ORCA 提供五种主要方法，适用于蛋白质、DNA、大分子、显式溶剂化和晶态固体等多种应用："
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:9
+msgid ""
+"[Additive QM/MM](sec:multiscalesimulations.add_qmmm) for proteins and "
+"DNA/RNA."
+msgstr "[加性 QM/MM](sec:multiscalesimulations.add_qmmm)，用于蛋白质和 DNA/RNA。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:11
+msgid ""
+"[QM1/QM2](sec:multiscalesimulations.oniom2) (2-layered ONIOM) for small "
+"proteins, RNA, large molecules and explicit solvation."
+msgstr ""
+"[QM1/QM2](sec:multiscalesimulations.oniom2)（双层 ONIOM），用于小蛋白、RNA、大分子和显式溶剂化。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:13
+msgid ""
+"[QM1/QM2/MM](sec:multiscalesimulations.oniom3) (3-layered ONIOM) for "
+"proteins and DNA/RNA."
+msgstr ""
+"[QM1/QM2/MM](sec:multiscalesimulations.oniom3)（三层 ONIOM），用于蛋白质和 DNA/RNA。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:15
+msgid ""
+"[MOL-CRYSTAL-QMMM](sec:multiscalesimulations.mol-cryst-qmmm) for molecular "
+"crystals."
+msgstr "[MOL-CRYSTAL-QMMM](sec:multiscalesimulations.mol-cryst-qmmm) 用于分子晶体。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:17
+msgid ""
+"[IONIC-CRYSTAL-QMMM](sec:multiscalesimulations.ionic-cryst-qmmm) for "
+"semiconductors and insulators."
+msgstr ""
+"[IONIC-CRYSTAL-QMMM](sec:multiscalesimulations.ionic-cryst-qmmm) 用于半导体和绝缘体。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:19
+msgid ""
+"All methods integrate seamlessly with other ORCA modules, simplifying the "
+"preparation and execution of multiscale calculations."
+msgstr "所有方法都能与其他 ORCA 模块无缝集成，简化了多尺度计算的准备与执行。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:21
+msgid ""
+"The multiscale features are optimally connected to all other modules and "
+"tools available in ORCA  allowing the user to handle multiscale calculations"
+" from a QM-centric perspective in a simple and efficient way, with a focus "
+"on simplifying the process to prepare, set up and run multiscale "
+"calculations. Since version 6.1 ORCA provides an automated tool for setting "
+"up QM and active regions, which is described "
+"[here](sec:multiscalesimulations.qmmm-regions-automated)."
+msgstr ""
+"多尺度功能与 ORCA 中所有其他可用模块和工具实现了最优衔接，使用户能够以简单高效的方式、从以 QM "
+"为中心的视角处理多尺度计算，重点在于简化多尺度计算的准备、设置和运行流程。自 6.1 版起，ORCA 提供了一个用于自动设置 QM "
+"区域和活性区域的工具，相关描述见[此处](sec:multiscalesimulations.qmmm-regions-automated)。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:28
+msgid ""
+"From the input side all methods share a common set of concepts and keywords,"
+" which will be outlined in this section. In subsequent sections the "
+"different methods are described and further input options are discussed."
+msgstr "从输入方面来看，所有方法共享一组通用的概念和关键字，本节将对此加以概述。后续各节将介绍不同的方法，并讨论更多输入选项。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:33
+msgid "Combining Multiscale Features with other ORCA Features"
+msgstr "多尺度功能与其他 ORCA 功能的结合"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:35
+msgid ""
+"The multiscale features can be used together with all other possible ORCA "
+"methods:"
+msgstr "多尺度功能可以与所有其他可用的 ORCA 方法结合使用："
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:38
+msgid ""
+"**Single Point Calculations**: Use all kinds of available electronic "
+"structure methods as QM method."
+msgstr "**单点计算**：使用各种可用的电子结构方法作为 QM 方法。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:41
+msgid ""
+"**Optimization**: Use all kinds of [geometry "
+"optimizations](sec:structurereactivity.optimization)  with all kinds of "
+"constraints, TS optimization, relaxed surface scans, and the ScanTS feature."
+" Use the L-Opt and L-OptH features including the combination of all kinds of"
+" fragment optimizations (fix fragments, relax fragments, relax only specific"
+" elements in fragments, treat a fragment as a rigid body)."
+msgstr ""
+"**优化**：使用各种[几何优化](sec:structurereactivity.optimization)，支持各类约束、过渡态优化、弛豫势能面扫描以及"
+" ScanTS 功能。使用 L-Opt 和 L-OptH "
+"功能，包括各种片段优化的组合（固定片段、弛豫片段、只弛豫片段中的特定元素、将片段作为刚体处理）。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:49
+msgid ""
+"**Transition States and Minimum Energy Paths**: Use all kinds of [Nudged-"
+"Elastic Band calculations](sec:structurereactivity.optimization.neb) Nudged-"
+"Elastic Band calculations (Fast-NEB-TS, NEB, NEB-CI, NEB-TS, including their"
+" ZOOM variants) and Intrinsic Reaction Coordinate calculations. (not "
+"implemented for `MOL-CRYSTAL-QMMM` and `IONIC-CRYSTAL-QMMM`)"
+msgstr ""
+"**过渡态与最小能量路径**：使用各种[轻推弹性带计算](sec:structurereactivity.optimization.neb)轻推弹性带计算（Fast-"
+"NEB-TS、NEB、NEB-CI、NEB-TS，包括其 ZOOM 变体）以及内禀反应坐标计算。（`MOL-CRYSTAL-QMMM` 和 "
+"`IONIC-CRYSTAL-QMMM` 未实现此功能）"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:54
+msgid ""
+"**Conformational Searches**: Conformational Searches can be run with ORCA's "
+"[GOAT](sec:structurereactivity.GOAT) module."
+msgstr "**构象搜索**：构象搜索可以使用 ORCA 的 [GOAT](sec:structurereactivity.GOAT) 模块进行。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:56
+#, python-brace-format
+msgid ""
+"**Frequency Calculations**: Use regular [frequency "
+"calculations](sec:structurereactivity.frequencies). If required, ORCA "
+"automatically switches on the "
+"{ref}`sec:structurereactivity.geomopt.partialhess` (PHVA) "
+"{cite}`li2002theor` calculation. (not tested for `IONIC-CRYSTAL-QMMM`)"
+msgstr ""
+"**振动频率计算**：使用常规的[振动频率计算](sec:structurereactivity.frequencies)。如有需要，ORCA "
+"会自动开启 "
+"{ref}`sec:structurereactivity.geomopt.partialhess`（PHVA）{cite}`li2002theor` "
+"计算。（`IONIC-CRYSTAL-QMMM` 未测试此功能）"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:60
+msgid ""
+"**Molecular Dynamics**: Use the [Molecular Dynamics](sec:moldyn) (MD) module"
+" for Born-Oppenheimer MD (BOMD) with QM/MM in combination with all kinds of "
+"electronic structure methods. (not implemented for `MOL-CRYSTAL-QMMM` and "
+"`IONIC-CRYSTAL-QMMM`)"
+msgstr ""
+"**分子动力学**：使用[分子动力学](sec:moldyn)（MD）模块，在 QM/MM 中结合各种电子结构方法进行 Born-Oppenheimer"
+" MD（BOMD）。（`MOL-CRYSTAL-QMMM` 和 `IONIC-CRYSTAL-QMMM` 未实现此功能）"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:65
+msgid ""
+"**Property Calculation**: All kinds of regular property calculations are "
+"available. For electrostatic embedding the electron density is automatically"
+" perturbed by the surrounding point charges."
+msgstr "**性质计算**：所有常规性质计算均可用。在静电嵌入中，电子密度会自动被周围的点电荷微扰。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:69
+msgid ""
+"**Excited State Calculations**: Use all kinds of [excited state "
+"calculations](sec:spectroscopyproperties.tddft) (TD-DFT, EOM, single point "
+"calculations, optimizations, frequencies)."
+msgstr ""
+"**激发态计算**：使用各种[激发态计算](sec:spectroscopyproperties.tddft)（TD-"
+"DFT、EOM、单点计算、优化、振动频率计算）。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:72
+msgid "Required Settings for a Multiscale Simulation"
+msgstr "多尺度模拟的必需设置"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:74
+msgid "In the following, the basic concepts are introduced."
+msgstr "下面介绍基本概念。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:76
+#, python-brace-format
+msgid ""
+"**QM atoms**: The user can define the QM region either directly, or via "
+"flags in a pdb file. See {ref}`sec:multiscalesimulations.qmmm-regions`. For "
+"an automated buildup  of the QM region with miminal user input see "
+"[here](sec:multiscalesimulations.qmmm-regions-automated)."
+msgstr ""
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:80
+msgid ""
+"**Active Atoms**: The user can choose an active region, e.g. for geometry "
+"optimizations the atoms that are optimized, for a frequency calculation the "
+"atoms that are allowed to vibrate for the PHVA, or for an MD run the atoms "
+"that are propagated. More background is  provided "
+"[here](sec:multiscalesimulations.qmmm-active). Input options on how to "
+"define the active region in an [automated](sec:multiscalesimulations.qmmm-"
+"regions-automated) way  or in an [explicit](sec:multiscalesimulations.qmmm-"
+"regions-explicit) way are provided below."
+msgstr ""
+"**活性原子**：用户可以选择一个活性区域，例如几何优化中被优化的原子、振动频率计算中 PHVA 允许振动的原子，或 MD "
+"运行中随时间传播的原子。更多背景信息见[此处](sec:multiscalesimulations.qmmm-"
+"active)。下文给出了以[自动](sec:multiscalesimulations.qmmm-regions-"
+"automated)方式或[显式](sec:multiscalesimulations.qmmm-regions-"
+"explicit)方式定义活性区域的输入选项。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:88
+msgid "A minimal user input for an ONIOM2 type calculation looks like this."
+msgstr "ONIOM2 类型计算的极简用户输入如下所示。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:100
+#, python-brace-format
+msgid ""
+"Other aspects that often need to be addressed for multiscale simulations are"
+" treated automatically and with reasonable defaults- which can, of course, "
+"be controlled by the user. The **boundary treatment**, i.e. bonds that have "
+"to be cut between QM and MM region, and  the treatment of overpolarization "
+"is covered in the paragraph {ref}`sec:multiscalesimulations.qmmm-boundary`. "
+"Available **embedding types** are discussed in section "
+"{ref}`sec:multiscalesimulations.qmmm-embedding`. **QM2 atoms**, which define"
+" the low-level region in 3-layer ONIOM calculations, are discussed in  "
+"section {ref}`sec:multiscalesimulations.oniom-qm2atoms`."
+msgstr ""
+"多尺度模拟中经常需要处理的其他方面都会被自动处理并采用合理的默认值——当然，用户也可以控制这些设置。**边界处理**（即在 QM 区域与 MM "
+"区域之间必须切断的键）以及过极化的处理在 {ref}`sec:multiscalesimulations.qmmm-boundary` "
+"段落中介绍。可用的**嵌入类型**在 {ref}`sec:multiscalesimulations.qmmm-embedding` "
+"一节中讨论。**QM2 原子**定义了三层 ONIOM 计算中的低层区域，在 "
+"{ref}`sec:multiscalesimulations.oniom-qm2atoms` 一节中讨论。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:108
+#, python-brace-format
+msgid ""
+"Detailed information on the different available input and runtime options "
+"and additionally available keywords (see "
+"{ref}`sec:multiscalesimulations.qmmm-keywords`) are given below."
+msgstr ""
+"下面给出有关各种可用输入和运行时选项以及其他可用关键字的详细信息（参见 {ref}`sec:multiscalesimulations.qmmm-"
+"keywords`）。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:113
+msgid ""
+"In order to check the multiscale setup done by ORCA, without the need to run"
+" the entire simulation, you can  invoke the keyword `! QMMMSetup`.  This "
+"makes sure that ORCA stops after the multiscale preparation. The information"
+" on the QMMM setup is  printed in the output, and  a file with the QM region"
+" including link atoms is stored (`basename_QM.xyz`)."
+msgstr ""
+"为了检查 ORCA 完成的多尺度设置而无需运行整个模拟，可以调用关键字 `! QMMMSetup`。这会确保 ORCA 在多尺度准备完成后停止。QMMM"
+" 设置的信息会打印在输出中，并且会存储一个包含连接原子的 QM 区域文件（`basename_QM.xyz`）。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:121
+msgid "QM and Active Region Definition"
+msgstr "QM 区域与活性区域的定义"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:123
+msgid "QM and active region atoms can be defined in three different ways:"
+msgstr "QM 区域和活性区域的原子可以用三种不同的方式定义："
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:125
+msgid "Explicit definition of all atom indices."
+msgstr "显式定义所有原子索引。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:126
+msgid ""
+"Defining the most important atoms (the `core` atoms) and ORCA determines the"
+" full QM and active region."
+msgstr "定义最重要的原子（`core` 原子），由 ORCA 确定完整的 QM 区域和活性区域。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:127
+msgid "Definition in a pdb file."
+msgstr "在 pdb 文件中定义。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:130
+msgid "Explicit Definition of QM and Active Region"
+msgstr "QM 区域与活性区域的显式定义"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:131
+msgid ""
+"The QM and active region can be directly defined in the input as shown in "
+"the following example:"
+msgstr "QM 区域和活性区域可以直接在输入中定义，如下例所示："
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:142
+msgid "Automated Definition of QM and Active Region"
+msgstr "QM 区域与活性区域的自动定义"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:144
+msgid ""
+"A standard approach in the QMMM scientific literature for defining QM and "
+"active regions involves:"
+msgstr "QMMM 科学文献中定义 QM 区域和活性区域的标准做法包括："
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:146
+msgid "Identifying Important Atoms or Functional Groups"
+msgstr "识别重要的原子或官能团"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:148
+msgid "Examples include:"
+msgstr "例如："
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:149
+msgid "Atoms involved directly in bond formation or breakage."
+msgstr "直接参与键形成或断裂的原子。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:150
+msgid "Functional groups essential for spectroscopy."
+msgstr "对光谱学至关重要的官能团。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:151
+msgid "Metal ions central to catalytic activities."
+msgstr "对催化活性至关重要的金属离子。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:152
+msgid "Entire molecules or ligands binding to proteins."
+msgstr "与蛋白质结合的完整分子或配体。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:153
+msgid "*Additional criteria as necessary.*"
+msgstr "*以及其他必要的判据。*"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:155
+msgid "Including Surrounding Atoms"
+msgstr "纳入周围原子"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:157
+msgid ""
+"Include all atoms within a defined spatial distance around these important "
+"atoms."
+msgstr "将这些重要原子周围设定空间距离内的所有原子都包括进来。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:159
+msgid "Applying Rules to Avoid Artifacts"
+msgstr "应用规则以避免假象"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:161
+msgid "Specifically ensure that:"
+msgstr "具体而言，需确保："
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:162
+msgid ""
+"The boundary between QM and MM regions cuts through a non-polarized single "
+"bond."
+msgstr "QM 区域与 MM 区域之间的边界穿过的是非极化单键。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:163
+msgid ""
+"The topological distance between two QM-MM cuts (the MM gap) is sufficiently"
+" large,"
+msgstr "两个 QM-MM 切断点之间的拓扑距离（MM 间隙）足够大，"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:164
+msgid "preventing overly close placement of link atoms."
+msgstr "从而防止连接原子的放置过于接近。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:168
+msgid "Automated procedure in ORCA 6.1"
+msgstr "ORCA 6.1 中的自动化流程"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:169
+msgid ""
+"In ORCA 6.1, an automatic scheme has been developed to manage this multistep"
+" process.  Users specify only key atoms (**core** atoms) that define the "
+"core part of the QM and active regions."
+msgstr ""
+"ORCA 6.1 开发了一套自动方案来管理这一多步骤流程。用户只需指定定义 QM 区域和活性区域核心部分的关键原子（**core** 原子）。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:172
+msgid "ORCA requires:"
+msgstr "ORCA 需要："
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:173
+msgid "Knowledge of the system's **topology**."
+msgstr "了解体系的**拓扑**。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:174
+msgid "Information about **functional groups** within the system."
+msgstr "掌握体系内**官能团**的信息。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:176
+msgid ""
+"Using the newly introduced [fragmentation "
+"procedure](sec:essentials.fragmentation), ORCA  automatically determines "
+"this information at the start of the calculation. Functional groups are  "
+"stored as separate fragments based on the user-selected fragmentation "
+"procedure."
+msgstr ""
+"借助新引入的[片段化流程](sec:essentials.fragmentation)，ORCA "
+"会在计算开始时自动确定这些信息。官能团根据用户选择的片段化流程作为独立的片段存储。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:180
+msgid ""
+"Steps of the Automated Procedure (Illustrated for QM Region; analogous steps"
+" apply for active regions)"
+msgstr "自动化流程的步骤（以 QM 区域为例说明；活性区域采用类似步骤）"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:182
+msgid "Accept user-defined input `QMCoreAtoms`."
+msgstr "接受用户定义的输入 `QMCoreAtoms`。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:183
+msgid ""
+"If `QMCore_Type` is `Fragments`, extend `QMCoreAtoms` to entire fragments, "
+"producing an updated `QMCoreAtoms` set."
+msgstr ""
+"如果 `QMCore_Type` 为 `Fragments`，则将 `QMCoreAtoms` 扩展到整个片段，得到更新后的 `QMCoreAtoms`"
+" 集合。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:184
+msgid ""
+"Determine all atoms within `QMCore_Extension` Å around `QMCoreAtoms`, "
+"yielding `QMAtoms`."
+msgstr "确定 `QMCoreAtoms` 周围 `QMCore_Extension` Å 以内的所有原子，得到 `QMAtoms`。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:185
+msgid ""
+"If `QMCoreExtension_Type` is `Fragments`, extend `QMAtoms` to entire "
+"fragments, updating the set again."
+msgstr "如果 `QMCoreExtension_Type` 为 `Fragments`，则将 `QMAtoms` 扩展到整个片段，再次更新该集合。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:186
+msgid ""
+"Include any explicitly user-defined atoms (`QMAtoms`) in the automatically "
+"generated set."
+msgstr "将任何用户显式定义的原子（`QMAtoms`）并入自动生成的集合。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:187
+msgid ""
+"If `CheckAutoFragForQMGaps` is `true`, verify no topologically close QM "
+"atoms are separated by fewer MM atoms than `QMGap_MinLength`. If so, add "
+"necessary connecting fragments to `QMAtoms`."
+msgstr ""
+"如果 `CheckAutoFragForQMGaps` 为 `true`，则核实拓扑上相近的 QM 原子没有被少于 `QMGap_MinLength` "
+"个 MM 原子隔开。若是，则将必要的连接片段加入 `QMAtoms`。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:188
+msgid ""
+"If `CheckAutoFragBoundaries` is `true`, ensure that QM-MM boundaries do not "
+"cut polarized or problematic bonds."
+msgstr "如果 `CheckAutoFragBoundaries` 为 `true`，则确保 QM-MM 边界不会切断极化的或有问题的键。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:189
+msgid "Repeat steps 6 and 7 until no further fragments need addition."
+msgstr "重复步骤 6 和 7，直到不需要再添加片段为止。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:192
+msgid ""
+"You can add the keyword `QMMMSetup` to your input. This allows you to check "
+"the autogenerated QM region (`basename_QM.xyz`) and verify the charge and "
+"multiplicity required for the actual multiscale calculation. that is needed "
+"for the actual multiscale calculation."
+msgstr ""
+"可以在输入中添加关键字 `QMMMSetup`。这样即可检查自动生成的 QM "
+"区域（`basename_QM.xyz`），并核实实际多尺度计算所需的电荷和多重度，即实际多尺度计算所需的数值。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:196
+msgid ""
+"The automated QM and active region setup can be defined in the input as "
+"shown in the following example:"
+msgstr "自动的 QM 区域和活性区域设置可以在输入中定义，如下例所示："
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:214
+msgid ""
+"QM region for QMCoreAtom 2032. Left is the QM region in ball-and-stick style"
+" as part of the full system in cartoon style, right is the QM region with "
+"link atoms."
+msgstr ""
+"QMCoreAtom 2032 的 QM 区域。左侧为以球棍样式显示的 QM 区域（作为卡通样式显示的完整体系的一部分），右侧为带有连接原子的 QM "
+"区域。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:216
+msgid ""
+"In the above example, which is a ligand bound to RNA, we first define the "
+"fragments using  the [fragmentator](sec:essentials.fragmentation)) using RNA"
+" specific groups and functional groups (for the ligand), and then build the "
+"QM and active  region around the ligand (atom 2032 is an atom of the "
+"ligand)."
+msgstr ""
+"在上面的例子中，体系是一个与 RNA 结合的配体。我们首先使用 "
+"[fragmentator](sec:essentials.fragmentation))、借助 RNA "
+"特异的基团以及官能团（针对配体）来定义片段，然后围绕该配体构建 QM 区域和活性区域（原子 2032 是配体的一个原子）。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:239
+msgid ""
+"QM region for QMCoreAtoms 183 and 2745. Left is the QM region in ball-and-"
+"stick style as part of the full system in cartoon style, right is the QM "
+"region with link atoms."
+msgstr ""
+"QMCoreAtoms 183 和 2745 的 QM 区域。左侧为以球棍样式显示的 QM "
+"区域（作为卡通样式显示的完整体系的一部分），右侧为带有连接原子的 QM 区域。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:241
+msgid ""
+"In the above example, involving a covalent ligand bound within a protein "
+"active site, we first define the fragments using  the "
+"[fragmentator](sec:essentials.fragmentation), specifying protein-specific "
+"groups and functional groups for  ligands and cofactors. We then construct "
+"the QM and active regions around the two critical atoms directly involved in"
+"  the covalent binding process: atom `183` from the Cys reside, and atom "
+"`2745` from the covalently binding ligand."
+msgstr ""
+"在上面的例子中，一个共价配体结合在蛋白质活性位点内。我们首先使用 "
+"[fragmentator](sec:essentials.fragmentation) "
+"定义片段，为配体和辅因子指定蛋白质特异的基团和官能团。然后我们围绕共价结合过程中直接涉及的两个关键原子构建 QM 区域和活性区域：来自 Cys "
+"残基的原子 `183`，以及来自共价结合配体的原子 `2745`。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:255
+msgid "Options to automatically define the QM and active region."
+msgstr "自动定义 QM 区域和活性区域的选项。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:258
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:433
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:705
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:767
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:866
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:259
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:434
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:706
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:768
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:867
+msgid "Options"
+msgstr "选项"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:260
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:435
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:474
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:500
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:707
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:769
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:868
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:261
+msgid "`QMCOREATOMS`"
+msgstr "`QMCOREATOMS`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:262
+#, python-brace-format
+msgid "`{ints...}`"
+msgstr "`{ints...}`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:263
+msgid ""
+"Defines the core atoms of the QM region. Single indices can be given as `int"
+" int`. Ranges of atom indices can be provided as `int:int`. All these can be"
+" combined."
+msgstr "定义 QM 区域的核心原子。单个索引可以写为 `int int`，原子索引范围可以写为 `int:int`，二者可以组合使用。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:264
+msgid "`ACTIVECOREATOMS`"
+msgstr "`ACTIVECOREATOMS`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:265
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:891
+#, python-brace-format
+msgid "`{ints}`"
+msgstr "`{ints}`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:266
+msgid "Defines the core atoms of the active region."
+msgstr "定义活性区域的核心原子。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:267
+msgid "`Frag`"
+msgstr "`Frag`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:268
+msgid "As defined [here](sec:essentials.fragmentation)"
+msgstr "定义见[此处](sec:essentials.fragmentation)"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:270
+msgid "`QMCore_Type`"
+msgstr "`QMCore_Type`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:271
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:277
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:295
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:301
+msgid "`Fragments`"
+msgstr "`Fragments`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:272
+msgid ""
+"(Default) Take as QM core the atoms that the user defines plus all atoms of "
+"the fragments which they belong to."
+msgstr "（默认）将用户定义的原子加上这些原子所属片段的全部原子作为 QM 核心。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:274
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:280
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:298
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:304
+msgid "`Atoms`"
+msgstr "`Atoms`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:275
+msgid "Take as QM core only the atoms that the user defines."
+msgstr "仅将用户定义的原子作为 QM 核心。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:276
+msgid "`QMCoreExtension_Type`"
+msgstr "`QMCoreExtension_Type`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:278
+msgid ""
+"(Default) Take as `QMAtoms` the atoms that belong to fragments which have at"
+" least one atom which has a distance of less than `QMCore_Extension` to any "
+"of the `QMCoreAtoms`."
+msgstr ""
+"（默认）将满足以下条件的片段中的所有原子作为 `QMAtoms`：该片段至少有一个原子与任一 `QMCoreAtoms` 的距离小于 "
+"`QMCore_Extension`。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:281
+msgid ""
+"Take as `QMAtoms` the atoms that have a distance of less than "
+"`QMCore_Extension` to any of the `QMCoreAtoms`."
+msgstr "将与任一 `QMCoreAtoms` 的距离小于 `QMCore_Extension` 的原子作为 `QMAtoms`。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:282
+msgid "`QMCore_Extension`"
+msgstr "`QMCore_Extension`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:283
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:307
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:734
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:738
+msgid "`real`"
+msgstr "`real`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:284
+msgid ""
+"Distance by how much the QM core is extended to yield `QMAtoms`. Default "
+"`3.`"
+msgstr "将 QM 核心扩展该距离以得到 `QMAtoms`。默认 `3.`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:285
+msgid "`CheckAutoFragForQMGaps`"
+msgstr "`CheckAutoFragForQMGaps`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:286
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:292
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:310
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:313
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:873
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:876
+msgid "`true`/`false`"
+msgstr "`true`/`false`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:287
+msgid ""
+"Check whether two QM atoms show a QM gap, i.e. which are topologically "
+"connected by more than `QMGap_MinLength` MM atoms and if so, add the "
+"connecting fragments to `QMAtoms`."
+msgstr ""
+"检查两个 QM 原子之间是否出现 QM 间隙，即二者在拓扑上由多于 `QMGap_MinLength` 个 MM "
+"原子相连；若是，则将起连接作用的片段加入 `QMAtoms`。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:288
+msgid "`QMGap_MinLength`"
+msgstr "`QMGap_MinLength`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:289
+msgid "`0` to `6`"
+msgstr "`0` 到 `6`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:290
+msgid ""
+"Topological distance between two QM atoms which determines whether the "
+"connecting MM atoms are considered as a QM gap. Default `3`"
+msgstr "两个 QM 原子之间的拓扑距离，用于判定连接它们的 MM 原子是否被看作 QM 间隙。默认 `3`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:291
+msgid "`CheckAutoFragBoundaries`"
+msgstr "`CheckAutoFragBoundaries`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:293
+msgid ""
+"Check whether a QM-MM bond is an unpolar single bond. If not, add the MM "
+"atom's fragment to `QMAtoms`."
+msgstr "检查 QM-MM 键是否为非极性单键。若不是，则将 MM 原子所在的片段加入 `QMAtoms`。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:294
+msgid "`ActiveCore_Type`"
+msgstr "`ActiveCore_Type`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:296
+msgid ""
+"(Default) Take as active core the atoms that the user defines plus all atoms"
+" of the fragments which they belong to."
+msgstr "（默认）将用户定义的原子加上这些原子所属片段的全部原子作为活性核心。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:299
+msgid "Take as active core only the atoms that the user defines."
+msgstr "仅将用户定义的原子作为活性核心。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:300
+msgid "`ActiveCoreExtension_Type`"
+msgstr "`ActiveCoreExtension_Type`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:302
+msgid ""
+"(Default) Take as `ActiveAtoms` the atoms that belong to fragments which "
+"have at least one atom which has a distance of less than "
+"`ActiveCore_Extension` to any of the `ActiveCoreAtoms`."
+msgstr ""
+"（默认）将满足以下条件的片段中的所有原子作为 `ActiveAtoms`：该片段至少有一个原子与任一 `ActiveCoreAtoms` 的距离小于 "
+"`ActiveCore_Extension`。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:305
+msgid ""
+"Take as `ActiveAtoms` the atoms that have a distance of less than "
+"`ActiveCore_Extension` to any of the `ActiveCoreAtoms`."
+msgstr ""
+"将与任一 `ActiveCoreAtoms` 的距离小于 `ActiveCore_Extension` 的原子作为 `ActiveAtoms`。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:306
+msgid "`ActiveCore_Extension`"
+msgstr "`ActiveCore_Extension`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:308
+msgid ""
+"Distance by how much the active core is extended to yield `ActiveAtoms`. "
+"Default `5.`"
+msgstr "将活性核心扩展该距离以得到 `ActiveAtoms`。默认 `5.`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:309
+msgid "`CheckAutoFragForQMGaps_Active`"
+msgstr "`CheckAutoFragForQMGaps_Active`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:311
+msgid ""
+"Check whether two active atoms show a gap, i.e. they are topologically "
+"connected by more than `QMGap_MinLength` non-active atoms and if so, add the"
+" connecting fragments to `ActiveAtoms`."
+msgstr ""
+"检查两个活性原子之间是否出现间隙，即二者在拓扑上由多于 `QMGap_MinLength` 个非活性原子相连；若是，则将起连接作用的片段加入 "
+"`ActiveAtoms`。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:312
+msgid "`CheckAutoFragBoundaries_Active`"
+msgstr "`CheckAutoFragBoundaries_Active`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:314
+msgid ""
+"Check whether an active-nonactive bond is an unpolar single bond. If not, "
+"add the non-active atom's fragment to `ActiveAtoms`."
+msgstr "检查活性原子与非活性原子之间的键是否为非极性单键。若不是，则将非活性原子所在的片段加入 `ActiveAtoms`。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:322
+msgid ""
+"Automated setup can be combined with explicit definition of QM or active "
+"atoms via `QMAtoms` and `ActiveAtoms`."
+msgstr "自动设置可以与通过 `QMAtoms` 和 `ActiveAtoms` 显式定义 QM 原子或活性原子相结合。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:326
+msgid "Definition of QM and Active Region via pdb file"
+msgstr "通过 pdb 文件定义 QM 区域与活性区域"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:327
+msgid ""
+"The QM and active region can be defined in the pdb file as shown in the "
+"following example:"
+msgstr "QM 区域和活性区域可以在 pdb 文件中定义，如下例所示："
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:339
+msgid ""
+"If `Use_QM_InfoFromPDB` or `Use_Active_InfoFromPDB` is set to true, a pdb "
+"file should be used for the structural input. QM atoms are defined via 1 in "
+"the occupancy column, MM atoms via 0. Active atoms are defined via 1 in the "
+"B-factor column, non-active atoms via 0."
+msgstr ""
+"如果 `Use_QM_InfoFromPDB` 或 `Use_Active_InfoFromPDB` 设为 true，则应使用 pdb "
+"文件作为结构输入。QM 原子通过占据率（occupancy）列中的 1 定义，MM 原子通过 0 定义。活性原子通过 B 因子（B-factor）列中的"
+" 1 定义，非活性原子通过 0 定义。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:363
+msgid "ORCA writes `.pdb` files as:"
+msgstr ""
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:365
+msgid "atoms 1-99,999 in decimal numbers"
+msgstr "原子 1-99,999 以十进制数表示"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:367
+#, python-brace-format
+msgid ""
+"atoms 100,000 and beyond in hexadecimal, hybrid36, or wrap-around format. "
+"This depends on the number of atoms the system has or the format set up in "
+"the input file (see {ref}`sec:essentials.coordinates.readfromexternal`)."
+msgstr ""
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:371
+msgid ""
+"If you want to select an atom with an index in hexadecimal space for example"
+"  (index larger than 100,000), convert the hexadecimal number into decimals "
+"when choosing this index in the ORCA input file. Note also, that in the PDB "
+"file,  counting starts from 1, while in ORCA counting starts from zero."
+msgstr ""
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:378
+msgid ""
+"Active Atoms in Combination with Optimization, Frequency Calculation, MD"
+msgstr "活性原子与优化、振动频率计算和 MD 的结合"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:380
+#, python-brace-format
+msgid ""
+"The systems of multiscale calculations can become quite large with tens and "
+"hundreds of thousands of atoms. In multiscale calculations the region of "
+"interest is often only a particular part of the system, and it is common "
+"practice to restrict the optimization to a small part of the system, which "
+"we call the active region = active part of the system. For  info on how to "
+"define the active region see {ref}`sec:multiscalesimulations.qmmm-regions`. "
+"Usually this active part consists of hundreds of atoms, and is defined as "
+"the QM region plus a layer around the QM region. The same definition holds "
+"for frequency calculations, in particular since after optimization non-"
+"active atoms are not at stationary points, and a frequency calculation would"
+" lead to artifacts in such a scenario. MD calculations on systems with "
+"hundreds of thousands of atoms are not problematic, but there are "
+"applications where a separation in active and non-active parts can be "
+"important (e.g. a solute in a solvent droplet, with the outer shell of the "
+"solvent frozen)."
+msgstr ""
+"多尺度计算的体系可能相当大，包含数万乃至数十万个原子。在多尺度计算中，感兴趣的区域往往只是体系的某个特定部分，通常做法是将优化限制在体系的一小部分，我们称之为活性区域，即体系的活性部分。关于如何定义活性区域，参见"
+" {ref}`sec:multiscalesimulations.qmmm-regions`。这一活性部分通常由数百个原子组成，定义为 QM 区域加上 "
+"QM "
+"区域周围的一层。同样的定义也适用于振动频率计算，尤其是因为优化之后非活性原子并不位于驻点上，在这种情况下进行振动频率计算会产生假象。对包含数十万个原子的体系进行"
+" MD 计算不成问题，但在某些应用中，活性部分与非活性部分的划分可能很重要（例如溶剂液滴中的溶质，且溶剂外壳被冻结）。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:398
+msgid ""
+"If no active atoms are defined, the entire system is treated as active."
+msgstr "如果未定义活性原子，则整个体系都被视为活性的。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:402
+msgid ""
+"The active region definitions also apply to MM calculations, but have to be "
+"provided via the `%qmmm` block."
+msgstr "活性区域的定义同样适用于 MM 计算，但必须通过 `%qmmm` 块提供。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:406
+msgid "Optimization in redundant internal coordinates"
+msgstr "在冗余内坐标下进行优化"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:408
+#, python-brace-format
+msgid ""
+"In ORCA's QM/MM geometry optimization only the positions of the active atoms"
+" are optimized. The forces on these active atoms are nevertheless influenced"
+" by the interactions with the non-active surrounding atoms. In order to get "
+"a smooth optimization convergence for quasi-Newton optimization algorithms "
+"in internal coordinates, it is necessary that the Hessian values between the"
+" active atoms and the directly surrounding non-active atoms are available. "
+"For that reason the active atoms are extended by a shell of surrounding non-"
+"active atoms which are also included in the geometry optimization, but whose"
+" positions are constrained, see {numref}`fig:QMMM_ActiveRegion`. This shell "
+"of atoms can be automatically chosen by ORCA. There are three options "
+"available:"
+msgstr ""
+"在 ORCA 的 QM/MM "
+"几何优化中，只有活性原子的位置被优化。然而，这些活性原子所受的力仍会受到与周围非活性原子相互作用的影响。为了使内坐标下的拟牛顿优化算法平滑收敛，必须能够获得活性原子与直接相邻的非活性原子之间的"
+" Hessian 值。为此，活性原子会扩展出一层周围的非活性原子，这些原子同样包含在几何优化中，但其位置受到约束，见 "
+"{numref}`fig:QMMM_ActiveRegion`。这层原子可以由 ORCA 自动选择，共有三种可选方案："
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:430
+msgid "Options to extend the active region."
+msgstr "扩展活性区域的选项。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:436
+msgid "`EXTENDACTIVEREGION`"
+msgstr "`EXTENDACTIVEREGION`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:437
+msgid "`DISTANCE`"
+msgstr "`DISTANCE`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:438
+msgid ""
+"(Default) The parameter `Dist_AtomsAroundOpt` controls which non-active "
+"atoms are included in the extension shell, i.e., non-active atoms that have "
+"a distance of less than the sum of their VDW radii plus "
+"`Dist_AtomsAroundOpt` are included."
+msgstr ""
+"（默认）参数 `Dist_AtomsAroundOpt` 控制哪些非活性原子被纳入扩展壳层，即与活性原子的距离小于二者 VDW 半径之和加 "
+"`Dist_AtomsAroundOpt` 的非活性原子会被纳入。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:440
+msgid "`COV_BONDS`"
+msgstr "`COV_BONDS`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:441
+msgid ""
+"All (non-active) atoms that are covalently bonded to active atoms are "
+"included."
+msgstr "所有与活性原子形成共价键的（非活性）原子都会被纳入。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:443
+msgid "`NO`"
+msgstr "`NO`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:444
+msgid "No non-active atoms are included."
+msgstr "不纳入任何非活性原子。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:450
+#, python-brace-format
+msgid ""
+"The user can also provide the atoms for the extension shell manually. This "
+"will be discussed in section {ref}`sec:multiscalesimulations.qmmm-active-"
+"freq`."
+msgstr ""
+"用户也可以手动提供扩展壳层的原子。这将在 {ref}`sec:multiscalesimulations.qmmm-active-freq` "
+"一节中讨论。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:456
+msgid ""
+"Active and non-active atoms. Additionally shown is the extension shell,  "
+"which consists of non-active atoms close in distance to the active atoms. "
+"The extension shell is used for optimization in internal coordinates and "
+"PHVA."
+msgstr "活性原子与非活性原子。图中还显示了扩展壳层，它由与活性原子距离较近的非活性原子组成。扩展壳层用于内坐标下的优化以及 PHVA。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:461
+msgid ""
+"The set of active atoms is called the 'activeRegion', and the set of active "
+"atoms plus the surrounding non-active atoms is called 'activeRegionExt'. "
+"During geometry optimization the following trajectories are stored (which "
+"can be switched off):"
+msgstr ""
+"活性原子的集合称为“activeRegion”，活性原子加上周围非活性原子的集合称为“activeRegionExt”。在几何优化过程中会存储以下轨迹（可以关闭）："
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:471
+msgid "Files containing trajectories during optimization."
+msgstr "优化过程中存储轨迹的文件。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:473
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:499
+msgid "Filename"
+msgstr "文件名"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:475
+msgid "`basename_trj.xyz`"
+msgstr "`basename_trj.xyz`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:476
+msgid "Entire QM/MM system"
+msgstr "整个 QM/MM 体系"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:477
+msgid "`basename.QMonly_trj.xyz`"
+msgstr "`basename.QMonly_trj.xyz`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:478
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:506
+msgid "Only QM region"
+msgstr "仅 QM 区域"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:479
+msgid "`basename.activeRegion_trj.xyz`"
+msgstr "`basename.activeRegion_trj.xyz`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:480
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:508
+msgid "Only active atoms"
+msgstr "仅活性原子"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:481
+msgid "`basename.activeRegionExt_trj.xyz`"
+msgstr "`basename.activeRegionExt_trj.xyz`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:482
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:510
+msgid "Active atoms plus extension"
+msgstr "活性原子加扩展壳层"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:488
+msgid ""
+"The following files are stored containing the optimized structures - if "
+"requested:"
+msgstr "如果需要，将存储以下包含优化后结构的文件："
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:497
+msgid "Files containing optimized structures."
+msgstr "包含优化后结构的文件。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:501
+msgid "`basename.pdb`"
+msgstr "`basename.pdb`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:502
+msgid "Optimized QM/MM system in pdb file format"
+msgstr "pdb 文件格式的优化后 QM/MM 体系"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:503
+msgid "`basename.xyz`"
+msgstr "`basename.xyz`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:504
+msgid "Optimized QM/MM system"
+msgstr "优化后的 QM/MM 体系"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:505
+msgid "`basename.QMonly.xyz`"
+msgstr "`basename.QMonly.xyz`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:507
+msgid "`basename.activeRegion.xyz`"
+msgstr "`basename.activeRegion.xyz`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:509
+msgid "`basename.activeRegionExt.xyz`"
+msgstr "`basename.activeRegionExt.xyz`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:517
+msgid "Optimization with the Cartesian L-BFGS Minimizer"
+msgstr "使用笛卡尔 L-BFGS 最小化器进行优化"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:519
+#, python-brace-format
+msgid ""
+"For very large active regions the quasi-Newton optimization in internal "
+"coordinates can become costly. It can be advantageous to use the `L-Opt` or "
+"`L-OptH` feature, see section "
+"{ref}`sec:structurereactivity.optimization.lbfgs`.  In the context of "
+"multiscale simulations it can also be useful to treat  parts of the system "
+"or full molecules of the system as rigid. E.g. you can optimize the hydrogen"
+" positions of the protein and water molecules, and at the same time relax "
+"non-standard molecules, for which no exact bonded parameters are available, "
+"as rigid bodies. For available options in that context see "
+"{ref}`sec:structurereactivity.optimization.rigidbody`.  An example is shown "
+"here:"
+msgstr ""
+"对于非常大的活性区域，内坐标下的拟牛顿优化可能代价很高。此时使用 `L-Opt` 或 `L-OptH` 功能可能更有利，参见 "
+"{ref}`sec:structurereactivity.optimization.lbfgs` "
+"一节。在多尺度模拟中，将体系的一部分或体系中的完整分子作为刚体处理也可能很有用。例如，可以优化蛋白质和水分子中氢原子的位置，同时将没有精确成键参数的非标准分子作为刚体进行弛豫。有关可用选项参见"
+" {ref}`sec:structurereactivity.optimization.rigidbody`。下面给出一个示例："
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:552
+msgid "Frequency Calculation"
+msgstr "振动频率计算"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:554
+#, python-brace-format
+msgid ""
+"If all atoms are active, a regular frequency calculation is carried out when"
+" requesting `!NumFreq`. If there are also non-active atoms in the QM/MM "
+"system, the {ref}`sec:structurereactivity.geomopt.partialhess` (PHVA) is "
+"automatically selected. Here, the PHVA is carried out for the above defined "
+"`activeRegionExt`, where the extension shell atoms are automatically used as"
+" 'frozen' atoms. Note that the analytic Hessian is not available due to the "
+"missing analytic second derivatives for the MM calculation. Note that in a "
+"new calculation after an optimization it might happen that the new "
+"automatically generated extended active region is different compared to the "
+"previous region before optimization. This means that when using a previously"
+" computed Hessian (e.g. at the end of an optimization or a NEB-TS run) the "
+"Hessian does not fit to the new extended active region. ORCA tries to solve "
+"this problem by fetching the information on the extended region from the "
+"`.hess` file. If that does not work (e.g. if you distort the geometry after "
+"the Hessian calculation) you should manually provide the list of atoms of "
+"the extended active region. This is done via the following keyword:"
+msgstr ""
+"如果所有原子都是活性原子，则在请求 `!NumFreq` 时进行常规振动频率计算。如果 QM/MM 体系中还存在非活性原子，则会自动选择 "
+"{ref}`sec:structurereactivity.geomopt.partialhess`（PHVA）。此处，PHVA 针对上文定义的 "
+"`activeRegionExt` 进行，扩展壳层原子被自动用作“冻结”原子。请注意，由于 MM 计算缺少解析二阶导数，无法使用解析 "
+"Hessian。另请注意，在优化之后的新计算中，自动生成的扩展活性区域可能与优化之前的区域不同。这意味着，如果使用先前计算的 Hessian（例如优化或"
+" NEB-TS 运行结束时得到的 Hessian），它将与新的扩展活性区域不匹配。ORCA 会尝试通过从 `.hess` "
+"文件获取扩展区域的信息来解决这一问题。如果这样做行不通（例如在 Hessian "
+"计算之后对几何结构进行了畸变），则应手动提供扩展活性区域的原子列表。这通过以下关键字实现："
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:579
+msgid ""
+"Note that ORCA did print the necessary information in the output of the "
+"calculation in which the Hessian was computed:"
+msgstr "请注意，ORCA 在计算 Hessian 的那次计算的输出中已经打印了必要的信息："
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:587
+msgid "Nudged Elastic Band Calculations"
+msgstr "轻推弹性带计算"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:589
+#, python-brace-format
+msgid ""
+"NEB calculations (section {ref}`sec:structurereactivity.neb`) can be carried"
+" out in combination with the multiscale features in order to e.g. study "
+"enzyme catalysis. When automatically building the extension shell at the "
+"start of a Multiscale-NEB calculation, not only the coordinates of the main "
+"input structure ('reactant'), but also the atomic coordinates of the "
+"'product' and, if available, of the 'transition state guess' are used to "
+"determine the union of the extension shell of the active region. For large "
+"systems it is advised to use the active region feature for the NEB "
+"calculation."
+msgstr ""
+"NEB 计算（见 {ref}`sec:structurereactivity.neb` 一节）可以与多尺度功能结合使用，例如用于研究酶催化。在多尺度 "
+"NEB "
+"计算开始时自动构建扩展壳层时，不仅会使用主输入结构（“反应物”）的坐标，还会使用“产物”以及（如果有的话）“过渡态猜测”的原子坐标，以确定活性区域扩展壳层的并集。对于大体系，建议在"
+" NEB 计算中使用活性区域功能。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:602
+msgid ""
+"The atomic positions of the non-active atoms of reactant and product and, if"
+" available, transition state guess, should be identical."
+msgstr "反应物和产物中非活性原子的坐标，以及（如果有的话）过渡态猜测中非活性原子的坐标，应当完全一致。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:606
+msgid "Molecular Dynamics"
+msgstr "分子动力学"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:608
+#, python-brace-format
+msgid ""
+"If there are active and non-active atoms in the multiscale system, only the "
+"active atoms are allowed to propagate in the MD run. If all atoms are "
+"active, all atoms are propagated. For more information on the output and "
+"trajectory options, see section {ref}`moldyn:sec_regions`."
+msgstr ""
+"如果多尺度体系中既有活性原子又有非活性原子，则在 MD "
+"运行中仅允许活性原子传播。如果所有原子都是活性原子，则所有原子都会传播。有关输出和轨迹选项的更多信息，参见 "
+"{ref}`moldyn:sec_regions` 一节。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:615
+msgid "Boundary Region"
+msgstr "边界区域"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:617
+msgid ""
+"This section is important for the QM/MM, QM/QM2 and QM/QM2/MM methods. For "
+"the latter method two boundary regions are present (between QM and QM2 as "
+"well as between QM2 and MM region), and both can go through covalent bonds. "
+"In the following we will only discuss the concept for the boundary between "
+"QM and MM, but the same holds true for the other two boundaries."
+msgstr ""
+"本节内容对 QM/MM、QM/QM2 和 QM/QM2/MM 方法很重要。对于后一种方法，存在两个边界区域（QM 与 QM2 之间以及 QM2 与 MM"
+" 区域之间），二者都可能穿过共价键。下面我们只讨论 QM 与 MM 之间边界的概念，但同样的道理也适用于另外两个边界。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:624
+msgid "Link Atoms"
+msgstr "连接原子"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:626
+msgid ""
+"ORCA automatically generates link atoms based on the information of the QM "
+"region and on the topology of the system (based on the `ORCAFF.prms` file). "
+"ORCA places link atoms on the bond between QM and MM atoms."
+msgstr ""
+"ORCA 根据 QM 区域的信息和体系的拓扑（基于 `ORCAFF.prms` 文件）自动生成连接原子。ORCA 将连接原子放置在 QM 原子与 MM "
+"原子之间的键上。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:632
+msgid ""
+"When defining the QM, QM2 and MM regions, make sure that you only cut "
+"through single bonds (not aromatic, double, triple bonds, etc.)."
+msgstr "在定义 QM、QM2 和 MM 区域时，请确保只在单键处切断（不要切断芳香键、双键、三键等）。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:636
+#, python-brace-format
+msgid ""
+"The distance between QM atom and link atom is determined via a **bond length"
+" scaling factor** (in relation to the QM-MM bond length) that is computed as"
+" the ratio of the equilibrium bond length between QM and hydrogen atom "
+"($d_{QM-H}$) and the equilibrium bond length between QM and MM atom ($d_{QM-"
+"MM}$)."
+msgstr ""
+"QM 原子与连接原子之间的距离通过一个**键长缩放因子**（相对于 QM-MM 键长）确定，该因子按 QM "
+"原子与氢原子之间的平衡键长（$d_{QM-H}$）与 QM 原子与 MM 原子之间的平衡键长（$d_{QM-MM}$）之比计算。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:642
+#, python-brace-format
+msgid ""
+"For the **equilibrium bond lengths to hydrogen**, ORCA uses tabulated "
+"standard values for the most common atoms involved in boundary regions (C, "
+"N, O), which can be modified via keywords as defined further below. ORCA "
+"stores these values on-the-fly in a simple file (`basename.H_DIST.prms`). If"
+" necessary, the user can modify these values atom-specific or add others to "
+"the file and provide this file as input to ORCA (see also "
+"paragraph {ref}`sec:modelchemistries.mm-orcaforcefield-getHDist`). For "
+"QM/QM2 and QM/QM2/MM methods the equilibrium bond lengths to hydrogen are "
+"explicitly calculated."
+msgstr ""
+"对于**与氢的平衡键长**，ORCA 对边界区域中最常见的原子（C、N、O）使用表列标准值，这些值可以通过下文定义的关键字修改。ORCA "
+"会即时将这些值存储在一个简单文件（`basename.H_DIST.prms`）中。如有必要，用户可以按原子修改这些值或在文件中添加其他原子，并将该文件作为"
+" ORCA 的输入（另见 {ref}`sec:modelchemistries.mm-orcaforcefield-getHDist` 段落）。对于 "
+"QM/QM2 和 QM/QM2/MM 方法，与氢的平衡键长是显式计算得到的。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:664
+msgid "Bonded Interactions at the QM-MM Boundary"
+msgstr "QM-MM 边界处的成键相互作用"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:666
+msgid ""
+"The MM bonded interactions within the QM region are neglected in the "
+"additive coupling scheme. However, at the boundary, it is advisable to use "
+"some specific bonded interactions which include QM atoms. By default ORCA "
+"neglects only those bonded interactions at the boundary, where only one MM "
+"atom is involved, i.e. all bonds of the type QM1-MM1, bends of the type "
+"QM2-QM1-MM1, and torsions of the type QM3-QM2-QM1-MM1. Other QM-MM mixed "
+"bonded interactions (with more than two MM atoms involved) are included. The"
+" user is allowed to include the described interactions, which is controlled "
+"via the following keywords:"
+msgstr ""
+"在加性耦合方案中，QM 区域内的 MM 成键相互作用被忽略。然而，在边界处，建议使用一些包含 QM 原子的特定成键相互作用。默认情况下，ORCA "
+"只忽略边界处仅涉及一个 MM 原子的那些成键相互作用，即所有 QM1-MM1 型的键、QM2-QM1-MM1 型的键角以及 "
+"QM3-QM2-QM1-MM1 型的二面角。其他 QM-MM 混合成键相互作用（涉及多于两个 MM "
+"原子的）则被包含在内。用户也可以选择包含上述相互作用，这由以下关键字控制："
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:684
+msgid "Charge Alteration"
+msgstr "电荷改变"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:686
+msgid ""
+"If QM and MM atoms are connected via a bond (defined in the topology file), "
+"the charge of the close-by MM atom (and its neighboring atoms) has to be "
+"modified in order to prevent overpolarization of the electron density of LA "
+"and QM region. This charge alteration is automatically taken care of by ORCA"
+" in `%qmmm` block. ORCA provides the most popular schemes that can be used "
+"to prevent overpolarization."
+msgstr ""
+"如果 QM 原子与 MM 原子通过键相连（在拓扑文件中定义），则必须修改邻近 MM 原子（及其相邻原子）的电荷，以防止 LA 和 QM "
+"区域的电子密度发生过极化。这一电荷改变由 ORCA 在 `%qmmm` 块中自动处理。ORCA 提供了最常用的防止过极化的方案。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:702
+msgid ""
+"Options to modify the charge at the QM-MM boundary in order to prevent "
+"overpolarization."
+msgstr "修改 QM-MM 边界处的电荷以防止过极化的选项。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:709
+msgid "`ChargeAlteration`"
+msgstr "`ChargeAlteration`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:710
+msgid "`CS`"
+msgstr "`CS`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:711
+msgid ""
+"(Default) Charge Shift – Shift the charge of the MM atom away to the MM2 "
+"atoms so that the overall charge is conserved."
+msgstr "（默认）电荷移位（Charge Shift）——将 MM 原子的电荷移至 MM2 原子上，使总电荷保持守恒。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:714
+msgid "`RCD`"
+msgstr "`RCD`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:715
+msgid ""
+"Redistributed Charge and Dipole – Shift the charge of the MM atom so that "
+"the overall charge and dipole are conserved."
+msgstr "重分布电荷与偶极（Redistributed Charge and Dipole）——移动 MM 原子的电荷，使总电荷和偶极保持守恒。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:718
+msgid "`Z0`"
+msgstr "`Z0`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:719
+msgid ""
+"Keep charges as they are. This MM atom will probably lead to "
+"overpolarization."
+msgstr "保持电荷不变。该 MM 原子很可能导致过极化。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:722
+msgid "`Z1`"
+msgstr "`Z1`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:723
+msgid "Delete the charge on the MM1 atom (no overall charge conservation)."
+msgstr "删除 MM1 原子上的电荷（总电荷不守恒）。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:726
+msgid "`Z2`"
+msgstr "`Z2`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:727
+msgid ""
+"Delete the charges on the MM1 atom and on its first (MM2) neighbors (no "
+"overall charge conservation)."
+msgstr "删除 MM1 原子及其第一层（MM2）近邻上的电荷（总电荷不守恒）。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:730
+msgid "`Z3`"
+msgstr "`Z3`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:731
+msgid ""
+"Delete the charges on the MM1 atom and on its first (MM2) and second (MM3) "
+"neighbors (no overall charge conservation)."
+msgstr "删除 MM1 原子及其第一层（MM2）和第二层（MM3）近邻上的电荷（总电荷不守恒）。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:733
+msgid "`Scale_RCD`"
+msgstr "`Scale_RCD`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:735
+msgid ""
+"For `RCD` scheme, defines where on the bond between MM1 and MM2 the shifted "
+"charge is positioned. Default: `0.5`, i.e., midpoint."
+msgstr "对于 `RCD` 方案，定义移动后的电荷位于 MM1 与 MM2 之间键上的哪个位置。默认：`0.5`，即中点。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:737
+msgid "`Scale_CS`"
+msgstr "`Scale_CS`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:739
+msgid ""
+"For `CS` scheme, defines where on the bond between MM2 and MM1/MM3 the "
+"shifted charge is positioned. Default: `0.06 × bond`."
+msgstr "对于 `CS` 方案，定义移动后的电荷位于 MM2 与 MM1/MM3 之间键上的哪个位置。默认：`0.06 × bond`。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:747
+msgid "Embedding Types"
+msgstr "嵌入类型"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:749
+msgid ""
+"There are two embedding schemes available for treating the electrostatic "
+"interaction between high level and low level region.  In the electrostatic "
+"embedding scheme the electrostatic interaction between QM and MM system is "
+"computed at the QM level.  Thus, the charge distribution of the MM atoms (or"
+" other low level methods) can polarize the electron density of the QM "
+"region. The following embeding schemes are available:"
+msgstr ""
+"有两种嵌入方案可用于处理高层区域与低层区域之间的静电相互作用。在静电嵌入方案中，QM 体系与 MM 体系之间的静电相互作用在 QM 层面计算。这样，MM"
+" 原子（或其他低层方法）的电荷分布就可以极化 QM 区域的电子密度。可用的嵌入方案如下："
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:763
+msgid ""
+"Options for embedding scheme to treat the electrostatic interaction between "
+"high and low level region."
+msgstr "用于处理高层与低层区域之间静电相互作用的嵌入方案选项。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:771
+msgid "`Embedding`"
+msgstr "`Embedding`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:772
+msgid "`Electrostatic`"
+msgstr "`Electrostatic`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:773
+msgid ""
+"(Default) The electrostatic interaction between the QM and MM system is "
+"computed at the QM level."
+msgstr "（默认）QM 体系与 MM 体系之间的静电相互作用在 QM 层面计算。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:776
+msgid "`Mechanical`"
+msgstr "`Mechanical`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:777
+msgid ""
+"The electrostatic interaction between the QM and MM system is computed at "
+"the MM level."
+msgstr "QM 体系与 MM 体系之间的静电相互作用在 MM 层面计算。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:786
+msgid ""
+"In QMMM the LJ interaction between QM and MM system is always computed at "
+"the MM level."
+msgstr "在 QMMM 中，QM 体系与 MM 体系之间的 LJ 相互作用总是在 MM 层面计算。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:790
+#, python-brace-format
+msgid ""
+"In the scheme of electrostatic embedding, the evaluation of the "
+"electrostatic  potential generated by the MM part can be accelerated by "
+"using the FMM algorithm  (described in reference {cite}`Greengard1987`). "
+"This will speed up the building  of the Fock Matrix. The default recommended"
+" setup can be called using the FMM-QMMM  keyword directly in the keywords "
+"line. However, more details about the algorithm  parameters and all input "
+"options can be found in  (see also paragraph "
+"{ref}`sec:multiscalesimulations.fmm`)"
+msgstr ""
+"在静电嵌入方案中，可以使用 FMM 算法（见文献 {cite}`Greengard1987` 中的描述）来加速对 MM "
+"部分所产生的静电势的求值。这将加快 Fock 矩阵的构建。默认的推荐设置可以直接在关键字行中使用 FMM-QMMM "
+"关键字来调用。关于算法参数和所有输入选项的更多细节见下文（另见 {ref}`sec:multiscalesimulations.fmm` 段落）。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:801
+msgid ""
+"It is recommended to use that option whenever the MM part is composed of "
+"more than 10,000 atoms (or point charges for ECM methods)."
+msgstr "建议只要 MM 部分由超过 10,000 个原子（对于 ECM 方法，则为点电荷）组成，就使用该选项。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:804
+msgid "Additional Keywords"
+msgstr "附加关键字"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:806
+#, python-brace-format
+msgid ""
+"Here we list additional keywords and options that are accessible from within"
+" the `%qmmm` block and that are relevant to QM/MM calculations. Some of "
+"these keywords can also be accessed via the `%mm` block, see "
+"section {ref}`sec:modelchemistries.mm-keywords`."
+msgstr ""
+"这里列出可在 `%qmmm` 块中使用的与 QM/MM 计算相关的附加关键字和选项。其中一些关键字也可以通过 `%mm` 块访问，参见 "
+"{ref}`sec:modelchemistries.mm-keywords` 一节。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:863
+msgid ""
+"Additional keywords in the `%qmmm` block, which are also accessible from the"
+" `%mm` block."
+msgstr "`%qmmm` 块中的附加关键字，这些关键字也可以从 `%mm` 块访问。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:869
+msgid "`ORCAFFFilename`"
+msgstr "`ORCAFFFilename`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:870
+msgid "`\"<filename>\"`"
+msgstr "`\"<filename>\"`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:871
+msgid "Filename of the ORCA Force Field prms file."
+msgstr "ORCA 力场 prms 文件的文件名。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:872
+msgid "`Do_NB_For_Fixed_Fixed`"
+msgstr "`Do_NB_For_Fixed_Fixed`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:874
+msgid ""
+"Compute MM-MM nonbonded interaction also within the non-active region (i.e.,"
+" for non-active atom pairs). Default `true`. For `GOAT` and `Crystal-QMMM`, "
+"default is `false`."
+msgstr ""
+"在非活性区域内（即非活性原子对之间）也计算 MM-MM 非键相互作用。默认 `true`。对于 `GOAT` 和 `Crystal-QMMM`，默认为 "
+"`false`。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:875
+msgid "`RIGID_MM_WATER`"
+msgstr "`RIGID_MM_WATER`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:877
+msgid "Optimization and MD of active MM waters. Default `false`."
+msgstr "活性 MM 水的优化与 MD。默认为 `false`。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:878
+msgid "`ExtendActiveRegion`"
+msgstr "`ExtendActiveRegion`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:879
+msgid "`distance`"
+msgstr "`distance`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:880
+msgid ""
+"Use a distance criterion (VDW distance plus `Dist_AtomsAroundOpt`) to extend"
+" the active region."
+msgstr "使用距离判据（VDW 距离加 `Dist_AtomsAroundOpt`）扩展活性区域。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:882
+msgid "`cov_bonds`"
+msgstr "`cov_bonds`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:883
+msgid "Add only atoms covalently bonded to active atoms."
+msgstr "只添加与活性原子形成共价键的原子。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:885
+msgid "`no`"
+msgstr "`no`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:886
+msgid "Do not add any atoms to the extended active region."
+msgstr "不向扩展活性区域添加任何原子。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:887
+msgid "`Dist_AtomsAroundOpt`"
+msgstr "`Dist_AtomsAroundOpt`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:888
+msgid "`<real>`"
+msgstr "`<real>`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:889
+msgid ""
+"Distance (in Å) to add to VDW radius for `ExtendActiveRegion`. Default: `0.`"
+msgstr "为 `ExtendActiveRegion` 加到 VDW 半径上的距离（单位为 Å）。默认：`0.`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:890
+msgid "`OptRegion_FixedAtoms`"
+msgstr "`OptRegion_FixedAtoms`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:892
+msgid ""
+"List of atoms to define the extended active region. Default: empty list."
+msgstr "用于定义扩展活性区域的原子列表。默认：空列表。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:893
+msgid "`PrintOptRegion`"
+msgstr "`PrintOptRegion`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:894
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:897
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:900
+msgid "`true `/` false`"
+msgstr "`true `/` false`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:895
+msgid ""
+"Additionally print `.xyz` and `.trj` files for the optimization region. "
+"Default `true`."
+msgstr "额外打印优化区域的 `.xyz` 和 `.trj` 文件。默认 `true`。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:896
+msgid "`PrintOptRegionExt`"
+msgstr "`PrintOptRegionExt`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:898
+msgid ""
+"Additionally print `.xyz` and `.trj` files for the extended optimization "
+"region. Default `false`."
+msgstr "额外打印扩展优化区域的 `.xyz` 和 `.trj` 文件。默认 `false`。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:899
+msgid "`PrintPDB`"
+msgstr "`PrintPDB`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-general.md:901
+msgid ""
+"Additionally print `.pdb` file for the entire system, updated every "
+"optimization iteration. Default `false`."
+msgstr "额外打印整个体系的 `.pdb` 文件，每次优化迭代都更新。默认 `false`。"

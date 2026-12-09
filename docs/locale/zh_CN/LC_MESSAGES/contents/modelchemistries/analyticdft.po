@@ -1,0 +1,470 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:2
+msgid "Analytic Density Functional Theory (ADFT)"
+msgstr "解析密度泛函理论（ADFT）"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:6
+msgid ""
+"The method that has come to be known as \"analytic density functional "
+"theory\" (ADFT) is a variant of DFT that avoids the very common use of "
+"numerical integration. Early approaches to a grid DFT were relying on "
+"diagonalizing the density matrix and applying the DFT functional to the "
+"eigenvalues of the density followed by back transformation. These methods "
+"work but have been abandoned in favor of numerical integration."
+msgstr ""
+"如今被称为“解析密度泛函理论”（ADFT）的方法是 DFT 的一种变体，它避免了 DFT 中十分常见的数值积分的使用。早期的网格 DFT "
+"方法依赖于对密度矩阵进行对角化，将 DFT 泛函作用于密度的本征值，然后再做逆变换。这些方法虽然可行，但后来被放弃，转而采用数值积分。"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:8
+msgid ""
+"ORCA features an alternative approach, that is, however, still limited to "
+"the most elementary of all density functionals, namely the Hartree-Fock "
+"Slater (HFS) or, in a slightly parameterized form, the X-Alpha method. The "
+"method is based on fitting the Coulomb and exchange potentials to separate "
+"auxiliary basis sets. In the case of the Coulomb interaction, this is very "
+"well known in form of the RI-J approximation. For the exchange, the ADFT "
+"construction is based on a related but more tricky development given the "
+"nonlinear dependency of the Slater-exchange on the density."
+msgstr ""
+"ORCA 提供了另一种方法，但它仍然仅限于所有密度泛函中最基础的泛函，即 Hartree-Fock "
+"Slater（HFS）泛函，或其略经参数化的形式——X-Alpha "
+"方法。该方法基于把库仑势和交换势分别拟合到各自的辅助基组。对于库仑相互作用，这就是众所周知的 RI-J 近似。对于交换部分，考虑到 Slater "
+"交换对密度的非线性依赖，ADFT 的构建基于一个相关但更为棘手的发展。"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:11
+msgid "The exchange energy is:"
+msgstr "交换能为："
+
+#: ../../source/contents/modelchemistries/analyticdft.md:13
+msgid ""
+"E_{X}^{\\sigma} = - \\frac{3}{4}\\left( \\frac{6}{\\pi} "
+"\\right)^{\\frac{1}{3}}\\int_{}^{}{\\rho_{\\sigma}^{4/3}\\left( \\mathbf{r} "
+"\\right)}"
+msgstr ""
+"E_{X}^{\\sigma} = - \\frac{3}{4}\\left( \\frac{6}{\\pi} "
+"\\right)^{\\frac{1}{3}}\\int_{}^{}{\\rho_{\\sigma}^{4/3}\\left( \\mathbf{r} "
+"\\right)}"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:17
+msgid "Leading to the exchange potential:"
+msgstr "由此得到交换势："
+
+#: ../../source/contents/modelchemistries/analyticdft.md:19
+msgid ""
+"V_{X}^{\\sigma}\\left( \\mathbf{r} \\right) = - \\left( \\frac{6}{\\pi} "
+"\\right)^{\\frac{1}{3}}\\rho_{\\sigma}^{1/3}\\left( \\mathbf{r} \\right)"
+msgstr ""
+"V_{X}^{\\sigma}\\left( \\mathbf{r} \\right) = - \\left( \\frac{6}{\\pi} "
+"\\right)^{\\frac{1}{3}}\\rho_{\\sigma}^{1/3}\\left( \\mathbf{r} \\right)"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:23
+msgid "C_{X} = - \\left( \\frac{6}{\\pi} \\right)^{\\frac{1}{3}} = - 1.24\\ldots"
+msgstr "C_{X} = - \\left( \\frac{6}{\\pi} \\right)^{\\frac{1}{3}} = - 1.24\\ldots"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:27
+msgid ""
+"Replacing $C_{X}$ by ${\\frac{3}{2}\\alpha C}_{X}$ leads to the X-Alpha "
+"method. Here, $\\alpha$ is an empirical parameter with default value 2/3 in "
+"order to recover the HFS method. Empirically, it has been found, however, "
+"that values between 2/3 and 1 are more suitable with the value 0.7 being a "
+"widely accepted default."
+msgstr ""
+"将 $C_{X}$ 替换为 ${\\frac{3}{2}\\alpha C}_{X}$ 便得到 X-Alpha 方法。这里，$\\alpha$ "
+"是一个经验参数，其默认值为 2/3，以还原 HFS 方法。然而经验上发现，2/3 到 1 之间的值更为合适，其中 0.7 是被广泛接受的默认值。"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:29
+msgid ""
+"We now have to deal with the odd power law, using techniques developed by "
+"Cook and also by Dunlap and co-workers. The idea here is to expand "
+"${\\rho_{\\sigma}(r)}^{\\frac{1}{3}}$ itself in another auxiliary basis set:"
+msgstr ""
+"现在我们必须处理这个奇次幂律，所用的技术由 Cook 以及 Dunlap 等人发展。其思想是把 "
+"${\\rho_{\\sigma}(r)}^{\\frac{1}{3}}$ 本身在另一个辅助基组中展开："
+
+#: ../../source/contents/modelchemistries/analyticdft.md:31
+msgid ""
+"{\\rho_{\\sigma}\\left( \\mathbf{r} \\right)}^{1/3} = "
+"\\sum_{K}^{}{a_{K}^{\\sigma}A_{K}(\\mathbf{r})}"
+msgstr ""
+"{\\rho_{\\sigma}\\left( \\mathbf{r} \\right)}^{1/3} = "
+"\\sum_{K}^{}{a_{K}^{\\sigma}A_{K}(\\mathbf{r})}"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:35
+msgid "It turns out that we also need (or perhaps not need but want):"
+msgstr "结果表明我们还需要（或许并非需要，而是想要）："
+
+#: ../../source/contents/modelchemistries/analyticdft.md:37
+msgid ""
+"{\\rho_{\\sigma}\\left( \\mathbf{r} \\right)}^{2/3} = "
+"\\sum_{K}^{}{b_{K}^{\\sigma}B_{K}(\\mathbf{r})}"
+msgstr ""
+"{\\rho_{\\sigma}\\left( \\mathbf{r} \\right)}^{2/3} = "
+"\\sum_{K}^{}{b_{K}^{\\sigma}B_{K}(\\mathbf{r})}"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:41
+#, python-brace-format
+msgid ""
+"The functions {A} and {B} are uncontracted exchange auxiliary basis "
+"functions. The easiest choice for these auxiliary basis sets is to derive "
+"them from the Coulomb fitting basis set, possibly with restricting the "
+"maximum angular momentum. Alternatively, the program can provide one of "
+"presently four fitting basis of increasing size called `!XFit/1` through "
+"`!XFit/4`."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/analyticdft.md:43
+msgid ""
+"Based on theoretical arguments, the exponents of these fitting bases are "
+"scaled differently. The exponents of the A-basis are scaled by the factor "
+"1/3 whereas those of the B-basis are scaled by 2/3. Dunlap remarked that it "
+"is sufficient to scale the exponents of the s-functions and we have followed"
+" that recommendation but have not observed large differences to scaling all "
+"exponents."
+msgstr ""
+"基于理论上的考虑，这些拟合基组的指数采用不同的缩放方式：A 基组的指数按 1/3 因子缩放，而 B 基组的指数按 2/3 缩放。Dunlap "
+"指出，只需对 s 函数的指数进行缩放即可；我们遵循了这一建议，但未观察到与缩放全部指数有明显差别。"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:45
+#, python-brace-format
+msgid ""
+"The determination of the fitting coefficients {a} and {b} leads to a set of "
+"nonlinear equations that can, for example, be solved by a Newton-Raphson "
+"procedure. They can be more efficiently also calculated by numerical "
+"integration, but that defeats the purpose of the methodology. The equations "
+"to be satisfied are:"
+msgstr ""
+"拟合系数 {a} 和 {b} 的确定导致一组非线性方程，例如可用 Newton-Raphson "
+"程序求解。它们也可以用数值积分更高效地计算，但那就违背了该方法论的初衷。需要满足的方程为："
+
+#: ../../source/contents/modelchemistries/analyticdft.md:47
+msgid ""
+"\\frac{\\partial E}{\\partial a_{K}^{\\sigma}} = C_{X}\\left\\{ "
+"\\sum_{\\mu\\nu}^{}{P_{\\mu\\nu}^{\\sigma}(\\mu\\nu A_{K})} - "
+"\\sum_{LM}^{}{a_{L}^{\\sigma}b_{M}^{\\sigma}(A_{K}A_{L}B_{M})} \\right\\}"
+msgstr ""
+"\\frac{\\partial E}{\\partial a_{K}^{\\sigma}} = C_{X}\\left\\{ "
+"\\sum_{\\mu\\nu}^{}{P_{\\mu\\nu}^{\\sigma}(\\mu\\nu A_{K})} - "
+"\\sum_{LM}^{}{a_{L}^{\\sigma}b_{M}^{\\sigma}(A_{K}A_{L}B_{M})} \\right\\}"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:51
+msgid ""
+"\\frac{\\partial E}{\\partial b_{M}^{\\sigma}} = \\frac{1}{2}C_{X}\\left\\{ "
+"- \\sum_{KL}^{}{a_{K}^{\\sigma}a_{L}^{\\sigma}\\left( A_{K}A_{L}B_{M} "
+"\\right)} + \\sum_{N}^{}{b_{N}^{\\sigma}(B_{M}B_{N})} \\right\\}"
+msgstr ""
+"\\frac{\\partial E}{\\partial b_{M}^{\\sigma}} = \\frac{1}{2}C_{X}\\left\\{ "
+"- \\sum_{KL}^{}{a_{K}^{\\sigma}a_{L}^{\\sigma}\\left( A_{K}A_{L}B_{M} "
+"\\right)} + \\sum_{N}^{}{b_{N}^{\\sigma}(B_{M}B_{N})} \\right\\}"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:55
+#, python-brace-format
+msgid ""
+"Where $(A_{K}A_{L}B_{M})$ are 3-center overlap integrals, $\\mu,\\nu$ are "
+"basis functions and $P^{\\sigma}$ is the density matrix for spin $\\sigma = "
+"\\alpha,\\beta$. One can bring that into the form:"
+msgstr ""
+"其中 $(A_{K}A_{L}B_{M})$ 是三中心重叠积分，$\\mu,\\nu$ 是基函数，$P^{\\sigma}$ 是自旋 $\\sigma "
+"= \\alpha,\\beta$ 的密度矩阵。可以将其写成如下形式："
+
+#: ../../source/contents/modelchemistries/analyticdft.md:57
+msgid ""
+"\\left( \\mathbf{H}(\\mathbf{a})^{AB} \\overline{\\mathbf{S}}^{- 1} \\mathbf{H}(\\mathbf{a})^{AB+} \\right) \\mathbf{a}\n"
+"= \\mathbf{P}^{X}"
+msgstr ""
+"\\left( \\mathbf{H}(\\mathbf{a})^{AB} \\overline{\\mathbf{S}}^{- 1} \\mathbf{H}(\\mathbf{a})^{AB+} \\right) \\mathbf{a}\n"
+"= \\mathbf{P}^{X}"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:62
+msgid "With"
+msgstr "其中"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:64
+#, python-brace-format
+msgid "P_{K}^{X;\\sigma} = \\sum_{\\mu\\nu}^{}P_{\\mu\\nu}^{\\sigma}(\\mu\\nu A_{L})"
+msgstr "P_{K}^{X;\\sigma} = \\sum_{\\mu\\nu}^{}P_{\\mu\\nu}^{\\sigma}(\\mu\\nu A_{L})"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:68
+msgid "{\\overline{S}}_{MN} = (B_{M}B_{N})"
+msgstr "{\\overline{S}}_{MN} = (B_{M}B_{N})"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:72
+msgid ""
+"H_{KM}^{AB;\\sigma} = \\sum_{L}^{}{a_{L}^{\\sigma}\\left( A_{K}A_{L}B_{M} "
+"\\right)}"
+msgstr ""
+"H_{KM}^{AB;\\sigma} = \\sum_{L}^{}{a_{L}^{\\sigma}\\left( A_{K}A_{L}B_{M} "
+"\\right)}"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:76
+msgid "Which needs to be solved for $a$. We then obtain $b$ from"
+msgstr "该方程需对 $a$ 求解；随后由下式得到 $b$："
+
+#: ../../source/contents/modelchemistries/analyticdft.md:78
+msgid ""
+"\\mathbf{b} = \\overline{\\mathbf{S}}^{- 1} \\mathbf{H}(\\mathbf{a})^{AB+} "
+"\\mathbf{a}"
+msgstr ""
+"\\mathbf{b} = \\overline{\\mathbf{S}}^{- 1} \\mathbf{H}(\\mathbf{a})^{AB+} "
+"\\mathbf{a}"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:82
+msgid ""
+"This is essentially the procedure followed in the ORCA implementation. "
+"Optimized code has been written for the three center overlap integrals."
+msgstr "这基本上就是 ORCA 实现中所采用的流程。针对三中心重叠积分编写了优化代码。"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:84
+msgid ""
+"The implementation in ORCA covers closed and spin-unrestricted energies, "
+"analytic geometry gradients, response properties and excitation energies as "
+"well as numerical Hessians. The efficiency of the implementation is such "
+"that energies are slower than with numeric integration while all other steps"
+" are executed faster."
+msgstr ""
+"ORCA 中的实现涵盖闭壳层和自旋非限制能量、解析几何梯度、响应性质与激发能以及数值 Hessian "
+"矩阵。该实现的效率状况是：能量计算比数值积分慢，而其他所有步骤执行起来更快。"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:86
+msgid ""
+"One unique opportunity that ADFT offers is to scale the exchange for each "
+"atom in the molecule differently. This seems warranted, because X-Alpha "
+"studies on atoms revealed that optimal $\\alpha$ values change between "
+"atoms. Some contemplation shows that this can be achieved by scaling the "
+"density matrix for the exchange  calculation as follows:"
+msgstr ""
+"ADFT 提供的一个独特机会是：可以对分子中每个原子的交换进行不同的缩放。这似乎是有依据的，因为对原子的 X-Alpha 研究表明，最优的 "
+"$\\alpha$ 值因原子而异。稍加思考便可发现，这可以通过在交换计算中按下式缩放密度矩阵来实现："
+
+#: ../../source/contents/modelchemistries/analyticdft.md:88
+msgid ""
+"P_{\\mu_{A}\\nu_{B}}^{\\sigma} \\rightarrow "
+"P_{\\mu_{A}\\nu_{B}}^{\\sigma}\\left( {\\frac{3}{2}\\alpha_{A}} "
+"\\right)^{3/8}\\left( {\\frac{3}{2}\\alpha_{B}} \\right)^{3/8}"
+msgstr ""
+"P_{\\mu_{A}\\nu_{B}}^{\\sigma} \\rightarrow "
+"P_{\\mu_{A}\\nu_{B}}^{\\sigma}\\left( {\\frac{3}{2}\\alpha_{A}} "
+"\\right)^{3/8}\\left( {\\frac{3}{2}\\alpha_{B}} \\right)^{3/8}"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:92
+msgid ""
+"Alpha-values can be chosen in a variety of ways other than assigning a "
+"global value of 0.7. For example, the alpha values can be fitted to "
+"reproduce atomic Hartree-Fock energies or atomic coupled-cluster energies. "
+"They could also be optimized to reproduce molecular energetics."
+msgstr ""
+"除了指定全局值 0.7 之外，α 值还可以用多种方式选取。例如，可以拟合 α 值以重现原子 Hartree-Fock "
+"能量或原子耦合簇能量，也可以将其优化以重现分子的能量学。"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:94
+msgid "**Relevant Papers:**"
+msgstr "**相关文献：**"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:104
+msgid "Neese, F. 2026, in preparation"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/analyticdft.md:107
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:109
+#, python-brace-format
+msgid ""
+"ADFT can be requested via the `!ADFT` simple input keyword. Further options "
+"can be set within the `%method` block. All relevant keywords are documented "
+"in {numref}`tab:modelchemistries.analyticdft.keywords.simple` and "
+"{numref}`tab:modelchemistries.analyticdft.keywords.block`."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/analyticdft.md:124
+msgid ""
+"ADFT is really limited to the HFS/X-Alpha method. It makes no sense to input"
+" the name of any other functional. It will be ignored. This is due to the "
+"way the exchange is fitted which is very specific to this particular "
+"functional and the whole theory would be completely different for other "
+"functionals."
+msgstr ""
+"ADFT 实际上仅限于 HFS/X-Alpha "
+"方法。输入任何其他泛函的名称都没有意义，它们将被忽略。这是由交换拟合的方式决定的：这种拟合方式对这一特定泛函非常专用，对其他泛函而言，整个理论将完全不同。"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:125
+msgid ""
+"The implementation is experimental. It is motivated by the intellectual "
+"beauty of the construction and the fact that in early computational "
+"chemistry, users got a lot of mileage out of the method. Hence, this is a "
+"\"back to the roots\" kind of movement with the idea to perhaps take grid "
+"free DFT to new places in the future."
+msgstr ""
+"该实现是实验性的。其动机一方面在于这一构建在思想上的优美之处，另一方面在于早期计算化学中用户曾从该方法中获益良多。因此，这是一种“返本归源”式的尝试，希望将来或许能把无网格"
+" DFT 推向新的领域。"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:129
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:134
+msgid "Simple input keywords for ADFT."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/analyticdft.md:138
+#: ../../source/contents/modelchemistries/analyticdft.md:166
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:139
+#: ../../source/contents/modelchemistries/analyticdft.md:168
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:141
+msgid "`ADFT`"
+msgstr "`ADFT`"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:142
+msgid "Activates the ADFT approximation with default parameters"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/analyticdft.md:143
+msgid "`ADFT(XAlpha)`"
+msgstr "`ADFT(XAlpha)`"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:144
+msgid "Activates ADFT with the X$\\alpha$ model"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/analyticdft.md:145
+msgid "`ADFT(HF)`"
+msgstr "`ADFT(HF)`"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:146
+msgid ""
+"Activates ADFT with parameters optimized for Hartree–Fock (default "
+"parameterization for elements H–Kr)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/analyticdft.md:147
+msgid "`ADFT(CC)`"
+msgstr "`ADFT(CC)`"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:148
+msgid ""
+"Activates ADFT with parameters optimized for coupled-cluster calculations "
+"(default parameterization for elements H–Zn)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/analyticdft.md:149
+msgid "`XFit/1`"
+msgstr "`XFit/1`"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:150
+msgid "Selects `XFit/1` fitting basis"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/analyticdft.md:151
+msgid "`XFit/2`"
+msgstr "`XFit/2`"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:152
+msgid "Selects `XFit/2` fitting basis"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/analyticdft.md:153
+msgid "`XFit/3`"
+msgstr "`XFit/3`"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:154
+msgid "Selects `XFit/3` fitting basis (recommended)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/analyticdft.md:155
+msgid "`XFit/4`"
+msgstr "`XFit/4`"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:156
+msgid "Selects `XFit/4` fitting basis (recommended)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/analyticdft.md:162
+msgid "`%method` block input keywords and options for ADFT."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/analyticdft.md:167
+msgid "Option"
+msgstr "选项"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:170
+msgid "`ADFTNRTol`"
+msgstr "`ADFTNRTol`"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:171
+msgid "`<real>`"
+msgstr "`<real>`"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:172
+msgid ""
+"Convergence tolerance for the Newton–Raphson equation solution (default: "
+"`1e-9`)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/analyticdft.md:173
+msgid "`ADFTNRMaxIter`"
+msgstr "`ADFTNRMaxIter`"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:174
+#: ../../source/contents/modelchemistries/analyticdft.md:177
+#: ../../source/contents/modelchemistries/analyticdft.md:180
+msgid "`<int>`"
+msgstr "`<int>`"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:175
+msgid "Maximum number of Newton–Raphson iterations (default: `15`)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/analyticdft.md:176
+msgid "`ADFTLmaxAuxJ`"
+msgstr "`ADFTLmaxAuxJ`"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:178
+msgid "Maximum angular momentum allowed in the AUXJ basis (default: `3`)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/analyticdft.md:179
+msgid "`ADFTLmaxAuxX`"
+msgstr "`ADFTLmaxAuxX`"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:181
+msgid "Maximum angular momentum allowed in the AUXX basis (default: `2`)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/analyticdft.md:182
+msgid "`ADFTXAlpha`"
+msgstr "`ADFTXAlpha`"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:183
+msgid "`[<element>] <value>`"
+msgstr "`[<element>] <value>`"
+
+#: ../../source/contents/modelchemistries/analyticdft.md:184
+msgid "Array containing element-specific $\\alpha$ values (e.g. `[36] 0.71337`)"
+msgstr ""

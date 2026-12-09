@@ -1,0 +1,224 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/structurereactivity/dhs.md:4
+msgid "Dewar–Healy–Stewart Method"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/dhs.md:5
+msgid "Theory"
+msgstr "理论"
+
+#: ../../source/contents/structurereactivity/dhs.md:7
+#, python-brace-format
+msgid ""
+"An alternative approach to [NEB](#sec:structurereactivity.neb) method for "
+"estimating the geometry of a first-order saddle point was introduced by "
+"Dewar, Healy, and Stewart (DHS) {cite}`Stewart1983`. Like NEB, the DHS "
+"method is a double-ended approach designed to locate the transition state of"
+" a chemical reaction starting from optimized reactant and product "
+"geometries."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/dhs.md:9
+msgid ""
+"In the DHS method, both endpoint structures are progressively brought closer"
+" together while a constrained geometry optimization is performed, such that "
+"they “bracket” the first-order saddle point."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/dhs.md:11
+#, python-brace-format
+msgid ""
+"{numref}`fig:dhs-ex` illustrates the original formulation of the DHS "
+"procedure. The calculation begins with two initial geometries: RB (reactant "
+"branch) and PB (product branch). Each DHS iteration consists of two stages:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/dhs.md:13
+msgid ""
+"I. Geometry distortion:     The structure with lower energy (RB in this "
+"example) is displaced toward the higher-energy structure (PB), generating a "
+"new geometry denoted as RB1′."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/dhs.md:16
+msgid ""
+"II. Constrained optimization:     The distorted geometry (RB1′) is then "
+"optimized under the constraint of a fixed distance to PB, yielding a new "
+"pair of structures (PB–RB1), which serves as the starting point for the next"
+" DHS iteration."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/dhs.md:22
+msgid ""
+"Schematic representation of the DHS procedure on a two-dimensional potential"
+" energy surface. Panels I–IV show the successive configurations generated "
+"during the iterative process, starting from the initial reactant (RB) and "
+"product (PB) geometries."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/dhs.md:26
+#, python-brace-format
+msgid ""
+"This procedure is iterated by distorting and pivoted-optimizing the "
+"structure with lower energy. For example, in the second DHS step "
+"({numref}`fig:dhs-ex`, III), RB1 generates RB2, while in the third DHS step "
+"({numref}`fig:dhs-ex`, IV), PB (now lower in energy than RB2) generates PB1."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/dhs.md:28
+msgid ""
+"After several iterations, the two geometries—one from the reactant branch "
+"and one from the product branch—approach each other and eventually “bracket”"
+" the first-order saddle point."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/dhs.md:30
+msgid ""
+"The main advantage of the DHS formulation compared to NEB is that it "
+"requires only two geometries to estimate the transition state. In addition, "
+"each iteration requires the evaluation of the energy and gradient for only "
+"one structure. However, the original DHS formulation requires a full "
+"constrained geometry optimization at every step, which involves multiple "
+"gradient evaluations and can be computationally expensive."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/dhs.md:32
+#, python-brace-format
+msgid ""
+"In ORCA, this limitation is addressed by using a modified DHS scheme. The "
+"distance reduction step is performed using the Image-Dependent Pair "
+"Potential (IDPP) method {cite}`IDPP2014` instead of linear interpolation. "
+"Additionally, instead of a full constrained optimization, only a single "
+"relaxation step is carried out based on a local quadratic approximation "
+"(LQA) of the potential energy surface, with multiple microiterations "
+"performed within an LQA trust region."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/dhs.md:34
+msgid ""
+"As a result, the number of energy and gradient evaluations per DHS iteration"
+" is significantly reduced, improving the overall efficiency of the "
+"algorithm."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/dhs.md:39
+msgid "Optimizations using the Dewar-Healy-Stewart Method"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/dhs.md:42
+msgid "Standard DHS Usage"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/dhs.md:44
+#, python-format
+msgid ""
+"The simplest DHS calculation, similar to NEB, requires only the geometries "
+"of the reactant and product states. One structure is provided through the "
+"standard input coordinates, while the other is specified using the `%dhs` "
+"block."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/dhs.md:57
+msgid ""
+"At the start of a DHS calculation, a header is printed summarizing all "
+"parameters and options used in the setup."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/dhs.md:94
+msgid ""
+"Subsequently, a single-point energy calculation is performed for both the "
+"reactant and product geometries to determine which structure has the lower "
+"energy. This lower-energy structure is then selected as the one to be "
+"distorted in the first DHS step."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/dhs.md:96
+msgid ""
+"At each step of the DHS procedure, the energies of both the reactant branch "
+"and product branch geometries are reported, along with the distance and the "
+"RMSD between the two geometries."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/dhs.md:157
+msgid ""
+"As shown in the output above, DHS employs two step sizes and two convergence"
+" thresholds. While the separation between the reactant and product branch "
+"geometries exceeds `StepThresh` (or `RMSDStepThresh`, if requested), each "
+"DHS step reduces the distance betwen geometries a `Stepsize` value (default:"
+" 0.40 bohr). Once the distance falls below `StepThresh`, the algorithm "
+"switches to the `FineStepsize` Length (default: 0.05 bohr), which is applied"
+" until the final convergence threshold, `ConvThresh` (or `RMSDConvThresh`, "
+"if requested), is reached. At this point, the higher-energy geometry is "
+"selected as the best candidate for the first-order saddle point and stored "
+"in the `_DHS_TS.xyz` file."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/dhs.md:176
+msgid ""
+"Additionally, the files `_reactant_ev_trj.xyz` and `_product_ev_trj.xyz` "
+"store the geometries of the reactant and product branches at each DHS step."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/dhs.md:180
+msgid ""
+"DHS movement criteria depend on the energy of each geometry. As a result, "
+"starting a calculation from poorly converged structures may lead to the "
+"algorithm moving only one branch, effectively driving it toward the other "
+"structure."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/dhs.md:182
+msgid ""
+"DHS convergence is defined in terms of the distance between images. "
+"Consequently, the convergence criterion will always be reached if the total "
+"displacement (number of DHS steps × step size) exceeds the initial "
+"separation between the structures. However, the quality of the first-order "
+"saddle-point candidate depends on the effectiveness of the relaxation steps "
+"in bringing the geometries sufficiently close to the minimum energy path."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/dhs.md:187
+msgid "Transition-State Optimization Using DHS"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/dhs.md:189
+msgid ""
+"As in NEB, DHS can be combined with transition-state optimization using the "
+"`!DHS-TS` keyword. In this case, after the standard DHS calculation "
+"finishes, an initial Hessian is computed and a transition-state optimization"
+" is automatically performed starting from the DHS first-order saddle-point "
+"candidate."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/dhs.md:212
+#, python-format
+msgid ""
+"Additional modifications on the TS optimization may be requested directyl "
+"from the `%geom` block as explained in [Transition State "
+"Searches](#sec:structurereactivity.optimization.transitionstate)."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/dhs.md:218
+msgid "Summary of Keywords"
+msgstr "关键字汇总"

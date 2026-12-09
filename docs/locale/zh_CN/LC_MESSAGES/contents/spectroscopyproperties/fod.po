@@ -1,0 +1,421 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/spectroscopyproperties/fod.md:4
+msgid "Fractional Occupation Number Weighted Density (FOD)"
+msgstr "分数占据数加权密度（FOD）"
+
+#: ../../source/contents/spectroscopyproperties/fod.md:6
+#, python-brace-format
+msgid ""
+"Many approximate QC methods do not yield reliable results for systems with "
+"significant static electron correlation (SEC) and moreover it is often "
+"difficult to predict if the system in question suffers from SEC or not. "
+"Existing scalar SEC diagnostics (e.g., the $T_1$ diagnostic) do not provide "
+"any information where SEC is located in the molecule. Furthermore, often "
+"quite expensive calculations have to be performed first (e.g., CCSD) in "
+"order to judge the reliability of the results based on a single value. "
+"Molecular systems with strong SEC (e.g. covalent bond-breaking, biradicals, "
+"open-shell transition metal complexes) are usually characterized by small "
+"energy gaps between frontier orbitals, and hence, the existence of many "
+"equally important determinants in their electronic wave function. This "
+"finding is used in the fractional occupation number weighted density (FOD) "
+"analysis proposed by Hansen and Grimme.{cite}`hansen2015` The FOD analysis "
+"is based on {ref}`finite-temperature KS-DFT "
+"<sec:essentials.scf.leanscf.specialfeatures.finitetemp>`, where the "
+"{ref}`fractional occupation numbers "
+"<sec:essentials.scf.leanscf.specialfeatures.fracocc>` are determined from "
+"the Fermi distribution (\"Fermi smearing\")."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/fod.md:8
+msgid "f_i=\\frac{1}{e^{(\\varepsilon_i-E_F)/kT_{el} }+1}"
+msgstr "f_i=\\frac{1}{e^{(\\varepsilon_i-E_F)/kT_{el} }+1}"
+
+#: ../../source/contents/spectroscopyproperties/fod.md:12
+#, python-brace-format
+msgid ""
+"The central quantity of the FOD analysis is the fractional occupation number"
+" weighted electron density ($\\rho^{FOD}$), a real-space function of the "
+"position vector $r$:"
+msgstr "FOD 分析的核心量是分数占据数加权电子密度（$\\rho^{FOD}$），它是位置向量 $r$ 的实空间函数："
+
+#: ../../source/contents/spectroscopyproperties/fod.md:14
+#, python-brace-format
+msgid "\\rho^{FOD}(r)=\\sum_i^N (\\delta_1-\\delta_2f_i) |\\varphi_i(r)|^2"
+msgstr "\\rho^{FOD}(r)=\\sum_i^N (\\delta_1-\\delta_2f_i) |\\varphi_i(r)|^2"
+
+#: ../../source/contents/spectroscopyproperties/fod.md:18
+msgid ""
+"($\\delta_1$ and $\\delta_2$ are unity if the level is lower than $E_F$ "
+"while they are 0 and $-1$, respectively, for levels higher than $E_F$). The "
+"$f_i$ represent the fractional occupation numbers ($0 \\leq f_i \\leq 1$; "
+"the sum runs over all electronic single-particle levels obtained by solving "
+"the KS-SCF equations self-consistently while minimizing the *free* "
+"electronic energy)."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/fod.md:20
+#, python-brace-format
+msgid ""
+"$\\rho^{FOD}(r)$ can be plotted using a predefined contour surface value "
+"(see Section {ref}`sec:spectroscopyproperties.fod.plot`). The integration of"
+" $\\rho^{FOD}$ over all space yields as additional information a single, "
+"size-extensive number termed $N_{FOD}$ which correlates well with other "
+"scalar SEC diagnostics and can be used to globally quantify SEC effects in "
+"the molecule. Accordingly, FOD analyses and plots represent a cost-effective"
+" and robust way to identify the 'hot' (strongly correlated) electrons in a "
+"molecule and to choose appropriate approximate quantum chemical methods for "
+"a subsequent computational study of the systems in question. Based on our "
+"experience, the following rules of thumb can be derived:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/fod.md:22
+#, python-brace-format
+msgid ""
+"no significant $\\rho^{FOD}$: use (double)-hybrid functionals or "
+"(DLPNO-)CCSD(T) (single-reference electronic structure)"
+msgstr "无显著 $\\rho^{FOD}$：使用（双）杂化泛函或 (DLPNO-)CCSD(T)（单参考电子结构）"
+
+#: ../../source/contents/spectroscopyproperties/fod.md:23
+#, python-brace-format
+msgid ""
+"significant but rather localized $\\rho^{FOD}$: use semi-local GGA "
+"functionals (or hybrid functional with low Fock-exchange, avoid HF or MP2; "
+"slight multi-reference character)"
+msgstr ""
+"显著但相当定域的 $\\rho^{FOD}$：使用半局域 GGA 泛函（或 Fock 交换成分较低的杂化泛函，避免 HF 或 MP2；轻微多参考特征）"
+
+#: ../../source/contents/spectroscopyproperties/fod.md:24
+#, python-brace-format
+msgid ""
+"significant *and* delocalized $\\rho^{FOD}$: use multi-reference methods (or"
+" finite temperature DFT; strong multi-reference character)"
+msgstr "显著*且*离域的 $\\rho^{FOD}$：使用多参考方法（或有限温度 DFT；强多参考特征）"
+
+#: ../../source/contents/spectroscopyproperties/fod.md:27
+#, python-format
+msgid ""
+"Even though the FOD is intuitive and easy to use, it is not a 100% safe "
+"diagnostic for MR character and should only be used as a first indication. "
+"We recommend to always combine the FOD analysis with more sophisticated "
+"multi-reference diagnostics."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/fod.md:31
+#, python-brace-format
+msgid ""
+"Mulliken reduced orbital charges based on $\\rho^{FOD}(r)$ "
+"(see {ref}`sec:spectroscopyproperties.pop.mulliken`) offer a fast "
+"alternative to get the information of the FOD plot (cf. "
+"{ref}`sec:spectroscopyproperties.fod.example`)."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/fod.md:35
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/contents/spectroscopyproperties/fod.md:37
+msgid ""
+"The FOD analysis is a very efficient and practicable tool to get information"
+" about the amount and localization of SEC in the system in question and can "
+"be invoked via the `! FOD` simple input keyword."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/fod.md:42
+#, python-brace-format
+msgid ""
+"This will perform the analysis at the default TPSS/def2-TZVP (`TightSCF`) "
+"level that was chosen since it is fast and robust. Besides the standard "
+"analysis output (cf. {ref}`sec:spectroscopyproperties.fod.example`), "
+"$\\rho^{FOD}$ is stored in the `basename.scfp_fod` file which is included in"
+" the general `basename.densities` container (for plotting the FOD, see "
+"{ref}`sec:spectroscopyproperties.fod.plot`)."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/fod.md:44
+#, python-format
+msgid ""
+"The FOD analysis can be customized via simple input and the `%scf` block."
+msgstr "FOD 分析可以通过简单输入和 `%scf` 块进行自定义。"
+
+#: ../../source/contents/spectroscopyproperties/fod.md:55
+#, python-brace-format
+msgid ""
+"$\\rho^{FOD}$ (and $N_{FOD}$) strongly depend on the orbital energy gap "
+"which itself depends almost linearly on the amount of the non-local Fock "
+"exchange admixture $a_x$ (cf. {ref}`hybrid DFT "
+"<sec:modelchemistries.dft.hybriddft>`). The following (empirical) function "
+"of the optimal electronic temperature $T_{el}$ on $a_x$"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/fod.md:57
+#, python-brace-format
+msgid "    T_{el}=20000\\, { \\textup K} \\times a_x +5000\\, { \\textup K}"
+msgstr "    T_{el}=20000\\, { \\textup K} \\times a_x +5000\\, { \\textup K}"
+
+#: ../../source/contents/spectroscopyproperties/fod.md:61
+msgid ""
+"is used to ensure that similar results of the FOD analysis are obtained with"
+" various functionals. For example, the `SmearTemp` has to be 5000 K for TPSS"
+" ($a_x$ = 0), 9000 K for B3LYP ($a_x$ = 20%), 10000 K for PBE0 ($a_x$ = "
+"25%), and 15800 K for M06-2x ($a_x$ = 54%)."
+msgstr ""
+"用于确保使用不同泛函时 FOD 分析能得到相似的结果。例如，TPSS（$a_x$ = 0）的 `SmearTemp` 必须为 5000 "
+"K，B3LYP（$a_x$ = 20%）为 9000 K，PBE0（$a_x$ = 25%）为 10000 K，M06-2x（$a_x$ = 54%）为"
+" 15800 K。"
+
+#: ../../source/contents/spectroscopyproperties/fod.md:64
+msgid "Some Notes on FOD"
+msgstr "关于 FOD 的几点说明"
+
+#: ../../source/contents/spectroscopyproperties/fod.md:66
+#, python-brace-format
+msgid ""
+"The FOD analysis is not strongly dependent on the employed basis set (see "
+"supplementary information of the original publication{cite}`hansen2015`)."
+msgstr "FOD 分析对所用基组的依赖性不强（参见原文献的补充信息{cite}`hansen2015`）。"
+
+#: ../../source/contents/spectroscopyproperties/fod.md:67
+#, python-brace-format
+msgid ""
+"The FOD analysis will always be printed (including Mulliken reduced orbital "
+"charges based on $\\rho^{FOD}$) if `SmearTemp` $>$ 0 K."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/fod.md:68
+#, python-brace-format
+msgid ""
+"Since the $\\hat{S}^2$ expectation value is not defined for fractional "
+"occupation numbers, its printout is omitted."
+msgstr "由于 $\\hat{S}^2$ 期望值对分数占据数没有定义，因此省略其打印输出。"
+
+#: ../../source/contents/spectroscopyproperties/fod.md:69
+#, python-brace-format
+msgid ""
+"The FOD analysis may also be useful for finding a suitable active space for,"
+" e.g., {ref}`CASSCF <sec:modelchemistries.casscf>` calculations."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/fod.md:73
+msgid "FOD Plots"
+msgstr "FOD 图"
+
+#: ../../source/contents/spectroscopyproperties/fod.md:75
+#, python-brace-format
+msgid ""
+"The fractional occupation number weighted electron density ($\\rho^{FOD}$, "
+"see {ref}`sec:spectroscopyproperties.fod`) can be plotted in 3D for a "
+"predefined contour surface value which, after extensive testing, was set to "
+"the default value of $\\sigma=0.005$ e/Bohr$^{3}$. In order to allow "
+"comparison of various systems this value should be kept fixed (in critical "
+"cases, one may also check the FOD plot with a smaller value of "
+"$\\sigma=0.002$ e/Bohr$^{3}$ for comparison). The FOD is strictly positive "
+"in all space and resembles orbital densities (e.g., $\\pi$-shape in large "
+"polyenes) or the total charge density for an ideal 'metal' with complete "
+"orbital degeneracy in simple cases."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/fod.md:77
+#, python-brace-format
+msgid ""
+"Basically, $\\rho^{FOD}$ can be plotted analogously to an electron density "
+"using the [`orca_plot`](sec:utilities.plot) utility program and the "
+"generated `basename.scfp_fod` density stored in the `basename.densities` "
+"container."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/fod.md:79
+msgid "To do so call `orca_plot` in interactive mode via"
+msgstr "为此，通过以下方式以交互模式调用 `orca_plot`"
+
+#: ../../source/contents/spectroscopyproperties/fod.md:84
+msgid "The interface then shows various plot options."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/fod.md:112
+msgid ""
+"To check all available densities in the `basename.densities` container, one "
+"can use the `9 - List all available densities` option."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/fod.md:126
+#, python-brace-format
+msgid ""
+"The most general way to create the FOD plot is now to create a `.cube` file "
+"that can be visualized with many external programs like ChimeraX or "
+"Chemcraft (cf. {ref}`Graphical User Interfaces <sec:quickstartguide.gui>`)."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/fod.md:128
+msgid "To do so we use the following subsequent user inputs to `orca_plot`:"
+msgstr "为此，我们在 `orca_plot` 中依次使用以下用户输入："
+
+#: ../../source/contents/spectroscopyproperties/fod.md:142
+msgid ""
+"Note that producing `.cube` files can become very large and their generation"
+" with `orca_plot` may take a considerable amount of time for larger "
+"molecules. This is particularly the case if high quality plots using tight "
+"grid resolution settings (i.e., 120 × 120 × 120 resolution) are used for "
+"publication purposes."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/fod.md:145
+#, python-brace-format
+msgid ""
+"It is also possible to generate `*.cube` files from $\\rho^{FOD}$ "
+"(analogously to electron density plots) with other programs that can read "
+"ORCA's `basename.gbw` and electron density files by simply using the "
+"`basename.scfp_fod` file instead of the `basename.scfp` file."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/fod.md:147
+#, python-brace-format
+msgid ""
+"An example FOD plot for Ni(bis-dithiolene) is shown below "
+"({numref}`fig:spectroscopyproperties.fod.plot.nibdt`). It was generated with"
+" ChimeraX and a `.cube` file generated by `orca_plot` and clearly shows the "
+"strong FOD on the metal center and the adjacent ligands. This observation is"
+" in line with various studies on the multi-reference character of this "
+"complex."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/fod.md:153
+#, python-brace-format
+msgid ""
+"FOD plot at $\\sigma=0.005$ e/Bohr$^{3}$ (TPSS/def2-TZVP (T = 5000 K) level)"
+" for the NiBDT complex (FOD depicted in yellow)."
+msgstr ""
+"NiBDT 配合物在 $\\sigma=0.005$ e/Bohr$^{3}$（TPSS/def2-TZVP（T = 5000 K）水平）下的 FOD "
+"图（FOD 以黄色显示）。"
+
+#: ../../source/contents/spectroscopyproperties/fod.md:157
+#, python-brace-format
+msgid ""
+"More examples of FOD plots generated with the same setup can be found in the"
+" original publication and corresponding supplementary "
+"information.{cite}`hansen2015`"
+msgstr "用相同设置生成的更多 FOD 图示例可在原文献及相应的补充信息中找到。{cite}`hansen2015`"
+
+#: ../../source/contents/spectroscopyproperties/fod.md:160
+msgid "Example: *p*-Benzyne"
+msgstr "示例：*p*-苯炔"
+
+#: ../../source/contents/spectroscopyproperties/fod.md:162
+msgid ""
+"In this example, the FOD analysis for the ground state of *p*-Benzyne is "
+"performed."
+msgstr "本示例对 *p*-苯炔的基态进行 FOD 分析。"
+
+#: ../../source/contents/spectroscopyproperties/fod.md:181
+msgid "The respective output reads:"
+msgstr "相应的输出如下："
+
+#: ../../source/contents/spectroscopyproperties/fod.md:207
+#, python-brace-format
+msgid ""
+"The high $N_{FOD}$ already indicates strong SEC. Checking the Mulliken "
+"reduced orbital charges based on $\\rho^{FOD}(r)$ "
+"(see {ref}`sec:spectroscopyproperties.pop.mulliken`) gives a first "
+"impression about the localization of hot electrons in the molecule. The "
+"printout for the first carbon atom is given below:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/fod.md:231
+#, python-brace-format
+msgid ""
+"If other population analysis printouts are wanted the user is referred to "
+"the Löwdin analysis ({ref}`sec:spectroscopyproperties.pop.loewdin`) which is"
+" turned on by default using the total SCF density of the calculation, also "
+"in the case of finite electronic temperature."
+msgstr ""
+"如果需要其他布居分析的打印输出，用户可参考 Löwdin "
+"分析（{ref}`sec:spectroscopyproperties.pop.loewdin`），它默认开启并使用计算的总 SCF "
+"密度，在有限电子温度的情形下也是如此。"
+
+#: ../../source/contents/spectroscopyproperties/fod.md:233
+#, python-brace-format
+msgid ""
+"The plot of $\\rho^{FOD}$ for *p*-Benzyne clearly shows the significant and "
+"rather delocalized FOD ($^1A_g$), thus indicating that multi-reference "
+"methods would be needed for reliable computational study of this molecule."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/fod.md:239
+#, python-brace-format
+msgid ""
+"FOD plot at $\\sigma=0.005$ e/Bohr$^{3}$ (TPSS/def2-TZVP (T = 5000 K) level)"
+" for the $^1A_g$ ground state of $p$-benzyne (FOD depicted in yellow)."
+msgstr ""
+"$p$-苯炔 $^1A_g$ 基态在 $\\sigma=0.005$ e/Bohr$^{3}$（TPSS/def2-TZVP（T = 5000 "
+"K）水平）下的 FOD 图（FOD 以黄色显示）。"
+
+#: ../../source/contents/spectroscopyproperties/fod.md:246
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/spectroscopyproperties/fod.md:251
+msgid "Simple input keyword for FOD analysis."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/fod.md:255
+#: ../../source/contents/spectroscopyproperties/fod.md:268
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/spectroscopyproperties/fod.md:256
+#: ../../source/contents/spectroscopyproperties/fod.md:270
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/spectroscopyproperties/fod.md:257
+msgid "`FOD`"
+msgstr "`FOD`"
+
+#: ../../source/contents/spectroscopyproperties/fod.md:258
+msgid ""
+"Perform the FOD analysis at the default TPSS/def2-TZVP (`TightSCF`) level."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/fod.md:264
+#, python-format
+msgid "`%scf` block input keywords for FOD analysis."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/fod.md:269
+msgid "Options"
+msgstr "选项"
+
+#: ../../source/contents/spectroscopyproperties/fod.md:272
+msgid "`SmearTemp`"
+msgstr "`SmearTemp`"
+
+#: ../../source/contents/spectroscopyproperties/fod.md:273
+msgid "`9000`"
+msgstr "`9000`"
+
+#: ../../source/contents/spectroscopyproperties/fod.md:274
+msgid ""
+"Set the electronic temperature in Kelvin. The appropriate value depends on "
+"the amount of non-local Fock exchange, and the FOD analysis is printed "
+"whenever `SmearTemp` is greater than 0 K."
+msgstr ""

@@ -1,0 +1,498 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:5
+msgid "One Photon Spectroscopy"
+msgstr "单光子光谱"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:8
+msgid "General Description"
+msgstr "总体描述"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:10
+#, python-brace-format
+msgid ""
+"Introduced in Orca 6.0, the One Photon Spectroscopy (OPS) tool takes charge "
+"of computing one-photon absorption (OPA), emission (OPE), and natural "
+"electric circular dichroism (ECD) intensities. In each case, the intensity "
+"of the spectrum ($I(\\omega)$) resulting from a transition between an "
+"initial state $I$ and a final state $J$ is determined by the square modulus "
+"of the transition moment $T_{IJ}=\\langle \\Psi_I | \\hat{H}_1 | \\Psi_J "
+"\\rangle$, weighted by the populations $N_I$ and $N_J$ of states $I$ and "
+"$J$, respectively."
+msgstr ""
+"单光子光谱（One Photon Spectroscopy，OPS）工具于 Orca 6.0 "
+"引入，负责计算单光子吸收（OPA）、发射（OPE）和自然电圆二色性（ECD）强度。在每种情形下，由初态 $I$ 与末态 $J$ "
+"之间跃迁产生的光谱强度（$I(\\omega)$）由跃迁矩 $T_{IJ}=\\langle \\Psi_I | \\hat{H}_1 | "
+"\\Psi_J \\rangle$ 的模方决定，并分别以态 $I$ 和 $J$ 的布居 $N_I$ 和 $N_J$ 加权。"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:13
+#, python-brace-format
+msgid ""
+" I(\\omega) = \\alpha  \\omega ^{-1} \\sum_{IJ} (N_I - N_J) | \\langle "
+"\\Psi_I | \\hat{H}_1 | \\Psi_J \\rangle |^2 \\delta(E_{JI} \\pm \\hslash "
+"\\omega )"
+msgstr ""
+" I(\\omega) = \\alpha  \\omega ^{-1} \\sum_{IJ} (N_I - N_J) | \\langle "
+"\\Psi_I | \\hat{H}_1 | \\Psi_J \\rangle |^2 \\delta(E_{JI} \\pm \\hslash "
+"\\omega )"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:16
+#, python-brace-format
+msgid ""
+"Where, $\\alpha$ represents a positive constant, $\\hslash \\omega$ stands "
+"for photon energy, and the expression for $\\hat{H}_1$ hinges on the "
+"specific modeling of photon-matter interaction."
+msgstr ""
+"其中 $\\alpha$ 表示一个正常数，$\\hslash \\omega$ 代表光子能量，而 $\\hat{H}_1$ 的表达式取决于光-"
+"物质相互作用的具体建模方式。"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:18
+msgid "Light-matter interaction approaches"
+msgstr "光-物质相互作用方法"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:20
+#, python-brace-format
+msgid ""
+"Expressions for $\\hat{H}_1$ can be derived from different theoretical "
+"perspectives. For instructional purposes, a classical electrodynamic "
+"approach is adopted here. By representing light classically through a vector"
+" potential $\\text{(}\\textbf{A}\\text{)}$ and a scalar potential "
+"$\\text{(}\\phi = 0\\text{)}$, the radiation can be integrated into the "
+"Hamiltonian that models the molecular system."
+msgstr ""
+"$\\hat{H}_1$ 的表达式可以从不同的理论视角导出。出于教学目的，这里采用经典电动力学方法。通过用矢势 "
+"$\\text{(}\\textbf{A}\\text{)}$ 和标势 $\\text{(}\\phi = 0\\text{)}$ "
+"经典地表示光，辐射便可纳入描述分子体系的哈密顿量中。"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:22
+msgid ""
+"\\begin{split}\n"
+"     \\hat{H} =& \\sum_{i=1}^N \\frac{1}{2m_e} \\Big[\\hat{\\textbf{p}}_i - \\frac{e}{c} \\textbf{A} (\\textbf{r}_i,t)\\Big]^2 - \\frac{ge}{2m_ec}\\sum_{i=1}^{N}\\textbf{B}(\\textbf{r}_i,t) \\cdot \\hat{s}_i+ V(\\textbf{r}_1,...,\\textbf{r}_N)\\\\\n"
+"\\end{split}"
+msgstr ""
+"\\begin{split}\n"
+"     \\hat{H} =& \\sum_{i=1}^N \\frac{1}{2m_e} \\Big[\\hat{\\textbf{p}}_i - \\frac{e}{c} \\textbf{A} (\\textbf{r}_i,t)\\Big]^2 - \\frac{ge}{2m_ec}\\sum_{i=1}^{N}\\textbf{B}(\\textbf{r}_i,t) \\cdot \\hat{s}_i+ V(\\textbf{r}_1,...,\\textbf{r}_N)\\\\\n"
+"\\end{split}"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:26
+#, python-brace-format
+msgid ""
+"By disregarding the coupling between the magnetic field of light and the "
+"spin, as well as the $|\\textbf{A}|^2$ term, and applying Fermi's golden "
+"rule, an expression for $\\langle \\Psi_I | \\hat{H}_1 | \\Psi_J \\rangle$ "
+"under the Full-Semiclassical Light-Matter interaction can be derived."
+msgstr ""
+"忽略光的磁场与自旋的耦合以及 $|\\textbf{A}|^2$ 项，并应用 Fermi 黄金规则，可以导出完全半经典光-物质相互作用下 "
+"$\\langle \\Psi_I | \\hat{H}_1 | \\Psi_J \\rangle$ 的表达式。"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:28
+msgid ""
+"\\begin{split}\n"
+"     T_{IJ}^{FFMIO} = \\frac{e}{m_e} { \\sum_{i=1}^N  \\bra{I}\n"
+"     \\mathcal{E} \\cdot \\Big[e^{i\\textbf{k}\\cdot\\textbf{r}_i} \\hat{\\textbf{p}}_i \\Big] \\ket{J}}\n"
+"\\end{split}"
+msgstr ""
+"\\begin{split}\n"
+"     T_{IJ}^{FFMIO} = \\frac{e}{m_e} { \\sum_{i=1}^N  \\bra{I}\n"
+"     \\mathcal{E} \\cdot \\Big[e^{i\\textbf{k}\\cdot\\textbf{r}_i} \\hat{\\textbf{p}}_i \\Big] \\ket{J}}\n"
+"\\end{split}"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:33
+#, python-brace-format
+msgid ""
+"Where $T_{IJ}^{FFMIO}$ is the transition moment for the **F**ull "
+"(semiclassical) **F**ield-**M**atter **I**nteraction **O**perator (FFMIO), "
+"while $k$ and $\\mathcal{E}$ denote the wave and polarization vectors "
+"describing the light, respectively. $\\textbf{r}_i$ and $\\textbf{p}_i$ "
+"represent the position and linear momentum operators for the i-th electron."
+msgstr ""
+"其中 $T_{IJ}^{FFMIO}$ 是 **F**ull (semiclassical) **F**ield-**M**atter "
+"**I**nteraction **O**perator（FFMIO，完全半经典场-物质相互作用算符）的跃迁矩，而 $k$ 和 "
+"$\\mathcal{E}$ 分别表示描述光的波矢量和偏振矢量。$\\textbf{r}_i$ 和 $\\textbf{p}_i$ 表示第 i "
+"个电子的位置算符和线动量算符。"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:35
+#, python-brace-format
+msgid ""
+"Proceeding from eq. {eq}`eqn:TFFMIO` and approximating the exponential term "
+"of $T_{IJ}^{FFMIO}$ with a Taylor expansion yields various orders of "
+"interaction. The zeroth order ($T_{IJ}^{[0]}$) results in the electric "
+"dipolar velocity formulation $\\text{(}ED\\ vel\\text{),}$ which, upon "
+"molecular orientational averaging, yields:"
+msgstr ""
+"从式 {eq}`eqn:TFFMIO` 出发，用 Taylor 展开近似 $T_{IJ}^{FFMIO}$ "
+"的指数项，可得到各阶相互作用。零阶项（$T_{IJ}^{[0]}$）给出电偶极速度形式 $\\text{(}ED\\ "
+"vel\\text{),}$，经分子取向平均后得到："
+
+#: ../../source/contents/spectroscopyproperties/ops.md:37
+msgid ""
+" \\epsilon_{ED\\ vel} (\\omega) =  \\sum_{IJ} (N_I - N_J) \\frac{2}{3 "
+"E_{JI}}  | \\langle \\Psi_I | \\hat{p} | \\Psi_J \\rangle |^2 \\delta(E_{JI}"
+" \\pm \\hslash \\omega )"
+msgstr ""
+" \\epsilon_{ED\\ vel} (\\omega) =  \\sum_{IJ} (N_I - N_J) \\frac{2}{3 "
+"E_{JI}}  | \\langle \\Psi_I | \\hat{p} | \\Psi_J \\rangle |^2 \\delta(E_{JI}"
+" \\pm \\hslash \\omega )"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:40
+#, python-brace-format
+msgid ""
+"For exact solutions of the Hamiltonian, or in theories that satisfy the "
+"Hypervirial theorem by construction, equation {eq}`eqn:EDvelocity` can be "
+"transformed into a length formulation {eq}`eqn:EDlength` $\\text{(}ED\\ "
+"len\\text{)}$."
+msgstr ""
+"对于哈密顿量的精确解，或在构造上满足超位力定理（Hypervirial theorem）的理论中，式 {eq}`eqn:EDvelocity` "
+"可以变换为长度形式 {eq}`eqn:EDlength` $\\text{(}ED\\ len\\text{)}$。"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:42
+msgid ""
+" \\epsilon_{ED\\ len} (\\omega) =  \\sum_{IJ} (N_I - N_J) \\frac{2 E_{JI} "
+"}{3} | \\langle \\Psi_I | \\hat{\\mu} | \\Psi_J \\rangle |^2 \\delta(E_{JI} "
+"\\pm \\hslash \\omega )"
+msgstr ""
+" \\epsilon_{ED\\ len} (\\omega) =  \\sum_{IJ} (N_I - N_J) \\frac{2 E_{JI} "
+"}{3} | \\langle \\Psi_I | \\hat{\\mu} | \\Psi_J \\rangle |^2 \\delta(E_{JI} "
+"\\pm \\hslash \\omega )"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:45
+msgid ""
+"The absorption spectrum under $ED\\ len$ and $ED\\ vel$ formulations can be "
+"obtained in all Orca modules utilizing OPS by setting `DoDipoleLength` and "
+"`DoDipoleVelocity` to true, respectively, in the corresponding module's "
+"block. The results are then presented in the following tables:"
+msgstr ""
+"在所有使用 OPS 的 Orca 模块中，通过在相应模块的输入块中将 `DoDipoleLength` 和 `DoDipoleVelocity` "
+"分别设为 true，即可得到 $ED\\ len$ 和 $ED\\ vel$ 形式下的吸收光谱。结果随后呈现在以下表格中："
+
+#: ../../source/contents/spectroscopyproperties/ops.md:72
+#, python-brace-format
+msgid ""
+"Here, transitions are denoted using spectroscopic notation, such as 1-3B3g "
+"representing $1^3B_{3g}$. If symmetry is not specified in the calculation "
+"(or is unavailable in the selected method), the system defaults to $C_1$ "
+"point group. The **fosc(D2)** and **fosc(P2)** columns indicate the computed"
+" oscillator strengths in length and velocity formulations respectively. "
+"Additionally, **D2**, **P2**, **DX**, **DY**, **DZ**, **PX**, **PY**, and "
+"**PZ** represent the square modulus of the electric transition dipole "
+"moment, square modulus of the transition linear momentum, and its Cartesian "
+"components, respectively (with the imaginary unit in the linear momentum "
+"being implicit)."
+msgstr ""
+"这里，跃迁采用光谱学记号表示，例如 1-3B3g 代表 $1^3B_{3g}$。如果计算中未指定对称性（或所选方法不支持对称性），系统默认采用 "
+"$C_1$ 点群。**fosc(D2)** 和 **fosc(P2)** "
+"列分别给出长度和速度形式下计算的振子强度。此外，**D2**、**P2**、**DX**、**DY**、**DZ**、**PX**、**PY** 和 "
+"**PZ** 分别表示电跃迁偶极矩的模方、跃迁线动量的模方以及线动量的各笛卡尔分量（线动量中的虚数单位是隐含的）。"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:78
+#, python-brace-format
+msgid ""
+"Alternatively, intensity computation directly using $T_{IJ}^{FFMIO}$ is "
+"achievable in OPS through the utilization of the keyword "
+"`DoFullSemiclassical` set to true. In this scenario, the orientational "
+"average is computed semi-numerically due to the absence of available "
+"analytical expressions."
+msgstr ""
+"另外，在 OPS 中也可以通过将关键字 `DoFullSemiclassical` 设为 true，直接使用 $T_{IJ}^{FFMIO}$ "
+"计算强度。在这种情形下，由于没有可用的解析表达式，取向平均采用半数值方式计算。"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:93
+#, python-brace-format
+msgid ""
+"Contributions to the intensity can also be decomposed beyond the dipole "
+"approximation; however, origin dependence must be treated carefully and "
+"typically requires expert-level understanding of the theory. The first-order"
+" term $\\text{(}T_{IJ}^{[1]}\\text{)}$ in the Taylor expansion of "
+"$T_{IJ}^{FFMIO}$ gives rise to the electric quadrupole velocity formulation "
+"and the magnetic dipole contributions."
+msgstr ""
+"在偶极近似之外，对强度的贡献也可以进一步分解；但必须谨慎处理原点依赖性，这通常需要对理论有专家级的理解。$T_{IJ}^{FFMIO}$ 的 "
+"Taylor 展开中的一阶项 $\\text{(}T_{IJ}^{[1]}\\text{)}$ 给出电四极速度形式以及磁偶极贡献。"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:95
+#, python-brace-format
+msgid ""
+" \\langle \\Psi_I |(T_{EQvel})_{\\alpha \\beta} | \\Psi_J \\rangle =  "
+"\\frac{ie}{2 m_e} k_\\alpha \\epsilon_\\beta \\langle \\Psi_I | r_\\alpha "
+"p_\\beta + p_\\alpha r_\\beta | \\Psi_J \\rangle"
+msgstr ""
+" \\langle \\Psi_I |(T_{EQvel})_{\\alpha \\beta} | \\Psi_J \\rangle =  "
+"\\frac{ie}{2 m_e} k_\\alpha \\epsilon_\\beta \\langle \\Psi_I | r_\\alpha "
+"p_\\beta + p_\\alpha r_\\beta | \\Psi_J \\rangle"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:98
+#, python-brace-format
+msgid ""
+" \\langle \\Psi_I |T_{MD} | \\Psi_J \\rangle =  \\frac{ie}{2 m_e} \\langle "
+"\\Psi_I | (k \\times \\epsilon) (r \\times p) | \\Psi_J \\rangle"
+msgstr ""
+" \\langle \\Psi_I |T_{MD} | \\Psi_J \\rangle =  \\frac{ie}{2 m_e} \\langle "
+"\\Psi_I | (k \\times \\epsilon) (r \\times p) | \\Psi_J \\rangle"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:101
+msgid ""
+"Under the same conditions applied to the electric dipole transition moment, "
+"the quadrupole contribution can be reformulated in terms of a length "
+"representation."
+msgstr "在与电偶极跃迁矩相同的条件下，四极贡献可以用长度表示重新表述。"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:103
+msgid ""
+" \\langle \\Psi_I |(T_{EQlen})_{\\alpha \\beta} | \\Psi_J \\rangle =  "
+"\\frac{e E_{JI}}{2 m_e} \\sum_i k_\\alpha \\epsilon_\\beta \\langle \\Psi_I "
+"| r_\\alpha r_\\beta | \\Psi_J \\rangle"
+msgstr ""
+" \\langle \\Psi_I |(T_{EQlen})_{\\alpha \\beta} | \\Psi_J \\rangle =  "
+"\\frac{e E_{JI}}{2 m_e} \\sum_i k_\\alpha \\epsilon_\\beta \\langle \\Psi_I "
+"| r_\\alpha r_\\beta | \\Psi_J \\rangle"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:106
+#, python-brace-format
+msgid ""
+"By squaring the modulus of $\\text{(}T_{IJ}^{[0]} + T_{IJ}^{[1]}\\text{)}$, "
+"six terms emerge in the oscillation strength:  the dipole square "
+"contribution as listed previously in the dipole-approximation tables, a "
+"magnetic dipole square, an electric quadrupole square, and three cross-"
+"product terms: electric dipole-electric quadrupole, electric dipole-magnetic"
+" dipole, and magnetic dipole-electric quadrupole.  Enabling `DecomposeFosc` "
+"to true allows for the estimation of spectrum intensity by including all "
+"three squared terms in the calculation of the intensity."
+msgstr ""
+"将 $\\text{(}T_{IJ}^{[0]} + T_{IJ}^{[1]}\\text{)}$ "
+"取模平方后，振子强度中出现六项：即此前偶极近似表中列出的偶极平方贡献、磁偶极平方、电四极平方，以及三个交叉项：电偶极-电四极、电偶极-磁偶极和磁偶极-"
+"电四极。将 `DecomposeFosc` 设为 true 后，可以在强度计算中包含所有三个平方项，从而估计光谱强度。"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:136
+msgid ""
+"Here, the columns **fosc(D2+M2+Q2)** and **fosc(P2+M2+Q2)** refer to the "
+"total oscillator strengths obtained in length and velocity formulations, "
+"respectively, while the columns **fosc(D2)** (or **fosc(P2)**), "
+"**fosc(M2)**, and **fosc(Q2)** refer to the individual contributions of each"
+" term."
+msgstr ""
+"这里，**fosc(D2+M2+Q2)** 和 **fosc(P2+M2+Q2)** 列分别指长度和速度形式下得到的总振子强度，而 "
+"**fosc(D2)**（或 **fosc(P2)**）、**fosc(M2)** 和 **fosc(Q2)** 列指各项各自的贡献。"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:138
+msgid ""
+"In scenarios where the dipolar contribution to the intensity is non-zero, "
+"dividing the total intensity into **D2** (or **P2**), **M2**, and **Q2** "
+"contributions becomes challenging due to the dependence  of **M2** and "
+"**Q2** terms on the chosen origin. To address this origin-dependence issue, "
+"OPS offers additional formulations to the multipolar expansion.  One "
+"possible approach devised by our group describes each transition from an "
+"origin that minimizes the contributions of **M2** and **Q2**, thereby "
+"redistributing the intensity from these  terms to all other components in "
+"the expansion of $e^{i\\textbf{k}\\cdot\\textbf{r}_i}$. This refined "
+"formulation is readily accessible in an \"origin-adjusted\" table. "
+"{cite}`debeer2008tddft`, {cite}`debeer2008jpca`"
+msgstr ""
+"在偶极对强度的贡献非零的情形下，由于 **M2** 和 **Q2** 项依赖于所选原点，把总强度分解为 **D2**（或 **P2**）、**M2** "
+"和 **Q2** 贡献变得困难。为解决这一原点依赖问题，OPS 为多极展开提供了其他表述。我们课题组设计的一种可能做法是：从使 **M2** 和 "
+"**Q2** 贡献最小的原点出发描述每个跃迁，从而把这些项的强度重新分配到 $e^{i\\textbf{k}\\cdot\\textbf{r}_i}$ "
+"展开的所有其他分量上。这种改进的表述可在\"原点调整\"（origin-adjusted）表中直接获得。{cite}`debeer2008tddft`,"
+" {cite}`debeer2008jpca`"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:156
+msgid ""
+"Alternatively, the intensity described through a truncated expansion of "
+"$e^{i\\textbf{k}\\cdot\\textbf{r}_i}$ be achieved in an origin-independent "
+"manner. In this scenario, the cross-terms between the electric dipole moment"
+" and the electric octupole, as well as between the electric dipole moment "
+"and the magnetic quadrupole moments, arise from the second-order expansion "
+"$\\text{(}T_{IJ}^{[2]}\\text{)}$, resolving the origin dependence on the "
+"**D2**, **M2**, and **Q2** contributions. This formulation is provided in "
+"both length and velocity representations for the electric operators by "
+"setting the keyword `DecomposeFosc` to true, and the results are presented "
+"in the tables \"Origin Independent, Length\" and \"Origin Independent, "
+"Velocity,\" respectively.\""
+msgstr ""
+"另一种做法是，通过 $e^{i\\textbf{k}\\cdot\\textbf{r}_i}$ "
+"的截断展开描述的强度可以以原点无关的方式得到。在这种情形下，电偶极矩与电八极矩之间、以及电偶极矩与磁四极矩之间的交叉项来自二阶展开 "
+"$\\text{(}T_{IJ}^{[2]}\\text{)}$，从而解决了 **D2**、**M2** 和 **Q2** "
+"贡献的原点依赖问题。通过将关键字 `DecomposeFosc` 设为 "
+"true，可以针对电算符以长度和速度两种表示提供这种表述，结果分别呈现在\"Origin Independent, Length\"和\"Origin "
+"Independent, Velocity\"表中。\""
+
+#: ../../source/contents/spectroscopyproperties/ops.md:184
+msgid ""
+"The tables presented in this section can be generated using the following "
+"input example:"
+msgstr "本节展示的表格可以用以下输入示例生成："
+
+#: ../../source/contents/spectroscopyproperties/ops.md:216
+msgid "Natural electric circular dichroism"
+msgstr "自然电圆二色性"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:218
+msgid ""
+"In the case of ECD modeling, intensity is determined by computing the "
+"difference between two absorption spectra: one acquired using left-"
+"circularly polarized light and the other utilizing right-circularly "
+"polarized light."
+msgstr "在 ECD 建模中，强度通过计算两个吸收光谱之差来确定：一个用左旋圆偏振光获得，另一个用右旋圆偏振光获得。"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:220
+#, python-brace-format
+msgid " \\Delta I(\\omega) = I_{left} (\\omega) - I_{rigth} (\\omega)"
+msgstr " \\Delta I(\\omega) = I_{left} (\\omega) - I_{rigth} (\\omega)"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:223
+msgid ""
+"To initiate these calculations, the keyword `DoCD` should be set to true. "
+"There are three available implementations, which involve utilizing the "
+"length or velocity representations for the electric dipole moment, and also "
+"using the FFMIO, selected by including the keywords `DoDipoleLength`, "
+"`DoDipoleVelocity`, and `DoFullSemiclassical` respectively."
+msgstr ""
+"要启动这些计算，应将关键字 `DoCD` 设为 true。共有三种可用实现：对电偶极矩使用长度表示或速度表示，以及使用 FFMIO，分别通过包含关键字 "
+"`DoDipoleLength`、`DoDipoleVelocity` 和 `DoFullSemiclassical` 来选择。"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:262
+msgid ""
+"The following input example may be used to generate the CD tables presented "
+"in this section:"
+msgstr "下面的输入示例可用于生成本节展示的 CD 表："
+
+#: ../../source/contents/spectroscopyproperties/ops.md:284
+msgid "SOC and SSC corrected spectrum"
+msgstr "经 SOC 与 SSC 校正的光谱"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:286
+msgid ""
+"All the OPS keywords and tables listed above are available for the cases in "
+"which spin-orbit coupling and spin-spin coupling effects are taken into "
+"account by a QDPT formulation  (when the method is available in the selected"
+" ORCA module). In those cases, ORCA 6.0 does not provide symmetry after the "
+"relativistic correction; therefore, $C_1$ group symmetry transitions are "
+"reported.  Additionally, the multiplicity of the relativistically corrected "
+"roots are not well defined anymore; therefore, the average value is "
+"reported."
+msgstr ""
+"当通过 QDPT（准简并微扰理论）形式考虑自旋轨道耦合和自旋-自旋耦合效应时（前提是所选 ORCA 模块中可用该方法），上面列出的所有 OPS "
+"关键字和表格均适用。在这些情形下，ORCA 6.0 在相对论校正之后不再提供对称性，因此报告的是 $C_1$ "
+"群对称性的跃迁。此外，经相对论校正的根的自旋多重度不再有良好定义，因此报告的是平均值。"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:290
+msgid ""
+"For the last case example presented in this section, when `DoSOC` is set to "
+"true in the input, OPS reports:"
+msgstr "对于本节给出的最后一个示例，当输入中 `DoSOC` 设为 true 时，OPS 报告："
+
+#: ../../source/contents/spectroscopyproperties/ops.md:317
+msgid ""
+"In this case, due to the complex nature of the relativistically-corrected "
+"wave functions, dipole moments are not necessarily real values, and their "
+"modulus are reported in the \"|DX|\", \"|DY|\", and \"|DZ|\" columns. Real "
+"and imaginary components may be obtained in extended tables by increasing "
+"the selected print level. In this instance, selecting `Printlevel 4` in the "
+"%CIS block."
+msgstr ""
+"在这种情形下，由于经相对论校正的波函数是复数，偶极矩不一定是实数值，其模在\"|DX|\"、\"|DY|\"和\"|DZ|\"列中报告。通过提高所选的打印级别，可以在扩展表格中获得实部和虚部。在本例中，在"
+" %CIS 块中选择 `Printlevel 4`。"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:344
+msgid "OPS full list of keywords"
+msgstr "OPS 关键字完整列表"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:346
+msgid ""
+"The following list of keywords may be included directly in the corresponding"
+" module block to trigger OPS compute the corresponding intensities."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/ops.md:360
+#, python-format
+msgid ""
+"In Orca 6.1, the modules in which OPS is available are: `%cis`, `%tddft`, "
+"`%rocis`, `%casscf`, `%mrci`, `%mdci`, `%lft`, `%mcrpa`, `%rasci` and "
+"`%xes`. Starting from ORCA 7.0, the One Photon Spectroscopy (OPS) driver is "
+"also accessible from the AUTOCI module through the `OPS` subblock of "
+"`%autoci`."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/ops.md:365
+msgid ""
+"This extension enables the computation of optical spectra within the fully "
+"internally contracted multireference framework, including calculations based"
+" on CAS, RAS, ORMAS and individually selected reference configurations."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/ops.md:370
+#, python-brace-format
+msgid ""
+"For corresponding input examples, we refer to "
+"{ref}`sec:modelchemistries.autoci.incomplete_active_spaces`."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/ops.md:374
+msgid "Notes"
+msgstr "注意事项"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:376
+msgid ""
+"All values in the OPS tables are expressed in atomic units (au) unless "
+"otherwise specified."
+msgstr "除非另有说明，OPS 表中的所有数值均以原子单位（au）表示。"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:377
+msgid "Keyword corrections are done internally when necessary."
+msgstr "必要时会在内部对关键字进行修正。"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:378
+msgid ""
+"**IMPORTANT**: Input keywords have been standardized across all OPS-"
+"utilizing modules; Orca 5.x are no longer valid."
+msgstr "**重要提示**：输入关键字已在所有使用 OPS 的模块中统一标准化；Orca 5.x 的关键字不再有效。"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:379
+#, python-format
+msgid ""
+"**IMPORTANT**: In CASSCF and MRCI, keywords controlling the absorption and "
+"ECD spectrum no longer belong in the `%rel` block."
+msgstr "**重要提示**：在 CASSCF 和 MRCI 中，控制吸收和 ECD 光谱的关键字不再放在 `%rel` 块中。"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:380
+msgid "Origin-adjusted formulation is approximated in SOC/SSC formulations."
+msgstr "SOC/SSC 形式中的原点调整表述是近似的。"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:381
+msgid "OPS is not available for sTDDFT and sTDADFT."
+msgstr "OPS 不适用于 sTDDFT 和 sTDADFT。"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:382
+msgid "The MDCI module reports spectra using left, right, and both solutions."
+msgstr "MDCI 模块使用左解、右解和双重解（both solutions）报告光谱。"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:383
+msgid "ADC2 and EOM-CCSD methods exclusively utilize ED length tables."
+msgstr "ADC2 和 EOM-CCSD 方法仅使用 ED 长度表。"
+
+#: ../../source/contents/spectroscopyproperties/ops.md:384
+msgid ""
+"Starting in ORCA 6.1, the keywords `DoHigherMoments`, `DecomposeFoscLength` "
+"and `DecomposeFoscVelocity` have been consolidated into a single, simplified"
+" keyword: `DecomposeFosc`."
+msgstr ""
+"从 ORCA 6.1 开始，关键字 `DoHigherMoments`、`DecomposeFoscLength` 和 "
+"`DecomposeFoscVelocity` 已合并为单一的简化关键字：`DecomposeFosc`。"

@@ -1,0 +1,1194 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/essentials/numericalintegration.md:4
+msgid "Numerical Integration Grids"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:6
+msgid ""
+"Many quantum chemical methods such as conventional DFT make use of numerical"
+" integration on predefined grids. Typically, these grids are constructed "
+"from assembling a set of atomic grids into a molecular one, using Becke's "
+"approach. Each individual atomic grid is build based on optimized parameters"
+" for that atom, and is composed of an angular and a radial part, that are "
+"defined separately."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:8
+#, python-brace-format
+msgid ""
+"Starting from version 5.0, ORCA uses new scheme for the quadratures used in "
+"numerical integration, the "
+"[DEFGRIDs](sec:essentials.numericalintegration.defgrid). It is based on the "
+"same general ideas which were used for the old grids, except that we used "
+"machine-learning methods, together with some final hands-on optimization, to"
+" find the optimal parameters for all atoms up to the 6th row of the periodic"
+" table, with the 7th row being extrapolated from that. For further details "
+"look at Ref. {cite}`Helmich-Paris2021a`. We also realized that the "
+"[COSX](sec:essentials.ri.rijcosx) and DFT grids have overall different "
+"requirements, which is why these were optimized separately."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:10
+msgid ""
+"The underlying concepts and the construction of the DEFGRIDs are described "
+"in the following sections."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:13
+#, python-brace-format
+msgid ""
+"Some DFT functionals such as Minnesota type functionals (M06-2X, M06...) or "
+"the SCAN functionals are more sensitive to the choice of the numerical "
+"integration grid than others.{cite}`lehtola2022numstab`."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:19
+msgid "Angular Grid"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:21
+#, python-brace-format
+msgid ""
+"The angular grid determines the number of grid points mapping spherical "
+"symmetry. The most commonly used angular grid schemes are the Lebedev grids "
+"of nth order that can be controlled via the `%method` block using the "
+"`AngularGrid` variable. The unpruned `AngularGrid`s correspond to the "
+"respective Lebedev grids as shown below. Note that a simpler Gauss-Legendre "
+"angular grid as suggested by Treutler and Ahlrich {cite}`treutler1994chem` "
+"can be chosen by `AngularGrid 0`. For this grid, the number of $\\theta$ "
+"points is defined as $0.4 n_r$ by default and the number of $\\phi$ points "
+"is chosen as to avoid crowding close to the poles. The Gauss-Legendre grids "
+"are in general less efficient than the Lebedev ones, but are useful if one "
+"needs to construct extremely large grids for specific applications."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:24
+#, python-brace-format
+msgid ""
+"By default, ORCA makes use of so called grid-pruning to improve the "
+"efficiency of the employed grids. Thus, by default, whenever an "
+"`AngularGrid` flag is chosen in ORCA the number will refer to the respective"
+" angluar grid scheme as described in "
+"{numref}`sec:essentials.numericalintegration.gridpruning`."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:41
+msgid ""
+"For COSX, the angular grids can be defined via the `AngularGridX` flag, "
+"followed by a list of employed angular grids."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:55
+msgid "Radial Grid"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:57
+msgid ""
+"The number of radial grid points ($n_r$) for a given atom is defined using "
+"the equation first defined by Krack and Köster:"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:59
+msgid "n_r = (15 \\times \\varepsilon - 40) + b \\times ROW"
+msgstr "n_r = (15 \\times \\varepsilon - 40) + b \\times ROW"
+
+#: ../../source/contents/essentials/numericalintegration.md:63
+msgid ""
+"where $\\varepsilon$ is called the `IntAcc` of that grid in ORCA, $b$ is any"
+" number and `ROW` refers to the row of the periodic table for that atom. In "
+"its original formulation, $b$ was set to $5$, but here it is now optimized "
+"and varies slightly depending on the `AngularGrid` schemes shown above."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:72
+msgid ""
+"One important thing to note is that each increase of `IntAcc` by $1$, adds "
+"$15$ radial points to the atomic grids, as in the previous grid scheme. "
+"These `IntAcc` values were optimized for each angular grid:"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:77
+msgid ""
+"Optimized `IntAcc` parameters for the exchange-correlation and COSX grids."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:81
+#: ../../source/contents/essentials/numericalintegration.md:149
+msgid "AngularGrid"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:82
+msgid "XC"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:83
+msgid "COSX"
+msgstr "COSX"
+
+#: ../../source/contents/essentials/numericalintegration.md:85
+#: ../../source/contents/essentials/numericalintegration.md:156
+msgid "**1**"
+msgstr "**1**"
+
+#: ../../source/contents/essentials/numericalintegration.md:86
+#: ../../source/contents/essentials/numericalintegration.md:90
+msgid "4.004"
+msgstr "4.004"
+
+#: ../../source/contents/essentials/numericalintegration.md:87
+msgid "3.816"
+msgstr "3.816"
+
+#: ../../source/contents/essentials/numericalintegration.md:89
+#: ../../source/contents/essentials/numericalintegration.md:163
+msgid "**2**"
+msgstr "**2**"
+
+#: ../../source/contents/essentials/numericalintegration.md:91
+msgid "4.020"
+msgstr "4.020"
+
+#: ../../source/contents/essentials/numericalintegration.md:93
+#: ../../source/contents/essentials/numericalintegration.md:170
+msgid "**3**"
+msgstr "**3**"
+
+#: ../../source/contents/essentials/numericalintegration.md:94
+msgid "4.159"
+msgstr "4.159"
+
+#: ../../source/contents/essentials/numericalintegration.md:95
+msgid "4.338"
+msgstr "4.338"
+
+#: ../../source/contents/essentials/numericalintegration.md:97
+#: ../../source/contents/essentials/numericalintegration.md:177
+msgid "**4**"
+msgstr "**4**"
+
+#: ../../source/contents/essentials/numericalintegration.md:98
+msgid "4.388"
+msgstr "4.388"
+
+#: ../../source/contents/essentials/numericalintegration.md:99
+#: ../../source/contents/essentials/numericalintegration.md:103
+#: ../../source/contents/essentials/numericalintegration.md:107
+#: ../../source/contents/essentials/numericalintegration.md:111
+msgid "4.871"
+msgstr "4.871"
+
+#: ../../source/contents/essentials/numericalintegration.md:101
+#: ../../source/contents/essentials/numericalintegration.md:184
+msgid "**5**"
+msgstr "**5**"
+
+#: ../../source/contents/essentials/numericalintegration.md:102
+msgid "4.629"
+msgstr "4.629"
+
+#: ../../source/contents/essentials/numericalintegration.md:105
+#: ../../source/contents/essentials/numericalintegration.md:191
+msgid "**6**"
+msgstr "**6**"
+
+#: ../../source/contents/essentials/numericalintegration.md:106
+#: ../../source/contents/essentials/numericalintegration.md:110
+msgid "4.959"
+msgstr "4.959"
+
+#: ../../source/contents/essentials/numericalintegration.md:109
+#: ../../source/contents/essentials/numericalintegration.md:198
+msgid "**7**"
+msgstr "**7**"
+
+#: ../../source/contents/essentials/numericalintegration.md:115
+msgid ""
+"After defining the number of radial points $n_r$, the actual radial grid is "
+"then defined from a Gauss-Chebyshev quadrature using the so-called M3 "
+"mapping from Treutler and Ahlrich:"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:117
+#, python-brace-format
+msgid "r = \\frac{\\xi}{\\ln 2} \\ln \\frac{2}{1-x}"
+msgstr "r = \\frac{\\xi}{\\ln 2} \\ln \\frac{2}{1-x}"
+
+#: ../../source/contents/essentials/numericalintegration.md:121
+msgid ""
+"where $-1 \\le x \\le 1$, and the center of the grid ($x=0$) coincides with "
+"the value of $\\xi$. These $\\xi$ parameters were also optimized for each "
+"atom type."
+msgstr "其中 $-1 \\le x \\le 1$，网格中心（$x=0$）与 $\\xi$ 的值重合。这些 $\\xi$ 参数也针对每种原子类型进行了优化。"
+
+#: ../../source/contents/essentials/numericalintegration.md:123
+msgid ""
+"For COSX, the radial grid points can be controlled via the `IntAccX` flag "
+"followed by a list."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:138
+msgid "Grid Pruning"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:140
+msgid ""
+"Instead of using a single angular grid throughout the whole atom, most "
+"schemes apply a so-called grid pruning in order to reduce the number of grid"
+" points outside of the most important regions. The most basic pruning in "
+"ORCA will split the atomic grids into five regions represented by Lebedev "
+"grids with the following number of points:"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:145
+msgid ""
+"Different angular grid schemes used in ORCA. The numbers indicate the "
+"Lebedev grids used."
+msgstr "ORCA 中使用的不同角向网格方案。数字表示所使用的 Lebedev 网格。"
+
+#: ../../source/contents/essentials/numericalintegration.md:150
+msgid "Region 1"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:151
+msgid "Region 2"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:152
+msgid "Region 3"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:153
+msgid "Region 4"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:154
+msgid "Region 5"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:157
+#: ../../source/contents/essentials/numericalintegration.md:164
+msgid "14"
+msgstr "14"
+
+#: ../../source/contents/essentials/numericalintegration.md:158
+#: ../../source/contents/essentials/numericalintegration.md:161
+#: ../../source/contents/essentials/numericalintegration.md:165
+#: ../../source/contents/essentials/numericalintegration.md:171
+#: ../../source/contents/essentials/numericalintegration.md:178
+#: ../../source/contents/essentials/numericalintegration.md:185
+msgid "26"
+msgstr "26"
+
+#: ../../source/contents/essentials/numericalintegration.md:159
+#: ../../source/contents/essentials/numericalintegration.md:160
+#: ../../source/contents/essentials/numericalintegration.md:166
+#: ../../source/contents/essentials/numericalintegration.md:168
+#: ../../source/contents/essentials/numericalintegration.md:172
+#: ../../source/contents/essentials/numericalintegration.md:192
+msgid "50"
+msgstr "50"
+
+#: ../../source/contents/essentials/numericalintegration.md:167
+#: ../../source/contents/essentials/numericalintegration.md:173
+#: ../../source/contents/essentials/numericalintegration.md:175
+#: ../../source/contents/essentials/numericalintegration.md:179
+#: ../../source/contents/essentials/numericalintegration.md:199
+msgid "110"
+msgstr "110"
+
+#: ../../source/contents/essentials/numericalintegration.md:174
+#: ../../source/contents/essentials/numericalintegration.md:180
+#: ../../source/contents/essentials/numericalintegration.md:182
+#: ../../source/contents/essentials/numericalintegration.md:186
+msgid "194"
+msgstr "194"
+
+#: ../../source/contents/essentials/numericalintegration.md:181
+#: ../../source/contents/essentials/numericalintegration.md:187
+#: ../../source/contents/essentials/numericalintegration.md:189
+#: ../../source/contents/essentials/numericalintegration.md:193
+msgid "302"
+msgstr "302"
+
+#: ../../source/contents/essentials/numericalintegration.md:188
+#: ../../source/contents/essentials/numericalintegration.md:194
+#: ../../source/contents/essentials/numericalintegration.md:196
+#: ../../source/contents/essentials/numericalintegration.md:200
+msgid "434"
+msgstr "434"
+
+#: ../../source/contents/essentials/numericalintegration.md:195
+#: ../../source/contents/essentials/numericalintegration.md:201
+#: ../../source/contents/essentials/numericalintegration.md:203
+msgid "590"
+msgstr "590"
+
+#: ../../source/contents/essentials/numericalintegration.md:202
+msgid "770"
+msgstr "770"
+
+#: ../../source/contents/essentials/numericalintegration.md:207
+msgid ""
+"The ideal cutoffs between those regions were subjected to optimization, and "
+"are defined for all atoms. Even though, the basic grid pruning described "
+"above increases the efficiency of the respective grids by lowering the "
+"number of grid points close to the nucleus, and far away from the bonding "
+"region, this may not be optimal if the basis set has polarized functions "
+"close to the nuclei, or diffuse Gaussians. Thus, ORCA employs an adaptive "
+"pruning scheme by default that automatically improves the grids for such "
+"problems. The adaptive pruning detects core-polarization, diffuse functions "
+"and steep basis-set orbitals by analyzing the expectation value of the "
+"position operator, $\\langle \\hat r \\rangle$, and fixes the grid "
+"accordingly. This can increase the grids in these cases by 10-20%, but gives"
+" significantly better results."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:209
+msgid "The grid pruning can be controlled via the `%method` block."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:228
+msgid "Further Options"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:230
+msgid ""
+"There are some further options to modify the default grid options. However, "
+"as ORCA's adaptive grid adjustment will take care of modifying the grid "
+"according to the system and method specific requirements, manual changes to "
+"the grid are typically not required."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:235
+msgid "`SpecialGrid`"
+msgstr "`SpecialGrid`"
+
+#: ../../source/contents/essentials/numericalintegration.md:237
+msgid ""
+"Sometimes, you might want to increase the integration accuracy for some "
+"atoms that need special care, while it is not necessary to enlarge the grid "
+"generally. ORCA provides you with a basic `SpecialGrid` mechanism to "
+"increase the radial integration accuracy for a few atoms while maintaining "
+"the chosen grid for all others."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:253
+msgid ""
+"Starting from ORCA 5.0 it is not necessary to use this option anymore unless"
+" you have very specific reasons. The basis set is considered during the grid"
+" construction and that is automatically extended if needed."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:259
+msgid "Method Specific Grid Control"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:261
+msgid ""
+"For some methods like TD-DFT, CP-SCF, or Hessian calculations, the grids are"
+" controlled in their respective input blocks or via specific keywords."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:264
+msgid "Grid Options for TD-DFT and CIS"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:266
+msgid ""
+"The grids used in CIS or TD-DFT can be changed in their respective blocks:"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:281
+msgid "Grid Options for CP-SCF"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:283
+msgid "The CP-SCF grids are changed in the `%method` block:"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:299
+msgid ""
+"The `Z_GridX_RHS` is only used in MP2 and the number here has a different "
+"meaning. It refers to which of the COSX grids used in the SCF will be "
+"chosen, rather than an `AngularGrid` scheme. The default is to use the "
+"second COSX grid."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:303
+msgid "Grid Options for Hessians"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:305
+msgid ""
+"The XC grids used to compute the DFT terms in the Hessian are automatically "
+"chosen to be one unit higher than the SCF grids. Because of the second-"
+"derivative terms, we found that it is better to have a slightly higher XC "
+"grid here. The COSX grid can be changed freely:"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:313
+#, python-brace-format
+msgid ""
+"These four numbers refer to the possible usages of COSX in the Hessian, as "
+"explained in Sec. {ref}`sec:structurereactivity.frequencies`"
+msgstr ""
+"这四个数字对应 COSX 在 Hessian 中的各种可能用法，说明见 "
+"{ref}`sec:structurereactivity.frequencies` 一节"
+
+#: ../../source/contents/essentials/numericalintegration.md:316
+msgid "Grid Options for Non-local Functionals"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:318
+msgid ""
+"The default non-local grid (for VV10 and alike) is defined by `AngularGrid "
+"2`, and is not recommended to be changed. In any case, these can be altered "
+"by using:"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:334
+msgid "The DEFGRIDs"
+msgstr "DEFGRID 网格"
+
+#: ../../source/contents/essentials/numericalintegration.md:336
+#, python-brace-format
+msgid ""
+"The DEFGRIDs represent the most recent gird scheme available in ORCA and "
+"have the big advantage of being significantly more accurate and robust than "
+"the old schemes while keeping the same number of grid points.{cite}`Helmich-"
+"Paris2021a` Based on throughout tests for energies, geometries, frequencies,"
+" excitation energies and properties, three new DEFGRID options were "
+"developed: `!DEFGRID1`, `!DEFGRID2` and `!DEFGRID3`. These grid schemes will"
+" automatically fix all grids that are used in the calculations. DEFGRID1 "
+"behaves essentially like the pre ORCA 5.0 defaults, but is more robust. "
+"DEFGRID2 is the default in ORCA and is expected to yield sufficiently small "
+"errors for all kinds of applications. DEFGRID3 is a heavier, high-quality "
+"grid setup that is close to the limit if one considers an enormous grid as a"
+" reference. `!REFGRID` will create a very tight, basically converged, grid "
+"with drastically increased computational cost and was implemented as a "
+"reference option."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:339
+msgid ""
+"The `IntAcc` values for TD-DFT and the CP-SCF are 3.467 for the XC and 3.067"
+" for the COSX instead of the default. These numbers can be smaller here and "
+"we exploit this to increase the overall speed."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:342
+#, python-brace-format
+msgid ""
+"From {numref}`tab:essentials.numericalintegration.defgrid` one can see, for "
+"instance, that the default SCF XC grid now is defined from `AngularGrid 4` "
+"(with no extra final integration in the end). The default COSX uses a 1,2,3 "
+"grid scheme, with the third COSX grid being used to update the energy after "
+"the SCF converges and for the gradients."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:348
+msgid ""
+"Detailed grid settings for `DEFGRID1`, `DEFGRID2`, `DEFGRID3`, and "
+"`REFGRID`."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:352
+msgid "Setting"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:353
+msgid "DEFGRID1"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:354
+msgid "DEFGRID2"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:355
+msgid "DEFGRID3"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:356
+msgid "REFGRID"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:358
+#, python-brace-format
+msgid "{cspan}`4` **SCF:**"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:360
+#: ../../source/contents/essentials/numericalintegration.md:588
+msgid "`GridPruning`"
+msgstr "`GridPruning`"
+
+#: ../../source/contents/essentials/numericalintegration.md:361
+#: ../../source/contents/essentials/numericalintegration.md:362
+#: ../../source/contents/essentials/numericalintegration.md:363
+#: ../../source/contents/essentials/numericalintegration.md:399
+#: ../../source/contents/essentials/numericalintegration.md:400
+#: ../../source/contents/essentials/numericalintegration.md:401
+#: ../../source/contents/essentials/numericalintegration.md:589
+#: ../../source/contents/essentials/numericalintegration.md:653
+msgid "`Adaptive`"
+msgstr "`Adaptive`"
+
+#: ../../source/contents/essentials/numericalintegration.md:364
+#: ../../source/contents/essentials/numericalintegration.md:402
+#: ../../source/contents/essentials/numericalintegration.md:597
+msgid "`Unpruned`"
+msgstr "`Unpruned`"
+
+#: ../../source/contents/essentials/numericalintegration.md:366
+#: ../../source/contents/essentials/numericalintegration.md:600
+msgid "`HGridReduced`"
+msgstr "`HGridReduced`"
+
+#: ../../source/contents/essentials/numericalintegration.md:367
+#: ../../source/contents/essentials/numericalintegration.md:368
+#: ../../source/contents/essentials/numericalintegration.md:369
+msgid "`true`"
+msgstr "`true`"
+
+#: ../../source/contents/essentials/numericalintegration.md:370
+msgid "`false`"
+msgstr "`false`"
+
+#: ../../source/contents/essentials/numericalintegration.md:372
+#: ../../source/contents/essentials/numericalintegration.md:536
+msgid "`AngularGrid`"
+msgstr "`AngularGrid`"
+
+#: ../../source/contents/essentials/numericalintegration.md:373
+#: ../../source/contents/essentials/numericalintegration.md:407
+#: ../../source/contents/essentials/numericalintegration.md:433
+#: ../../source/contents/essentials/numericalintegration.md:453
+#: ../../source/contents/essentials/numericalintegration.md:460
+#: ../../source/contents/essentials/numericalintegration.md:549
+msgid "`3`"
+msgstr "`3`"
+
+#: ../../source/contents/essentials/numericalintegration.md:374
+#: ../../source/contents/essentials/numericalintegration.md:553
+msgid "`4`"
+msgstr "`4`"
+
+#: ../../source/contents/essentials/numericalintegration.md:375
+#: ../../source/contents/essentials/numericalintegration.md:561
+msgid "`6`"
+msgstr "`6`"
+
+#: ../../source/contents/essentials/numericalintegration.md:376
+#: ../../source/contents/essentials/numericalintegration.md:408
+#: ../../source/contents/essentials/numericalintegration.md:422
+#: ../../source/contents/essentials/numericalintegration.md:434
+#: ../../source/contents/essentials/numericalintegration.md:448
+#: ../../source/contents/essentials/numericalintegration.md:454
+#: ../../source/contents/essentials/numericalintegration.md:565
+msgid "`7`"
+msgstr "`7`"
+
+#: ../../source/contents/essentials/numericalintegration.md:378
+#: ../../source/contents/essentials/numericalintegration.md:568
+msgid "`IntAcc`"
+msgstr "`IntAcc`"
+
+#: ../../source/contents/essentials/numericalintegration.md:379
+#: ../../source/contents/essentials/numericalintegration.md:380
+#: ../../source/contents/essentials/numericalintegration.md:381
+#: ../../source/contents/essentials/numericalintegration.md:411
+#: ../../source/contents/essentials/numericalintegration.md:412
+#: ../../source/contents/essentials/numericalintegration.md:413
+msgid "`-1`"
+msgstr "`-1`"
+
+#: ../../source/contents/essentials/numericalintegration.md:382
+#: ../../source/contents/essentials/numericalintegration.md:414
+#: ../../source/contents/essentials/numericalintegration.md:428
+#: ../../source/contents/essentials/numericalintegration.md:440
+#: ../../source/contents/essentials/numericalintegration.md:466
+#: ../../source/contents/essentials/numericalintegration.md:472
+#: ../../source/contents/essentials/numericalintegration.md:657
+msgid "`10`"
+msgstr "`10`"
+
+#: ../../source/contents/essentials/numericalintegration.md:384
+#: ../../source/contents/essentials/numericalintegration.md:574
+msgid "`AngularGridX`"
+msgstr "`AngularGridX`"
+
+#: ../../source/contents/essentials/numericalintegration.md:385
+msgid "`1,1,2,3,1`"
+msgstr "`1,1,2,3,1`"
+
+#: ../../source/contents/essentials/numericalintegration.md:386
+msgid "`1,2,3,4,2`"
+msgstr "`1,2,3,4,2`"
+
+#: ../../source/contents/essentials/numericalintegration.md:387
+msgid "`2,3,4,4,3`"
+msgstr "`2,3,4,4,3`"
+
+#: ../../source/contents/essentials/numericalintegration.md:388
+msgid "`7,7,7,7,7`"
+msgstr "`7,7,7,7,7`"
+
+#: ../../source/contents/essentials/numericalintegration.md:390
+#: ../../source/contents/essentials/numericalintegration.md:424
+#: ../../source/contents/essentials/numericalintegration.md:578
+#: ../../source/contents/essentials/numericalintegration.md:698
+msgid "`IntAccX`"
+msgstr "`IntAccX`"
+
+#: ../../source/contents/essentials/numericalintegration.md:391
+#: ../../source/contents/essentials/numericalintegration.md:392
+#: ../../source/contents/essentials/numericalintegration.md:393
+msgid "`-1,-1,-1,-1,-1`"
+msgstr "`-1,-1,-1,-1,-1`"
+
+#: ../../source/contents/essentials/numericalintegration.md:394
+msgid "`10,10,10,10,10`"
+msgstr "`10,10,10,10,10`"
+
+#: ../../source/contents/essentials/numericalintegration.md:396
+#, python-brace-format
+msgid "{cspan}`4` **Non-Local:**"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:398
+msgid "`VdWGridPruning`"
+msgstr "`VdWGridPruning`"
+
+#: ../../source/contents/essentials/numericalintegration.md:404
+#: ../../source/contents/essentials/numericalintegration.md:644
+msgid "`VdwAngularGrid`"
+msgstr "`VdwAngularGrid`"
+
+#: ../../source/contents/essentials/numericalintegration.md:405
+#: ../../source/contents/essentials/numericalintegration.md:419
+#: ../../source/contents/essentials/numericalintegration.md:420
+#: ../../source/contents/essentials/numericalintegration.md:431
+#: ../../source/contents/essentials/numericalintegration.md:432
+#: ../../source/contents/essentials/numericalintegration.md:445
+#: ../../source/contents/essentials/numericalintegration.md:446
+#: ../../source/contents/essentials/numericalintegration.md:451
+#: ../../source/contents/essentials/numericalintegration.md:452
+#: ../../source/contents/essentials/numericalintegration.md:541
+#: ../../source/contents/essentials/numericalintegration.md:627
+#: ../../source/contents/essentials/numericalintegration.md:635
+#: ../../source/contents/essentials/numericalintegration.md:695
+#: ../../source/contents/essentials/numericalintegration.md:703
+msgid "`1`"
+msgstr "`1`"
+
+#: ../../source/contents/essentials/numericalintegration.md:406
+#: ../../source/contents/essentials/numericalintegration.md:421
+#: ../../source/contents/essentials/numericalintegration.md:447
+#: ../../source/contents/essentials/numericalintegration.md:457
+#: ../../source/contents/essentials/numericalintegration.md:458
+#: ../../source/contents/essentials/numericalintegration.md:459
+#: ../../source/contents/essentials/numericalintegration.md:545
+#: ../../source/contents/essentials/numericalintegration.md:639
+#: ../../source/contents/essentials/numericalintegration.md:645
+msgid "`2`"
+msgstr "`2`"
+
+#: ../../source/contents/essentials/numericalintegration.md:410
+#: ../../source/contents/essentials/numericalintegration.md:648
+msgid "`VdwIntAcc`"
+msgstr "`VdwIntAcc`"
+
+#: ../../source/contents/essentials/numericalintegration.md:416
+#, python-brace-format
+msgid "{cspan}`4` **TD-DFT & CIS:**"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:418
+#: ../../source/contents/essentials/numericalintegration.md:702
+msgid "`GridX`"
+msgstr "`GridX`"
+
+#: ../../source/contents/essentials/numericalintegration.md:425
+#: ../../source/contents/essentials/numericalintegration.md:426
+#: ../../source/contents/essentials/numericalintegration.md:427
+#: ../../source/contents/essentials/numericalintegration.md:463
+#: ../../source/contents/essentials/numericalintegration.md:464
+#: ../../source/contents/essentials/numericalintegration.md:465
+msgid "`3.067`"
+msgstr "`3.067`"
+
+#: ../../source/contents/essentials/numericalintegration.md:430
+#: ../../source/contents/essentials/numericalintegration.md:694
+msgid "`GridXC`"
+msgstr "`GridXC`"
+
+#: ../../source/contents/essentials/numericalintegration.md:436
+#: ../../source/contents/essentials/numericalintegration.md:690
+msgid "`IntAccXC`"
+msgstr "`IntAccXC`"
+
+#: ../../source/contents/essentials/numericalintegration.md:437
+#: ../../source/contents/essentials/numericalintegration.md:438
+#: ../../source/contents/essentials/numericalintegration.md:439
+#: ../../source/contents/essentials/numericalintegration.md:469
+#: ../../source/contents/essentials/numericalintegration.md:470
+#: ../../source/contents/essentials/numericalintegration.md:471
+#: ../../source/contents/essentials/numericalintegration.md:691
+msgid "`3.467`"
+msgstr "`3.467`"
+
+#: ../../source/contents/essentials/numericalintegration.md:442
+#, python-brace-format
+msgid "{cspan}`4` **CP-SCF:**"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:444
+#: ../../source/contents/essentials/numericalintegration.md:634
+msgid "`Z_GridX`"
+msgstr "`Z_GridX`"
+
+#: ../../source/contents/essentials/numericalintegration.md:450
+msgid "`Z GridXC`"
+msgstr "`Z GridXC`"
+
+#: ../../source/contents/essentials/numericalintegration.md:456
+#: ../../source/contents/essentials/numericalintegration.md:638
+msgid "`Z_GridX_RHS`"
+msgstr "`Z_GridX_RHS`"
+
+#: ../../source/contents/essentials/numericalintegration.md:462
+#: ../../source/contents/essentials/numericalintegration.md:630
+msgid "`Z_IntAccX`"
+msgstr "`Z_IntAccX`"
+
+#: ../../source/contents/essentials/numericalintegration.md:468
+#: ../../source/contents/essentials/numericalintegration.md:622
+msgid "`Z_IntAccXC`"
+msgstr "`Z_IntAccXC`"
+
+#: ../../source/contents/essentials/numericalintegration.md:474
+#, python-brace-format
+msgid "{cspan}`4` **Hessian:**"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:476
+#: ../../source/contents/essentials/numericalintegration.md:673
+msgid "`HessGridX`"
+msgstr "`HessGridX`"
+
+#: ../../source/contents/essentials/numericalintegration.md:477
+#: ../../source/contents/essentials/numericalintegration.md:479
+msgid "`3,3,-1,3`"
+msgstr "`3,3,-1,3`"
+
+#: ../../source/contents/essentials/numericalintegration.md:478
+msgid "`2,2,-1,3`"
+msgstr "`2,2,-1,3`"
+
+#: ../../source/contents/essentials/numericalintegration.md:480
+msgid "`3,3,3,3`"
+msgstr "`3,3,3,3`"
+
+#: ../../source/contents/essentials/numericalintegration.md:486
+msgid "When to Change from the Default Grids?"
+msgstr "何时需要更改默认网格？"
+
+#: ../../source/contents/essentials/numericalintegration.md:488
+msgid ""
+"In general, the errors from the default grids are rather small and "
+"reasonable for most applications. After benchmarking against the GMTKN55 "
+"test set with the default `!DEFGRID2`, we found an error of about $0.01 \\pm"
+" 0.03$ kcal/mol from DFT (compared to a reference grid), and $0.05 \\pm "
+"0.10$ kcal/mol for the COSX (compared to the analytical integration). We "
+"also benchmarked geometries, excitation energies and frequencies, and all "
+"errors are systematically low."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:490
+msgid "However, there might still be cases where an improved grid is needed:"
+msgstr "不过，仍可能存在需要改进网格的情况："
+
+#: ../../source/contents/essentials/numericalintegration.md:492
+msgid ""
+"If you need to be confident that your energy error is below 0.2 kcal/mol;"
+msgstr "如果需要确信能量误差低于 0.2 kcal/mol；"
+
+#: ../../source/contents/essentials/numericalintegration.md:493
+msgid "When dealing with anions with large negative charges ($<-3$);"
+msgstr "处理带有大量负电荷（$<-3$）的阴离子时；"
+
+#: ../../source/contents/essentials/numericalintegration.md:494
+msgid "For very subtle intermolecular interactions;"
+msgstr "对于非常微弱的分子间相互作用；"
+
+#: ../../source/contents/essentials/numericalintegration.md:495
+msgid "When dealing with weird electronic structures;"
+msgstr "处理反常的电子结构时；"
+
+#: ../../source/contents/essentials/numericalintegration.md:496
+msgid ""
+"With large conjugated systems - graphene-like structures and large "
+"polyaromatics."
+msgstr "对于大的共轭体系——类石墨烯结构和大尺寸多环芳烃。"
+
+#: ../../source/contents/essentials/numericalintegration.md:498
+msgid ""
+"When needed, `!DEFGRID3` is very large and conservative - it was built to "
+"cover almost all these cases. In contrast, `!DEFGRID1` will yield grids of a"
+" size close to previous ORCA-version defaults, but still with increased "
+"accuracy."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:501
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/essentials/numericalintegration.md:506
+msgid "Simple input keywords for numerical integration grids."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:510
+#: ../../source/contents/essentials/numericalintegration.md:530
+#: ../../source/contents/essentials/numericalintegration.md:669
+#: ../../source/contents/essentials/numericalintegration.md:686
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/essentials/numericalintegration.md:511
+#: ../../source/contents/essentials/numericalintegration.md:532
+#: ../../source/contents/essentials/numericalintegration.md:671
+#: ../../source/contents/essentials/numericalintegration.md:688
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/essentials/numericalintegration.md:513
+msgid "`DEFGRID1`"
+msgstr "`DEFGRID1`"
+
+#: ../../source/contents/essentials/numericalintegration.md:514
+msgid "Select the DEFGRID1 grid scheme"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:516
+msgid "`DEFGRID2`"
+msgstr "`DEFGRID2`"
+
+#: ../../source/contents/essentials/numericalintegration.md:517
+msgid "Select the DEFGRID2 grid scheme (default)"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:519
+msgid "`DEFGRID3`"
+msgstr "`DEFGRID3`"
+
+#: ../../source/contents/essentials/numericalintegration.md:520
+msgid "Select the DEFGRID3 grid scheme"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:526
+msgid "`%method` block input keywords for numerical integration grids."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:531
+#: ../../source/contents/essentials/numericalintegration.md:670
+#: ../../source/contents/essentials/numericalintegration.md:687
+msgid "Option"
+msgstr "选项"
+
+#: ../../source/contents/essentials/numericalintegration.md:534
+#, python-brace-format
+msgid "{cspan}`2` **XC grids (`%method`):**"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:537
+msgid "`0`"
+msgstr "`0`"
+
+#: ../../source/contents/essentials/numericalintegration.md:538
+msgid "Use the simple Gauss-Legendre angular grid"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:542
+msgid "Use angular-grid scheme 1, Lebedev50"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:546
+msgid "Use angular-grid scheme 2, Lebedev110"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:550
+msgid "Use angular-grid scheme 3, Lebedev194"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:554
+msgid "Use angular-grid scheme 4, Lebedev302"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:557
+msgid "`5`"
+msgstr "`5`"
+
+#: ../../source/contents/essentials/numericalintegration.md:558
+msgid "Use angular-grid scheme 5, Lebedev434"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:562
+msgid "Use angular-grid scheme 6, Lebedev590"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:566
+msgid "Use angular-grid scheme 7, Lebedev770"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:569
+#: ../../source/contents/essentials/numericalintegration.md:649
+msgid "`5.0`"
+msgstr "`5.0`"
+
+#: ../../source/contents/essentials/numericalintegration.md:570
+msgid "Controls the number of radial points"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:572
+#, python-brace-format
+msgid "{cspan}`2` **COSX grids:**"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:575
+msgid "`1,1,2,4,5`"
+msgstr "`1,1,2,4,5`"
+
+#: ../../source/contents/essentials/numericalintegration.md:576
+msgid ""
+"Define the COSX angular-grid schemes. First three are used in SCF, fourth in"
+" MP2 gradient and fifth for MP2 2nd derivatives"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:579
+msgid "`3.56,-1,4.5`"
+msgstr "`3.56,-1,4.5`"
+
+#: ../../source/contents/essentials/numericalintegration.md:580
+msgid "Define the COSX IntAcc values. With `-1`, the default value is used."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:582
+#, python-brace-format
+msgid "{cspan}`2` **General:**"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:584
+msgid "`NThetaMax`"
+msgstr "`NThetaMax`"
+
+#: ../../source/contents/essentials/numericalintegration.md:585
+msgid "`0.4`"
+msgstr "`0.4`"
+
+#: ../../source/contents/essentials/numericalintegration.md:586
+msgid "Multiplier for $n_r$ when `AngularGrid = 0`"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:590
+msgid "Use adaptive grid pruning (default)"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:593
+msgid "`OldPruning`"
+msgstr "`OldPruning`"
+
+#: ../../source/contents/essentials/numericalintegration.md:594
+msgid "Use the old grid pruning scheme"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:598
+msgid "Deactivate grid pruning"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:601
+msgid "`true`/`false`"
+msgstr "`true`/`false`"
+
+#: ../../source/contents/essentials/numericalintegration.md:602
+msgid "Reduce grids for H and He by one unit. Default = `true` (recommended)"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:604
+msgid "`BFCut`"
+msgstr "`BFCut`"
+
+#: ../../source/contents/essentials/numericalintegration.md:605
+msgid "`1e-10`"
+msgstr "`1e-10`"
+
+#: ../../source/contents/essentials/numericalintegration.md:606
+msgid "Basis-function cutoff. Adjusted according to convergence tolerances"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:608
+msgid "`WeightCut`"
+msgstr "`WeightCut`"
+
+#: ../../source/contents/essentials/numericalintegration.md:609
+msgid "`1e-14`"
+msgstr "`1e-14`"
+
+#: ../../source/contents/essentials/numericalintegration.md:610
+msgid "Grid-weight cutoff"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:612
+msgid "`SpecialGridAtoms`"
+msgstr "`SpecialGridAtoms`"
+
+#: ../../source/contents/essentials/numericalintegration.md:613
+msgid "`i1, i2, i3,...,in`"
+msgstr "`i1, i2, i3,...,in`"
+
+#: ../../source/contents/essentials/numericalintegration.md:614
+msgid ""
+"Define which atoms get special radial-grid settings. Maximum of 64 "
+"assignments allowed. For `in = 0`, no changes are made. For `in > 0`, the "
+"grid will be changed for all atoms with atomic number equal to `in` to "
+"`IntAcc = an`. For `in < 0`, only the specific n'th atom will have its "
+"`IntAcc` value changed to `an`."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:616
+msgid "`SpecialGridIntAcc`"
+msgstr "`SpecialGridIntAcc`"
+
+#: ../../source/contents/essentials/numericalintegration.md:617
+msgid "`a1, a2, a3,...,an`"
+msgstr "`a1, a2, a3,...,an`"
+
+#: ../../source/contents/essentials/numericalintegration.md:618
+msgid "Define the corresponding special IntAcc values"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:620
+#, python-brace-format
+msgid "{cspan}`2` **CP-SCF:**"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:623
+msgid "`3.467>`"
+msgstr "`3.467>`"
+
+#: ../../source/contents/essentials/numericalintegration.md:624
+msgid "XC IntAcc for CP-SCF"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:626
+msgid "`Z_GridXC`"
+msgstr "`Z_GridXC`"
+
+#: ../../source/contents/essentials/numericalintegration.md:628
+msgid "XC angular grid for CP-SCF"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:631
+#: ../../source/contents/essentials/numericalintegration.md:699
+msgid "`3.076`"
+msgstr "`3.076`"
+
+#: ../../source/contents/essentials/numericalintegration.md:632
+msgid "COSX IntAcc for CP-SCF"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:636
+msgid "COSX angular grid for CP-SCF"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:640
+msgid "Select which SCF COSX grid is used on the RHS in MP2-related cases"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:642
+#, python-brace-format
+msgid "{cspan}`2` **Non-Local Methods:**"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:646
+msgid "Angular-grid scheme for non-local functionals"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:650
+msgid "Radial-grid accuracy for non-local functionals"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:652
+msgid "`VdwGridPruning`"
+msgstr "`VdwGridPruning`"
+
+#: ../../source/contents/essentials/numericalintegration.md:654
+msgid "Adaptive pruning for the non-local grid (default)"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:656
+msgid "`VdwDistTCut`"
+msgstr "`VdwDistTCut`"
+
+#: ../../source/contents/essentials/numericalintegration.md:658
+msgid "Cutoff distance between non-local grid points in angstroem"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:665
+#, python-format
+msgid "`%freq` block input keywords for Hessian COSX grids."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:674
+msgid "`2,2,2,2`"
+msgstr "`2,2,2,2`"
+
+#: ../../source/contents/essentials/numericalintegration.md:675
+msgid "Define the COSX grids used in the Hessian"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:682
+#, python-format
+msgid ""
+"`%tddft` and `%cis` block input keywords for numerical integration grids."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:692
+#, python-format
+msgid "XC IntAcc for `%tddft` or `%cis`"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:696
+#, python-format
+msgid "XC angular grid for `%tddft` or `%cis`"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:700
+#, python-format
+msgid "COSX IntAcc for `%tddft` or `%cis`"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalintegration.md:704
+#, python-format
+msgid "COSX angular grid for `%tddft` or `%cis`"
+msgstr ""

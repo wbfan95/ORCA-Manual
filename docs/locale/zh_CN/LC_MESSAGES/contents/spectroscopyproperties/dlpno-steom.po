@@ -1,0 +1,188 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/spectroscopyproperties/dlpno-steom.md:5
+msgid "Excited States via DLPNO-STEOM-CCSD"
+msgstr "基于 DLPNO-STEOM-CCSD 的激发态"
+
+#: ../../source/contents/spectroscopyproperties/dlpno-steom.md:7
+#, python-brace-format
+msgid ""
+"The powerful coupled cluster methods can be used for excited states also.  "
+"STEOM-CCSD is an improvement over the costly EOM-CCSD method which allows a "
+"lower computational scaling for calculating excitation energies. The DLPNO  "
+"approximation on the orbital space makes the theory even more compact by "
+"further optimizing the computational cost.  For general description, please "
+"read {ref}`sec:spectroscopyproperties.steom`."
+msgstr ""
+"强大的耦合簇方法也可用于激发态。STEOM-CCSD 是对昂贵的 EOM-CCSD 方法的改进，计算激发能时具有更低的计算标度。在轨道空间上施加 "
+"DLPNO 近似可进一步优化计算成本，使理论更加紧凑。一般性描述请参阅 {ref}`sec:spectroscopyproperties.steom`。"
+
+#: ../../source/contents/spectroscopyproperties/dlpno-steom.md:16
+msgid "PNO dressing (experimental keyword)"
+msgstr "PNO 缀饰（实验性关键字）"
+
+#: ../../source/contents/spectroscopyproperties/dlpno-steom.md:18
+msgid ""
+"In STEOM-DLPNO-CCSD method most of the steps are done using the powerful PNO"
+" approximation except the last one corresponding to the STEOM-CCSD "
+"calculation itself. In the canonical version of the dressing (default in "
+"ORCA) all the amplitudes previously computed at the PNO level are "
+"recanonicalized which increases the calculation cost.PNO dressing uses some "
+"of the PNO intermediates to reduce the dressing time. It has however no "
+"effect on the storage size."
+msgstr ""
+"在 STEOM-DLPNO-CCSD 方法中，除最后一步（即 STEOM-CCSD 计算本身）外，其余步骤都用强大的 PNO "
+"近似完成。在正则版的缀饰（ORCA 默认）中，先前在 PNO 层面算得的所有振幅都要重新正则化，这会增加计算成本。PNO 缀饰利用一部分 PNO "
+"中间量来缩短缀饰时间，但对存储大小没有影响。"
+
+#: ../../source/contents/spectroscopyproperties/dlpno-steom.md:26
+msgid ""
+"Using this PNO dressing will reduce the calculation timing but at a reduce "
+"accuracy for the excitation energies. We thus recommend this option only for"
+" specific large systems (\\>2500 basis functions)."
+msgstr "使用这种 PNO 缀饰会缩短计算时间，但激发能的精度会有所降低。因此，我们只对特定的大体系（\\>2500 个基函数）推荐该选项。"
+
+#: ../../source/contents/spectroscopyproperties/dlpno-steom.md:30
+#, python-brace-format
+msgid ""
+"The keyword $\\textbf{DirectDressSTEOM}$ is set to true enable this option."
+msgstr "将关键字 $\\textbf{DirectDressSTEOM}$ 设为 true 即可启用该选项。"
+
+#: ../../source/contents/spectroscopyproperties/dlpno-steom.md:33
+msgid "Keywords from STEOM-CCSD"
+msgstr "来自 STEOM-CCSD 的关键字"
+
+#: ../../source/contents/spectroscopyproperties/dlpno-steom.md:35
+#, python-brace-format
+msgid ""
+"Most of the keywords from STEOM-CCSD can be used within the DLPNO version. "
+"More information on the {ref}`sec:spectroscopyproperties.steom` section."
+msgstr ""
+"STEOM-CCSD 的大多数关键字都可用于 DLPNO 版本。更多信息见 "
+"{ref}`sec:spectroscopyproperties.steom` 一节。"
+
+#: ../../source/contents/spectroscopyproperties/dlpno-steom.md:39
+msgid "Example"
+msgstr "示例"
+
+#: ../../source/contents/spectroscopyproperties/dlpno-steom.md:41
+msgid ""
+"We would recommend this input for standard organic molecules. Formaldehyde  "
+"is used as an example with def2-TZVP basis set."
+msgstr "对于标准有机分子，我们推荐使用此输入。这里以甲醛为例，采用 def2-TZVP 基组。"
+
+#: ../../source/contents/spectroscopyproperties/dlpno-steom.md:44
+msgid ""
+"As a general guideline we will discuss some of the keywords used there:"
+msgstr "作为一般性指引，下面讨论其中用到的一些关键字："
+
+#: ../../source/contents/spectroscopyproperties/dlpno-steom.md:70
+msgid "Tips and Tricks"
+msgstr "技巧与窍门"
+
+#: ../../source/contents/spectroscopyproperties/dlpno-steom.md:73
+msgid ""
+"For DLPNO calculations we need at least one auxiliary basis set. Therefore  "
+"we have used def2-TZVP/C def2/J for this input. Without using explicit "
+"auxiliary basis sets, a generic keyword \"AutoAux\" can also be used."
+msgstr ""
+"DLPNO 计算至少需要一个辅助基组，因此本输入中使用了 def2-TZVP/C "
+"def2/J。若不使用显式辅助基组，也可以使用通用关键字\"AutoAux\"。"
+
+#: ../../source/contents/spectroscopyproperties/dlpno-steom.md:78
+msgid "In that case, the first line of the same input would look like"
+msgstr "在这种情况下，同一输入的第一行将如下所示"
+
+#: ../../source/contents/spectroscopyproperties/dlpno-steom.md:84
+msgid ""
+"DLPNO-STEOM-CCSD is not yet available for UHF wavefunctions. Therefore open "
+"shell calculations are currently not possible."
+msgstr "DLPNO-STEOM-CCSD 尚不支持 UHF 波函数，因此目前无法进行开壳层计算。"
+
+#: ../../source/contents/spectroscopyproperties/dlpno-steom.md:88
+msgid "TIGHTSCF is a must for any CCSD calculation."
+msgstr "任何 CCSD 计算都必须使用 TIGHTSCF。"
+
+#: ../../source/contents/spectroscopyproperties/dlpno-steom.md:90
+msgid ""
+"We will recommend using TIGHTPNO for all molecules as it is not a lot more "
+"expensive and helps achieving a better convergence."
+msgstr "我们建议对所有分子都使用 TIGHTPNO，因为它增加的成本不多，且有助于获得更好的收敛。"
+
+#: ../../source/contents/spectroscopyproperties/dlpno-steom.md:93
+#, python-brace-format
+msgid ""
+"The OTHRESH, VTHRESH and TCutPNOSingles keywords help with converging the "
+"calculations, increasing the percentage active of each root. In contrary to "
+"standard STEOM-CCSD, we would acknowledge that the roots are converged when "
+"the percentage active character is at least 96%. Of course you have to check"
+" that the amplitude and orbitals associated with the excitation are correct "
+"(and what you expect). Tightening the 3 keywords mentioned above will "
+"increase this percentage active character. The most important being the "
+"TCutPNOSingles one. Be careful, the computational cost increases "
+"exponentially when thresholds are tightened.  In most cases $10^{-12}$ or "
+"$5\\times 10^{-12}$ should be enough. For OTHRESH and VTHRESH you should not"
+" go below $10^{-3}$, as the benefits are not so obvious. A trick to achieve "
+"a better convergence is to play with the number of roots. It is often not "
+"necessary to compute a lot of roots if you are only interested in the first "
+"3 for example. If some high energy roots have some low percentage active "
+"character, removing them can help for the convergence of other roots."
+msgstr ""
+"OTRESH、VTHRESH 和 TCutPNOSingles 关键字有助于收敛计算，提高每个根的活性特征百分比。与标准 STEOM-CCSD "
+"不同，我们认为当活性特征百分比不低于 96% 时，根即视为收敛。当然，必须检查与激发相关的振幅和轨道是否正确（且符合预期）。收紧上述 3 "
+"个关键字会提高这一活性特征百分比，其中最重要的是 "
+"TCutPNOSingles。请注意，阈值收紧时计算成本会呈指数增长。在大多数情况下，$10^{-12}$ 或 $5\\times 10^{-12}$ "
+"就足够了。对 OTHRESH 和 VTHRESH，不要低于 $10^{-3}$，因为收益并不明显。实现更好收敛的一个技巧是调整根数：例如，如果只关心前 "
+"3 个根，通常没有必要计算很多根；如果某些高能量的根活性特征百分比较低，去掉它们有助于其他根的收敛。"
+
+#: ../../source/contents/spectroscopyproperties/dlpno-steom.md:110
+#, python-brace-format
+msgid ""
+"As shown in the related paper{cite}`Ghosh2020`, the STEOM density with the "
+"L2term is now the default for computing the excited state properties."
+msgstr "如相关论文{cite}`Ghosh2020` 所示，带 L2term 的 STEOM 密度现在是计算激发态性质的默认设置。"
+
+#: ../../source/contents/spectroscopyproperties/dlpno-steom.md:113
+msgid ""
+"The choice of the basis set can also speed up the calculation without a "
+"significant loss of accuracy. For most organic molecules def2-TZVP(-f) is "
+"enough. Trying def2-SVP is also a good idea for preliminary tests."
+msgstr ""
+"基组的选择也可以在不显著损失精度的前提下加快计算。对大多数有机分子，def2-TZVP(-f) 就足够了。初步测试时，尝试 def2-SVP "
+"也是个好主意。"
+
+#: ../../source/contents/spectroscopyproperties/dlpno-steom.md:117
+msgid ""
+"The STEOM-CCSD excitation energies are very dependent from the starting "
+"geometry. Geometries optimised with several DFT functional can yield "
+"significant differences for the excitation energies (about 0.1 eV)."
+msgstr "STEOM-CCSD 激发能对初始几何结构非常敏感。用不同 DFT 泛函优化得到的几何结构可能使激发能产生显著差异（约 0.1 eV）。"
+
+#: ../../source/contents/spectroscopyproperties/dlpno-steom.md:122
+#, python-brace-format
+msgid ""
+"It has happened that some roots were missing with the keyword "
+"$\\textbf{Dorootwise}$ set to true. Turning it off solved the issue but this"
+" keyword should be on by default."
+msgstr ""
+"曾出现过在关键字 $\\textbf{Dorootwise}$ 设为 true 时丢失部分根的情况。将其关闭可以解决该问题，但此关键字默认应当开启。"

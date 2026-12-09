@@ -1,0 +1,1627 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/spectroscopyproperties/led.md:5
+msgid "Local Energy Decomposition"
+msgstr "局域能量分解"
+
+#: ../../source/contents/spectroscopyproperties/led.md:7
+#, python-brace-format
+msgid ""
+"The DLPNO-CCSD(T) method provides very accurate relative energies and allows"
+" to successfully predict many chemical phenomena. In order to facilitate the"
+" interpretation of coupled cluster results, we have developed the Local "
+"Energy Decomposition (LED) analysis "
+"{cite}`wolfgang2016led,altun2018open,10.1002/wcms.1442`, which permits to "
+"divide the total DLPNO-CCSD(T) energy (including the reference energy) into "
+"physically meaningful contributions. A practical guide to the LED scheme is "
+"reported in Section {numref}`sec:spectroscopyproperties.led.cs` and Section "
+"{numref}`sec:spectroscopyproperties.led.example`."
+msgstr ""
+"DLPNO-CCSD(T) 方法能够给出非常精确的相对能量，并可用于成功预测许多化学现象。为了便于解读耦合簇结果，我们发展了局域能量分解（LED）分析 "
+"{cite}`wolfgang2016led,altun2018open,10.1002/wcms.1442`，它可以把总的 DLPNO-CCSD(T)"
+" 能量（包括参考能）划分为具有物理意义的各种贡献。LED 方案的实用指南见第 "
+"{numref}`sec:spectroscopyproperties.led.cs` 节和第 "
+"{numref}`sec:spectroscopyproperties.led.example` 节。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:17
+#, python-brace-format
+msgid ""
+"Examples of applications of this scheme can be found in Ref. {cite}`led2017,"
+" lu2018formation, lu2019london, ghafarian2019physical, "
+"doi:10.1021/jacs.9b13725, Beck2021`."
+msgstr ""
+"该方案的应用实例见文献 {cite}`led2017, lu2018formation, lu2019london, "
+"ghafarian2019physical, doi:10.1021/jacs.9b13725, Beck2021`。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:20
+msgid ""
+"As a word of caution we emphasize that only the total energy is an "
+"observable and its decomposition is, to some extent, arbitrary. "
+"Nevertheless, the LED analysis appears to be physically well grounded and "
+"logical to us, it is straightforward to apply and comes typically at a "
+"negligible computational cost compared to DLPNO-CCSD(T) calculations. "
+"Starting from ORCA 4.1, the LED scheme is available for both closed shell "
+"and open shell calculations. The code has also been made parallel and more "
+"efficient."
+msgstr ""
+"需要提醒的是，只有总能量才是可观测的量，其分解在一定程度上带有任意性。尽管如此，在我们看来，LED 分析物理基础坚实、逻辑合理，应用简单直接，而且与 "
+"DLPNO-CCSD(T) 计算相比，其计算成本通常可以忽略不计。从 ORCA 4.1 开始，LED "
+"方案既适用于闭壳层计算，也适用于开壳层计算。相关代码也已实现并行化，效率更高。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:29
+msgid ""
+"The LED scheme makes no assumption about the strength of the intermolecular "
+"interaction and hence it remains valid and consistent over the entire "
+"potential energy surface. Alternative schemes, such as the popular symmetry "
+"adapted perturbation theory, are perturbative in nature and hence are best "
+"applied to weakly interacting systems."
+msgstr ""
+"LED "
+"方案对分子间相互作用的强弱不作任何假设，因此在整个势能面上都保持有效且自洽。其他方案（如广为使用的对称适配微扰理论）本质上是微扰方法，因而最适合用于弱相互作用体系。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:35
+msgid ""
+"The idea of the LED analysis is rather simple. In local correlation methods "
+"occupied orbitals are localized and can be readily assigned to pre-defined "
+"fragments in the molecule. The same can be done for the correlation energy "
+"in terms of pair correlation energies that refer to pairs of occupied "
+"orbitals. In this way, both the correlation and the reference energy can be "
+"decomposed into intra- and interfragment contributions. The fragmentation is"
+" user defined. An arbitrary number of fragments can be defined. In the case "
+"that more than 2 fragments are defined, the interfragment interaction is "
+"printed for each fragment pair."
+msgstr ""
+"LED "
+"分析的思想相当简单。在局域相关方法中，占据轨道被定域化，可以方便地归属到分子中预先定义的片段上。对相关能也可以同样处理，即按照与占据轨道对相对应的对相关能来分解。这样，相关能和参考能都可以分解为片段内和片段间贡献。片段化由用户定义，可以定义任意数目的片段。当定义的片段多于"
+" 2 个时，程序会针对每个片段对打印片段间相互作用。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:46
+msgid ""
+"A very important feature of the LED scheme is the possibility to distinguish"
+" between dispersive and non-dispersive parts of the DLPNO-CCSD(T) "
+"correlation energy. In brief, we exploit the fact that each CCSD pair "
+"correlation energy contribution can be expressed as a sum of double "
+"excitations from pairs of occupied orbitals into the virtual space. As in "
+"the DLPNO-CCSD(T) scheme the virtual space is spanned by Pair Natural "
+"Orbitals (PNOs) that are essentially local, the entire correlation energy "
+"can be decomposed into double excitations types, depending on where occupied"
+" and virtual orbitals are localized. For each pair of fragments, the sum of "
+"all excitations corresponding to the interaction of instantaneous local "
+"dipoles located on different fragments defines the so called \"London "
+"dispersion\" attraction between the two fragments in the LED framework."
+msgstr ""
+"LED 方案的一个非常重要的特点，是能够区分 DLPNO-CCSD(T) 相关能的色散部分与非色散部分。简而言之，我们利用了这样一个事实：每个 CCSD"
+" 对相关能贡献都可以表示为从占据轨道对激发到虚空间的双激发之和。由于 DLPNO-CCSD(T) "
+"方案中的虚空间由本质上局域的对自然轨道（PNO）张成，因此可以根据占据轨道和虚轨道定域的位置，把整个相关能按双激发类型进行分解。对每一对片段，所有对应于位于不同片段上的瞬时局域偶极之间相互作用的激发之和，在"
+" LED 框架下即定义为这两个片段之间的所谓“London 色散”吸引。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:60
+msgid ""
+"For a system of two fragments, one can use as a reference point the "
+"geometrically and electronically relaxed fragments that constitute the "
+"interacting super-molecule. Relative to this reference state, the binding "
+"energy between the fragments can be written as:"
+msgstr "对于由两个片段组成的体系，可以取构成相互作用超分子的、几何结构和电子结构均已弛豫的片段作为参考点。相对于该参考态，片段之间的结合能可写为："
+
+#: ../../source/contents/spectroscopyproperties/led.md:65
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"\\Delta E = &  \\Delta E_{geo - prep}^{} \\\\\n"
+"           &+ \\Delta E_{el-prep}^{ref.} + E_{elstat}^{ref.} + E_{exch}^{ref.}\\\\\n"
+"           &+ \\Delta E^{C-CCSD}_{non-dispersion} + E^{C-CCSD}_{dispersion}\\\\\n"
+"           &+ \\Delta E^{C-(T) }_{int} \\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"\\Delta E = &  \\Delta E_{geo - prep}^{} \\\\\n"
+"           &+ \\Delta E_{el-prep}^{ref.} + E_{elstat}^{ref.} + E_{exch}^{ref.}\\\\\n"
+"           &+ \\Delta E^{C-CCSD}_{non-dispersion} + E^{C-CCSD}_{dispersion}\\\\\n"
+"           &+ \\Delta E^{C-(T) }_{int} \\end{aligned}"
+
+#: ../../source/contents/spectroscopyproperties/led.md:71
+#, python-brace-format
+msgid ""
+"where $\\Delta E_{geo-prep}$ is the energy needed to distort the fragments "
+"from their equilibrium configuration to the interacting geometry (also "
+"called \"strain\" in other energy decomposition schemes). The $\\Delta "
+"E_{el-prep}^{ref.}$ term represents the electronic preparation energy and "
+"describes how much energy is necessary to bring the fragments into the "
+"electronic structure that is optimal for interaction. $E_{exch}^{ref.}$ is "
+"the inter-fragment exchange interaction (it always gives a binding "
+"contribution in our formalism) and $E_{elstat}^{ref.}$ is the electrostatic "
+"energy interaction between the distorted electronic clouds of the fragments."
+" The sum of these terms gives the Hatree-Fock energy in the closed shell "
+"case and the energy of the QRO determinant in the open shell case. Finally, "
+"the correlation energy is decomposed into dispersive "
+"$E^{C-CCSD}_{dispersion}$ and non-dispersive $\\Delta E^{C-CCSD}_{non-"
+"dispersion}$ contributions plus a triples correction term to the interaction"
+" energy $\\Delta E^{C-(T) }_{int}$."
+msgstr ""
+"其中 $\\Delta E_{geo-prep}$ "
+"是把片段从其平衡构型扭曲到相互作用几何结构所需的能量（在其他能量分解方案中也称为“应变”）。$\\Delta E_{el-prep}^{ref.}$ "
+"项表示电子制备能，描述使片段达到最有利于相互作用的电子结构需要多少能量。$E_{exch}^{ref.}$ "
+"是片段间交换相互作用（在我们的形式体系中它总是给出结合贡献），而 $E_{elstat}^{ref.}$ "
+"是片段之间发生形变的电子云之间的静电相互作用能。这些项之和在闭壳层情形下等于哈特里-福克能量，在开壳层情形下等于 QRO "
+"行列式的能量。最后，相关能被分解为色散贡献 $E^{C-CCSD}_{dispersion}$、非色散贡献 $\\Delta "
+"E^{C-CCSD}_{non-dispersion}$，外加对相互作用能的三激发校正项 $\\Delta E^{C-(T) }_{int}$。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:88
+#, python-brace-format
+msgid ""
+"The $E^{C-CCSD}_{dispersion}$ term contains the London dispersion "
+"contribution from the strong pairs described above plus the interfragment "
+"component of the weak pairs, which is essentially dispersive in nature. The "
+"$\\Delta E^{C-CCSD}_{non-dispersion}$ correlation term serves to correct the"
+" contributions to the binding energy approximately included in the reference"
+" energy, e.g it counteracts the overpolarization typical of the HF method. "
+"It contains the so called charge transfer excitations from the strong pairs "
+"$E_{C-SP}^{CT(X\\rightarrow Y) } + E_{C-SP}^{CT(X\\leftarrow Y) }$, which "
+"represent the sum of all double excitation contributions that do not "
+"conserve the charge within each fragment. Moreover, the non-dispersive term "
+"also includes the electronic preparation from strong ($\\Delta E_{el-"
+"prep}^{C-SP}$) and weak ($\\Delta E_{el-prep}^{C-WP}$) pairs. Finally, "
+"$\\Delta E^{C-(T) }_{int}$ represents the triples correction contribution to"
+" the interaction energy between the fragments. In the LED scheme, this term "
+"can be further decomposed into intra- and interfragment components. This can"
+" be useful, for example, to estimate the London dispersion contribution from"
+" the triples correction term, as suggested in Ref. {cite}`lu2018formation`."
+msgstr ""
+"$E^{C-CCSD}_{dispersion}$ 项包含上述强对的 London "
+"色散贡献，再加上弱对的片段间分量——后者本质上基本是色散性的。$\\Delta E^{C-CCSD}_{non-dispersion}$ "
+"相关项用于校正参考能量中近似包含的结合能贡献，例如它可以抵消 HF 方法典型的过度极化。它包含所谓来自强对的电荷转移激发 "
+"$E_{C-SP}^{CT(X\\rightarrow Y) } + E_{C-SP}^{CT(X\\leftarrow Y) "
+"}$，即所有不保持每个片段内电荷守恒的双激发贡献之和。此外，非色散项还包括来自强对（$\\Delta E_{el-"
+"prep}^{C-SP}$）和弱对（$\\Delta E_{el-prep}^{C-WP}$）的电子制备贡献。最后，$\\Delta E^{C-(T) "
+"}_{int}$ 表示对片段间相互作用能的三激发校正贡献。在 LED 方案中，这一项还可以进一步分解为片段内和片段间分量。例如，正如文献 "
+"{cite}`lu2018formation` 所建议的，这可用于估计三激发校正项中的 London 色散贡献。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:108
+#, python-brace-format
+msgid ""
+"\"Local Energy Decomposition\" (LED) analysis "
+"{cite}`wolfgang2016led,altun2018open,10.1002/wcms.1442` is a tool for "
+"obtaining insights into the nature of intermolecular interactions by "
+"decomposing the DLPNO-CCSD(T) energy into physically meaningful "
+"contributions. For instance, this approach can be used to decompose the "
+"DLPNO-CCSD(T) interaction energy between a pair of interacting fragments, as"
+" detailed in Section {numref}`sec:spectroscopyproperties.led`. A useful "
+"comparison of this scheme with alternative ways of decomposing interaction "
+"energies is reported in Ref. {cite}`10.1002/qua.26339, altun2018local, "
+"altun2018therole`."
+msgstr ""
+"“局域能量分解”（LED）分析 {cite}`wolfgang2016led,altun2018open,10.1002/wcms.1442` "
+"是一种通过把 DLPNO-CCSD(T) 能量分解为具有物理意义的贡献来洞察分子间相互作用本质的工具。例如，该方法可用于分解一对相互作用片段之间的 "
+"DLPNO-CCSD(T) 相互作用能，详见第 {numref}`sec:spectroscopyproperties.led` "
+"节。关于该方案与相互作用能其他分解方法的有益比较见文献 {cite}`10.1002/qua.26339, altun2018local, "
+"altun2018therole`。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:121
+msgid "Closed shell LED"
+msgstr "闭壳层 LED"
+
+#: ../../source/contents/spectroscopyproperties/led.md:123
+#, python-brace-format
+msgid ""
+"LED decomposes separately the reference (Hartree-Fock) and correlation parts"
+" of the DLPNO-CCSD(T) energy. By default, the decomposition of the reference"
+" energy makes use of the RI-JK approximation. **An RIJCOSX variant, which is"
+" much more efficient and has a much more favorable scaling for large "
+"systems, is also available, as detailed in section "
+"{numref}`sec:spectroscopyproperties.led.features`, and in "
+"{cite}`10.1002/qua.26339`**."
+msgstr ""
+"LED 将 DLPNO-CCSD(T) 能量的参考（哈特里-福克）部分和相关部分分开分解。默认情况下，参考能的分解采用 RI-JK "
+"近似。**还提供了一种 RIJCOSX 变体，其效率要高得多，对大体系的标度行为也更有利，详见第 "
+"{numref}`sec:spectroscopyproperties.led.features` 节以及文献 "
+"{cite}`10.1002/qua.26339`**。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:131
+msgid ""
+"For weakly interacting systems, `!TightPNO` settings are typically "
+"recommended."
+msgstr "对于弱相互作用体系，通常推荐使用 `!TightPNO` 设置。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:135
+#: ../../source/contents/spectroscopyproperties/led.md:690
+#: ../../source/contents/spectroscopyproperties/led.md:942
+#: ../../source/contents/spectroscopyproperties/led.md:1083
+#: ../../source/contents/spectroscopyproperties/led.md:1413
+#: ../../source/contents/spectroscopyproperties/led.md:1509
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/contents/spectroscopyproperties/led.md:137
+msgid ""
+"All that is required to obtain this decomposition in ORCA is to define the "
+"[fragments](#sec:essentials.fragmentation) and specify the  `!LED` keyword "
+"in the simple input line."
+msgstr ""
+"在 ORCA 中得到这一分解，只需定义[片段](#sec:essentials.fragmentation)并在简单输入行中指定 `!LED` "
+"关键字即可。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:146
+#: ../../source/contents/spectroscopyproperties/led.md:698
+#: ../../source/contents/spectroscopyproperties/led.md:807
+#: ../../source/contents/spectroscopyproperties/led.md:963
+#: ../../source/contents/spectroscopyproperties/led.md:1097
+#: ../../source/contents/spectroscopyproperties/led.md:1426
+#: ../../source/contents/spectroscopyproperties/led.md:1526
+msgid "Example"
+msgstr "示例"
+
+#: ../../source/contents/spectroscopyproperties/led.md:148
+msgid ""
+"As an example, the interaction of H$_2$O with the carbene CH$_2$ at the "
+"PBE0-D3/def2-TZVP-optimized geometry can be analyzed within the LED "
+"framework using the following input file:"
+msgstr ""
+"例如，H$_2$O 与卡宾 CH$_2$ 在 PBE0-D3/def2-TZVP 优化几何结构下的相互作用，可以在 LED "
+"框架内用以下输入文件进行分析："
+
+#: ../../source/contents/spectroscopyproperties/led.md:165
+msgid ""
+"The corresponding output file is reported below. The DLPNO-CCSD(T) energy "
+"components are printed out in different parts of the output as follows:"
+msgstr "相应的输出文件如下所示。DLPNO-CCSD(T) 能量各分量在输出的不同位置打印，如下所示："
+
+#: ../../source/contents/spectroscopyproperties/led.md:175
+msgid ""
+"At the beginning of the LED part of the output, information on the fragments"
+"  and the assignment of localized MOs to fragments are provided."
+msgstr "在输出的 LED 部分开头，给出了关于片段的信息以及定域 MO 向片段的归属情况。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:201
+msgid ""
+"The decomposition of the Hatree-Fock energy into intra- and inter-fragment "
+"contributions follows. It is based on the localization of the occupied "
+"orbitals."
+msgstr "随后是哈特里-福克能量向片段内和片段间贡献的分解。该分解基于占据轨道的定域化。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:276
+msgid ""
+"Afterwards, a first decomposition of the correlation energy is carried out. "
+"The different energy contributions to the correlation energy (strong pairs, "
+"weak pairs and triples correction) are decomposed into intra- and inter-"
+"fragment contributions. This decomposition is carried out based on the "
+"localization of the occupied orbitals."
+msgstr "随后进行相关能的第一步分解。相关能的各种能量贡献（强对、弱对和三激发校正）被分解为片段内和片段间贡献。这一分解基于占据轨道的定域化进行。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:318
+msgid ""
+"Afterwards, a summary with the decomposition of the total energy (reference "
+"energy + correlation) into intra- and inter-fragment contributions is "
+"printed."
+msgstr "随后打印总能量（参考能 + 相关能）向片段内和片段间贡献分解的汇总。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:349
+#, python-brace-format
+msgid ""
+"Hence, the decomposition reported above allows one to decompose all the "
+"components of the DLPNO-CCSD(T) energy into intrafragment and interfragment "
+"contributions simply based on the localization of the occupied orbitals. In "
+"order to convert the intra-fragment energy components into contributions to "
+"the binding energy, single point energy calculations must be carried out on "
+"the isolated monomers, frozen in the geometry they have in the adduct, and "
+"the corresponding terms must be subtracted. Note that one can also include "
+"the geometrical deformation energy (also called \"strain\") by simply "
+"computing the energy of the geometrically relaxed fragments (see Section "
+"{numref}`sec:spectroscopyproperties.led` for further information)."
+msgstr ""
+"因此，上述分解仅基于占据轨道的定域化，就能把 DLPNO-CCSD(T) "
+"能量的所有分量分解为片段内和片段间贡献。为了把片段内能量分量换算成对结合能的贡献，必须在孤立单体上进行单点能计算（单体几何结构冻结为它们在加合物中的几何结构），并减去相应的项。请注意，只需再计算几何结构弛豫的片段的能量，即可把几何形变能（也称为“应变”）包括进来（更多信息见第"
+" {numref}`sec:spectroscopyproperties.led` 节）。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:361
+msgid ""
+"For the DLPNO-CCSD strong pairs, which typically dominate the correlation "
+"energy, a more sophisticated decomposition, based on the localization of "
+"both occupied orbitals and PNOs, is also carried out and printed. "
+"Accordingly, the correlation energy from the strong pairs is divided into "
+"intra-fragment, dispersion and charge transfer components. Note that, due to"
+" the charge transfer excitations, the resulting intra-fragment contributions"
+" (shown below) differ from the ones obtained above."
+msgstr ""
+"对于通常主导相关能的 DLPNO-CCSD 强对，程序还会进行并打印一种更精细的分解，它同时基于占据轨道和 PNO "
+"的定域化。据此，来自强对的相关能被划分为片段内、色散和电荷转移分量。请注意，由于存在电荷转移激发，所得的片段内贡献（如下所示）与上面得到的有所不同。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:393
+#, python-brace-format
+msgid ""
+"More detailed information into the terms reported above can be found in "
+"Section {numref}`sec:spectroscopyproperties.led` and in Ref. "
+"{cite}`wolfgang2016led`. All the individual double excitations contributions"
+" constituting the terms reported above can be printed by specifying "
+"\"printlevel 3\" in the  `%mdci` block. Finally, a summary with the most "
+"important terms of the DLPNO-CCSD energy, which are typically discussed in "
+"standard applications, is printed."
+msgstr ""
+"有关上述各项的更详细信息，见第 {numref}`sec:spectroscopyproperties.led` 节和文献 "
+"{cite}`wolfgang2016led`。构成上述各项的所有单个双激发贡献，都可以通过在 `%mdci` 块中指定“printlevel "
+"3”来打印。最后，程序会打印一个汇总，列出 DLPNO-CCSD 能量中最重要的各项，这些项通常在标准应用中加以讨论。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:421
+#, python-brace-format
+msgid ""
+"Note that the \"Non dispersion\" terms include all the components of the "
+"correlation energy except London dispersion {cite}`led2017,altun2018local`. "
+"For the strong pairs, \"Non dispersion\" includes charge transfer, "
+"intrafragment double excitations and singles contributions. For the weak "
+"pairs, it corresponds to the intrafragment correlation contribution. In "
+"order to convert the non dispersion correlation components into "
+"contributions to the binding energy, single point energy calculations must "
+"be carried out on the isolated monomers."
+msgstr ""
+"请注意，“Non dispersion”项包括除 London 色散之外的相关能所有分量 "
+"{cite}`led2017,altun2018local`。对强对而言，“Non "
+"dispersion”包括电荷转移、片段内双激发和单激发贡献；对弱对而言，它对应于片段内相关贡献。为了把非色散相关分量换算成对结合能的贡献，必须在孤立单体上进行单点能计算。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:431
+msgid "Example: LED analysis of intermolecular interactions"
+msgstr "示例：分子间相互作用的 LED 分析"
+
+#: ../../source/contents/spectroscopyproperties/led.md:433
+#, python-brace-format
+msgid ""
+"The water-carbene example from the previous section will be used to "
+"demonstrate how to analyze intermolecular interactions between two fragments"
+" using the LED decomposition (note that all energies are given in a.u. if "
+"not denoted otherwise). As often done in practical applications, we will be "
+"using geometries optimized at the DFT (PBE0-D3/def2-TZVP) level of theory on"
+" which DLPNO-CCSD(T) (cc-pVDZ,TightPNO) single point energies are computed. "
+"Note that in practice, basis sets of triple-zeta quality or larger are "
+"recommended. In the first step, the geometries of the dimer, H$_2$O and "
+"CH$_2$ are optimized and DLPNO-CCSD(T) energies are computed to yield "
+"$E^{opt}_{dimer}$ and $E^{opt}_{monomers}$. The input examples for the "
+"single-point DLPNO-CCSD(T) energies of the monomers at their optimized "
+"geometries and the necessary energies from the output files of these runs "
+"are as follows:"
+msgstr ""
+"本节将沿用上一节的水-卡宾示例，演示如何用 LED 分解来分析两个片段之间的分子间相互作用（请注意，除非另有说明，所有能量均以 a.u. "
+"为单位）。与实际应用中的常见做法一样，我们将使用在 DFT（PBE0-D3/def2-TZVP）理论水平下优化的几何结构，并在其上计算 DLPNO-"
+"CCSD(T)（cc-pVDZ,TightPNO）单点能。请注意，实际应用中推荐使用三 zeta 或更高质量的基组。第一步，优化二聚体、H$_2$O 和"
+" CH$_2$ 的几何结构并计算 DLPNO-CCSD(T) 能量，得到 $E^{opt}_{dimer}$ 和 "
+"$E^{opt}_{monomers}$。单体在其优化几何结构下的单点 DLPNO-CCSD(T) "
+"能量的输入示例，以及这些计算的输出文件中所需的能量如下所示："
+
+#: ../../source/contents/spectroscopyproperties/led.md:486
+msgid ""
+"Single-point DLPNO-CCSD(T) energies of the monomers at their in-adduct "
+"geometries are also necessary. The corresponding inputs and the necessary "
+"output parts for these calculations are as follows:"
+msgstr "还需要单体处于加合物内几何结构时的单点 DLPNO-CCSD(T) 能量。这些计算所需的相应输入以及输出中的必要部分如下所示："
+
+#: ../../source/contents/spectroscopyproperties/led.md:528
+#, python-brace-format
+msgid ""
+"These energies are summarized in "
+"{numref}`tab:spectroscopyproperties.led.example.energies`."
+msgstr "这些能量汇总于 {numref}`tab:spectroscopyproperties.led.example.energies`。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:531
+#, python-brace-format
+msgid ""
+"Energies of the H$_2$O-CH$_2$ example for illustrating how the different LED"
+" contributions are valuated. The superscript $^{opt}$ denotes energies of "
+"optimized structures, $^{fixed}$ denotes energies of isolated fragments in "
+"the dimer structure. In the last column the energy of the dimer is reported."
+msgstr ""
+"H$_2$O-CH$_2$ 示例的能量，用于说明各 LED 贡献是如何求值的。上标 $^{opt}$ 表示优化结构的能量，$^{fixed}$ "
+"表示二聚体结构中孤立片段的能量。最后一列给出二聚体的能量。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:544
+msgid ""
+"Note that for this example, we do not include any BSSE correction. For this "
+"system we obtain a binding energy of"
+msgstr "请注意，本示例未包含任何 BSSE 校正。对该体系，我们得到的结合能为"
+
+#: ../../source/contents/spectroscopyproperties/led.md:546
+#, python-brace-format
+msgid ""
+"E_{int} = E^{opt}_{dimer} - E^{opt}_{monomers} = -115.269990255~ -~ "
+"(-76.241018382 -39.022363662) = -0.006608211"
+msgstr ""
+"E_{int} = E^{opt}_{dimer} - E^{opt}_{monomers} = -115.269990255~ -~ "
+"(-76.241018382 -39.022363662) = -0.006608211"
+
+#: ../../source/contents/spectroscopyproperties/led.md:548
+msgid "which is -4.147 kcal/mol."
+msgstr "即 -4.147 kcal/mol。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:550
+#, python-brace-format
+msgid ""
+"The basic principles and the details of the LED are discussed in section "
+"{ref}`sec:spectroscopyproperties.led`. The first contribution to the binding"
+" energy is the energy penalty for the monomers to distort into the geometry "
+"of the dimer (see in Equation {eq}`eqn:spectroscopyproperties.led.led1`)."
+msgstr ""
+"LED 的基本原理和细节在 {ref}`sec:spectroscopyproperties.led` "
+"一节中讨论。对结合能的第一项贡献，是单体形变到二聚体几何结构所需的能量代价（见式 "
+"{eq}`eqn:spectroscopyproperties.led.led1`）。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:555
+#, python-brace-format
+msgid "\\Delta E_{geo - prep}^{} = E^{fixed}_{monomers}-E^{opt}_{monomers}"
+msgstr "\\Delta E_{geo - prep}^{} = E^{fixed}_{monomers}-E^{opt}_{monomers}"
+
+#: ../../source/contents/spectroscopyproperties/led.md:557
+#, python-brace-format
+msgid ""
+"This contribution is computed as the difference of the DLPNO-CCSD(T) energy "
+"of the monomers in the structure of the dimer ($E^{fixed}_{monomers}$) and "
+"of the relaxed monomers ($E^{opt}_{monomers}$).  The following energies are "
+"obtained:"
+msgstr ""
+"该贡献按单体在二聚体结构中的 DLPNO-CCSD(T) "
+"能量（$E^{fixed}_{monomers}$）与弛豫单体的能量（$E^{opt}_{monomers}$）之差计算。得到如下能量："
+
+#: ../../source/contents/spectroscopyproperties/led.md:562
+#, python-brace-format
+msgid ""
+"\\Delta E_{geo - prep}^{} =  (-76.240906844+76.241018382) ~ + ~ "
+"(-39.022051484+39.022363662) = 0.000423716"
+msgstr ""
+"\\Delta E_{geo - prep}^{} =  (-76.240906844+76.241018382) ~ + ~ "
+"(-39.022051484+39.022363662) = 0.000423716"
+
+#: ../../source/contents/spectroscopyproperties/led.md:564
+msgid ""
+"which amounts to 0.266 kcal/mol. Typically, the triples correction is "
+"evaluated separately:"
+msgstr "即 0.266 kcal/mol。通常，三激发校正单独求值："
+
+#: ../../source/contents/spectroscopyproperties/led.md:567
+#, python-brace-format
+msgid ""
+"\\Delta E^{C-(T) }_{int} = -0.006098691 - (-0.002963338  -0.002869022) = "
+"-0.000266331"
+msgstr ""
+"\\Delta E^{C-(T) }_{int} = -0.006098691 - (-0.002963338  -0.002869022) = "
+"-0.000266331"
+
+#: ../../source/contents/spectroscopyproperties/led.md:569
+#, python-brace-format
+msgid ""
+"This contributes -0.167 kcal/mol. The next terms in Equation "
+"{eq}`eqn:spectroscopyproperties.led.led1` concern the reference energy "
+"contributions. The first one is the electronic preparation in the reference,"
+" which is evaluated as the difference of the `Intra REF. energy` of the "
+"fragments (see previous section) and the reference energy of the separate "
+"molecules at the dimer geometry:"
+msgstr ""
+"该项贡献为 -0.167 kcal/mol。式 {eq}`eqn:spectroscopyproperties.led.led1` "
+"中接下来的各项涉及参考能贡献。第一项是参考部分的电子制备能，其求法为：各片段的 `Intra REF. "
+"energy`（见上一节）与各分离分子在二聚体几何结构下的参考能之差："
+
+#: ../../source/contents/spectroscopyproperties/led.md:577
+#, python-brace-format
+msgid ""
+"\\Delta E_{el-prep}^{ref.}(H_2O) =   -76.005372788703+76.026011663  = "
+"0.020638874297"
+msgstr ""
+"\\Delta E_{el-prep}^{ref.}(H_2O) =   -76.005372788703+76.026011663  = "
+"0.020638874297"
+
+#: ../../source/contents/spectroscopyproperties/led.md:579
+#, python-brace-format
+msgid ""
+"\\Delta E_{el-prep}^{ref.}(CH_2) =   -38.841007482585+38.881085139  = "
+"0.040077656415"
+msgstr ""
+"\\Delta E_{el-prep}^{ref.}(CH_2) =   -38.841007482585+38.881085139  = "
+"0.040077656415"
+
+#: ../../source/contents/spectroscopyproperties/led.md:581
+#, python-brace-format
+msgid ""
+"which amounts to 0.060716530712 a.u. or 38.100 kcal/mol. The next two "
+"contributions stem from the decomposition of the reference inter-fragment "
+"contributions $E_{elstat}^{ref.} = -0.056636132$ (-35.540 kcal/mol) and "
+"$E_{exch}^{ref.} = -0.010292635$ (-6.459 kcal/mol) and can be found directly"
+" in the LED output (`Electrostatics (REF.)` and `Exchange (REF.)`). The "
+"correlation energy also contains an electronic preparation contribution, but"
+" it is typically included in the correlation contribution $\\Delta "
+"E^{C-CCSD}_{non-dispersion}$. Adding the non-dispersive strong and weak "
+"pairs contributions from the LED output (`Non dispersion (strong pairs)` and"
+" `Non dispersion (weak pairs)`) one obtains :"
+msgstr ""
+"即 0.060716530712 a.u.，相当于 38.100 kcal/mol。接下来两项贡献来自参考部分片段间贡献的分解，即 "
+"$E_{elstat}^{ref.} = -0.056636132$（-35.540 kcal/mol）和 $E_{exch}^{ref.} = "
+"-0.010292635$（-6.459 kcal/mol），可直接在 LED 输出中找到（`Electrostatics (REF.)` 和 "
+"`Exchange (REF.)`）。相关能中也包含一个电子制备贡献，但它通常已包含在相关贡献 $\\Delta E^{C-CCSD}_{non-"
+"dispersion}$ 之中。把 LED 输出中非色散的强对和弱对贡献（`Non dispersion (strong pairs)` 和 `Non "
+"dispersion (weak pairs)`）相加，得到："
+
+#: ../../source/contents/spectroscopyproperties/led.md:593
+msgid "-0.348968665-0.000003885 = -0.34897255"
+msgstr "-0.348968665-0.000003885 = -0.34897255"
+
+#: ../../source/contents/spectroscopyproperties/led.md:595
+msgid ""
+"from which we have to subtract the sum of the correlation contributions of "
+"the monomers at the dimer geometry"
+msgstr "从中还须减去各单体在二聚体几何结构下的相关贡献之和"
+
+#: ../../source/contents/spectroscopyproperties/led.md:598
+#, python-brace-format
+msgid ""
+"\\Delta E^{C-CCSD}_{non-dispersion} = -0.34897255 - "
+"(-0.211931843-0.138097323) = 0.001056616"
+msgstr ""
+"\\Delta E^{C-CCSD}_{non-dispersion} = -0.34897255 - "
+"(-0.211931843-0.138097323) = 0.001056616"
+
+#: ../../source/contents/spectroscopyproperties/led.md:600
+#, python-brace-format
+msgid ""
+"which is 0.663 kcal/mol. The dispersive contribution can be directly found "
+"in the LED output (`Dispersion (strong pairs)` and `Dispersion (weak "
+"pairs)`) and amounts to $E^{C-CCSD}_{dispersion} =  -0.001609975$ which is "
+"-1.010 kcal/mol. So all terms that we have evaluated so far are:"
+msgstr ""
+"即 0.663 kcal/mol。色散贡献可直接在 LED 输出中找到（`Dispersion (strong pairs)` 和 "
+"`Dispersion (weak pairs)`），为 $E^{C-CCSD}_{dispersion} =  -0.001609975$，即 "
+"-1.010 kcal/mol。至此，我们求得的各项为："
+
+#: ../../source/contents/spectroscopyproperties/led.md:605
+#, python-brace-format
+msgid ""
+"\\Delta E =   \\Delta E_{geo - prep}^{} \n"
+"           + \\Delta E_{el-prep}^{ref.} + E_{elstat}^{ref.} + E_{exch}^{ref.}\n"
+"           + \\Delta E^{C-CCSD}_{non-dispersion} + E^{C-CCSD}_{dispersion}\n"
+"           + \\Delta E^{C-(T) }_{int}"
+msgstr ""
+"\\Delta E =   \\Delta E_{geo - prep}^{} \n"
+"           + \\Delta E_{el-prep}^{ref.} + E_{elstat}^{ref.} + E_{exch}^{ref.}\n"
+"           + \\Delta E^{C-CCSD}_{non-dispersion} + E^{C-CCSD}_{dispersion}\n"
+"           + \\Delta E^{C-(T) }_{int}"
+
+#: ../../source/contents/spectroscopyproperties/led.md:622
+msgid "$\\Delta E$"
+msgstr "$\\Delta E$"
+
+#: ../../source/contents/spectroscopyproperties/led.md:623
+#, python-brace-format
+msgid "$\\Delta E_{geo-prep}$"
+msgstr "$\\Delta E_{geo-prep}$"
+
+#: ../../source/contents/spectroscopyproperties/led.md:624
+#, python-brace-format
+msgid "$\\Delta E_{el-prep}^{ref.}$"
+msgstr "$\\Delta E_{el-prep}^{ref.}$"
+
+#: ../../source/contents/spectroscopyproperties/led.md:625
+#, python-brace-format
+msgid "$E_{elstat}^{ref.}$"
+msgstr "$E_{elstat}^{ref.}$"
+
+#: ../../source/contents/spectroscopyproperties/led.md:626
+#, python-brace-format
+msgid "$E_{exch}^{ref.}$"
+msgstr "$E_{exch}^{ref.}$"
+
+#: ../../source/contents/spectroscopyproperties/led.md:627
+#, python-brace-format
+msgid "$\\Delta E^{C-CCSD}_{non-disp.}$"
+msgstr "$\\Delta E^{C-CCSD}_{non-disp.}$"
+
+#: ../../source/contents/spectroscopyproperties/led.md:628
+#, python-brace-format
+msgid "$E^{C-CCSD}_{disp.}$"
+msgstr "$E^{C-CCSD}_{disp.}$"
+
+#: ../../source/contents/spectroscopyproperties/led.md:629
+#, python-brace-format
+msgid "$\\Delta E^{C-(T)}_{int}$"
+msgstr "$\\Delta E^{C-(T)}_{int}$"
+
+#: ../../source/contents/spectroscopyproperties/led.md:630
+msgid "a.u."
+msgstr "a.u."
+
+#: ../../source/contents/spectroscopyproperties/led.md:631
+msgid "0.000423716"
+msgstr "0.000423716"
+
+#: ../../source/contents/spectroscopyproperties/led.md:632
+msgid "0.060716530712"
+msgstr "0.060716530712"
+
+#: ../../source/contents/spectroscopyproperties/led.md:633
+msgid "-0.056636132"
+msgstr "-0.056636132"
+
+#: ../../source/contents/spectroscopyproperties/led.md:634
+msgid "-0.010292635"
+msgstr "-0.010292635"
+
+#: ../../source/contents/spectroscopyproperties/led.md:635
+msgid "0.001056616"
+msgstr "0.001056616"
+
+#: ../../source/contents/spectroscopyproperties/led.md:636
+msgid "-0.001609975"
+msgstr "-0.001609975"
+
+#: ../../source/contents/spectroscopyproperties/led.md:637
+msgid "-0.000266331"
+msgstr "-0.000266331"
+
+#: ../../source/contents/spectroscopyproperties/led.md:638
+msgid "kcal/mol"
+msgstr "kcal/mol"
+
+#: ../../source/contents/spectroscopyproperties/led.md:639
+msgid "0.266"
+msgstr "0.266"
+
+#: ../../source/contents/spectroscopyproperties/led.md:640
+msgid "38.100"
+msgstr "38.100"
+
+#: ../../source/contents/spectroscopyproperties/led.md:641
+msgid "-35.540"
+msgstr "-35.540"
+
+#: ../../source/contents/spectroscopyproperties/led.md:642
+msgid "-6.459"
+msgstr "-6.459"
+
+#: ../../source/contents/spectroscopyproperties/led.md:643
+msgid "0.663"
+msgstr "0.663"
+
+#: ../../source/contents/spectroscopyproperties/led.md:644
+msgid "-1.010"
+msgstr "-1.010"
+
+#: ../../source/contents/spectroscopyproperties/led.md:645
+msgid "-0.167"
+msgstr "-0.167"
+
+#: ../../source/contents/spectroscopyproperties/led.md:652
+#, python-brace-format
+msgid ""
+"which sum to the total binding energies of -0.006608211 a.u. or -4.147 "
+"kcal/mol that we have evaluated at the beginning of this section. A detailed"
+" discussion of the underlying physics and chemistry can be found in Ref. "
+"{cite}`altun2018open`."
+msgstr ""
+"各项之和即本节开头求得的总结合能 -0.006608211 a.u. 或 -4.147 kcal/mol。关于其背后物理与化学的详细讨论见文献 "
+"{cite}`altun2018open`。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:658
+msgid "Open shell LED"
+msgstr "开壳层 LED"
+
+#: ../../source/contents/spectroscopyproperties/led.md:660
+#, python-brace-format
+msgid ""
+"The decomposition of the DLPNO-CCSD(T) energy in the open shell case is "
+"carried out similarly to the closed shell case {cite}`altun2018open`. "
+"However, the open shell variant of the LED scheme relies on a different "
+"implementation than the closed shell one. A few important differences exist "
+"between the two implementations, which are listed below."
+msgstr ""
+"开壳层情形下 DLPNO-CCSD(T) 能量的分解与闭壳层情形类似 {cite}`altun2018open`。不过，LED "
+"方案的开壳层变体依赖于与闭壳层不同的实现。两种实现之间存在若干重要差异，列举如下。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:666
+msgid ""
+"In the closed shell LED the reference energy is typically the HF energy. "
+"Hence, the total energy equals the sum of HF and correlation energies. In "
+"the open shell variant, the reference energy is the energy of the QRO "
+"determinant. Hence, the total energy in this case equals the sum of the "
+"energy of the QRO determinant and the correlation energy."
+msgstr ""
+"在闭壳层 LED 中，参考能通常就是 HF 能量，因此总能量等于 HF 能量与相关能之和。在开壳层变体中，参考能是 QRO "
+"行列式的能量，因此此情形下总能量等于 QRO 行列式能量与相关能之和。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:673
+msgid ""
+"The singles contribution is typically negligible in the closed shell case "
+"due to the Brillouin's theorem. In the open shell variant, this is not "
+"necessarily the case. In both cases, the singles contribution is included in"
+" the \"Non dispersion\" part of the strong pairs."
+msgstr ""
+"由于布里渊（Brillouin）定理，单激发贡献在闭壳层情形下通常可以忽略。在开壳层变体中则未必如此。在两种情形下，单激发贡献都包含在强对的“Non "
+"dispersion”部分中。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:678
+msgid ""
+"In the UHF DLPNO-CCSD(T) framework we have $\\alpha\\alpha$, $\\beta\\beta$ "
+"and $\\alpha\\beta$ pairs. Hence, in the open shell LED, all correlation "
+"terms (e.g. London dispersion) have $\\alpha\\alpha$, $\\beta\\beta$ and "
+"$\\alpha\\beta$ contributions. By adding \"printlevel 3\" in the `%mdci` "
+"block one can obtain information on the relative importance of the different"
+" spin terms."
+msgstr ""
+"在 UHF DLPNO-CCSD(T) 框架中存在 $\\alpha\\alpha$、$\\beta\\beta$ 和 $\\alpha\\beta$ "
+"对。因此，在开壳层 LED 中，所有相关项（例如 London 色散）都有 $\\alpha\\alpha$、$\\beta\\beta$ 和 "
+"$\\alpha\\beta$ 贡献。在 `%mdci` 块中加入“printlevel 3”，即可获得关于不同自旋项相对重要性的信息。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:685
+msgid ""
+"The open shell DLPNO-CCSD(T) algorithm can also be used for computing the "
+"energy of closed shell systems by adding the `UHF` keyword in the simple "
+"input line of a DLPNO-CCSD(T) calculation."
+msgstr ""
+"通过在 DLPNO-CCSD(T) 计算的简单输入行中加入 `UHF` 关键字，开壳层 DLPNO-CCSD(T) 算法也可用于计算闭壳层体系的能量。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:691
+msgid ""
+"Similarly to the closed shell case, define the fragments and include the "
+"`!LED` keyword in the simple input line."
+msgstr "与闭壳层情形类似，定义片段并在简单输入行中加入 `!LED` 关键字。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:699
+msgid "An example of input file is shown below."
+msgstr "输入文件示例如下。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:714
+msgid ""
+"The corresponding output is entirely equivalent to the one just discussed "
+"for the closed shell case."
+msgstr "相应的输出与刚才讨论的闭壳层情形完全等价。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:718
+msgid "Fragment-Pairwise Local Energy Decomposition"
+msgstr "片段对局域能量分解"
+
+#: ../../source/contents/spectroscopyproperties/led.md:720
+#, python-brace-format
+msgid ""
+"Applications of the LED scheme to large multi-fragment systems, such as "
+"molecular clusters {cite}`ghosh2021led_coop`, biomolecular assemblies "
+"{cite}`altun2021unveiling`, protein–ligand complexes {cite}`Beck2021`, and "
+"molecular crystals {cite}`schueman_intra_disp,altun2024crys`, have "
+"demonstrated its versatility and broad applicability. These studies "
+"highlight LED’s potential to advance  many areas of chemical research, "
+"including materials science, catalysis, and drug discovery "
+"{cite}`bistoni_disp_account,altun2025fp_led`."
+msgstr ""
+"LED 方案在大多片段体系中的应用，如分子簇 {cite}`ghosh2021led_coop`、生物分子组装体 "
+"{cite}`altun2021unveiling`、蛋白质–配体配合物 {cite}`Beck2021` 以及分子晶体 "
+"{cite}`schueman_intra_disp,altun2024crys`，已经证明了它的多功能性和广泛适用性。这些研究表明，LED "
+"有潜力推动材料科学、催化和药物发现等许多化学研究领域的发展 {cite}`bistoni_disp_account,altun2025fp_led`。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:727
+msgid ""
+"For simplicity, the previous sections focused on LED analysis of DLPNO-"
+"CCSD(T) interaction energies in two-fragment systems. In practice, the ORCA "
+"input/output structure for multi-fragment systems is similar. However, "
+"multi-fragment LED analyses often involve a significantly greater number of "
+"intra-fragment and inter-fragment LED terms. Consequently, these analyses "
+"require additional tools and techniques to collect and process the extensive"
+" data from ORCA outputs."
+msgstr ""
+"为简单起见，前面几节聚焦于两片段体系中 DLPNO-CCSD(T) 相互作用能的 LED 分析。实践中，多片段体系的 ORCA "
+"输入/输出结构与之类似。然而，多片段 LED 分析往往涉及数量多得多的片段内和片段间 LED 项。因此，这类分析需要额外的工具和技术来收集和处理来自 "
+"ORCA 输出的大量数据。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:733
+#, python-brace-format
+msgid ""
+"Among the most effective tools for this purpose is the external LED Analysis"
+" Wizard ([LEDAW](https://github.com/ahmetaltunfatih/LEDAW)) program package "
+"{cite}`altun2025ledaw`,  which automates the extraction and visualization of"
+" LED interaction energy matrices and heat  maps from ORCA outputs. These "
+"matrices/maps tabulate and present all interaction terms,  facilitating "
+"intuitive interpretation."
+msgstr ""
+"为此目的最有效的工具之一是外部程序包 LED Analysis "
+"Wizard（[LEDAW](https://github.com/ahmetaltunfatih/LEDAW)）{cite}`altun2025ledaw`，它可以自动从"
+" ORCA 输出中提取并可视化 LED 相互作用能矩阵和热图。这些矩阵/热图以表格形式列出并呈现所有相互作用项，便于直观解读。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:739
+#, python-brace-format
+msgid ""
+"As an example, let us consider the inter-strand (K–L) interaction of a DNA "
+"duplex composed of three nucleobases per strand, with the water environment "
+"treated implicitly. The DNA ladder of the molecular system and the LED "
+"interaction energy heat map, which includes the distrubuted CPCM dielectric "
+"term as described in Ref. {cite}`altun2025fp_led`, are shown in "
+"{numref}`fig:LED_HeatMap`a."
+msgstr ""
+"作为示例，我们来考虑每条链含三个核碱基的 DNA 双链的链间（K–L）相互作用，水环境采用隐式处理。该分子体系的 DNA 梯状结构以及 LED "
+"相互作用能热图（包含按文献 {cite}`altun2025fp_led` 所述进行分配的 CPCM 介电项）如 "
+"{numref}`fig:LED_HeatMap`a 所示。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:747
+#, python-brace-format
+msgid ""
+"(a) Standard LED and (b) fp-LED heat maps for the BSSE-corrected total "
+"inter-strand (K-L) interaction energy of a three-nucleobase-long DNA duplex "
+"(backbones omitted) computed at the DLPNO-CCSD(T1)/NormalPNO*/def2-TZVP(-f) "
+"level, treating the water environment implicitly with the CPCM model. Each "
+"off-diagonal element includes electrostatic, exchange, dispersion, and "
+"nondispersive correlation, and CPCM dielectric terms, which are not provided"
+" here for simplicity. In the heat maps, red represents attractive "
+"interactions, whereas blue represents repulsive interactions. Figure taken "
+"from the [LEDAW](https://github.com/ahmetaltunfatih/LEDAW) manual "
+"{cite}`altun2025ledaw`."
+msgstr ""
+"(a) 标准 LED 与 (b) fp-LED 热图，展示在 DLPNO-CCSD(T1)/NormalPNO*/def2-TZVP(-f) "
+"水平下计算、用 CPCM 模型隐式处理水环境的由三个核碱基组成的 DNA 双链（省略骨架）的经 BSSE "
+"校正的总链间（K-L）相互作用能。每个非对角元均包含静电、交换、色散、非色散相关以及 CPCM "
+"介电项，为简洁起见，此处不给出各项数值。在热图中，红色表示吸引相互作用，蓝色表示排斥相互作用。图取自 "
+"[LEDAW](https://github.com/ahmetaltunfatih/LEDAW) 手册 {cite}`altun2025ledaw`。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:757
+msgid ""
+"In this figure, off-diagonal elements represent inter-fragment interactions,"
+" while diagonal elements reflect the change in fragment energies upon duplex"
+" formation (electronic preparation energies). The submatrix enclosed by a "
+"black box highlights genuine interactions between strands K and L. Green-"
+"boxed off-diagonal elements are inductive in nature, arising from the "
+"perturbation of fragment-pairwise interaction energies upon duplex formation"
+" for fragments located at the same strand."
+msgstr ""
+"在此图中，非对角元表示片段间相互作用，而对角元反映双链形成时片段能量的变化（电子制备能）。黑框圈出的子矩阵突出显示了 K 链与 L "
+"链之间真正的相互作用。绿框圈出的非对角元在本质上是诱导性的，源自双链形成时同一条链上各片段的片段对相互作用能所受到的微扰。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:764
+#, python-brace-format
+msgid ""
+"Each diagonal element reflects the cumulative perturbation of a fragment’s "
+"energy by all other fragments. The fragment-pairwise LED (fp-LED) scheme, "
+"introduced in Ref. {cite}`altun2025fp_led`, decomposes this cumulative "
+"contribution into individual fragment–pairwise terms, thus eliminating "
+"diagonal terms. Each of the resulting pairwise electronic preparation terms "
+"represents the sum of mutual perturbations on each fragment’s energy, "
+"specifically due to the presence of the other."
+msgstr ""
+"每个对角元反映的是一个片段的能量受到所有其他片段微扰的累积效应。文献 {cite}`altun2025fp_led` 提出的片段对 LED（fp-"
+"LED）方案把这一累积贡献分解为单个的片段对项，从而消除对角项。所得的每个成对电子制备项代表该片段能量所受相互微扰之和，具体而言即由另一片段的存在引起的微扰。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:771
+#, python-brace-format
+msgid ""
+"As seen by comparing panels (a) and (b) of {numref}`fig:LED_HeatMap`, the "
+"standard LED heat map contains very large positive and very large negative "
+"values. In contrast, when diagonal elements are redistributed into pairwise "
+"terms, the resulting fp-LED terms directly reflect the interaction strengths"
+" between fragment pairs. Nevertheless, both standard LED and fp-LED lead to "
+"consistent conclusions in trend analyses."
+msgstr ""
+"比较 {numref}`fig:LED_HeatMap` 的 (a) 和 (b) 两图可见，标准 LED "
+"热图中同时存在非常大的正值和非常大的负值。相比之下，当把对角元重新分配为成对项后，所得的 fp-LED "
+"项直接反映片段对之间的相互作用强度。不过，在趋势分析中，标准 LED 与 fp-LED 给出的结论是一致的。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:777
+#, python-brace-format
+msgid ""
+"In {numref}`fig:LED_HeatMap`, the diagonal elements of the submatrix "
+"enclosed by the black box represent the strongest interactions in this DNA "
+"example, highlighting that base-pairing (hydrogen bonding between "
+"nucleobases) is the primary contributor to duplex formation. In particular, "
+"the G-C pair is stronger than the A-T pair. Although much smaller in "
+"magnitude, the stacking interactions (shown by the elements just above and "
+"below this diagonal) are also noticeable."
+msgstr ""
+"在 {numref}`fig:LED_HeatMap` 中，黑框子矩阵的对角元代表该 DNA "
+"示例中最强的相互作用，表明碱基配对（核碱基之间的氢键）是双链形成的主要贡献者。其中，G-C 碱基对强于 A-T "
+"碱基对。堆积相互作用虽然数值小得多（由该对角线上下紧邻的元素表示），但也相当可观。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:783
+msgid ""
+"The fp-LED terms are more intuitive and comparable to those of isolated "
+"dimers, yet they inherently include many-body effects, also known as "
+"cooperativity. To analyze such effects, LED can be performed on all isolated"
+" fragment pairs across different strands (two-body analysis). Since two-body"
+" terms exclude many-body effects, subtracting the two-body LED terms from "
+"those of the entire system (N-body analysis) reveals the cooperative "
+"contribution to each interaction term."
+msgstr ""
+"fp-LED 项更为直观，可与孤立二聚体的结果相比较，但它们本身包含多体效应，即所谓的协同性。为了分析这类效应，可以对跨不同链的所有孤立片段对进行 "
+"LED 计算（二体分析）。由于二体项不含多体效应，用整个体系（N 体分析）的 LED 项减去二体 LED 项，即可揭示每个相互作用项中的协同贡献。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:790
+#, python-brace-format
+msgid ""
+"The external [LEDAW](https://github.com/ahmetaltunfatih/LEDAW) software "
+"{cite}`altun2025ledaw` supports  both the automated preparation of ORCA "
+"input files for LED calculations and the post-processing of ORCA/LED  output"
+" files. It automates all types of LED analyses, including N-body, two-body, "
+"and cooperativity analyses  with or without CPS and CBS extrapolations, "
+"within the frameworks of standard LED and fp-LED schemes. LEDAW calculates "
+"the interaction energy matrix for each LED component and generates the "
+"corresponding heat map, similar to those shown in {numref}`fig:LED_HeatMap`."
+" Additionally, LEDAW includes a distribution scheme for the solute-solvent "
+"interaction terms from implicit solvation models (i.e., the reference and "
+"correlation components of the dielectric contribution, as well as the "
+"nonelectrostatric CDS contribution) into fragment-pairwise terms. It also "
+"includes a separate scheme to estimate the dispersion component of the "
+"triple excitations. LEDAW's user-friendly GUI, equipped with built-in info "
+"buttons and help messages, provides clear guidance at each step."
+msgstr ""
+"外部软件 [LEDAW](https://github.com/ahmetaltunfatih/LEDAW) "
+"{cite}`altun2025ledaw` 既支持自动制备 LED 计算所需的 ORCA 输入文件，也支持对 ORCA/LED "
+"输出文件进行后处理。它在标准 LED 与 fp-LED 方案的框架内自动执行所有类型的 LED 分析，包括 N "
+"体分析、二体分析和协同性分析，且无论是否采用 CPS 与 CBS 外推均可。LEDAW 为每个 LED 分量计算相互作用能矩阵，并生成相应的热图，与 "
+"{numref}`fig:LED_HeatMap` 所示类似。此外，LEDAW "
+"还包含一个分配方案，可以把来自隐式溶剂化模型的溶质–溶剂相互作用项（即介电贡献的参考分量与相关分量，以及非静电的 CDS "
+"贡献）分配到片段对项中。它还包含一个单独的方案，用于估计三激发的色散分量。LEDAW "
+"的图形用户界面（GUI）简单易用，内置信息按钮和帮助信息，在每一步都提供清晰的指引。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:802
+#, python-brace-format
+msgid ""
+"Let us now demonstrate how to setup multi-fragment LED input files on the "
+"DNA duplex formation example (see {numref}`fig:LED_HeatMap`) at the DLPNO-"
+"CCSD(T) level. Outputs for this example, along with additional multi-"
+"fragment interaction problems, are available in the "
+"[LEDAW](https://github.com/ahmetaltunfatih/LEDAW) repository."
+msgstr ""
+"下面以 DLPNO-CCSD(T) 水平下的 DNA 双链形成示例（见 {numref}`fig:LED_HeatMap`）为例，演示如何设置多片段 "
+"LED 输入文件。该示例的输出文件以及其他多片段相互作用问题的算例可在 "
+"[LEDAW](https://github.com/ahmetaltunfatih/LEDAW) 代码仓库中获取。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:809
+#, python-brace-format
+msgid ""
+"Below is a sample DLPNO-CCSD(T)/LED input for the six-fragment DNA system "
+"(supersystem) shown in  {numref}`fig:LED_HeatMap`, using `NormalPNO*` "
+"settings, i.e., `NormalPNO` settings with the `TCutPairs` threshold adopted "
+"from the `TightPNO` settings:"
+msgstr ""
+"下面给出 {numref}`fig:LED_HeatMap` 所示六片段 DNA 体系（超体系）的 DLPNO-CCSD(T)/LED 输入示例，采用 "
+"`NormalPNO*` 设置，即 `NormalPNO` 设置并采用取自 `TightPNO` 设置的 `TCutPairs` 阈值："
+
+#: ../../source/contents/spectroscopyproperties/led.md:911
+msgid ""
+"To compute inter-strand interaction energy, input files must also be "
+"prepared for each subsystem. In this example, fragments 1-3 belong to strand"
+" K and form subsystem 1, while fragments 4-6 belong to strand L and form "
+"subsystem 2."
+msgstr ""
+"为计算链间相互作用能，还必须为每个子体系准备输入文件。在本例中，片段 1-3 属于 K 链并构成子体系 1，而片段 4-6 属于 L 链并构成子体系 "
+"2。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:914
+msgid ""
+"If BSSE correction is requested, the subsystem input files can be derived by"
+" modifying the supersystem input as follows:"
+msgstr "如果需要 BSSE 校正，可以按如下方式修改超体系输入来得到子体系输入文件："
+
+#: ../../source/contents/spectroscopyproperties/led.md:916
+msgid ""
+"Subsystem 1 input: Prefix fragment labels (4), (5), and (6) with a “:” sign "
+"to designate them as ghost atoms."
+msgstr "子体系 1 输入：在片段标签 (4)、(5) 和 (6) 前加上“:”符号，把它们指定为幽灵原子。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:917
+msgid ""
+"Subsystem 2 input: Prefix fragment labels (1), (2), and (3) with a “:” sign "
+"to designate them as ghost atoms."
+msgstr "子体系 2 输入：在片段标签 (1)、(2) 和 (3) 前加上“:”符号，把它们指定为幽灵原子。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:919
+msgid ""
+"If BSSE correction is not required, the ghost fragments must be removed from"
+" the respective subsystem input files. In this case, subsystem 1 input "
+"contains only the strand K fragments, while the subsystem 2 input contains "
+"only the strand L fragments. Fragment labels in subsystem 2 could also be "
+"renumbered as 1–3, rather than keeping the original 4–6 labels. This "
+"prevents ORCA from retaining placeholder entries for fragments 1–3, "
+"resulting in cleaner and more readable outputs."
+msgstr ""
+"如果不需要 BSSE 校正，则必须从相应子体系的输入文件中删除幽灵片段。此时，子体系 1 的输入只包含 K 链的片段，而子体系 2 的输入只包含 L "
+"链的片段。子体系 2 中的片段标签也可以重新编号为 1–3，而不是保留原来的 4–6 标签。这样可以避免 ORCA 为片段 1–3 "
+"保留占位条目，使输出更加整洁易读。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:925
+msgid ""
+"Note that if a subsystem consists of only one fragment, the `LED` keyword "
+"must be removed from the corresponding subsystem input."
+msgstr "请注意，如果某个子体系只包含一个片段，则必须从相应的子体系输入中删除 `LED` 关键字。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:928
+#, python-brace-format
+msgid ""
+"For details on preparing input files for multifragment LED analysis using "
+"the HFLD method, see Section {numref}`sec:spectroscopyproperties.hfld.led`."
+msgstr ""
+"关于使用 HFLD 方法进行多片段 LED 分析时输入文件的制备细节，见第 "
+"{numref}`sec:spectroscopyproperties.hfld.led` 节。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:932
+msgid "CovaLED"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/led.md:933
+msgid "Closed-shell CovaLED"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/led.md:935
+#, python-brace-format
+msgid ""
+"{ref}`sec:spectroscopyproperties.led` is conducted on interaction energies "
+"computed using local correlation methods, typically DLPNO-CCSD(T). When a "
+"covalent bond is present between two fragments, its inherently delocalized "
+"nature makes its assignment to the fragments challenging. To overcome this "
+"limitation, the CovaLED method has been developed "
+"{cite}`colucci2026covaled`. It represents an extension of the standard LED "
+"approach within the DLPNO-CCSD(T) framework, enabling the decomposition of "
+"both covalent and non-covalent interaction energies."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/led.md:944
+msgid ""
+"The local energy decomposition of covalent bonds is invoked using the "
+"keyword `!LED` in the simple input line, by specifying in the `%mdci` block "
+"of the input file the `Covalent` keyword, along with the atoms connected by "
+"the covalent bond."
+msgstr ""
+"共价键的局域能量分解通过在简单输入行中使用 `!LED` 关键字来调用，即在输入文件的 `%mdci` 块中指定 `Covalent` "
+"关键字以及由该共价键相连的原子。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:956
+msgid ""
+"If you are using the [Automatic "
+"Fragmentation](#sec:essentials.fragmentation.automatic), the covalent bonds "
+"can be assigned automatically by setting"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/led.md:959
+#, python-format
+msgid "`%frag DoInterFragBonds true end`"
+msgstr "`%frag DoInterFragBonds true end`"
+
+#: ../../source/contents/spectroscopyproperties/led.md:965
+msgid ""
+"The DLPNO-CCSD(T)/CovaLED input file for the ethane dimer is as follows:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/led.md:994
+#, python-brace-format
+msgid ""
+"{numref}`fig:ethane-dimer` illustrates the fragmentation scheme used for "
+"this system. Here four fragments are defined manually, by cutting the "
+"covalent bonds between the C atoms in each ethane molecule. Atoms could also"
+" be assigned to fragments as explained in "
+"{ref}`sec:essentials.fragmentation` section."
+msgstr ""
+"{numref}`fig:ethane-dimer` 展示了该体系所用的片段化方案。这里通过切断每个乙烷分子中 C "
+"原子之间的共价键，手动定义了四个片段。也可以按 {ref}`sec:essentials.fragmentation` 一节中的说明把原子归属到片段。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1001
+msgid ""
+"Fragmentation scheme of the ethane dimer used in the DLPNO-CCSD(T)/CovaLED "
+"calculation."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/led.md:1004
+msgid ""
+"In the output file, information about the population of shared orbitals is "
+"printed out as follows:"
+msgstr "输出文件中关于共享轨道布居的信息打印如下："
+
+#: ../../source/contents/spectroscopyproperties/led.md:1012
+#, python-brace-format
+msgid ""
+"Then, the decomposition of the total energy into intra- and inter-fragment "
+"terms is printed. The output structure is the same as that of the standard "
+"LED approach (see Section  "
+"{numref}`sec:spectroscopyproperties.led.example`), with the main difference "
+"lying in the values of the intra- and inter-fragment terms. Unlike the "
+"standard LED method, which assigns all the shared electron density to a "
+"single fragment, with the CovaLED approach the electron density is assigned "
+"based on the population analysis of the shared orbitals, thus providing a "
+"chemically meaningful decomposition of the total energy."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/led.md:1018
+#, python-brace-format
+msgid ""
+"As with standard LED, CovaLED can be used to decompose intermolecular "
+"interaction energy into fragment-based contributions. For the ethane dimer "
+"considered above, the interaction energy is computed as the difference "
+"between the energy of the dimer and that of the  two isolated ethane "
+"molecules, with geometries fixed to those in the dimer. The resulting "
+"interaction energy decomposition from both standard LED and CovaLED is shown"
+" as heat maps in {numref}`fig:LED-COVALED-maps`, where the diagonal elements"
+" represent  the intra-fragment (electronic preparation) energy terms and the"
+" off-diagonal elements  correspond to the interaction energy between "
+"fragment pairs."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/led.md:1029
+msgid "a) LED map"
+msgstr "a) LED 热图"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1029
+msgid "b) CovaLED map"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/led.md:1032
+#, python-brace-format
+msgid ""
+"Heat map representation of the decomposed interaction energy between two "
+"ethane molecule within the standard LED (a) and CovaLED (b) schemes, plotted"
+" using the [LEDAW](https://github.com/ahmetaltunfatih/LEDAW) software "
+"{cite}`altun2025ledaw`."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/led.md:1036
+msgid ""
+"Note that the total interaction energy remains unchanged, but the way it is "
+"distributed among the fragments differs between the standard LED and the "
+"CovaLED approach."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/led.md:1040
+msgid ""
+"For a more chemically intuitive analysis of interaction energy terms, the "
+"[fp-LED](sec:spectroscopyproperties.led.multifrag_led) scheme can also be "
+"applied to the standard LED and CovaLED results."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/led.md:1045
+#: ../../source/contents/spectroscopyproperties/led.md:1594
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1048
+msgid "Simple input keywords for the CovaLED."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/led.md:1052
+#: ../../source/contents/spectroscopyproperties/led.md:1064
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1053
+#: ../../source/contents/spectroscopyproperties/led.md:1066
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1055
+msgid "`LED`"
+msgstr "`LED`"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1056
+msgid "Activates LED scheme"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/led.md:1060
+msgid "`%mdci` block input keywords for the CovaLED."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/led.md:1065
+msgid "Options"
+msgstr "选项"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1068
+msgid "`Covalent`"
+msgstr "`Covalent`"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1069
+#, python-brace-format
+msgid "`{<integer>  <integer>}`"
+msgstr "`{<integer>  <integer>}`"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1070
+#, python-format
+msgid ""
+"Defines the indexes of atoms connected through a covalent bond. Is defined "
+"automatically if `%frag DoInterFragBonds true end` when using [Automatic "
+"Fragmentation](#sec:essentials.fragmentation.automatic)."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/led.md:1074
+msgid "Open-shell CovaLED"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/led.md:1075
+#, python-brace-format
+msgid ""
+"The local energy decoposition for covalent bonds (CovaLED) is also "
+"applicable to open shell systems. The open shell CovaLED follows the same "
+"logic as the closed shell version, described in "
+"{numref}`sec:spectroscopyproperties.led.covaled`.  However, since it relies "
+"on a different implementation, some differences arise with respect to the "
+"closed shell case; these have been discussed in detail in "
+"{numref}`sec:spectroscopyproperties.led.os` and are briefly summarized here."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/led.md:1078
+msgid ""
+"In the closed shell LED the reference is the HF energy, whereas in the open "
+"shell variant it is the energy of the QRO determinant; in both cases the "
+"total energy is the reference plus the correlation energy. Since the QRO "
+"determinant is not an HF solution, Brillouin’s theorem does not necessarily "
+"hold, so the singles contribution, usually negligible in closed shell "
+"systems, may be non-zero.  The $\\alpha\\alpha$, $\\alpha\\beta$ and "
+"$\\beta\\beta$ contributions to the correlation energy can be visualized by "
+"adding `PrintLevel 3` to the `%mdci` block.  The open shell algorithm can "
+"also be applied to closed shell systems by adding the UHF keyword to the "
+"simple input line."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/led.md:1085
+msgid ""
+"As in the closed shell case, the local energy decomposition of covalent "
+"bonds is invoked using the keyword `!LED` in the simple input line, by "
+"specifying in the `%mdci` block of the input file the `Covalent` keyword, "
+"along with the atoms connected by the covalent bond."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/led.md:1099
+msgid ""
+"The input for an open shell CovaLED calculation follows the same structure "
+"as the closed shell one, as shown in the following example:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/led.md:1124
+msgid "Dispersion Interaction Density plot"
+msgstr "色散相互作用密度图"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1126
+#, python-brace-format
+msgid ""
+"The Dispersion Interaction Density (DID) plot provides a simple yet powerful"
+" tool for the spatial analysis of the London dispersion interaction between "
+"a pair of fragments extracted from the LED analysis in the DLPNO-CCSD(T) "
+"framework {cite}`altun2018therole`. A similar scheme was developed for the "
+"closed shell local MP2 method {cite}`wuttke2017visualizing`. The "
+"\"dispersion energy density\", which is necessary for generating the DID "
+"plot, can be obtained from a simple LED calculation by adding `DoDIDplot "
+"true` in the `%mdci` block."
+msgstr ""
+"色散相互作用密度（DID）图为分析 DLPNO-CCSD(T) 框架下从 LED 分析中提取的一对片段之间的 London "
+"色散相互作用的空间分布提供了一个简单而强大的工具 {cite}`altun2018therole`。闭壳层局域 MP2 方法也发展过类似的方案 "
+"{cite}`wuttke2017visualizing`。生成 DID 图所需的“色散能密度”可以通过一个简单的 LED 计算得到，只需在 "
+"`%mdci` 块中加入 `DoDIDplot true`。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1136
+msgid ""
+"These can be converted to a format readable by standard visualization "
+"programs, e.g. a cube file, through `orca_plot`. To do that, call "
+"`orca_plot` with the command:"
+msgstr ""
+"可以把它们转换为标准可视化程序可读的格式（例如 cube 文件），这通过 `orca_plot` 完成。为此，用以下命令调用 `orca_plot`："
+
+#: ../../source/contents/spectroscopyproperties/led.md:1144
+msgid "and follow the instructions that will appear on your screen, i.e.:"
+msgstr "然后按照屏幕上出现的提示操作，即："
+
+#: ../../source/contents/spectroscopyproperties/led.md:1161
+msgid "Type \"1\" for selecting the plot type. A few options are possible:"
+msgstr "键入“1”以选择绘图类型。有以下几种可选："
+
+#: ../../source/contents/spectroscopyproperties/led.md:1184
+msgid ""
+"Select \"LED dispersion interaction density\" from the list by typing "
+"\"15\". Afterwards, choose your favorite format and generate the file."
+msgstr "键入“15”，从列表中选择“LED dispersion interaction density”。随后，选择所需的格式并生成该文件。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1188
+msgid "Automatic Fragmentation"
+msgstr "自动片段化"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1190
+msgid ""
+"ORCA can automatically define the [fragments](#sec:essentials.fragmentation)"
+" for the LED analysis. By default, the program will attempt to identify all "
+"monomers in the system that are not connected by covalent bonds and assign a"
+" fragment to each. However, users can define alternative fragmentation "
+"procedures, as explained in the  [Automatic "
+"Fragmentation](#sec:essentials.fragmentation.automatic) section."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/led.md:1196
+msgid ""
+"The XYZ coordinates of the fragments are reported in the beginning of the "
+"output file. For instance, given the input:"
+msgstr "片段的 XYZ 坐标在输出文件的开头给出。例如，给定如下输入："
+
+#: ../../source/contents/spectroscopyproperties/led.md:1212
+msgid ""
+"The program will automatically identify the H$_2$O and the CH$_2$ fragments."
+msgstr "程序会自动识别出 H$_2$O 片段和 CH$_2$ 片段。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1232
+msgid ""
+"Note that this procedure works for an arbitrary number of interacting "
+"molecules. It is also possible to assign only certain atoms to a fragment "
+"and let the program define the other ones:"
+msgstr "请注意，这一流程适用于任意数目的相互作用分子。也可以只把部分原子归属到某个片段，其余原子交由程序定义："
+
+#: ../../source/contents/spectroscopyproperties/led.md:1250
+msgid ""
+"If any atom is left unassigned (or explicitly assigned to fragment 0),  it "
+"will be automatically assigned to a fragment using the   [Automatic "
+"Fragmentation](#sec:essentials.fragmentation.automatic).   In such cases, "
+"the highest manually assigned fragment number must be    less than the total"
+" number of fragments generated by the combination    of manual and automatic"
+" procedures. If this condition is not met, ORCA    will automatically "
+"reorder all fragment numbers in ascending order, starting from 1."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/led.md:1260
+msgid "Additional Features, Defaults and List of Keywords"
+msgstr "附加功能、默认设置与关键字列表"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1263
+msgid ""
+"Starting from ORCA 4.2 the default localization scheme for the PNOs has "
+"changed from PM (Pipek Mezey) to FB (Foster Boys). This might cause slight "
+"numerical differences in the LED terms with respect to that obtained from "
+"previous ORCA versions. To obtain results that are fully consistent with "
+"previous ORCA versions, PM must be specified (see below)."
+msgstr ""
+"从 ORCA 4.2 开始，PNO 的默认定域化方案已从 PM（Pipek Mezey）改为 FB（Foster Boys）。这可能导致 LED "
+"各项与先前 ORCA 版本所得结果存在细微的数值差异。要得到与先前 ORCA 版本完全一致的结果，必须指定 PM（见下文）。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1270
+msgid "The following options can be used in accordance with LED."
+msgstr "以下选项可与 LED 配合使用。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1292
+msgid ""
+"Starting from ORCA 4.2 an RIJCOSX implementation of the LED scheme for the "
+"decomposition of the reference energy is also available. This is extremely "
+"efficient for large systems. For consistency, the RIJCOSX variant of the LED"
+" is used only if the underlying SCF treatment is performed using the RIJCOSX"
+" approximation, i.e., if RIJCOSX is specified in the simple input line. An "
+"example of input follows."
+msgstr ""
+"从 ORCA 4.2 开始，还提供了用于参考能分解的 LED 方案 RIJCOSX 实现。这对大体系极为高效。为保持一致性，只有当底层的 SCF "
+"处理采用 RIJCOSX 近似进行时，即在简单输入行中指定了 RIJCOSX 时，才会使用 LED 的 RIJCOSX 变体。输入示例如下。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1313
+msgid "Finally, here are some tips for advanced users."
+msgstr "最后，给出一些面向高级用户的提示。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1315
+msgid ""
+"The LED scheme can be used in conjunction with an arbitrary number of "
+"fragments."
+msgstr "LED 方案可与任意数目的片段配合使用。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1318
+msgid ""
+"The LED scheme can be used to decompose DLPNO-CCSD and DLPNO-CCSD(T) "
+"energies. At the moment, it is not possible to use this scheme to decompose "
+"DLPNO-MP2 energies directly. However, for closed shell systems, one can "
+"obtain DLPNO-MP2 energies from a DLPNO-CCSD calculation by adding a series "
+"of keywords in the `%mdci` block: (i) `TScalePairsMP2PreScr 0` ; (ii) "
+"`UseFullLMP2Guess true`; (iii) `TCutPairs 10` (or any large value). The LED "
+"can be used as usual to decompose the resulting energy."
+msgstr ""
+"LED 方案可用于分解 DLPNO-CCSD 和 DLPNO-CCSD(T) 能量。目前尚不能直接用该方案分解 DLPNO-MP2 "
+"能量。不过，对于闭壳层体系，可以在 `%mdci` 块中加入一系列关键字，从 DLPNO-CCSD 计算得到 DLPNO-MP2 能量：(i) "
+"`TScalePairsMP2PreScr 0`；(ii) `UseFullLMP2Guess true`；(iii) `TCutPairs "
+"10`（或任意较大的值）。随后可照常使用 LED 来分解所得的能量。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1327
+#, python-brace-format
+msgid ""
+"For a closed shell system of two fragments (say A and B), the LED scheme can"
+" be used to further decompose the LED components of the reference HF energy "
+"(intrafragment, electrostatics and exchange) into a sum of frozen state and "
+"orbital relaxation correction contributions. More information can be found "
+"in Ref. {cite}`altun2018therole`."
+msgstr ""
+"对于由两个片段（设为 A 和 B）组成的闭壳层体系，LED 方案可用于把参考 HF 能量的各 LED "
+"分量（片段内、静电和交换）进一步分解为冻结态贡献与轨道弛豫校正贡献之和。更多信息见文献 {cite}`altun2018therole`。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1334
+#, python-format
+msgid ""
+"To obtain the frozen state terms one has to: (i) generate a `.gbw` file "
+"containing the orbitals of both fragments (`AB.gbw`) using `orca_mergefrag "
+"A.gbw B.gbw AB.gbw`,  where `A.gbw` and `B.gbw` are the orbital files of "
+"isolated fragments  at the adduct geometry; (ii) run the LED as usual by "
+"using `MORead`  to read the orbitals in the `AB.gbw` file in conjunction "
+"with `Maxiter 0`  in both the `%scf` block (to skip the SCF iterations) and "
+"the `%mdci`  block (to skip the unnecessary CCSD iterations)."
+msgstr ""
+"要得到冻结态各项，需要：(i) 用 `orca_mergefrag A.gbw B.gbw AB.gbw` 生成一个同时包含两个片段轨道的 `.gbw`"
+" 文件（`AB.gbw`），其中 `A.gbw` 和 `B.gbw` 是孤立片段在加合物几何结构下的轨道文件；(ii) 照常运行 LED，用 "
+"`MORead` 读取 `AB.gbw` 文件中的轨道，同时在 `%scf` 块（以跳过 SCF 迭代）和 `%mdci` 块（以跳过不必要的 CCSD"
+" 迭代）中设置 `Maxiter 0`。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1344
+msgid "Simple input keywords for the Local Energy Decomposition."
+msgstr "局域能量分解的简单输入关键字。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1351
+msgid "`%mdci` block input keywords for the Local Energy Decomposition."
+msgstr "局域能量分解的 `%mdci` 块输入关键字。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1366
+msgid "Atomic Decomposition Methods"
+msgstr "原子分解方法"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1368
+#, python-brace-format
+msgid ""
+"Starting from ORCA 6.1, within the LED framework, it is possible to quantify"
+" the interfragment atomic contributions to London dispersion "
+"{cite}`regni2025ADLD`([ADLD](sec:spectroscopyproperties.led.ad.ld). The "
+"decomposition of [DFT-D](sec:modelchemistries.dispersioncorrections) and "
+"[DFT-NL](sec:modelchemistries.dispersioncorrections.nl.theory) London "
+"dispersion energies is described in "
+"{numref}`sec:spectroscopyproperties.adlddnl`) and exchange energies "
+"([ADEX](sec:spectroscopyproperties.led.ad.ex)):"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/led.md:1371
+#: ../../source/contents/spectroscopyproperties/led.md:1410
+msgid " E_{\\text{disp}}^{\\text{LED}} = \\sum_A \\epsilon_A^{\\text{disp}} "
+msgstr " E_{\\text{disp}}^{\\text{LED}} = \\sum_A \\epsilon_A^{\\text{disp}} "
+
+#: ../../source/contents/spectroscopyproperties/led.md:1373
+msgid " E_{\\text{exch}}^{\\text{ref.}} = \\sum_{A} \\epsilon_A^{\\text{exch}} "
+msgstr " E_{\\text{exch}}^{\\text{ref.}} = \\sum_{A} \\epsilon_A^{\\text{exch}} "
+
+#: ../../source/contents/spectroscopyproperties/led.md:1375
+msgid ""
+"These atomic decomposition methods are available for both closed- and open-"
+"shell DLPNO-based methods (e.g., HFLD, DLPNO-CCSD, DLPNO-CCSD(T)). Different"
+" charge partition schemes (Mulliken and Löwdin) are available for the "
+"decomposition analysis, with Löwdin set as the default. For each scheme, the"
+" analysis reports the corresponding energy for each atom and fragment in the"
+" system, with values expressed in atomic units."
+msgstr ""
+"这些原子分解方法既可用于闭壳层也可用于开壳层的各类基于 DLPNO 的方法（例如 HFLD、DLPNO-CCSD、DLPNO-"
+"CCSD(T)）。分解分析可以采用不同的电荷划分方案（Mulliken 和 Löwdin），默认使用 "
+"Löwdin。对每种方案，分析都会给出体系中每个原子和每个片段的相应能量，数值以原子单位表示。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1380
+msgid ""
+"Different charge-partitioning schemes can be enabled or disabled by setting "
+"the corresponding keyword to `true`/`false` in the `%mdci` block:"
+msgstr "在 `%mdci` 块中把相应关键字设置为 `true`/`false`，即可启用或禁用不同的电荷划分方案："
+
+#: ../../source/contents/spectroscopyproperties/led.md:1381
+msgid "`AD_Mulliken` for Mulliken-based decomposition"
+msgstr "`AD_Mulliken` 用于基于 Mulliken 的分解"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1382
+msgid "`AD_Loewdin` for Löwdin-based decomposition"
+msgstr "`AD_Loewdin` 用于基于 Löwdin 的分解"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1385
+msgid ""
+"The results are inherently dependent on the chosen molecular fragment "
+"definition."
+msgstr "结果本质上依赖于所选的分子片段定义。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1388
+msgid ""
+"If the contributions from triple excitations are included in the calculation"
+" of the LED-based method, ADLD will print the integrated contributions "
+"accordingly."
+msgstr "如果在基于 LED 的方法计算中包含了三激发贡献，ADLD 将相应地打印积分贡献。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1390
+msgid ""
+"By enabling the `AD_SpinResolved` flag within the `%mdci` block, the "
+"calculation will include spin-resolved atomic contributions for open-shell "
+"systems. This means that the energy contributions will be explicitly "
+"computed for each spin-spin interaction separately: alpha-alpha (↑↑), beta-"
+"beta (↓↓), and alpha-beta (↑↓)."
+msgstr ""
+"通过启用 `%mdci` 块中的 `AD_SpinResolved` 标志，计算将包含开壳层体系的自旋分辨原子贡献。也就是说，能量贡献将针对每种自旋-"
+"自旋相互作用分别显式计算：alpha-alpha（↑↑）、beta-beta（↓↓）和 alpha-beta（↑↓）。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1395
+msgid ""
+"Please note that contributions from triple excitations are **not yet** "
+"implemented in the spin-resolved decomposition."
+msgstr "请注意，自旋分辨分解中**尚未**实现来自三激发的贡献。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1401
+msgid "Atomic Decomposition of London Dispersion Energy (ADLD(LED))"
+msgstr "London 色散能的原子分解（ADLD(LED)）"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1403
+#, python-brace-format
+msgid ""
+"In systems held together by non-covalent interactions, the dominant "
+"correlation contribution to the interaction energy is LD "
+"{cite}`altun2019hfld`.  Therefore, a first estimate of the atomic "
+"contribution to the interaction energy, computed using a post-HF scheme, can"
+" be obtained by decomposing the correlation contribution to the binding "
+"energy into atomic components {cite}`baldinelli2024unraveling`:"
+msgstr ""
+"在靠非共价相互作用结合的体系中，相互作用能中占主导地位的相关贡献是 LD "
+"{cite}`altun2019hfld`。因此，通过把结合能的相关贡献分解为原子分量，可以得到以 post-HF "
+"方案计算的相互作用能原子贡献的初步估计 {cite}`baldinelli2024unraveling`："
+
+#: ../../source/contents/spectroscopyproperties/led.md:1406
+msgid " E_{\\text{C}} = \\sum_A \\epsilon_A "
+msgstr " E_{\\text{C}} = \\sum_A \\epsilon_A "
+
+#: ../../source/contents/spectroscopyproperties/led.md:1408
+#, python-brace-format
+msgid ""
+"Since $\\epsilon_A$ incorporates both the long-range and the short-range "
+"dynamic correlation energy, \"pure\" dispersion energy at the atomic level "
+"can be isolated at the {ref}`sec:spectroscopyproperties.led` level:"
+msgstr ""
+"由于 $\\epsilon_A$ 同时包含长程和短程动态相关能，在 {ref}`sec:spectroscopyproperties.led` "
+"的水平上可以把原子层面的“纯”色散能分离出来："
+
+#: ../../source/contents/spectroscopyproperties/led.md:1415
+msgid ""
+"The atomic decomposition of dispersion energy is invoked using the `!ADLD` "
+"keyword."
+msgstr "色散能的原子分解通过 `!ADLD` 关键字调用。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1422
+#: ../../source/contents/spectroscopyproperties/led.md:1522
+msgid "Make sure to also include the `!LED` keyword in the simple input line"
+msgstr "请确保同时在简单输入行中加入 `!LED` 关键字"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1428
+msgid ""
+"As an example, the input file to compute the dispersion interaction between "
+"two water molecules at the DLPNO-CCSD(T)/LED level using def2-TZVP basis set"
+" along with matching /JK and /C auxiliary basis sets is reported below."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/led.md:1450
+#: ../../source/contents/spectroscopyproperties/led.md:1550
+msgid "The corresponding output file is reported below."
+msgstr "相应的输出文件如下所示。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1504
+msgid "Atomic Decomposition of Exchange (ADEX(LED))"
+msgstr "交换能的原子分解（ADEX(LED)）"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1506
+msgid ""
+"The role of interatomic exchange contributions can be studied by the atomic "
+"decomposition of exchange (ADEX) within the LED framework."
+msgstr "原子间交换贡献的作用可以通过 LED 框架内的交换能原子分解（ADEX）来研究。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1511
+msgid ""
+"The atomic decomposition of exchange energy is invoked using the `!ADEX` "
+"keyword in the simple input line."
+msgstr "交换能的原子分解通过在简单输入行中使用 `!ADEX` 关键字来调用。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1518
+msgid "ADEX is currently **not** available with the RIJCOSX approximation."
+msgstr "目前 ADEX **不能**与 RIJCOSX 近似配合使用。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1528
+msgid ""
+"As an example, the input file to compute the exchange energy between two "
+"water molecules at DLPNO-CCSD/LED level using def2-TZVP basis set along with"
+" matching /JK and /C auxiliary basis sets is reported below."
+msgstr ""
+"作为示例，下面给出在 DLPNO-CCSD/LED 水平下、使用 def2-TZVP 基组及配套的 /JK 和 /C "
+"辅助基组计算两个水分子之间交换能的输入文件。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1597
+msgid "Simple input keywords for the atomic decomposition methods."
+msgstr "原子分解方法的简单输入关键字。"
+
+#: ../../source/contents/spectroscopyproperties/led.md:1605
+msgid "`%mdci` block input keywords for the atomic decomposition methods."
+msgstr "原子分解方法的 `%mdci` 块输入关键字。"

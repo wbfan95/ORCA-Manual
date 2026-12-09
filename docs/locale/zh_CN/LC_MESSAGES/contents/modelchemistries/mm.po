@@ -1,0 +1,1527 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/modelchemistries/mm.md:5
+msgid "Molecular Mechanics"
+msgstr "分子力学"
+
+#: ../../source/contents/modelchemistries/mm.md:7
+msgid ""
+"Since version 4.2 ORCA features its own independent Molecular Mechanics (MM)"
+" implementation."
+msgstr "自 4.2 版本起，ORCA 拥有了自己独立的分子力学（MM）实现。"
+
+#: ../../source/contents/modelchemistries/mm.md:9
+msgid "The minimum input necessary for an MM treatment looks as follows."
+msgstr "进行 MM 处理所需的最简输入如下所示。"
+
+#: ../../source/contents/modelchemistries/mm.md:18
+msgid ""
+"In this section we discuss usage of MM as well as basic keywords and "
+"options, i.e."
+msgstr "在本节中，我们讨论 MM 的用法以及基本关键字和选项，即："
+
+#: ../../source/contents/modelchemistries/mm.md:20
+msgid "with which other features MM calculations can be combined"
+msgstr "MM 计算可以与哪些其他功能结合使用"
+
+#: ../../source/contents/modelchemistries/mm.md:22
+msgid "the basic structure of the ORCA Force Field File,"
+msgstr "ORCA 力场文件的基本结构，"
+
+#: ../../source/contents/modelchemistries/mm.md:24
+msgid "which force fields are supported,"
+msgstr "支持哪些力场，"
+
+#: ../../source/contents/modelchemistries/mm.md:26
+msgid "how to generate the ORCA Force Field File,"
+msgstr "如何生成 ORCA 力场文件，"
+
+#: ../../source/contents/modelchemistries/mm.md:28
+msgid "how to manipulate the ORCA Force Field File,"
+msgstr "如何操作 ORCA 力场文件，"
+
+#: ../../source/contents/modelchemistries/mm.md:30
+msgid "how to speed up MM calculations,"
+msgstr "如何加速 MM 计算，"
+
+#: ../../source/contents/modelchemistries/mm.md:32
+msgid "further MM options and keywords."
+msgstr "更多 MM 选项和关键字。"
+
+#: ../../source/contents/modelchemistries/mm.md:34
+#, python-brace-format
+msgid ""
+"Further options important for QM/MM calculations will be discussed in "
+"section {ref}`sec:multiscalesimulations.qmmm.orca`."
+msgstr "对 QM/MM 计算很重要的更多选项将在 {ref}`sec:multiscalesimulations.qmmm.orca` 节中讨论。"
+
+#: ../../source/contents/modelchemistries/mm.md:37
+msgid "Combining the MM module with other ORCA Features"
+msgstr "将 MM 模块与其他 ORCA 功能结合使用"
+
+#: ../../source/contents/modelchemistries/mm.md:39
+msgid ""
+"Molecular mechanics was introduced as a prerequisite for multiscale "
+"simulations within ORCA. But MM calculations  can also be used as a "
+"standalone, e.g. for cheap preoptomizations."
+msgstr "分子力学是作为 ORCA 中多尺度模拟的先决条件而引入的。但 MM 计算也可以独立使用，例如用于成本低廉的预优化。"
+
+#: ../../source/contents/modelchemistries/mm.md:42
+msgid "Possible ORCA features are:"
+msgstr "可用的 ORCA 功能包括："
+
+#: ../../source/contents/modelchemistries/mm.md:44
+msgid ""
+"**Single Point Calculations**: Simple MM calculations as well as [QM/MM "
+"calculations](sec:multiscalesimulations.qmmm.orca)"
+msgstr "**单点计算**：简单的 MM 计算以及 [QM/MM 计算](sec:multiscalesimulations.qmmm.orca)"
+
+#: ../../source/contents/modelchemistries/mm.md:46
+msgid ""
+"**Optimization**: Use all kinds of [geometry "
+"optimizations](sec:structurereactivity.optimization) with all kinds of "
+"constraints, TS optimization, relaxed surface scans, and the ScanTS feature."
+" Use the L-Opt and L-OptH features including the combination of all kinds of"
+" fragment optimizations (fix fragments, relax fragments, relax only specific"
+" elements in fragments, treat a fragment as a rigid body)."
+msgstr ""
+"**优化**：可使用带各种约束的各类[几何优化](sec:structurereactivity.optimization)、过渡态优化、弛豫势能面扫描以及"
+" ScanTS 功能。可使用 L-Opt 和 L-OptH "
+"功能，包括各种片段优化的组合（固定片段、弛豫片段、只弛豫片段中的特定元素、将片段作为刚体处理）。"
+
+#: ../../source/contents/modelchemistries/mm.md:54
+msgid ""
+"**Transition States and Minimum Energy Paths**: Bond breaking and bond "
+"forming are not possible using MM methods,  but conformational changes or "
+"dispersion driven reactions can be studied on MM-level only.  For such tasks"
+" ORCA [Nudged-Elastic Band method](sec:structurereactivity.optimization.neb)"
+" can be used."
+msgstr ""
+"**过渡态与最低能量路径**：使用 MM 方法无法实现键的断裂与生成，但构象变化或由色散驱动的反应可以仅在 MM 水平上进行研究。对于这类任务，可以使用"
+" ORCA 的[轻推弹性带方法](sec:structurereactivity.optimization.neb)。"
+
+#: ../../source/contents/modelchemistries/mm.md:58
+msgid ""
+"**Conformational Searches**: Conformational Searches can be run with ORCA's "
+"[GOAT](sec:structurereactivity.GOAT) module."
+msgstr "**构象搜索**：构象搜索可以使用 ORCA 的 [GOAT](sec:structurereactivity.GOAT) 模块进行。"
+
+#: ../../source/contents/modelchemistries/mm.md:60
+#, python-brace-format
+msgid ""
+"**Frequency Calculations**: Use regular [frequency "
+"calculations](sec:structurereactivity.frequencies). If required, ORCA "
+"automatically switches on the "
+"{ref}`sec:structurereactivity.geomopt.partialhess` (PHVA) "
+"{cite}`li2002theor` calculation. (not tested for `IONIC-CRYSTAL-QMMM`)"
+msgstr ""
+"**振动频率计算**：使用常规的[振动频率计算](sec:structurereactivity.frequencies)。如有需要，ORCA "
+"会自动开启 "
+"{ref}`sec:structurereactivity.geomopt.partialhess`（PHVA）{cite}`li2002theor` "
+"计算。（未对 `IONIC-CRYSTAL-QMMM` 进行测试）"
+
+#: ../../source/contents/modelchemistries/mm.md:64
+msgid ""
+"**Molecular Dynamics**: Use the [Molecular Dynamics](sec:moldyn) (MD) module"
+" for Born-Oppenheimer MD (BOMD) with MM."
+msgstr ""
+"**分子动力学**：使用[分子动力学](sec:moldyn)（MD）模块进行结合 MM 的 Born-Oppenheimer MD（BOMD）。"
+
+#: ../../source/contents/modelchemistries/mm.md:69
+msgid ""
+"[Active regions](sec:multiscalesimulations.qmmm-active) can also be defined "
+"for MM calculations. They have to be "
+"[defined](sec:multiscalesimulations.qmmm-regions) via the `%qmmm` block."
+msgstr ""
+"也可以为 MM 计算定义[活性区域](sec:multiscalesimulations.qmmm-active)。必须通过 `%qmmm` "
+"块来[定义](sec:multiscalesimulations.qmmm-regions)它们。"
+
+#: ../../source/contents/modelchemistries/mm.md:73
+msgid "Molecular Mechanics Force Field in ORCA"
+msgstr "ORCA 中的分子力学力场"
+
+#: ../../source/contents/modelchemistries/mm.md:75
+msgid ""
+"For the MM part of the QM/MM calculation force-field parameters are "
+"necessary. ORCA has its own parameter file format (ORCA force field file - "
+"ORCAFF.prms), which includes the atom specific parameters for nonbonded "
+"interactions:"
+msgstr ""
+"QM/MM 计算的 MM 部分需要力场参数。ORCA 有自己的参数文件格式（ORCA 力场文件 - "
+"ORCAFF.prms），其中包含非键相互作用的原子专属参数："
+
+#: ../../source/contents/modelchemistries/mm.md:80
+msgid "partial charge"
+msgstr "部分电荷"
+
+#: ../../source/contents/modelchemistries/mm.md:82
+msgid "LJ coefficients"
+msgstr "LJ 系数"
+
+#: ../../source/contents/modelchemistries/mm.md:84
+msgid "and parameters for bonded interactions:"
+msgstr "以及键合相互作用的参数："
+
+#: ../../source/contents/modelchemistries/mm.md:86
+msgid "bonds"
+msgstr "键"
+
+#: ../../source/contents/modelchemistries/mm.md:88
+msgid "angles"
+msgstr "键角"
+
+#: ../../source/contents/modelchemistries/mm.md:90
+msgid "Urey-Bradley terms"
+msgstr "Urey-Bradley 项"
+
+#: ../../source/contents/modelchemistries/mm.md:92
+msgid "dihedrals"
+msgstr "二面角"
+
+#: ../../source/contents/modelchemistries/mm.md:94
+msgid "impropers"
+msgstr "非正常二面角（improper）"
+
+#: ../../source/contents/modelchemistries/mm.md:96
+msgid "CMAP terms (cross-terms for backbone, currently not used)"
+msgstr "CMAP 项（主链交叉项，目前未使用）"
+
+#: ../../source/contents/modelchemistries/mm.md:98
+msgid ""
+"Individual parameters, like e.g. atomic charge, equilibrium bond length and "
+"force constant, \\..., can be conveniently modified directly within the ORCA"
+" Force Field File."
+msgstr "单个参数，例如原子电荷、平衡键长和力常数 \\... 等，可以直接在 ORCA 力场文件中方便地修改。"
+
+#: ../../source/contents/modelchemistries/mm.md:102
+msgid "Supported Force Field Types"
+msgstr "支持的力场类型"
+
+#: ../../source/contents/modelchemistries/mm.md:104
+msgid ""
+"For the MM part of the QM/MM calculation force field parameters are "
+"necessary. ORCA has its own force field file format (stored in files called "
+"`basename.ORCAFF.prms`), which is used internally.  ORCA provides tools to "
+"convert other popular force fields into the ORCA force field file format. "
+"Currently, the following formats are supported to be converted to the ORCA "
+"force field file format:"
+msgstr ""
+"QM/MM 计算的 MM 部分需要力场参数。ORCA 有自己的力场文件格式（存储在名为 `basename.ORCAFF.prms` "
+"的文件中），供内部使用。ORCA 提供了将其他常用力场转换为 ORCA 力场文件格式的工具。目前，支持转换为 ORCA 力场文件格式的格式如下："
+
+#: ../../source/contents/modelchemistries/mm.md:111
+msgid ""
+"**CHARMM psf files**:   protein structure file from the CHARMM force field. "
+"The psf files can be easily prepared with the popular molecular visualizer "
+"[VMD](https://www.ks.uiuc.edu/Research/vmd/), together with its extensions "
+"([psfgen](https://www.ks.uiuc.edu/Research/vmd/plugins/psfgen/), "
+"[QwikMD](http://www.ks.uiuc.edu/Research/qwikmd/), "
+"[fftk](http://www.ks.uiuc.edu/Research/vmd/plugins/fftk/), which works "
+"together with ORCA ). The psf file contains information on the atom types "
+"and on the bonded interactions of all atoms. It does, however, not contain "
+"the parameters that belong to these interactions. These parameteres are "
+"stored in specific files, often ending with prm, but also par or str. The "
+"CHARMM parameter files come with VMD installation, can be directly "
+"[downloaded](http://mackerell.umaryland.edu/charmm_ff.shtml)."
+msgstr ""
+"**CHARMM psf 文件**：CHARMM 力场的蛋白质结构文件。psf 文件可以用流行的分子可视化程序 "
+"[VMD](https://www.ks.uiuc.edu/Research/vmd/) "
+"及其扩展插件（[psfgen](https://www.ks.uiuc.edu/Research/vmd/plugins/psfgen/)、[QwikMD](http://www.ks.uiuc.edu/Research/qwikmd/)、[fftk](http://www.ks.uiuc.edu/Research/vmd/plugins/fftk/)，它们可与"
+" ORCA 配合使用）方便地制备。psf "
+"文件包含所有原子的原子类型以及键合相互作用的信息，但并不包含这些相互作用所对应的参数。这些参数存储在特定的文件中，通常以 prm 结尾，也有以 par "
+"或 str 结尾的。CHARMM 参数文件随 VMD "
+"安装附带，也可以直接[下载](http://mackerell.umaryland.edu/charmm_ff.shtml)。"
+
+#: ../../source/contents/modelchemistries/mm.md:126
+msgid ""
+"**AMBER prmtop files**:   topology files from the AMBER force field. "
+"Tutorials on how to generate AMBER prmtop files (for standard and non-"
+"standard molecules) can be found [here](https://ambermd.org/tutorials/)."
+msgstr ""
+"**AMBER prmtop 文件**：AMBER 力场的拓扑文件。关于如何生成 AMBER prmtop "
+"文件（针对标准和非标准分子）的教程可在[这里](https://ambermd.org/tutorials/)找到。"
+
+#: ../../source/contents/modelchemistries/mm.md:130
+msgid ""
+"**Open Force Field**:   xml files from the [openforcefield "
+"initiative](http://openforcefield.org/). With the openff-toolkit xml "
+"topology files (compatible with the AMBER force field) can be easily "
+"generated for small and medium-sized non-standard molecules. For a tutorial "
+"see [here](https://github.com/openforcefield/openff-"
+"toolkit/blob/master/examples/using_smirnoff_with_amber_protein_forcefield/BRD4_inhibitor_benchmark.ipynb)."
+msgstr ""
+"**Open Force Field**：来自 [openforcefield 倡议](http://openforcefield.org/)的 xml"
+" 文件。借助 openff-toolkit，可以为中小尺寸的非标准分子轻松生成与 AMBER 力场兼容的 xml "
+"拓扑文件。教程参见[这里](https://github.com/openforcefield/openff-"
+"toolkit/blob/master/examples/using_smirnoff_with_amber_protein_forcefield/BRD4_inhibitor_benchmark.ipynb)。"
+
+#: ../../source/contents/modelchemistries/mm.md:137
+#, python-brace-format
+msgid ""
+"**Simple force field** for small to medium-sized molecules:   Alternatively,"
+" the orca_mm module can generate a simple approximate ORCAFF.prms file. For "
+"more options, see {ref}`sec:modelchemistries.mm-orcaforcefield-makeff`."
+msgstr ""
+"**适用于中小分子的简单力场**：或者，orca_mm 模块可以生成一个简单的近似 ORCAFF.prms 文件。更多选项参见 "
+"{ref}`sec:modelchemistries.mm-orcaforcefield-makeff`。"
+
+#: ../../source/contents/modelchemistries/mm.md:141
+msgid "This concept has the following advantages:"
+msgstr "这一概念具有以下优点："
+
+#: ../../source/contents/modelchemistries/mm.md:143
+msgid ""
+"Modification of force field parameters:   Atom and bond specific parameters "
+"can be easily modified within the ORCA force field file, allowing the user "
+"maximum flexibility in modifying the force field, which might be "
+"particularly useful for chemical systems like transition metal complexes."
+msgstr ""
+"修改力场参数：可以在 ORCA "
+"力场文件中轻松修改原子和键专属参数，使用户在修改力场方面拥有最大的灵活性，这对于过渡金属配合物之类的化学体系可能特别有用。"
+
+#: ../../source/contents/modelchemistries/mm.md:148
+#, python-brace-format
+msgid ""
+"Standard and Non-Standard Ligands:   Ligands can be easily and flexibly "
+"exchanged or added to the system, see {ref}`sec:modelchemistries.mm-"
+"orcaforcefield.prms`."
+msgstr ""
+"标准与非标准配体：可以轻松灵活地交换配体或将配体添加到体系中，参见 {ref}`sec:modelchemistries.mm-"
+"orcaforcefield.prms`。"
+
+#: ../../source/contents/modelchemistries/mm.md:152
+msgid "How to generate and manipulate the ORCA Force Field File"
+msgstr "如何生成和操作 ORCA 力场文件"
+
+#: ../../source/contents/modelchemistries/mm.md:154
+msgid ""
+"Once a ORCAFF.prms file is available, it can be manipulated, i.e. split up "
+"into several parts for individual molecules, new ORCAFF.prms files can be "
+"generated for non-standard molecules, and individual ORCAFF.prms files can "
+"be merged, as described in the following:"
+msgstr ""
+"一旦有了 ORCAFF.prms 文件，就可以对其进行操作，即把它拆分成对应各个分子的几个部分、为非标准分子生成新的 ORCAFF.prms "
+"文件，以及合并多个 ORCAFF.prms 文件，如下所述："
+
+#: ../../source/contents/modelchemistries/mm.md:160
+msgid "Conversion from other formats to ORCAFF.prms: convff"
+msgstr "从其他格式转换为 ORCAFF.prms：convff"
+
+#: ../../source/contents/modelchemistries/mm.md:162
+msgid ""
+"The orca_mm module can convert psf and prm files (CHARMM), prmtop files "
+"(AMBER) or xml files (open force field from the openff toolkit, compatible "
+"to AMBER) to the ORCAFF file with the -convff flag. Input options are:"
+msgstr ""
+"orca_mm 模块可以使用 -convff 标志将 psf 和 prm 文件（CHARMM）、prmtop 文件（AMBER）或 xml 文件（来自 "
+"openff 工具包的 open force field，与 AMBER 兼容）转换为 ORCAFF 文件。输入选项为："
+
+#: ../../source/contents/modelchemistries/mm.md:176
+msgid ""
+"For CHARMM topologies, when a psf file is available for a system with "
+"standard residues, prepared by e.g. QwikMD, psfgen or other vmd tools, the "
+"conversion needs the psf plus the prm files as input:"
+msgstr ""
+"对于 CHARMM 拓扑，当含有标准残基的体系已经有 psf 文件（例如由 QwikMD、psfgen 或其他 vmd 工具制备）时，转换需要 psf "
+"文件外加 prm 文件作为输入："
+
+#: ../../source/contents/modelchemistries/mm.md:185
+msgid ""
+"ORCA can also convert Amber topologies to the ORCAFF file. Here, only the "
+"prmtop file is required:"
+msgstr "ORCA 还可以将 Amber 拓扑转换为 ORCAFF 文件。此时只需要 prmtop 文件："
+
+#: ../../source/contents/modelchemistries/mm.md:193
+msgid ""
+"ORCA can also convert xml files from the openff toolkit (AMBER compatible) "
+"to the ORCAFF file. Here, only the xml file is required:"
+msgstr "ORCA 还可以将来自 openff 工具包（与 AMBER 兼容）的 xml 文件转换为 ORCAFF 文件。此时只需要 xml 文件："
+
+#: ../../source/contents/modelchemistries/mm.md:201
+msgid "Divide a force field file: splitff"
+msgstr "分割力场文件：splitff"
+
+#: ../../source/contents/modelchemistries/mm.md:203
+msgid ""
+"If a ORCAFF.prms file should be subdivided into several files, e.g. if the "
+"psf file stems from QWikMD with non-standard molecules included, e.g. a "
+"ligand. In that case first the parameters of the ligand are split from the "
+"remaining system, next the ligand needs to be protonated, then a simple "
+"ORCAFF.prms file is generated via orca_mm's makeff option, and finally the "
+"ligand's new ORCAFF.prms file is added to the main systems file via the "
+"above described mergeff option. Note that the file can only be split into "
+"files for nonbonded fragments."
+msgstr ""
+"如果需要将一个 ORCAFF.prms 文件细分为多个文件，例如 psf 文件来自 QWikMD "
+"且其中包含非标准分子（如一个配体）的情况。此时首先把配体的参数从体系的其余部分拆分出来，接着需要对配体进行质子化，然后通过 orca_mm 的 "
+"makeff 选项生成一个简单的 ORCAFF.prms 文件，最后通过上述 mergeff 选项把配体新的 ORCAFF.prms "
+"文件添加到主体系文件中。注意，文件只能按非键相互作用的片段进行拆分。"
+
+#: ../../source/contents/modelchemistries/mm.md:212
+#: ../../source/contents/modelchemistries/mm.md:240
+#: ../../source/contents/modelchemistries/mm.md:260
+#: ../../source/contents/modelchemistries/mm.md:284
+#: ../../source/contents/modelchemistries/mm.md:312
+#: ../../source/contents/modelchemistries/mm.md:346
+#: ../../source/contents/modelchemistries/mm.md:393
+msgid "Input options:"
+msgstr "输入选项："
+
+#: ../../source/contents/modelchemistries/mm.md:232
+msgid "The atom indices passed to `orca_mm` will start from 1!"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:235
+msgid "Merge force field files: mergeff"
+msgstr "合并力场文件：mergeff"
+
+#: ../../source/contents/modelchemistries/mm.md:237
+msgid ""
+"If several ORCAFF.prms files are available and should be merged for an ORCA "
+"calculation, e.g. for a standard plus a non-standard molecule."
+msgstr "如果已有多个 ORCAFF.prms 文件，需要为 ORCA 计算将它们合并，例如一个标准分子加一个非标准分子的情况。"
+
+#: ../../source/contents/modelchemistries/mm.md:255
+msgid "Repeat force field files: repeatff"
+msgstr "重复力场文件：repeatff"
+
+#: ../../source/contents/modelchemistries/mm.md:257
+msgid ""
+"In case the same ORCAFF.prms file needs to be repeated multiple times, the "
+"repeatff functionality is available."
+msgstr "如果同一个 ORCAFF.prms 文件需要重复多次，可以使用 repeatff 功能。"
+
+#: ../../source/contents/modelchemistries/mm.md:271
+msgid ""
+"This feature can be useful e.g. in the case of solvating a molecule, i.e. "
+"adding multiple copies of a solvent to a solute. First the solvent can be "
+"repeated N times, and subsequently the solute's prms file can be merged "
+"together with the solvent prms file."
+msgstr ""
+"这一功能例如在溶剂化一个分子（即向溶质中添加多份溶剂）时很有用。先将溶剂重复 N 次，随后即可将溶质的 prms 文件与溶剂的 prms 文件合并。"
+
+#: ../../source/contents/modelchemistries/mm.md:276
+msgid "Divide a PDB file: splitpdb"
+msgstr "分割 PDB 文件：splitpdb"
+
+#: ../../source/contents/modelchemistries/mm.md:278
+msgid ""
+"When splitting a ORCAFF.prms file, also splitting of the pdb file is "
+"required. The file can be split into an arbitrary number of individual "
+"files."
+msgstr "分割 ORCAFF.prms 文件时，也需要分割 pdb 文件。该文件可以分割成任意数量的单个文件。"
+
+#: ../../source/contents/modelchemistries/mm.md:282
+msgid "This can be useful together with the splitff command."
+msgstr "这与 splitff 命令配合使用会很有用。"
+
+#: ../../source/contents/modelchemistries/mm.md:303
+msgid "Merge PDB files: mergepdb"
+msgstr "合并 PDB 文件：mergepdb"
+
+#: ../../source/contents/modelchemistries/mm.md:305
+msgid ""
+"If several PDB files are available and need to be merged for an ORCA "
+"calculation, e.g. a protein and a ligand or multiple ligands, or a ligand "
+"that was first removed from a complex, then modified, and finally should get"
+" back into the complex PDB file."
+msgstr ""
+"如果已有多个 PDB 文件，需要为 ORCA 计算将它们合并，例如一个蛋白和一个配体或多个配体，或者一个先从复合物中移出、经修改、最后要放回复合物 "
+"PDB 文件中的配体。"
+
+#: ../../source/contents/modelchemistries/mm.md:310
+msgid "This can be useful together with the mergeff command."
+msgstr "这与 mergeff 命令配合使用会很有用。"
+
+#: ../../source/contents/modelchemistries/mm.md:328
+msgid "Create simple force field: makeff"
+msgstr "创建简单力场：makeff"
+
+#: ../../source/contents/modelchemistries/mm.md:330
+#, python-brace-format
+msgid ""
+"The orca_mm tool can generate an approximate force field for a molecule, "
+"storing it in ORCAFF.prms format. Here, the LJ coefficients are based on UFF"
+" parameters and the partial charges are based on a simple PBE or XTB "
+"calculation. The resulting topology is certainly not as accurate as an "
+"original CHARMM topology, but can still be used for an approximate handling "
+"of the molecule. Herewith, the molecule can be part of the QM region (having"
+" at least the necessary LJ coefficients), or part of the MM region as a non-"
+"active spectator - being not too close to the region of interest. In the "
+"latter case it is important that the molecule is not active, since bonded "
+"parameters are not available. However, it can still be optimized as a rigid "
+"body, see sections {ref}`sec:structurereactivity.optimization.lbfgs` and the"
+" usage in QM/MM calculations in "
+"section {ref}`sec:multiscalesimulations.qmmm-lopt`, on MM level, optimizing "
+"its position and orientation with respect to the specific environment."
+msgstr ""
+"orca_mm 工具可以为分子生成一个近似的力场，并以 ORCAFF.prms 格式存储。其中，LJ 系数基于 UFF 参数，部分电荷则基于简单的 "
+"PBE 或 XTB 计算。所得拓扑当然不如原始的 CHARMM 拓扑精确，但仍可用于对分子的近似处理。这样一来，该分子可以成为 QM "
+"区域的一部分（至少具有必要的 LJ 系数），或者作为非活性的旁观者成为 MM "
+"区域的一部分——前提是它离感兴趣的区域不太近。在后一种情况下，重要的是该分子不能是活性的，因为键合参数不可用。不过，它仍然可以作为刚体进行优化，参见 "
+"{ref}`sec:structurereactivity.optimization.lbfgs` 节以及 "
+"{ref}`sec:multiscalesimulations.qmmm-lopt` 节中在 QM/MM 计算中的用法，即在 MM "
+"水平上针对特定环境优化其位置和取向。"
+
+#: ../../source/contents/modelchemistries/mm.md:374
+#, python-brace-format
+msgid ""
+"Note that ORCA generates bonds based on simple distance rules, which enables"
+" ORCA to detect where to add link atoms between QM and MM atoms, see also "
+"section {ref}`sec:multiscalesimulations.qmmm-boundary`. But the user is "
+"advised to treat a molecule, for which the ORCAFF.prms file was generated "
+"with the makeff option, either fully in the QM, or fully in the MM region, "
+"unless the charge distribution has been properly taken care of (due to the "
+"need of integer charges in QM and MM system)."
+msgstr ""
+"请注意，ORCA 基于简单的距离规则生成键，这使 ORCA 能够检测在 QM 原子与 MM 原子之间的何处添加连接原子，另见 "
+"{ref}`sec:multiscalesimulations.qmmm-boundary` 节。但建议用户将用 makeff 选项生成 "
+"ORCAFF.prms 文件的分子要么整个放在 QM 区域，要么整个放在 MM 区域，除非已经妥善处理了电荷分布（因为 QM 体系和 MM "
+"体系都需要整数电荷）。"
+
+#: ../../source/contents/modelchemistries/mm.md:383
+msgid "Get standard hydrogen bond lengths: getHDist"
+msgstr "获取与氢的标准键长：getHDist"
+
+#: ../../source/contents/modelchemistries/mm.md:385
+#, python-brace-format
+msgid ""
+"For the definition of the link atoms standard bond lengths between C, N and "
+"O and hydrogen are directly set by ORCA  but can be modified by the user, "
+"see section {ref}`sec:multiscalesimulations.qmmm-boundary`. If other atom "
+"types are on the QM side of the QM-MM boundary, their distance to the link "
+"atom has to be defined. In this case a file can be provided to ORCA  which "
+"defines the standard bond length to hydrogen for all possible atoms. Such a "
+"file can be generated via the following command:"
+msgstr ""
+"对于连接原子的定义，C、N、O 与氢之间的标准键长由 ORCA 直接设定，但用户可以修改，参见 "
+"{ref}`sec:multiscalesimulations.qmmm-boundary` 节。如果 QM-MM 边界的 QM "
+"一侧还有其他原子类型，则必须定义它们与连接原子之间的距离。在这种情况下，可以向 ORCA "
+"提供一个文件，其中定义了所有可能的原子与氢之间的标准键长。这样的文件可以通过以下命令生成："
+
+#: ../../source/contents/modelchemistries/mm.md:402
+msgid ""
+"This file can then be modified, the required values can be added, and the "
+"resulting file can be defined as input for the QMMM calculation."
+msgstr "然后可以修改该文件、添加所需的数值，并将所得文件指定为 QMMM 计算的输入。"
+
+#: ../../source/contents/modelchemistries/mm.md:406
+msgid "Create ORCAFF.prms file for IONIC-CRYSTAL-QMMM"
+msgstr "为 IONIC-CRYSTAL-QMMM 创建 ORCAFF.prms 文件"
+
+#: ../../source/contents/modelchemistries/mm.md:408
+#, python-brace-format
+msgid ""
+"For IONIC-CRYSTAL-QMMM calculations, "
+"section {ref}`sec:multiscalesimulations.ionic-cryst-qmmm`, an ORCAFF.prms "
+"file with initial charges and connectivities is required. If you are not "
+"using the `orca_crystalprep` tool for setting up such calculations, see "
+"section {ref}`sec:utilities.crystalprep`, you can directly prepare the "
+"ORCAFF.prms file with the command:"
+msgstr ""
+"对于 IONIC-CRYSTAL-QMMM 计算（{ref}`sec:multiscalesimulations.ionic-cryst-qmmm` "
+"节），需要一个包含初始电荷和连接关系的 ORCAFF.prms 文件。如果用户不使用 `orca_crystalprep` "
+"工具来建立此类计算（{ref}`sec:utilities.crystalprep` 节），可以直接用以下命令制备 ORCAFF.prms 文件："
+
+#: ../../source/contents/modelchemistries/mm.md:429
+msgid ""
+"Here, na4cl4.xyz is the supercell structure file (it can contain tens of "
+"thousands of atoms)."
+msgstr "其中，na4cl4.xyz 是超胞结构文件（它可以包含数万个原子）。"
+
+#: ../../source/contents/modelchemistries/mm.md:434
+#, python-brace-format
+msgid ""
+"For supercells with more complex oxidation states', e.g. Co$_3$O$_4$, the "
+"ORCAFF.prms file can be generated conveniently via the "
+"{ref}`sec:utilities.crystalprep` tool."
+msgstr ""
+"对于氧化态更复杂的超胞，例如 Co$_3$O$_4$，可以通过 {ref}`sec:utilities.crystalprep` 工具方便地生成 "
+"ORCAFF.prms 文件。"
+
+#: ../../source/contents/modelchemistries/mm.md:440
+msgid "Nonbonded Interaction Calculation"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:443
+msgid "Finite Systems"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:445
+#, python-brace-format
+msgid ""
+"For MM calculations of very large systems with hundreds of thousands of "
+"atoms, and for QMMM calculations with fast QM methods (e.g. XTB, AM1) and / "
+"or very small QM systems, the computation of the nonbonded interactions can "
+"become a bottleneck. Different schemes for speeding up the calculation of "
+"nonbonded interactions are available within the ORCA MM implementation. Two "
+"schemes truncate long-range interaction, another scheme can be used for "
+"calculations with active regions, i.e. calculations where only a part of the"
+" system is active or optimized. For more information on active regions see "
+"section {ref}`sec:multiscalesimulations.qmmm-active`."
+msgstr ""
+"对于包含数十万个原子的超大体系的 MM 计算，以及使用快速 QM 方法（如 XTB、AM1）和/或非常小的 QM 体系的 QMMM "
+"计算，非键相互作用的计算可能成为瓶颈。ORCA 的 MM "
+"实现提供了多种加速非键相互作用计算的方案。其中两种方案会截断长程相互作用，另一种方案可用于带活性区域的计算，即体系中只有一部分是活性的或被优化的计算。有关活性区域的更多信息，参见"
+" {ref}`sec:multiscalesimulations.qmmm-active` 节。"
+
+#: ../../source/contents/modelchemistries/mm.md:457
+msgid "Force Switching for LJ Interaction"
+msgstr "LJ 相互作用的力切换"
+
+#: ../../source/contents/modelchemistries/mm.md:459
+#, python-brace-format
+msgid ""
+"With force switching for the LJ interaction (described in "
+"reference {cite}`steinbach1996`) a smooth switching function is used to "
+"truncate the LJ potential energy smoothly at the outer cutoff distance "
+"`LJCutOffOuter`. If switching is set to false, the LJ interaction is not "
+"truncated at `LJCutOffOuter`. The parameter `LJCutOffInner` specifies the "
+"distance at which the switching function starts taking an effect to bring "
+"the van der Waals potential to 0 smoothly at the `LJCutOffOuter` distance, "
+"ensuring that the force goes down to zero at `LJCutOffOuter`, without "
+"introducing discontinuities. Note that `LJCutOffInner` must always be "
+"smaller than `LJCutOffOuter`."
+msgstr ""
+"对 LJ 相互作用采用力切换（描述见文献 {cite}`steinbach1996`）时，使用平滑切换函数在外截断距离 `LJCutOffOuter` "
+"处平滑地截断 LJ 势能。如果 switching 设为 false，则 LJ 相互作用不会在 `LJCutOffOuter` 处被截断。参数 "
+"`LJCutOffInner` 指定切换函数开始生效的距离，使 van der Waals 势在 `LJCutOffOuter` 距离处平滑地趋于 "
+"0，并保证力在 `LJCutOffOuter` 处降为零，且不引入不连续性。注意，`LJCutOffInner` 必须始终小于 "
+"`LJCutOffOuter`。"
+
+#: ../../source/contents/modelchemistries/mm.md:480
+msgid "Force Shifting for Electrostatic Interaction"
+msgstr "静电相互作用的力平移"
+
+#: ../../source/contents/modelchemistries/mm.md:482
+#, python-brace-format
+msgid ""
+"With force shifting for the electrostatic interaction (described in "
+"reference {cite}`steinbach1996`) the electrostatic potential is shifted to "
+"zero at the cutoff distance `CoulombCutOff`. If shifting is set to false, "
+"the electrostatic interaction is not truncated at `CoulombCutOff`."
+msgstr ""
+"对静电相互作用采用力平移（描述见文献 {cite}`steinbach1996`）时，静电势在截断距离 `CoulombCutOff` "
+"处被平移为零。如果 shifting 设为 false，则静电相互作用不会在 `CoulombCutOff` 处被截断。"
+
+#: ../../source/contents/modelchemistries/mm.md:496
+msgid "Neglecting Nonbonded Interactions Within Non-Active Region"
+msgstr "忽略非活性区域内的非键相互作用"
+
+#: ../../source/contents/modelchemistries/mm.md:498
+#, python-brace-format
+msgid ""
+"When using active regions (see section {ref}`sec:multiscalesimulations.qmmm-"
+"active`) for optimizations and MD runs, the nonbonded interactions at the MM"
+" level can be neglected for those atom pairs, which are both non-active, "
+"without loss of accuracy for the results. Even relative energies between two"
+" structures are correct, if the atom positions of the non-active atoms are "
+"identical. For all other cases, i.e. if the positions of atoms in the non-"
+"active region differ, the full nonbonded interaction should be computed in "
+"the final single-point energy calculation. By default this option is "
+"switched off."
+msgstr ""
+"在优化和 MD 运行中使用活性区域（{ref}`sec:multiscalesimulations.qmmm-active` 节）时，MM "
+"水平上两个原子都非活性的原子对之间的非键相互作用可以忽略，而不会损失结果的精度。只要非活性原子的原子位置在两个结构中完全相同，即便是两个结构之间的相对能量也是正确的。对于所有其他情况，即非活性区域中原子的位置有所不同时，应在最终的单点能量计算中计算完整的非键相互作用。默认情况下该选项是关闭的。"
+
+#: ../../source/contents/modelchemistries/mm.md:519
+msgid "Periodic Boundary Conditions"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:521
+msgid ""
+"Starting with version 7.0, ORCA features periodic boundary conditions (PBC) "
+"in combination with the minimum image convention, which means that for "
+"short-range non-bonded terms, the distance between atoms $i$ and $j$ is "
+"evaluated with the image of $j$ closest to $i$:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:528
+msgid "Minimum image convention in periodic system."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:532
+msgid "Defining the Box"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:534
+#, python-brace-format
+msgid ""
+"ORCA supports triclinic boxes. The simulation box is defined by the lengths "
+"$a$, $b$, $c$ of the box vectors and by the angles $\\alpha$ (between "
+"$\\mathbf{b}$ and $\\mathbf{c}$), $\\beta$ (between $\\mathbf{a}$ and "
+"$\\mathbf{c}$) and $\\gamma$ (between $\\mathbf{a}$ and $\\mathbf{b}$). From"
+" these values ORCA builds the box placing vector $\\mathbf{a}$ along the $x$"
+" axis and vector $\\mathbf{b}$ in the $xy$ plane:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:536
+#, python-brace-format
+msgid ""
+"\\mathbf{a}=(a,0,0), \\qquad \\mathbf{b}=(b\\cos\\gamma,\\; "
+"b\\sin\\gamma,\\; 0), \\qquad \\mathbf{c}=(c_x,\\,c_y,\\,c_z),"
+msgstr ""
+"\\mathbf{a}=(a,0,0), \\qquad \\mathbf{b}=(b\\cos\\gamma,\\; "
+"b\\sin\\gamma,\\; 0), \\qquad \\mathbf{c}=(c_x,\\,c_y,\\,c_z),"
+
+#: ../../source/contents/modelchemistries/mm.md:540
+msgid "with"
+msgstr "其中"
+
+#: ../../source/contents/modelchemistries/mm.md:542
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"c_x &= c\\cos\\beta, \n"
+"\\\\\n"
+"c_y &= c\\,(\\cos\\alpha-\\cos\\beta\\cos\\gamma)/\\sin\\gamma\n"
+"\\\\\n"
+"c_z &= \\sqrt{c^2-c_x^2-c_y^2}.\n"
+"\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"c_x &= c\\cos\\beta, \n"
+"\\\\\n"
+"c_y &= c\\,(\\cos\\alpha-\\cos\\beta\\cos\\gamma)/\\sin\\gamma\n"
+"\\\\\n"
+"c_z &= \\sqrt{c^2-c_x^2-c_y^2}.\n"
+"\\end{aligned}"
+
+#: ../../source/contents/modelchemistries/mm.md:552
+msgid "In addition, the box must not be excessively skewed:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:554
+#, python-brace-format
+msgid ""
+"|b\\cos\\gamma| \\leq \\frac{a}{2}, \\quad |c\\cos\\beta| \\leq "
+"\\frac{a}{2}, \\quad |c_y| \\leq \\frac{b\\sin\\gamma}{2}."
+msgstr ""
+"|b\\cos\\gamma| \\leq \\frac{a}{2}, \\quad |c\\cos\\beta| \\leq "
+"\\frac{a}{2}, \\quad |c_y| \\leq \\frac{b\\sin\\gamma}{2}."
+
+#: ../../source/contents/modelchemistries/mm.md:559
+msgid "Choosing the Cutoff"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:561
+msgid ""
+"The minimum image convention implies that the cutoff radius $R_c$ used to "
+"truncate non-bonded interactions may not exceed half the shortest box "
+"vector, because otherwise more than one image would be seen:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:563
+#, python-brace-format
+msgid "R_c < \\frac{1}{2}\\operatorname{min}(|a|, |b|, |c|)"
+msgstr "R_c < \\frac{1}{2}\\operatorname{min}(|a|, |b|, |c|)"
+
+#: ../../source/contents/modelchemistries/mm.md:567
+msgid ""
+"An additional restriction ensures that only the 26 boxes surrounding the "
+"central one need to be considered:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:569
+#, python-brace-format
+msgid "R_c < \\frac{1}{2}\\operatorname{min}(a_x, b_y, c_z)"
+msgstr "R_c < \\frac{1}{2}\\operatorname{min}(a_x, b_y, c_z)"
+
+#: ../../source/contents/modelchemistries/mm.md:573
+msgid ""
+"and when the grid-based pair search is used, an additional restriction "
+"applies:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:575
+msgid "R_c < \\frac{d_{\\alpha}}{2.5} "
+msgstr "R_c < \\frac{d_{\\alpha}}{2.5} "
+
+#: ../../source/contents/modelchemistries/mm.md:579
+#, python-brace-format
+msgid ""
+"where $d_{\\alpha}$ is the distance between opposite faces of the cell. The "
+"grid search divides the simulation box into subcells of width at least "
+"$R_c/2$:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:581
+msgid ""
+"n_{\\alpha} = \\lfloor \\frac{d_{\\alpha}}{(R_{c}/2)} \\rfloor = \\lfloor "
+"\\frac{2d_{\\alpha}}{R_{c}} \\rfloor"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:585
+#, python-brace-format
+msgid ""
+"and each atom is compared only with atoms in the neighbouring subcells, up "
+"to two subcells away. This requires at least five subcells along each "
+"direction, which is guaranteed by Eq. "
+"{eq}`eqn:modelchemistries.pbc.cutoff.eq3`. In this way, atoms that are far "
+"beyond the cutoff distance are never considered and the cost of building the"
+" pair list scales as $O(N)$, rather than $O(N^2)$ when a simple pair search "
+"is performed. For this reason grid pair search is set by default."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:592
+msgid "Grid-based pair search."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:596
+msgid ""
+"If the same cutoff is used for the Coulomb and the Lennard-Jones "
+"interactions (`PBCCutoffCoul` = `PBCCutoffLJ`), the pair list is built once "
+"and used for both; with different cutoffs, a separate list is built for each"
+" interaction, which increases the computational cost."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:600
+msgid "Long-range Interactions: Smooth Particle Mesh Ewald"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:602
+#, python-brace-format
+msgid ""
+"Smooth Particle Mesh Ewald (SPME) {cite}`essmann1995spme` is used to treat "
+"long-range interactions, such as electrostatics and dispersion, in the "
+"periodic system. The main idea behind the method is to convert a slowly and "
+"conditionally convergent sum into two rapidly and absolutely convergent "
+"series, a direct sum in real space and a reciprocal sum in Fourier space, "
+"plus a correction term. The sum is defined only for a cell with zero total "
+"charge, so the system must be neutral. For the electrostatic interactions "
+"the total energy is "
+"$E_\\text{Coul}=E_\\text{Coul,dir}+E_\\text{Coul,rec}+E_\\text{Coul,corr}$, "
+"with:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:605
+msgid ""
+"E_{\\text{Coul,dir}} = \\frac{1}{2} \\sum_{n}^{*} \\sum_{i,j=1}^{N} "
+"\\frac{q_i q_j \\operatorname{erfc}(\\beta "
+"|\\mathbf{r}_j-\\mathbf{r}_i+\\mathbf{n}|)}{|\\mathbf{r}_j-\\mathbf{r}_i+\\mathbf{n}|},"
+msgstr ""
+"E_{\\text{Coul,dir}} = \\frac{1}{2} \\sum_{n}^{*} \\sum_{i,j=1}^{N} "
+"\\frac{q_i q_j \\operatorname{erfc}(\\beta "
+"|\\mathbf{r}_j-\\mathbf{r}_i+\\mathbf{n}|)}{|\\mathbf{r}_j-\\mathbf{r}_i+\\mathbf{n}|},"
+
+#: ../../source/contents/modelchemistries/mm.md:609
+msgid ""
+"E_{\\text{Coul,rec}} = \\frac{1}{2 \\pi V} \\sum_{\\mathbf{m}\\neq 0} "
+"\\frac{\\operatorname{exp}(-\\pi^2\\mathbf{m}^2/\\beta^2)}{\\mathbf{m}^2}S_q(\\mathbf{m})S_q(-\\mathbf{m}),"
+msgstr ""
+"E_{\\text{Coul,rec}} = \\frac{1}{2 \\pi V} \\sum_{\\mathbf{m}\\neq 0} "
+"\\frac{\\operatorname{exp}(-\\pi^2\\mathbf{m}^2/\\beta^2)}{\\mathbf{m}^2}S_q(\\mathbf{m})S_q(-\\mathbf{m}),"
+
+#: ../../source/contents/modelchemistries/mm.md:613
+msgid ""
+"E_{\\text{Coul,corr}} = - \\frac{1}{2} \\sum_{(i,j) \\in M} \\frac{q_iq_j "
+"\\operatorname{erf}(\\beta|\\mathbf{r}_i-\\mathbf{r}_j|)}{|\\mathbf{r}_i-\\mathbf{r}_j|}"
+" - \\frac{\\beta}{\\sqrt{\\pi}}\\sum_{i=1}^{N}q_i^2"
+msgstr ""
+"E_{\\text{Coul,corr}} = - \\frac{1}{2} \\sum_{(i,j) \\in M} \\frac{q_iq_j "
+"\\operatorname{erf}(\\beta|\\mathbf{r}_i-\\mathbf{r}_j|)}{|\\mathbf{r}_i-\\mathbf{r}_j|}"
+" - \\frac{\\beta}{\\sqrt{\\pi}}\\sum_{i=1}^{N}q_i^2"
+
+#: ../../source/contents/modelchemistries/mm.md:617
+msgid ""
+"where $N$ is the number of atoms, $V$ the volume of the box, $\\mathbf{n}$ "
+"is the lattice vector, $q_i$ the atomic charge, $\\mathbf{r}_i$ the position"
+" of atom $i$, $\\mathbf{m}$ the reciprocal lattice vector, $S_q(\\mathbf{m})"
+" = \\sum_j q_j\\, e^{2\\pi i \\mathbf{m}\\cdot\\mathbf{r}_j}$ the structure "
+"factor. The asterisk in Eq. {eq}`eqn:modelchemistries.pbc.spme.eq1` denotes "
+"that terms with $\\mathbf{n}=0$ and $i=j$ or $(i,j) \\in M$ are omitted, "
+"where $M$ is the so-called *masked pair list*, which contains the atom pairs"
+" that do not interact through non-bonded terms. Specifically, atoms "
+"separated by one or two covalent bonds (1-2 and 1-3 pairs, respectively) "
+"belong to $M$, whereas atoms separated by three covalent bonds (1-4 pairs) "
+"interact with scaled or specifically assigned parameters. In cases where two"
+" atoms are connected by multiple paths of different lengths, as occurs in "
+"small rings, the shortest path determines the pair classification. Since the"
+" reciprocal sum includes all pairs, the first term of $E_\\text{Coul,corr}$ "
+"removes the reciprocal-space contribution of the masked pairs, while the "
+"second term, usually referred to as the *self energy*, removes the "
+"interaction of each charge with itself. The 1-4 pairs are included in the "
+"direct sum with their interaction scaled by the factor $s_{14}$; since the "
+"reciprocal sum contains their full interaction, the excess fraction "
+"$1-s_{14}$ of their reciprocal contribution is also removed in the "
+"correction term. The parameter $\\beta$ controls how the computational work "
+"is divided between the direct and the reciprocal sum (without changing the "
+"total energy). It is determined from the cutoff $R_c$ and the tolerance "
+"$\\varepsilon_\\text{C}$ (`PBCEpsilonCoul`):"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:619
+#, python-brace-format
+msgid "\\operatorname{erfc}(\\beta R_c) = \\varepsilon_\\text{C} ."
+msgstr "\\operatorname{erfc}(\\beta R_c) = \\varepsilon_\\text{C} ."
+
+#: ../../source/contents/modelchemistries/mm.md:623
+msgid ""
+"A smaller tolerance (larger $\\beta$) gives a more accurate direct sum, but "
+"requires a finer grid for the reciprocal sum."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:625
+#, python-brace-format
+msgid ""
+"The reciprocal sum is computed on a grid, where the atomic charges are "
+"distributed using B-spline interpolation and the sum is evaluated with a "
+"three-dimensional fast Fourier transform (FFT), with a cost of $O(N\\log "
+"N)$. The accuracy of the reciprocal sum is controlled by the grid spacing "
+"and by the order of the B-splines. The FFT implemented in ORCA requires the "
+"number of grid points along each direction to be a power of 2. This means "
+"that ORCA uses the smallest power of 2 for which the grid spacing does not "
+"exceed the value requested with `MaxSpacingFFT`. The actual spacing, printed"
+" in the output, can therefore be smaller than requested. Because of the "
+"interpolation on the grid, the SPME forces in reciprocal-space do not sum "
+"exactly to zero over all atoms, which would cause a slow Brownian motion of "
+"the center of mass. For this reason, as suggested in "
+"{cite}`essmann1995spme`, the average net force is subtracted from each atom."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:629
+msgid "Analogous equations can be derived for dispersion."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:631
+#, python-brace-format
+msgid ""
+"The Lennard-Jones (LJ) interaction between atoms $i$ and $j$ is "
+"$C_{12,ij}/r^{12} - C_{6,ij}/r^6$. Only the dispersion term is treated with "
+"SPME, while the repulsion decays fast enough to be computed entirely within "
+"the cutoff."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:633
+msgid ""
+"As for the electrostatics, where the interaction of each pair is the product"
+" of two atomic charges, $q_iq_j$, the SPME formulation of the dispersion "
+"requires the coefficient of each pair to be the product of two atomic "
+"quantities:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:635
+#, python-brace-format
+msgid "C_{6,ij} = \\lambda_i \\lambda_j, \\qquad \\lambda_i = C_{6,ii}^{1/2},"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:639
+msgid ""
+"where $\\lambda_i$ plays the role of the charge of atom $i$. This condition "
+"is exactly satisfied by the geometric combination rule. In this case the "
+"dispersion energy is split, as for the electrostatics, into three "
+"contributions:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:641
+msgid ""
+"E_{\\text{LJ,dir}} = \\frac{1}{2} \\sum_{\\mathbf{n}}^{*} \\sum_{i,j=1}^{N} "
+"[ \\frac{C_{12,ij}}{r^{12}} - C_{6,ij}\\,\\frac{g_6(\\beta r)}{r^6}], "
+"\\qquad r = |\\mathbf{r}_j-\\mathbf{r}_i+\\mathbf{n}|,"
+msgstr ""
+"E_{\\text{LJ,dir}} = \\frac{1}{2} \\sum_{\\mathbf{n}}^{*} \\sum_{i,j=1}^{N} "
+"[ \\frac{C_{12,ij}}{r^{12}} - C_{6,ij}\\,\\frac{g_6(\\beta r)}{r^6}], "
+"\\qquad r = |\\mathbf{r}_j-\\mathbf{r}_i+\\mathbf{n}|,"
+
+#: ../../source/contents/modelchemistries/mm.md:645
+msgid ""
+"E_{\\text{LJ,rec}} = -\\frac{\\pi^{3/2}}{3V} \\sum_{\\mathbf{m}} "
+"S_\\lambda(\\mathbf{m})S_\\lambda(-\\mathbf{m}) [ (\\frac{\\beta^3}{2} - "
+"\\beta\\pi^2\\mathbf{m}^2) "
+"\\operatorname{exp}(-\\pi^2\\mathbf{m}^2/\\beta^2) + "
+"\\pi^{7/2}|\\mathbf{m}|^3 "
+"\\operatorname{erfc}(\\frac{\\pi|\\mathbf{m}|}{\\beta})],"
+msgstr ""
+"E_{\\text{LJ,rec}} = -\\frac{\\pi^{3/2}}{3V} \\sum_{\\mathbf{m}} "
+"S_\\lambda(\\mathbf{m})S_\\lambda(-\\mathbf{m}) [ (\\frac{\\beta^3}{2} - "
+"\\beta\\pi^2\\mathbf{m}^2) "
+"\\operatorname{exp}(-\\pi^2\\mathbf{m}^2/\\beta^2) + "
+"\\pi^{7/2}|\\mathbf{m}|^3 "
+"\\operatorname{erfc}(\\frac{\\pi|\\mathbf{m}|}{\\beta})],"
+
+#: ../../source/contents/modelchemistries/mm.md:649
+msgid ""
+"E_{\\text{LJ,corr}} = \\frac{1}{2} \\sum_{(i,j)\\in M} "
+"\\lambda_i\\lambda_j\\,\\frac{1-g_6(\\beta r_{ij})}{r_{ij}^6} + "
+"\\frac{\\beta^6}{12}\\sum_{i=1}^{N}\\lambda_i^2 ,"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:653
+msgid "where"
+msgstr "其中"
+
+#: ../../source/contents/modelchemistries/mm.md:655
+#, python-brace-format
+msgid "g_6(x) = e^{-x^2}\\left(1 + x^2 + \\frac{x^4}{2}\\right),"
+msgstr "g_6(x) = e^{-x^2}\\left(1 + x^2 + \\frac{x^4}{2}\\right),"
+
+#: ../../source/contents/modelchemistries/mm.md:659
+msgid ""
+"$S_\\lambda(\\mathbf{m}) = \\sum_j \\lambda_j\\, e^{2\\pi "
+"i\\,\\mathbf{m}\\cdot\\mathbf{r}_j}$, the reciprocal sum includes "
+"$\\mathbf{m}=0$, and $M$ contains the masked pairs. The asterisk in Eq. "
+"{eq}`eqn:modelchemistries.pbc.spme.eq6` denotes that the terms with "
+"$\\mathbf{n}=0$ and $i=j$ or $(i,j)\\in M$ are omitted. As for the Coulomb "
+"interaction, the direct sum contains the fraction $g_6$ of each interaction "
+"and the reciprocal sum the remaining fraction $1-g_6$, while the correction "
+"term removes the reciprocal contribution of the masked pairs and the self-"
+"interaction. The splitting parameter of the dispersion is determined in the "
+"same way as for the electrostatics, from the cutoff and the tolerance "
+"$\\varepsilon_\\text{LJ}$ (`PBCEpsilonLJ`): $g_6(\\beta R_c) = "
+"\\varepsilon_\\text{LJ}$."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:661
+#, python-brace-format
+msgid ""
+"For other combination rules, such as Lorentz-Berthelot, the coefficients do "
+"not factorize and the Lorentz-Berthelot coefficients must be expanded into a"
+" sum of seven factorizable terms, each of which requires its own structure "
+"factor and its own reciprocal sum, i.e., seven FFT calculations "
+"{cite}`essmann1995spme`. ORCA instead evaluates a single reciprocal sum (Eq."
+" {eq}`eqn:modelchemistries.pbc.spme.eq7`) with the geometric coefficients "
+"$\\lambda_i\\lambda_j$ and corrects the difference"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:663
+#, python-brace-format
+msgid "\\Delta C_{6,ij} = C_{6,ij} - \\lambda_i \\lambda_j"
+msgstr "\\Delta C_{6,ij} = C_{6,ij} - \\lambda_i \\lambda_j"
+
+#: ../../source/contents/modelchemistries/mm.md:667
+#, python-brace-format
+msgid ""
+"in the direct sum, as described by Wennberg et al. "
+"{cite}`wennberg2013geomcomb`{cite}`wennberg2015deltac6`, which becomes"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:669
+msgid ""
+"E_{\\text{LJ,dir}} = \\frac{1}{2} \\sum_{\\mathbf{n}}^{*} \\sum_{i,j=1}^{N} "
+"\\left[ \\frac{C_{12,ij}}{r^{12}} - C_{6,ij}\\,\\frac{g_6(\\beta r)}{r^6} - "
+"\\Delta C_{6,ij}\\,\\frac{1-g_6(\\beta r)}{r^6} \\right]."
+msgstr ""
+"E_{\\text{LJ,dir}} = \\frac{1}{2} \\sum_{\\mathbf{n}}^{*} \\sum_{i,j=1}^{N} "
+"\\left[ \\frac{C_{12,ij}}{r^{12}} - C_{6,ij}\\,\\frac{g_6(\\beta r)}{r^6} - "
+"\\Delta C_{6,ij}\\,\\frac{1-g_6(\\beta r)}{r^6} \\right]."
+
+#: ../../source/contents/modelchemistries/mm.md:673
+#, python-brace-format
+msgid ""
+"The last term removes the reciprocal contribution computed with "
+"$\\lambda_i\\lambda_j$ and replaces it with the one computed with the actual"
+" coefficient $C_{6,ij}$, so that direct and reciprocal sum together give "
+"exactly $-C_{6,ij}/r^6$ for every pair within the cutoff. Beyond the cutoff,"
+" the dispersion is described with the geometric coefficients, which is an "
+"approximation, but since the interaction is located in the long-range part "
+"the error is small compared to the total energy while the performance "
+"improves significantly. With the geometric rule, $\\Delta C_{6,ij}=0$ and "
+"Eq. {eq}`eqn:modelchemistries.pbc.spme.eq11` reduces to Eq. "
+"{eq}`eqn:modelchemistries.pbc.spme.eq6`."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:675
+#, python-brace-format
+msgid ""
+"The 1-4 pairs are treated differently in the Coulomb and Lennard-Jones "
+"implementation in terms of where their reciprocal-space contributions are "
+"corrected. In both cases, the reciprocal-space sum initially includes their "
+"unscaled contributions. However, for the Coulomb interaction, the excess "
+"reciprocal-space contribution is removed through the correction term in Eq. "
+"{eq}`eqn:modelchemistries.pbc.spme.eq3`, whereas for the Lennard-Jones "
+"interaction, the corresponding correction is applied directly in the direct-"
+"space sum through the $\\Delta C_6$ term. Consequently, Eq. "
+"{eq}`eqn:modelchemistries.pbc.spme.eq8` corrects only the contributions from"
+" 1-2 and 1-3 pairs."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:677
+#, python-brace-format
+msgid ""
+"At higher print levels, ORCA also prints the stress tensor "
+"$V\\boldsymbol\\Pi$ of the non-bonded interactions for flexible molecules "
+"(atomic virial) {cite}`essmann1995spme`. It is currently provided for "
+"diagnostic purposes only and is not yet used in any calculation."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:680
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/contents/modelchemistries/mm.md:699
+msgid ""
+"The PBC module can be used for geometry optimizations and simple molecular "
+"dynamics simulations (e.g., NPT ensemble is not yet supported for periodic "
+"systems). QM/MM calculations are not yet supported. With the keyword `! "
+"ENGRAD`, gradients are also computed (use a `PrintLevel` greater than `2` to"
+" have them printed in the output file)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:702
+msgid "Rigid Waters"
+msgstr "刚性水分子"
+
+#: ../../source/contents/modelchemistries/mm.md:704
+msgid ""
+"As TIP3P water might have to be treated as rigid bodies due to its "
+"parametrization - please check out the specifics of the applied force field "
+"parametrization - we offer a keyword for the automated rigid treatment of "
+"all active MM waters. The following keyword applies bond and angle "
+"constraints to active MM waters in optimization as well as MD runs:"
+msgstr ""
+"由于其参数化的原因，TIP3P 水可能必须作为刚体处理——请查阅所用力场参数化的具体细节——我们为此提供了一个关键字，用于对所有活性 MM "
+"水进行自动的刚性处理。以下关键字在优化以及 MD 运行中对活性 MM 水施加键与角的约束："
+
+#: ../../source/contents/modelchemistries/mm.md:718
+msgid "Available Keywords for the MM Module"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:720
+msgid ""
+"Here we list all keywords that are accessible from within the mm block and "
+"that are relevant to MM calculations."
+msgstr "这里我们列出所有可从 mm 块中访问且与 MM 计算相关的关键字。"
+
+#: ../../source/contents/modelchemistries/mm.md:726
+msgid "`%mm` block input keywords"
+msgstr "`%mm` 块输入关键字"
+
+#: ../../source/contents/modelchemistries/mm.md:730
+#: ../../source/contents/modelchemistries/mm.md:771
+#: ../../source/contents/modelchemistries/mm.md:816
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/modelchemistries/mm.md:731
+#: ../../source/contents/modelchemistries/mm.md:772
+#: ../../source/contents/modelchemistries/mm.md:817
+msgid "Options"
+msgstr "选项"
+
+#: ../../source/contents/modelchemistries/mm.md:732
+#: ../../source/contents/modelchemistries/mm.md:773
+#: ../../source/contents/modelchemistries/mm.md:818
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/modelchemistries/mm.md:733
+msgid "`ShiftForceCoulomb`"
+msgstr "`ShiftForceCoulomb`"
+
+#: ../../source/contents/modelchemistries/mm.md:734
+#: ../../source/contents/modelchemistries/mm.md:740
+#: ../../source/contents/modelchemistries/mm.md:778
+#: ../../source/contents/modelchemistries/mm.md:781
+#: ../../source/contents/modelchemistries/mm.md:799
+#: ../../source/contents/modelchemistries/mm.md:802
+#: ../../source/contents/modelchemistries/mm.md:805
+#: ../../source/contents/modelchemistries/mm.md:820
+#: ../../source/contents/modelchemistries/mm.md:859
+msgid "`true`/`false`"
+msgstr "`true`/`false`"
+
+#: ../../source/contents/modelchemistries/mm.md:735
+msgid ""
+"Long range electrostatics: Use the Shift Force scheme. Default true. The "
+"Shift Force scheme for the Coulomb interaction shifts the Coulomb potential "
+"such that it becomes zero at the cutoff distance."
+msgstr ""
+"长程静电作用：使用 Shift Force 方案。默认为 true。库仑相互作用的 Shift Force 方案将库仑势平移，使其在截断距离处变为零。"
+
+#: ../../source/contents/modelchemistries/mm.md:736
+msgid "`CoulombCutOff`"
+msgstr "`CoulombCutOff`"
+
+#: ../../source/contents/modelchemistries/mm.md:737
+#: ../../source/contents/modelchemistries/mm.md:743
+#: ../../source/contents/modelchemistries/mm.md:746
+#: ../../source/contents/modelchemistries/mm.md:749
+#: ../../source/contents/modelchemistries/mm.md:752
+#: ../../source/contents/modelchemistries/mm.md:793
+#: ../../source/contents/modelchemistries/mm.md:823
+#: ../../source/contents/modelchemistries/mm.md:826
+#: ../../source/contents/modelchemistries/mm.md:829
+#: ../../source/contents/modelchemistries/mm.md:832
+#: ../../source/contents/modelchemistries/mm.md:835
+#: ../../source/contents/modelchemistries/mm.md:838
+#: ../../source/contents/modelchemistries/mm.md:841
+#: ../../source/contents/modelchemistries/mm.md:844
+#: ../../source/contents/modelchemistries/mm.md:847
+#: ../../source/contents/modelchemistries/mm.md:850
+#: ../../source/contents/modelchemistries/mm.md:853
+msgid "`<real>`"
+msgstr "`<real>`"
+
+#: ../../source/contents/modelchemistries/mm.md:738
+#: ../../source/contents/modelchemistries/mm.md:747
+msgid "Distance (in Ang). Default: 12 Ang."
+msgstr "距离（单位为 Ang）。默认：12 Ang。"
+
+#: ../../source/contents/modelchemistries/mm.md:739
+msgid "`SwitchForceLJ`"
+msgstr "`SwitchForceLJ`"
+
+#: ../../source/contents/modelchemistries/mm.md:741
+msgid ""
+"Use the Switch Force scheme. Default true. With the Switch Force scheme for "
+"the LJ interaction is unchanged up to `LJCutOffInner`. Between "
+"`LJCutOffInner` and `LJCutOffOuter` a smooth switching function is applied "
+"onto the LJ potential so that the force goes down to zero at "
+"`LJCutOffOuter`, without introducing discontinuities."
+msgstr ""
+"使用 Switch Force 方案。默认为 true。在 Switch Force 方案下，LJ 相互作用在 `LJCutOffInner` "
+"之前保持不变。在 `LJCutOffInner` 与 `LJCutOffOuter` 之间，对 LJ 势施加一个平滑的切换函数，使力在 "
+"`LJCutOffOuter` 处降为零，且不引入不连续性。"
+
+#: ../../source/contents/modelchemistries/mm.md:742
+msgid "`LJCutOffInner`"
+msgstr "`LJCutOffInner`"
+
+#: ../../source/contents/modelchemistries/mm.md:744
+msgid "Distance (in Ang). Default: 10 Ang."
+msgstr "距离（单位为 Ang）。默认：10 Ang。"
+
+#: ../../source/contents/modelchemistries/mm.md:745
+msgid "`LJCutOffOuter`"
+msgstr "`LJCutOffOuter`"
+
+#: ../../source/contents/modelchemistries/mm.md:748
+msgid "`DielecConst`"
+msgstr "`DielecConst`"
+
+#: ../../source/contents/modelchemistries/mm.md:750
+msgid ""
+"Dielectric constant used in calc. of electrostatic interaction. Default: 1."
+msgstr "用于静电相互作用计算的介电常数。默认：1。"
+
+#: ../../source/contents/modelchemistries/mm.md:751
+msgid "`Coulomb14Scaling`"
+msgstr "`Coulomb14Scaling`"
+
+#: ../../source/contents/modelchemistries/mm.md:753
+msgid ""
+"Scaling factor for electrostatic interaction between 1,4-bonded atoms. "
+"Default: 1."
+msgstr "1,4-键合原子间静电相互作用的标度因子。默认：1。"
+
+#: ../../source/contents/modelchemistries/mm.md:754
+#: ../../source/contents/modelchemistries/mm.md:864
+msgid "`PrintLevel`"
+msgstr "`PrintLevel`"
+
+#: ../../source/contents/modelchemistries/mm.md:755
+#: ../../source/contents/modelchemistries/mm.md:856
+#: ../../source/contents/modelchemistries/mm.md:865
+msgid "`<int>`"
+msgstr "`<int>`"
+
+#: ../../source/contents/modelchemistries/mm.md:756
+msgid "Printing options: can be 0 to 4, 0=nothing, 1=normal, ..."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:760
+#, python-brace-format
+msgid ""
+"Some of the MM keywords can also be accessed via the qmmm block, see "
+"section {ref}`sec:multiscalesimulations.qmmm-keywords`."
+msgstr ""
+"部分 MM 关键字也可以通过 qmmm 块访问，参见 {ref}`sec:multiscalesimulations.qmmm-keywords` 节。"
+
+#: ../../source/contents/modelchemistries/mm.md:767
+msgid ""
+"`%mm` block input keywords which can also be accessed from the `%qmmm` "
+"block."
+msgstr "`%mm` 块中也可从 `%qmmm` 块访问的输入关键字。"
+
+#: ../../source/contents/modelchemistries/mm.md:774
+msgid "`ORCAFFFilename`"
+msgstr "`ORCAFFFilename`"
+
+#: ../../source/contents/modelchemistries/mm.md:775
+msgid "`\"<filename>\"`"
+msgstr "`\"<filename>\"`"
+
+#: ../../source/contents/modelchemistries/mm.md:776
+msgid "Filename of the ORCA Force Field prms file."
+msgstr "ORCA 力场 prms 文件的文件名。"
+
+#: ../../source/contents/modelchemistries/mm.md:777
+msgid "`Do_NB_For_Fixed_Fixed`"
+msgstr "`Do_NB_For_Fixed_Fixed`"
+
+#: ../../source/contents/modelchemistries/mm.md:779
+msgid ""
+"Compute MM-MM nonbonded interaction also within non-active region, i.e. for "
+"non-active atom pairs. Default `true`. For `GOAT` and `Crystal-QMMM` default"
+" is `false`."
+msgstr ""
+"在非活性区域内也计算 MM-MM 非键相互作用，即对非活性原子对进行计算。默认为 `true`。对于 `GOAT` 和 `Crystal-"
+"QMMM`，默认为 `false`。"
+
+#: ../../source/contents/modelchemistries/mm.md:780
+msgid "`RIGID_MM_WATER`"
+msgstr "`RIGID_MM_WATER`"
+
+#: ../../source/contents/modelchemistries/mm.md:782
+msgid "Optimization and MD of active MM waters. Default `false`."
+msgstr "活性 MM 水的优化与 MD。默认为 `false`。"
+
+#: ../../source/contents/modelchemistries/mm.md:783
+msgid "`ExtendActiveRegion`"
+msgstr "`ExtendActiveRegion`"
+
+#: ../../source/contents/modelchemistries/mm.md:784
+msgid "`distance`"
+msgstr "`distance`"
+
+#: ../../source/contents/modelchemistries/mm.md:785
+msgid ""
+"Scheme to extend the active region to activeRegionExt. See also "
+"[here](sec:multiscalesimulations.qmmm-active). `distance`: Use a distance "
+"criterion (VDW distance plus `Dist_AtomsAroundOpt`)."
+msgstr ""
+"将活性区域扩展到 activeRegionExt 的方案。另见[此处](sec:multiscalesimulations.qmmm-"
+"active)。`distance`：使用距离判据（VDW 距离加上 `Dist_AtomsAroundOpt`）。"
+
+#: ../../source/contents/modelchemistries/mm.md:787
+msgid "`cov_bonds`"
+msgstr "`cov_bonds`"
+
+#: ../../source/contents/modelchemistries/mm.md:788
+msgid "Add only atoms bonded covalently to active atoms."
+msgstr "只添加与活性原子以共价键相连的原子。"
+
+#: ../../source/contents/modelchemistries/mm.md:790
+msgid "`no`"
+msgstr "`no`"
+
+#: ../../source/contents/modelchemistries/mm.md:791
+msgid "Do not add any atoms to activeRegionExt."
+msgstr "不向 activeRegionExt 添加任何原子。"
+
+#: ../../source/contents/modelchemistries/mm.md:792
+msgid "`Dist_AtomsAroundOpt`"
+msgstr "`Dist_AtomsAroundOpt`"
+
+#: ../../source/contents/modelchemistries/mm.md:794
+msgid ""
+"Distance to be added to VDW distance for `ExtendActiveRegion`. In Angstrom. "
+"Default `0.`"
+msgstr "在 `ExtendActiveRegion` 中加到 VDW 距离上的距离。单位为 Å。默认 `0.`。"
+
+#: ../../source/contents/modelchemistries/mm.md:795
+msgid "`OptRegion_FixedAtoms`"
+msgstr "`OptRegion_FixedAtoms`"
+
+#: ../../source/contents/modelchemistries/mm.md:796
+#, python-brace-format
+msgid "`{ints}`"
+msgstr "`{ints}`"
+
+#: ../../source/contents/modelchemistries/mm.md:797
+msgid ""
+"List of atoms to define the extended active region. Default: empty list."
+msgstr "用于定义扩展活性区域的原子列表。默认：空列表。"
+
+#: ../../source/contents/modelchemistries/mm.md:798
+msgid "`PrintOptRegion`"
+msgstr "`PrintOptRegion`"
+
+#: ../../source/contents/modelchemistries/mm.md:800
+msgid "Additionally print xyz and trj for opt region. Default `true`."
+msgstr "额外为优化区域打印 xyz 和 trj 文件。默认 `true`。"
+
+#: ../../source/contents/modelchemistries/mm.md:801
+msgid "`PrintOptRegionExt`"
+msgstr "`PrintOptRegionExt`"
+
+#: ../../source/contents/modelchemistries/mm.md:803
+msgid ""
+"Additionally print xyz and trj for extended opt region. Default `false`."
+msgstr "额外为扩展优化区域打印 xyz 和 trj 文件。默认 `false`。"
+
+#: ../../source/contents/modelchemistries/mm.md:804
+msgid "`PrintPDB`"
+msgstr "`PrintPDB`"
+
+#: ../../source/contents/modelchemistries/mm.md:806
+msgid ""
+"Additionally print pdb file for entire system, is updated every iteration "
+"for optimization. Default `false`."
+msgstr "额外为整个体系打印 pdb 文件，在优化过程中每次迭代都会更新。默认 `false`。"
+
+#: ../../source/contents/modelchemistries/mm.md:812
+msgid "`%mm` block input keywords relative to periodic boundary conditions."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:819
+msgid "`DoPBC`"
+msgstr "`DoPBC`"
+
+#: ../../source/contents/modelchemistries/mm.md:821
+msgid "Treat the system as periodic (default: false)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:822
+msgid "`CellLengthA`"
+msgstr "`CellLengthA`"
+
+#: ../../source/contents/modelchemistries/mm.md:824
+#, python-brace-format
+msgid "Length of cell vector $\\mathbf{a}$ (in angstroem)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:825
+msgid "`CellLengthB`"
+msgstr "`CellLengthB`"
+
+#: ../../source/contents/modelchemistries/mm.md:827
+#, python-brace-format
+msgid "Length of cell vector $\\mathbf{b}$ (in angstroem)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:828
+msgid "`CellLengthC`"
+msgstr "`CellLengthC`"
+
+#: ../../source/contents/modelchemistries/mm.md:830
+#, python-brace-format
+msgid "Length of cell vector $\\mathbf{c}$ (in angtsroem)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:831
+msgid "`CellAngleAlpha`"
+msgstr "`CellAngleAlpha`"
+
+#: ../../source/contents/modelchemistries/mm.md:833
+#, python-brace-format
+msgid ""
+"Angle $\\alpha$ between cell vectors $\\mathbf{b}$ and $\\mathbf{c}$ (in "
+"degrees)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:834
+msgid "`CellAngleBeta`"
+msgstr "`CellAngleBeta`"
+
+#: ../../source/contents/modelchemistries/mm.md:836
+#, python-brace-format
+msgid ""
+"Angle $\\beta$ between cell vectors $\\mathbf{a}$ and $\\mathbf{c}$ (in "
+"degrees)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:837
+msgid "`CellAngleGamma`"
+msgstr "`CellAngleGamma`"
+
+#: ../../source/contents/modelchemistries/mm.md:839
+#, python-brace-format
+msgid ""
+"Angle $\\gamma$ between cell vectors $\\mathbf{a}$ and $\\mathbf{b}$ (in "
+"degrees)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:840
+msgid "`PBCCutoffCoul`"
+msgstr "`PBCCutoffCoul`"
+
+#: ../../source/contents/modelchemistries/mm.md:842
+msgid "Real-space cutoff for Coulomb (in angstroem; default: 9.0)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:843
+msgid "`PBCCutoffLJ`"
+msgstr "`PBCCutoffLJ`"
+
+#: ../../source/contents/modelchemistries/mm.md:845
+msgid "Real-space cutoff for Lennard-Jones (in angstroem; default: 9.0)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:846
+msgid "`PBCEpsilonCoul`"
+msgstr "`PBCEpsilonCoul`"
+
+#: ../../source/contents/modelchemistries/mm.md:848
+msgid ""
+"Relative tolerance of the Coulomb direct sum at the cutoff. It determines "
+"the Ewald splitting parameter $\\beta$ for Coulomb terms (default: 1e-5)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:849
+msgid "`PBCEpsilonLJ`"
+msgstr "`PBCEpsilonLJ`"
+
+#: ../../source/contents/modelchemistries/mm.md:851
+msgid ""
+"Relative tolerance of the LJ direct sum at the cutoff. It determines the "
+"Ewald splitting parameter $\\beta$ for LJ terms (default: 1e-5)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:852
+msgid "`MaxSpacingFFT`"
+msgstr "`MaxSpacingFFT`"
+
+#: ../../source/contents/modelchemistries/mm.md:854
+msgid ""
+"Maximum grid spacing, i.e. the minimum number of grid points (in angstroem; "
+"default: 1.2). Same grid is used for LJ and Coulomb."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:855
+msgid "`BsOrder`"
+msgstr "`BsOrder`"
+
+#: ../../source/contents/modelchemistries/mm.md:857
+msgid "B-spline order (default: 4)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:858
+msgid "`PotShift`"
+msgstr "`PotShift`"
+
+#: ../../source/contents/modelchemistries/mm.md:860
+msgid ""
+"Shift the potential so that the energy is zero at the cutoff (default: "
+"false)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:861
+msgid "`PBCPairSearch`"
+msgstr "`PBCPairSearch`"
+
+#: ../../source/contents/modelchemistries/mm.md:862
+msgid "`0`/`1`"
+msgstr "`0`/`1`"
+
+#: ../../source/contents/modelchemistries/mm.md:863
+msgid ""
+"Algorithm used to build the pair list; 0=simple search, 1=grid search "
+"(default: 1)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/mm.md:866
+msgid ""
+"Printing options: Can be 0 to 4, 0=nothing, 1=minimal, 2=normal, 3=verbose, "
+"4=debug."
+msgstr ""

@@ -1,0 +1,5394 @@
+[
+  {
+    "en": "SCF",
+    "zh": "自洽场",
+    "clean_zh": "自洽场",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "HF",
+    "zh": "哈特里-福克（Hartree-Fock）",
+    "clean_zh": "哈特里-福克",
+    "notes": "Hartree-Fock",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "RHF",
+    "zh": "限制性哈特里-福克",
+    "clean_zh": "限制性哈特里-福克",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "UHF",
+    "zh": "非限制性哈特里-福克",
+    "clean_zh": "非限制性哈特里-福克",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "ROHF",
+    "zh": "限制性开壳层哈特里-福克",
+    "clean_zh": "限制性开壳层哈特里-福克",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "UKS",
+    "zh": "非限制性Kohn-Sham",
+    "clean_zh": "非限制性Kohn-Sham",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "DFT",
+    "zh": "密度泛函理论",
+    "clean_zh": "密度泛函理论",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "ADFT",
+    "zh": "解析密度泛函理论",
+    "clean_zh": "解析密度泛函理论",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "LDA",
+    "zh": "局域密度近似",
+    "clean_zh": "局域密度近似",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "GGA",
+    "zh": "广义梯度近似",
+    "clean_zh": "广义梯度近似",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "mgga",
+    "zh": "meta-GGA（元广义梯度近似；mgga 为手册中的泛函类别标记）",
+    "clean_zh": "meta-GGA",
+    "notes": "元广义梯度近似；mgga 为手册中的泛函类别标记",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "HFX",
+    "zh": "Hartree-Fock精确交换",
+    "clean_zh": "Hartree-Fock精确交换",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "MP2",
+    "zh": "二阶Møller-Plesset微扰理论",
+    "clean_zh": "二阶Møller-Plesset微扰理论",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "CI",
+    "zh": "组态相互作用",
+    "clean_zh": "组态相互作用",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "FCI",
+    "zh": "完全组态相互作用",
+    "clean_zh": "完全组态相互作用",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "CIS",
+    "zh": "单激发组态相互作用",
+    "clean_zh": "单激发组态相互作用",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "CC",
+    "zh": "耦合簇",
+    "clean_zh": "耦合簇",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "CCSD",
+    "zh": "耦合簇（含单、双激发）",
+    "clean_zh": "单双激发耦合簇",
+    "notes": "含单、双激发",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "CCSD(T)",
+    "zh": "含单、双激发及微扰三激发校正的耦合簇方法",
+    "clean_zh": "含单、双激发及微扰三激发校正的耦合簇方法",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "CASSCF",
+    "zh": "完全活性空间自洽场",
+    "clean_zh": "完全活性空间自洽场",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "CAS",
+    "zh": "完全活性空间",
+    "clean_zh": "完全活性空间",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "CASPT2",
+    "zh": "完全活性空间二阶微扰理论",
+    "clean_zh": "完全活性空间二阶微扰理论",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "NEVPT2",
+    "zh": "二阶N电子价态微扰理论",
+    "clean_zh": "二阶N电子价态微扰理论",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "QDPT",
+    "zh": "准简并微扰理论",
+    "clean_zh": "准简并微扰理论",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "MRCI",
+    "zh": "多参考组态相互作用",
+    "clean_zh": "多参考组态相互作用",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "MCPDFT",
+    "zh": "多组态对密度泛函理论",
+    "clean_zh": "多组态对密度泛函理论",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "MCRPA",
+    "zh": "多组态无规相位近似",
+    "clean_zh": "多组态无规相位近似",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "DMRG",
+    "zh": "密度矩阵重正化群",
+    "clean_zh": "密度矩阵重正化群",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "ICE",
+    "zh": "迭代组态展开",
+    "clean_zh": "迭代组态展开",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "RPA",
+    "zh": "无规相位近似",
+    "clean_zh": "无规相位近似",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "TDA",
+    "zh": "Tamm-Dancoff近似",
+    "clean_zh": "Tamm-Dancoff近似",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "STEOM",
+    "zh": "相似变换运动方程",
+    "clean_zh": "相似变换运动方程",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "ROCIS",
+    "zh": "限制性开壳层组态相互作用（单激发）",
+    "clean_zh": "限制性开壳层单激发组态相互作用",
+    "notes": "单激发",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "HFLD",
+    "zh": "Hartree-Fock加London色散校正",
+    "clean_zh": "Hartree-Fock加London色散校正",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "srDFT",
+    "zh": "短程密度泛函理论（本手册中与长程 CASSCF 结合）",
+    "clean_zh": "短程密度泛函理论",
+    "notes": "本手册中与长程 CASSCF 结合",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "CSF",
+    "zh": "组态态函数",
+    "clean_zh": "组态态函数",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "DIIS",
+    "zh": "迭代子空间直接求逆",
+    "clean_zh": "迭代子空间直接求逆",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "KDIIS",
+    "zh": "Kollmar 型 DIIS（用于 HF/CASSCF 轨道优化）",
+    "clean_zh": "Kollmar 型 DIIS",
+    "notes": "用于 HF/CASSCF 轨道优化",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "TRAH",
+    "zh": "信任域增广 Hessian（SCF/轨道优化算法）",
+    "clean_zh": "信任域增广 Hessian",
+    "notes": "SCF/轨道优化算法",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "SOSCF",
+    "zh": "二阶自洽场（SOSCF 轨道优化）",
+    "clean_zh": "二阶自洽场",
+    "notes": "SOSCF 轨道优化",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "CP-SCF",
+    "zh": "耦合微扰自洽场",
+    "clean_zh": "耦合微扰自洽场",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "RI",
+    "zh": "恒等算符分解（此处指 RI 积分近似）",
+    "clean_zh": "恒等算符分解",
+    "notes": "此处指 RI 积分近似",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "RIJCOSX",
+    "zh": "库仑积分RI近似与球链交换积分近似",
+    "clean_zh": "库仑积分RI近似与球链交换积分近似",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "DLPNO",
+    "zh": "基于域的局域对自然轨道",
+    "clean_zh": "基于域的局域对自然轨道",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "PNO",
+    "zh": "对自然轨道",
+    "clean_zh": "对自然轨道",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "UNO",
+    "zh": "非限制性自然轨道",
+    "clean_zh": "非限制性自然轨道",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "QRO",
+    "zh": "准限制性轨道",
+    "clean_zh": "准限制性轨道",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "NBO",
+    "zh": "自然键轨道",
+    "clean_zh": "自然键轨道",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "NOCV",
+    "zh": "化学价自然轨道（用于描述成键中的电子密度重排）",
+    "clean_zh": "化学价自然轨道",
+    "notes": "用于描述成键中的电子密度重排",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "NCS",
+    "zh": "自然化学屏蔽分析",
+    "clean_zh": "自然化学屏蔽分析",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "GIAO",
+    "zh": "规范包含原子轨道（亦称规范不变原子轨道、London 原子轨道）",
+    "clean_zh": "规范包含原子轨道",
+    "notes": "亦称规范不变原子轨道、London 原子轨道",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "CABS",
+    "zh": "互补辅助基组（F12 显式相关）",
+    "clean_zh": "互补辅助基组",
+    "notes": "F12 显式相关",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "F12",
+    "zh": "F12显式相关方法",
+    "clean_zh": "F12显式相关方法",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "VPT2",
+    "zh": "振动二阶微扰理论",
+    "clean_zh": "振动二阶微扰理论",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "ZORA",
+    "zh": "零阶正则近似（相对论方法）",
+    "clean_zh": "零阶正则近似",
+    "notes": "相对论方法",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "X2C",
+    "zh": "精确二分量（相对论方法）",
+    "clean_zh": "精确二分量",
+    "notes": "相对论方法",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "SOC",
+    "zh": "自旋轨道耦合",
+    "clean_zh": "自旋轨道耦合",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "MECP",
+    "zh": "最低能量交叉点",
+    "clean_zh": "最低能量交叉点",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "IRC",
+    "zh": "内禀反应坐标",
+    "clean_zh": "内禀反应坐标",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "NEB",
+    "zh": "轻推弹性带（NEB）",
+    "clean_zh": "轻推弹性带",
+    "notes": "NEB",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "BSSE",
+    "zh": "基组重叠误差",
+    "clean_zh": "基组重叠误差",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "gCP",
+    "zh": "基于几何的基组重叠误差校正（gCP）",
+    "clean_zh": "基于几何的基组重叠误差校正",
+    "notes": "gCP",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "PCM",
+    "zh": "可极化连续介质模型",
+    "clean_zh": "可极化连续介质模型",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "CPCM",
+    "zh": "导体型可极化连续介质模型",
+    "clean_zh": "导体型可极化连续介质模型",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "SMD",
+    "zh": "基于密度的溶剂化模型（SMD）",
+    "clean_zh": "基于密度的溶剂化模型",
+    "notes": "SMD",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "ALPB",
+    "zh": "解析线性化Poisson-Boltzmann模型",
+    "clean_zh": "解析线性化Poisson-Boltzmann模型",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "ADEX",
+    "zh": "交换能原子分解",
+    "clean_zh": "交换能原子分解",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "ADLD",
+    "zh": "London色散能原子分解",
+    "clean_zh": "London色散能原子分解",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "LED",
+    "zh": "局域能量分解",
+    "clean_zh": "局域能量分解",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "NMR",
+    "zh": "核磁共振",
+    "clean_zh": "核磁共振",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "EPR",
+    "zh": "电子顺磁共振",
+    "clean_zh": "电子顺磁共振",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "XAS",
+    "zh": "X射线吸收谱",
+    "clean_zh": "X射线吸收谱",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "XES",
+    "zh": "X射线发射谱",
+    "clean_zh": "X射线发射谱",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "RIXS",
+    "zh": "共振非弹性X射线散射",
+    "clean_zh": "共振非弹性X射线散射",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "CD",
+    "zh": "圆二色性",
+    "clean_zh": "圆二色性",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "VCD",
+    "zh": "振动圆二色性",
+    "clean_zh": "振动圆二色性",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "MCD",
+    "zh": "磁圆二色性",
+    "clean_zh": "磁圆二色性",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "ECP",
+    "zh": "有效芯势（赝势）",
+    "clean_zh": "有效芯势",
+    "notes": "亦称赝势",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "MM",
+    "zh": "分子力学",
+    "clean_zh": "分子力学",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "QM/MM",
+    "zh": "量子力学/分子力学（QM/MM）",
+    "clean_zh": "量子力学/分子力学",
+    "notes": "QM/MM",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "MBIS",
+    "zh": "极小基迭代 Stockholder 布居分析",
+    "clean_zh": "极小基迭代 Stockholder 布居分析",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "CHELPG",
+    "zh": "网格静电势拟合电荷（CHELPG）",
+    "clean_zh": "网格静电势拟合电荷",
+    "notes": "CHELPG",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "RESP",
+    "zh": "限制性静电势拟合电荷（通过惩罚函数抑制过拟合）",
+    "clean_zh": "限制性静电势拟合电荷",
+    "notes": "通过惩罚函数抑制过拟合",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "MO",
+    "zh": "分子轨道",
+    "clean_zh": "分子轨道",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "LUMO",
+    "zh": "最低未占据分子轨道",
+    "clean_zh": "最低未占据分子轨道",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "HOMO",
+    "zh": "最高占据分子轨道",
+    "clean_zh": "最高占据分子轨道",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "NDDO",
+    "zh": "忽略双原子微分重叠",
+    "clean_zh": "忽略双原子微分重叠",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "NDO",
+    "zh": "忽略微分重叠",
+    "clean_zh": "忽略微分重叠",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "CNDO",
+    "zh": "完全忽略微分重叠",
+    "clean_zh": "完全忽略微分重叠",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "INDO",
+    "zh": "中间忽略微分重叠近似",
+    "clean_zh": "中间忽略微分重叠近似",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "BB",
+    "zh": "Boys–Bernardi 反校正法（用于校正基组重叠误差）",
+    "clean_zh": "Boys–Bernardi 反校正法",
+    "notes": "用于校正基组重叠误差",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "BUPO",
+    "zh": "Bubblepole 方法（基于球形分区和层次多极展开的库仑矩阵构建算法）",
+    "clean_zh": "Bubblepole 方法",
+    "notes": "基于球形分区和层次多极展开的库仑矩阵构建算法",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "DRACO",
+    "zh": "连续介质溶剂化动态半径调整方法",
+    "clean_zh": "连续介质溶剂化动态半径调整方法",
+    "notes": "",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "OPI",
+    "zh": "ORCA Python 接口（保留英文名）",
+    "clean_zh": "ORCA Python 接口",
+    "notes": "保留英文名；缩写 OPI",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "ORCA",
+    "zh": "ORCA（量子化学程序，不译）",
+    "clean_zh": "ORCA",
+    "notes": "量子化学程序，不译",
+    "kind": "orcaname",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "AutoCI",
+    "zh": "AutoCI（基于自动代码生成环境的组态相互作用模块）",
+    "clean_zh": "AutoCI",
+    "notes": "基于自动代码生成环境的组态相互作用模块，不译",
+    "kind": "orcaname",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "MDCI",
+    "zh": "MDCI（矩阵驱动的电子相关模块，包含正则及 DLPNO 方法）",
+    "clean_zh": "MDCI",
+    "notes": "矩阵驱动的电子相关模块，包含正则及 DLPNO 方法，不译",
+    "kind": "orcaname",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "GOAT",
+    "zh": "GOAT（全局几何优化算法及构象系综生成器）",
+    "clean_zh": "GOAT",
+    "notes": "全局几何优化算法及构象系综生成器（Global Optimizer Algorithm），不译",
+    "kind": "abbr",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "SOLVATOR",
+    "zh": "SOLVATOR（ORCA 显式溶剂化模块，不译）",
+    "clean_zh": "SOLVATOR",
+    "notes": "ORCA 显式溶剂化模块，不译",
+    "kind": "orcaname",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "SHARK",
+    "zh": "SHARK（ORCA 积分程序包与任务驱动框架）",
+    "clean_zh": "SHARK",
+    "notes": "ORCA 积分程序包与任务驱动框架，不译",
+    "kind": "orcaname",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "LibXC",
+    "zh": "LibXC（交换相关泛函库，不译）",
+    "clean_zh": "LibXC",
+    "notes": "交换相关泛函库，不译",
+    "kind": "orcaname",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "xtb",
+    "zh": "xtb（程序名）；xTB（扩展紧束缚方法，含 GFN-xTB 系列）",
+    "clean_zh": "xtb",
+    "notes": "xtb 为程序名；xTB 为扩展紧束缚方法（含 GFN-xTB 系列）",
+    "kind": "orcaname",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "orca_mapspc",
+    "zh": "orca_mapspc（ORCA 光谱处理命令行工具，不译）",
+    "clean_zh": "orca_mapspc",
+    "notes": "ORCA 光谱处理命令行工具，不译",
+    "kind": "orcaname",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "PBE",
+    "zh": "PBE 泛函（泛函名，不译）",
+    "clean_zh": "PBE 泛函",
+    "notes": "泛函名，不译",
+    "kind": "orcaname",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "HSE",
+    "zh": "HSE 泛函（泛函名，不译）",
+    "clean_zh": "HSE 泛函",
+    "notes": "泛函名，不译",
+    "kind": "orcaname",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "TZVP",
+    "zh": "TZVP 基组（三重 ζ 价层加极化基组）",
+    "clean_zh": "TZVP 基组",
+    "notes": "三重 ζ 价层加极化基组",
+    "kind": "orcaname",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "NRoots",
+    "zh": "NRoots（ORCA 关键字：计算的根数；具体态范围由所用方法决定）",
+    "clean_zh": "NRoots",
+    "notes": "ORCA 关键字：计算的根数；具体态范围由所用方法决定，不译",
+    "kind": "orcaname",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "IROOT",
+    "zh": "IROOT（ORCA 关键字：目标根的索引；编号规则依模块而定）",
+    "clean_zh": "IROOT",
+    "notes": "ORCA 关键字：目标根的索引；编号规则依模块而定，不译",
+    "kind": "orcaname",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "MOREAD",
+    "zh": "MOREAD（ORCA 关键字：读取已有分子轨道作为初猜）",
+    "clean_zh": "MOREAD",
+    "notes": "ORCA 关键字：读取已有分子轨道作为初猜，不译",
+    "kind": "orcaname",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "DOCKER",
+    "zh": "DOCKER（ORCA 自动分子对接算法）",
+    "clean_zh": "DOCKER",
+    "notes": "ORCA 自动分子对接算法，不译",
+    "kind": "orcaname",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "JSON",
+    "zh": "JSON（数据格式，不译）",
+    "clean_zh": "JSON",
+    "notes": "数据格式，不译",
+    "kind": "orcaname",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "Colvar",
+    "zh": "集体变量（Colvar；MD 中的反应坐标等）",
+    "clean_zh": "集体变量",
+    "notes": "Colvar；MD 中的反应坐标等",
+    "kind": "orcaname",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "quantum chemistry",
+    "zh": "量子化学",
+    "clean_zh": "量子化学",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "ab initio",
+    "zh": "从头算",
+    "clean_zh": "从头算",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "semiempirical methods",
+    "zh": "半经验方法",
+    "clean_zh": "半经验方法",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "perturbation theory",
+    "zh": "微扰理论",
+    "clean_zh": "微扰理论",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "coupled cluster",
+    "zh": "耦合簇",
+    "clean_zh": "耦合簇",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "electron correlation",
+    "zh": "电子相关",
+    "clean_zh": "电子相关",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "dynamic correlation",
+    "zh": "动态相关",
+    "clean_zh": "动态相关",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "static correlation",
+    "zh": "静态相关",
+    "clean_zh": "静态相关",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "correlation energy",
+    "zh": "相关能",
+    "clean_zh": "相关能",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "correlation methods",
+    "zh": "相关方法",
+    "clean_zh": "相关方法",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "multireference methods",
+    "zh": "多参考方法",
+    "clean_zh": "多参考方法",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "single reference",
+    "zh": "单参考",
+    "clean_zh": "单参考",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "reference wavefunction",
+    "zh": "参考波函数",
+    "clean_zh": "参考波函数",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "reference space",
+    "zh": "参考空间",
+    "clean_zh": "参考空间",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "expansion space",
+    "zh": "展开子空间（如 Davidson/DIIS 迭代中的子空间）",
+    "clean_zh": "展开子空间",
+    "notes": "如 Davidson/DIIS 迭代中的子空间",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "intruder states",
+    "zh": "侵入态",
+    "clean_zh": "侵入态",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "amplitudes",
+    "zh": "振幅（如激发振幅、簇振幅）",
+    "clean_zh": "振幅",
+    "notes": "如激发振幅、簇振幅",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "singles",
+    "zh": "单激发",
+    "clean_zh": "单激发",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "single excitations",
+    "zh": "单激发",
+    "clean_zh": "单激发",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "double excitations",
+    "zh": "双激发",
+    "clean_zh": "双激发",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "perturbative triples correction",
+    "zh": "微扰三激发校正（(T) 校正）",
+    "clean_zh": "微扰三激发校正",
+    "notes": "(T) 校正",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "triples correction",
+    "zh": "三激发校正",
+    "clean_zh": "三激发校正",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "F12 correction",
+    "zh": "F12校正",
+    "clean_zh": "F12校正",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "integral transformation",
+    "zh": "积分变换",
+    "clean_zh": "积分变换",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "electron integrals",
+    "zh": "电子积分（须结合完整词组区分单电子或双电子积分）",
+    "clean_zh": "电子积分",
+    "notes": "须结合完整词组区分单电子或双电子积分",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "integrals",
+    "zh": "积分",
+    "clean_zh": "积分",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "sigma vectors",
+    "zh": "σ 向量（CI 等迭代求解中的矩阵与试探向量的乘积）",
+    "clean_zh": "σ 向量",
+    "notes": "CI 等迭代求解中的矩阵与试探向量的乘积",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "trial vectors",
+    "zh": "试探向量",
+    "clean_zh": "试探向量",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "diagonalization",
+    "zh": "对角化",
+    "clean_zh": "对角化",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "linear dependence",
+    "zh": "线性相关",
+    "clean_zh": "线性相关",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "negative eigenvalues",
+    "zh": "负本征值",
+    "clean_zh": "负本征值",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "Hamiltonian",
+    "zh": "哈密顿量（算符）",
+    "clean_zh": "哈密顿量",
+    "notes": "亦称哈密顿算符",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "operator",
+    "zh": "算符（量子力学语境）；运算符（编程/输入语法语境）",
+    "clean_zh": "算符",
+    "notes": "Rule R1：量子力学语境（哈密顿算符、拟合算符等）译“算符”；编程/输入语法语境（算术运算、命令参数）译“运算符”",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "equations",
+    "zh": "方程",
+    "clean_zh": "方程",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "approximation",
+    "zh": "近似",
+    "clean_zh": "近似",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "theory",
+    "zh": "理论",
+    "clean_zh": "理论",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "level of theory",
+    "zh": "理论水平（计算等级）",
+    "clean_zh": "理论水平",
+    "notes": "亦称计算等级",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "model hessian",
+    "zh": "模型Hessian",
+    "clean_zh": "模型Hessian",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "stability analysis",
+    "zh": "稳定性分析",
+    "clean_zh": "稳定性分析",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "wave function",
+    "zh": "波函数",
+    "clean_zh": "波函数",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "wave functions",
+    "zh": "波函数",
+    "clean_zh": "波函数",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "electronic structure",
+    "zh": "电子结构",
+    "clean_zh": "电子结构",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "orbital",
+    "zh": "轨道",
+    "clean_zh": "轨道",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "orbitals",
+    "zh": "轨道",
+    "clean_zh": "轨道",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "molecular orbital",
+    "zh": "分子轨道",
+    "clean_zh": "分子轨道",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "molecular orbitals",
+    "zh": "分子轨道",
+    "clean_zh": "分子轨道",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "atomic orbitals",
+    "zh": "原子轨道",
+    "clean_zh": "原子轨道",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "natural orbitals",
+    "zh": "自然轨道",
+    "clean_zh": "自然轨道",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "localized orbitals",
+    "zh": "定域轨道",
+    "clean_zh": "定域轨道",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "natural transition orbitals",
+    "zh": "自然跃迁轨道",
+    "clean_zh": "自然跃迁轨道",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "active orbitals",
+    "zh": "活性轨道",
+    "clean_zh": "活性轨道",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "virtual orbitals",
+    "zh": "虚轨道",
+    "clean_zh": "虚轨道",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "core orbitals",
+    "zh": "芯轨道（内层轨道）",
+    "clean_zh": "芯轨道",
+    "notes": "内层轨道",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "orbital energies",
+    "zh": "轨道能量（轨道能级）",
+    "clean_zh": "轨道能量",
+    "notes": "亦称轨道能级",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "orbital relaxation",
+    "zh": "轨道弛豫",
+    "clean_zh": "轨道弛豫",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "orbital optimization",
+    "zh": "轨道优化",
+    "clean_zh": "轨道优化",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "orbital rotations",
+    "zh": "轨道旋转",
+    "clean_zh": "轨道旋转",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "orbital selection",
+    "zh": "轨道选择",
+    "clean_zh": "轨道选择",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "orbital gradient",
+    "zh": "轨道梯度",
+    "clean_zh": "轨道梯度",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "active space",
+    "zh": "活性空间",
+    "clean_zh": "活性空间",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "active spaces",
+    "zh": "活性空间",
+    "clean_zh": "活性空间",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "larger active spaces",
+    "zh": "更大的活性空间",
+    "clean_zh": "更大的活性空间",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "active electrons",
+    "zh": "活性电子",
+    "clean_zh": "活性电子",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "occupation number",
+    "zh": "占据数",
+    "clean_zh": "占据数",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "occupation numbers",
+    "zh": "占据数",
+    "clean_zh": "占据数",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "fractional occupation",
+    "zh": "分数占据",
+    "clean_zh": "分数占据",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "fractional occupation numbers",
+    "zh": "分数占据数",
+    "clean_zh": "分数占据数",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "electron density",
+    "zh": "电子密度",
+    "clean_zh": "电子密度",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "spin density",
+    "zh": "自旋密度",
+    "clean_zh": "自旋密度",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "spin densities",
+    "zh": "自旋密度",
+    "clean_zh": "自旋密度",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "density matrix",
+    "zh": "密度矩阵",
+    "clean_zh": "密度矩阵",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "density matrices",
+    "zh": "密度矩阵",
+    "clean_zh": "密度矩阵",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "relaxed densities",
+    "zh": "弛豫密度",
+    "clean_zh": "弛豫密度",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "unrelaxed densities",
+    "zh": "未弛豫密度",
+    "clean_zh": "未弛豫密度",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "transition densities",
+    "zh": "跃迁密度",
+    "clean_zh": "跃迁密度",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "density",
+    "zh": "密度",
+    "clean_zh": "密度",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "open shell",
+    "zh": "开壳层",
+    "clean_zh": "开壳层",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "closed shell",
+    "zh": "闭壳层",
+    "clean_zh": "闭壳层",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "shell",
+    "zh": "壳层",
+    "clean_zh": "壳层",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "multiplicity",
+    "zh": "自旋多重度（2S+1）",
+    "clean_zh": "自旋多重度",
+    "notes": "2S+1；Rule R4",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "total spin",
+    "zh": "总自旋",
+    "clean_zh": "总自旋",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "spin states",
+    "zh": "自旋态",
+    "clean_zh": "自旋态",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "spin coupling",
+    "zh": "自旋耦合",
+    "clean_zh": "自旋耦合",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "spin",
+    "zh": "自旋",
+    "clean_zh": "自旋",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "triplet state",
+    "zh": "三重态",
+    "clean_zh": "三重态",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "unpaired electrons",
+    "zh": "未配对电子",
+    "clean_zh": "未配对电子",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "electron pairs",
+    "zh": "电子对",
+    "clean_zh": "电子对",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "electronic states",
+    "zh": "电子态",
+    "clean_zh": "电子态",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "configurations",
+    "zh": "组态",
+    "clean_zh": "组态",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "configuration state function",
+    "zh": "组态态函数",
+    "clean_zh": "组态态函数",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "configuration state functions",
+    "zh": "组态态函数",
+    "clean_zh": "组态态函数",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "basis set",
+    "zh": "基组",
+    "clean_zh": "基组",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "basis sets",
+    "zh": "基组",
+    "clean_zh": "基组",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "basis functions",
+    "zh": "基函数",
+    "clean_zh": "基函数",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "basis function",
+    "zh": "基函数",
+    "clean_zh": "基函数",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "auxiliary basis",
+    "zh": "辅助基组",
+    "clean_zh": "辅助基组",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "auxiliary basis sets",
+    "zh": "辅助基组",
+    "clean_zh": "辅助基组",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "fitting basis",
+    "zh": "拟合基组",
+    "clean_zh": "拟合基组",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "orbital basis",
+    "zh": "轨道基组",
+    "clean_zh": "轨道基组",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "minimal basis",
+    "zh": "极小基组",
+    "clean_zh": "极小基组",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "diffuse functions",
+    "zh": "弥散函数",
+    "clean_zh": "弥散函数",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "general contraction",
+    "zh": "广义收缩（基组收缩方式）",
+    "clean_zh": "广义收缩",
+    "notes": "基组收缩方式",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "basis set extrapolation",
+    "zh": "基组外推",
+    "clean_zh": "基组外推",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "basis set limit",
+    "zh": "基组极限",
+    "clean_zh": "基组极限",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "ANO basis sets",
+    "zh": "ANO 基组（原子自然轨道基组）",
+    "clean_zh": "ANO 基组",
+    "notes": "原子自然轨道基组",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "Ahlrichs basis sets",
+    "zh": "Ahlrichs基组",
+    "clean_zh": "Ahlrichs基组",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "SARC basis sets",
+    "zh": "SARC 基组（分段收缩的全电子相对论收缩基组）",
+    "clean_zh": "SARC 基组",
+    "notes": "分段收缩的全电子相对论收缩基组",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "hybrid functionals",
+    "zh": "杂化泛函",
+    "clean_zh": "杂化泛函",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "global hybrid functionals",
+    "zh": "全局杂化泛函",
+    "clean_zh": "全局杂化泛函",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "hybrid functional",
+    "zh": "杂化泛函",
+    "clean_zh": "杂化泛函",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "functionals",
+    "zh": "泛函",
+    "clean_zh": "泛函",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "functional",
+    "zh": "泛函",
+    "clean_zh": "泛函",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "density functionals",
+    "zh": "密度泛函",
+    "clean_zh": "密度泛函",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "HF exchange",
+    "zh": "HF精确交换",
+    "clean_zh": "HF精确交换",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "Fock matrix",
+    "zh": "Fock矩阵",
+    "clean_zh": "Fock矩阵",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "exchange",
+    "zh": "交换（作用/能）",
+    "clean_zh": "交换",
+    "notes": "视语境指交换作用或交换能",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "correlation",
+    "zh": "相关",
+    "clean_zh": "相关",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "geometry",
+    "zh": "几何结构",
+    "clean_zh": "几何结构",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "geometry optimization",
+    "zh": "几何优化",
+    "clean_zh": "几何优化",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "geometry optimizations",
+    "zh": "几何优化",
+    "clean_zh": "几何优化",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "Cartesian coordinates",
+    "zh": "笛卡尔坐标",
+    "clean_zh": "笛卡尔坐标",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "internal coordinates",
+    "zh": "内坐标",
+    "clean_zh": "内坐标",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "redundant internal coordinates",
+    "zh": "冗余内坐标",
+    "clean_zh": "冗余内坐标",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "coordinates",
+    "zh": "坐标",
+    "clean_zh": "坐标",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "coordinate system",
+    "zh": "坐标系",
+    "clean_zh": "坐标系",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "degrees of freedom",
+    "zh": "自由度",
+    "clean_zh": "自由度",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "constraints",
+    "zh": "约束",
+    "clean_zh": "约束",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "Hessian",
+    "zh": "Hessian 矩阵（二阶导数矩阵）",
+    "clean_zh": "Hessian 矩阵",
+    "notes": "二阶导数矩阵",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "Hessian matrix",
+    "zh": "Hessian矩阵",
+    "clean_zh": "Hessian矩阵",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "initial hessian",
+    "zh": "初始Hessian",
+    "clean_zh": "初始Hessian",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "second derivatives",
+    "zh": "二阶导数",
+    "clean_zh": "二阶导数",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "gradient",
+    "zh": "梯度",
+    "clean_zh": "梯度",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "gradients",
+    "zh": "梯度",
+    "clean_zh": "梯度",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "analytic gradients",
+    "zh": "解析梯度",
+    "clean_zh": "解析梯度",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "numerical gradients",
+    "zh": "数值梯度",
+    "clean_zh": "数值梯度",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "numerical differentiation",
+    "zh": "数值微分",
+    "clean_zh": "数值微分",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "transition state",
+    "zh": "过渡态",
+    "clean_zh": "过渡态",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "transition states",
+    "zh": "过渡态",
+    "clean_zh": "过渡态",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "TS optimization",
+    "zh": "过渡态优化",
+    "clean_zh": "过渡态优化",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "saddle point",
+    "zh": "鞍点",
+    "clean_zh": "鞍点",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "stationary point",
+    "zh": "驻点",
+    "clean_zh": "驻点",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "minimum",
+    "zh": "极小值（点）",
+    "clean_zh": "极小值",
+    "notes": "视语境指极小值点",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "local minimum",
+    "zh": "局部极小值（点）",
+    "clean_zh": "局部极小值",
+    "notes": "视语境指局部极小值点",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "step size",
+    "zh": "步长",
+    "clean_zh": "步长",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "optimization thresholds",
+    "zh": "优化收敛阈值",
+    "clean_zh": "优化收敛阈值",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "potential energy surface",
+    "zh": "势能面",
+    "clean_zh": "势能面",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "potential energy surfaces",
+    "zh": "势能面",
+    "clean_zh": "势能面",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "energy surface",
+    "zh": "能量面",
+    "clean_zh": "能量面",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "energy surfaces",
+    "zh": "能量面",
+    "clean_zh": "能量面",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "relaxed surface",
+    "zh": "弛豫势能面（在 relaxed surface scan 中译为弛豫势能面扫描）",
+    "clean_zh": "弛豫势能面",
+    "notes": "在 relaxed surface scan 中译为弛豫势能面扫描",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "initial path",
+    "zh": "初始路径",
+    "clean_zh": "初始路径",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "climbing image",
+    "zh": "爬山像点（CI-NEB 中沿路径上攀、向鞍点收敛的构型）",
+    "clean_zh": "爬山像点",
+    "notes": "CI-NEB 中沿路径上攀、向鞍点收敛的构型",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "linear interpolation",
+    "zh": "线性插值",
+    "clean_zh": "线性插值",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "scan",
+    "zh": "扫描（势能面/参数扫描）",
+    "clean_zh": "扫描",
+    "notes": "势能面/参数扫描",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "bond",
+    "zh": "键",
+    "clean_zh": "键",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "covalent bonds",
+    "zh": "共价键",
+    "clean_zh": "共价键",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "bond orders",
+    "zh": "键级",
+    "clean_zh": "键级",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "molecule",
+    "zh": "分子",
+    "clean_zh": "分子",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "molecules",
+    "zh": "分子",
+    "clean_zh": "分子",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "atom",
+    "zh": "原子",
+    "clean_zh": "原子",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "atoms",
+    "zh": "原子",
+    "clean_zh": "原子",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "electron",
+    "zh": "电子",
+    "clean_zh": "电子",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "electrons",
+    "zh": "电子",
+    "clean_zh": "电子",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "center",
+    "zh": "中心",
+    "clean_zh": "中心",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "ghost atoms",
+    "zh": "幽灵原子（提供基函数的原子中心，区别于 dummy atoms 虚拟原子）",
+    "clean_zh": "幽灵原子",
+    "notes": "提供基函数的原子中心，区别于 dummy atoms 虚拟原子",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "atomic number",
+    "zh": "原子序数",
+    "clean_zh": "原子序数",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "atomic units",
+    "zh": "原子单位",
+    "clean_zh": "原子单位",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "heavy elements",
+    "zh": "重元素",
+    "clean_zh": "重元素",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "transition metal",
+    "zh": "过渡金属",
+    "clean_zh": "过渡金属",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "transition metals",
+    "zh": "过渡金属",
+    "clean_zh": "过渡金属",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "transition metal complexes",
+    "zh": "过渡金属配合物",
+    "clean_zh": "过渡金属配合物",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "metal complexes",
+    "zh": "金属配合物",
+    "clean_zh": "金属配合物",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "ligand field",
+    "zh": "配体场",
+    "clean_zh": "配体场",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "water molecule",
+    "zh": "水分子",
+    "clean_zh": "水分子",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "water molecules",
+    "zh": "水分子",
+    "clean_zh": "水分子",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "solvent molecules",
+    "zh": "溶剂分子",
+    "clean_zh": "溶剂分子",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "unit cell",
+    "zh": "晶胞",
+    "clean_zh": "晶胞",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "spectrum",
+    "zh": "光谱",
+    "clean_zh": "光谱",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "spectra",
+    "zh": "光谱",
+    "clean_zh": "光谱",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "absorption",
+    "zh": "吸收",
+    "clean_zh": "吸收",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "absorption spectrum",
+    "zh": "吸收光谱",
+    "clean_zh": "吸收光谱",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "absorption spectra",
+    "zh": "吸收光谱",
+    "clean_zh": "吸收光谱",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "emission spectra",
+    "zh": "发射光谱",
+    "clean_zh": "发射光谱",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "fluorescence spectra",
+    "zh": "荧光光谱",
+    "clean_zh": "荧光光谱",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "optical spectra",
+    "zh": "光学光谱",
+    "clean_zh": "光学光谱",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "circular dichroism",
+    "zh": "圆二色性",
+    "clean_zh": "圆二色性",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "CD spectra",
+    "zh": "圆二色谱",
+    "clean_zh": "圆二色谱",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "magnetic circular dichroism",
+    "zh": "磁圆二色性",
+    "clean_zh": "磁圆二色性",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "vibrational circular dichroism",
+    "zh": "振动圆二色性",
+    "clean_zh": "振动圆二色性",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "Raman spectra",
+    "zh": "拉曼光谱",
+    "clean_zh": "拉曼光谱",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "resonance Raman",
+    "zh": "共振拉曼",
+    "clean_zh": "共振拉曼",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "resonance Raman spectra",
+    "zh": "共振拉曼光谱",
+    "clean_zh": "共振拉曼光谱",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "RR spectra",
+    "zh": "共振拉曼光谱",
+    "clean_zh": "共振拉曼光谱",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "RR intensities",
+    "zh": "共振拉曼强度",
+    "clean_zh": "共振拉曼强度",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "vibrational frequencies",
+    "zh": "振动频率",
+    "clean_zh": "振动频率",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "vibrational modes",
+    "zh": "振动模式",
+    "clean_zh": "振动模式",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "vibrational transitions",
+    "zh": "振动跃迁",
+    "clean_zh": "振动跃迁",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "vibrational spectroscopy",
+    "zh": "振动光谱",
+    "clean_zh": "振动光谱",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "vibrational structure",
+    "zh": "振动结构（光谱中的振动精细结构）",
+    "clean_zh": "振动结构",
+    "notes": "光谱中的振动精细结构",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "frequency calculation",
+    "zh": "振动频率计算（振动分析）",
+    "clean_zh": "振动频率计算",
+    "notes": "亦称振动分析",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "frequency calculations",
+    "zh": "振动频率计算（振动分析）",
+    "clean_zh": "振动频率计算",
+    "notes": "亦称振动分析",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "numerical frequencies",
+    "zh": "基于数值 Hessian 的振动频率计算",
+    "clean_zh": "基于数值 Hessian 的振动频率计算",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "normal mode",
+    "zh": "简正振动模式",
+    "clean_zh": "简正振动模式",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "normal modes",
+    "zh": "简正振动模式",
+    "clean_zh": "简正振动模式",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "normal coordinates",
+    "zh": "简正坐标",
+    "clean_zh": "简正坐标",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "combination bands",
+    "zh": "合频带",
+    "clean_zh": "合频带",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "overtones",
+    "zh": "泛频（如倍频）",
+    "clean_zh": "泛频",
+    "notes": "如倍频",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "linewidth parameters",
+    "zh": "线宽参数",
+    "clean_zh": "线宽参数",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "excited state",
+    "zh": "激发态",
+    "clean_zh": "激发态",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "excited states",
+    "zh": "激发态",
+    "clean_zh": "激发态",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "ground state",
+    "zh": "基态",
+    "clean_zh": "基态",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "excitation energy",
+    "zh": "激发能",
+    "clean_zh": "激发能",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "excitation energies",
+    "zh": "激发能",
+    "clean_zh": "激发能",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "excitations",
+    "zh": "激发",
+    "clean_zh": "激发",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "transition energy",
+    "zh": "跃迁能",
+    "clean_zh": "跃迁能",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "transition energies",
+    "zh": "跃迁能",
+    "clean_zh": "跃迁能",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "transition moments",
+    "zh": "跃迁矩",
+    "clean_zh": "跃迁矩",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "transition dipole",
+    "zh": "跃迁偶极（矩）",
+    "clean_zh": "跃迁偶极矩",
+    "notes": "亦作跃迁偶极",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "transition electric dipole",
+    "zh": "跃迁电偶极矩",
+    "clean_zh": "跃迁电偶极矩",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "dipole approximation",
+    "zh": "偶极近似",
+    "clean_zh": "偶极近似",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "dipole moment",
+    "zh": "偶极矩",
+    "clean_zh": "偶极矩",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "dipole moments",
+    "zh": "偶极矩",
+    "clean_zh": "偶极矩",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "electric dipole",
+    "zh": "电偶极（矩）",
+    "clean_zh": "电偶极矩",
+    "notes": "亦作电偶极",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "magnetic dipole",
+    "zh": "磁偶极（矩）",
+    "clean_zh": "磁偶极矩",
+    "notes": "亦作磁偶极",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "electric moments",
+    "zh": "电多极矩",
+    "clean_zh": "电多极矩",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "quadrupole moment",
+    "zh": "四极矩",
+    "clean_zh": "四极矩",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "polarizabilities",
+    "zh": "极化率",
+    "clean_zh": "极化率",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "polarizability tensor",
+    "zh": "极化率张量",
+    "clean_zh": "极化率张量",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "electric field",
+    "zh": "电场",
+    "clean_zh": "电场",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "electric fields",
+    "zh": "电场",
+    "clean_zh": "电场",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "magnetic field",
+    "zh": "磁场",
+    "clean_zh": "磁场",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "magnetic properties",
+    "zh": "磁性质",
+    "clean_zh": "磁性质",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "magnetic relaxation",
+    "zh": "磁弛豫",
+    "clean_zh": "磁弛豫",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "magnetic centers",
+    "zh": "磁性中心",
+    "clean_zh": "磁性中心",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "magnetic susceptibility",
+    "zh": "磁化率",
+    "clean_zh": "磁化率",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "hyperfine coupling",
+    "zh": "超精细耦合",
+    "clean_zh": "超精细耦合",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "gauge origin",
+    "zh": "规范原点",
+    "clean_zh": "规范原点",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "NMR shielding",
+    "zh": "核磁共振屏蔽（屏蔽常数或张量，依上下文而定）",
+    "clean_zh": "核磁共振屏蔽",
+    "notes": "屏蔽常数或张量，依上下文而定",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "shielding tensors",
+    "zh": "屏蔽张量",
+    "clean_zh": "屏蔽张量",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "coupling constants",
+    "zh": "耦合常数",
+    "clean_zh": "耦合常数",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "isomer shift",
+    "zh": "同质异能位移（穆斯堡尔谱；亦称异构位移）",
+    "clean_zh": "同质异能位移",
+    "notes": "穆斯堡尔谱；亦称异构位移",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "quadrupole splitting",
+    "zh": "四极分裂",
+    "clean_zh": "四极分裂",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "matrix elements",
+    "zh": "矩阵元",
+    "clean_zh": "矩阵元",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "diagonal elements",
+    "zh": "对角元",
+    "clean_zh": "对角元",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "expectation value",
+    "zh": "期望值",
+    "clean_zh": "期望值",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "tensor",
+    "zh": "张量",
+    "clean_zh": "张量",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "tensors",
+    "zh": "张量",
+    "clean_zh": "张量",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "moment",
+    "zh": "矩",
+    "clean_zh": "矩",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "response properties",
+    "zh": "响应性质",
+    "clean_zh": "响应性质",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "molecular properties",
+    "zh": "分子性质",
+    "clean_zh": "分子性质",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "electric properties",
+    "zh": "电学性质",
+    "clean_zh": "电学性质",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "population analysis",
+    "zh": "布居分析",
+    "clean_zh": "布居分析",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "Mulliken population analysis",
+    "zh": "Mulliken布居分析",
+    "clean_zh": "Mulliken布居分析",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "Mayer population analysis",
+    "zh": "Mayer布居分析",
+    "clean_zh": "Mayer布居分析",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "natural population analysis",
+    "zh": "自然布居分析",
+    "clean_zh": "自然布居分析",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "Hirshfeld population analysis",
+    "zh": "Hirshfeld布居分析",
+    "clean_zh": "Hirshfeld布居分析",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "MBIS population analysis",
+    "zh": "MBIS布居分析",
+    "clean_zh": "MBIS布居分析",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "atomic charges",
+    "zh": "原子电荷",
+    "clean_zh": "原子电荷",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "point charge",
+    "zh": "点电荷",
+    "clean_zh": "点电荷",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "point charges",
+    "zh": "点电荷",
+    "clean_zh": "点电荷",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "charge",
+    "zh": "电荷",
+    "clean_zh": "电荷",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "charges",
+    "zh": "电荷",
+    "clean_zh": "电荷",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "charge distribution",
+    "zh": "电荷分布",
+    "clean_zh": "电荷分布",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "orbital population",
+    "zh": "轨道布居",
+    "clean_zh": "轨道布居",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "fragment population",
+    "zh": "片段布居",
+    "clean_zh": "片段布居",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "NBO analysis",
+    "zh": "NBO分析",
+    "clean_zh": "NBO分析",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "energy",
+    "zh": "能量",
+    "clean_zh": "能量",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "energies",
+    "zh": "能量",
+    "clean_zh": "能量",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "total energy",
+    "zh": "总能量",
+    "clean_zh": "总能量",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "total energies",
+    "zh": "总能量",
+    "clean_zh": "总能量",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "energy differences",
+    "zh": "能量差",
+    "clean_zh": "能量差",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "energy difference",
+    "zh": "能量差",
+    "clean_zh": "能量差",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "relative energies",
+    "zh": "相对能量",
+    "clean_zh": "相对能量",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "interaction energy",
+    "zh": "相互作用能",
+    "clean_zh": "相互作用能",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "interaction energies",
+    "zh": "相互作用能",
+    "clean_zh": "相互作用能",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "dispersion energy",
+    "zh": "色散能",
+    "clean_zh": "色散能",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "dispersion correction",
+    "zh": "色散校正",
+    "clean_zh": "色散校正",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "dispersion corrections",
+    "zh": "色散校正",
+    "clean_zh": "色散校正",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "London dispersion",
+    "zh": "London色散",
+    "clean_zh": "London色散",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "atomic decomposition",
+    "zh": "原子分解",
+    "clean_zh": "原子分解",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "energy decomposition",
+    "zh": "能量分解",
+    "clean_zh": "能量分解",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "free energy",
+    "zh": "自由能",
+    "clean_zh": "自由能",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "kinetic energy",
+    "zh": "动能",
+    "clean_zh": "动能",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "potential energy",
+    "zh": "势能",
+    "clean_zh": "势能",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "SCF energy",
+    "zh": "SCF能量",
+    "clean_zh": "SCF能量",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "MP2 energy",
+    "zh": "MP2能量",
+    "clean_zh": "MP2能量",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "reference energy",
+    "zh": "参考能量",
+    "clean_zh": "参考能量",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "highest energy",
+    "zh": "最高能量",
+    "clean_zh": "最高能量",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "lowest energy",
+    "zh": "最低能量",
+    "clean_zh": "最低能量",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "energy change",
+    "zh": "能量变化",
+    "clean_zh": "能量变化",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "single point calculation",
+    "zh": "单点计算",
+    "clean_zh": "单点计算",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "single point calculations",
+    "zh": "单点计算",
+    "clean_zh": "单点计算",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "thermochemistry",
+    "zh": "热化学",
+    "clean_zh": "热化学",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "convergence",
+    "zh": "收敛",
+    "clean_zh": "收敛",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "SCF convergence",
+    "zh": "SCF收敛",
+    "clean_zh": "SCF收敛",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "convergence criteria",
+    "zh": "收敛判据",
+    "clean_zh": "收敛判据",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "convergence tolerance",
+    "zh": "收敛容差",
+    "clean_zh": "收敛容差",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "convergence problems",
+    "zh": "收敛问题",
+    "clean_zh": "收敛问题",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "level shift",
+    "zh": "能级移动（能级移位）",
+    "clean_zh": "能级移动",
+    "notes": "亦称能级移位",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "initial guess",
+    "zh": "初始猜测（初猜）",
+    "clean_zh": "初猜",
+    "notes": "初始猜测",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "iterations",
+    "zh": "迭代",
+    "clean_zh": "迭代",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "number of iterations",
+    "zh": "迭代次数",
+    "clean_zh": "迭代次数",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "numerical integration",
+    "zh": "数值积分",
+    "clean_zh": "数值积分",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "grid points",
+    "zh": "网格点",
+    "clean_zh": "网格点",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "numerical noise",
+    "zh": "数值噪声",
+    "clean_zh": "数值噪声",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "numerical stability",
+    "zh": "数值稳定性",
+    "clean_zh": "数值稳定性",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "threshold",
+    "zh": "阈值",
+    "clean_zh": "阈值",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "implicit solvation",
+    "zh": "隐式溶剂化",
+    "clean_zh": "隐式溶剂化",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "solvation model",
+    "zh": "溶剂化模型",
+    "clean_zh": "溶剂化模型",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "polarizable continuum model",
+    "zh": "可极化连续介质模型",
+    "clean_zh": "可极化连续介质模型",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "resolution of the identity",
+    "zh": "恒等算符分解（此处指 RI 积分近似）",
+    "clean_zh": "恒等算符分解",
+    "notes": "此处指 RI 积分近似",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "fragment",
+    "zh": "片段",
+    "clean_zh": "片段",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "fragments",
+    "zh": "片段",
+    "clean_zh": "片段",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "two fragments",
+    "zh": "两个片段",
+    "clean_zh": "两个片段",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "molecular fragment",
+    "zh": "分子片段",
+    "clean_zh": "分子片段",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "automatic fragmentation",
+    "zh": "自动片段化",
+    "clean_zh": "自动片段化",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "force field",
+    "zh": "力场",
+    "clean_zh": "力场",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "molecular mechanics",
+    "zh": "分子力学",
+    "clean_zh": "分子力学",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "molecular dynamics",
+    "zh": "分子动力学",
+    "clean_zh": "分子动力学",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "simulation",
+    "zh": "模拟",
+    "clean_zh": "模拟",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "simulations",
+    "zh": "模拟",
+    "clean_zh": "模拟",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "time step",
+    "zh": "时间步长",
+    "clean_zh": "时间步长",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "temperature",
+    "zh": "温度",
+    "clean_zh": "温度",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "center of mass",
+    "zh": "质心",
+    "clean_zh": "质心",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "region",
+    "zh": "区域",
+    "clean_zh": "区域",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "regions",
+    "zh": "区域",
+    "clean_zh": "区域",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "QM region",
+    "zh": "QM区域",
+    "clean_zh": "QM区域",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "QM atoms",
+    "zh": "QM原子",
+    "clean_zh": "QM原子",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "MM atoms",
+    "zh": "MM原子",
+    "clean_zh": "MM原子",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "QM core region",
+    "zh": "QM核心区域",
+    "clean_zh": "QM核心区域",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "active region",
+    "zh": "活性区域",
+    "clean_zh": "活性区域",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "active regions",
+    "zh": "活性区域",
+    "clean_zh": "活性区域",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "core region",
+    "zh": "核心区域",
+    "clean_zh": "核心区域",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "layer",
+    "zh": "层",
+    "clean_zh": "层",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "layers",
+    "zh": "层",
+    "clean_zh": "层",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "workers",
+    "zh": "工作进程（worker）",
+    "clean_zh": "工作进程",
+    "notes": "worker；Rule R6：co-workers/coworkers 译“及其同事”",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "relativistic calculations",
+    "zh": "相对论计算",
+    "clean_zh": "相对论计算",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "relativistic effects",
+    "zh": "相对论效应",
+    "clean_zh": "相对论效应",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "spin-orbit coupling",
+    "zh": "自旋轨道耦合",
+    "clean_zh": "自旋轨道耦合",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "input file",
+    "zh": "输入文件",
+    "clean_zh": "输入文件",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "input files",
+    "zh": "输入文件",
+    "clean_zh": "输入文件",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "output file",
+    "zh": "输出文件",
+    "clean_zh": "输出文件",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "restart file",
+    "zh": "重启（续算）文件",
+    "clean_zh": "重启文件",
+    "notes": "亦称续算文件",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "property file",
+    "zh": "性质文件（basename.property.txt）",
+    "clean_zh": "性质文件",
+    "notes": "basename.property.txt",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "JSON file",
+    "zh": "JSON文件",
+    "clean_zh": "JSON文件",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "ORCA input",
+    "zh": "ORCA输入",
+    "clean_zh": "ORCA输入",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "ORCA output",
+    "zh": "ORCA输出",
+    "clean_zh": "ORCA输出",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "ORCA input file",
+    "zh": "ORCA输入文件",
+    "clean_zh": "ORCA输入文件",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "input block",
+    "zh": "输入块",
+    "clean_zh": "输入块",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "input blocks",
+    "zh": "输入块",
+    "clean_zh": "输入块",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "input line",
+    "zh": "输入行",
+    "clean_zh": "输入行",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "input keyword",
+    "zh": "输入关键字",
+    "clean_zh": "输入关键字",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "input keywords",
+    "zh": "输入关键字",
+    "clean_zh": "输入关键字",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "simple input keyword",
+    "zh": "简单输入关键字（! 级别关键字）",
+    "clean_zh": "简单输入关键字",
+    "notes": "! 级别关键字",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "simple input keywords",
+    "zh": "简单输入关键字（! 级别关键字）",
+    "clean_zh": "简单输入关键字",
+    "notes": "! 级别关键字",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "command line",
+    "zh": "命令行",
+    "clean_zh": "命令行",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "error message",
+    "zh": "错误信息",
+    "clean_zh": "错误信息",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "filename",
+    "zh": "文件名",
+    "clean_zh": "文件名",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "file names",
+    "zh": "文件名",
+    "clean_zh": "文件名",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "basename",
+    "zh": "文件基名（ORCA 中指输入文件去掉扩展名后的名称）",
+    "clean_zh": "文件基名",
+    "notes": "ORCA 中指输入文件去掉扩展名后的名称",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "memory",
+    "zh": "内存",
+    "clean_zh": "内存",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "disk",
+    "zh": "磁盘",
+    "clean_zh": "磁盘",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "disk space",
+    "zh": "磁盘空间",
+    "clean_zh": "磁盘空间",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "parallel",
+    "zh": "并行",
+    "clean_zh": "并行",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "computational cost",
+    "zh": "计算成本",
+    "clean_zh": "计算成本",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "computation time",
+    "zh": "计算时间",
+    "clean_zh": "计算时间",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "computational time",
+    "zh": "计算时间",
+    "clean_zh": "计算时间",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "installation",
+    "zh": "安装",
+    "clean_zh": "安装",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "structure",
+    "zh": "结构",
+    "clean_zh": "结构",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "interaction",
+    "zh": "相互作用",
+    "clean_zh": "相互作用",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "transformation",
+    "zh": "变换",
+    "clean_zh": "变换",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "perturbation",
+    "zh": "微扰",
+    "clean_zh": "微扰",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "algorithm",
+    "zh": "算法",
+    "clean_zh": "算法",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "selection",
+    "zh": "选择",
+    "clean_zh": "选择",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "mixing",
+    "zh": "混合",
+    "clean_zh": "混合",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "angle",
+    "zh": "角度",
+    "clean_zh": "角度",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "definition",
+    "zh": "定义",
+    "clean_zh": "定义",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "reference",
+    "zh": "参考（基准）",
+    "clean_zh": "参考",
+    "notes": "视语境可译基准或参考文献",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "request",
+    "zh": "请求",
+    "clean_zh": "请求",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "format",
+    "zh": "格式",
+    "clean_zh": "格式",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "plot",
+    "zh": "绘图",
+    "clean_zh": "绘图",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "root",
+    "zh": "根（本征解或对应的电子态；root 索引用于指定目标态）",
+    "clean_zh": "根",
+    "notes": "本征解或对应的电子态；root 索引用于指定目标态",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "roots",
+    "zh": "根（多个本征解或对应的电子态）",
+    "clean_zh": "根",
+    "notes": "多个本征解或对应的电子态",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "number of roots",
+    "zh": "根数（所求本征态数；是否包含基态取决于方法）",
+    "clean_zh": "根数",
+    "notes": "所求本征态数；是否包含基态取决于方法",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "number of electrons",
+    "zh": "电子数",
+    "clean_zh": "电子数",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "number of atoms",
+    "zh": "原子数",
+    "clean_zh": "原子数",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "IR",
+    "zh": "红外（光谱）",
+    "clean_zh": "红外光谱",
+    "notes": "亦简称红外",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "alpha",
+    "zh": "α（自旋函数/自旋轨道标签；通常对应自旋向上）",
+    "clean_zh": "α",
+    "notes": "自旋函数/自旋轨道标签；通常对应自旋向上",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "beta",
+    "zh": "β（自旋函数/自旋轨道标签；通常对应自旋向下）",
+    "clean_zh": "β",
+    "notes": "自旋函数/自旋轨道标签；通常对应自旋向下",
+    "kind": "concept",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "sigma",
+    "zh": "σ",
+    "clean_zh": "σ",
+    "notes": "",
+    "kind": "generic",
+    "source": "orca6_glossary_en_zh"
+  },
+  {
+    "en": "queuing system",
+    "zh": "排队系统",
+    "clean_zh": "排队系统",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "rotamers",
+    "zh": "旋转异构体",
+    "clean_zh": "旋转异构体",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "dianion",
+    "zh": "双阴离子",
+    "clean_zh": "双阴离子",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "low-lying excited states",
+    "zh": "低能激发态",
+    "clean_zh": "低能激发态",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "picture change",
+    "zh": "表象变换（picture change）",
+    "clean_zh": "表象变换",
+    "notes": "picture change",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "state-specific",
+    "zh": "特定态（state-specific）",
+    "clean_zh": "特定态",
+    "notes": "state-specific",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "state-averaged",
+    "zh": "态平均（state-averaged）",
+    "clean_zh": "态平均",
+    "notes": "state-averaged",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "sum-over-states",
+    "zh": "态求和（sum-over-states）",
+    "clean_zh": "态求和",
+    "notes": "sum-over-states",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "symmetry-perfected geometry",
+    "zh": "经对称性完善的几何结构",
+    "clean_zh": "经对称性完善的几何结构",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "vibronic spectra",
+    "zh": "电子振动光谱",
+    "clean_zh": "电子振动光谱",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "master/slave concept",
+    "zh": "主/从（master/slave）概念",
+    "clean_zh": "主/从概念",
+    "notes": "master/slave",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "compound scripting language",
+    "zh": "compound 脚本语言（compound 不译）",
+    "clean_zh": "compound 脚本语言",
+    "notes": "compound 不译",
+    "kind": "orcaname",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "double-hybrid functionals",
+    "zh": "双杂化（DH）泛函",
+    "clean_zh": "双杂化泛函",
+    "notes": "简称 DH 泛函",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "conical intersection",
+    "zh": "锥形交叉点",
+    "clean_zh": "锥形交叉点",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "transition metal complex",
+    "zh": "过渡金属配合物",
+    "clean_zh": "过渡金属配合物",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "scaling behavior",
+    "zh": "标度行为",
+    "clean_zh": "标度行为",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "prefactor",
+    "zh": "前因子",
+    "clean_zh": "前因子",
+    "notes": "已修复 ORCA 6 前导空格",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "counterpoise correction",
+    "zh": "反校正（counterpoise 校正）",
+    "clean_zh": "反校正",
+    "notes": "counterpoise 校正",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "BB-CP",
+    "zh": "Boys–Bernardi 反校正（BB-CP）",
+    "clean_zh": "Boys–Bernardi 反校正",
+    "notes": "BB-CP",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "NICS",
+    "zh": "核独立化学屏蔽（NICS）",
+    "clean_zh": "核独立化学屏蔽",
+    "notes": "NICS；正文按“化学屏蔽”处理",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "dummy atoms",
+    "zh": "虚拟原子（dummy atoms）",
+    "clean_zh": "虚拟原子",
+    "notes": "dummy atoms，区别于幽灵原子",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "occupation number smearing",
+    "zh": "占据数展宽",
+    "clean_zh": "占据数展宽",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "broken-symmetry solution",
+    "zh": "对称破缺解",
+    "clean_zh": "对称破缺解",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "spin contamination",
+    "zh": "自旋污染",
+    "clean_zh": "自旋污染",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "unrestricted corresponding orbitals",
+    "zh": "非限制性对应轨道（UCO）",
+    "clean_zh": "非限制性对应轨道",
+    "notes": "UCO",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "wall clock time",
+    "zh": "墙钟时间",
+    "clean_zh": "墙钟时间",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "cavitation energy",
+    "zh": "空腔化能",
+    "clean_zh": "空腔化能",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "switching function",
+    "zh": "切换函数",
+    "clean_zh": "切换函数",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "outlying charge correction",
+    "zh": "外溢电荷校正",
+    "clean_zh": "外溢电荷校正",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "Fockian",
+    "zh": "Fock 算符",
+    "clean_zh": "Fock 算符",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "correlation consistent",
+    "zh": "相关一致（correlation consistent）",
+    "clean_zh": "相关一致",
+    "notes": "correlation consistent",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "decontracted",
+    "zh": "去收缩",
+    "clean_zh": "去收缩",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "recontracted",
+    "zh": "重新收缩",
+    "clean_zh": "重新收缩",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "minimally augmented",
+    "zh": "最小增广（ma- 基组）",
+    "clean_zh": "最小增广",
+    "notes": "ma- 基组",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "tight functions",
+    "zh": "紧致函数",
+    "clean_zh": "紧致函数",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "polarization functions",
+    "zh": "极化函数",
+    "clean_zh": "极化函数",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "primitive functions",
+    "zh": "原始函数（未收缩）",
+    "clean_zh": "原始函数",
+    "notes": "未收缩基函数",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "even-tempered",
+    "zh": "等比（even-tempered）",
+    "clean_zh": "等比",
+    "notes": "even-tempered",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "pivoted Cholesky decomposition",
+    "zh": "带主元的 Cholesky 分解",
+    "clean_zh": "带主元的 Cholesky 分解",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "Coulomb metric",
+    "zh": "库仑度规",
+    "clean_zh": "库仑度规",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "ansatz",
+    "zh": "拟设（ansatz）",
+    "clean_zh": "拟设",
+    "notes": "ansatz",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "Composite Methods (3c methods)",
+    "zh": "组合方法（3c 方法）",
+    "clean_zh": "组合方法",
+    "notes": "3c 方法",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "formula tape",
+    "zh": "公式带（formula tape）",
+    "clean_zh": "公式带",
+    "notes": "formula tape",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "dressed",
+    "zh": "缀饰（dressed）",
+    "clean_zh": "缀饰",
+    "notes": "dressed",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "on-top pair density",
+    "zh": "on-top 对密度",
+    "clean_zh": "on-top 对密度",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "spin-adaptation",
+    "zh": "自旋适配",
+    "clean_zh": "自旋适配",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "range-separated hybrid functionals",
+    "zh": "范围分离杂化泛函",
+    "clean_zh": "范围分离杂化泛函",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "opposite-spin",
+    "zh": "反自旋",
+    "clean_zh": "反自旋",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "same-spin",
+    "zh": "同自旋",
+    "clean_zh": "同自旋",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "size extensive",
+    "zh": "尺寸广延",
+    "clean_zh": "尺寸广延",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "cardinal number",
+    "zh": "基数（zeta 基组级数）",
+    "clean_zh": "基数",
+    "notes": "zeta 基组级数",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "size consistency",
+    "zh": "尺寸一致性",
+    "clean_zh": "尺寸一致性",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "internally contracted",
+    "zh": "内收缩（internally contracted）",
+    "clean_zh": "内收缩",
+    "notes": "internally contracted",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "Cluster in molecules",
+    "zh": "分子内簇（CIM）",
+    "clean_zh": "分子内簇",
+    "notes": "CIM",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "regularized MP2",
+    "zh": "正则化 MP2",
+    "clean_zh": "正则化 MP2",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "spin-opposite-scaled",
+    "zh": "自旋相反分量标度（SOS）",
+    "clean_zh": "自旋相反分量标度",
+    "notes": "SOS；按 r5 裁决统一译名，与 opposite-spin（反自旋）区分",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "frozen core",
+    "zh": "冻结芯（FC）近似",
+    "clean_zh": "冻结芯近似",
+    "notes": "FC 近似",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "link atoms",
+    "zh": "连接原子（QM/MM）",
+    "clean_zh": "连接原子",
+    "notes": "QM/MM",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "improper dihedral",
+    "zh": "非正常二面角",
+    "clean_zh": "非正常二面角",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "crossing hyperline",
+    "zh": "交叉超线",
+    "clean_zh": "交叉超线",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "branching plane",
+    "zh": "分支平面",
+    "clean_zh": "分支平面",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "trust radius",
+    "zh": "信任半径",
+    "clean_zh": "信任半径",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "anharmonic",
+    "zh": "非谐",
+    "clean_zh": "非谐",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "harmonic",
+    "zh": "简谐",
+    "clean_zh": "简谐",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "mechanochemistry",
+    "zh": "力化学",
+    "clean_zh": "力化学",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "bias potential",
+    "zh": "偏势",
+    "clean_zh": "偏势",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "wall potential",
+    "zh": "壁势",
+    "clean_zh": "壁势",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "host-guest",
+    "zh": "主客体（HOST/GUEST）",
+    "clean_zh": "主客体",
+    "notes": "HOST/GUEST",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "swarm intelligence",
+    "zh": "群体智能",
+    "clean_zh": "群体智能",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "reactomer",
+    "zh": "反应异构体（reactomer）",
+    "clean_zh": "反应异构体",
+    "notes": "reactomer",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "string method",
+    "zh": "弦方法",
+    "clean_zh": "弦方法",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "image-dependent pair potential",
+    "zh": "像点依赖对势（IDPP）",
+    "clean_zh": "像点依赖对势",
+    "notes": "IDPP",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "oscillator strength",
+    "zh": "振子强度",
+    "clean_zh": "振子强度",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "length representation",
+    "zh": "长度表示",
+    "clean_zh": "长度表示",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "velocity representation",
+    "zh": "速度表示",
+    "clean_zh": "速度表示",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "pro-atomic density",
+    "zh": "前原子密度",
+    "clean_zh": "前原子密度",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "free valence",
+    "zh": "自由价",
+    "clean_zh": "自由价",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "root homing",
+    "zh": "根跟随（root homing）",
+    "clean_zh": "根跟随",
+    "notes": "root homing",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "left-hand/right-hand solutions",
+    "zh": "左解/右解",
+    "clean_zh": "左解/右解",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "single-molecule magnet",
+    "zh": "单分子磁体（SMM）",
+    "clean_zh": "单分子磁体",
+    "notes": "SMM",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "blocking barrier",
+    "zh": "阻塞势垒",
+    "clean_zh": "阻塞势垒",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "rotatory strength",
+    "zh": "旋光强度",
+    "clean_zh": "旋光强度",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "avoided crossing",
+    "zh": "避免交叉",
+    "clean_zh": "避免交叉",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "deformation density",
+    "zh": "形变密度",
+    "clean_zh": "形变密度",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "metadynamics",
+    "zh": "元动力学",
+    "clean_zh": "元动力学",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "restraint",
+    "zh": "限制（restraint，区别于约束 constraint）",
+    "clean_zh": "限制",
+    "notes": "restraint，区别于约束 constraint",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "MNDO",
+    "zh": "修正的忽略双原子重叠（MNDO）",
+    "clean_zh": "修正的忽略双原子重叠",
+    "notes": "MNDO",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "supercell",
+    "zh": "超胞",
+    "clean_zh": "超胞",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "solution locking",
+    "zh": "解的锁定（锁定已收敛的解）",
+    "clean_zh": "解的锁定",
+    "notes": "锁定已收敛的解",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "nuclear pairs",
+    "zh": "原子核对",
+    "clean_zh": "原子核对",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "functional translation",
+    "zh": "泛函转译（MC-PDFT）",
+    "clean_zh": "泛函转译",
+    "notes": "MC-PDFT",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "complex functional translation",
+    "zh": "复数泛函转译（MC-PDFT）",
+    "clean_zh": "复数泛函转译",
+    "notes": "MC-PDFT",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "diabatic state",
+    "zh": "透热态（diabatic state）",
+    "clean_zh": "透热态",
+    "notes": "diabatic state，区别于非绝热",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "diabatic coupling",
+    "zh": "透热态耦合（diabatic coupling）",
+    "clean_zh": "透热态耦合",
+    "notes": "diabatic coupling",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "conformational ensemble",
+    "zh": "构象系综",
+    "clean_zh": "构象系综",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "real solid harmonic orbitals",
+    "zh": "实球谐轨道",
+    "clean_zh": "实球谐轨道",
+    "notes": "",
+    "kind": "concept",
+    "source": "orca6_additions"
+  },
+  {
+    "en": "ACCCI",
+    "zh": "加速组态相互作用（ACCCI）",
+    "clean_zh": "加速组态相互作用",
+    "notes": "Accelerated Configuration Interaction",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "AO",
+    "zh": "原子轨道（AO）",
+    "clean_zh": "原子轨道",
+    "notes": "Atomic Orbital",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "AS",
+    "zh": "活性空间（AS）",
+    "clean_zh": "活性空间",
+    "notes": "Active Space",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "AVAS",
+    "zh": "原子价活性空间（AVAS）",
+    "clean_zh": "原子价活性空间",
+    "notes": "Atomic Valence Active Space",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "CAS-srDFT",
+    "zh": "完全活性空间短程密度泛函理论（CAS-srDFT）",
+    "clean_zh": "完全活性空间短程密度泛函理论",
+    "notes": "Complete Active Space Short-Range Density Functional Theory",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "cc-pVXZ",
+    "zh": "cc-pVXZ 基组（Dunning 相关一致极化价层 X 重 ζ 基组家族）",
+    "clean_zh": "cc-pVXZ 基组",
+    "notes": "Dunning's Correlation Consistent Polarized Valence Basis Set Family of x-tuple Zeta Quality",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "CFC",
+    "zh": "COSMO 精细空腔（CFC）",
+    "clean_zh": "COSMO 精细空腔",
+    "notes": "COSMO Fine Cavity",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "CFGCI",
+    "zh": "基于组态的组态相互作用（CFGCI）",
+    "clean_zh": "基于组态的组态相互作用",
+    "notes": "Configuration-Based Configuration Interaction",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "CISD",
+    "zh": "单双激发组态相互作用（CISD）",
+    "clean_zh": "单双激发组态相互作用",
+    "notes": "Configuration Interaction with Singles and Doubles",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "COSMO",
+    "zh": "类导体屏蔽模型（COSMO）",
+    "clean_zh": "类导体屏蔽模型",
+    "notes": "Conductor-like Screening Model",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "COSX",
+    "zh": "球链交换积分近似（COSX）",
+    "clean_zh": "球链交换积分近似",
+    "notes": "Chain-of-Spheres for Exchange",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "CSF-ROHF",
+    "zh": "任意组态态函数限制性开壳层 Hartree-Fock（CSF-ROHF）",
+    "clean_zh": "任意组态态函数限制性开壳层 Hartree-Fock",
+    "notes": "Restricted Open-Shell Hartree-Fock for Arbitrary CSFs",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "CSF-ROPT2",
+    "zh": "基于 CSF-ROHF 参考态的限制性开壳层二阶微扰理论（CSF-ROPT2）",
+    "clean_zh": "基于 CSF-ROHF 参考态的限制性开壳层二阶微扰理论",
+    "notes": "Restricted Open-Shell Second-Order Perturbation Theory on a CSF-ROHF Reference；正文中通常保留 CSF-ROPT2",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "CSFCI",
+    "zh": "基于组态态函数的组态相互作用（CSFCI）",
+    "clean_zh": "基于组态态函数的组态相互作用",
+    "notes": "Configuration State Function Configuration Interaction",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "DKH",
+    "zh": "Douglas–Kroll–Hess 相对论方法（DKH）",
+    "clean_zh": "Douglas–Kroll–Hess 相对论方法",
+    "notes": "Douglas Kroll Hess",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "DPCM",
+    "zh": "介电极化连续介质模型（DPCM）",
+    "clean_zh": "介电极化连续介质模型",
+    "notes": "Dielectric Polarizable Continuum Model",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "DROP",
+    "zh": "基于参考表面投影的离散化空腔方法（DROP）",
+    "clean_zh": "基于参考表面投影的离散化空腔方法",
+    "notes": "Discretization via Reference-Onto-Surface Projection",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "FB",
+    "zh": "Foster–Boys 轨道定域化（FB）",
+    "clean_zh": "Foster–Boys 轨道定域化",
+    "notes": "Foster Boys Orbital Localization",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "FMM",
+    "zh": "快速多极子方法（FMM）",
+    "clean_zh": "快速多极子方法",
+    "notes": "Fast Multipole Method",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "GMRES",
+    "zh": "广义最小残差法（GMRES）",
+    "clean_zh": "广义最小残差法",
+    "notes": "Generalized Minimal Residual Method",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "GOSTSHYP",
+    "zh": "GOSTSHYP（空腔表面镶嵌高斯势模拟静水压方法）",
+    "clean_zh": "空腔表面镶嵌高斯势模拟静水压方法",
+    "notes": "Gaussians On Surface Tesserae Simulate Hydrostatic Pressure；正文中通常保留 GOSTSHYP",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "GS-ROCIS",
+    "zh": "广义自旋限制性开壳层单激发组态相互作用（GS-ROCIS）",
+    "clean_zh": "广义自旋限制性开壳层单激发组态相互作用",
+    "notes": "General-spin Restricted Open-Shell Configuration Interaction Singles",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "GVPT2",
+    "zh": "广义振动二阶微扰理论（GVPT2）",
+    "clean_zh": "广义振动二阶微扰理论",
+    "notes": "Generalized Vibrational Perturbation Theory of Second Order",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "IAO",
+    "zh": "本征原子轨道（IAO）",
+    "clean_zh": "本征原子轨道",
+    "notes": "Intrinsic Atomic Orbitals",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "IBO",
+    "zh": "本征键轨道（IBO）",
+    "clean_zh": "本征键轨道",
+    "notes": "Intrinsic Bond Orbitals",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "IEF-PCM",
+    "zh": "积分方程形式极化连续介质模型（IEF-PCM）",
+    "clean_zh": "积分方程形式极化连续介质模型",
+    "notes": "Integral Equation Formalism Polarizable Continuum Model",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "iSwiG",
+    "zh": "改进的切换高斯离散化空腔（iSwiG）",
+    "clean_zh": "改进的切换高斯离散化空腔",
+    "notes": "Improved Switching/Gaussian",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "LMO",
+    "zh": "定域分子轨道（LMO）",
+    "clean_zh": "定域分子轨道",
+    "notes": "Localized Molecular Orbital",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "LPB",
+    "zh": "线性化 Poisson–Boltzmann（LPB）",
+    "clean_zh": "线性化 Poisson–Boltzmann",
+    "notes": "Linearized Poisson–Boltzmann",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "MOIST",
+    "zh": "MOIST（模块化开源隐式溶剂化工具包）",
+    "clean_zh": "模块化开源隐式溶剂化工具包",
+    "notes": "Modular and Open-source Implicit Solvation Toolkit；正文中通常保留 MOIST",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "MT",
+    "zh": "行进四面体（MT）",
+    "clean_zh": "行进四面体",
+    "notes": "Marching Tetrahedra",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "NLE",
+    "zh": "非局域静电模型（NLE）",
+    "clean_zh": "非局域静电模型",
+    "notes": "Nonlocal Electrostatics",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "OO",
+    "zh": "轨道优化（OO）",
+    "clean_zh": "轨道优化",
+    "notes": "Orbital-optimized",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "PBC",
+    "zh": "周期性边界条件（PBC）",
+    "clean_zh": "周期性边界条件",
+    "notes": "Periodic Boundary Conditions",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "PM",
+    "zh": "Pipek–Mezey 轨道定域化（PM）",
+    "clean_zh": "Pipek–Mezey 轨道定域化",
+    "notes": "Pipek-Mezey Orbital Localization",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "PP",
+    "zh": "赝势（PP）",
+    "clean_zh": "赝势",
+    "notes": "Pseudopotential",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "pV",
+    "zh": "压力–体积功（pV）",
+    "clean_zh": "压力–体积功",
+    "notes": "Pressure–Volume Work",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "RAS",
+    "zh": "限制活性空间（RAS）",
+    "clean_zh": "限制活性空间",
+    "notes": "Restricted Active Space",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "SAS",
+    "zh": "溶剂可及表面（SAS）",
+    "clean_zh": "溶剂可及表面",
+    "notes": "Solvent-Accessible Surface",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "SES",
+    "zh": "溶剂排阻表面（SES）",
+    "clean_zh": "溶剂排阻表面",
+    "notes": "Solvent-Excluded Surface",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "SLIC",
+    "zh": "溶剂化层界面条件（SLIC）",
+    "clean_zh": "溶剂化层界面条件",
+    "notes": "Solvation-Layer Interface Condition；正文中通常保留 SLIC",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "SS(V)PE",
+    "zh": "表面与体积极化静电模拟（SS(V)PE）",
+    "clean_zh": "表面与体积极化静电模拟",
+    "notes": "Surface and Simulation of Volume Polarization for Electrostatics",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "SSC",
+    "zh": "自旋–自旋耦合（SSC）",
+    "clean_zh": "自旋–自旋耦合",
+    "notes": "Spin-Spin Coupling",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "SvdW",
+    "zh": "光滑 van der Waals 表面（SvdW）",
+    "clean_zh": "光滑 van der Waals 表面",
+    "notes": "Smooth van der Waals Surface",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "UCO",
+    "zh": "非限制性对应轨道（UCO）",
+    "clean_zh": "非限制性对应轨道",
+    "notes": "Unrestricted Corresponding Orbital",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "vdW",
+    "zh": "范德华（vdW）",
+    "clean_zh": "范德华",
+    "notes": "van der Waals",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "WBO",
+    "zh": "Wiberg 键级（WBO）",
+    "clean_zh": "Wiberg 键级",
+    "notes": "Wiberg Bond Order",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "WFT",
+    "zh": "波函数理论（WFT）",
+    "clean_zh": "波函数理论",
+    "notes": "Wave Function Theory",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "XMCD",
+    "zh": "X 射线磁圆二色性（XMCD）",
+    "clean_zh": "X 射线磁圆二色性",
+    "notes": "X-ray Magnetic Circular Dichroism",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "XPS",
+    "zh": "X 射线光电子能谱（XPS）",
+    "clean_zh": "X 射线光电子能谱",
+    "notes": "X-ray Photoelectron Spectroscopy",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "ZPE",
+    "zh": "零点能（ZPE）",
+    "clean_zh": "零点能",
+    "notes": "Zero-Point Energy",
+    "kind": "abbr",
+    "source": "orca7_appendix_glossary"
+  },
+  {
+    "en": "SURFF",
+    "zh": "SURFF（ORCA 7 通用力场，不译）",
+    "clean_zh": "SURFF",
+    "notes": "Simple, Universal and Robust Force Field，不译",
+    "kind": "orcaname",
+    "source": "orca7_features"
+  },
+  {
+    "en": "LEDAW",
+    "zh": "LEDAW（局域能量分解自动化分析软件包，不译）",
+    "clean_zh": "LEDAW",
+    "notes": "Integrated Software Suite with GUI for Automating LED Analysis，不译",
+    "kind": "orcaname",
+    "source": "orca7_features"
+  },
+  {
+    "en": "PSA",
+    "zh": "极性表面积（PSA）",
+    "clean_zh": "极性表面积",
+    "notes": "Polar Surface Area",
+    "kind": "abbr",
+    "source": "orca7_features"
+  },
+  {
+    "en": "DHS",
+    "zh": "Dewar–Healy–Stewart 方法（DHS）",
+    "clean_zh": "Dewar–Healy–Stewart 方法",
+    "notes": "用于定位一阶鞍点/过渡态的双端括号法",
+    "kind": "abbr",
+    "source": "orca7_features"
+  },
+  {
+    "en": "ROPT2",
+    "zh": "限制性开壳层二阶微扰理论（ROPT2）",
+    "clean_zh": "限制性开壳层二阶微扰理论",
+    "notes": "Restricted Open-Shell Second-Order Perturbation Theory；正文中通常保留 ROPT2",
+    "kind": "abbr",
+    "source": "orca7_features"
+  },
+  {
+    "en": "DFT/MRCI",
+    "zh": "密度泛函理论/多参考组态相互作用（DFT/MRCI）",
+    "clean_zh": "密度泛函理论/多参考组态相互作用",
+    "notes": "Density Functional Theory / Multireference Configuration Interaction",
+    "kind": "abbr",
+    "source": "orca7_features"
+  },
+  {
+    "en": "AC0",
+    "zh": "线性化绝热连接（AC0）",
+    "clean_zh": "线性化绝热连接",
+    "notes": "Linearized Adiabatic Connection",
+    "kind": "abbr",
+    "source": "orca7_features"
+  },
+  {
+    "en": "NEVPTS",
+    "zh": "单激发 N 电子价态微扰理论（NEVPTS）",
+    "clean_zh": "单激发 N 电子价态微扰理论",
+    "notes": "N-Electron Valence State Perturbation Theory within Singles",
+    "kind": "abbr",
+    "source": "orca7_features"
+  },
+  {
+    "en": "NEVPTX",
+    "zh": "任意阶 N 电子价态微扰理论（NEVPTX）",
+    "clean_zh": "任意阶 N 电子价态微扰理论",
+    "notes": "Arbitrary-order NEVPT(SD) perturbation theory",
+    "kind": "abbr",
+    "source": "orca7_features"
+  },
+  {
+    "en": "XHCFF",
+    "zh": "扩展静水压压缩力场（XHCFF）",
+    "clean_zh": "扩展静水压压缩力场",
+    "notes": "eXtended Hydrostatic Compression Force Field",
+    "kind": "abbr",
+    "source": "orca7_features"
+  },
+  {
+    "en": "CrystalPrep",
+    "zh": "CrystalPrep（ORCA 晶体结构前处理工具，不译）",
+    "clean_zh": "CrystalPrep",
+    "notes": "ORCA 晶体结构前处理与分层建模工具，不译",
+    "kind": "orcaname",
+    "source": "orca7_features"
+  },
+  {
+    "en": "AutoDeltaSCF",
+    "zh": "AutoDeltaSCF（自动化 ΔSCF 光谱计算 Compound 类，不译）",
+    "clean_zh": "AutoDeltaSCF",
+    "notes": "Compound 脚本中用于自动化 DeltaSCF 激发态光谱计算的类，不译",
+    "kind": "orcaname",
+    "source": "orca7_features"
+  },
+  {
+    "en": "DeltaSCF",
+    "zh": "ΔSCF 方法（DeltaSCF）",
+    "clean_zh": "ΔSCF 方法",
+    "notes": "通过 SCF 收敛至非基态电子组态的激发态计算方法",
+    "kind": "abbr",
+    "source": "orca7_features"
+  },
+  {
+    "en": "Bubblepole",
+    "zh": "Bubblepole 近似（基于球形分区与层次多极展开的库仑近似）",
+    "clean_zh": "Bubblepole 近似",
+    "notes": "缩写 BUPO；用于 COS-BUPO/J",
+    "kind": "concept",
+    "source": "orca7_features"
+  },
+  {
+    "en": "COS-BUPO/J",
+    "zh": "COS-BUPO/J（结合球链近似与 Bubblepole 多极展开的线性标度库仑积分方法）",
+    "clean_zh": "COS-BUPO/J",
+    "notes": "ORCA 7 线性标度半数值库仑近似，不译",
+    "kind": "abbr",
+    "source": "orca7_features"
+  },
+  {
+    "en": "GARC",
+    "zh": "GARC（ORCA 广义收缩 ANO 基组家族，不译）",
+    "clean_zh": "GARC",
+    "notes": "含 GARC-ANO(n)、GARC-nZ 等系列，主体名称不译",
+    "kind": "orcaname",
+    "source": "orca7_features"
+  },
+  {
+    "en": "RIC-MRCC",
+    "zh": "重整化内收缩多参考耦合簇（RIC-MRCC）",
+    "clean_zh": "重整化内收缩多参考耦合簇",
+    "notes": "Renormalized Internally Contracted Multireference Coupled Cluster",
+    "kind": "abbr",
+    "source": "orca7_features"
+  },
+  {
+    "en": "r2SCAN",
+    "zh": "r2SCAN（正则化恢复 SCAN meta-GGA 泛函，不译）",
+    "clean_zh": "r2SCAN",
+    "notes": "泛函名，不译；亦作 R2SCAN",
+    "kind": "orcaname",
+    "source": "orca7_features"
+  },
+  {
+    "en": "GPU",
+    "zh": "图形处理器（GPU）",
+    "clean_zh": "图形处理器",
+    "notes": "Graphics Processing Unit；正文中通常保留 GPU",
+    "kind": "abbr",
+    "source": "orca7_features"
+  },
+  {
+    "en": "ORCA Python Interface",
+    "zh": "ORCA Python 接口（OPI）",
+    "clean_zh": "ORCA Python 接口",
+    "notes": "缩写 OPI",
+    "kind": "orcaname",
+    "source": "orca7_features"
+  },
+  {
+    "en": "SmartSCF",
+    "zh": "SmartSCF（ORCA 7 智能 SCF 求解器家族，不译）",
+    "clean_zh": "SmartSCF",
+    "notes": "含 SmartSCF、SmartSCF(AH)、SmartSCF(BFGS)，不译",
+    "kind": "orcaname",
+    "source": "orca7_features"
+  },
+  {
+    "en": "RIJK",
+    "zh": "库仑与交换积分恒等算符分解近似（RIJK）",
+    "clean_zh": "库仑与交换积分恒等算符分解近似",
+    "notes": "Resolution of the Identity for Coulomb (J) and Exchange (K)",
+    "kind": "abbr",
+    "source": "orca7_features"
+  },
+  {
+    "en": "RITrafo",
+    "zh": "RITrafo（基于 RI 变换的分子轨道积分表示，不译）",
+    "clean_zh": "RITrafo",
+    "notes": "ORCA RI-transformed MO integrals 模式，不译",
+    "kind": "orcaname",
+    "source": "orca7_features"
+  },
+  {
+    "en": "Skala",
+    "zh": "Skala（Microsoft 交换相关泛函，不译）",
+    "clean_zh": "Skala",
+    "notes": "Microsoft Skala 交换相关泛函，不译",
+    "kind": "orcaname",
+    "source": "orca7_features"
+  },
+  {
+    "en": "cuEST",
+    "zh": "cuEST（NVIDIA GPU 加速电子结构积分库，不译）",
+    "clean_zh": "cuEST",
+    "notes": "NVIDIA cuEST GPU 加速库，不译",
+    "kind": "orcaname",
+    "source": "orca7_features"
+  }
+]

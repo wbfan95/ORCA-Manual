@@ -1,0 +1,1347 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/essentials/integralhandling.md:4
+msgid "Integral Handling"
+msgstr "积分处理"
+
+#: ../../source/contents/essentials/integralhandling.md:6
+msgid ""
+"As the number of nonzero integrals grows very rapidly and reaches easily "
+"hundreds of millions even with medium sized basis sets in medium sized "
+"molecules, storage of all integrals is not generally feasible. This "
+"desperate situation prevented SCF calculations on larger molecules for quite"
+" some time, so that Almlöf "
+"{cite}`almloef1982comp,almloef1984advanced,almloef1995modern` made the "
+"insightful suggestion to repeat the integral calculation, which was already "
+"the dominant step, in *every SCF cycle* to solve the storage problem. "
+"Naively, one would think that this raises the effort for the calculation to "
+"$n_{\\text{iter} }t_{\\text{integrals} }$ (where $n_{\\text{iter} }$ is the "
+"number of iterations and $t_{\\text{integrals} }$ is the time needed to "
+"generate the nonzero integrals). However, this is not the case because only "
+"the change in the Fock matrix is required from one iteration to the next, "
+"but not the Fock matrix itself. As the calculations starts to converge, more"
+" and more integrals can be skipped. The integral calculation time will still"
+" dominate the calculation quite strongly, so that ways to reduce this burden"
+" are clearly called for. As integrals are calculated in *batches*[^1] the "
+"cost of evaluating the given batch of shells $p, q, r, s$ may be estimated "
+"as:"
+msgstr ""
+"由于非零积分的数量增长极为迅速，即使对中等大小的分子使用中等大小的基组，也很容易达到数亿个，因此存储所有积分通常是不可行的。这一窘境在相当长的时间里阻碍了对较大分子的"
+" SCF 计算，于是 Almlöf "
+"{cite}`almloef1982comp,almloef1984advanced,almloef1995modern` "
+"提出了一个富有洞见的建议：把本来已经是计算中最耗时的积分计算放在*每个 SCF 循环*中重复进行，以解决存储问题。凭直觉，人们会认为这会把计算量提升到 "
+"$n_{\\text{iter} }t_{\\text{integrals} }$（其中 $n_{\\text{iter} }$ "
+"为迭代次数，$t_{\\text{integrals} }$ 为生成非零积分所需的时间）。然而，事实并非如此，因为从一次迭代到下一次迭代只需要 Fock"
+" 矩阵的变化，而不需要 Fock "
+"矩阵本身。随着计算开始收敛，越来越多的积分可以被跳过。积分计算时间仍会在相当程度上主导整个计算，因此显然需要减轻这一负担的办法。由于积分按*批次*[^1]计算，评估给定壳层批次"
+" $p, q, r, s$ 的代价可以估计为："
+
+#: ../../source/contents/essentials/integralhandling.md:8
+msgid ""
+"\\text{cost}\\approx n_{p} n_{q} n_{r} n_{s} \\left({ 2l_{p} +1} "
+"\\right)\\left({ 2l_{q} +1} \\right)\\left({ 2l_{r} +1} \\right)\\left({ "
+"2l_{s} +1} \\right) "
+msgstr ""
+"\\text{cost}\\approx n_{p} n_{q} n_{r} n_{s} \\left({ 2l_{p} +1} "
+"\\right)\\left({ 2l_{q} +1} \\right)\\left({ 2l_{r} +1} \\right)\\left({ "
+"2l_{s} +1} \\right) "
+
+#: ../../source/contents/essentials/integralhandling.md:12
+#, python-brace-format
+msgid ""
+"Here, $n_{p}$ is the number of primitives involved in shell $p$, and $l_{p}$"
+" is the angular momentum for this shell. *Large* integrals are also good "
+"candidates for storage, because small changes in the density that multiply "
+"large integrals are likely to give a nonzero contribution to the changes in "
+"the Fock matrix."
+msgstr ""
+"这里，$n_{p}$ 是壳层 $p$ 中包含的原始高斯函数数目，$l_{p}$ "
+"是该壳层的角动量。*较大*的积分也是适合存储的对象，因为与较大积分相乘的密度的微小变化很可能对 Fock 矩阵的变化产生非零贡献。"
+
+#: ../../source/contents/essentials/integralhandling.md:14
+msgid ""
+"ORCA thus features two possibilities for integral handling, which are "
+"controlled by the variable `SCFMode`. In the mode `Conventional`, all "
+"integrals above a given threshold are stored on disk (in a compressed format"
+" that saves much disk space). In the mode `Direct`, all two-electron "
+"integrals are recomputed in each iteration."
+msgstr ""
+"因此，ORCA 提供了两种积分处理方式，由变量 `SCFMode` 控制。在 `Conventional` "
+"模式下，所有高于给定阈值的积分都存储在磁盘上（采用可节省大量磁盘空间的压缩格式）。在 `Direct` 模式下，所有双电子积分在每次迭代中都重新计算。"
+
+#: ../../source/contents/essentials/integralhandling.md:16
+msgid ""
+"Two further variables are of importance: In the `Conventional` mode the "
+"program may write enormous amounts of data to disk. To ensure this stays "
+"within bounds, the program first performs a so-called \"statistics run\" "
+"that gives a pessimistic estimate of how large the integral files will be. "
+"Oftentimes, the program will overestimate the amount of disk space required "
+"by a factor of two or more. The maximum amount of disk space that is allowed"
+" for the integral files is given by `MaxDisk` (in Megabytes)."
+msgstr ""
+"另外两个变量也很重要：在 `Conventional` "
+"模式下，程序可能向磁盘写入海量数据。为确保数据量处于可控范围，程序首先会进行一次所谓的“统计运行”，对积分文件的大小给出一个悲观的估计。通常，程序对所需磁盘空间的估计会偏大两倍或更多。积分文件允许占用的最大磁盘空间由"
+" `MaxDisk` 指定（单位为 MB）。"
+
+#: ../../source/contents/essentials/integralhandling.md:18
+msgid ""
+"On the other hand, if the integral files in `Conventional` run are small "
+"enough to fit into the central memory, it is faster to do this since it "
+"avoids I/O bottlenecks. The maximum amount of memory allocated for integrals"
+" in this way is specified by `MaxIntMem` (in Megabytes). If the integral "
+"files are larger than `MaxIntMem`, no integrals will be read into memory."
+msgstr ""
+"另一方面，如果 `Conventional` 运行中的积分文件小到能够装入内存，那么将其装入内存会更快，因为这样可以避免 I/O "
+"瓶颈。以这种方式为积分分配的最大内存量由 `MaxIntMem` 指定（单位为 MB）。如果积分文件大于 "
+"`MaxIntMem`，则不会将任何积分读入内存。"
+
+#: ../../source/contents/essentials/integralhandling.md:35
+msgid ""
+"The value of `DirectResetFreq` sets the number of incremental Fock matrix "
+"builds after which the program should perform a full Fock matrix build in a "
+"`Direct` SCF calculation. To prevent numerical instabilities that arise from"
+" accumulated errors in the recursively build Fock matrix, the value should "
+"not be too large, since this will adversely affect the SCF convergence. If "
+"the value is too small, the program will update more frequently, but the "
+"calculation will take considerably longer, since a full Fock matrix build is"
+" more expensive than a recursive one."
+msgstr ""
+"`DirectResetFreq` 的值设定了在 `Direct` SCF 计算中，程序执行多少次增量 Fock 矩阵构建之后应进行一次完整的 Fock"
+" 矩阵构建。为避免递归构建的 Fock 矩阵中累积误差所导致的数值不稳定，该值不宜过大，否则会对 SCF "
+"收敛产生不利影响。若该值过小，程序会更频繁地进行更新，但计算耗时会明显增加，因为完整构建 Fock 矩阵比递归构建代价更高。"
+
+#: ../../source/contents/essentials/integralhandling.md:37
+msgid ""
+"The thresholds `TCut` and `Thresh` also deserve a closer explanation. "
+"`Thresh` is a threshold that determines when to neglect two-electron "
+"integrals. If a given integral is smaller than `Thresh` Eh, it will not be "
+"stored or used in Fock matrix construction. Additionally, contributions to "
+"the Fock matrix that are smaller than `Thresh` Eh will not be calculated in "
+"a `Direct` SCF."
+msgstr ""
+"阈值 `TCut` 和 `Thresh` 也值得进一步说明。`Thresh` 是决定何时忽略双电子积分的阈值。若某个积分小于 `Thresh` "
+"Eh，它将不会被存储，也不会用于 Fock 矩阵构建。此外，在 `Direct` SCF 中，小于 `Thresh` Eh 的 Fock "
+"矩阵贡献将不予计算。"
+
+#: ../../source/contents/essentials/integralhandling.md:39
+#, python-brace-format
+msgid ""
+"Clearly, it would be wasteful to calculate an integral, then find out it is "
+"good for nothing and thus discard it. A useful feature would be an efficient"
+" way to estimate the size of the integral *before it is even calculated*, or"
+" even have an estimate that is a *rigorous upper bound* on the value of the "
+"integral. Häser and Ahlrichs {cite}`haeser1989comp` were the first to "
+"recognize that such an upper bound is actually rather easy to calculate. "
+"They showed that:"
+msgstr ""
+"显然，先计算一个积分、然后发现它毫无用处并将其丢弃，这是一种浪费。一个有用的功能是能够在*积分尚未计算之前*就高效地估计其大小，甚至给出一个对积分值构成*严格上界*的估计。Häser"
+" 和 Ahlrichs {cite}`haeser1989comp` 最先认识到这样的上界实际上相当容易计算。他们证明了："
+
+#: ../../source/contents/essentials/integralhandling.md:41
+msgid ""
+"\\left|{ \\left\\langle { ij\\left|{ kl} \\right.} \\right\\rangle} "
+"\\right|\\leqslant \\sqrt{ \\left\\langle { ij\\left|{ ij} \\right.} "
+"\\right\\rangle} \\sqrt{ \\left\\langle { kl\\left|{ kl} \\right.} "
+"\\right\\rangle} "
+msgstr ""
+"\\left|{ \\left\\langle { ij\\left|{ kl} \\right.} \\right\\rangle} "
+"\\right|\\leqslant \\sqrt{ \\left\\langle { ij\\left|{ ij} \\right.} "
+"\\right\\rangle} \\sqrt{ \\left\\langle { kl\\left|{ kl} \\right.} "
+"\\right\\rangle} "
+
+#: ../../source/contents/essentials/integralhandling.md:45
+msgid "where:"
+msgstr "其中："
+
+#: ../../source/contents/essentials/integralhandling.md:47
+msgid ""
+"\\left\\langle { ij\\left|{ kl} \\right.} \\right\\rangle=\\int{ \\int{ "
+"\\phi_{i} \\left({ \\vec{{r} }_{1} } \\right)\\phi_{j} \\left({ \\vec{{r} "
+"}_{1} } \\right)r_{12}^{-1} \\phi_{k} \\left({ \\vec{{r} }_{2} } "
+"\\right)\\phi_{l} \\left({\\vec{{r} }_{2} } \\right)d\\vec{{r} }_{1} "
+"d\\vec{{r} }_{2} } } "
+msgstr ""
+"\\left\\langle { ij\\left|{ kl} \\right.} \\right\\rangle=\\int{ \\int{ "
+"\\phi_{i} \\left({ \\vec{{r} }_{1} } \\right)\\phi_{j} \\left({ \\vec{{r} "
+"}_{1} } \\right)r_{12}^{-1} \\phi_{k} \\left({ \\vec{{r} }_{2} } "
+"\\right)\\phi_{l} \\left({\\vec{{r} }_{2} } \\right)d\\vec{{r} }_{1} "
+"d\\vec{{r} }_{2} } } "
+
+#: ../../source/contents/essentials/integralhandling.md:51
+msgid ""
+"Thus, in order to compute an upper bound for the integral only the right "
+"hand side of this equation must be known. This involves only two index "
+"quantities, namely the matrix of two center exchange integrals "
+"$\\left\\langle { ij\\left|{ ij} \\right.} \\right\\rangle$. These integrals"
+" are easy and quick to calculate and they are all $\\geqslant$0 so that "
+"there is no trouble with the square root. Thus, one has a powerful device to"
+" avoid computation of small integrals. In an actual calculation, the "
+"Schwartz prescreening is not used on the level of individual basis functions"
+" but on the level of shell batches because integrals are always calculated "
+"in batches. To realize this, the largest exchange integral of a given "
+"exchange integral block is looked for and its square root is stored in the "
+"so called *pre-screening* matrix **K** (that is stored on disk in ORCA). In "
+"a `Direct` SCF this matrix is not recalculated in every cycle, but simply "
+"read from disk whenever it is needed. The matrix of exchange integrals on "
+"the level of individual basis function is used in `Conventional` "
+"calculations to estimate the disk requirements (the \"statistics\" run)."
+msgstr ""
+"因此，要计算该积分的上界，只需知道方程的右端即可。这只涉及带两个指标的量，即双中心交换积分矩阵 $\\left\\langle { ij\\left|{"
+" ij} \\right.} \\right\\rangle$。这些积分容易快速计算，且都 "
+"$\\geqslant$0，因此开方不会带来麻烦。这样就有了一个避免计算小积分的有力手段。在实际计算中，Schwartz "
+"预筛选并不在单个基函数的层面上使用，而是在壳层批次的层面上使用，因为积分总是按批次计算的。为此，程序会在给定的交换积分块中寻找最大的交换积分，并将其平方根存入所谓的*预筛选*矩阵"
+" **K**（在 ORCA 中该矩阵存储在磁盘上）。在 `Direct` SCF "
+"中，该矩阵不会在每个循环中都重新计算，而是在需要时直接从磁盘读取。单个基函数层面的交换积分矩阵则用于 `Conventional` "
+"计算中估算磁盘需求（即“统计”运行）。"
+
+#: ../../source/contents/essentials/integralhandling.md:53
+msgid ""
+"Once it has been determined that a given integral batch survives it may be "
+"calculated as:"
+msgstr "一旦确定某个积分批次通过了筛选，就可以按下式计算："
+
+#: ../../source/contents/essentials/integralhandling.md:55
+msgid ""
+"\\left\\langle { ij\\left|{ kl} \\right.} \\right\\rangle=\\sum\\limits_p { "
+"d_{pi} \\sum\\limits_q { d_{qj} \\sum\\limits_r { d_{kr} \\sum\\limits_s { "
+"d_{sl} \\left\\langle { i_{p} j_{q} \\left|{ k_{r} l_{s} } \\right.} "
+"\\right\\rangle} } } } "
+msgstr ""
+"\\left\\langle { ij\\left|{ kl} \\right.} \\right\\rangle=\\sum\\limits_p { "
+"d_{pi} \\sum\\limits_q { d_{qj} \\sum\\limits_r { d_{kr} \\sum\\limits_s { "
+"d_{sl} \\left\\langle { i_{p} j_{q} \\left|{ k_{r} l_{s} } \\right.} "
+"\\right\\rangle} } } } "
+
+#: ../../source/contents/essentials/integralhandling.md:59
+msgid ""
+"where the sums $p,q,r,s$ run over the primitive Gaussians in each basis "
+"function $i,j,k,l$ and the $d$'s are the contraction coefficients. There are"
+" more powerful algorithms than this one and they are also used in ORCA. "
+"However, if many terms in the sum can be skipped and the total angular "
+"momentum is low, it is still worthwhile to compute contracted integrals in "
+"this straightforward way. In equation "
+"{eq}`eqn:essentials.integralhandling.contractederi`, each primitive integral"
+" batch $\\left\\langle { i_{p} j_{q} \\left|{ k_{r} l_{s} } \\right.} "
+"\\right\\rangle$ contains a prefactor $I_{Gaussians}$ that depends on the "
+"position of the four Gaussians and their orbital exponents. Since a "
+"contracted Gaussian usually has orbital exponents over a rather wide range, "
+"it is clear that many of these primitive integral batches will contribute "
+"negligibly to the final integral values. In order to reduce the overhead, "
+"the parameter `TCut` is introduced. If the common prefactor $I_{pqrs}$ is "
+"smaller than `TCut`, the primitive integral batch is skipped. However, "
+"$I_{pqrs}$ is *not* a rigorous upper bound to the true value of the "
+"primitive integral. Thus, one has to be more conservative with `TCut` than "
+"with `Thresh`. In practice it appears that choosing `TCut=0.01*Thresh` "
+"provides sufficient accuracy, but the user is encouraged to determine the "
+"influence of `TCut` if it is suspected that the accuracy reached in the "
+"integrals is not sufficient."
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:63
+msgid ""
+"If the direct SCF calculation is close to convergence but fails to finally "
+"converge, this maybe related to a numerical problem with the Fock matrix "
+"update procedure -- the accumulated numerical noise from the update "
+"procedure prevents sharp convergence. In this case, set `Thresh` and `TCut` "
+"lower and/or let the calculation more frequently reset the Fock matrix "
+"(`DirectResetFreq`)."
+msgstr ""
+"如果 direct SCF 计算已接近收敛却最终未能收敛，这可能与 Fock "
+"矩阵更新过程中的数值问题有关——更新过程累积的数值噪声使收敛无法干净利落地完成。在这种情况下，可将 `Thresh` 和 `TCut` "
+"调低，并且/或者让计算更频繁地重置 Fock 矩阵（`DirectResetFreq`）。"
+
+#: ../../source/contents/essentials/integralhandling.md:68
+msgid ""
+"For a `Direct` calculation, there is no way to have `Thresh` larger than "
+"`TolE`. If the errors in the Fock matrix are larger than the requested "
+"convergence of the energy, the change in energy can never reach `TolE`. The "
+"program checks for that."
+msgstr ""
+"对于 `Direct` 计算，`Thresh` 不能大于 `TolE`。如果 Fock 矩阵的误差大于对能量收敛所要求的精度，能量变化就永远无法达到 "
+"`TolE`。程序会对此进行检查。"
+
+#: ../../source/contents/essentials/integralhandling.md:70
+msgid ""
+"The actual disk space used for *all* temporary files may easily be larger "
+"than `MaxDisk`. `MaxDisk` only pertains to the two-electron integral files. "
+"Other disk requirements are not currently checked by the program and appear "
+"to be uncritical."
+msgstr ""
+"*所有*临时文件实际占用的磁盘空间很容易超过 `MaxDisk`。`MaxDisk` "
+"只针对双电子积分文件。其他磁盘需求目前不受程序检查，而且看起来并不关键。"
+
+#: ../../source/contents/essentials/integralhandling.md:78
+msgid "Compression and Storage"
+msgstr "压缩与存储"
+
+#: ../../source/contents/essentials/integralhandling.md:80
+msgid ""
+"The data compression and storage options deserve some comment: in a number "
+"of modules including RI-MP2, MDCI, CIS, (D) correction to CIS, etc. the "
+"program uses so called \"Matrix Containers\". This means that the data to be"
+" processed is stored in terms of matrices in files and is accessed by a "
+"double label. A typical example is the exchange operator **K$^{\\textbf{ij} "
+"}$** with matrix elements $K^{ij}(a,b)=(ia|jb)$. Here the indices $i$ and "
+"$j$ refer to occupied orbitals of the reference state and $a$ and $b$ are "
+"empty orbitals of the reference state. Data of this kind may become quite "
+"large (formally $N^4$ scaling). To store the numbers in single precision "
+"cuts down the memory requirements by a factor of two with (usually very) "
+"slight loss in precision. For larger systems one may also gain advantages by"
+" also compressing the data (e.g. use a \"packed\" storage format on disk). "
+"This option leads to additional packing/unpacking work and adds some "
+"overhead. The simple keywords to control this behavior are given in "
+"{numref}`tab:essentials.integralhandling.keywords.simple`. For small "
+"molecules `UCDouble` is probably the best option, while for larger molecules"
+" `UCFloat` or particularly `CFloat` may be the best choice. Compression does"
+" not necessarily slow the calculation down for larger systems since the "
+"total I/O load may be substantially reduced and thus (since CPU is much "
+"faster than disk) the work of packing and unpacking takes less time than to "
+"read much larger files (the packing may reduce disk requirements for larger "
+"systems by approximately a factor of 4 but it has not been extensively "
+"tested so far). There are many factors contributing to the overall wall "
+"clock time in such cases including the total system load. It may thus "
+"require some experimentation to find out with which set of options the "
+"program runs fastest with."
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:83
+msgid ""
+"It is possible that `Float` may lead to unacceptable errors. Thus it is not "
+"the recommended option when MP2 or RI-MP2 gradients or relaxed densities are"
+" computed. For this reason the default is DOUBLE."
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:84
+msgid ""
+"If you have convinced yourself that `Float` is OK, it may save you a factor "
+"of two in both storage and CPU."
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:90
+msgid "Distance-Dependent Pre-Screening"
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:92
+msgid ""
+"The \"Direct\" SCF procedure consists of re-calculating the electron-"
+"electron repulsion integrals in every SCF iteration. Avoiding to store these"
+" integrals is what made SCF calculations on large molecules feasible and "
+"therefore is a cornerstone of modern quantum chemistry. The recalculation is"
+" only feasible in reasonable turnaround times if the calculation of "
+"negligibly small integrals is avoided before calculation. Thus, there needs "
+"to be a reasonably cheap to compute estimate for these integrals that "
+"programs rely on for avoiding the actual integral calculation. This is the "
+"important subject of pre-screening. Pre-screening reduces the number of "
+"integrals to be calculated from O(N$^4$) (exact integrals) or O(N$^3$) (RI "
+"integrals) to O(N$^2$) because in a large molecule, there are only O(N) "
+"significant charge distributions. Of course, it is beneficial if the "
+"integral estimate provides a rigorous upper bound to the actual integral "
+"because in this case it is guaranteed that no contribution to the Fock or "
+"Kohn-Sham matrix that exceeds a pre-defined accuracy threshold is being "
+"missed."
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:94
+msgid ""
+"The by far most popular integral estimate is the Schwartz estimator "
+"introduced by Häser and Ahlrichs:"
+msgstr "迄今为止最流行的积分估计是 Häser 和 Ahlrichs 引入的 Schwartz 估计："
+
+#: ../../source/contents/essentials/integralhandling.md:96
+#, python-brace-format
+msgid ""
+"\\left| (\\mu\\nu|\\kappa\\tau) \\right|_{Schwartz} \\leq "
+"\\sqrt{\\left(\\mu\\nu|\\mu\\nu "
+"\\right)}\\sqrt{\\left(\\kappa\\tau|\\kappa\\tau \\right)} "
+msgstr ""
+"\\left| (\\mu\\nu|\\kappa\\tau) \\right|_{Schwartz} \\leq "
+"\\sqrt{\\left(\\mu\\nu|\\mu\\nu "
+"\\right)}\\sqrt{\\left(\\kappa\\tau|\\kappa\\tau \\right)} "
+
+#: ../../source/contents/essentials/integralhandling.md:100
+msgid ""
+"Thus, all that is required in order to compute this estimate is the pre-"
+"screening matrix"
+msgstr "因此，要计算这一估计，所需要的只是预筛选矩阵"
+
+#: ../../source/contents/essentials/integralhandling.md:102
+#, python-brace-format
+msgid "Q_{\\mu\\nu} = \\sqrt{\\left(\\mu\\nu|\\mu\\nu \\right)} "
+msgstr "Q_{\\mu\\nu} = \\sqrt{\\left(\\mu\\nu|\\mu\\nu \\right)} "
+
+#: ../../source/contents/essentials/integralhandling.md:106
+msgid ""
+"Which is cheap and not memory consuming. We note in passing that, since "
+"integrals are calculated in batches involving four shells, the pre-screening"
+" matrix is also shell contracted, meaning the maximum element over the "
+"members of both shells is taken as actual pre-screening element. The "
+"extension to RI integrals is trivial and will therefore not be written out "
+"here."
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:108
+#, python-brace-format
+msgid ""
+"The Schwartz estimate is used in practically every quantum chemistry "
+"program. Despite its success, it also has shortcomings. These shortcomings "
+"are best understood by considering that a given charge distribution "
+"$\\mu\\nu$ has a multipole structure. At sufficient distance, the "
+"interaction of the distributions $\\mu\\nu$ and $\\kappa\\tau$ therefore "
+"have a distance dependence that depends on the multipolar structure of the "
+"two distributions. For example, the monopole-monopole interaction goes as "
+"R${-1}$ (R being the distance between the centers of the two distributions),"
+" dipole-dipole interaction fall off as R$^{-3}$ etc. Evidently, there is no "
+"distance dependence in the Schwartz estimate and consequently, it will have "
+"a tendency to strongly overestimate integrals that involve non-negligible "
+"but distant charge distributions."
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:113
+msgid ""
+"Demonstration how the Schwartz-estimate can drastically overestimate "
+"integrals. The red trace is the Schwartz-estimate while the black trace is "
+"the actual interaction of two one-center fs charge distributions as a "
+"function of distance."
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:116
+msgid ""
+"Historically, a different, related estimator has been popular in the early "
+"days of direct SCF. This is the overlap estimator (OVLR-estimate). Consider "
+"the two-electron integral:"
+msgstr "历史上，在 direct SCF 的早期，另一种相关的估计方法曾很流行。这就是重叠估计（OVLR 估计）。考虑双电子积分："
+
+#: ../../source/contents/essentials/integralhandling.md:118
+msgid ""
+"\\left(\\mu\\nu \\middle| \\kappa\\tau \\right) = "
+"\\int_{}^{}{\\int_{}^{}{\\frac{\\mu(\\mathbf{r}_{1})\\nu(\\mathbf{r}_{1})\\kappa(\\mathbf{r}_{2})\\tau(\\mathbf{r}_{2})}{\\left|"
+" \\mathbf{r}_{1} - \\mathbf{r}_{2} "
+"\\right|}d\\mathbf{r}_{1}d\\mathbf{r}_{2}}} "
+msgstr ""
+"\\left(\\mu\\nu \\middle| \\kappa\\tau \\right) = "
+"\\int_{}^{}{\\int_{}^{}{\\frac{\\mu(\\mathbf{r}_{1})\\nu(\\mathbf{r}_{1})\\kappa(\\mathbf{r}_{2})\\tau(\\mathbf{r}_{2})}{\\left|"
+" \\mathbf{r}_{1} - \\mathbf{r}_{2} "
+"\\right|}d\\mathbf{r}_{1}d\\mathbf{r}_{2}}} "
+
+#: ../../source/contents/essentials/integralhandling.md:122
+msgid ""
+"And pretend that we can replace the inverse electronic distance by an "
+"effective distance between the two charge distributions:"
+msgstr "并假定可以用两个电荷分布之间的有效距离来代替电子间距离的倒数："
+
+#: ../../source/contents/essentials/integralhandling.md:124
+#, python-brace-format
+msgid "\\left| \\mathbf{r}_{1} - \\mathbf{r}_{2} \\right| \\rightarrow R_{eff} "
+msgstr "\\left| \\mathbf{r}_{1} - \\mathbf{r}_{2} \\right| \\rightarrow R_{eff} "
+
+#: ../../source/contents/essentials/integralhandling.md:128
+msgid "In this case, the integral simply becomes:"
+msgstr "此时，积分就简单地变为："
+
+#: ../../source/contents/essentials/integralhandling.md:130
+msgid ""
+"\\left(\\mu\\nu \\middle| \\kappa\\tau \\right) = "
+"\\frac{S_{\\mu\\nu}S_{\\kappa\\tau}}{R_{eff}} "
+msgstr ""
+"\\left(\\mu\\nu \\middle| \\kappa\\tau \\right) = "
+"\\frac{S_{\\mu\\nu}S_{\\kappa\\tau}}{R_{eff}} "
+
+#: ../../source/contents/essentials/integralhandling.md:134
+msgid ""
+"With S being the overlap integral. The estimator is then obtained by taking "
+"the maximum absolute element of the overlap matrix elements over the members"
+" of the involved shells."
+msgstr "其中 S 为重叠积分。该估计通过在所涉及壳层的所有成员上取重叠矩阵元的最大绝对值而得到。"
+
+#: ../../source/contents/essentials/integralhandling.md:136
+msgid ""
+"\\left| (\\mu\\nu|\\kappa\\tau) \\right|_{OVLR} = "
+"\\frac{{\\widetilde{S}}_{\\mu\\nu}{\\widetilde{S}}_{\\kappa\\tau}}{R_{eff}} "
+msgstr ""
+"\\left| (\\mu\\nu|\\kappa\\tau) \\right|_{OVLR} = "
+"\\frac{{\\widetilde{S}}_{\\mu\\nu}{\\widetilde{S}}_{\\kappa\\tau}}{R_{eff}} "
+
+#: ../../source/contents/essentials/integralhandling.md:140
+msgid "The effective distance is:"
+msgstr "有效距离为："
+
+#: ../../source/contents/essentials/integralhandling.md:142
+#, python-brace-format
+msgid "R_{eff} = R_{\\mu\\nu,\\kappa\\tau} - {ext}_{\\mu\\nu} - {ext}_{\\mu\\nu,\\kappa\\tau} "
+msgstr "R_{eff} = R_{\\mu\\nu,\\kappa\\tau} - {ext}_{\\mu\\nu} - {ext}_{\\mu\\nu,\\kappa\\tau} "
+
+#: ../../source/contents/essentials/integralhandling.md:146
+msgid "The estimator is applied if"
+msgstr "当满足以下条件时采用该估计"
+
+#: ../../source/contents/essentials/integralhandling.md:148
+#, python-brace-format
+msgid "R_{eff} > 1 "
+msgstr "R_{eff} > 1 "
+
+#: ../../source/contents/essentials/integralhandling.md:152
+#, python-brace-format
+msgid ""
+"And defaults back to the Schwartz estimate otherwise. In this equation "
+"$R_{\\mu\\nu,\\kappa\\tau} = \\left| R_{\\mu\\nu} - R_{\\kappa\\tau} "
+"\\right|$ is the distance between the centers of the two charge "
+"distributions ($R_{\\mu\\nu} = \\left\\langle \\mu \\vee r \\vee \\nu "
+"\\right\\rangle$) and ${ext}_{\\mu\\nu}$ is the extent of a charge "
+"distribution which is discussed in detail in the section on multipole "
+"approximations. In a nutshell ${ext}_{\\mu\\nu}$ defines a radius outside of"
+" which the product $\\mu(r)\\nu(r)$ is zero. Thus, the condition $R_{eff} > "
+"1$ is the multipole permissible criterion. If it is met, the charge "
+"distributions are non-overlapping and the multipole estimate is convergent."
+msgstr ""
+"否则退回 Schwartz 估计。在此方程中，$R_{\\mu\\nu,\\kappa\\tau} = \\left| R_{\\mu\\nu} - "
+"R_{\\kappa\\tau} \\right|$ 是两个电荷分布中心之间的距离（$R_{\\mu\\nu} = \\left\\langle "
+"\\mu \\vee r \\vee \\nu \\right\\rangle$），而 ${ext}_{\\mu\\nu}$ "
+"是电荷分布的延展范围，相关内容将在多极近似一节中详细讨论。简而言之，${ext}_{\\mu\\nu}$ 定义了一个半径，超出该半径后乘积 "
+"$\\mu(r)\\nu(r)$ 为零。因此，条件 $R_{eff} > 1$ 就是多极允许判据。若满足该条件，则电荷分布互不重叠，多极估计是收敛的。"
+
+#: ../../source/contents/essentials/integralhandling.md:154
+msgid ""
+"Based on this realization, Ochsenfeld and co-workers have developed a series"
+" of integral estimators that are designed to take this distance dependence "
+"into account. In their initial work, Lambrecht and Ochsenfeld provided a "
+"concise analysis of the multipolar structure of the charge distribution. "
+"After some experimentation, they settled on proposing **the QQR-estimator** "
+"which is a good compromise in terms of computational cost and efficiency in "
+"eliminating small contributions:"
+msgstr ""
+"基于这一认识，Ochsenfeld 及其合作者开发了一系列旨在考虑这种距离依赖性的积分估计方法。在最初的工作中，Lambrecht 和 "
+"Ochsenfeld 对电荷分布的多极结构进行了简洁的分析。经过一些试验后，他们最终提出了 **QQR "
+"估计**，它在计算代价和消除小贡献的效率之间是一个很好的折中："
+
+#: ../../source/contents/essentials/integralhandling.md:156
+msgid ""
+"\\left| (\\mu\\nu|\\kappa\\tau) \\right|_{QQR} = "
+"\\frac{Q_{\\mu\\nu}Q_{\\kappa\\tau}}{R_{eff}} "
+msgstr ""
+"\\left| (\\mu\\nu|\\kappa\\tau) \\right|_{QQR} = "
+"\\frac{Q_{\\mu\\nu}Q_{\\kappa\\tau}}{R_{eff}} "
+
+#: ../../source/contents/essentials/integralhandling.md:160
+#, python-brace-format
+msgid ""
+"Which is applied if $R_{eff} > 1$, as above. This estimate is not completely"
+" rigorous, but still very safe because it assumes monopole moments on the "
+"two charge distributions. The Schwartz-integral instead of the overlap "
+"integral is assumed to mimic the multipole structure of the charge "
+"distributions."
+msgstr ""
+"与上面一样，它在 $R_{eff} > 1$ 时被采用。这一估计并非完全严格，但仍然非常安全，因为它假定两个电荷分布带有单极矩，并用 Schwartz "
+"积分而不是重叠积分来模拟电荷分布的多极结构。"
+
+#: ../../source/contents/essentials/integralhandling.md:162
+msgid ""
+"Since experience indicates that the QQR estimator is not eliminating "
+"significantly more integrals than the Schwartz-estimate, Thompson and "
+"Ochsenfeld proposed a refined estimator that they refer to as \"CSAM\". It "
+"is given by:"
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:164
+#, python-brace-format
+msgid ""
+"\\left| (\\mu\\nu|\\kappa\\tau) \\right|_{CSAM} = "
+"Q_{\\mu\\nu}Q_{\\kappa\\tau}\\max\\left(T_{\\mu\\kappa}T_{\\nu\\tau},T_{\\mu\\tau}T_{\\nu\\kappa}"
+" \\right) "
+msgstr ""
+"\\left| (\\mu\\nu|\\kappa\\tau) \\right|_{CSAM} = "
+"Q_{\\mu\\nu}Q_{\\kappa\\tau}\\max\\left(T_{\\mu\\kappa}T_{\\nu\\tau},T_{\\mu\\tau}T_{\\nu\\kappa}"
+" \\right) "
+
+#: ../../source/contents/essentials/integralhandling.md:168
+msgid ""
+"Where the T-matrix elements are shell maxima of the two-center Coulomb pre-"
+"screening integrals:"
+msgstr "其中 T 矩阵元是双中心库仑预筛选积分的壳层最大值："
+
+#: ../../source/contents/essentials/integralhandling.md:170
+msgid ""
+"T_{\\mu\\kappa} = "
+"\\frac{\\sqrt{(\\mu\\mu|\\kappa\\kappa)}}{\\sqrt{Q_{\\mu\\mu}Q_{\\kappa\\kappa}}}"
+" "
+msgstr ""
+"T_{\\mu\\kappa} = "
+"\\frac{\\sqrt{(\\mu\\mu|\\kappa\\kappa)}}{\\sqrt{Q_{\\mu\\mu}Q_{\\kappa\\kappa}}}"
+" "
+
+#: ../../source/contents/essentials/integralhandling.md:174
+msgid ""
+"The T-factors bring in the distance dependence of the estimated integral."
+msgstr "T 因子为被估计的积分引入了距离依赖性。"
+
+#: ../../source/contents/essentials/integralhandling.md:176
+msgid ""
+"Finally, there is a multipole estimator that takes the lowest multipole "
+"moment of each charge distribution into account."
+msgstr "最后，还有一种多极估计方法，它考虑了每个电荷分布的最低多极矩。"
+
+#: ../../source/contents/essentials/integralhandling.md:178
+msgid ""
+"\\left| (\\mu\\nu|\\kappa\\tau) \\right|_{multipole} = "
+"max\\left(\\frac{M_{Lmin,m}^{\\mu\\nu}M_{Lmin',m'}^{\\kappa\\tau}}{R^{Lmin +"
+" Lmin^{'} + 1}} \\right) "
+msgstr ""
+"\\left| (\\mu\\nu|\\kappa\\tau) \\right|_{multipole} = "
+"max\\left(\\frac{M_{Lmin,m}^{\\mu\\nu}M_{Lmin',m'}^{\\kappa\\tau}}{R^{Lmin +"
+" Lmin^{'} + 1}} \\right) "
+
+#: ../../source/contents/essentials/integralhandling.md:182
+msgid ""
+"Some idea about the tightness of the estimators can be seen from the "
+"following plot:"
+msgstr "从下图中可以对这些估计方法的紧致程度有一个大致了解："
+
+#: ../../source/contents/essentials/integralhandling.md:187
+msgid ""
+"Tightness of various integral estimators for the model system (glycine)$_3$ "
+"with the def2-SVP basis set."
+msgstr "对使用 def2-SVP 基组的模型体系 (glycine)$_3$ 而言，各种积分估计方法的紧致程度。"
+
+#: ../../source/contents/essentials/integralhandling.md:190
+msgid ""
+"One can see that the Schwartz-estimator is rigorous and the QQR estimator is"
+" nearly rigorous but not very much tighter. The OVLR estimator appears to be"
+" the by far tightest estimate but is scattering evenly above and below the "
+"correct value. CSAM leads to some underestimation of the integral values and"
+" appears to be slightly tighter than QQR. The lowest multipole estimate is "
+"ridiculous and of unusable quality."
+msgstr ""
+"可以看到，Schwartz 估计是严格的，QQR 估计接近严格但紧致程度没有明显提高。OVLR "
+"估计看起来是迄今为止最紧的估计，但其数值均匀地散布在正确值的上下两侧。CSAM 会低估积分值，看起来比 QQR "
+"略紧。最低多极估计则非常糟糕，质量根本无法使用。"
+
+#: ../../source/contents/essentials/integralhandling.md:192
+#, python-brace-format
+msgid ""
+"Whether the revised estimators lead to actual computational savings can be "
+"seen in a model calculation on (glycine)$_{15}$/def2-SVP:"
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:201
+#, python-brace-format
+msgid ""
+"Actual computation times and total Hartree-Fock energies for "
+"(glycine)$_{15}$ under the influence of different integral estimators."
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:204
+msgid ""
+"The results show that only CSAM leads to savings on the order of 10%, "
+"although at the loss of some accuracy which in this example amounts to about"
+" 0.01 micro-Eh. The origin of the limited savings are certainly related to "
+"the fact that the lowest multipole of a two-center charge distribution is "
+"equal to the overlap integral between the two distributions. Thus, as soon "
+"as two basis functions have an overlap, they will have a monopole moment and"
+" the decay of the interaction between two such charge distributions is only "
+"R^-1^ which falls off so slowly that it is not of practical relevance in the"
+" elimination of small integrals."
+msgstr ""
+"结果表明，只有 CSAM 能带来约 10% 的节省，但会损失一些精度，在本例中约为 0.01 micro-"
+"Eh。节省有限的原因无疑与如下事实有关：双中心电荷分布的最低多极矩等于两个分布之间的重叠积分。因此，只要两个基函数有重叠，它们就会有单极矩，而两个这样的电荷分布之间相互作用的衰减只有"
+" R^-1^，衰减如此之慢，以至于在消除小积分方面没有实际意义。"
+
+#: ../../source/contents/essentials/integralhandling.md:206
+msgid "The following input triggers the different estimates:"
+msgstr "下面的输入可触发不同的估计方法："
+
+#: ../../source/contents/essentials/integralhandling.md:219
+msgid ""
+"In practice OVLR and Multipole are highly unstable and are not recommended"
+msgstr "在实践中，OVLR 和 Multipole 非常不稳定，不推荐使用"
+
+#: ../../source/contents/essentials/integralhandling.md:220
+msgid "The integral estimates are NOT yet available for RI integrals."
+msgstr "积分估计目前尚不能用于 RI 积分。"
+
+#: ../../source/contents/essentials/integralhandling.md:223
+msgid "**Relevant Papers:**"
+msgstr "**相关文献：**"
+
+#: ../../source/contents/essentials/integralhandling.md:237
+msgid "The \"BubblePole\" Approximation"
+msgstr "“BubblePole”近似"
+
+#: ../../source/contents/essentials/integralhandling.md:240
+msgid "Theory"
+msgstr "理论"
+
+#: ../../source/contents/essentials/integralhandling.md:242
+#, python-brace-format
+msgid ""
+"The algorithms for Fock matrix construction in ORCA have been optimized to "
+"the point where the COSX approximation scales linearly with system size and "
+"so does the XC integration. Thus, asymptotically the quadratic scaling of "
+"the Coulomb term is dominating the Fock matrix construction time in very "
+"large systems. It is well-known that the introduction of hierarchical "
+"multipole approximations to the integrals can bring down the scaling of the "
+"Coulomb term to linear or near linear. This is the subject of the fast "
+"multipole method (FMM) approximation.{cite}`Greengard1987, colinet2025fmm, "
+"WHITE19948` The FMM approximation has been introduced in ORCA for the "
+"calculation of the point charge contribution to embedding calculations and "
+"significantly brings down the execution time."
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:244
+msgid ""
+"While it may seem tempting to also introduce the FMM approximation in the "
+"quantum-quantum charge interactions, the ORCA developers have taken a "
+"different route. In FMM algorithms, real space is divided into hierarchical "
+"boxes followed by the calculation of the multipole interaction between boxes"
+" provided that a multipole allowedness criterion is met."
+msgstr ""
+"虽然把 FMM 近似同样引入量子-量子电荷相互作用看起来很有吸引力，但 ORCA 开发者选择了另一条路线。在 FMM "
+"算法中，实空间被划分为分层的盒子，随后在满足多极允许判据的前提下计算盒子之间的多极相互作用。"
+
+#: ../../source/contents/essentials/integralhandling.md:246
+msgid ""
+"While it has been proven to work by several authors, it appeared to us that "
+"the boxing algorithm is not very natural to chemistry and leads to a number "
+"of problems that we intended to avoid in our alternative development."
+msgstr ""
+"尽管几位作者已经证明该方法是可行的，但在我们看来，这种盒子划分算法并不太符合化学的实际情况，并且会带来一系列我们希望在另一条开发路线中避免的问题。"
+
+#: ../../source/contents/essentials/integralhandling.md:248
+#, python-brace-format
+msgid ""
+"The BubblePole (BUPO) approximation{cite}`neese2025bupo` is based on a "
+"different partitioning that is based on spheres (\"Bubbles\"). These bubbles"
+" fully enclose collections of \"quantum objects\". These quantum objects may"
+" be shell-pairs, auxiliary basis function shells or also point charges, "
+"where the latter are pregrouped into batches if they represent an electron "
+"density on a real-space integration grid. The criterion for grouping a "
+"number of such objects together is spatial proximity. Since shell pairs and "
+"auxiliary shells are charge distributions, they have a spatial extent which "
+"must be taken into account in the group assembly algorithm. Taking the "
+"example of shell pairs, each surviving shell is assigned a shell pair center"
+" $R_{\\mu\\nu}$ and an extent ${ext}_{\\mu\\nu}$. In the case of point "
+"charges, the spatial extent is zero. The precise definitions of these "
+"quantities are unique to ORCA and are fully discussed in the literature."
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:250
+msgid ""
+"The BUPO algorithm then uses a variant of the Kmeans algorithm to group a "
+"predefined number of objects (e.g. 150) into each \"bottom level\" bubble. "
+"The bubble center is the arithmetic mean of all enclosed objects and the "
+"bubble radius is adjusted such that all objects are fully enclosed together "
+"with their extents. This ensures that there is no \"leakage\" of probability"
+" density outside of each bubble."
+msgstr ""
+"随后，BUPO 算法使用 Kmeans 算法的一种变体，把预定数量的对象（例如 150 "
+"个）归入每个“底层”气泡。气泡中心是所有被包含对象的算术平均值，气泡半径则经过调整，使所有对象连同其延展范围都被完全包含在内。这确保了概率密度不会“泄漏”到每个气泡之外。"
+
+#: ../../source/contents/essentials/integralhandling.md:252
+msgid ""
+"After setting up the bottom level bubbles, a bubble hierarchy is created in "
+"which multipoles are translated from the one bubble layer to the next. "
+"Super-bubbles contain lower-level bubbles (typically around three), until at"
+" the top layer, there only is a single bubble that encloses the entire "
+"molecule. This only happens once initially during system setup."
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:254
+msgid ""
+"In the present ORCA implementation, the BUPO algorithm has been combined "
+"with ORCA's most efficient Coulomb-construction algorithm -- the Split-RI-J "
+"algorithm. In the resulting RI-BUPO-J algorithm, the near-field is treated "
+"with the Split-RI-J method and the far-field by the hierarchical "
+"construction. The RI-J method generally contains three significant steps"
+msgstr ""
+"在目前的 ORCA 实现中，BUPO 算法与 ORCA 最高效的库仑构建算法——Split-RI-J 算法——结合在了一起。在由此得到的 RI-"
+"BUPO-J 算法中，近场用 Split-RI-J 方法处理，远场则用分层构建处理。RI-J 方法通常包含三个重要步骤"
+
+#: ../../source/contents/essentials/integralhandling.md:256
+msgid "\"Projection\" of the density on the auxiliary basis set:"
+msgstr "将密度“投影”到辅助基组上："
+
+#: ../../source/contents/essentials/integralhandling.md:258
+msgid "g_{K} = \\sum_{\\mu\\nu}^{}{P_{\\mu\\nu}\\left(\\mu\\nu|K \\right)} "
+msgstr "g_{K} = \\sum_{\\mu\\nu}^{}{P_{\\mu\\nu}\\left(\\mu\\nu|K \\right)} "
+
+#: ../../source/contents/essentials/integralhandling.md:262
+msgid "Solution of linear equations to get the aux-basis density:"
+msgstr "求解线性方程组以得到辅助基组密度："
+
+#: ../../source/contents/essentials/integralhandling.md:264
+msgid "P_{K} = \\sum_{L}^{}{\\left(V^{- 1} \\right)_{KL}g_{L}} "
+msgstr "P_{K} = \\sum_{L}^{}{\\left(V^{- 1} \\right)_{KL}g_{L}} "
+
+#: ../../source/contents/essentials/integralhandling.md:268
+msgid "Assembly of the Coulomb matrix:"
+msgstr "组装库仑矩阵："
+
+#: ../../source/contents/essentials/integralhandling.md:270
+msgid "J_{\\mu\\nu} = \\sum_{K}^{}{P_{K}\\left(\\mu\\nu|K \\right)} "
+msgstr "J_{\\mu\\nu} = \\sum_{K}^{}{P_{K}\\left(\\mu\\nu|K \\right)} "
+
+#: ../../source/contents/essentials/integralhandling.md:274
+msgid ""
+"The second step is computationally negligible and proceeds very efficienctly"
+" via the Cholesky decomposition. It is not linear scaling but about three to"
+" four orders of magnitude cheaper than the other steps such that for all "
+"treatable system sizes, it is insignificant. In the first step, the "
+"multipole approximation is applied to the density in the orbital basis and "
+"therefore the bubbles contain shell-pairs from the basis sets and multipoles"
+" derived from the molecular density expanded in the basis set. In the third "
+"step, the bubbles contain auxiliary basis shell pairs and multipoles derived"
+" from the aux-basis density. The subtleties that derive from this "
+"construction are discussed in detail in the original publication."
+msgstr ""
+"第二步在计算上可以忽略不计，通过 Cholesky "
+"分解即可非常高效地完成。它虽然不是线性标度，但比其他步骤便宜约三到四个数量级，因此对于所有可处理的体系大小而言都无关紧要。在第一步中，多极近似被应用于轨道基组下的密度，因此气泡中包含来自基组的壳层对以及由以基组展开的分子密度导出的多极。在第三步中，气泡中包含辅助基组壳层对以及由辅助基组密度导出的多极。这种构建方式带来的细微之处在原始文献中有详细讨论。"
+
+#: ../../source/contents/essentials/integralhandling.md:276
+msgid ""
+"The numerical results indicate that RI-BUPO-J is asymptotically linear "
+"scaling with system size. On linear chains, the crossover with the Split-"
+"RI-J algorithm occurs at around 30-40 glycine units. In three dimensional "
+"systems, it will be significantly later. Hence, a real advantage of the RI-"
+"BUPO/J algorithm over Split-RI-J will only occur for very large systems. "
+"This is not due to shortcomings of the BUPO construction but is testimony of"
+" the exceptional efficiency of Split-RI-J."
+msgstr ""
+"数值结果表明，RI-BUPO-J 随体系大小渐近线性标度。在线性链上，它与 Split-RI-J 算法的交叉点出现在约 30-40 "
+"个甘氨酸单元处。在三维体系中，交叉点会明显更靠后。因此，RI-BUPO/J 算法相对 Split-RI-J 的真正优势只会在非常大的体系中体现。这并不是"
+" BUPO 构建存在不足，而恰恰证明了 Split-RI-J 异乎寻常的高效。"
+
+#: ../../source/contents/essentials/integralhandling.md:281
+msgid ""
+"Numerical results for the regular RI-J algorithm, Split-RI-J and RI-BUPO-J "
+"on linear glycine chains with basis sets of increasing quality."
+msgstr "常规 RI-J 算法、Split-RI-J 和 RI-BUPO-J 在线性甘氨酸链上使用质量递增基组的数值结果。"
+
+#: ../../source/contents/essentials/integralhandling.md:284
+msgid ""
+"It is also possible to combine the BUPO algorithm with a variant of the "
+"chain-of-spheres algorithm applied to the Coulomb interaction contribution "
+"to the Fock or Kohn-Sham matrix (COSJ). This seminumeric method proceeds in "
+"two steps:"
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:286
+msgid "Analytic evaluation of the shell pair potential as"
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:288
+msgid ""
+"V_{g}^{\\mu\\nu} = \\int "
+"dr\\frac{\\mu\\left(r\\right)\\nu\\left(r\\right)}{\\left|r - r_{g}\\right|}"
+" "
+msgstr ""
+"V_{g}^{\\mu\\nu} = \\int "
+"dr\\frac{\\mu\\left(r\\right)\\nu\\left(r\\right)}{\\left|r - r_{g}\\right|}"
+" "
+
+#: ../../source/contents/essentials/integralhandling.md:292
+msgid "and numeric completion of the Coulomb matrix element by"
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:294
+msgid ""
+"J_{\\mu\\nu} = \\sum_{g\\in "
+"\\mathcal{G}}w_{g}\\rho_{g}^{\\mathrm{tot}}V_{g}^{\\mu\\nu}\\,, "
+msgstr ""
+"J_{\\mu\\nu} = \\sum_{g\\in "
+"\\mathcal{G}}w_{g}\\rho_{g}^{\\mathrm{tot}}V_{g}^{\\mu\\nu}\\,, "
+
+#: ../../source/contents/essentials/integralhandling.md:298
+msgid ""
+"where $g$ is an index of grid points in the real-space grid $\\mathcal{G}$, "
+"$w_{g}$ is a weight factor indicating the volume element of the grid point, "
+"and $\\rho_{g}^{\\mathrm{tot}}$ is the total electron density on the grid. A"
+" conceptual difference from the COSJ algorithm typically found in the "
+"literature is the calculation of the potential for the shell pair instead of"
+" the total density. This effectively swaps the analytic and numeric "
+"integrations in the seminumeric approach, which is necessary to combine the "
+"method with the BUPO concept."
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:300
+#, python-brace-format
+msgid ""
+"BUPO is applied in step two of COSJ. The real-space grid in ORCA is "
+"partitioned into batches $\\mathcal{B}$ to enable efficient parallel "
+"processing. The sum over grid points becomes"
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:302
+msgid ""
+"\\sum_{g\\in \\mathcal{G}} = \\sum_{\\mathcal{B}\\subseteq "
+"\\mathcal{G}}\\sum_{g\\in \\mathcal{B}}\\,. "
+msgstr ""
+"\\sum_{g\\in \\mathcal{G}} = \\sum_{\\mathcal{B}\\subseteq "
+"\\mathcal{G}}\\sum_{g\\in \\mathcal{B}}\\,. "
+
+#: ../../source/contents/essentials/integralhandling.md:306
+msgid ""
+"The object contained in the lowest-level bubbles of the BUPO hierarchy are "
+"these predetermined grid batches. Otherwise, the combined algorithm "
+"functions in the same way as described before."
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:309
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/contents/essentials/integralhandling.md:311
+#, python-format
+msgid ""
+"The BUPO approximation can be invoked via the `!RI-BUPO/J` simple input "
+"keyword. Further options for BUPO can be controlled via the `%shark` block. "
+"However, we do **NOT** recommend to change the defaults."
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:317
+msgid "Detailed parameter definitions:"
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:347
+msgid "Angular Momentum Limits"
+msgstr "角动量上限"
+
+#: ../../source/contents/essentials/integralhandling.md:349
+msgid ""
+"Energies and gradients in ORCA can now (starting from ORCA 6.1) be performed"
+" up to L=10 in the orbital and aux basis sets. Note that the nomenclature "
+"changed to the accepted spectroscopic notation:"
+msgstr ""
+"从 ORCA 6.1 开始，ORCA 中的能量和梯度计算在轨道基组与辅助基组中最高可支持到 L=10。请注意，命名方式已改为通用的光谱学记号："
+
+#: ../../source/contents/essentials/integralhandling.md:354
+msgid "Spectroscopic notation for angular momenta up to L = 10."
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:357
+msgid "L = 0"
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:358
+msgid "1"
+msgstr "1"
+
+#: ../../source/contents/essentials/integralhandling.md:359
+msgid "2"
+msgstr "2"
+
+#: ../../source/contents/essentials/integralhandling.md:360
+msgid "3"
+msgstr "3"
+
+#: ../../source/contents/essentials/integralhandling.md:361
+msgid "4"
+msgstr "4"
+
+#: ../../source/contents/essentials/integralhandling.md:362
+msgid "5"
+msgstr "5"
+
+#: ../../source/contents/essentials/integralhandling.md:363
+msgid "6"
+msgstr "6"
+
+#: ../../source/contents/essentials/integralhandling.md:364
+msgid "7"
+msgstr "7"
+
+#: ../../source/contents/essentials/integralhandling.md:365
+msgid "8"
+msgstr "8"
+
+#: ../../source/contents/essentials/integralhandling.md:366
+msgid "9"
+msgstr "9"
+
+#: ../../source/contents/essentials/integralhandling.md:367
+msgid "10"
+msgstr "10"
+
+#: ../../source/contents/essentials/integralhandling.md:369
+msgid "S"
+msgstr "S"
+
+#: ../../source/contents/essentials/integralhandling.md:370
+msgid "P"
+msgstr "P"
+
+#: ../../source/contents/essentials/integralhandling.md:371
+msgid "D"
+msgstr "D"
+
+#: ../../source/contents/essentials/integralhandling.md:372
+msgid "F"
+msgstr "F"
+
+#: ../../source/contents/essentials/integralhandling.md:373
+msgid "G"
+msgstr "G"
+
+#: ../../source/contents/essentials/integralhandling.md:374
+msgid "H"
+msgstr "H"
+
+#: ../../source/contents/essentials/integralhandling.md:375
+msgid "I"
+msgstr "I"
+
+#: ../../source/contents/essentials/integralhandling.md:376
+msgid "K"
+msgstr "K"
+
+#: ../../source/contents/essentials/integralhandling.md:377
+msgid "L"
+msgstr "L"
+
+#: ../../source/contents/essentials/integralhandling.md:378
+msgid "M"
+msgstr "M"
+
+#: ../../source/contents/essentials/integralhandling.md:379
+msgid "N"
+msgstr "N"
+
+#: ../../source/contents/essentials/integralhandling.md:384
+msgid "no j-functions! The program will reject it."
+msgstr "没有 j 函数！程序会将其拒绝。"
+
+#: ../../source/contents/essentials/integralhandling.md:385
+msgid ""
+"L is reserved for combined s,p shells for historical reasons. If you want to"
+" input L=8 functions, simply use the symbol \"8\" instead of \"L\""
+msgstr "由于历史原因，L 被保留用于组合的 s,p 壳层。如果想输入 L=8 的函数，只需使用符号“8”而不是“L”"
+
+#: ../../source/contents/essentials/integralhandling.md:388
+msgid ""
+"Here is an example of how to use the angular momentum definition in an "
+"example of a user-specified basis set:"
+msgstr "下面这个例子展示了如何在用户自定义基组中使用角动量定义："
+
+#: ../../source/contents/essentials/integralhandling.md:501
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/essentials/integralhandling.md:506
+msgid "Simple input keywords related to integral handling."
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:510
+#: ../../source/contents/essentials/integralhandling.md:560
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/essentials/integralhandling.md:511
+#: ../../source/contents/essentials/integralhandling.md:562
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/essentials/integralhandling.md:513
+msgid "`Direct`"
+msgstr "`Direct`"
+
+#: ../../source/contents/essentials/integralhandling.md:514
+msgid "Select an integral-direct calculation"
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:516
+msgid "`Conv`"
+msgstr "`Conv`"
+
+#: ../../source/contents/essentials/integralhandling.md:517
+msgid "Select an integral-conventional calculation"
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:519
+msgid "`CheapInts`"
+msgstr "`CheapInts`"
+
+#: ../../source/contents/essentials/integralhandling.md:520
+msgid "Use the cheap-integral feature in direct SCF calculations"
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:522
+msgid "`NoCheapInts`"
+msgstr "`NoCheapInts`"
+
+#: ../../source/contents/essentials/integralhandling.md:523
+msgid "Turn that feature off"
+msgstr "关闭该功能"
+
+#: ../../source/contents/essentials/integralhandling.md:525
+msgid "`KeepInts`"
+msgstr "`KeepInts`"
+
+#: ../../source/contents/essentials/integralhandling.md:526
+msgid ""
+"Do not delete the integrals from disk after a calculation in conventional "
+"mode"
+msgstr "在 conventional 模式下，计算结束后不从磁盘删除积分"
+
+#: ../../source/contents/essentials/integralhandling.md:528
+msgid "`ReadInts`"
+msgstr "`ReadInts`"
+
+#: ../../source/contents/essentials/integralhandling.md:529
+msgid ""
+"Read the existing integrals from a previous calculation in conventional mode"
+msgstr "在常规模式下读取前一次计算得到的已有积分"
+
+#: ../../source/contents/essentials/integralhandling.md:531
+msgid "`Float`"
+msgstr "`Float`"
+
+#: ../../source/contents/essentials/integralhandling.md:532
+msgid ""
+"Set storage format for numbers to single precision (SCF, RI-MP2, CIS, "
+"CIS(D), MDCI)"
+msgstr "将数字的存储格式设为单精度（SCF、RI-MP2、CIS、CIS(D)、MDCI）"
+
+#: ../../source/contents/essentials/integralhandling.md:534
+msgid "`Double`"
+msgstr "`Double`"
+
+#: ../../source/contents/essentials/integralhandling.md:535
+msgid "Set storage format for numbers to double precision (default)"
+msgstr "将数字的存储格式设为双精度（默认）"
+
+#: ../../source/contents/essentials/integralhandling.md:537
+msgid "`UCFloat`"
+msgstr "`UCFloat`"
+
+#: ../../source/contents/essentials/integralhandling.md:538
+msgid "Use float storage in the matrix containers without data compression"
+msgstr "在矩阵容器中使用浮点存储，不进行数据压缩"
+
+#: ../../source/contents/essentials/integralhandling.md:540
+msgid "`CFloat`"
+msgstr "`CFloat`"
+
+#: ../../source/contents/essentials/integralhandling.md:541
+msgid "Use float storage in the matrix containers with data compression"
+msgstr "在矩阵容器中使用浮点存储并进行数据压缩"
+
+#: ../../source/contents/essentials/integralhandling.md:543
+msgid "`UCDouble`"
+msgstr "`UCDouble`"
+
+#: ../../source/contents/essentials/integralhandling.md:544
+msgid "Use double storage in the matrix containers without data compression"
+msgstr "在矩阵容器中使用双精度存储，不进行数据压缩"
+
+#: ../../source/contents/essentials/integralhandling.md:546
+msgid "`CDouble`"
+msgstr "`CDouble`"
+
+#: ../../source/contents/essentials/integralhandling.md:547
+msgid "Use double storage in the matrix containers with data compression"
+msgstr "在矩阵容器中使用双精度存储并进行数据压缩"
+
+#: ../../source/contents/essentials/integralhandling.md:549
+msgid "`RI-BUPO/J`"
+msgstr "`RI-BUPO/J`"
+
+#: ../../source/contents/essentials/integralhandling.md:550
+msgid "Invoke the BUPO approximation"
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:556
+#, python-format
+msgid "`%shark` block input keywords related to integral handling."
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:561
+msgid "Option"
+msgstr "选项"
+
+#: ../../source/contents/essentials/integralhandling.md:564
+#, python-brace-format
+msgid "{cspan}`2` **Distant-dependent pre-screening:**"
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:566
+msgid "`Prescreening`"
+msgstr "`Prescreening`"
+
+#: ../../source/contents/essentials/integralhandling.md:567
+msgid "`Schwartz`"
+msgstr "`Schwartz`"
+
+#: ../../source/contents/essentials/integralhandling.md:568
+msgid "Select the prescreening estimator"
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:571
+msgid "`OVLR`"
+msgstr "`OVLR`"
+
+#: ../../source/contents/essentials/integralhandling.md:575
+msgid "`QQR`"
+msgstr "`QQR`"
+
+#: ../../source/contents/essentials/integralhandling.md:579
+msgid "`CSAM`"
+msgstr "`CSAM`"
+
+#: ../../source/contents/essentials/integralhandling.md:583
+msgid "`Multipole`"
+msgstr "`Multipole`"
+
+#: ../../source/contents/essentials/integralhandling.md:586
+#, python-brace-format
+msgid "{cspan}`2` **BUPO:**"
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:588
+msgid "`ExtentOpt`"
+msgstr "`ExtentOpt`"
+
+#: ../../source/contents/essentials/integralhandling.md:589
+msgid "`Ext_SemiNumeric`"
+msgstr "`Ext_SemiNumeric`"
+
+#: ../../source/contents/essentials/integralhandling.md:590
+msgid "Define how extents are calculated for BUPO"
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:593
+msgid "`Ext_Analytic`"
+msgstr "`Ext_Analytic`"
+
+#: ../../source/contents/essentials/integralhandling.md:597
+msgid "`Ext_Numeric`"
+msgstr "`Ext_Numeric`"
+
+#: ../../source/contents/essentials/integralhandling.md:600
+msgid "`TSphere`"
+msgstr "`TSphere`"
+
+#: ../../source/contents/essentials/integralhandling.md:601
+#: ../../source/contents/essentials/integralhandling.md:621
+#: ../../source/contents/essentials/integralhandling.md:625
+msgid "`<real>`"
+msgstr "`<real>`"
+
+#: ../../source/contents/essentials/integralhandling.md:602
+msgid "Shell-pair extent cutoff"
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:604
+msgid "`MP_LAbsMax_BAS`"
+msgstr "`MP_LAbsMax_BAS`"
+
+#: ../../source/contents/essentials/integralhandling.md:605
+#: ../../source/contents/essentials/integralhandling.md:609
+#: ../../source/contents/essentials/integralhandling.md:613
+#: ../../source/contents/essentials/integralhandling.md:617
+#: ../../source/contents/essentials/integralhandling.md:629
+#: ../../source/contents/essentials/integralhandling.md:633
+#: ../../source/contents/essentials/integralhandling.md:637
+msgid "`<int>`"
+msgstr "`<int>`"
+
+#: ../../source/contents/essentials/integralhandling.md:606
+msgid "Maximum L allowed in BAS multipoles"
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:608
+msgid "`MP_LAbsMin_BAS`"
+msgstr "`MP_LAbsMin_BAS`"
+
+#: ../../source/contents/essentials/integralhandling.md:610
+msgid "Minimum L allowed in BAS multipoles"
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:612
+msgid "`MP_LMax_BAS`"
+msgstr "`MP_LMax_BAS`"
+
+#: ../../source/contents/essentials/integralhandling.md:614
+msgid "Bottom-level expansion length"
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:616
+msgid "`MP_LIncr_BAS`"
+msgstr "`MP_LIncr_BAS`"
+
+#: ../../source/contents/essentials/integralhandling.md:618
+msgid "Expansion-length increase for subsequent bubble levels"
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:620
+msgid "`MP_RAllow_BAS`"
+msgstr "`MP_RAllow_BAS`"
+
+#: ../../source/contents/essentials/integralhandling.md:622
+msgid "Effective-bubble-distance threshold for the far field in bohr"
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:624
+msgid "`MP_TScreen_BAS`"
+msgstr "`MP_TScreen_BAS`"
+
+#: ../../source/contents/essentials/integralhandling.md:626
+msgid "Multipole-elimination threshold"
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:628
+msgid "`MP_ClusterDim_BAS`"
+msgstr "`MP_ClusterDim_BAS`"
+
+#: ../../source/contents/essentials/integralhandling.md:630
+msgid "Number of objects in a bottom-level bubble"
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:632
+msgid "`MP_ClusterDim2_BAS`"
+msgstr "`MP_ClusterDim2_BAS`"
+
+#: ../../source/contents/essentials/integralhandling.md:634
+msgid "Number of bubbles in a super-bubble"
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:636
+msgid "`MP_NLevels_BAS`"
+msgstr "`MP_NLevels_BAS`"
+
+#: ../../source/contents/essentials/integralhandling.md:638
+msgid "Maximum number of bubble levels in the hierarchy"
+msgstr ""
+
+#: ../../source/contents/essentials/integralhandling.md:73
+#, python-brace-format
+msgid ""
+"A *batch* is a set of integrals that arises from all components of the "
+"shells involved in the integral. For example a $\\left\\langle pp|pp "
+"\\right\\rangle$ batch gives rise to $3 \\times 3\\times 3 \\times 3 = 81$ "
+"integrals due to all possible combinations of $p_{x}$, $p_{y}$ and $p_{z}$ "
+"functions in the four shells. Computations based on batches lead to great "
+"computational advantages because the 81 integrals involved in the "
+"$\\left\\langle pp|pp \\right\\rangle$ batch share many common intermediate "
+"quantities."
+msgstr ""
+"*批次*是由参与积分的壳层的所有分量共同产生的一组积分。例如，一个 $\\left\\langle pp|pp \\right\\rangle$ "
+"批次由于四个壳层中 $p_{x}$、$p_{y}$ 和 $p_{z}$ 函数的所有可能组合而产生 $3 \\times 3\\times 3 "
+"\\times 3 = 81$ 个积分。基于批次的计算具有巨大的计算优势，因为 $\\left\\langle pp|pp "
+"\\right\\rangle$ 批次所涉及的 81 个积分共享许多公共的中间量。"

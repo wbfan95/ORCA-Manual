@@ -1,0 +1,398 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/structurereactivity/mecp.md:2
+msgid "Minimum Energy Crossing Points (MECP)"
+msgstr "最低能量交叉点（MECP）"
+
+#: ../../source/contents/structurereactivity/mecp.md:6
+msgid ""
+"The MECP optimization allows the user to optimize to structures where two "
+"different potential energy surfaces (PES1 and PES2) cross each other. In "
+"this optimization two conditions apply: the energy $E_{1}$ of PES1 is "
+"minimized while at the same time the energy difference $\\left({ E_{1} "
+"-E_{2} } \\right)^{2}$ of both surfaces is minimized. For the implementation"
+" we follow in principle the suggestions of Harvey et al. in "
+"{cite}`harvey1998theor`."
+msgstr ""
+"MECP 优化使用户能够优化到两个不同的势能面（PES1 和 PES2）相互交叉的结构。在此优化中要满足两个条件：在最小化 PES1 的能量 "
+"$E_{1}$ 的同时，还要最小化两个势能面的能量差 $\\left({ E_{1} -E_{2} } "
+"\\right)^{2}$。在实现上，我们基本上遵循 {cite}`harvey1998theor` 中 Harvey 等人的建议。"
+
+#: ../../source/contents/structurereactivity/mecp.md:8
+msgid "For the minimization two different gradients are constructed."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/mecp.md:10
+msgid "The first gradient chosen for the minimization is"
+msgstr "用于极小化的第一个梯度为"
+
+#: ../../source/contents/structurereactivity/mecp.md:12
+msgid ""
+"\\mathbf{f}=\\frac{\\partial }{\\partial q}\\left({ E_{1} -E_{2} }\n"
+"\\right)^{2}=2\\left({ E_{1} -E_{2} } \\right)\\cdot x_{1}"
+msgstr ""
+"\\mathbf{f}=\\frac{\\partial }{\\partial q}\\left({ E_{1} -E_{2} }\n"
+"\\right)^{2}=2\\left({ E_{1} -E_{2} } \\right)\\cdot x_{1}"
+
+#: ../../source/contents/structurereactivity/mecp.md:17
+msgid "where $x_1$ is the gradient difference vector"
+msgstr "其中 $x_1$ 是梯度差向量"
+
+#: ../../source/contents/structurereactivity/mecp.md:19
+msgid ""
+"x_{1} =\\left[{ \\left({ \\frac{\\partial E_{1} }{\\partial q} } "
+"\\right)-\\left({\\frac{\\partial E_{2} }{\\partial q} } \\right)} \\right]"
+msgstr ""
+"x_{1} =\\left[{ \\left({ \\frac{\\partial E_{1} }{\\partial q} } "
+"\\right)-\\left({\\frac{\\partial E_{2} }{\\partial q} } \\right)} \\right]"
+
+#: ../../source/contents/structurereactivity/mecp.md:23
+msgid "which is orthogonal to the crossing hyperline near the MECP."
+msgstr "它在 MECP 附近与交叉超线正交。"
+
+#: ../../source/contents/structurereactivity/mecp.md:25
+msgid "The gradient"
+msgstr "而梯度"
+
+#: ../../source/contents/structurereactivity/mecp.md:27
+msgid ""
+"\\mathbf{g}=\\left({ \\frac{\\partial E_{1} }{\\partial q} }\n"
+"\\right)-\\frac{x_{1} }{\\left|{ x_{1} } \\right|}\\left[{ \\left({ \\frac{\\partial\n"
+"E_{1} }{\\partial q} } \\right)\\cdot \\frac{x_{1} }{\\left|{ x_{1} } \\right|} }\n"
+"\\right]"
+msgstr ""
+"\\mathbf{g}=\\left({ \\frac{\\partial E_{1} }{\\partial q} }\n"
+"\\right)-\\frac{x_{1} }{\\left|{ x_{1} } \\right|}\\left[{ \\left({ \\frac{\\partial\n"
+"E_{1} }{\\partial q} } \\right)\\cdot \\frac{x_{1} }{\\left|{ x_{1} } \\right|} }\n"
+"\\right]"
+
+#: ../../source/contents/structurereactivity/mecp.md:34
+msgid "is orthogonal to $x_1$."
+msgstr "与 $x_1$ 正交。"
+
+#: ../../source/contents/structurereactivity/mecp.md:36
+msgid ""
+"Both gradients are combined to yield the effective surface crossing gradient"
+msgstr "将两个梯度组合起来，得到有效的势能面交叉梯度"
+
+#: ../../source/contents/structurereactivity/mecp.md:38
+msgid "\\mathbf{g}_{\\mathbf{SC} } =\\mathbf{\\, g+f}"
+msgstr "\\mathbf{g}_{\\mathbf{SC} } =\\mathbf{\\, g+f}"
+
+#: ../../source/contents/structurereactivity/mecp.md:42
+msgid ""
+"The crossing hyperline is defined as the $3N-7$ dimensional subspace of "
+"PES1, which is orthogonal to $x_1$. In the MECP optimization we want to find"
+" the point of lowest energy within this subspace."
+msgstr "交叉超线定义为 PES1 中与 $x_1$ 正交的 $3N-7$ 维子空间。在 MECP 优化中，我们要寻找该子空间内能量最低的点。"
+
+#: ../../source/contents/structurereactivity/mecp.md:44
+msgid "For MECP optimizations the following options exist."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/mecp.md:70
+msgid "Effective Hessian And Normal Modes"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/mecp.md:72
+msgid ""
+"Our calculation of normal modes and force constants for movements along the "
+"crossing hyperline differ from the one proposed by Harvey et al. A standard "
+"frequency analysis cannot be performed, but a similar procedure is applied."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/mecp.md:74
+msgid ""
+"Let us regard the second-order Taylor expansion for the energy of both "
+"surfaces near the MECP for a displacement along the crossing hyperline "
+"(orthogonal to $x_1$):"
+msgstr "考察两个势能面在 MECP 附近沿交叉超线（与 $x_1$ 正交）位移时的能量二阶泰勒展开："
+
+#: ../../source/contents/structurereactivity/mecp.md:76
+msgid ""
+"\\mathbf{E}_{A} =E_{\\mathrm{MECP} } +\\frac{1}{2}\\Delta\n"
+"q^{T}H_{\\mathrm{eff},A} \\Delta q"
+msgstr ""
+"\\mathbf{E}_{A} =E_{\\mathrm{MECP} } +\\frac{1}{2}\\Delta\n"
+"q^{T}H_{\\mathrm{eff},A} \\Delta q"
+
+#: ../../source/contents/structurereactivity/mecp.md:84
+msgid "Symbols used in the effective Hessian expression."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/mecp.md:88
+msgid "Symbol"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/mecp.md:89
+msgid "Meaning"
+msgstr "含义"
+
+#: ../../source/contents/structurereactivity/mecp.md:91
+#, python-brace-format
+msgid "$\\mathbf{E}_{A}$"
+msgstr "$\\mathbf{E}_{A}$"
+
+#: ../../source/contents/structurereactivity/mecp.md:92
+#, python-brace-format
+msgid "Energy $E_{1}$ on PES1 or $E_{2}$ on PES2"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/mecp.md:94
+msgid "$H_{\\mathrm{eff},A}$"
+msgstr "$H_{\\mathrm{eff},A}$"
+
+#: ../../source/contents/structurereactivity/mecp.md:95
+msgid "Effective Hessian for PES1 or PES2"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/mecp.md:97
+msgid "$\\Delta q$"
+msgstr "$\\Delta q$"
+
+#: ../../source/contents/structurereactivity/mecp.md:98
+msgid "Displacement along the crossing hyperline"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/mecp.md:102
+msgid ""
+"Diagonalization of this effective Hessian gives us the normal modes of the "
+"crossing hyperline and thus allows us to decide whether the MECP "
+"optimization converged to a minimum in the $3N-7$ dimensional subspace of "
+"the crossing hyperline."
+msgstr ""
+"将该有效 Hessian 对角化即可得到交叉超线的简正振动模式，从而可以判断 MECP 优化是否收敛到交叉超线 $3N-7$ 维子空间中的极小值。"
+
+#: ../../source/contents/structurereactivity/mecp.md:104
+msgid ""
+"The procedure for the calculation of the effective Hessian is now as "
+"follows. For each of both surfaces the second derivative matrix is "
+"calculated. Then the 6 rotations and translations and additionally the "
+"direction of the gradient difference vector $x_1$ (this ensures that "
+"movement orthogonal to the crossing hyperline, for which we do NOT satisfy "
+"the conditions of a stationary point, is excluded) are projected out from "
+"the Hessian matrix."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/mecp.md:107
+msgid "Examples"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/mecp.md:109
+#, python-brace-format
+msgid ""
+"As an example we show the MECP optimization of the quartet and sextet state "
+"of [FeO]$^{+}$."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/mecp.md:125
+msgid ""
+"You can often use a minimum or TS structure of one of the two spin states as"
+" initial guess for your MECP optimization. If this doesn't work, you might "
+"try a scan to get a better initial guess."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/mecp.md:128
+#, python-brace-format
+msgid ""
+"The results of the MECP optimization are given in the following output. The "
+"distance where both surfaces cross is at 1.994 Å. In this simple example "
+"there is only one degree of freedom and we can also locate the MECP via a "
+"parameter scan. The results of the scan are given in "
+"{numref}`fig:structurereactivity.mecp.examples.feoscan` for comparison. Here"
+" we see that the crossing occurs at a Fe-O distance of around 2 Å."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/mecp.md:130
+msgid ""
+"For systems with more than two atoms a scan is not sufficient any more and "
+"you have to use the MECP optimization."
+msgstr "对于多于两个原子的体系，扫描就不再够用，必须使用 MECP 优化。"
+
+#: ../../source/contents/structurereactivity/mecp.md:159
+msgid ""
+"Parameter scan for the quartet and sextet state of [FeO]$^+$ (B3LYP/SV(P))."
+msgstr "[FeO]$^+$ 四重态与六重态的参数扫描（B3LYP/SV(P)）。"
+
+#: ../../source/contents/structurereactivity/mecp.md:162
+#, python-brace-format
+msgid ""
+"A more realistic example with more than one degree of freedom is the MECP "
+"optimization of a structure along the reaction path of the CH$_{3}$O "
+"$\\leftrightarrow$ CH$_{2}$OH isomerization."
+msgstr ""
+"一个更贴近实际的多自由度例子是沿 CH$_{3}$O $\\leftrightarrow$ CH$_{2}$OH 异构化反应路径上某一结构的 MECP "
+"优化。"
+
+#: ../../source/contents/structurereactivity/mecp.md:181
+msgid ""
+"To verify that a stationary point in a MECP optimization is a minimum, you "
+"have to use an adapted frequency analysis, called by `SurfCrossNumFreq`."
+msgstr "要验证 MECP 优化中的驻点是极小值，必须使用一种经过调整的频率分析，通过 `SurfCrossNumFreq` 调用。"
+
+#: ../../source/contents/structurereactivity/mecp.md:185
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/structurereactivity/mecp.md:190
+msgid "Simple input keywords for MECP optimization."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/mecp.md:194
+#: ../../source/contents/structurereactivity/mecp.md:212
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/structurereactivity/mecp.md:195
+#: ../../source/contents/structurereactivity/mecp.md:214
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/structurereactivity/mecp.md:197
+#: ../../source/contents/structurereactivity/mecp.md:216
+msgid "`SurfCrossOpt`"
+msgstr "`SurfCrossOpt`"
+
+#: ../../source/contents/structurereactivity/mecp.md:198
+#: ../../source/contents/structurereactivity/mecp.md:218
+msgid "Switches on the MECP optimization"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/mecp.md:200
+#: ../../source/contents/structurereactivity/mecp.md:220
+msgid "`SurfCrossNumFreq`"
+msgstr "`SurfCrossNumFreq`"
+
+#: ../../source/contents/structurereactivity/mecp.md:201
+#: ../../source/contents/structurereactivity/mecp.md:222
+msgid "Switches on the MECP effective Hessian calculation"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/mecp.md:208
+msgid "`%mecp` block input keywords for MECP optimization."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/mecp.md:213
+msgid "Option"
+msgstr "选项"
+
+#: ../../source/contents/structurereactivity/mecp.md:217
+#: ../../source/contents/structurereactivity/mecp.md:221
+msgid "`true`"
+msgstr "`true`"
+
+#: ../../source/contents/structurereactivity/mecp.md:224
+msgid "`MoInp`"
+msgstr "`MoInp`"
+
+#: ../../source/contents/structurereactivity/mecp.md:225
+msgid "`\"Myfile.gbw\"`"
+msgstr "`\"Myfile.gbw\"`"
+
+#: ../../source/contents/structurereactivity/mecp.md:226
+msgid "MO input for PES2"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/mecp.md:228
+msgid "`Mult`"
+msgstr "`Mult`"
+
+#: ../../source/contents/structurereactivity/mecp.md:229
+#: ../../source/contents/structurereactivity/mecp.md:237
+#: ../../source/contents/structurereactivity/mecp.md:241
+msgid "`<int>`"
+msgstr "`<int>`"
+
+#: ../../source/contents/structurereactivity/mecp.md:230
+msgid "Multiplicity of PES2"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/mecp.md:232
+msgid "`BrokenSym`"
+msgstr "`BrokenSym`"
+
+#: ../../source/contents/structurereactivity/mecp.md:233
+msgid "`<int>,<int>`"
+msgstr "`<int>,<int>`"
+
+#: ../../source/contents/structurereactivity/mecp.md:234
+msgid "Broken symmetry for PES2"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/mecp.md:236
+msgid "`CASSCF_Nel`"
+msgstr "`CASSCF_Nel`"
+
+#: ../../source/contents/structurereactivity/mecp.md:238
+msgid "Number of active space electrons"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/mecp.md:240
+msgid "`CASSCF_Norb`"
+msgstr "`CASSCF_Norb`"
+
+#: ../../source/contents/structurereactivity/mecp.md:242
+msgid "Number of active orbitals"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/mecp.md:244
+msgid "`CASSCF_Mult`"
+msgstr "`CASSCF_Mult`"
+
+#: ../../source/contents/structurereactivity/mecp.md:245
+#: ../../source/contents/structurereactivity/mecp.md:249
+#: ../../source/contents/structurereactivity/mecp.md:253
+msgid "`<int>,<int>,...`"
+msgstr "`<int>,<int>,...`"
+
+#: ../../source/contents/structurereactivity/mecp.md:246
+msgid "Multiplicities of the CASSCF states"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/mecp.md:248
+msgid "`CASSCF_Nroots`"
+msgstr "`CASSCF_Nroots`"
+
+#: ../../source/contents/structurereactivity/mecp.md:250
+msgid "Number of roots for each multiplicity"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/mecp.md:252
+msgid "`CASSCF_Bweight`"
+msgstr "`CASSCF_Bweight`"
+
+#: ../../source/contents/structurereactivity/mecp.md:254
+msgid "Relative weights for different multiplicities"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/mecp.md:256
+msgid "`CASSCF_Weights[n]`"
+msgstr "`CASSCF_Weights[n]`"
+
+#: ../../source/contents/structurereactivity/mecp.md:257
+msgid "`<real>,<real>,...`"
+msgstr "`<real>,<real>,...`"
+
+#: ../../source/contents/structurereactivity/mecp.md:258
+msgid "State weights for multiplicity block `n`"
+msgstr ""

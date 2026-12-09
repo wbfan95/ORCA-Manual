@@ -1,0 +1,100 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/preface/howtocite.md:4
+msgid "How to Cite ORCA"
+msgstr ""
+
+#: ../../source/contents/preface/howtocite.md:6
+msgid ""
+"As ORCA is, and will always, be free for academic use, the people behind "
+"ORCA rely on being cited for their hard work developing it and making it the"
+" useful tool it actually is. Therefore, we kindly ask you to not only cite "
+"the actual generic ORCA reference of the used version but also the "
+"individual works relevant to the methods used in your ORCA calculations. To "
+"identify these more easily, we added an automated printout to ORCA 6 that "
+"provides you with recommendations."
+msgstr ""
+"由于 ORCA 过去免费、将来也将永远免费供学术使用，ORCA 背后的开发者们需要通过被引用来获得认可——正是他们的辛勤工作使 ORCA "
+"得以开发出来并成为今天这样实用的工具。因此，我们诚恳地请求您不仅引用所用版本 ORCA 的通用参考文献，也请引用与您的 ORCA "
+"计算中所用方法相关的各个原始文献。为了便于识别这些文献，我们在 ORCA 6 中加入了自动打印功能，为您提供引用建议。"
+
+#: ../../source/contents/preface/howtocite.md:8
+msgid "The generic reference for ORCA is:"
+msgstr "ORCA 的通用参考文献为："
+
+#: ../../source/contents/preface/howtocite.md:10
+msgid ""
+"Neese, F. *The ORCA program system* *Wiley Interdiscip. Rev.: Comput. Mol. "
+"Sci.*, **2012**, *2*, *1*, 73–78 (DOI: "
+"[10.1002/wcms.81](https://doi.org/10.1002/wcms.81))"
+msgstr ""
+"Neese, F. *The ORCA program system* *Wiley Interdiscip. Rev.: Comput. Mol. "
+"Sci.*, **2012**, *2*, *1*, 73–78 (DOI: "
+"[10.1002/wcms.81](https://doi.org/10.1002/wcms.81))"
+
+#: ../../source/contents/preface/howtocite.md:12
+#: ../../source/contents/preface/howtocite.md:30
+msgid "**BibTeX:**"
+msgstr "**BibTeX：**"
+
+#: ../../source/contents/preface/howtocite.md:26
+msgid "The current update for ORCA 6 is:"
+msgstr "ORCA 6 目前的更新文献为："
+
+#: ../../source/contents/preface/howtocite.md:28
+msgid ""
+"Neese, F. *Software update: the ORCA program system -- Version 6.0* *Wiley "
+"Interdiscip. Rev.: Comput. Mol. Sci.*, **2025**, *15*, *2*, e70019 (DOI: "
+"[10.1002/wcms.70019](https://doi.org/10.1002/wcms.70019))"
+msgstr ""
+"Neese, F. *Software update: the ORCA program system -- Version 6.0* *Wiley "
+"Interdiscip. Rev.: Comput. Mol. Sci.*, **2025**, *15*, *2*, e70019 (DOI: "
+"[10.1002/wcms.70019](https://doi.org/10.1002/wcms.70019))"
+
+#: ../../source/contents/preface/howtocite.md:44
+msgid ""
+"Beside these ORCA provides you with a detailed list of recommended citations"
+" at the end of any ORCA run. For example for the input"
+msgstr "除此之外，每次 ORCA 运行结束时，ORCA 还会提供一份详细的推荐引用文献列表。例如对于如下输入"
+
+#: ../../source/contents/preface/howtocite.md:53
+msgid "the end of the output will look like:"
+msgstr "输出的末尾将如下所示："
+
+#: ../../source/contents/preface/howtocite.md:127
+msgid ""
+"Here you see, that even a simple single point calculation in implicit water "
+"makes use of various methods that may not be obvious at first glance but may"
+" be cited. For example ORCA uses an improved CPCM treatment that should be "
+"cited as:"
+msgstr ""
+"由此可见，即使是隐式水溶剂中的简单单点计算，也会用到多种乍看之下并不显眼、但值得引用的方法。例如，ORCA 使用了一种改进的 CPCM "
+"处理方法，应引用为："
+
+#: ../../source/contents/preface/howtocite.md:136
+msgid ""
+"For convenience, ORCA further provides a `.bibtex` file that contains BibTeX"
+" entries that can easily be exported to any reference manager or your LaTeX "
+"bibliography."
+msgstr ""
+"为方便起见，ORCA 还会提供一个 `.bibtex` 文件，其中包含可轻松导出到任意文献管理器或您的 LaTeX 参考文献库的 BibTeX 条目。"

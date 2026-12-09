@@ -1,0 +1,171 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/quickstartguide/installation.md:4
+#: ../../source/contents/quickstartguide/installation.md:14
+msgid "Installation"
+msgstr "安装"
+
+#: ../../source/contents/quickstartguide/installation.md:8
+msgid "Download"
+msgstr "下载"
+
+#: ../../source/contents/quickstartguide/installation.md:11
+msgid ""
+"ORCA is available for Linux, MacOS, and Windows. Respective installers can "
+"be downloaded from the [ORCA forum](https://orcaforum.kofo.mpg.de/filebase/)"
+" (registration required)."
+msgstr ""
+
+#: ../../source/contents/quickstartguide/installation.md:16
+msgid ""
+"On Linux and MacOS the most convenient way to install ORCA is by using the "
+"command-line installer. You have to download a .run file, e.g. "
+"`orca_6_1_0_linux_x86-64_shared_openmpi416.run`. Then make the file "
+"executable, that is, open a terminal, enter the directory in which you "
+"stored the file and enter:"
+msgstr ""
+"在 Linux 和 MacOS 上，安装 ORCA 最便捷的方式是使用命令行安装程序。需要下载一个 .run 文件，例如 "
+"`orca_6_1_0_linux_x86-64_shared_openmpi416.run`。然后将该文件设为可执行，即打开终端，进入存放该文件的目录并输入："
+
+#: ../../source/contents/quickstartguide/installation.md:19
+msgid "`chmod a+x orca_6_1_0_linux_x86-64_shared_openmpi416.run`"
+msgstr "`chmod a+x orca_6_1_0_linux_x86-64_shared_openmpi416.run`"
+
+#: ../../source/contents/quickstartguide/installation.md:21
+msgid "Afterwards you can simple execute the file, like"
+msgstr "之后即可直接执行该文件，例如："
+
+#: ../../source/contents/quickstartguide/installation.md:23
+msgid "`./orca_6_1_0_linux_x86-64_shared_openmpi416.run`"
+msgstr "`./orca_6_1_0_linux_x86-64_shared_openmpi416.run`"
+
+#: ../../source/contents/quickstartguide/installation.md:25
+msgid ""
+"The installer will install orca in a user directory, as well as set the path"
+" to include the orca directory. After *opening a new window* ORCA can be "
+"used as indicated."
+msgstr "安装程序会将 ORCA 安装到用户目录中，并将路径设置为包含 orca 目录。*打开新窗口*后，即可按说明使用 ORCA。"
+
+#: ../../source/contents/quickstartguide/installation.md:27
+msgid ""
+"The installer has a few more options, like extract-only, setting the path "
+"interactively, and setting the path by option:"
+msgstr "安装程序还有其他一些选项，例如仅解压、交互式设置路径以及通过选项设置路径："
+
+#: ../../source/contents/quickstartguide/installation.md:35
+msgid "The options have to be given *after* a double dash, e. g."
+msgstr "这些选项必须放在双连字符*之后*给出，例如："
+
+#: ../../source/contents/quickstartguide/installation.md:37
+msgid ""
+"`./orca_6_1_0_linux_x86-64_shared_openmpi416.run -- -p /my/home/orca/dir`"
+msgstr ""
+"`./orca_6_1_0_linux_x86-64_shared_openmpi416.run -- -p /my/home/orca/dir`"
+
+#: ../../source/contents/quickstartguide/installation.md:39
+msgid ""
+"On Window the installer is contained in a zip file `Orca6.1.0.Win64.zip` "
+"that must be unzipped before you can start the installation. Than double-"
+"click `Orca6.1.0.Win64.exe` and follow the instructions. If you choose a "
+"`typical` installation only the serial modules of ORCA are copied. To also "
+"install the parallel part of ORCA please use `Custom` or `Full` "
+"installation. The ORCA default directory is `C:\\Orca_6.1.0` but you can "
+"choose a different folder if necessary. The required environment variables "
+"will be set accordingly."
+msgstr ""
+"在 Windows 上，安装程序包含在 zip 文件 `Orca6.1.0.Win64.zip` 中，必须先解压才能开始安装。然后双击 "
+"`Orca6.1.0.Win64.exe` 并按照说明操作。如果选择 `typical` 安装，则只会复制 ORCA 的串行模块。若还要安装 ORCA "
+"的并行部分，请使用 `Custom` 或 `Full` 安装。ORCA 的默认目录为 "
+"`C:\\Orca_6.1.0`，如有需要也可以选择其他文件夹。所需的环境变量会相应设置。"
+
+#: ../../source/contents/quickstartguide/installation.md:41
+msgid ""
+"Additionally the ORCA AUTOCI executables are provided in 2 different files. "
+"`Orca6.1.0.Win64_autoci.zip` contains the modules for serial execution and "
+"`Orca6.1.0.Win64_autoci_msmpi10.zip` for the parallel execution. Please "
+"extract the zip-files into the ORCA installation directory."
+msgstr ""
+"此外，ORCA AUTOCI 可执行文件还以两个不同的文件提供。`Orca6.1.0.Win64_autoci.zip` "
+"包含用于串行执行的模块，`Orca6.1.0.Win64_autoci_msmpi10.zip` 包含用于并行执行的模块。请将这些 zip 文件解压到 "
+"ORCA 安装目录中。"
+
+#: ../../source/contents/quickstartguide/installation.md:43
+msgid "After opening a new command window ORCA can be used as indicated."
+msgstr "打开新的命令行窗口后，即可按说明使用 ORCA。"
+
+#: ../../source/contents/quickstartguide/installation.md:46
+msgid ""
+"The ORCA main modules can be uninstalled via the `Apps & features` function "
+"of Windows but the ORCA AUTOCI modules have to be deleted manually."
+msgstr "ORCA 主模块可以通过 Windows 的 `Apps & features` 功能卸载，但 ORCA AUTOCI 模块必须手动删除。"
+
+#: ../../source/contents/quickstartguide/installation.md:50
+msgid "Path Variables"
+msgstr "路径变量"
+
+#: ../../source/contents/quickstartguide/installation.md:54
+msgid ""
+"Only necessary environment variables are added or modified during the ORCA "
+"installation."
+msgstr "在 ORCA 安装过程中，只会添加或修改必需的环境变量。"
+
+#: ../../source/contents/quickstartguide/installation.md:56
+msgid "On Linux:"
+msgstr "在 Linux 上："
+
+#: ../../source/contents/quickstartguide/installation.md:61
+msgid "On Windows:"
+msgstr "在 Windows 上："
+
+#: ../../source/contents/quickstartguide/installation.md:70
+msgid ""
+"Please be aware that the changes of environment variables only effect newly "
+"opened command windows."
+msgstr "请注意，环境变量的更改只对新打开的命令行窗口生效。"
+
+#: ../../source/contents/quickstartguide/installation.md:74
+msgid "How do I Install the xtb Module?"
+msgstr ""
+
+#: ../../source/contents/quickstartguide/installation.md:76
+msgid ""
+"Many feature of ORCA are connected to the xtb module. While there is a "
+"native ORCA implementation, the package of the Grimme lab is also integrated"
+" into the ORCA workflow, so installing it is advisable. Since ORCA 6 on "
+"Linux and Windows the xtb version 7.6.1 is provided with the installation of"
+" ORCA. The executable can be found in the orca installation directory "
+"(Linux) or in a sub-directory of the orca directory (Windows)."
+msgstr ""
+"ORCA 的许多功能都与 xtb 模块相关。虽然 ORCA 已有原生实现，但 Grimme 实验室的软件包也被集成到了 ORCA "
+"工作流程中，因此建议安装它。自 ORCA 6 起，Linux 和 Windows 平台的 ORCA 在安装时即附带 xtb 7.6.1 "
+"版本。该可执行文件位于 orca 安装目录（Linux）中，或 orca 目录的子目录（Windows）中。"
+
+#: ../../source/contents/quickstartguide/installation.md:78
+msgid ""
+"For updates or other xtb versions please download the reqiured xtb version "
+"from the Grimme lab's repository [Grimme lab's "
+"repository](https://github.com/grimme-lab/xtb/releases/tag/) and copy the "
+"xtb binary into the orca directory and rename it to `otool_xtb` for Linux. "
+"On Windows you have to set the `XTBEXE` variable to point to the xtb "
+"executable itself."
+msgstr ""

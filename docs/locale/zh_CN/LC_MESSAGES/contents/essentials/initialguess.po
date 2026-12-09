@@ -1,0 +1,610 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/essentials/initialguess.md:2
+msgid "Initial Guess and SCF Restart"
+msgstr ""
+
+#: ../../source/contents/essentials/initialguess.md:6
+msgid ""
+"The initial guess is an important issue in each SCF calculation. If this "
+"guess is reasonable, the convergence of the procedure will be much better. "
+"ORCA makes some effort to provide a good initial guess and gives the user "
+"enough flexibility to tailor the initial guess to his or her needs."
+msgstr ""
+"初始猜测是每次 SCF 计算中的一个重要问题。如果初猜合理，收敛过程会好得多。ORCA "
+"在提供良好初始猜测方面做了不少工作，并为用户提供足够的灵活性，以便按自身需要定制初始猜测。"
+
+#: ../../source/contents/essentials/initialguess.md:9
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/contents/essentials/initialguess.md:11
+msgid ""
+"The easiest way to request a specific initial guess is via simple inut "
+"keyword. For example, the polarized atomic density guess can be requested "
+"using the `!PAtom` keyword."
+msgstr ""
+
+#: ../../source/contents/essentials/initialguess.md:17
+#, python-format
+msgid ""
+"The initial guess is also controlled via the `%scf` block and the variables "
+"`Guess`, `MOInp` and `GuessMode`."
+msgstr "初始猜测也可以通过 `%scf` 块以及变量 `Guess`、`MOInp` 和 `GuessMode` 来控制。"
+
+#: ../../source/contents/essentials/initialguess.md:25
+#, python-brace-format
+msgid ""
+"The available guesses are discussed below and all respective keywords are "
+"documented in {numref}`tab:essentials.initialguess.keywords.simple` and "
+"{numref}`tab:essentials.initialguess.keywords.block`."
+msgstr ""
+
+#: ../../source/contents/essentials/initialguess.md:28
+msgid "One Electron Matrix Guess (HCore)"
+msgstr ""
+
+#: ../../source/contents/essentials/initialguess.md:32
+msgid ""
+"The simplest guess is to diagonalize the one electron matrix to obtain "
+"starting orbitals. This guess is very simple but usually also a disaster "
+"because it produces orbitals that are far too compact."
+msgstr "最简单的初猜是将单电子矩阵对角化以获得起始轨道。这种初猜非常简单，但通常也是一场灾难，因为它产生的轨道过于紧缩。"
+
+#: ../../source/contents/essentials/initialguess.md:35
+msgid "Basis Set Projection"
+msgstr "基组投影"
+
+#: ../../source/contents/essentials/initialguess.md:39
+msgid ""
+"The remaining guesses (may) need the projection of initial guess orbitals "
+"onto the actual basis set. In ORCA there are two ways this can be done. "
+"`GuessMode FMatrix` and `GuessMode CMatrix`. The results from the two "
+"methods are usually rather similar. In certain cases `GuessMode CMatrix` may"
+" be preferable. `GuessMode FMatrix` is simpler and faster. In short the "
+"`FMatrix` projection defines an effective one electron operator:"
+msgstr ""
+"其余的初猜（可能）需要将初始猜测轨道投影到实际基组上。在 ORCA 中有两种实现方式：`GuessMode FMatrix` 和 `GuessMode "
+"CMatrix`。两种方法的结果通常相当接近。在某些情况下 `GuessMode CMatrix` 可能更合适，而 `GuessMode "
+"FMatrix` 更简单、更快速。简而言之，`FMatrix` 投影定义了一个有效的单电子算符："
+
+#: ../../source/contents/essentials/initialguess.md:41
+msgid "\\hat{f}=\\sum\\limits_p { \\varepsilon_{p} a_{p}^{\\dagger} a_{p} } "
+msgstr "\\hat{f}=\\sum\\limits_p { \\varepsilon_{p} a_{p}^{\\dagger} a_{p} } "
+
+#: ../../source/contents/essentials/initialguess.md:45
+#, python-brace-format
+msgid ""
+"where the sum is over all orbitals of the initial guess orbital set, "
+"$a_{p}^{\\dagger}$ is the creation operator for an electron in guess MO $p$,"
+" $a_{p}$ is the corresponding annihilation operator and $\\varepsilon_{i}$ "
+"is the orbital energy. This effective one electron operator is diagonalized "
+"in the actual basis and the eigenvectors are the initial guess orbitals in "
+"the target basis. For most wavefunctions this produces a fairly reasonable "
+"guess."
+msgstr ""
+"其中求和遍历初始猜测轨道组中的所有轨道，$a_{p}^{\\dagger}$ 是在猜测 MO $p$ 中产生一个电子的产生算符，$a_{p}$ "
+"是相应的湮灭算符，$\\varepsilon_{i}$ "
+"是轨道能量。这一有效单电子算符在实际基组中对角化，其本征向量就是目标基组中的初始猜测轨道。对大多数波函数而言，这会给出相当合理的初猜。"
+
+#: ../../source/contents/essentials/initialguess.md:47
+#, python-brace-format
+msgid ""
+"`CMatrix` is more involved. It uses the theory of corresponding orbitals to "
+"fit each MO subspace (occupied, partially occupied or spin-up and spin-down "
+"occupied) separately {cite}`amos1961proc,king1967chem`. After fitting the "
+"occupied orbitals, the virtual starting orbitals are chosen in the "
+"orthogonal complement of the occupied orbitals. In some cases, especially "
+"when restarting ROHF calculations, this may be an advantage. Otherwise, it "
+"is not expected that `CMatrix` will be grossly superior to `FMatrix` for "
+"most cases."
+msgstr ""
+"`CMatrix` 则更为复杂。它利用对应轨道理论分别拟合每个 MO "
+"子空间（占据、部分占据，或自旋向上与自旋向下的占据）{cite}`amos1961proc,king1967chem`。在拟合占据轨道之后，初始虚轨道在占据轨道的正交补空间中选取。在某些情况下，尤其是重启"
+" ROHF 计算时，这可能是一个优势。除此之外，对大多数情况并不预期 `CMatrix` 会明显优于 `FMatrix`。"
+
+#: ../../source/contents/essentials/initialguess.md:50
+msgid "PModel Guess"
+msgstr "PModel 初猜"
+
+#: ../../source/contents/essentials/initialguess.md:54
+#, python-format
+msgid ""
+"The PModel guess (chosen by `Guess PModel` in the `%scf` block or simply a "
+"keyword line with `!PModel`) is one that is usually considerably successful."
+" It consists of building and diagonalizing a Kohn--Sham matrix with an "
+"electron density which consists of the superposition of spherical neutral "
+"atoms densities which are predetermined for both relativistic and "
+"nonrelativistic methods. This guess is valid for both Hartree--Fock and DFT "
+"methods, but not for semiempirical models. However, due to the complexity of"
+" the guess it will also take a little computer time (usually less than one "
+"SCF iteration). The model densities are available for most atoms of the "
+"periodic table and consequently the PModel guess is usually the method of "
+"choice (particularly for molecules containing heavy elements) unless you "
+"have more accurate starting orbitals available."
+msgstr ""
+"PModel 初猜（通过 `%scf` 块中的 `Guess PModel` 或直接在关键字行中给出 `!PModel` "
+"来选择）通常效果相当好。它通过构建并对角化一个 Kohn--Sham "
+"矩阵来实现，所用电子密度由球对称中性原子密度叠加而成，这些密度对相对论和非相对论方法均已预先确定。该初猜对 Hartree--Fock 和 DFT "
+"方法均有效，但不适用于半经验模型。不过，由于这一初猜较为复杂，它也会占用一些计算时间（通常少于一次 SCF "
+"迭代）。模型密度适用于周期表中大多数原子，因此 PModel 初猜通常是首选方法（对含重元素的分子尤其如此），除非用户有更精确的起始轨道可用。"
+
+#: ../../source/contents/essentials/initialguess.md:57
+msgid "Hückel and PAtom Guesses"
+msgstr "Hückel 与 PAtom 初猜"
+
+#: ../../source/contents/essentials/initialguess.md:61
+msgid ""
+"The extended Hückel guess proceeds by performing a minimal basis extended "
+"Hückel calculation and projecting the MOs from this calculation onto the "
+"actual basis set using one of the two methods described above. The minimal "
+"basis is the STO-3G basis set. The Hückel guess may not be very good because"
+" the STO-3G basis set is so poor. There is also accumulating evidence that "
+"the superposition of atomic densities produces a fairly good initial guess. "
+"The critique of the atomic density method is that the actual shape of the "
+"molecule is not taken into account and it is more difficult to reliably "
+"define singly occupied orbitals for ROHF calculations or a reasonable spin "
+"density for UHF calculations. Therefore ORCA chooses a different way in the "
+"`PAtom` guess (which is the default guess): the Hückel calculation is simply"
+" carried out *for all electrons* in a minimal basis of atomic SCF orbitals. "
+"These were determined once and for all and are stored inside the program. "
+"This means that the densities around the atoms are very close to the atomic "
+"ones, all orbitals on one center are exactly orthogonal, the initial "
+"electron distribution already reflects the molecular shape and there are "
+"well defined singly occupied orbitals for ROHF calculations."
+msgstr ""
+"扩展 Hückel 初猜的做法是先进行一次极小基组的扩展 Hückel 计算，再用上述两种方法之一把该计算的 MO 投影到实际基组上。所用极小基组为 "
+"STO-3G 基组。由于 STO-3G 基组相当差，Hückel "
+"初猜可能并不太好。也有越来越多的证据表明，原子密度的叠加可以产生相当不错的初始猜测。对原子密度方法的批评在于：它不考虑分子的真实形状，而且难以可靠地为 "
+"ROHF 计算定义单占据轨道，或为 UHF 计算定义合理的自旋密度。因此，ORCA 在 `PAtom` "
+"初猜（即默认初猜）中采取了不同的做法：直接*对所有电子*在原子 SCF 轨道构成的极小基组下进行 Hückel "
+"计算。这些轨道一次性确定后便存储在程序内部。这意味着原子周围的密度非常接近原子密度、同一中心上的所有轨道严格正交、初始电子分布已经体现分子的形状，并且为"
+" ROHF 计算提供了明确定义的单占据轨道。"
+
+#: ../../source/contents/essentials/initialguess.md:64
+msgid "Restarting SCF Calculations"
+msgstr "重启 SCF 计算"
+
+#: ../../source/contents/essentials/initialguess.md:68
+msgid ""
+"To restart SCF calculations, it can be very helpful and time-saving to read "
+"in the orbital information of a previous calculation. To do this, specify:"
+msgstr "要重启 SCF 计算，读入先前计算的轨道信息会非常有帮助且省时。为此，请指定："
+
+#: ../../source/contents/essentials/initialguess.md:75
+#, python-brace-format
+msgid ""
+"This is done by default for single-point calculations if the `.gbw` file of "
+"the same name exists -- see {ref}`sec:essentials.initialguess.autostart`."
+msgstr ""
+
+#: ../../source/contents/essentials/initialguess.md:77
+msgid ""
+"The program stores the current orbitals in every SCF cycle. Should a job "
+"crash, it can be restarted from the orbitals that were present at this time "
+"by just re-running the calculation to use the present `.gbw` file. In "
+"addition, an effort has been made to make `.gbw` files from different "
+"releases compatible with each other. If your input `.gbw` file is from an "
+"older release, use `!Rescue MORead NoIter` with `%moinp \"name.gbw\"` to "
+"produce an up-to-date `.gbw`. When the `!Rescue` keyword is invoked, only "
+"the orbital coefficients are read from the `.gbw` file, and everything else "
+"from the input file. Thus, make sure that the geometry and the basis set of "
+"the old `.gbw` file and the new input match."
+msgstr ""
+
+#: ../../source/contents/essentials/initialguess.md:79
+msgid ""
+"Within the same ORCA version, neither the geometry nor the basis set stored "
+"in `name.gbw` need to match the present geometry or basis set. The program "
+"merely checks if the molecules found in the current calculation and "
+"`name.gbw` are consistent with each other and then performs one of the "
+"possible orbital projections. If the two basis sets are identical the "
+"program by default only reorthogonalizes and renormalizes the input "
+"orbitals. However, this can be overruled by explicitly specifying "
+"`GuessMode` in the `% scf` block as `CMatrix` or `FMatrix`."
+msgstr ""
+"在同一 ORCA 版本内，`name.gbw` 中存储的几何结构和基组都不必与当前的几何结构或基组一致。程序只检查当前计算与 `name.gbw` "
+"中的分子是否相互一致，然后执行某种可能的轨道投影。如果两个基组完全相同，程序默认只对输入轨道进行重新正交化和归一化。不过，可以通过在 `% scf` "
+"块中显式将 `GuessMode` 指定为 `CMatrix` 或 `FMatrix` 来改变这一行为。"
+
+#: ../../source/contents/essentials/initialguess.md:82
+#, python-brace-format
+msgid ""
+"If redundant components were removed from the basis (see "
+"{ref}`sec:essentials.lindep`), then `!MORead NoIter` must not be used to "
+"read SCF orbitals from a previous calculation, as it is going to lead to "
+"wrong results. In that case, `!MoRead` may be used (without `!NoIter`) if "
+"doing the entire calculation in one go is not possible."
+msgstr ""
+
+#: ../../source/contents/essentials/initialguess.md:85
+msgid ""
+"If `!MORead` and `%moinp` are used, the input `.gbw` file from the earlier "
+"calculation must have a different name than the new calculation, because in "
+"the very beginning of a calculation, a new `.gbw` file is written. If the "
+"names are the same, the `.gbw` file from the earlier calculation is "
+"overwritten and all information is lost. Therefore, if you want to restart a"
+" calculation with an input file of the same name as the previous "
+"calculation, you have to rename the `.gbw` file first. This is good practice"
+" anyway to avoid surprises, particularly for expensive calculations. "
+"Alternatively, you can use the [AutoStart "
+"feature](sec:essentials.initialguess.autostart) instead of explicitly "
+"specifying `!MORead` and `%moinp`."
+msgstr ""
+
+#: ../../source/contents/essentials/initialguess.md:87
+#, python-format
+msgid ""
+"There is an additional aspect of restarting SCF calculations --- if you have"
+" chosen `SCFMode = Conventional` the program stores a large number of "
+"integrals that might have been time consuming to calculate on disk. Normally"
+" the program deletes these integrals at the end of the calculation. However,"
+" if you want to do a closely related calculation that requires the same "
+"integrals (i.e. the *geometry*, the *basis set* and the *threshold* `Thresh`"
+" are the same) it is faster to use the integrals generated previously. This "
+"is done by using `KeepInts = true` in the `%scf` block of the first "
+"calculation and then use `ReadInts = true` in the `%scf` block of the second"
+" calculation. If the second calculation has a different name than the first "
+"calculation you have to use `IntName = \"FirstName\"` to tell the program "
+"the name of the integral files. Note that the file containing the integrals "
+"does not have an extension --- it is simply the name of the previous input "
+"file with `.inp` stripped off."
+msgstr ""
+
+#: ../../source/contents/essentials/initialguess.md:98
+msgid ""
+"Note that, in general, restarting calculations with old integral files "
+"requires the awareness and responsibility of the user. If properly used, "
+"this feature can save considerable amounts of time."
+msgstr "请注意，一般而言，使用旧积分文件重启计算需要用户对此有充分了解并承担责任。如果使用得当，这一功能可以节省大量时间。"
+
+#: ../../source/contents/essentials/initialguess.md:102
+msgid "AutoStart Feature"
+msgstr ""
+
+#: ../../source/contents/essentials/initialguess.md:106
+#, python-format
+msgid ""
+"Older versions of ORCA always created a new GBW file at the beginning of the"
+" run no matter whether a file of the same name existed or perhaps contained "
+"orbitals. Now, in the case of single-point calculations the program "
+"automatically checks if a `.gbw` file of the same name exists. If yes, the "
+"program checks if it contains orbitals and all other necessary information "
+"for a restart. If yes, the variable `Guess` is set to `MORead`. The existing"
+" `.gbw` file is renamed to `BaseName.ges` and `MOInp` is set to this "
+"filename. If the `AutoStart` feature is not desired, set `AutoStart false` "
+"in the `%scf` block or give the keyword `!NoAutoStart` in the simple input "
+"line. Note that `AutoStart` is ignored for geometry optimizations: in this "
+"case, using previously converged orbitals contained in a `.gbw` file (of a "
+"different name) can be achieved via `!MORead` and `%moinp`."
+msgstr ""
+
+#: ../../source/contents/essentials/initialguess.md:110
+msgid ""
+"Changing Order of Initial Guess MOs and Breaking Initial Guess Symmetry"
+msgstr ""
+
+#: ../../source/contents/essentials/initialguess.md:112
+msgid ""
+"Occasionally you will want to change the order of initial guess MOs --- be "
+"it because the initial guess yielded an erroneous occupation pattern or "
+"because you want to converge to a different electronic state using the "
+"orbitals of a previous calculation. Reordering of MOs and other tasks (like "
+"breaking the symmetry of the electronic wavefunction) are conveniently "
+"handled with the `Rotate` feature in ORCA. `Rotate` is a subblock of the SCF"
+" block that allows you to linearly transform pairs of MOs."
+msgstr ""
+"有时用户会希望更改初始猜测 MO 的顺序——可能是因为初始猜测给出了错误的占据模式，也可能是想利用先前计算的轨道收敛到另一个电子态。MO "
+"的重排以及其他任务（如破坏电子波函数的对称性）可以用 ORCA 的 `Rotate` 功能方便地完成。`Rotate` 是 SCF "
+"块的一个子块，允许对成对的 MO 进行线性变换。"
+
+#: ../../source/contents/essentials/initialguess.md:124
+#, python-brace-format
+msgid ""
+"Here, `MO1` and `MO2` are the indices of the two MOs of interest. Recall "
+"that ORCA starts counting MOs with index 0, i.e. the MO with index 1 is the "
+"*second* MO. `Angle` is the rotation angle in degrees. A rotation angle of "
+"90$^{\\circ}$ corresponds to flipping two MOs, an angle of 45$^{\\circ}$ "
+"leads to a 50:50 mixture of two MOs, and a 180$^{\\circ}$ rotation leads to "
+"a change of phase. `Operator1` and `Operator2` are the orbitals sets for the"
+" rotation. For UHF calculations spin-up orbitals belong to operator 0 and "
+"spin-down orbitals to operator 1. RHF and ROHF calculations only have a "
+"single orbital set."
+msgstr ""
+"其中 `MO1` 和 `MO2` 是所涉及的两个 MO 的索引。请注意，ORCA 的 MO 索引从 0 开始计数，即索引为 1 的 MO 是*第二个* "
+"MO。`Angle` 是以度为单位的旋转角。旋转角 90$^{\\circ}$ 相当于对调两个 MO，45$^{\\circ}$ 会使两个 MO 形成 "
+"50:50 的混合，而旋转 180$^{\\circ}$ 则只改变相位。`Operator1` 和 `Operator2` 是旋转所用的轨道组。对于 "
+"UHF 计算，自旋向上的轨道属于 operator 0，自旋向下的轨道属于 operator 1。RHF 和 ROHF 计算只有单一的轨道组。"
+
+#: ../../source/contents/essentials/initialguess.md:126
+#, python-brace-format
+msgid ""
+"Among others, the `Rotate` feature can be used to produce broken-symmetry "
+"solutions, for example in transition metal dimers. In order to do that, "
+"first perform a high-spin calculation, then find the pairs of MOs that are "
+"symmetric and antisymmetric combinations of each other. Take these MOs as "
+"the initial guess and use rotations of 45$^{\\circ}$ for each pair to "
+"localize the starting MOs. If you are lucky and the broken symmetry solution"
+" exists, you have a good chance of finding it this way. See section "
+"{ref}`sec:spectroscopyproperties.magnx` for more details on the broken-"
+"symmetry approach."
+msgstr ""
+"`Rotate` 功能的用途之一是产生破对称解，例如在过渡金属二聚体中。为此，先进行一次高自旋计算，然后找出互为对称与反对称组合的 MO 对。以这些 "
+"MO 作为初始猜测，并对每一对使用 45$^{\\circ}$ 的旋转来定域化起始 "
+"MO。如果幸运且破对称解确实存在，就很有机会通过这种方式找到它。有关破对称方法的更多细节见 "
+"{ref}`sec:spectroscopyproperties.magnx` 节。"
+
+#: ../../source/contents/essentials/initialguess.md:129
+msgid "Automatically Breaking of the Initial Guess Symmetry"
+msgstr "自动破坏初始猜测的对称性"
+
+#: ../../source/contents/essentials/initialguess.md:131
+#, python-format
+msgid ""
+"Another simple way to break the initial guess symmetry for more trivial "
+"cases, is to simply use the keyword `!GUESSMIX`. This will automatically mix"
+" 50% of the alpha LUMO into the alpha HOMO. That is equivalent to a 45 "
+"degree rotation as done above and only for these orbitals. It might be "
+"useful when one wants an open-shell singlet and needs the alpha and beta "
+"orbitals to start differently."
+msgstr ""
+"对于较简单的情况，另一种破坏初始猜测对称性的简单方法是直接使用关键字 `!GUESSMIX`。它会自动将 50% 的 alpha LUMO 混入 "
+"alpha HOMO。这等同于上面所做的 45 度旋转，但只作用于这两个轨道。当想要得到开壳层单重态、需要 alpha 和 beta "
+"轨道以不同的方式起步时，这可能很有用。"
+
+#: ../../source/contents/essentials/initialguess.md:133
+msgid "The specific angle of rotation can be controlled with:"
+msgstr "具体的旋转角度可以通过如下方式控制："
+
+#: ../../source/contents/essentials/initialguess.md:142
+msgid "Calculating only the Energy of an Input Density"
+msgstr ""
+
+#: ../../source/contents/essentials/initialguess.md:144
+msgid ""
+"In case you want to give the result of a previous SCF and recalculate the "
+"energy, or maybe some other property (like the MP2 energy) using that "
+"density without changing the orbitals, you can use the flags "
+"`!CalcGuessEnergy NoIter`."
+msgstr ""
+
+#: ../../source/contents/essentials/initialguess.md:146
+msgid ""
+"The SCF program will read the orbitals, compute the density and one Fock "
+"matrix necessary to get the energy and move on with no orbital updates. This"
+" can be used to combine DFT orbitals with DLPNO-CCSD(T) for example. Be "
+"careful with the results you get from this because these orbitals are not "
+"variational anymore!"
+msgstr ""
+"SCF 程序会读取轨道，计算密度以及求能量所需的一个 Fock 矩阵，然后不再更新轨道、直接继续。例如，这可用于将 DFT 轨道与 DLPNO-"
+"CCSD(T) 相结合。对由此得到的结果务必当心，因为这些轨道已不再是变分最优的！"
+
+#: ../../source/contents/essentials/initialguess.md:149
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/essentials/initialguess.md:152
+msgid "Simple input keywords related to the initial guess."
+msgstr "与初始猜测相关的简单输入关键字。"
+
+#: ../../source/contents/essentials/initialguess.md:155
+#: ../../source/contents/essentials/initialguess.md:189
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/essentials/initialguess.md:156
+#: ../../source/contents/essentials/initialguess.md:191
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/essentials/initialguess.md:157
+#: ../../source/contents/essentials/initialguess.md:200
+msgid "`PAtom`"
+msgstr "`PAtom`"
+
+#: ../../source/contents/essentials/initialguess.md:158
+msgid "Selects the polarized atoms guess"
+msgstr "选择极化原子初猜"
+
+#: ../../source/contents/essentials/initialguess.md:159
+#: ../../source/contents/essentials/initialguess.md:203
+msgid "`PModel`"
+msgstr "`PModel`"
+
+#: ../../source/contents/essentials/initialguess.md:160
+msgid "Selects the model potential guess"
+msgstr "选择模型势初猜"
+
+#: ../../source/contents/essentials/initialguess.md:161
+#: ../../source/contents/essentials/initialguess.md:197
+msgid "`Hueckel`"
+msgstr "`Hueckel`"
+
+#: ../../source/contents/essentials/initialguess.md:162
+msgid "Selects the extended Hückel guess"
+msgstr "选择扩展 Hückel 初猜"
+
+#: ../../source/contents/essentials/initialguess.md:163
+#: ../../source/contents/essentials/initialguess.md:194
+msgid "`HCore`"
+msgstr "`HCore`"
+
+#: ../../source/contents/essentials/initialguess.md:164
+msgid "Selects the one-electron matrix guess"
+msgstr "选择单电子矩阵初猜"
+
+#: ../../source/contents/essentials/initialguess.md:165
+#: ../../source/contents/essentials/initialguess.md:206
+msgid "`MORead`"
+msgstr "`MORead`"
+
+#: ../../source/contents/essentials/initialguess.md:166
+msgid ""
+"Read MOs from a previous calculation  (use together with `%moinp "
+"\"myorbitals.gbw\"`)"
+msgstr "从先前的计算读取 MO（与 `%moinp \"myorbitals.gbw\"` 配合使用）"
+
+#: ../../source/contents/essentials/initialguess.md:168
+#: ../../source/contents/essentials/initialguess.md:217
+msgid "`AutoStart`"
+msgstr "`AutoStart`"
+
+#: ../../source/contents/essentials/initialguess.md:169
+msgid ""
+"Try to start from an existing GBW file of the same name as the present one "
+"(default; only for single-point calculations)"
+msgstr "尝试从与当前文件同名的已有 GBW 文件启动（默认；仅用于单点计算）"
+
+#: ../../source/contents/essentials/initialguess.md:170
+msgid "`NoAutoStart`"
+msgstr "`NoAutoStart`"
+
+#: ../../source/contents/essentials/initialguess.md:171
+msgid "Don't try to do that"
+msgstr "不做上述尝试"
+
+#: ../../source/contents/essentials/initialguess.md:172
+msgid "`NoIter`"
+msgstr "`NoIter`"
+
+#: ../../source/contents/essentials/initialguess.md:173
+msgid ""
+"Sets the number of SCF iterations to 0. This works together with MOREAD and "
+"means that the program will work with the provided starting orbitals."
+msgstr "将 SCF 迭代次数设为 0。它与 MOREAD 配合使用，意味着程序将直接使用所提供的起始轨道。"
+
+#: ../../source/contents/essentials/initialguess.md:174
+msgid "`KeepInts`"
+msgstr "`KeepInts`"
+
+#: ../../source/contents/essentials/initialguess.md:175
+msgid ""
+"Do not delete the integrals from disk after a calculation in conventional "
+"mode"
+msgstr "在 conventional 模式下，计算结束后不从磁盘删除积分"
+
+#: ../../source/contents/essentials/initialguess.md:176
+msgid "`ReadInts`"
+msgstr "`ReadInts`"
+
+#: ../../source/contents/essentials/initialguess.md:177
+#, python-format
+msgid ""
+"Read the existing integrals from a previous calculation in conventional mode"
+" (use together with `%scf IntName \"PreviousBaseName\" end`)"
+msgstr ""
+"在 conventional 模式下读取先前计算已有的积分（与 `%scf IntName \"PreviousBaseName\" end` "
+"配合使用）"
+
+#: ../../source/contents/essentials/initialguess.md:178
+msgid "`CalcGuessEnergy`"
+msgstr "`CalcGuessEnergy`"
+
+#: ../../source/contents/essentials/initialguess.md:179
+msgid ""
+"Calculate the energy of the initial guess orbitals (use together with "
+"`NoIter`)"
+msgstr "计算初始猜测轨道的能量（与 `NoIter` 配合使用）"
+
+#: ../../source/contents/essentials/initialguess.md:185
+#, python-format
+msgid ""
+"`%scf` block input keywords and options for SCF initial guess generation."
+msgstr ""
+
+#: ../../source/contents/essentials/initialguess.md:190
+msgid "Option"
+msgstr "选项"
+
+#: ../../source/contents/essentials/initialguess.md:193
+msgid "`Guess`"
+msgstr "`Guess`"
+
+#: ../../source/contents/essentials/initialguess.md:195
+msgid "One-electron matrix guess"
+msgstr ""
+
+#: ../../source/contents/essentials/initialguess.md:198
+msgid "Extended Hückel guess"
+msgstr ""
+
+#: ../../source/contents/essentials/initialguess.md:201
+msgid "Polarized atomic density guess"
+msgstr ""
+
+#: ../../source/contents/essentials/initialguess.md:204
+msgid "Model potential guess"
+msgstr ""
+
+#: ../../source/contents/essentials/initialguess.md:207
+msgid "Restart using orbitals from a previous calculation"
+msgstr ""
+
+#: ../../source/contents/essentials/initialguess.md:208
+msgid "`MOInp`"
+msgstr "`MOInp`"
+
+#: ../../source/contents/essentials/initialguess.md:209
+msgid "`\"Name.gbw\"`"
+msgstr "`\"Name.gbw\"`"
+
+#: ../../source/contents/essentials/initialguess.md:210
+msgid "File containing orbitals used when `MORead` is selected"
+msgstr ""
+
+#: ../../source/contents/essentials/initialguess.md:211
+msgid "`GuessMode`"
+msgstr "`GuessMode`"
+
+#: ../../source/contents/essentials/initialguess.md:212
+msgid "`FMatrix`"
+msgstr "`FMatrix`"
+
+#: ../../source/contents/essentials/initialguess.md:213
+msgid "Fock matrix projection"
+msgstr ""
+
+#: ../../source/contents/essentials/initialguess.md:215
+msgid "`CMatrix`"
+msgstr "`CMatrix`"
+
+#: ../../source/contents/essentials/initialguess.md:216
+msgid "Corresponding orbital projection"
+msgstr ""
+
+#: ../../source/contents/essentials/initialguess.md:218
+msgid "`true`"
+msgstr "`true`"
+
+#: ../../source/contents/essentials/initialguess.md:219
+msgid ""
+"Try to use orbitals from an existing GBW file with the same name (default)"
+msgstr ""
+
+#: ../../source/contents/essentials/initialguess.md:221
+msgid "`false`"
+msgstr "`false`"
+
+#: ../../source/contents/essentials/initialguess.md:222
+msgid "Do not use orbitals from an existing GBW file"
+msgstr ""

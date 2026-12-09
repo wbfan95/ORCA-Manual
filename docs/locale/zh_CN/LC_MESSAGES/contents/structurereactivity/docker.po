@@ -1,0 +1,1172 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/structurereactivity/docker.md:4
+msgid "DOCKER: Automated Docking Algorithm"
+msgstr "DOCKER：自动分子对接算法"
+
+#: ../../source/contents/structurereactivity/docker.md:6
+msgid ""
+"The most important aspects of chemistry and physics do not occur with single"
+" molecules, but when they interact with each other. Given any two molecules,"
+" how do we put them together in the best interacting \"pose\"? That is what "
+"we try to answer when using the ORCA DOCKER. Docking here refers to the "
+"process of taking two systems and putting them together in their best "
+"possible interaction."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:9
+msgid ""
+"The DOCKER in ORCA 6.1 was significantly improved, in both speed and "
+"accuracy, when compared to ORCA 6.0. These changes can also alter the "
+"results, but only because they are even more accurate."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:13
+msgid "Example 1: A Simple Water Dimer"
+msgstr "示例 1：简单的水二聚体"
+
+#: ../../source/contents/structurereactivity/docker.md:15
+msgid ""
+"Let us start with a very simple example. Given two water molecules, how do "
+"we find the optimal dimer? With the DOCKER, that is simple and can be done "
+"with:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:29
+msgid ""
+"The file `water.xyz` is an `.xyz` file that contains the same water "
+"structure, optionally with charge and multiplicity (in that order) on the "
+"comment line (the second line by default):"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:39
+msgid ""
+"The molecule given in the regular ORCA input will be the host, and the guest"
+" structure is always provided through an external file using `Guest`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:41
+msgid "The output will start with:"
+msgstr "输出开头如下："
+
+#: ../../source/contents/structurereactivity/docker.md:57
+msgid ""
+"Here it writes the name of the file with the guest structure, the number of "
+"structures read, some extra information, and then optimizes both host and "
+"guest, which are the same in this case, by default using GFN2-XTB."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:60
+msgid ""
+"If no multiplicity or charge are given, the guest is assumed to be neutral "
+"and closed-shell."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:64
+msgid ""
+"The DOCKER currently works **only** with the GFN-XTB, GFN-FF, SURFF, and "
+"[`ExtOpt`](sec:structurereactivity.optimization.externalmethods) methods, "
+"the first three with the ALPB solvation model. It will be expanded later to "
+"others."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:67
+#, python-brace-format
+msgid ""
+"That is followed by some extra information that is explained in more detail "
+"in {ref}`sec:structurereactivity.docker.output`:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:90
+msgid ""
+"That is followed by the docking itself, which will stop after a few "
+"iterations:"
+msgstr "接下来是对接本身，它会在几次迭代后停止："
+
+#: ../../source/contents/structurereactivity/docker.md:105
+msgid ""
+"The idea here is to collect as many local minima as possible, that is, to "
+"collect a first guess for all possible modes of interaction between the "
+"different structures. We do this by allowing both structures to partially "
+"optimize, but it is important to note that we do not look for multiple "
+"conformers of the host and guest here."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:107
+msgid ""
+"With all solutions collected, we take a fraction of them and do a final full"
+" optimization:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:131
+msgid ""
+"As you can see, we also automatically print the `Interaction Energy`, which "
+"is simply the energy difference between the final complex, host, and guest. "
+"The final best structure with the lowest interaction energy is then saved in"
+" the `Basename.docker.xyz` file. If needed, all other structures are saved "
+"in `Basename.docker.struc1.all.optimized.xyz`, as written in the output:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:147
+msgid ""
+"The name `Basename.docker.struc1.all.optimized.xyz` refers to `struc1` "
+"because that is the first docked guest. Later this can be done with multiple"
+" guests, and that is only a way to organize the outputs."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:150
+msgid "We are all set. The output can be visualized and it is, as expected:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:155
+msgid "The final water dimer found using the GFN2-XTB PES."
+msgstr "使用 GFN2-XTB 势能面找到的最终水二聚体。"
+
+#: ../../source/contents/structurereactivity/docker.md:159
+msgid "Example 2: A Uracil Dimer"
+msgstr "示例 2：尿嘧啶二聚体"
+
+#: ../../source/contents/structurereactivity/docker.md:161
+msgid "Now for a slightly more complex example, a uracil dimer:"
+msgstr "接下来是一个稍微复杂一些的例子——尿嘧啶二聚体："
+
+#: ../../source/contents/structurereactivity/docker.md:184
+msgid ""
+"The file `uracil.xyz` is a simple repetition of the structure, as with the "
+"water before."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:186
+msgid ""
+"In this case the output is more diverse, and in fact many different poses "
+"appear as candidates for the final optimization:"
+msgstr "此例的输出更加多样，实际上出现了许多不同的姿态作为最终优化的候选："
+
+#: ../../source/contents/structurereactivity/docker.md:206
+msgid ""
+"Structure number 6 is found to be the one with the lowest interaction "
+"energy:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:214
+msgid ""
+"Here is a scheme with the structures found and their relative energies:"
+msgstr "下面是所找到的结构及其相对能量的示意图："
+
+#: ../../source/contents/structurereactivity/docker.md:218
+msgid ""
+"Uracil dimer structures generated by DOCKER (duplicates removed) with "
+"relative energies in kcal/mol."
+msgstr "DOCKER 生成的尿嘧啶二聚体结构（已去除重复结构），相对能量单位为 kcal/mol。"
+
+#: ../../source/contents/structurereactivity/docker.md:222
+msgid ""
+"There might be duplicated results after the final optimization. These are "
+"currently **not** removed automatically. Here they were removed manually."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:226
+msgid ""
+"The `Pal16` flag means XTB will run in parallel, but the ORCA DOCKER could "
+"be parallelized much more efficiently by parallelizing over the workers. "
+"That will be done for future versions and will be significantly more "
+"efficient."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:230
+msgid "Example 3: Adding Multiple Copies of a Guest"
+msgstr "示例 3：添加同一客体的多个副本"
+
+#: ../../source/contents/structurereactivity/docker.md:232
+msgid ""
+"Suppose you want to add multiple copies of the same guest, for example three"
+" water molecules on top of the uracil one after the other. That can be done "
+"with:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:258
+msgid ""
+"The guests in `water.xyz` will be added on top of the previous best complex "
+"three times. There will now be files named "
+"`Basename.docker.struc1.all.optimized.xyz`, "
+"`Basename.docker.struc2.all.optimized.xyz`, and "
+"`Basename.docker.struc3.all.optimized.xyz`, one for each step. Still, the "
+"same final `Basename.docker.xyz` file is written, and now a "
+"`Basename.docker.build.xyz` file is also printed, with the best result after"
+" each iteration."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:260
+msgid "That is how the results look, from `Basename.docker.xyz`:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:265
+msgid "Cumulative docking of three guests."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:269
+#, python-format
+msgid ""
+"By default the host is always optimized. This can be changed with `%docker "
+"FixHost true end`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:273
+msgid "Example 4: Find the Best Guest"
+msgstr "示例 4：寻找最佳客体"
+
+#: ../../source/contents/structurereactivity/docker.md:275
+#, python-brace-format
+msgid ""
+"Another common case is the following: given a list of guests, or conformers "
+"of the same guest (see {ref}`sec:structurereactivity.GOAT`), one might want "
+"to know what the \"best guest\" is, that is, the one with the lowest "
+"interaction energy."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:277
+msgid ""
+"In order to do that, simply pass a multixyz file and the DOCKER will try to "
+"dock all structures from that file, one by one:"
+msgstr "为此，只需传入一个 multixyz 文件，DOCKER 就会尝试将该文件中的所有结构逐一对接："
+
+#: ../../source/contents/structurereactivity/docker.md:300
+msgid "Here the file `uracil_water.xyz` looks like:"
+msgstr "这里文件 `uracil_water.xyz` 的内容如下："
+
+#: ../../source/contents/structurereactivity/docker.md:324
+msgid ""
+"with a water followed by a uracil molecule. First, the water will be added, "
+"then the uracil, but both separately. The initial output is a bit different:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:338
+msgid ""
+"Now two structures are read from file, and the `Docking approach` is labeled"
+" as `independent`, meaning each structure will be docked independently of "
+"the other."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:340
+msgid "After everything, the output is:"
+msgstr "全部结束后，输出如下："
+
+#: ../../source/contents/structurereactivity/docker.md:353
+msgid ""
+"One can see that the lowest interaction energy was that of structure 2 (the "
+"uracil), meaning it interacts more strongly with the host than the water "
+"molecule does. The file `Basename.docker.xyz` will contain all final "
+"structures, ordered by interaction energy."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:358
+msgid "Independent docking of water and uracil on top of an uracil molecule."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:362
+#, python-format
+msgid ""
+"By default, the docking approach uses a fixed random seed and should always "
+"give the same result on the same machine. To make it completely random, add "
+"`%docker RandomSeed true end`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:366
+msgid ""
+"In order to use the faster GFN-FF instead of GFN2-XTB, use `!Dock(GFN-FF)`. "
+"For a quicker (and less accurate) docking, use `!QuickDock`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:370
+msgid ""
+"To try multiple conformers of the guest, the ensemble file printed by GOAT, "
+"`Basename.finalensemble.xyz`, can be given directly here and the whole "
+"ensemble will be tested against a given host."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:373
+#, python-brace-format
+msgid ""
+"A detailed summary of the other options can be found in "
+"{ref}`sec:structurereactivity.docker.keywords`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:376
+msgid "Underlying Theory"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:378
+#, python-brace-format
+msgid ""
+"The basic idea behind the DOCKER is to use a type of swarm intelligence "
+"{cite}`shami_particle_2022` to find local minima where host and guest are "
+"best positioned with respect to each other, based on the energies and "
+"gradients of a given potential energy surface (PES)."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:380
+msgid ""
+"Swarm-intelligence algorithms were invented to mimic the behavior of animals"
+" such as bees and ants, and they fit the problem here quite well, as shown "
+"below. The basic steps needed for the algorithm are:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:382
+msgid "Optimize host and guest."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:383
+msgid "Create a spatial grid around the host."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:384
+msgid "Initialize a possible set of random solutions."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:385
+msgid "Let the swarm intelligence find local minima."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:386
+msgid "Preoptimize with SURFF a large number of these minima."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:387
+msgid ""
+"Collect a fraction of the best solutions found in step 4 and fully optimize "
+"them."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:388
+msgid "The structure with the lowest energy is considered the best solution."
+msgstr "具有最低能量的结构被视为最佳解。"
+
+#: ../../source/contents/structurereactivity/docker.md:390
+msgid ""
+"To quickly demonstrate how the initial set of solutions \"evolves\" to find "
+"different local minima, take the substituted biphenyl below as an example "
+"host. The figure below demonstrates how a water molecule, used as the guest,"
+" is docked onto the initial host."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:392
+msgid ""
+"Each gray ball represents one possible placement of the water molecule, "
+"ignoring here its rotation angle. At the start, they are all distributed "
+"over the host without any bias. As the iterations go by, the algorithm "
+"starts to detect that both sides of the molecule have lower-energy solutions"
+" than the aromatic rings, as expected, and the possible solutions start to "
+"converge to those points."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:394
+msgid ""
+"In the end, solutions containing water molecules binding to both sides are "
+"taken, the system is then fully optimized, and one finds that the best "
+"binding occurs with the hydroxy group to the right."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:398
+msgid "The docking process of a water molecule on the substituted biphenyl."
+msgstr "水分子在取代联苯上的对接过程。"
+
+#: ../../source/contents/structurereactivity/docker.md:402
+msgid ""
+"Right now the DOCKER can only be used together with the fast GFN-XTB "
+"methods; it will be generalized later. It is also not fully exploiting the "
+"available parallelization potential yet, and can be much faster in future "
+"versions."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:406
+msgid "Looking Deeper into the Output"
+msgstr "深入解析输出"
+
+#: ../../source/contents/structurereactivity/docker.md:408
+msgid ""
+"The details related to the grid and the swarm optimization can be found in "
+"the output. Here is one example taken from the water-dimer example in the "
+"earlier section:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:424
+#, python-format
+msgid ""
+"The `Population Density` here defines how many solutions will be placed on "
+"the initial grid around the host and can be controlled by `%docker "
+"SwarmPopDensity 0.50 end`, while the population size is a direct consequence"
+" of that, unless specified by `SwarmPopSize` under `%docker`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:426
+#, python-format
+msgid ""
+"Another important piece of information is `Min, Max Iterations`, which "
+"define the minimum number of iterations before checking for convergence, and"
+" the maximum possible number of iterations. These can be changed by setting "
+"`SwarmMinIter` and `SwarmMaxIter` under `%docker`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:428
+msgid ""
+"Then, during the swarm search itself, here called the \"evolution step\", "
+"host and guest are partially optimized using the same criteria as for "
+"`!SloppyOpt`, and their energy at convergence is taken as a convergence "
+"criterion. The printing, again for the previous example, reads:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:431
+#, python-format
+msgid ""
+"All of the optimizations respect constraints and/or wall potentials given in"
+" the `%geom` block. The host can be easily frozen with `%docker FixHost true"
+" end`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:447
+msgid ""
+"Here we have the number of iterations, the energy of the best solution found"
+" during the process, the average energy difference from the lowest "
+"solutions, and its standard deviation. The first number shows whether the "
+"system is evolving toward lower-energy solutions, and the latter two give an"
+" idea of the \"spread\" of the energies found."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:449
+msgid ""
+"If no new minimum is found over `SwarmMinIter` iterations, the algorithm is "
+"considered converged and the best solutions are taken to the final "
+"optimization step."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:452
+msgid "The Final Steps"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:454
+msgid ""
+"After the evolution step, a total of $max(sqrt(SwarmPopSize),5)$ structures "
+"are taken from the set of solutions for a final full optimization. The "
+"output looks like:"
+msgstr "演化步骤之后，会从解集合中取出总共 $max(sqrt(SwarmPopSize),5)$ 个结构进行最终的完整优化。输出如下："
+
+#: ../../source/contents/structurereactivity/docker.md:466
+#, python-format
+msgid ""
+"To avoid redundant solutions being optimized here, a check is made such that"
+" only structures with an energy difference of at least `Minimum energy "
+"difference` and `Maximum RMSD`, obtained after an optimal rotation using the"
+" quaternion approach, are taken. The coordinate system is also automatically"
+" set to Cartesian if there are more than 300 atoms in total. Set "
+"`AutoCoordSys false` to avoid that, or use `%geom CoordSys Cartesian end` to"
+" use Cartesian coordinates throughout the docking process."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:468
+msgid ""
+"If some optimizations fail during the process, they will be flagged as "
+"`optimization failed`, as in the example below:"
+msgstr "如果过程中某些优化失败，它们将被标记为 `optimization failed`，如下例所示："
+
+#: ../../source/contents/structurereactivity/docker.md:482
+#, python-format
+msgid ""
+"That only means some of the solutions failed to fully optimize at the end, "
+"and in the printed file their energy is set to 1000 Eh to show that the job "
+"was not completed. If you want to increase the number of iterations, or "
+"change the final convergence criteria, just change them using the `%geom` "
+"block as usual."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:485
+msgid "Adding a Bond Bias to the Docking Process"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:487
+#, python-brace-format
+msgid ""
+"The bond biases available for geometry optimization, see "
+"{ref}`sec:structurereactivity.optimization.bondbias`, can also be applied to"
+" the DOCKER, but the input here is slightly different."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:489
+#, python-format
+msgid ""
+"As the DOCKER does not know the total number of atoms from the start, the "
+"`%docker` block needs the first atom numbers from guest and host, in that "
+"order, and not the atom numbers in the final complex."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:491
+msgid ""
+"For example, to add a bond bias between atom 2 from the guest and atom 19 "
+"from the host during the docking process, use:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:499
+#, python-format
+msgid ""
+"The same parameters and their defaults from the `%geom` block are used here."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:502
+msgid ""
+"This will also be applied to the SOLVATOR if `ClusterMode Docking` (default)"
+" is used. The guest atom number corresponds to that of the solvent, as "
+"printed in the output."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:506
+#, python-format
+msgid ""
+"If biases are added from the `%docker` block, they will override any other "
+"bias from the `%geom` block."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:510
+msgid "Defining the Center and Extent of the Grid"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:512
+msgid ""
+"As explained above, the placement of guest molecules is done with the help "
+"of a spatial grid. By default, the grid is built around the centroid of the "
+"host molecule. However, if a different position for the grid is wanted, it "
+"can be changed by setting an arbitrary center and extents."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:514
+msgid "Its center can be defined directly in terms of Cartesian coordinates:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:522
+msgid ""
+"A list of atoms can also be given, and the centroid of those atoms will be "
+"taken. If a single atom is given, that will of course be the center:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:531
+msgid ""
+"If `GridCenterAtoms` is given and the host is optimized, which is the "
+"default case, the grid center will be defined only **after** the geometry is"
+" optimized. For the `GridCenter` option, the center will be fixed at the "
+"desired Cartesian coordinates."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:534
+msgid "The extent of the grid around that center can be controlled by:"
+msgstr "网格围绕该中心的范围可以通过以下方式控制："
+
+#: ../../source/contents/structurereactivity/docker.md:542
+msgid ""
+"Then all x, y, and z coordinates will expand that much from the center. It "
+"has to be a cube, and all dimensions will be the same. If an extent is not "
+"given, the default values will be used."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:545
+msgid ""
+"There is no problem setting the grid extent to regions where atoms are "
+"present. The grid will only be built around them, as in the default case."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:549
+msgid "Combining the DOCKER with Any Other Method"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:551
+#, python-brace-format
+msgid ""
+"The DOCKER can also be combined with any other method, from ORCA or from any"
+" external AI/ML potential. This can be done through the "
+"[`ExtOpt`](sec:structurereactivity.optimization.externalmethods) "
+"functionality; see "
+"{ref}`sec:structurereactivity.optimization.externalmethods`. The external "
+"method can be used either during the swarm-intelligence step, controlled via"
+" the `SwarmPES` keyword, during the preoptimization via `PreOptPES`, or only"
+" for the final optimization if given as simple input."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:553
+msgid ""
+"The way to define the external method is exactly the same as described in "
+"the referenced section. Only one external method can be used per DOCKER run,"
+" in any or all of these steps. During the swarm step, as usual, it will "
+"**only** do single points and will not run any optimization."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:556
+msgid "General Tips"
+msgstr "一般提示"
+
+#: ../../source/contents/structurereactivity/docker.md:558
+msgid ""
+"To quickly change the PES of the docking process, you can use "
+"`!Dock(GFN2-XTB)`, `!Dock(GFN1-XTB)`, `!Dock(GFN0-XTB)`, or `!Dock(GFN-FF)`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:559
+msgid ""
+"For a quicker and less accurate docking, the input `!QuickDock` is also "
+"available."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:560
+#, python-format
+msgid ""
+"There are four levels of docking procedure, from simple to more elaborate: "
+"`Screening`, `Quick`, `Normal` (default), and `Complete`, which can be given"
+" as `%docker DockLevel Complete end`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:561
+#, python-format
+msgid ""
+"To increase the final number of structures optimized in the end, just change"
+" `NOpt` under `%docker`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:562
+#, python-format
+msgid ""
+"If the guest topology is somehow changed during the docking process, that "
+"structure will be discarded. This can be turned off by setting `%docker "
+"CheckTopo false end`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:565
+msgid ""
+"By the time of the ORCA 6.1 release, this algorithm had still not been "
+"published. Publications were under preparation."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:569
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/structurereactivity/docker.md:571
+#, python-brace-format, python-format
+msgid ""
+"A collection of DOCKER-related simple input keywords is given in "
+"{numref}`tab:structurereactivity.docker.keywords.simple`. All "
+"`%docker`-block options are summarized in "
+"{numref}`tab:structurereactivity.docker.keywords.block`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:576
+msgid "Simple input keywords for the DOCKER algorithm."
+msgstr "DOCKER 算法的简单输入关键字。"
+
+#: ../../source/contents/structurereactivity/docker.md:580
+#: ../../source/contents/structurereactivity/docker.md:613
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/structurereactivity/docker.md:581
+#: ../../source/contents/structurereactivity/docker.md:615
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/structurereactivity/docker.md:583
+msgid "`QuickDock`"
+msgstr "`QuickDock`"
+
+#: ../../source/contents/structurereactivity/docker.md:584
+msgid "Set `DockLevel` to `Quick`"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:586
+msgid "`NormalDock`"
+msgstr "`NormalDock`"
+
+#: ../../source/contents/structurereactivity/docker.md:587
+msgid "Set `DockLevel` to `Normal`"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:589
+msgid "`CompleteDock`"
+msgstr "`CompleteDock`"
+
+#: ../../source/contents/structurereactivity/docker.md:590
+msgid "Set `DockLevel` to `Complete`"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:592
+msgid "`Dock(GFN-FF)`"
+msgstr "`Dock(GFN-FF)`"
+
+#: ../../source/contents/structurereactivity/docker.md:593
+msgid "Use `GFN-FF` as the docking PES"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:595
+msgid "`Dock(GFN0-XTB)`"
+msgstr "`Dock(GFN0-XTB)`"
+
+#: ../../source/contents/structurereactivity/docker.md:596
+msgid "Use `GFN0-XTB` as the docking PES"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:598
+msgid "`Dock(GFN1-XTB)`"
+msgstr "`Dock(GFN1-XTB)`"
+
+#: ../../source/contents/structurereactivity/docker.md:599
+msgid "Use `GFN1-XTB` as the docking PES"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:601
+msgid "`Dock(GFN2-XTB)`"
+msgstr "`Dock(GFN2-XTB)`"
+
+#: ../../source/contents/structurereactivity/docker.md:602
+msgid "Use `GFN2-XTB` as the docking PES"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:609
+#, python-format
+msgid "`%docker` block input keywords for the DOCKER algorithm."
+msgstr "DOCKER 算法的 `%docker` 块输入关键字。"
+
+#: ../../source/contents/structurereactivity/docker.md:614
+msgid "Options"
+msgstr "选项"
+
+#: ../../source/contents/structurereactivity/docker.md:617
+msgid "`Guest`"
+msgstr "`Guest`"
+
+#: ../../source/contents/structurereactivity/docker.md:618
+msgid "`\"filename.xyz\"`"
+msgstr "`\"filename.xyz\"`"
+
+#: ../../source/contents/structurereactivity/docker.md:619
+msgid ""
+"An `.xyz` file, which can be multi-structure, from where the guest(s) will "
+"be read. It can contain different charges and multiplicities for each guest "
+"on the comment line. These are only read if exactly two integer numbers are "
+"given; otherwise they are ignored."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:621
+msgid "`DockLevel`"
+msgstr "`DockLevel`"
+
+#: ../../source/contents/structurereactivity/docker.md:622
+msgid "`Screening`"
+msgstr "`Screening`"
+
+#: ../../source/contents/structurereactivity/docker.md:623
+msgid "Defines a general strategy for docking."
+msgstr "定义对接的总体策略。"
+
+#: ../../source/contents/structurereactivity/docker.md:626
+msgid "`Quick`"
+msgstr "`Quick`"
+
+#: ../../source/contents/structurereactivity/docker.md:627
+msgid ""
+"Will alter things like population density and the final number of optimized "
+"structures. The default is `normal`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:630
+#: ../../source/contents/structurereactivity/docker.md:642
+msgid "`Normal`"
+msgstr "`Normal`"
+
+#: ../../source/contents/structurereactivity/docker.md:634
+msgid "`Complete`"
+msgstr "`Complete`"
+
+#: ../../source/contents/structurereactivity/docker.md:637
+msgid "`PrintLevel`"
+msgstr "`PrintLevel`"
+
+#: ../../source/contents/structurereactivity/docker.md:638
+msgid "`Low`"
+msgstr "`Low`"
+
+#: ../../source/contents/structurereactivity/docker.md:643
+msgid "Default."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:646
+msgid "`High`"
+msgstr "`High`"
+
+#: ../../source/contents/structurereactivity/docker.md:647
+msgid "Will print many extra files."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:649
+msgid "`NRepeatGuest`"
+msgstr "`NRepeatGuest`"
+
+#: ../../source/contents/structurereactivity/docker.md:650
+#: ../../source/contents/structurereactivity/docker.md:662
+msgid "`1`"
+msgstr "`1`"
+
+#: ../../source/contents/structurereactivity/docker.md:651
+msgid "Number of times to repeat the content of the `Guest` file."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:653
+msgid "`Cumulative`"
+msgstr "`Cumulative`"
+
+#: ../../source/contents/structurereactivity/docker.md:654
+#: ../../source/contents/structurereactivity/docker.md:666
+#: ../../source/contents/structurereactivity/docker.md:670
+#: ../../source/contents/structurereactivity/docker.md:686
+#: ../../source/contents/structurereactivity/docker.md:690
+#: ../../source/contents/structurereactivity/docker.md:766
+#: ../../source/contents/structurereactivity/docker.md:772
+#: ../../source/contents/structurereactivity/docker.md:794
+msgid "`true`/`false`"
+msgstr "`true`/`false`"
+
+#: ../../source/contents/structurereactivity/docker.md:655
+msgid ""
+"Add the contents of the `Guest` file one on top of each other. The default "
+"is `false`, meaning each will be done independently."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:657
+msgid "`GuestCharge`"
+msgstr "`GuestCharge`"
+
+#: ../../source/contents/structurereactivity/docker.md:658
+msgid "`0`"
+msgstr "`0`"
+
+#: ../../source/contents/structurereactivity/docker.md:659
+msgid "Can be used to define a charge for the guest (default: `0`)."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:661
+msgid "`GuestMult`"
+msgstr "`GuestMult`"
+
+#: ../../source/contents/structurereactivity/docker.md:663
+msgid ""
+"Same for multiplicity (default: `1`). Both can also be given via the comment"
+" line of `\"filename.xyz\"`, see above."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:665
+msgid "`RandomSeed`"
+msgstr "`RandomSeed`"
+
+#: ../../source/contents/structurereactivity/docker.md:667
+msgid ""
+"Whether to allow the process to be truly random and give different results "
+"every time (default: `false`)."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:669
+msgid "`FixHost`"
+msgstr "`FixHost`"
+
+#: ../../source/contents/structurereactivity/docker.md:671
+msgid "Freeze coordinates for the host during all steps (default: `false`)."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:673
+msgid "`OptLevel`"
+msgstr "`OptLevel`"
+
+#: ../../source/contents/structurereactivity/docker.md:674
+msgid "`SloppyOpt`"
+msgstr "`SloppyOpt`"
+
+#: ../../source/contents/structurereactivity/docker.md:675
+msgid "Default optimization level inside the DOCKER."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:678
+msgid "`LooseOpt`"
+msgstr "`LooseOpt`"
+
+#: ../../source/contents/structurereactivity/docker.md:682
+msgid "`NormalOpt`"
+msgstr "`NormalOpt`"
+
+#: ../../source/contents/structurereactivity/docker.md:685
+msgid "`AutoCoordSys`"
+msgstr "`AutoCoordSys`"
+
+#: ../../source/contents/structurereactivity/docker.md:687
+msgid ""
+"Automatically use Cartesian coordinates for the docking process (default: "
+"`false`)."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:689
+msgid "`AllowMetalCoord`"
+msgstr "`AllowMetalCoord`"
+
+#: ../../source/contents/structurereactivity/docker.md:691
+msgid ""
+"Allow the DOCKER to place atoms close enough to metals to create "
+"coordination bonds. By default this is `false`, and such bonds will only "
+"occur through optimization."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:693
+msgid "`MBondFac`"
+msgstr "`MBondFac`"
+
+#: ../../source/contents/structurereactivity/docker.md:694
+msgid "`1.0`"
+msgstr "`1.0`"
+
+#: ../../source/contents/structurereactivity/docker.md:695
+msgid ""
+"A multiplying factor for the radii when defining a bond with metals. The "
+"default is `1.0`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:697
+#, python-brace-format
+msgid "{cspan}`1` *Grid options:*"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:699
+msgid "`GridCenter`"
+msgstr "`GridCenter`"
+
+#: ../../source/contents/structurereactivity/docker.md:700
+msgid "`1.00, 0.642, -1.234`"
+msgstr "`1.00, 0.642, -1.234`"
+
+#: ../../source/contents/structurereactivity/docker.md:701
+msgid "Cartesian coordinates for the center in Angström."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:703
+msgid "`GridCenterAtoms`"
+msgstr "`GridCenterAtoms`"
+
+#: ../../source/contents/structurereactivity/docker.md:704
+#, python-brace-format
+msgid "`{0:5 7} end`"
+msgstr "`{0:5 7} end`"
+
+#: ../../source/contents/structurereactivity/docker.md:705
+msgid "A list of atoms from which the centroid will be taken."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:707
+msgid "`GridExtent`"
+msgstr "`GridExtent`"
+
+#: ../../source/contents/structurereactivity/docker.md:708
+msgid "`15`"
+msgstr "`15`"
+
+#: ../../source/contents/structurereactivity/docker.md:709
+msgid "The extent, from the center, in one dimension in Angström."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:711
+#, python-brace-format
+msgid "{cspan}`1` *Swarm-intelligence step:*"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:713
+msgid "`PopDensity`"
+msgstr "`PopDensity`"
+
+#: ../../source/contents/structurereactivity/docker.md:714
+msgid "`5.0`"
+msgstr "`5.0`"
+
+#: ../../source/contents/structurereactivity/docker.md:715
+msgid ""
+"Population density per Angström squared. The default depends on the docking "
+"level."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:717
+msgid "`PopSize`"
+msgstr "`PopSize`"
+
+#: ../../source/contents/structurereactivity/docker.md:718
+msgid "`500`"
+msgstr "`500`"
+
+#: ../../source/contents/structurereactivity/docker.md:719
+msgid "A fixed number for the population size."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:721
+msgid "`SwarmMaxIter`"
+msgstr "`SwarmMaxIter`"
+
+#: ../../source/contents/structurereactivity/docker.md:722
+#: ../../source/contents/structurereactivity/docker.md:790
+msgid "`10`"
+msgstr "`10`"
+
+#: ../../source/contents/structurereactivity/docker.md:723
+msgid "Maximum number of iterations."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:725
+msgid "`SwarmMinIter`"
+msgstr "`SwarmMinIter`"
+
+#: ../../source/contents/structurereactivity/docker.md:726
+msgid "`3`"
+msgstr "`3`"
+
+#: ../../source/contents/structurereactivity/docker.md:727
+msgid ""
+"Minimum number of iterations before checking for convergence, and the "
+"minimum number of unchanged steps required to signal convergence."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:729
+msgid "`SwarmPopDensity`"
+msgstr "`SwarmPopDensity`"
+
+#: ../../source/contents/structurereactivity/docker.md:730
+msgid "`0.5`"
+msgstr "`0.5`"
+
+#: ../../source/contents/structurereactivity/docker.md:731
+msgid "The population density based on the host grid."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:733
+msgid "`SwarmPopSize`"
+msgstr "`SwarmPopSize`"
+
+#: ../../source/contents/structurereactivity/docker.md:734
+msgid "`150`"
+msgstr "`150`"
+
+#: ../../source/contents/structurereactivity/docker.md:735
+msgid "A fixed number for the swarm population size."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:737
+msgid "`SwarmPES`"
+msgstr "`SwarmPES`"
+
+#: ../../source/contents/structurereactivity/docker.md:738
+msgid "`CDP`"
+msgstr "`CDP`"
+
+#: ../../source/contents/structurereactivity/docker.md:739
+msgid ""
+"Which PES to use **only** during the evolution step. The default, `CDP`, is "
+"**much** faster than the others."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:742
+#: ../../source/contents/structurereactivity/docker.md:780
+msgid "`GFNFF`"
+msgstr "`GFNFF`"
+
+#: ../../source/contents/structurereactivity/docker.md:743
+msgid "Can be different from the final optimization."
+msgstr "可以与最终优化所用的不同。"
+
+#: ../../source/contents/structurereactivity/docker.md:746
+msgid "`GFN0xTB`"
+msgstr "`GFN0xTB`"
+
+#: ../../source/contents/structurereactivity/docker.md:750
+msgid "`GFN1xTB`"
+msgstr "`GFN1xTB`"
+
+#: ../../source/contents/structurereactivity/docker.md:754
+msgid "`GFN2xTB`"
+msgstr "`GFN2xTB`"
+
+#: ../../source/contents/structurereactivity/docker.md:758
+#: ../../source/contents/structurereactivity/docker.md:776
+msgid "`SURFF`"
+msgstr "`SURFF`"
+
+#: ../../source/contents/structurereactivity/docker.md:762
+#: ../../source/contents/structurereactivity/docker.md:784
+msgid "`ExtOpt`"
+msgstr "`ExtOpt`"
+
+#: ../../source/contents/structurereactivity/docker.md:765
+msgid "`CheckTopo`"
+msgstr "`CheckTopo`"
+
+#: ../../source/contents/structurereactivity/docker.md:767
+msgid ""
+"Check the topology of both host and guest during the docking process. The "
+"default is `true`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:769
+#, python-brace-format
+msgid "{cspan}`1` *Preoptimizations:*"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:771
+msgid "`PreOpt`"
+msgstr "`PreOpt`"
+
+#: ../../source/contents/structurereactivity/docker.md:773
+msgid ""
+"Controls whether the preoptimization step will be done. Default: `true`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:775
+msgid "`PreOptPES`"
+msgstr "`PreOptPES`"
+
+#: ../../source/contents/structurereactivity/docker.md:777
+msgid "Can be different from the final optimization. The default is `surff`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:787
+#, python-brace-format
+msgid "{cspan}`1` *Final optimizations:*"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:789
+msgid "`NOpt`"
+msgstr "`NOpt`"
+
+#: ../../source/contents/structurereactivity/docker.md:791
+msgid "A fixed number of structures to be optimized."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/docker.md:793
+msgid "`NoOpt`"
+msgstr "`NoOpt`"
+
+#: ../../source/contents/structurereactivity/docker.md:795
+msgid "Do not optimize any structure at all (default: `false`)."
+msgstr ""

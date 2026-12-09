@@ -1,0 +1,506 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:4
+msgid "Multiscale Simulations of molecular systems"
+msgstr "分子体系的多尺度模拟"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:6
+msgid ""
+"ORCA features three methods suitable for molecular systems such as proteins,"
+" DNA, large molecules, explicit solvation, depending on their size and "
+"depending on the availability of force field parameters."
+msgstr "ORCA 提供了三种适用于分子体系（如蛋白质、DNA、大分子、显式溶剂化）的方法，具体选择取决于体系的大小以及力场参数的可用性。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:8
+msgid ""
+"[Additive QM/MM](sec:multiscalesimulations.add_qmmm) is a pure additive QMMM"
+" method."
+msgstr ""
+"[加法 QM/MM](sec:multiscalesimulations.add_qmmm) 是一种纯粹的加法（additive）QMMM 方法。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:10
+msgid ""
+"[QM1/QM2](sec:multiscalesimulations.oniom2) is a subtractive (2-layered) "
+"ONIOM method."
+msgstr ""
+"[QM1/QM2](sec:multiscalesimulations.oniom2) 是一种减法（subtractive，双层）ONIOM 方法。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:12
+msgid ""
+"[QM1/QM2/MM](sec:multiscalesimulations.oniom3) is a 3-layered method, "
+"combining a subtractive method between QM1 and QM2, and an additive QMMM "
+"method for QM2/MM."
+msgstr ""
+"[QM1/QM2/MM](sec:multiscalesimulations.oniom3) 是一种三层方法，将 QM1 与 QM2 "
+"之间的减法方法和针对 QM2/MM 的加法 QMMM 方法结合在一起。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:15
+msgid "Additive QMMM"
+msgstr "加法 QMMM"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:17
+#, python-brace-format
+msgid ""
+"In the additive QMMM scheme force field parameters are used to describe the "
+"interactions in the MM region, as well as bonded interactions and LJ "
+"interactions between QM and MM atoms. Thus, force field parameters are "
+"required for the MM part of the calculation. ORCA currently supports the "
+"popular **CHARMM**, **AMBER**, and **Open Force Field** force fields, as "
+"discussed in {ref}`sec:modelchemistries.mm-orcaforcefield`, and provides "
+"tools to [convert](sec:modelchemistries.mm-orcaforcefield.prms-convff) their"
+" force field parameter files into the ORCA force field file format."
+msgstr ""
+"在加法 QMMM 方案中，力场参数用于描述 MM 区域内的相互作用，以及 QM 原子与 MM 原子之间的成键相互作用和 LJ 相互作用。因此，计算的 "
+"MM 部分需要力场参数。ORCA 目前支持常用的 **CHARMM**、**AMBER** 和 **Open Force Field** 力场（如 "
+"{ref}`sec:modelchemistries.mm-orcaforcefield` "
+"所述），并提供了将这些力场参数文件[转换](sec:modelchemistries.mm-orcaforcefield.prms-convff)为 "
+"ORCA 力场文件格式的工具。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:26
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:399
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:28
+msgid ""
+"The minimum input necessary for an additive QM/MM calculation is shown in "
+"the following example. The force field filename is provided via the keyword "
+"`ORCAFFFilename`:"
+msgstr "加法 QM/MM 计算所需的最少输入如下例所示。力场文件名通过关键字 `ORCAFFFilename` 提供："
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:40
+msgid ""
+"`ORCAFF.prms` files need to be provided for QM/MM, QM/QM2/MM and IONIC-"
+"CRYSTAL-QMMM calculations, but not for QM/QM2 and `MOL-CRYSTAL-QMMM`."
+msgstr ""
+"QM/MM、QM/QM2/MM 和 IONIC-CRYSTAL-QMMM 计算需要提供 `ORCAFF.prms` 文件，而 QM/QM2 和 "
+"`MOL-CRYSTAL-QMMM` 则不需要。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:45
+msgid "ONIOM Methods: General Overview"
+msgstr "ONIOM 方法：总体概述"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:47
+msgid ""
+"For the simulation of large systems with up to 10000 atoms, or for large QM "
+"regions in biomolecules, ORCA provides the QM/QM2 and QM/QM2/MM methods. The"
+" specifics of the two different methods are discussed further below. Here we"
+" are presenting the common concepts and keywords of both methods. For "
+"subtractive methods, we use a high level (QM) and a low level (QM2) of "
+"accuracy for different parts of the system. The advantages of this - in "
+"contrary to QM-MM methods - are as follows:"
+msgstr ""
+"为了模拟多达 10000 个原子的大体系，或处理生物分子中的大 QM 区域，ORCA 提供了 QM/QM2 和 QM/QM2/MM "
+"方法。这两种不同方法的具体细节将在下文进一步讨论，这里介绍两者共有的概念和关键字。对于减法方法，我们对体系的不同部分分别采用高精度水平（QM）和低精度水平（QM2）。与"
+" QM-MM 方法相比，其优点如下："
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:55
+msgid ""
+"QM2 methods are polarizable, the interaction with the high level region is "
+"more accurate."
+msgstr "QM2 方法是可极化的，其与高精度区域之间的相互作用更准确。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:58
+msgid ""
+"No MM parameters are needed for the atoms that are described at the QM2 "
+"level."
+msgstr "以 QM2 层级描述的原子不需要 MM 参数。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:62
+msgid "Available QM2 Methods"
+msgstr "可用的 QM2 方法"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:64
+msgid "ORCA has several built in QM2 methods:"
+msgstr "ORCA 内置了若干 QM2 方法："
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:66
+msgid "Semiempirical methods (`AM1`, `PM3`)"
+msgstr "半经验方法（`AM1`、`PM3`）"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:68
+msgid "Extended Tight-Binding (`XTB0`, `XTB1`, `XTB` (or `XTB2`), `g-xTB`)"
+msgstr ""
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:70
+msgid "Composite methods (`HF-3c`, `PBEh-3c`, `r2SCAN-3c`)"
+msgstr "组合方法（`HF-3c`、`PBEh-3c`、`r2SCAN-3c`）"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:72
+msgid "User-defined QM2 methods"
+msgstr "用户自定义的 QM2 方法"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:74
+msgid "The individual keywords for these methods are:"
+msgstr "这些方法各自的关键字为："
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:79
+msgid ""
+"Options for QM2 for QM/QM2 and QM/QM2/MM methods available via simple "
+"keywords."
+msgstr "通过简单关键字为 QM/QM2 和 QM/QM2/MM 方法提供的 QM2 选项。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:83
+msgid "QM/QM2"
+msgstr ""
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:84
+msgid "QM/QM2/MM"
+msgstr ""
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:85
+msgid "`!QM/XTB`"
+msgstr "`!QM/XTB`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:86
+msgid "`!QM/XTB/MM`"
+msgstr "`!QM/XTB/MM`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:87
+msgid "`!QM/XTB1`"
+msgstr "`!QM/XTB1`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:88
+msgid "`!QM/XTB1/MM`"
+msgstr "`!QM/XTB1/MM`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:89
+msgid "`!QM/XTB0`"
+msgstr "`!QM/XTB0`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:90
+msgid "`!QM/XTB0/MM`"
+msgstr "`!QM/XTB0/MM`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:91
+msgid "`!QM/g-XTB`"
+msgstr "`!QM/g-XTB`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:92
+msgid "`!QM/g-xTB/MM`"
+msgstr "`!QM/g-xTB/MM`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:93
+msgid "`!QM/GFN-FF`"
+msgstr "`!QM/GFN-FF`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:94
+msgid "`!QM/GFN-FF/MM`"
+msgstr "`!QM/GFN-FF/MM`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:95
+msgid "`!QM/HF-3C`"
+msgstr "`!QM/HF-3C`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:96
+msgid "`!QM/HF-3C/MM`"
+msgstr "`!QM/HF-3C/MM`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:97
+msgid "`!QM/PBEH-3C`"
+msgstr "`!QM/PBEH-3C`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:98
+msgid "`!QM/PBEH-3C/MM`"
+msgstr "`!QM/PBEH-3C/MM`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:99
+msgid "`!QM/R2SCAN-3C`"
+msgstr "`!QM/R2SCAN-3C`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:100
+msgid "`!QM/R2SCAN-3C/MM`"
+msgstr "`!QM/R2SCAN-3C/MM`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:101
+msgid "`!QM/PM3`"
+msgstr "`!QM/PM3`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:102
+msgid "`!QM/PM3/MM`"
+msgstr "`!QM/PM3/MM`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:103
+msgid "`!QM/AM1`"
+msgstr "`!QM/AM1`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:104
+msgid "`!QM/AM1/MM`"
+msgstr "`!QM/AM1/MM`"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:108
+msgid ""
+"g-xTB is currently experimental and can only be run using its dedicated "
+"binary, which is available from the Grimme group's [GitHub "
+"repository](https://github.com/grimme-lab/g-xtb). Thus, either `otool_xtb` "
+"must be replaced by the corresponding binary or the `XTBEXE` environment "
+"variable must be set accordingly. Note that this experimental version does "
+"not provide all features available for the other xTB methods, such as "
+"solvation."
+msgstr ""
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:111
+msgid "Users can define their own low-level methods in the following way"
+msgstr "用户可以按以下方式定义自己的低精度方法"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:121
+msgid "Alternatively, a custom QM2 method / basis set file can be provided:"
+msgstr "或者，也可以提供自定义的 QM2 方法/基组文件："
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:131
+msgid ""
+"The custom QM2 method file can contain any desired input, as e.g. the file "
+"myQM2Method.txt:"
+msgstr "自定义 QM2 方法文件可以包含任何所需的输入，例如文件 myQM2Method.txt："
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:143
+msgid ""
+"Only add methods (including convergence settings) and basis sets for the "
+"QM2Custom options. Everything else (parallelization, memory, solvation, "
+"etc.) is taken care of by ORCA itself."
+msgstr "对于 QM2Custom 选项，只需添加方法（包括收敛设置）和基组。其余一切（并行化、内存、溶剂化等）都由 ORCA 自行处理。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:148
+msgid "Electrostatic Interaction between high and low level"
+msgstr "高、低精度层级之间的静电相互作用"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:150
+msgid ""
+"By default we are using electrostatic embedding, i.e. the high level system "
+"sees the atomic point charges of the low level (QM2) system. These point "
+"charges are derived from the full system low level (QM2) calculation. The "
+"following methods for determining these charges are available:"
+msgstr ""
+"默认采用静电嵌入，即高精度体系会感受到低精度（QM2）体系的原子点电荷。这些点电荷由整个体系的低精度（QM2）计算得到。可用于确定这些电荷的方法如下："
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:157
+msgid "Options for determining the atomic charges of the QM2 atoms."
+msgstr "确定 QM2 原子的原子电荷的选项。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:168
+msgid "The QM2 point charges can be scaled with the following keyword."
+msgstr "QM2 点电荷可通过以下关键字进行缩放。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:176
+msgid "Boundary Region"
+msgstr "边界区域"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:178
+msgid ""
+"The boundary between high and low level part of the system can contain "
+"covalent bonds. For the detection and realistic treatment of these covalent "
+"bonds, a topology of the large QM2 system is generated at calculation start "
+"using the following keyword."
+msgstr ""
+"体系的高精度部分与低精度部分之间的边界可能包含共价键。为了检测这些共价键并对其进行符合实际的处理，将在计算开始时使用以下关键字生成大 QM2 "
+"体系的拓扑。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:184
+msgid ""
+"Options for creating an initial topology for the full (QM/QM2) or medium "
+"(QM/QM2/MM) system."
+msgstr "为完整体系（QM/QM2）或中间体系（QM/QM2/MM）创建初始拓扑的选项。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:203
+#, python-brace-format
+msgid ""
+"If you use any of the XTB methods as AutoFF_QM2_Method make sure to have the"
+" otool_xtb binary in your ORCA PATH, see "
+"{ref}`sec:modelchemistries.semiempirical.xtb`."
+msgstr ""
+"如果将任一 XTB 方法用作 AutoFF_QM2_Method，请确保 otool_xtb 二进制文件位于 ORCA PATH 中，参见 "
+"{ref}`sec:modelchemistries.semiempirical.xtb`。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:209
+msgid "Subtractive QM/QM2 Method (ONIOM2)"
+msgstr "减法 QM/QM2 方法（ONIOM2）"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:211
+#, python-brace-format
+msgid ""
+"The QM/QM2 method is a very convenient way of running multiscale "
+"calculations without the need to prepare any parameters. This method is a "
+"subtractive QM-QM method, in which we treat a part of interest on a higher "
+"level of accuracy, and the remainder of the system on lower level of "
+"accuracy. The implementation follows similar works as e.g. described in "
+"reference {cite}`Mayhall2010`."
+msgstr ""
+"QM/QM2 方法是一种无需准备任何参数即可运行多尺度计算的十分便捷的方式。该方法是一种减法 QM-QM "
+"方法，其中所关注的部分以更高的精度水平处理，体系的其余部分以更低的精度水平处理。该实现遵循文献 {cite}`Mayhall2010` "
+"等所述的类似工作。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:218
+msgid ""
+"The method can be used in a similar way as a regular QM calculation. Let us "
+"have a look at the proton transfer in propionic acid, which can be modeled "
+"as follows:"
+msgstr "该方法的使用方式与常规 QM 计算类似。让我们看一下丙酸中的质子转移，它可以按如下方式建模："
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:248
+msgid "with the product structure file (propionicAcid_prod.xyz):"
+msgstr "以及产物结构文件（propionicAcid_prod.xyz）："
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:266
+msgid ""
+"As can be seen from the input, the only difference to a regular calculation "
+"is the necessity to define the high level region via the `QMAtoms` or "
+"`QMCoreAtoms` keyword."
+msgstr "从输入中可以看出，与常规计算的唯一区别是必须通过 `QMAtoms` 或 `QMCoreAtoms` 关键字定义高精度区域。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:270
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:377
+msgid "System charges and multiplicities"
+msgstr "体系电荷与多重度"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:272
+msgid ""
+"The two subsystems can have different (integer) charges and multiplicities. "
+"Defining the correct charges and multiplicities is important. The charge and"
+" multiplicity defined via the coordinate section defines the charge and "
+"multiplicity of the high level region (`QMAtoms`). The user still needs to "
+"define the charge and multiplicity of the total system (corresponding to the"
+" sum of the charge of the high level and low level parts, and corresponding "
+"to the overall multiplicity)."
+msgstr ""
+"两个子体系可以具有不同的（整数）电荷和多重度。正确定义电荷和多重度非常重要。通过坐标部分定义的电荷和多重度给出高精度区域（`QMAtoms`）的电荷和多重度。用户仍需定义整个体系的电荷和多重度（对应于高精度部分与低精度部分的电荷之和，以及总的多重度）。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:290
+msgid "Solvation"
+msgstr "溶剂化"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:292
+msgid ""
+"Implicit Solvation effects can be included in QM/QM2 calculations. On the "
+"one hand, for QM/XTB calculations, one can adopt the analytical linearized "
+"Poisson-Boltzmann (`ALPB`) solvation model, the domain decomposition COSMO "
+"(`ddCOSMO`), or the extended conductor-like polarizable continuum model "
+"(`CPCM-X`), and on the other hand, if no XTB is requested, ORCA uses the "
+"C-PCM. The user just needs to add the following tags in the ORCA input file,"
+" XTB for the QM2 region:"
+msgstr ""
+"QM/QM2 计算可以包含隐式溶剂化效应。一方面，对于 QM/XTB 计算，可以采用解析线性化 Poisson-"
+"Boltzmann（`ALPB`）溶剂化模型、域分解 "
+"COSMO（`ddCOSMO`）或扩展的导体型可极化连续介质模型（`CPCM-X`）；另一方面，如果不使用 XTB，ORCA 则使用 "
+"C-PCM。用户只需在 ORCA 输入文件中添加以下标签（QM2 区域使用 XTB 的情况）："
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:313
+msgid "No XTB for the QM2 region:"
+msgstr "QM2 区域不使用 XTB 的情况："
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:319
+#, python-brace-format
+msgid ""
+"If the `ddCOSMO` (XTB) or the `C-PCM` (non-XTB) are requested, there are two"
+" possible ONIOM/implicit-solvation methods {cite}`oniom_pcm`."
+msgstr ""
+"如果使用 `ddCOSMO`（XTB）或 `C-PCM`（非 XTB），则有两种可行的 ONIOM/隐式溶剂化方法 {cite}`oniom_pcm`。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:322
+msgid ""
+"**C-PCM/B:** The effect of the solvent is, in the first place, included in "
+"the calculation for the large QM2 system. Once this calculation finishes, "
+"the solvation charges located on the surface of the cavity for the large "
+"system are used as point charges for the subsequent low-level and high-level"
+" calculations for the small system."
+msgstr ""
+"**C-PCM/B：**溶剂效应首先包含在大 QM2 "
+"体系的计算中。该计算完成后，位于大体系空腔表面的溶剂化电荷将被用作点电荷，用于随后针对小体系的低精度和高精度计算。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:329
+msgid ""
+"**C-PCM/C:** The effect of the solvent is only included in the calculation "
+"for the large QM2 system."
+msgstr "**C-PCM/C：**溶剂效应仅包含在大 QM2 体系的计算中。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:332
+msgid ""
+"The user can choose one scheme or the other via the tag \"`solv_scheme`\" in"
+" the \"`qmmm`\" block:"
+msgstr "用户可以在 \"`qmmm`\" 块中通过 \"`solv_scheme`\" 标签选择其中一种方案："
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:342
+msgid ""
+"If the ALPB model or the CPCM-X are requested (within QM/XTB methods), the "
+"solvation effect is just included in the calculation for the large QM2 "
+"system (as one does for the C-PCM/C scheme)."
+msgstr ""
+"如果使用 ALPB 模型或 CPCM-X（在 QM/XTB 方法中），溶剂化效应仅包含在大 QM2 体系的计算中（与 C-PCM/C 方案的做法相同）。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:347
+msgid "QM/QM2/MM Method (ONIOM3)"
+msgstr "QM/QM2/MM 方法（ONIOM3）"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:349
+msgid ""
+"The QM/QM2/MM method uses a combination of the subtractive scheme for the "
+"QM-QM2 part, and the additive scheme for the (QM-QM2) - (MM) interaction. It"
+" can be used if very large QM regions are required for biomolecules and "
+"explicitly solvated systems. The system is divided into a high level (QM), "
+"low level (QM2), and MM region (MM)."
+msgstr ""
+"QM/QM2/MM 方法对 QM-QM2 部分采用减法方案，对（QM-QM2）-（MM）相互作用采用加法方案。当生物分子和显式溶剂化体系需要非常大的 "
+"QM 区域时，可以使用该方法。体系被划分为高精度（QM）、低精度（QM2）和 MM 区域（MM）。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:356
+msgid "QM2 Atoms"
+msgstr "QM2 原子"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:358
+msgid ""
+"QM2 atoms need to be defined for QM/QM2/MM calculations. They can be defined"
+" either directly"
+msgstr "QM/QM2/MM 计算需要定义 QM2 原子。它们既可以直接定义"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:369
+#, python-brace-format
+msgid ""
+"or via the occupancy column of a pdb file (see "
+"{ref}`sec:multiscalesimulations.qmmm-regions`)."
+msgstr ""
+"也可以通过 pdb 文件的占据率（occupancy）列定义（参见 {ref}`sec:multiscalesimulations.qmmm-"
+"regions`）。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:373
+msgid ""
+"QM2 atoms can be defined via 2 in the occupancy column. In this case "
+"`Use_QM2_InfoFromPDB` must be set to true."
+msgstr "QM2 原子可以通过占据率列中的 2 来定义。在这种情况下，必须将 `Use_QM2_InfoFromPDB` 设为 true。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:379
+msgid ""
+"The high and low level subsystems can have different (integer) charges and "
+"multiplicities. Defining the correct charges and multiplicities is "
+"important. The charge and multiplicity defined via the coordinate section "
+"defines the charge and multiplicity of the high level region (`QMAtoms`). "
+"The user still needs to define the charge and multiplicity of the medium "
+"system (corresponding to the sum of the charge of the high level and low "
+"level regions, and corresponding to the overall multiplicity of the combined"
+" high and low level region). The charge of the MM region is determined based"
+" on the MM parameters provided by the force field."
+msgstr ""
+"高精度与低精度子体系可以具有不同的（整数）电荷和多重度。正确定义电荷和多重度非常重要。通过坐标部分定义的电荷和多重度给出高精度区域（`QMAtoms`）的电荷和多重度。用户仍需定义中间体系的电荷和多重度（对应于高精度区域与低精度区域的电荷之和，以及高、低精度区域合并后的总多重度）。MM"
+" 区域的电荷根据力场提供的 MM 参数确定。"
+
+#: ../../source/contents/multiscalesimulations/qmmm-molecules.md:401
+msgid "An example for a QM/QM2/MM calculation looks as follows:"
+msgstr "QM/QM2/MM 计算的示例如下："

@@ -1,0 +1,381 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/orcaarchitecture/components.md:2
+msgid "Components of ORCA"
+msgstr ""
+
+#: ../../source/contents/orcaarchitecture/components.md:7
+msgid "Program Components"
+msgstr "程序组件"
+
+#: ../../source/contents/orcaarchitecture/components.md:9
+msgid ""
+"The program system ORCA consists of several separate programs that call each"
+" other during a run. The following basic modules are included in this "
+"release (listed in alphabetical order):"
+msgstr "ORCA 程序系统由多个相互独立的程序组成，这些程序在一次运行中相互调用。本发行版包含以下基本模块（按字母顺序列出）："
+
+#: ../../source/contents/orcaarchitecture/components.md:14
+msgid "Basic ORCA program components included in this release."
+msgstr ""
+
+#: ../../source/contents/orcaarchitecture/components.md:18
+msgid "`orca`"
+msgstr "`orca`"
+
+#: ../../source/contents/orcaarchitecture/components.md:19
+msgid "Main input+driver program"
+msgstr "主输入+驱动程序"
+
+#: ../../source/contents/orcaarchitecture/components.md:21
+msgid "`orca_ailft`"
+msgstr "`orca_ailft`"
+
+#: ../../source/contents/orcaarchitecture/components.md:22
+msgid "Ab Initio Ligand Field Theory"
+msgstr "从头算配体场理论"
+
+#: ../../source/contents/orcaarchitecture/components.md:24
+msgid "`orca_autoci`"
+msgstr "`orca_autoci`"
+
+#: ../../source/contents/orcaarchitecture/components.md:25
+msgid "CI type program using the automated generation environment (ORCA-AGE)"
+msgstr "使用自动生成环境（ORCA-AGE）的 CI 类型程序"
+
+#: ../../source/contents/orcaarchitecture/components.md:27
+msgid "`orca_casscf`"
+msgstr "`orca_casscf`"
+
+#: ../../source/contents/orcaarchitecture/components.md:28
+msgid "Main program for CASSCF driver"
+msgstr "CASSCF 驱动程序的主程序"
+
+#: ../../source/contents/orcaarchitecture/components.md:30
+msgid "`orca_casscfresp`"
+msgstr "`orca_casscfresp`"
+
+#: ../../source/contents/orcaarchitecture/components.md:31
+msgid "CASSCF static linear response"
+msgstr "CASSCF 静态线性响应"
+
+#: ../../source/contents/orcaarchitecture/components.md:33
+msgid "`orca_cclib`"
+msgstr "`orca_cclib`"
+
+#: ../../source/contents/orcaarchitecture/components.md:34
+msgid "Precalculation of one particle coupling coefficients for ACCCI"
+msgstr "为 ACCCI 预计算单粒子耦合系数"
+
+#: ../../source/contents/orcaarchitecture/components.md:36
+msgid "`orca_chelpg`"
+msgstr "`orca_chelpg`"
+
+#: ../../source/contents/orcaarchitecture/components.md:37
+msgid "Calculation of different kinds of ESP charges"
+msgstr "计算不同类型的 ESP 电荷"
+
+#: ../../source/contents/orcaarchitecture/components.md:39
+msgid "`orca_ciprep`"
+msgstr "`orca_ciprep`"
+
+#: ../../source/contents/orcaarchitecture/components.md:40
+msgid ""
+"Preparation of data for MRCI calculations (frozen core matrices and the "
+"like)"
+msgstr "为 MRCI 计算准备数据（冻结芯矩阵等）"
+
+#: ../../source/contents/orcaarchitecture/components.md:42
+msgid "`orca_cipsi`"
+msgstr "`orca_cipsi`"
+
+#: ../../source/contents/orcaarchitecture/components.md:43
+msgid "Iterative Configuration Expansion Configuration Interaction (ICE-CI)"
+msgstr "迭代组态展开组态相互作用（ICE-CI）"
+
+#: ../../source/contents/orcaarchitecture/components.md:45
+msgid "`orca_cis`"
+msgstr "`orca_cis`"
+
+#: ../../source/contents/orcaarchitecture/components.md:46
+msgid "Excited states via CIS and TD-DFT"
+msgstr "通过 CIS 和 TD-DFT 计算激发态"
+
+#: ../../source/contents/orcaarchitecture/components.md:48
+msgid "`orca_cisresp`"
+msgstr "`orca_cisresp`"
+
+#: ../../source/contents/orcaarchitecture/components.md:49
+msgid "CIS response calculation"
+msgstr "CIS 响应计算"
+
+#: ../../source/contents/orcaarchitecture/components.md:51
+msgid "`orca_compound`"
+msgstr "`orca_compound`"
+
+#: ../../source/contents/orcaarchitecture/components.md:52
+msgid "General driver of the ORCA compound language"
+msgstr "ORCA compound 语言的通用驱动程序"
+
+#: ../../source/contents/orcaarchitecture/components.md:54
+msgid "`orca_crystalprep`"
+msgstr "`orca_crystalprep`"
+
+#: ../../source/contents/orcaarchitecture/components.md:55
+msgid "Set up an embedding calculation from a crystal structure file"
+msgstr "从晶体结构文件建立嵌入计算"
+
+#: ../../source/contents/orcaarchitecture/components.md:57
+msgid "`orca_eca`"
+msgstr "`orca_eca`"
+
+#: ../../source/contents/orcaarchitecture/components.md:58
+msgid "Auxiliary program for solving magnetic model Hamiltonians"
+msgstr "求解磁性模型哈密顿量的辅助程序"
+
+#: ../../source/contents/orcaarchitecture/components.md:60
+msgid "`orca_eda`"
+msgstr "`orca_eda`"
+
+#: ../../source/contents/orcaarchitecture/components.md:61
+msgid "Energy decomposition analysis module"
+msgstr "能量分解分析模块"
+
+#: ../../source/contents/orcaarchitecture/components.md:63
+msgid "`orca_esd`"
+msgstr "`orca_esd`"
+
+#: ../../source/contents/orcaarchitecture/components.md:64
+msgid ""
+"Excited state dynamics program for calculating vibronic spectra, resonance "
+"Raman, ..."
+msgstr "激发态动力学程序，用于计算电子振动光谱、共振拉曼等"
+
+#: ../../source/contents/orcaarchitecture/components.md:66
+msgid "`orca_grad`"
+msgstr "`orca_grad`"
+
+#: ../../source/contents/orcaarchitecture/components.md:67
+msgid "General gradient module"
+msgstr "通用梯度模块"
+
+#: ../../source/contents/orcaarchitecture/components.md:69
+msgid "`orca_guess`"
+msgstr "`orca_guess`"
+
+#: ../../source/contents/orcaarchitecture/components.md:70
+msgid "Generation of an initial guess for SCF and CASSCF"
+msgstr ""
+
+#: ../../source/contents/orcaarchitecture/components.md:72
+msgid "`orca_leanscf`"
+msgstr "`orca_leanscf`"
+
+#: ../../source/contents/orcaarchitecture/components.md:73
+msgid "Self-consistent field program for HF and DFT"
+msgstr ""
+
+#: ../../source/contents/orcaarchitecture/components.md:75
+msgid "`orca_lft`"
+msgstr "`orca_lft`"
+
+#: ../../source/contents/orcaarchitecture/components.md:76
+msgid "Ligand Field Theory"
+msgstr "配体场理论"
+
+#: ../../source/contents/orcaarchitecture/components.md:78
+msgid "`orca_loc`"
+msgstr "`orca_loc`"
+
+#: ../../source/contents/orcaarchitecture/components.md:79
+msgid "Calculation of localized molecular orbitals"
+msgstr "计算定域分子轨道"
+
+#: ../../source/contents/orcaarchitecture/components.md:81
+msgid "`orca_mcrpa`"
+msgstr "`orca_mcrpa`"
+
+#: ../../source/contents/orcaarchitecture/components.md:82
+msgid "CASSCF linear response for excited states"
+msgstr "用于激发态的 CASSCF 线性响应"
+
+#: ../../source/contents/orcaarchitecture/components.md:84
+msgid "`orca_md`"
+msgstr "`orca_md`"
+
+#: ../../source/contents/orcaarchitecture/components.md:85
+msgid "Molecular dynamics program"
+msgstr "分子动力学程序"
+
+#: ../../source/contents/orcaarchitecture/components.md:87
+msgid "`orca_mdci`"
+msgstr "`orca_mdci`"
+
+#: ../../source/contents/orcaarchitecture/components.md:88
+msgid "Matrix-driven correlation program: CI, CEPA, CPF, QCISD, CCSD(T)"
+msgstr ""
+
+#: ../../source/contents/orcaarchitecture/components.md:90
+msgid "`orca_mm`"
+msgstr "`orca_mm`"
+
+#: ../../source/contents/orcaarchitecture/components.md:91
+msgid "Classical force-field components"
+msgstr ""
+
+#: ../../source/contents/orcaarchitecture/components.md:93
+msgid "`orca_mp2`"
+msgstr "`orca_mp2`"
+
+#: ../../source/contents/orcaarchitecture/components.md:94
+msgid "MP2 program (conventional, direct and RI)"
+msgstr "MP2 程序（传统、直接和 RI）"
+
+#: ../../source/contents/orcaarchitecture/components.md:96
+msgid "`orca_mrci`"
+msgstr "`orca_mrci`"
+
+#: ../../source/contents/orcaarchitecture/components.md:97
+msgid "MRCI and MRPT calculations (individually selecting)"
+msgstr "MRCI 和 MRPT 计算（逐个选择）"
+
+#: ../../source/contents/orcaarchitecture/components.md:99
+msgid "`orca_ndoint`"
+msgstr "`orca_ndoint`"
+
+#: ../../source/contents/orcaarchitecture/components.md:100
+msgid "Calculates semiempirical integrals and gradients"
+msgstr "计算半经验积分和梯度"
+
+#: ../../source/contents/orcaarchitecture/components.md:102
+msgid "`orca_nmrspectrum`"
+msgstr "`orca_nmrspectrum`"
+
+#: ../../source/contents/orcaarchitecture/components.md:103
+msgid "Simulates NMR spectra from calculated NMR parameters"
+msgstr "根据计算得到的 NMR 参数模拟 NMR 光谱"
+
+#: ../../source/contents/orcaarchitecture/components.md:105
+msgid "`orca_numfreq`"
+msgstr "`orca_numfreq`"
+
+#: ../../source/contents/orcaarchitecture/components.md:106
+msgid "Numerical Hessian computation"
+msgstr "数值 Hessian 计算"
+
+#: ../../source/contents/orcaarchitecture/components.md:108
+msgid "`orca_pc`"
+msgstr "`orca_pc`"
+
+#: ../../source/contents/orcaarchitecture/components.md:109
+msgid "Addition of point charge terms to the one-electron matrix"
+msgstr "向单电子矩阵添加点电荷项"
+
+#: ../../source/contents/orcaarchitecture/components.md:111
+msgid "`orca_plot`"
+msgstr "`orca_plot`"
+
+#: ../../source/contents/orcaarchitecture/components.md:112
+msgid "Generation of orbital and density plots"
+msgstr "生成轨道和密度图"
+
+#: ../../source/contents/orcaarchitecture/components.md:114
+msgid "`orca_pop`"
+msgstr "`orca_pop`"
+
+#: ../../source/contents/orcaarchitecture/components.md:115
+msgid "External program for population analysis on a given density"
+msgstr "对给定密度进行布居分析的外部程序"
+
+#: ../../source/contents/orcaarchitecture/components.md:117
+msgid "`orca_prop`"
+msgstr "`orca_prop`"
+
+#: ../../source/contents/orcaarchitecture/components.md:118
+msgid "Calculation of molecular properties"
+msgstr "计算分子性质"
+
+#: ../../source/contents/orcaarchitecture/components.md:120
+msgid "`orca_propint`"
+msgstr "`orca_propint`"
+
+#: ../../source/contents/orcaarchitecture/components.md:121
+msgid "Calculation of property integrals"
+msgstr "计算性质积分"
+
+#: ../../source/contents/orcaarchitecture/components.md:123
+msgid "`orca_rel`"
+msgstr "`orca_rel`"
+
+#: ../../source/contents/orcaarchitecture/components.md:124
+msgid "(Quasi) relativistic corrections"
+msgstr ""
+
+#: ../../source/contents/orcaarchitecture/components.md:126
+msgid "`orca_rocis`"
+msgstr "`orca_rocis`"
+
+#: ../../source/contents/orcaarchitecture/components.md:127
+msgid "Excited states via the ROCIS method"
+msgstr "通过 ROCIS 方法计算激发态"
+
+#: ../../source/contents/orcaarchitecture/components.md:129
+msgid "`orca_scfgrad`"
+msgstr "`orca_scfgrad`"
+
+#: ../../source/contents/orcaarchitecture/components.md:130
+msgid "Analytic derivatives of SCF energies (HF and DFT)"
+msgstr "SCF 能量（HF 和 DFT）的解析导数"
+
+#: ../../source/contents/orcaarchitecture/components.md:132
+msgid "`orca_scfresp`"
+msgstr "`orca_scfresp`"
+
+#: ../../source/contents/orcaarchitecture/components.md:133
+msgid "Self-consistent field response"
+msgstr ""
+
+#: ../../source/contents/orcaarchitecture/components.md:135
+msgid "`orca_startup`"
+msgstr "`orca_startup`"
+
+#: ../../source/contents/orcaarchitecture/components.md:136
+msgid "Calculation of startup data before each single point"
+msgstr "在每次单点计算前计算启动数据"
+
+#: ../../source/contents/orcaarchitecture/components.md:138
+msgid "`orca_vpot`"
+msgstr "`orca_vpot`"
+
+#: ../../source/contents/orcaarchitecture/components.md:139
+msgid ""
+"Calculation of the electrostatic potential on a given molecular surface"
+msgstr "计算给定分子表面上的静电势"
+
+#: ../../source/contents/orcaarchitecture/components.md:141
+msgid "`orca_vpt2`"
+msgstr "`orca_vpt2`"
+
+#: ../../source/contents/orcaarchitecture/components.md:142
+msgid "VPT2 analysis"
+msgstr "VPT2 分析"

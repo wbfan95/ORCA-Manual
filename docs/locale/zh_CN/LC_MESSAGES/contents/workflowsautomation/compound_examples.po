@@ -1,0 +1,406 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:2
+msgid "Compound Examples"
+msgstr "Compound 示例"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:5
+msgid "Introduction"
+msgstr "简介"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:7
+msgid ""
+"A library of compound scripts exist in page "
+"https://github.com/ORCAQuantumChemistry/CompoundScripts ."
+msgstr ""
+"compound 脚本库位于 https://github.com/ORCAQuantumChemistry/CompoundScripts 页面。"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:10
+msgid "Hello World"
+msgstr "Hello World"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:12
+#: ../../source/contents/workflowsautomation/compound_examples.md:30
+#: ../../source/contents/workflowsautomation/compound_examples.md:74
+#: ../../source/contents/workflowsautomation/compound_examples.md:117
+#: ../../source/contents/workflowsautomation/compound_examples.md:286
+#: ../../source/contents/workflowsautomation/compound_examples.md:511
+#: ../../source/contents/workflowsautomation/compound_examples.md:608
+#: ../../source/contents/workflowsautomation/compound_examples.md:948
+#: ../../source/contents/workflowsautomation/compound_examples.md:1087
+#: ../../source/contents/workflowsautomation/compound_examples.md:1201
+#: ../../source/contents/workflowsautomation/compound_examples.md:1286
+#: ../../source/contents/workflowsautomation/compound_examples.md:1326
+#: ../../source/contents/workflowsautomation/compound_examples.md:1448
+#: ../../source/contents/workflowsautomation/compound_examples.md:1574
+#: ../../source/contents/workflowsautomation/compound_examples.md:1717
+msgid "**Introduction**"
+msgstr "**简介**"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:14
+msgid ""
+"This is the simplest script that nevertheless points to an important feature"
+" of *Compound*. That is the fact that *Compound* does not have to run an "
+"actual 'normal' ORCA calculation but it can also be used as a driver for "
+"various tasks, in this case to just print a message."
+msgstr ""
+"这是最简单的脚本，但它体现了 *Compound* 的一个重要特性：*Compound* 不必运行实际的“普通”ORCA "
+"计算，它还可以用作各种任务的驱动程序，在本例中就是仅仅打印一条消息。"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:16
+#: ../../source/contents/workflowsautomation/compound_examples.md:34
+#: ../../source/contents/workflowsautomation/compound_examples.md:78
+#: ../../source/contents/workflowsautomation/compound_examples.md:121
+#: ../../source/contents/workflowsautomation/compound_examples.md:290
+#: ../../source/contents/workflowsautomation/compound_examples.md:515
+#: ../../source/contents/workflowsautomation/compound_examples.md:612
+#: ../../source/contents/workflowsautomation/compound_examples.md:952
+#: ../../source/contents/workflowsautomation/compound_examples.md:1091
+#: ../../source/contents/workflowsautomation/compound_examples.md:1205
+#: ../../source/contents/workflowsautomation/compound_examples.md:1290
+#: ../../source/contents/workflowsautomation/compound_examples.md:1339
+#: ../../source/contents/workflowsautomation/compound_examples.md:1455
+#: ../../source/contents/workflowsautomation/compound_examples.md:1581
+#: ../../source/contents/workflowsautomation/compound_examples.md:1730
+msgid "**Filename**"
+msgstr "**文件名**"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:18
+msgid "helloWorld.inp"
+msgstr "helloWorld.inp"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:20
+#: ../../source/contents/workflowsautomation/compound_examples.md:38
+#: ../../source/contents/workflowsautomation/compound_examples.md:82
+#: ../../source/contents/workflowsautomation/compound_examples.md:125
+#: ../../source/contents/workflowsautomation/compound_examples.md:294
+#: ../../source/contents/workflowsautomation/compound_examples.md:519
+#: ../../source/contents/workflowsautomation/compound_examples.md:616
+#: ../../source/contents/workflowsautomation/compound_examples.md:956
+#: ../../source/contents/workflowsautomation/compound_examples.md:1095
+#: ../../source/contents/workflowsautomation/compound_examples.md:1209
+#: ../../source/contents/workflowsautomation/compound_examples.md:1294
+#: ../../source/contents/workflowsautomation/compound_examples.md:1343
+#: ../../source/contents/workflowsautomation/compound_examples.md:1459
+#: ../../source/contents/workflowsautomation/compound_examples.md:1585
+#: ../../source/contents/workflowsautomation/compound_examples.md:1734
+msgid "**SCRIPT**"
+msgstr "**脚本**"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:28
+msgid "New Job"
+msgstr "New Job"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:32
+msgid ""
+"One of the features of ORCA that will be deprecated in the future and should"
+" not be used any more is the *'New_Job'* feature. The current script is a "
+"simple example how *Compound* can be used to just run a series of "
+"calculations."
+msgstr ""
+"ORCA 将来会弃用且不应再使用的特性之一是 *'New_Job'* 功能。当前脚本是一个简单示例，展示如何只用 *Compound* "
+"来运行一系列计算。"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:36
+msgid "replaceNewJob.inp"
+msgstr "replaceNewJob.inp"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:68
+#: ../../source/contents/workflowsautomation/compound_examples.md:112
+#: ../../source/contents/workflowsautomation/compound_examples.md:278
+#: ../../source/contents/workflowsautomation/compound_examples.md:505
+#: ../../source/contents/workflowsautomation/compound_examples.md:944
+#: ../../source/contents/workflowsautomation/compound_examples.md:1082
+#: ../../source/contents/workflowsautomation/compound_examples.md:1280
+msgid "**Comments**"
+msgstr "**说明**"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:70
+msgid ""
+"From the *Compound* point of view the syntax in this script is not the most "
+"efficient one. It can be rewritten in more compact, cleaner, general way. "
+"Neverteless this is meant only as an exmample of how *Compound* can replace "
+"older ORCA calculations that used the, to be deprecated, *'New_Job'* "
+"feature."
+msgstr ""
+"从 *Compound* 的角度来看，该脚本中的语法并非最有效率的写法，可以用更紧凑、更简洁、更通用的方式重写。不过，这里仅作为一个示例，说明 "
+"*Compound* 可以取代使用即将弃用的 *'New_Job'* 功能的旧式 ORCA 计算。"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:72
+msgid "High Accuracy"
+msgstr "高精度"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:76
+msgid ""
+"This is a script that utilizes the scheme by N. J. DeYonker, T. R. Cundari, "
+"and A. K. Wilson published on: J. Chem. Phys. 124, 114104 (2006). The script"
+" calculates accurate total energies of molecules."
+msgstr ""
+"该脚本利用了 N. J. DeYonker、T. R. Cundari 和 A. K. Wilson 发表于 J. Chem. Phys. 124, "
+"114104 (2006) 的方案。脚本计算分子的精确总能量。"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:80
+msgid "ccCA_CBS_2.cmp"
+msgstr "ccCA_CBS_2.cmp"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:114
+msgid ""
+"It is interesting that in this scheme the total energy is treated and there "
+"is not separation in extrapolation between HF energy and correlation energy."
+msgstr "有意思的是，该方案处理的是总能量，外推时不对 HF 能量与相关能加以区分。"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:116
+msgid "Scan"
+msgstr "扫描"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:119
+msgid ""
+"This is an example script for a 1-Dimensional geometry scan. It is set up "
+"for the Ne-Ne bond distance but can be modified to suit the user's specific "
+"needs."
+msgstr "这是一个一维几何扫描的示例脚本。它针对 Ne-Ne 键长设置，但可以修改以满足用户的具体需求。"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:123
+msgid "scan_1D_1M_1P.cmp"
+msgstr "scan_1D_1M_1P.cmp"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:280
+msgid ""
+"This script has some interesing features. It contains two variables "
+"*removeFiles* and *DoPython*. If the first of them is set to *true* then the"
+" script will use a system command to remove files that are not needed "
+"anymore after the end of the calculation. The latter, *DoPython*, if set to "
+"*true* will read the *.csv* file that is created and write a *python* file "
+"to make a plot of the results. Then it will run the python script to "
+"actually make the plot."
+msgstr ""
+"该脚本有一些有趣的特性。它包含两个变量 *removeFiles* 和 *DoPython*。如果第一个变量设为 "
+"*true*，脚本会在计算结束后用系统命令删除不再需要的文件。后者 *DoPython* 若设为 *true*，则会读取生成的 *.csv* "
+"文件并写出一个 *python* 文件来绘制结果图，然后运行该 python 脚本以实际完成绘图。"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:283
+msgid "Numerical polarizabilities"
+msgstr "数值极化率"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:288
+msgid ""
+"This script calculates numerically the polarizability of the molecule using "
+"single point calculations with an electric field."
+msgstr "该脚本使用外加电场的单点计算，数值地计算分子的极化率。"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:292
+msgid "numericalPolarizability.cmp"
+msgstr "numericalPolarizability.cmp"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:507
+msgid ""
+"In this script we also use the linear algebra *diagonalize* function that is"
+" available in *Compound*."
+msgstr "在该脚本中，我们还使用了 *Compound* 中提供的线性代数 *diagonalize* 函数。"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:510
+msgid "Iterative optimization"
+msgstr "迭代优化"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:513
+msgid ""
+"This is a script that will perform a geometry optimization, then run a "
+"frequency calculation and in case there are negative frequencies it will "
+"adjust the geometry, based on the Hessian, and optimize again."
+msgstr "该脚本会先进行几何优化，然后运行振动频率计算；如果存在负频率，它会根据 Hessian 调整几何结构并再次优化。"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:517
+msgid "iterativeOptimization.cmp"
+msgstr "iterativeOptimization.cmp"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:606
+msgid "Gradient extrapolation"
+msgstr "梯度外推"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:610
+msgid ""
+"This script extrapolates the gradient of a molecule. It uses a two point "
+"extrapolation where the Hartree-Fock and correlation parts of the gradient "
+"are extrapolated separately. This opens the way for geometry optimizations "
+"with extrapolated gradients."
+msgstr ""
+"该脚本对分子的梯度进行外推。它采用两点外推，其中梯度的 Hartree-Fock 部分与相关部分分别外推。这为采用外推梯度的几何优化开辟了道路。"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:614
+msgid "gradientExtrapolation.cmp"
+msgstr "gradientExtrapolation.cmp"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:946
+msgid "BSSE Optimization"
+msgstr "BSSE 优化"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:950
+msgid ""
+"This script optimizes the geometry of a molecule using gradients corrected "
+"for Basis Set Superposition Error (BSSE) correction. The basic step is the "
+"usage of a second script that calculates BSSE corrected gradients."
+msgstr "该脚本使用经基组重叠误差（BSSE）校正的梯度来优化分子的几何结构。其基本步骤是使用另一个脚本来计算经 BSSE 校正的梯度。"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:954
+msgid "BSSEOptimization.cmp"
+msgstr "BSSEOptimization.cmp"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:1084
+msgid "The initial structure should contain some ghost atoms."
+msgstr "初始结构应包含一些幽灵原子。"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:1086
+msgid "Umbrella script"
+msgstr "伞效应脚本"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:1089
+msgid ""
+"This script calculates the potential for the \"umbrella effect\" in NH_3. In"
+" addition it locates the minima and maxima in the potential surface."
+msgstr "该脚本计算 NH_3 中“伞效应”对应的势能。此外，它还会定位势能面上的极小值和极大值。"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:1093
+msgid "Umbrella.cmp"
+msgstr "Umbrella.cmp"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:1200
+msgid "Multi reference"
+msgstr "多参考"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:1203
+msgid ""
+"This is a script that calculates the atomic electron denstities in free "
+"atoms and makes a library of them."
+msgstr "该脚本计算自由原子中的原子电子密度，并构建一个包含它们的库。"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:1207
+msgid "atomDensities.inp"
+msgstr "atomDensities.inp"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:1282
+msgid ""
+"Here, it's interesting to note that depending on the selected atom, the "
+"script either performs a CASSCF calculation, which provides details such as "
+"the number of electrons and number of roots, among other parameters, or it "
+"carries out a simple Hartree-Fock calculation."
+msgstr ""
+"这里有意思的一点是：根据所选原子的不同，脚本要么执行 CASSCF 计算（提供电子数、根数等参数信息），要么执行简单的 Hartree-Fock 计算。"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:1285
+msgid "GoTo"
+msgstr "GoTo"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:1288
+msgid ""
+"This is a brief example demonstrating how the *GoTo* command can be used in "
+"*Compound*."
+msgstr "这是一个简短示例，演示如何在 *Compound* 中使用 *GoTo* 命令。"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:1292
+msgid "goTo_Example.inp"
+msgstr "goTo_Example.inp"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:1323
+msgid "AutoDeltaSCF"
+msgstr ""
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:1325
+msgid "Spin-purified spectrum"
+msgstr ""
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:1328
+msgid ""
+"This is a more elaborate *AutoDeltaSCF* *Compound* script that calculates a "
+"DeltaSCF spectrum, approximately corrects for the broken spin symmetry in "
+"DeltaSCF singly excited states by applying the spin purification formula, "
+"and applies spatial symmetry. Additionally, diabatic couplings are "
+"calculated according to the generalized Mulliken-Hush recipe."
+msgstr ""
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:1333
+#: ../../source/contents/workflowsautomation/compound_examples.md:1724
+#, python-format
+msgid ""
+"If *ConvForced false* and *IgnoreConv true* are added to the *%scf* block of"
+" the *DeltaSCF* steps, the calculation of the spectrum will continue, even "
+"if one of the *DeltaSCF* calculations does not converge. Use these settings "
+"with care though, as you may not be able to distinguish spectral line "
+"results resulting from a converged calculation from those that do not. You "
+"are responsible for checking whether the underlying *DeltaSCF* calculations "
+"have converged."
+msgstr ""
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:1341
+msgid "AutoDeltaSCF_Spectrum_Spin_Purification.cmp"
+msgstr "AutoDeltaSCF_Spectrum_Spin_Purification.cmp"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:1447
+msgid "Spin-purified spectral line"
+msgstr ""
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:1450
+msgid ""
+"This is a more elaborate *AutoDeltaSCF* *Compound* script that calculates a "
+"specified DeltaSCF spectral line, approximately corrects for the broken spin"
+" symmetry in DeltaSCF singly excited states by applying the spin "
+"purification formula, and applies spatial symmetry. Additionally, diabatic "
+"couplings are calculated according to the generalized Mulliken-Hush recipe."
+msgstr ""
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:1457
+msgid "AutoDeltaSCF_Spectral_Line_Spin_Purification.cmp"
+msgstr "AutoDeltaSCF_Spectral_Line_Spin_Purification.cmp"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:1573
+msgid "ROHF spectrum"
+msgstr ""
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:1576
+msgid ""
+"This is a more elaborate *AutoDeltaSCF* *Compound* script that calculates a "
+"DeltaSCF spectrum with a spin-restricted open-shell Hartree-Fock formalism, "
+"conserving the spin symmetry in single excitation transitions by "
+"construction. Additionally, diabatic couplings are calculated according to "
+"the generalized Mulliken-Hush recipe."
+msgstr ""
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:1583
+msgid "AutoDeltaSCF_Spectrum_ROHF.cmp"
+msgstr "AutoDeltaSCF_Spectrum_ROHF.cmp"
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:1716
+msgid "ROHF spectral line"
+msgstr ""
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:1719
+msgid ""
+"This is a more elaborate *AutoDeltaSCF* *Compound* script that calculates a "
+"DeltaSCF spectral line with a spin-restricted open-shell Hartree-Fock "
+"formalism, conserving the spin symmetry in single excitation transitions by "
+"construction. Additionally, diabatic couplings are calculated according to "
+"the generalized Mulliken-Hush recipe."
+msgstr ""
+
+#: ../../source/contents/workflowsautomation/compound_examples.md:1732
+msgid "AutoDeltaSCF_Spectral_Line_ROHF.cmp"
+msgstr "AutoDeltaSCF_Spectral_Line_ROHF.cmp"

@@ -1,0 +1,1103 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:5
+msgid "Interface to SINGLE_ANISO Module"
+msgstr "SINGLE_ANISO 模块接口"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:8
+msgid "General Description"
+msgstr "总体描述"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:10
+msgid ""
+"The `SINGLE_ANISO` program allows the non-perturbative calculation of "
+"effective spin (pseudospin) Hamiltonians and static magnetic properties of "
+"mononuclear complexes and fragments on the basis of an *ab initio*, "
+"including the spin-orbit interaction. As a starting point it uses the "
+"results of a `CASSCF/NEVPT2/SOC` calculation for the ground and several "
+"excited spin-orbit multiplets."
+msgstr ""
+"`SINGLE_ANISO` "
+"程序能够在包含自旋轨道相互作用的*从头算*基础上，非微扰地计算单核配合物和片段的有效自旋（赝自旋）哈密顿量与静态磁性质。它以 "
+"`CASSCF/NEVPT2/SOC` 计算得到的基态及若干激发自旋轨道多重态的结果作为起点。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:17
+msgid "The following quantities can be computed:"
+msgstr "可以计算以下量："
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:19
+#, python-brace-format
+msgid ""
+"Parameters of pseudospin magnetic Hamiltonians (the methodology is described"
+" in {cite}`Liviu2012JCPs`) :"
+msgstr "赝自旋磁哈密顿量的参数（该方法学在 {cite}`Liviu2012JCPs` 中描述）："
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:22
+msgid ""
+"First order (linear after pseudospin) Zeeman splitting tensor ($g$ tensor), "
+"including the determination of the sign of the product $g_X\\cdot g_Y\\cdot "
+"g_Z$."
+msgstr "一阶（对赝自旋线性）Zeeman 分裂张量（$g$ 张量），包括确定乘积 $g_X\\cdot g_Y\\cdot g_Z$ 的符号。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:26
+msgid ""
+"Second order (bilinear after pseudospin) zero-field splitting tensor ($D$ "
+"tensor)."
+msgstr "二阶（对赝自旋双线性）零场分裂张量（$D$ 张量）。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:29
+msgid "Higher order zero-field splitting tensors $(D^2, D^4, D^6, ..., etc.)$"
+msgstr "更高阶零场分裂张量 $(D^2, D^4, D^6, ..., etc.)$"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:31
+msgid "Higher order Zeeman splitting tensors $(G^1, G^3, G^5, ..., etc.)$"
+msgstr "更高阶 Zeeman 分裂张量 $(G^1, G^3, G^5, ..., etc.)$"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:33
+#, python-brace-format
+msgid ""
+"Crystal-Field parameters for the ground atomic $\\tilde{J}$ multiplet for "
+"lanthanides. {cite}`UngurCF2017,Iwahara2018`"
+msgstr "镧系元素基态原子 $\\tilde{J}$ 多重态的晶体场参数。{cite}`UngurCF2017,Iwahara2018`"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:36
+#, python-brace-format
+msgid ""
+"Crystal-Field parameters for the ground atomic $\\tilde{L}$ term for "
+"lanthanides and transition metals."
+msgstr "镧系元素和过渡金属基态原子 $\\tilde{L}$ 谱项的晶体场参数。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:39
+#, python-brace-format
+msgid "Static magnetic properties {cite}`Ungurphdthesis,Ungur2018book`:"
+msgstr "静态磁性质 {cite}`Ungurphdthesis,Ungur2018book`："
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:41
+#, python-brace-format
+msgid "Van Vleck susceptibility tensor $\\chi_{\\alpha\\beta}(T)$."
+msgstr "Van Vleck 磁化率张量 $\\chi_{\\alpha\\beta}(T)$。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:43
+msgid "Powder magnetic susceptibility function $\\chi(T)$."
+msgstr "粉末磁化率函数 $\\chi(T)$。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:45
+msgid ""
+"Magnetisation vector $\\vec M(\\vec H)$ for specified directions of the "
+"applied magnetic field $\\vec H$."
+msgstr "外加磁场 $\\vec H$ 指定方向上的磁化强度矢量 $\\vec M(\\vec H)$。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:48
+msgid "Powder magnetisation $\\overline{M_{mol} }(H,T)$."
+msgstr "粉末磁化强度 $\\overline{M_{mol} }(H,T)$。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:50
+#, python-brace-format
+msgid "Magnetisation torque function $\\vec{\\tau}_{mol}(H,T)$."
+msgstr "磁化强度扭矩函数 $\\vec{\\tau}_{mol}(H,T)$。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:52
+#, python-brace-format
+msgid ""
+"The magnetic Hamiltonians are defined for a desired group of $N$ low-lying "
+"electronic states obtained in `CASSCF/SOC` calculation to which a "
+"*pseudospin* $\\tilde{S}$ is subscribed according to the relation "
+"$N=2\\tilde{S}+1$. The *pseudospin* $\\tilde{S}$ reduces to a true spin $S$ "
+"in the absence of spin-orbit coupling. For instance, the two wave functions "
+"of a Kramers doublet correspond to the pseudospin $\\tilde{S}=1/2$. The "
+"implementation is done for $any$ dimension of the pseudospin $\\tilde{S}$, "
+"and controlled by the keyword `MLTP`."
+msgstr ""
+"磁哈密顿量针对 `CASSCF/SOC` 计算得到的所期望的 $N$ 个低能电子态组定义，并按关系式 $N=2\\tilde{S}+1$ "
+"为其指派一个*赝自旋* $\\tilde{S}$。在没有自旋轨道耦合时，*赝自旋* $\\tilde{S}$ 退化为真实自旋 "
+"$S$。例如，Kramers 二重态的两个波函数对应于赝自旋 $\\tilde{S}=1/2$。该实现适用于赝自旋 $\\tilde{S}$ "
+"的任意（$any$）维度，并由关键字 `MLTP` 控制。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:61
+msgid ""
+"The calculation of magnetic properties takes into account the contribution "
+"of excited states (the ligand-field and charge transfer states of the "
+"complex or mononuclear fragment which were included in the `CASSCF/CASPT2` "
+"calculation) via their thermal population and Zeeman admixture. The effect "
+"of intermolecular exchange interaction between magnetic molecules on the "
+"resulting magnetic properties in a crystal is described by a "
+"phenomenological parameter $zJ$ specified by the user."
+msgstr ""
+"磁性质的计算通过热布居和 Zeeman 混合考虑了激发态（`CASSCF/CASPT2` "
+"计算中所包含的配合物或单核片段的配体场态和电荷转移态）的贡献。晶体中磁性分子之间的分子间交换相互作用对所得磁性质的影响由用户指定的唯象参数 $zJ$ "
+"描述。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:70
+msgid "Running `SINGLE_ANISO` Calculations"
+msgstr "运行 `SINGLE_ANISO` 计算"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:72
+msgid ""
+"The `SINGLE_ANISO` is, in principle, a stand-alone utility "
+"(`otool_single_aniso`) that can be called directly from the shell with its "
+"own input file, provided that the *ab initio* datafile is available:"
+msgstr ""
+"`SINGLE_ANISO` "
+"原则上是一个独立的实用程序（`otool_single_aniso`），只要有*从头算*数据文件可用，就可以用它自己的输入文件从 shell 直接调用："
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:82
+msgid ""
+"However, this usage may not be so convenient, as the file "
+"`single_aniso.input` must include the true name of the datafile. For the "
+"user's convenience, a deeper integration between `SINGLE_ANISO` and CASSCF "
+"program in ORCA was implemented, as described below."
+msgstr ""
+"不过，这种用法可能不太方便，因为文件 `single_aniso.input` 必须包含数据文件的真实名称。为方便用户，我们实现了 "
+"`SINGLE_ANISO` 与 ORCA 中 CASSCF 程序的更深集成，如下所述。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:87
+msgid ""
+"As a prerequisite for using the `SINGLE_ANISO` module to calculate the "
+"magnetic properties of the investigated compound, **spin-orbit coupling and "
+"other relativistic effects are already taken fully into account at the stage"
+" of quantum chemistry calculation of the investigated compound**. The "
+"necessary information of the *ab initio* calculation is provided in a form "
+"of a \"datafile\": energy spectra, angular momentum integrals, etc. The "
+"interface with ORCA generates the required `datafile` automatically. The "
+"following naming conventions were adopted for the `datafile` in function of "
+"the employed computational method:"
+msgstr ""
+"使用 `SINGLE_ANISO` "
+"模块计算所研究化合物磁性质的一个前提是：**在所研究化合物的量子化学计算阶段，自旋轨道耦合和其他相对论效应已被充分考虑**。*从头算*计算的必要信息以“datafile”的形式提供：能谱、角动量积分等。与"
+" ORCA 的接口会自动生成所需的 `datafile` 文件。根据所采用的计算方法，`datafile` 采用以下命名约定："
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:97
+msgid "`CASSCF+SOC+SINGLE_ANISO` $=>$ `\"$orca_input_name.CASSCF.anisofile\"`"
+msgstr "`CASSCF+SOC+SINGLE_ANISO` $=>$ `\"$orca_input_name.CASSCF.anisofile\"`"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:99
+msgid ""
+"`CASSCF+QD-NEVPT2+SOC+SINGLE_ANISO` $=>$ "
+"`\"$orca_input_name.NEVPT2.anisofile\"`"
+msgstr ""
+"`CASSCF+QD-NEVPT2+SOC+SINGLE_ANISO` $=>$ "
+"`\"$orca_input_name.NEVPT2.anisofile\"`"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:102
+msgid ""
+"Note that if the `CASSCF+QD-NEVPT2+SOC+SINGLE_ANISO` calculation is "
+"requested, then the `SINGLE_ANISO` will be executed twice, and the above two"
+" datafiles will be generated. The interface will generate the `SINGLE_ANISO`"
+" input file with the keywords information provided in the `CASSCF/aniso` "
+"subblock. These filename of the `datafile` is included automatically in the "
+"input file for the `SINGLE_ANISO` utility (keyword `DATA`), also generated "
+"automatically by the interface. The naming convention for the generated "
+"input files for the `SINGLE_ANISO` utility is "
+"\"$orca_input_name.anisofile\"."
+msgstr ""
+"请注意，如果请求 `CASSCF+QD-NEVPT2+SOC+SINGLE_ANISO` 计算，则 `SINGLE_ANISO` "
+"将被执行两次，并生成上述两个数据文件。接口将根据 `CASSCF/aniso` 子块中提供的关键字信息生成 `SINGLE_ANISO` "
+"输入文件。`datafile` 的文件名会自动包含在 `SINGLE_ANISO` 实用程序的输入文件中（关键字 "
+"`DATA`），该输入文件同样由接口自动生成。为 `SINGLE_ANISO` "
+"实用程序生成的输入文件的命名约定为“$orca_input_name.anisofile”。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:112
+#, python-brace-format
+msgid ""
+"All keywords of the `SINGLE_ANISO` program are possible to be specified "
+"within the `CASSCF/ANISO` subblock. They are referenced in Section "
+"{ref}`sec:spectroscopyproperties.single.aniso.keywords`. Optionally, a "
+"working `SINGLE_ANISO` input file can be passed directly to the `CASSCF` "
+"module setting the filename with keyword `InputNameOnDisk` in the `ANISO` "
+"subblock."
+msgstr ""
+"`SINGLE_ANISO` 程序的所有关键字都可以在 `CASSCF/ANISO` 子块中指定。这些关键字在 "
+"{ref}`sec:spectroscopyproperties.single.aniso.keywords` 节中介绍。此外，也可以将一个可用的 "
+"`SINGLE_ANISO` 输入文件直接传递给 `CASSCF` 模块，方法是在 `ANISO` 子块中用关键字 `InputNameOnDisk` "
+"设置文件名。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:119
+msgid ""
+"An example of the full ORCA input for performing magnetic properties "
+"calculations within the `CASSCF/SOC/SINGLE_ANISO` methodology for a "
+"hypothetical Co(II) compound is provided below:"
+msgstr ""
+"下面给出了在 `CASSCF/SOC/SINGLE_ANISO` 方法框架下对一个假想的 Co(II) 化合物进行磁性质计算的完整 ORCA 输入示例："
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:179
+#, python-brace-format
+msgid ""
+"The input above utilises the following keywords: `MLTP` keyword requires the"
+" computation of the $g$ tensor for 4 groups of spin-orbit states, the "
+"dimensionality of each group being 2 (Kramers or Ising doublets). `TINT` "
+"requires computation of the magnetic susceptibility in the temperature "
+"interval 0 K - 300 K distributed equally in 300 temperature intervals. "
+"`TMAG` requires computation of powder molar magnetisation at 6 temperature "
+"points, in Kelvin (K): 1.0 K, 1.2 K, 1.8 K, 2.5 K, 2.9 K and 3.6 K. `HINT` "
+"defines the range for the magnetic field strength, in Tesla. `DoPLOT` "
+"keyword invokes the plotting function of the module. `CRYS_element + "
+"CRYS_charge` request for the computation of the crystal field parameters for"
+" the ground term of the Co$^{2+}$ ion. For more information about the "
+"keywords in `SINGLE_ANISO` module, you can refer to section "
+"{ref}`sec:spectroscopyproperties.single.aniso.keywords`."
+msgstr ""
+"上面的输入使用了以下关键字：`MLTP` 关键字要求对 4 组自旋轨道态计算 $g$ 张量，每组的维度为 2（Kramers 或 Ising "
+"二重态）。`TINT` 要求在 0 K - 300 K 温度区间内均匀分布的 300 个温度间隔上计算磁化率。`TMAG` 要求在 6 "
+"个以开尔文（K）计的温度点计算粉末摩尔磁化强度：1.0 K、1.2 K、1.8 K、2.5 K、2.9 K 和 3.6 K。`HINT` "
+"定义磁场强度的范围，单位为 Tesla。`DoPLOT` 关键字调用该模块的绘图功能。`CRYS_element + CRYS_charge` 请求计算"
+" Co$^{2+}$ 离子基态谱项的晶体场参数。有关 `SINGLE_ANISO` 模块中关键字的更多信息，请参阅 "
+"{ref}`sec:spectroscopyproperties.single.aniso.keywords` 节。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:194
+msgid ""
+"**Please always check the obtained orbitals after `CASSCF` calculation**. In"
+" this particular case, the active orbitals (45-49) are localised on the Co "
+"site and display dominant 3$d$ character."
+msgstr ""
+"**请在 `CASSCF` 计算后务必检查所得的轨道**。在本例中，活性轨道（45-49）局域在 Co 位点上，表现出主导的 3$d$ 特征。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:214
+#, python-brace-format
+msgid ""
+"We see that in the above output section, the five active orbitals have "
+"dominant contribution from the Co-3$d$ basis functions. This is OK and is "
+"expected for common transition metal compounds. For lanthanide compounds, "
+"the seven active orbitals should have dominant contribution from the 4$f$ "
+"shell. Larger active spaces must be carefully inspected and analysed. We "
+"refer here to the respective section of this manual describing the CASSCF "
+"method and how to achieve convergence {ref}`sec:modelchemistries.casscf`."
+msgstr ""
+"可以看到，在上面的输出部分中，五个活性轨道的主要贡献来自 Co-3$d$ "
+"基函数。这是正常的，也是常见过渡金属化合物的预期结果。对于镧系化合物，七个活性轨道应具有来自 4$f$ "
+"壳层的主导贡献。更大的活性空间必须仔细检查和分析。有关 CASSCF 方法及如何实现收敛，请参阅本手册的相应章节 "
+"{ref}`sec:modelchemistries.casscf`。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:223
+msgid ""
+"The results calculated by using `SINGLE_ANISO` module are placed after the "
+"`SOC` section in ORCA output. Here is the explanation for these results."
+msgstr "使用 `SINGLE_ANISO` 模块计算的结果位于 ORCA 输出中 `SOC` 部分之后。下面对这些结果进行解释。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:246
+msgid ""
+"The section above shows the $g$ tensor for the ground Kramers doublet. Since"
+" the $g_X$ and $g_Y$ are much smaller than the $g_Z$ component, the $Zm$ "
+"axis is denoted as the $main magnetic axis$ of the computed molecule. The "
+"\"Zm $|$ -0.614361 0.788985 0.007914 $|$\" denotes the Cartesian components "
+"of the $Zm$ vector."
+msgstr ""
+"上面部分展示了基态 Kramers 二重态的 $g$ 张量。由于 $g_X$ 和 $g_Y$ 远小于 $g_Z$ 分量，$Zm$ 轴被记为所计算分子的 "
+"$main magnetic axis$（主磁轴）。“Zm $|$ -0.614361 0.788985 0.007914 $|$”表示 $Zm$ "
+"矢量的笛卡尔分量。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:252
+msgid ""
+"In the case the computation of the parameters of the crystal field is "
+"requested by `CRYS_element` and `CRYS_charge`, the following section will be"
+" found in the output:"
+msgstr "如果通过 `CRYS_element` 和 `CRYS_charge` 请求计算晶体场参数，则在输出中会看到以下部分："
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:323
+#, python-brace-format
+msgid ""
+"In the above section, the low-lying CASSCF states of the Co$^{2+}$ site "
+"originating from the free ion $^{4}$F term are transformed towards the "
+"eigenstates of the ($\\tilde{L}=3$), and the low-lying CASSCF *diagonal* "
+"$7\\times7$ energy matrix is re-written in this basis. The *non-diagonal* "
+"\"Ab Initio Crystal-Field Splitting Matrix\" is printed in the above "
+"section. In the subsequent output sections, the obtained crystal field "
+"matrix is decomposed in a linear combination of Irreducible Tensorial "
+"Operators (ITOs) and the obtained expansion coefficients are listed in the "
+"output."
+msgstr ""
+"在上面部分中，源于自由离子 $^{4}$F 谱项的 Co$^{2+}$ 位点低能 CASSCF "
+"态被变换到（$\\tilde{L}=3$）的本征态上，低能 CASSCF *对角* $7\\times7$ "
+"能量矩阵在此基下重新写出。上面部分打印了*非对角*的“Ab Initio Crystal-Field Splitting "
+"Matrix”。在随后的输出部分中，所得的晶体场矩阵被分解为不可约张量算符（ITO）的线性组合，所得的展开系数列于输出中。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:333
+#, python-brace-format
+msgid ""
+"\\hat{H}_{CF} = \\sum_{k}^{2L} \\sum_{q}^{-k,+k} B_{k}^{q} "
+"\\hat{O}_{k}^{q}(\\tilde{L})"
+msgstr ""
+"\\hat{H}_{CF} = \\sum_{k}^{2L} \\sum_{q}^{-k,+k} B_{k}^{q} "
+"\\hat{O}_{k}^{q}(\\tilde{L})"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:335
+msgid "The parameters are given for several sets of ITOs."
+msgstr "参数针对若干组 ITO 给出。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:384
+msgid ""
+"In the sections below, the weight of various expansion terms on the total "
+"energy splitting of the corresponding term or multiplet is analysed."
+msgstr "在下面的各部分中，分析了各种展开项对相应谱项或多重态总能量分裂的贡献权重。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:466
+msgid ""
+"In the case of lanthanide compounds, the same keywords (`CRYS_element` and "
+"`CRYS_charge`) trigger the energy decomposition of the lowest energy matrix "
+"corresponding to the ground $J-$ multiplet of the respective lanthanide ion."
+msgstr ""
+"对于镧系化合物，同样的关键字（`CRYS_element` 和 `CRYS_charge`）会触发对与相应镧系离子基态 $J-$ "
+"多重态对应的最低能量矩阵的能量分解。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:499
+msgid ""
+"This section shows the computed magnetic susceptibility. The formula used "
+"for this calculation assumes the zero-field limit, $i.e. H=0.0$ Tesla. A "
+"picture called \"XT_no_field.png\" using the above data will be created in "
+"the working directory whenever the `DoPLOT` keyword is included in the "
+"`SINGLE_ANISO` input. The picture shows the temperature dependence of the "
+"magnetic susceptibility."
+msgstr ""
+"本部分展示计算得到的磁化率。该计算所用公式假设零场极限，$i.e. H=0.0$ Tesla。只要 `SINGLE_ANISO` 输入中包含 "
+"`DoPLOT` 关键字，就会在工作目录中创建使用上述数据的“XT_no_field.png”图片。该图展示磁化率的温度依赖性。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:526
+msgid ""
+"The section above shows how the main axes of the susceptibility tensor "
+"evolves with temperature."
+msgstr "上面部分展示磁化率张量的主轴如何随温度变化。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:554
+msgid ""
+"This section shows the field dependence of the powder molar magnetisation. A"
+" picture named \"MH.png\" can be created by using the `DoPLOT` keyword in "
+"the `SINGLE_ANISO` input file."
+msgstr ""
+"本部分展示粉末摩尔磁化强度的场依赖性。通过在 `SINGLE_ANISO` 输入文件中使用 `DoPLOT` "
+"关键字，可以创建名为“MH.png”的图片。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:558
+#, python-brace-format
+msgid ""
+"Running `CASSCF` calculations on lanthanides compounds in ORCA might be a "
+"bit more cumbersome compared to transition metal compounds, due to the "
+"convergence of this method. However, following the instructions in the "
+"{ref}`sec:modelchemistries.casscf` section and the related tips in this "
+"manual and on the Forum, the calculations could be performed. From our "
+"experience, the main reason for the poor convergence of `CASSCF` calculation"
+" originates from the wrong orbitals occupying the active space. This issue "
+"can be overcame by performing a proper rotation of the molecular orbitals "
+"such that the seven orbitals with dominant 4$f$ contribution are placed in "
+"the active space. As soon as the active orbitals acquire the dominant 4$f$ "
+"weight, the convergence is quite straightforward."
+msgstr ""
+"在 ORCA 中对镧系化合物运行 `CASSCF` 计算可能比过渡金属化合物更繁琐一些，这是由该方法的收敛性所致。不过，按照 "
+"{ref}`sec:modelchemistries.casscf` "
+"节中的说明以及本手册和论坛上的相关提示，这些计算是可以完成的。根据我们的经验，`CASSCF` "
+"计算收敛不佳的主要原因是占据活性空间的轨道不对。通过对分子轨道进行适当的旋转，使 4$f$ "
+"贡献占主导的七个轨道进入活性空间，即可解决这一问题。一旦活性轨道获得主导的 4$f$ 权重，收敛就相当顺利。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:571
+#, python-brace-format
+msgid ""
+"Below we describe the calculation on a lanthanide fragment \\[Ce(COT) "
+"$_{2}$\\]$^{-}$ (COT=(C$_{8}$H${_8}$) $^{2-}$) as an example:"
+msgstr ""
+"下面以镧系片段 \\[Ce(COT) $_{2}$\\]$^{-}$（COT=(C$_{8}$H${_8}$) $^{2-}$）的计算为例进行说明："
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:622
+msgid ""
+"This is the first step of the calculation. For heavier elements like "
+"lanthanides, we must consider relativistic effect by using `DKH` keyword. We"
+" explicitly use `KDIIS` in the calculation to smoothen out convergence. The "
+"orbital file called \"CeCOT2_1.gbw\" will be generated after this step. We "
+"further use this gbw file to do the `CASSCF` calculation."
+msgstr ""
+"这是计算的第一步。对于镧系元素这类较重的元素，必须通过使用 `DKH` 关键字来考虑相对论效应。我们在计算中显式使用 `KDIIS` "
+"以使收敛更加平稳。此步骤之后将生成名为“CeCOT2_1.gbw”的轨道文件。随后我们使用这个 gbw 文件进行 `CASSCF` 计算。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:653
+msgid ""
+"We need to check the orbitals after the `CASSCF` step with the orbital file "
+"named \"CeCOT2_2.gbw\" obtained."
+msgstr "在 `CASSCF` 步骤之后，我们需要检查所得名为“CeCOT2_2.gbw”的轨道文件中的轨道。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:670
+msgid ""
+"Orbitals 85, 86, 88-91 and 130 are occupied and strongly metal based "
+"$4f$-orbitals. For comparison, the converged `CASSCF` orbitals are pure "
+"$4f$-orbitals (99% metal-based). The orbitals need to be rotated in order to"
+" fit the active space (85-91). Then we can use the results of `CASSCF/SOC` "
+"calculation to call for the `SINGLE_ANISO` program."
+msgstr ""
+"轨道 85、86、88-91 和 130 是占据的、以金属为主的 $4f$ 轨道。作为对比，收敛后的 `CASSCF` 轨道是纯 $4f$ 轨道（99%"
+" 金属成分）。需要对轨道进行旋转，使其适配活性空间（85-91）。然后我们就可以利用 `CASSCF/SOC` 计算的结果来调用 "
+"`SINGLE_ANISO` 程序。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:727
+msgid ""
+"The order of the keywords listed in the `CASSCF/ANISO` subblock does not "
+"matter."
+msgstr "`CASSCF/ANISO` 子块中所列关键字的顺序无关紧要。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:731
+msgid "Reference List of CASSCF/ANISO Keywords"
+msgstr "CASSCF/ANISO 关键字参考列表"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:733
+#, python-brace-format
+msgid ""
+"The only required keyword for `SINGLE_ANISO` is the `DATA`, specifying the "
+"name of the datafile containing the *ab initio* information. The ORCA "
+"interface includes this keyword automatically and therefore it is not "
+"referenced here. All other keywords are extra and allow various "
+"customisation of the execution. For the computation of the EPR $g$-tensor, "
+"the only unknown variable for `SINGLE_ANISO` is the dimension (multiplicity)"
+" of the pseudospin(s). This information can be provided by the `MLTP` "
+"keyword. For example, in cases where spin-orbit coupling is weak, the "
+"multiplicity of the effective spin Hamiltonian is usually the same as the "
+"multiplicity of the lowest term (e.g. high spin $Fe^{3+}$: "
+"$S=\\tilde{S}=5/2$), while in the cases with strong anisotropy (lanthanide, "
+"actinide complexes, $Co^{2+}$ complexes, cases with near-orbital degeneracy,"
+" etc.) the lowest energy levels form a group of states which may differ "
+"drastically from the spins of the lowest term. In these cases the user "
+"should specify the multiplicity corresponding to a chosen value of "
+"pseudospin ($2\\tilde{S}+1$). For instance, in $Dy^{3+}$ the spin of the "
+"ground state term is $S=5/2$, but in most of real compounds only the ground "
+"Kramers doublet is considered. In such case, the multiplicity of the "
+"pseudospin equals to 2 (see `MLTP` keyword). For the calculation of the "
+"parameters of the crystal field corresponding to the ground atomic "
+"`multiplet` $J$ for lanthanides should be requested with the keywords "
+"`CRYS_element` and `CRYS_charge`. Similarly, the parameters of the crystal "
+"field corresponding to the ground atomic `term` $L$ for lanthanides and "
+"transition metals compounds can be requested with same keywords: "
+"`CRYS_element` and `CRYS_charge`."
+msgstr ""
+"`SINGLE_ANISO` 唯一必需的关键字是 `DATA`，用于指定包含*从头算*信息的数据文件的名称。ORCA "
+"接口会自动加入该关键字，因此此处不再赘述。所有其他关键字都是额外的，允许对执行进行各种定制。对于 EPR $g$ "
+"张量的计算，`SINGLE_ANISO` 唯一未知的量是赝自旋的维度（多重度）。该信息可通过 `MLTP` "
+"关键字提供。例如，在自旋轨道耦合较弱的情况下，有效自旋哈密顿量的多重度通常与最低谱项的多重度相同（如高自旋 "
+"$Fe^{3+}$：$S=\\tilde{S}=5/2$）；而在各向异性强的情形中（镧系、锕系配合物、$Co^{2+}$ "
+"配合物、近轨道简并的情形等），最低能级形成的态组可能与最低谱项的自旋截然不同。在这些情况下，用户应指定与所选赝自旋值（$2\\tilde{S}+1$）相对应的多重度。例如，对于"
+" $Dy^{3+}$，基态谱项的自旋为 $S=5/2$，但在大多数实际化合物中只考虑基态 Kramers 二重态。此时赝自旋的多重度等于 2（参见 "
+"`MLTP` 关键字）。要计算与镧系元素基态原子 `multiplet` $J$ 相对应的晶体场参数，应通过关键字 `CRYS_element` 和 "
+"`CRYS_charge` 请求。类似地，与镧系和过渡金属化合物基态原子 `term` $L$ "
+"相对应的晶体场参数也可用相同的关键字请求：`CRYS_element` 和 `CRYS_charge`。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:759
+msgid ""
+"Note that the keywords/syntax in the ORCA CASSCF/ANISO block are slightly "
+"different from the genuine `SINGLE_ANISO` input, where some of the keywords "
+"are grouped together. We aimed at keeping the control keywords as close as "
+"possible."
+msgstr ""
+"请注意，ORCA 的 CASSCF/ANISO 块中的关键字/语法与原生的 `SINGLE_ANISO` "
+"输入略有不同，在原生输入中一些关键字被组合在一起。我们力求使控制关键字尽可能保持一致。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:764
+msgid ""
+"Optional general keywords to control the input within the ORCA interface "
+"(CASSCF/ANISO subblock):"
+msgstr "在 ORCA 接口内控制输入的可选一般关键字（CASSCF/ANISO 子块）："
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:767
+msgid "`InputNameOnDisk`"
+msgstr "`InputNameOnDisk`"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:768
+msgid ""
+"This keyword reads the name of the input file for `SINGLE_ANISO`, a string "
+"given between quotations. Example:"
+msgstr "该关键字读取 `SINGLE_ANISO` 输入文件的名称，即一个用引号括起的字符串。示例："
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:777
+msgid ""
+"The interface with ORCA will add the `DATA` keyword with specific name of "
+"the datafile for the performed calculation. All the other keywords provided "
+"inside this file must follow their original names, as in `MOLCAS`."
+msgstr ""
+"与 ORCA 的接口会添加 `DATA` 关键字，其中给出所执行计算的数据文件的具体名称。此文件中提供的所有其他关键字必须沿用其原始名称，与 "
+"`MOLCAS` 中相同。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:785
+msgid "`MLTP`"
+msgstr "`MLTP`"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:786
+msgid ""
+"The number of molecular multiplets ($i.e.$ groups of spin-orbital "
+"eigenstates) for which $g$, $D$ and higher magnetic tensors will be "
+"calculated (default `MLTP`=1). With `MLTP` an comma separated list of "
+"numbers specifying the dimension of each multiplet is passed. The default is"
+" to select one multiplet which has the dimension equal to the multiplicity "
+"of the ground term. In cases of strong spin-orbit coupling the usage of this"
+" keyword is mandatory. Example:"
+msgstr ""
+"要计算 $g$、$D$ 及更高阶磁张量的分子多重态（$i.e.$ 自旋轨道本征态的组）的数目（默认 `MLTP`=1）。使用 `MLTP` "
+"时，传入一个以逗号分隔的数字列表，指明每个多重态的维度。默认选择一个维度等于基态谱项多重度的多重态。在强自旋轨道耦合的情况下，必须使用该关键字。示例："
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:805
+msgid ""
+"`SINGLE_ANISO` will compute the $g$ tensor for 4 groups of states: 2 groups "
+"having the effective spin $S=|3/2>$, and other 2 groups of states being "
+"Kramers doublets."
+msgstr ""
+"`SINGLE_ANISO` 将为 4 组态计算 $g$ 张量：其中 2 组的有效自旋为 $S=|3/2>$，另外 2 组态为 Kramers 二重态。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:811
+msgid "`TINT`"
+msgstr "`TINT`"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:812
+#, python-brace-format
+msgid ""
+"Specifies the temperature points for the evaluation of the magnetic "
+"susceptibility. The program will read three numbers: $T_{min}$, $T_{max}$, "
+"and $nT$."
+msgstr "指定计算磁化率所用的温度点。程序将读取三个数：$T_{min}$、$T_{max}$ 和 $nT$。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:818
+#, python-brace-format
+msgid "$T_{min}$ - the minimal temperature (Default 0.0K)"
+msgstr "$T_{min}$ - 最低温度（默认 0.0K）"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:821
+#, python-brace-format
+msgid "$T_{max}$ - the maximal temperature (Default 300.0K)"
+msgstr "$T_{max}$ - 最高温度（默认 300.0K）"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:824
+msgid "$nT$ - number of temperature points (Default 101)"
+msgstr "$nT$ - 温度点数目（默认 101）"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:827
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:856
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:983
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1004
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1080
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1100
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1188
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1219
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1264
+msgid "Example:"
+msgstr "示例："
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:833
+msgid ""
+"`SINGLE_ANISO` will compute temperature dependence of the magnetic "
+"susceptibility in 331 points evenly distributed in temperature interval: "
+"0.0K - 330.0K."
+msgstr "`SINGLE_ANISO` 将在温度区间 0.0K - 330.0K 内均匀分布的 331 个点上计算磁化率的温度依赖性。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:840
+msgid "`HINT`"
+msgstr "`HINT`"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:841
+#, python-brace-format
+msgid ""
+"Specifies the field points for the evaluation of the magnetisation in a "
+"certain direction. The program will read three numbers: $H_{min}$, $H_{max}$"
+" and $nH$."
+msgstr "指定计算沿特定方向的磁化强度所用的磁场点。程序将读取三个数：$H_{min}$、$H_{max}$ 和 $nH$。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:847
+#, python-brace-format
+msgid "$H_{min}$ - the minimal field (Default 0.0T)"
+msgstr "$H_{min}$ - 最小磁场（默认 0.0T）"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:850
+#, python-brace-format
+msgid "$H_{max}$ - the maximal filed (Default 10.0T)"
+msgstr "$H_{max}$ - 最大磁场（默认 10.0T）"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:853
+msgid "$nH$ - number of field points (Default 101)"
+msgstr "$nH$ - 磁场点数目（默认 101）"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:862
+msgid ""
+"`SINGLE_ANISO` will compute the molar magnetisation in 201 points evenly "
+"distributed in field interval: 0.0T - 20.0T."
+msgstr "`SINGLE_ANISO` 将在磁场区间 0.0T - 20.0T 内均匀分布的 201 个点上计算摩尔磁化强度。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:867
+msgid "`TMAG`"
+msgstr "`TMAG`"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:868
+msgid ""
+"Specifies the temperature(s) at which the field-dependent magnetisation is "
+"calculated. The program will read the temperatures (in Kelvin) at which "
+"magnetisation is to be computed. Default is to compute magnetisation at one "
+"temperature point (2.0 K). Example:"
+msgstr "指定计算场依赖磁化强度的温度。程序将读取要计算磁化强度的温度（单位为开尔文）。默认在一个温度点（2.0 K）计算磁化强度。示例："
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:881
+msgid ""
+"`SINGLE_ANISO` will compute the molar magnetisation at 5 temperature points "
+"(1.8 K, 2.0 K, 3.4 K, 4.0 K, and 5.0 K)."
+msgstr "`SINGLE_ANISO` 将在 5 个温度点（1.8 K、2.0 K、3.4 K、4.0 K 和 5.0 K）计算摩尔磁化强度。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:886
+msgid "`ENCU`"
+msgstr "`ENCU`"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:887
+msgid ""
+"The keyword expects to read two integer numbers. The two parameters (`NK` "
+"and `MG`) are used to define the cut-off energy for the lowest states for "
+"which Zeeman interaction is taken into account exactly. The contribution to "
+"the magnetisation coming from states that are higher in energy than $E$ (see"
+" below) is done by second order perturbation theory. The program will read "
+"two integer numbers: $NK$ and $MG$. Default values are: $NK=100, MG=100$."
+msgstr ""
+"该关键字需要读取两个整数。这两个参数（`NK` 和 `MG`）用于定义最低态的截断能量，对这些态将精确考虑 Zeeman 相互作用。能量高于 "
+"$E$（见下文）的态对磁化强度的贡献通过二阶微扰理论处理。程序将读取两个整数：$NK$ 和 $MG$。默认值为：$NK=100, MG=100$。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:902
+#, python-brace-format
+msgid ""
+"E=NK \\cdot k_{\n"
+"  Boltz} \\cdot \\texttt{TMAG}_{max} +\n"
+"  MG \\cdot \\mu_{Bohr} \\cdot H_{max}"
+msgstr ""
+"E=NK \\cdot k_{\n"
+"  Boltz} \\cdot \\texttt{TMAG}_{max} +\n"
+"  MG \\cdot \\mu_{Bohr} \\cdot H_{max}"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:906
+msgid ""
+"The field-dependent magnetisation is calculated at the maximal temperature "
+"value given by `TMAG` keyword. Example:"
+msgstr "场依赖磁化强度在 `TMAG` 关键字给出的最高温度值处计算。示例："
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:915
+#, python-brace-format
+msgid ""
+"If $H_{max}$ = 10 T and `TMAG` = 1.8 K, then the cut-off energy is: $$E=250 "
+"\\cdot k_{Bol tz} \\cdot 1.8 + 150 \\cdot \\mu_{Bohr } \\cdot 10 = "
+"1013.06258 (cm^{-1})$$"
+msgstr ""
+"如果 $H_{max}$ = 10 T 且 `TMAG` = 1.8 K，则截断能量为：$$E=250 \\cdot k_{Bol tz} \\cdot"
+" 1.8 + 150 \\cdot \\mu_{Bohr } \\cdot 10 = 1013.06258 (cm^{-1})$$"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:921
+#, python-brace-format
+msgid ""
+"This means that the magnetisation arising from all spin-orbit states with "
+"energy lower than $E = 1013.06258 (cm^{-1})$ will be computed exactly (i.e. "
+"are included in the exact Zeeman diagonalisation) The keywords `NCUT`, "
+"`ERAT` and `ENCU` have similar purpose. If two of them are used at the same "
+"time, the following priority is defined: `NCUT > ENCU > ERAT`."
+msgstr ""
+"这意味着所有能量低于 $E = 1013.06258 (cm^{-1})$ 的自旋轨道态所产生的磁化强度都将被精确计算（即被纳入精确的 Zeeman "
+"对角化中）。关键字 `NCUT`、`ERAT` 和 `ENCU` 的用途类似。如果同时使用其中两个，则定义如下优先级：`NCUT > ENCU > "
+"ERAT`。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:934
+msgid "`NCUT`"
+msgstr "`NCUT`"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:935
+#, python-brace-format
+msgid ""
+"This flag is used to define the cut-off energy for the low-lying spin-orbit "
+"states for which Zeeman interaction is taken into account exactly. The "
+"contribution to the magnetisation arising from states that are higher in "
+"energy than lowest $N_{CUT}$ states, is done by second-order perturbation "
+"theory. The program will read one integer number. In case the number is "
+"larger than the total number of spin-orbit states($N_{SS}$, then the "
+"$N_{CUT}$ is set to $N_{SS}$ (which means that the molar magnetisation will "
+"be computed exactly, using full Zeeman diagonalisation for all field "
+"points). The field-dependent magnetisation is calculated at the temperature "
+"value(s) defined by `TMAG`. Example:"
+msgstr ""
+"该标志用于定义低能自旋轨道态的截断能量，对这些态将精确考虑 Zeeman 相互作用。能量高于最低 $N_{CUT}$ "
+"个态的那些态对磁化强度的贡献通过二阶微扰理论处理。程序将读取一个整数。如果该数大于自旋轨道态总数（$N_{SS}$），则 $N_{CUT}$ 被设为 "
+"$N_{SS}$（这意味着摩尔磁化强度将被精确计算，对所有磁场点使用完整的 Zeeman 对角化）。场依赖磁化强度在 `TMAG` "
+"定义的温度值处计算。示例："
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:962
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:989
+msgid ""
+"The keywords `NCUT`, `ERAT` and `ENCU` have similar purpose. If two of them "
+"are used at the same time, the following priority is defined: `NCUT > ENCU >"
+" ERAT`."
+msgstr ""
+"关键字 `NCUT`、`ERAT` 和 `ENCU` 的用途类似。如果同时使用其中两个，则定义如下优先级：`NCUT > ENCU > ERAT`。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:968
+msgid "`ERAT`"
+msgstr "`ERAT`"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:969
+msgid ""
+"This flag is used to define the cut-off energy for the low-lying spin-orbit "
+"states for which Zeeman interaction is taken into account exactly. The "
+"program will read one single real number specifying the ratio of the energy "
+"states which are included in the exact Zeeman Hamiltonian. As example, a "
+"value of 0.5 means that the lowest half of the energy states included in the"
+" spin-orbit calculation are used for exact Zeeman diagonalisation."
+msgstr ""
+"该标志用于定义低能自旋轨道态的截断能量，对这些态将精确考虑 Zeeman 相互作用。程序将读取一个实数，指明包含在精确 Zeeman "
+"哈密顿量中的能态比例。例如，取值 0.5 表示自旋轨道计算所包含的能态中较低的一半用于精确的 Zeeman 对角化。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:995
+msgid "`MVEC_x` `MVEC_y` `MVEC_z`"
+msgstr "`MVEC_x` `MVEC_y` `MVEC_z`"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:996
+msgid ""
+"`MVEC_x`, `MVEC_y` and `MVEC_z` define a number of directions for which the "
+"magnetisation vector will be computed. The directions are given as unitary "
+"vectors specifying the direction *i* of the applied magnetic field)."
+msgstr ""
+"`MVEC_x`、`MVEC_y` 和 `MVEC_z` 定义若干方向，将计算这些方向上的磁化强度矢量。这些方向以单位矢量形式给出，指明所加磁场的方向 "
+"*i*）。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1012
+msgid "`ZEEM`"
+msgstr "`ZEEM`"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1013
+msgid ""
+"This keyword allows to compute Zeeman splitting spectra along certain "
+"directions of applied field. Directions of applied field are given as three "
+"real number for each direction, specifying the projections along each "
+"direction: Example:"
+msgstr "该关键字允许沿所加磁场的若干方向计算 Zeeman 分裂谱。所加磁场的方向对每个方向以三个实数给出，指明沿每个方向的投影。示例："
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1031
+msgid ""
+"The above input will request computation of the Zeeman spectra along six "
+"directions: Cartesian axes X, Y, Z (directions 1,2 and 3), and between any "
+"two Cartesian axes: YZ, XZ and XY, respectively. The program will re-"
+"normalise the input vectors according to unity length. In combination with "
+"`DoPLOT` keyword, the corresponding `zeeman_energy_xxx.png` images will be "
+"produced."
+msgstr ""
+"上面的输入将请求沿六个方向计算 Zeeman 谱：笛卡尔轴 X、Y、Z（方向 1、2 和 3），以及任意两个笛卡尔轴之间的方向：YZ、XZ 和 "
+"XY。程序会按单位长度对输入矢量重新归一化。与 `DoPLOT` 关键字结合使用时，将生成相应的 `zeeman_energy_xxx.png` 图像。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1044
+msgid "`MAVE`"
+msgstr "`MAVE`"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1045
+#, python-brace-format
+msgid ""
+"The keyword requires two integer numbers, denoted `MAVE_nsym` and "
+"`MAVE_ngrid`. The parameters `MAVE_nsym` and `MAVE_ngrid` specify the grid "
+"density in the computation of powder molar magnetisation. The program uses "
+"Lebedev-Laikov distribution of points on the unit sphere. The parameters are"
+" integer numbers: $n_{sym}$ and $n_{grid}$. The $n_{sym}$ defines which part"
+" of the sphere is used for averaging. It takes one of the three values: 1 "
+"(half-sphere), 2 (a quarter of a sphere) or 3 (an octant of the sphere). "
+"$n_{grid}$ takes values from 1 (the smallest grid) till 32 (the largest "
+"grid, i.e. the densest). The default is to consider integration over a half-"
+"sphere (since $M(H)=-M(-H)$): $n_{sym}=1$ and $n_{sym}=15$ (i.e 185 points "
+"distributed over half-sphere). In case of symmetric compounds, powder "
+"magnetisation may be averaged over a smaller part of the sphere, reducing "
+"thus the number of points for the integration. The user is responsible to "
+"choose the appropriate integration scheme. Note that the program's default "
+"is rather conservative."
+msgstr ""
+"该关键字需要两个整数，记为 `MAVE_nsym` 和 `MAVE_ngrid`。参数 `MAVE_nsym` 和 `MAVE_ngrid` "
+"指定计算粉末摩尔磁化强度时的网格密度。程序使用单位球面上的 Lebedev-Laikov 点分布。这两个参数是整数：$n_{sym}$ 和 "
+"$n_{grid}$。$n_{sym}$ 定义用于平均的球面部分，取三个值之一：1（半球）、2（四分之一球）或 3（八分之一球）。$n_{grid}$ "
+"取值从 1（最小网格）到 32（最大网格，即最密网格）。默认考虑在半球上积分（因为 $M(H)=-M(-H)$）：$n_{sym}=1$ 和 "
+"$n_{sym}=15$（即分布在半球上的 185 "
+"个点）。对于对称性好的化合物，粉末磁化强度可以在球面的较小部分上平均，从而减少积分点数。用户应自行选择合适的积分方案。请注意，程序的默认设置相当保守。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1086
+msgid "`TEXP_temp` `TEXP_chiT`"
+msgstr "`TEXP_temp` `TEXP_chiT`"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1087
+#, python-brace-format
+msgid ""
+"The parameters `TEXP_temp` and `TEXP_chiT` allow the computation of the "
+"magnetic susceptibility $\\chi T(T)$ at experimental points. The "
+"experimental temperature (in $K$) and the experimental magnetic "
+"susceptibility (in $cm^3Kmol^{-1}$ ) are read as comma separated list. In "
+"the case both `TEXP` and `TINT` keywords are given, the `TEXP` will be used "
+"while the `TINT` input will be ignored."
+msgstr ""
+"参数 `TEXP_temp` 和 `TEXP_chiT` 允许在实验点上计算磁化率 $\\chi T(T)$。实验温度（单位 $K$）和实验磁化率（单位"
+" $cm^3Kmol^{-1}$）以逗号分隔列表的形式读取。如果同时给出 `TEXP` 和 `TINT` 关键字，则使用 `TEXP`，而 `TINT`"
+" 的输入将被忽略。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1107
+msgid "`HEXP_temp` `HEXP_H` `HEXP_M`"
+msgstr "`HEXP_temp` `HEXP_H` `HEXP_M`"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1108
+#, python-brace-format
+msgid ""
+"The three keywords `HEXP_temp`, `HEXP_H` and `HEXP_M` enable the computation"
+" of the molar magnetisation $M_{mol}(H)$ at experimental points. The "
+"experimental field strength (in Tesla) and the experimental magnetisation "
+"(in $\\mu_{Bohr}$) are read as a comma separated list. In the case both "
+"`HEXP` and `HINT` keywords are given, the `HEXP` will be used while the "
+"`HINT` input will be ignored. The magnetisation routine will print the "
+"standard deviation from the experiment. Example:"
+msgstr ""
+"三个关键字 `HEXP_temp`、`HEXP_H` 和 `HEXP_M` 允许在实验点上计算摩尔磁化强度 $M_{mol}(H)$。实验磁场强度（单位"
+" Tesla）和实验磁化强度（单位 $\\mu_{Bohr}$）以逗号分隔列表的形式读取。如果同时给出 `HEXP` 和 `HINT` 关键字，则使用 "
+"`HEXP`，而 `HINT` 的输入将被忽略。磁化强度例程会打印与实验值的标准偏差。示例："
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1132
+msgid "`ZJPR`"
+msgstr "`ZJPR`"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1133
+#, python-brace-format
+msgid ""
+"This keyword specifies the value (in $cm^{-1}$) of a phenomenological "
+"parameter of a mean molecular field acting on the spin of the complex (the "
+"average intermolecular exchange constant). It is used in the calculation of "
+"all magnetic properties (not for spin Hamiltonians) (Default is 0.0)."
+msgstr ""
+"该关键字指定一个唯象参数的数值（单位 "
+"$cm^{-1}$），该参数描述作用于配合物自旋的平均分子场（即平均分子间交换常数）。它用于所有磁性质的计算（不用于自旋哈密顿量）（默认值为 0.0）。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1148
+msgid "`TORQ`"
+msgstr "`TORQ`"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1149
+#, python-brace-format
+msgid ""
+"This keyword specifies the number of angular points for the computation of "
+"the magnetisation torque function, $\\vec{\\tau}_{\\alpha}$ as function of "
+"the temperature, field strength and field orientation."
+msgstr "该关键字指定计算磁化强度扭矩函数 $\\vec{\\tau}_{\\alpha}$ 所用的角度点数目，该函数是温度、磁场强度和磁场取向的函数。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1161
+msgid ""
+"The torque is computed at all temperature given by `TMAG` or `HEXP_temp` "
+"inputs. Three rotations around Cartesian axes X, Y and Z are performed."
+msgstr "扭矩在 `TMAG` 或 `HEXP_temp` 输入给出的所有温度下计算。绕笛卡尔轴 X、Y 和 Z 进行三次旋转。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1167
+msgid "`PrintLevel`"
+msgstr "`PrintLevel`"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1168
+msgid "This keyword controls the print level."
+msgstr "该关键字控制打印级别。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1170
+msgid "2 - normal. (Default)"
+msgstr "2 - 正常。（默认）"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1171
+msgid "3 or larger (debug)"
+msgstr "3 或更大（调试）"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1173
+msgid "`CRYS_element` `CRYS_charge`"
+msgstr "`CRYS_element` `CRYS_charge`"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1174
+msgid ""
+"The keywords `CRYS_element` and `CRYS_charge` request the computation of all"
+" 27 Crystal-Field parameters acting on the ground atomic multiplet of a "
+"lanthanide. With `CRYS_element` the chemical symbol of the lanthanide is "
+"set. **Note that the element symbol must be enclosed in quotation marks**. "
+"The charge is defined with `CRYS_charge`. By default the program will not "
+"compute the parameters of the Crystal-Field."
+msgstr ""
+"关键字 `CRYS_element` 和 `CRYS_charge` 请求计算作用于镧系元素基态原子多重态的全部 27 个晶体场参数。通过 "
+"`CRYS_element` 设置镧系元素的化学符号。**注意，元素符号必须用引号括起**。电荷通过 `CRYS_charge` "
+"定义。默认情况下，程序不计算晶体场参数。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1194
+msgid "`QUAX`"
+msgstr "`QUAX`"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1195
+msgid ""
+"This keyword controls the quantisation axis for the computation of the "
+"Crystal-Field parameters acting on the ground atomic multiplet of a "
+"lanthanide. On the next line, the program will read one of the three values:"
+" 1, 2 or 3."
+msgstr "该关键字控制计算作用于镧系元素基态原子多重态的晶体场参数时所用的量子化轴。在其下一行，程序将读取 1、2 或 3 这三个值之一。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1204
+msgid ""
+"1 - quantisation axis is the main magnetic axis $Zm$ of the ground "
+"pseudospin multiplet, whose size is specified within the `MLTP` keyword. "
+"(Default)"
+msgstr "1 - 量子化轴为基态赝自旋多重态的主磁轴 $Zm$，其大小由 `MLTP` 关键字指定。（默认）"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1210
+#, python-brace-format
+msgid ""
+"2 - quantisation axis is the main magnetic axis $Zm$ of the entire atomic "
+"multiplet $|J,M_{J}>$."
+msgstr "2 - 量子化轴为整个原子多重态 $|J,M_{J}>$ 的主磁轴 $Zm$。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1215
+msgid ""
+"3 - quantisation axis is the original Cartesian Z axis. Rotation matrix is "
+"unity."
+msgstr "3 - 量子化轴为原始的笛卡尔 Z 轴。旋转矩阵为单位矩阵。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1225
+msgid "`UBAR`"
+msgstr "`UBAR`"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1226
+msgid ""
+"With `UBAR` set to \"true\", the blocking barrier of a single-molecule "
+"magnet is estimated. The default is not to compute it. The method prints "
+"transition matrix elements of the magnetic moment according to the Figure "
+"below:"
+msgstr "将 `UBAR` 设为“true”时，将估计单分子磁体的阻塞势垒。默认不计算它。该方法按下图打印磁矩的跃迁矩阵元："
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1235
+msgid "![image](../../images/singleaniso1.*)"
+msgstr "![image](../../images/singleaniso1.*)"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1235
+msgid "image"
+msgstr "图片"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1237
+msgid ""
+"In this figure, a qualitative performance picture of the investigated "
+"single-molecular magnet is estimated by the strengths of the transition "
+"matrix elements of the magnetic moment connecting states with opposite "
+"magnetisaskytions ($n+ \\rightarrow n-$). The height of the barrier is "
+"qualitatively estimated by the energy at which the matrix element ($n+ "
+"\\rightarrow n-$) is large enough to induce significant tunnelling splitting"
+" at usual magnetic fields (internal) present in the magnetic crystals "
+"(0.01-0.1 Tesla). For the above example, the blocking barrier closes at the "
+"state ($8+ \\rightarrow 8-$)."
+msgstr ""
+"在此图中，通过连接具有相反磁化方向（$n+ \\rightarrow "
+"n-$）的态的磁矩跃迁矩阵元的强度，可以定性地估计所研究单分子磁体的性能图像。势垒高度通过如下能量定性地估计：在该能量处，矩阵元（$n+ "
+"\\rightarrow n-$）大到足以在磁晶体中通常存在的（内部）磁场（0.01-0.1 "
+"Tesla）下引起显著的隧穿分裂。对于上例，阻塞势垒终止于态（$8+ \\rightarrow 8-$）。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1258
+#, python-brace-format
+msgid ""
+"All transition matrix elements of the magnetic moment are given as "
+"$((|\\mu_X|+|\\mu_Y|+|\\mu_Z|)/3)$. The data is given in Bohr magnetons "
+"($\\mu_{Bohr}$)."
+msgstr ""
+"磁矩的所有跃迁矩阵元均以 $((|\\mu_X|+|\\mu_Y|+|\\mu_Z|)/3)$ "
+"的形式给出。数据以玻尔磁子（$\\mu_{Bohr}$）为单位。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1270
+msgid "`ABCC_abc` `ABCC_center`"
+msgstr "`ABCC_abc` `ABCC_center`"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1271
+#, python-brace-format
+msgid ""
+"The keywords `ABCC_abc` and `ABCC_center` set the computation of magnetic "
+"and anisotropy axes in the crystallographic $abc$ system. With `ABCC_abc`, "
+"the program reads six real values, namely $a, b, c, \\alpha, \\beta$, and "
+"$\\gamma$, defining the crystal lattice. The values must be separated by a "
+"comma. With `ABCC_center`, the program reads the fractional coordinates of "
+"the magnetic center (from the CIF file) - again separated by comma. It is "
+"assumed that the XYZ coordinates used for the *ab initio* calculations did "
+"not rotate or translate the molecule from its crystallographic position. "
+"This input will ensure that all tensors computed by `SINGLE_ANISO` are given"
+" also in the $abc$ system. The computed values in the output correspond to "
+"the crystallographic position of three \"dummy atoms\" located on the "
+"corresponding anisotropy axes, at the distance of 1.0 $\\mathring{A}$ from "
+"the metal site. Example:"
+msgstr ""
+"关键字 `ABCC_abc` 和 `ABCC_center` 用于设置在晶体学 $abc$ 坐标系中计算磁轴和各向异性轴。通过 "
+"`ABCC_abc`，程序读取定义晶格的六个实数值，即 $a, b, c, \\alpha, \\beta$ 和 "
+"$\\gamma$。各数值之间必须用逗号分隔。通过 `ABCC_center`，程序读取磁性中心的分数坐标（来自 CIF "
+"文件），同样以逗号分隔。假定用于*从头算*计算的 XYZ 坐标没有使分子相对于其晶体学位置发生旋转或平移。此输入将确保 `SINGLE_ANISO` "
+"计算的所有张量也以 $abc$ 坐标系给出。输出中的计算值对应于位于相应各向异性轴上、距金属位点 1.0 $\\mathring{A}$ "
+"处的三个“虚拟原子”（dummy atoms）的晶体学位置。示例："
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1306
+msgid "`XFIE`"
+msgstr "`XFIE`"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1307
+msgid ""
+"This keyword specifies the value (in T) of applied magnetic field for the "
+"computation of magnetic susceptibility by $dM/dH$ and $M/H$ formulas. A "
+"comparison with the usual formula (in the limit of zero applied field) is "
+"provided. (Default is 0.0). Example:"
+msgstr ""
+"该关键字指定所加磁场的数值（单位 T），用于按 $dM/dH$ 和 $M/H$ 公式计算磁化率。同时会提供与常用公式（零外加场极限）的比较。（默认值为 "
+"0.0）。示例："
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1320
+msgid ""
+"This keyword together with the keyword `DoPLOT` will enable the generation "
+"of two additional plots: `XT_with_field_dM_over_dH.png` and "
+"`XT_with_field_M_over_H.png`, one for each of the two above formula used, "
+"alongside with respective `gnuplot` scripts and gnuplot datafiles."
+msgstr ""
+"该关键字与 `DoPLOT` 关键字一起使用时，将额外生成两幅图：`XT_with_field_dM_over_dH.png` 和 "
+"`XT_with_field_M_over_H.png`，分别对应上面使用的两个公式，同时生成相应的 `gnuplot` 脚本和 gnuplot "
+"数据文件。"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1330
+msgid "`DoPLOT`"
+msgstr "`DoPLOT`"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1331
+msgid ""
+"Set to \"true\", the program generates a few plots (png or eps format) via "
+"an interface to the linux program *gnuplot*. The interface generates a "
+"datafile, a *gnuplot* script and attempts execution of the script for "
+"generation of the image. The plots are generated only if the respective "
+"function is invoked. The magnetic susceptibility, molar magnetisation and "
+"blocking barrier (`UBAR`) plots are generated. The files are named: "
+"`XT_no_field.dat`, `XT_no_field.plt`, `XT_no_field.png`, `MH.dat`, `MH.plt`,"
+" `MH.png`, `BARRIER_TME.dat`, `BARRIER_ENE.dat`, `BARRIER.plt` and "
+"`BARRIER.png`, `zeeman_energy_xxx.png` etc. All files produced by "
+"`SINGLE_ANISO` are referenced in the corresponding output section. Example:"
+msgstr ""
+"设为“true”时，程序通过与 linux 程序 *gnuplot* 的接口生成若干图件（png 或 eps 格式）。该接口生成一个数据文件和一个 "
+"*gnuplot* "
+"脚本，并尝试执行该脚本以生成图像。只有调用相应功能时才会生成图。会生成磁化率、摩尔磁化强度和阻塞势垒（`UBAR`）的图。文件名为：`XT_no_field.dat`、`XT_no_field.plt`、`XT_no_field.png`、`MH.dat`、`MH.plt`、`MH.png`、`BARRIER_TME.dat`、`BARRIER_ENE.dat`、`BARRIER.plt`、`BARRIER.png`、`zeeman_energy_xxx.png`"
+" 等。`SINGLE_ANISO` 产生的所有文件都在相应的输出部分中列出。示例："
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1361
+msgid "How to cite"
+msgstr "如何引用"
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1363
+msgid ""
+"We would appreciate if you cite the following papers in publications "
+"resulting from the use of `SINGLE_ANISO`:"
+msgstr "如果因使用 `SINGLE_ANISO` 而产生出版物，恳请引用以下论文："
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1366
+msgid "Chibotaru, L. F.; Ungur, L. *J. Chem. Phys.*, **2012**, *137*, 064112."
+msgstr ""
+"Chibotaru, L. F.; Ungur, L. *J. Chem. Phys.*, **2012**, *137*, 064112."
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1369
+msgid "Ungur, L. Chibotaru, L. F. *Chem. Eur. J.*, **2017**, *23*, 3708-3718."
+msgstr ""
+"Ungur, L. Chibotaru, L. F. *Chem. Eur. J.*, **2017**, *23*, 3708-3718."
+
+#: ../../source/contents/spectroscopyproperties/single_aniso.md:1372
+msgid ""
+"In addition, useful information like the definition of pseudospin "
+"Hamiltonians and their derivation can be found in this paper."
+msgstr "此外，这篇论文还包含有用的信息，如赝自旋哈密顿量的定义及其推导。"

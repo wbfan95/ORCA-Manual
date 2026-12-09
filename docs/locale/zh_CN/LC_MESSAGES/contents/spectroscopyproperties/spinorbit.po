@@ -1,0 +1,932 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:4
+msgid "The Spin-Orbit Coupling Operator"
+msgstr "自旋轨道耦合算符"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:6
+#, python-brace-format, python-format
+msgid ""
+"Several variants of spin-orbit coupling operators can be used for property "
+"calculations {cite}`neese2005jchemphys`. They are based on effective "
+"potential and mean-field approaches, and have various parameters that can be"
+" selected via the `%rel` block. Note that the SOMF operator depends on the "
+"density matrix, so the operator itself can differ for example between a "
+"CASSCF and an MRCI calculation."
+msgstr ""
+"性质计算可以使用多种不同形式的自旋轨道耦合算符 {cite}`neese2005jchemphys`。它们基于有效势和平均场方法，具有多种可通过 "
+"`%rel` 块选择的参数。请注意，SOMF 算符依赖于密度矩阵，因此算符本身可能随计算类型而异，例如 CASSCF 与 MRCI 计算之间就会不同。"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:13
+#, python-format
+msgid ""
+"By default, the SOMF integral approximation follows the approximation used "
+"to construct the SCF Fock matrix, unless a different SOC operator is "
+"selected explicitly. For example, an RIJK SCF calculation uses RIJK-SOMF, "
+"RIJCOSX uses RIJCOSX-SOMF, and RIJONX uses RIJONX-SOMF. These choices may be"
+" overridden by an explicit SOC simple-input keyword or by setting `SOCFlags`"
+" in the `%rel` block. There is no single `SOCFlags` tuple representing this "
+"automatic selection."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:20
+msgid ""
+"For example, the fully analytical SOMF operator can be selected explicitly "
+"using the following input:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:30
+#, python-brace-format, python-format
+msgid ""
+"This is equivalent to the simple input keyword `SOMF`. The available simple "
+"input keywords and their equivalent `%rel` settings are listed in "
+"{numref}`tab:spectroscopyproperties.soc.keywords.simple`, and the individual"
+" `%rel` block options are documented in "
+"{numref}`tab:spectroscopyproperties.soc.keywords.block`. The SOC operators "
+"are described in more detail in {cite}`neese2005jchemphys`."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:37
+#, python-brace-format
+msgid ""
+"More details on the (deprecated) AMFI-A approach which uses pre-calculated "
+"atomic densities can be found in {cite}`ganyushin2013jcp`."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:39
+msgid "The Breit-Pauli spin-orbit coupling operator is given by:"
+msgstr "Breit-Pauli 自旋轨道耦合算符由下式给出："
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:41
+msgid ""
+"\\hat{{H} }_{\\text{SOC} } =\\hat{{H} }_{\\text{SOC} }^{\\left( 1 \\right)}\n"
+"+\\hat{{H} }_{\\text{SOC} }^{\\left( 2 \\right)}"
+msgstr ""
+"\\hat{{H} }_{\\text{SOC} } =\\hat{{H} }_{\\text{SOC} }^{\\left( 1 \\right)}\n"
+"+\\hat{{H} }_{\\text{SOC} }^{\\left( 2 \\right)}"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:44
+msgid "with the one- and two-electron contributions"
+msgstr "with the one- and two-electron contributions"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:46
+msgid ""
+"\\hat{{H} }_{\\text{SOC} }^{\\left( 1 \\right)} =\\frac{\\alpha^{2} }{2}\\sum\\limits_i\n"
+"{\\sum\\limits_A { Z_{A} \\frac{\\left({ \\mathrm{\\mathbf{r} }_{i} -\\mathrm{\\mathbf{R} }_{A} } \\right)\\times \\mathrm{\\mathbf{p} }_{i} }{\\left|{ \\mathrm{\\mathbf{r} }_{i} -\\mathrm{\\mathbf{R} }_{A} } \\right|^{3} }\\hat{{s} }_{i} } } \\equiv \\frac{\\alpha\n"
+"^{2} }{2}\\sum\\limits_i { \\sum\\limits_A { Z_{A} r_{iA}^{-3} { \\mathrm{\\mathbf{ \\hat{l} }} }_{iA} \\mathrm{\\mathbf{\\hat{{s} }} }_{i} } }"
+msgstr ""
+"\\hat{{H} }_{\\text{SOC} }^{\\left( 1 \\right)} =\\frac{\\alpha^{2} }{2}\\sum\\limits_i\n"
+"{\\sum\\limits_A { Z_{A} \\frac{\\left({ \\mathrm{\\mathbf{r} }_{i} -\\mathrm{\\mathbf{R} }_{A} } \\right)\\times \\mathrm{\\mathbf{p} }_{i} }{\\left|{ \\mathrm{\\mathbf{r} }_{i} -\\mathrm{\\mathbf{R} }_{A} } \\right|^{3} }\\hat{{s} }_{i} } } \\equiv \\frac{\\alpha\n"
+"^{2} }{2}\\sum\\limits_i { \\sum\\limits_A { Z_{A} r_{iA}^{-3} { \\mathrm{\\mathbf{ \\hat{l} }} }_{iA} \\mathrm{\\mathbf{\\hat{{s} }} }_{i} } }"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:51
+msgid ""
+"\\hat{{H} }_{\\text{SOC} }^{\\left( 2 \\right)} =-\\frac{\\alpha^{2} }{2}\\sum\\limits_i\n"
+"{\\sum\\limits_{j\\ne i} { \\frac{\\left({ \\mathrm{\\mathbf{r} }_{i} -\\mathrm{\\mathbf{r} }_{j} } \\right)\\times \\mathrm{\\mathbf{p} }_{i} }{\\left|{ \\mathrm{\\mathbf{r} }_{i} -\\mathrm{\\mathbf{r} }_{j} } \\right|^{3} }\\left({ \\mathrm{\\mathbf{\\hat{{s} }} }_{i}\n"
+"+2{\\mathrm{\\mathbf{\\hat{s} }} }_{j} } \\right)} }"
+msgstr ""
+"\\hat{{H} }_{\\text{SOC} }^{\\left( 2 \\right)} =-\\frac{\\alpha^{2} }{2}\\sum\\limits_i\n"
+"{\\sum\\limits_{j\\ne i} { \\frac{\\left({ \\mathrm{\\mathbf{r} }_{i} -\\mathrm{\\mathbf{r} }_{j} } \\right)\\times \\mathrm{\\mathbf{p} }_{i} }{\\left|{ \\mathrm{\\mathbf{r} }_{i} -\\mathrm{\\mathbf{r} }_{j} } \\right|^{3} }\\left({ \\mathrm{\\mathbf{\\hat{{s} }} }_{i}\n"
+"+2{\\mathrm{\\mathbf{\\hat{s} }} }_{j} } \\right)} }"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:56
+msgid ""
+"\\hspace{2cm}\n"
+"\\equiv -\\frac{\\alpha^{2} }{2}\\sum\\limits_i\n"
+"{\\sum\\limits_{j\\ne i} { \\mathrm{\\mathbf{\\hat{{l} }} }_{ij} r_{ij}^{-3} \\left({\\mathrm{\\mathbf{\\hat{{s} }} }_{i} +2\\mathrm{\\mathbf{\\hat{{s} }} }_{j} } \\right)} }"
+msgstr ""
+"\\hspace{2cm}\n"
+"\\equiv -\\frac{\\alpha^{2} }{2}\\sum\\limits_i\n"
+"{\\sum\\limits_{j\\ne i} { \\mathrm{\\mathbf{\\hat{{l} }} }_{ij} r_{ij}^{-3} \\left({\\mathrm{\\mathbf{\\hat{{s} }} }_{i} +2\\mathrm{\\mathbf{\\hat{{s} }} }_{j} } \\right)} }"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:62
+#, python-brace-format
+msgid ""
+"One attractive possibility is to represent the SOC by the spin-orbit mean-"
+"field (SOMF) method developed by Hess et al.,{cite}`hess1996cpl` widely used"
+" in the AMFI program by Schimmelpfennig {cite}`schimmelpfennigAMFIprog` and "
+"discussed in detail by Berning et al.{cite}`berning2000molphys` as well as "
+"in ref. {cite}`neese2005jchemphys`. In terms of an (orthonormal) one-"
+"electron basis, the matrix elements of the SOMF operator are:"
+msgstr ""
+"一种有吸引力的做法是用自旋轨道平均场（SOMF）方法来表示 SOC。该方法由 Hess 等人提出 {cite}`hess1996cpl`，在 "
+"Schimmelpfennig 的 AMFI 程序中得到广泛应用 {cite}`schimmelpfennigAMFIprog`，并由 Berning "
+"等人 {cite}`berning2000molphys` 以及文献 {cite}`neese2005jchemphys` "
+"详细讨论。在（正交归一的）单电子基下，SOMF 算符的矩阵元为："
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:69
+msgid ""
+"\\begin{array}{c}\n"
+" h_{pq}^{K;\\text{SOC} } =\\left({ p\\left|{ \\hat{{h} }_{K}^{1el-\\text{SOC} } } \\right|q}\n"
+"\\right) \\\\\n"
+" +\\sum\\limits_{rs} { P_{rs} } \\left[{ \\left({ pq\\left|{ \\hat{{g} }_{K}^{\\text{SOC} } }\n"
+"\\right|rs} \\right)-\\frac{3}{2}\\left({ pr\\left|{ \\hat{{g} }_{K}^{\\text{SOC} } }\n"
+"\\right|sq} \\right)-\\frac{3}{2}\\left({ sq\\left|{ \\hat{{g} }_{K}^{\\text{SOC} } }\n"
+"\\right|pr} \\right)} \\right] \\\\\n"
+" \\end{array}"
+msgstr ""
+"\\begin{array}{c}\n"
+" h_{pq}^{K;\\text{SOC} } =\\left({ p\\left|{ \\hat{{h} }_{K}^{1el-\\text{SOC} } } \\right|q}\n"
+"\\right) \\\\\n"
+" +\\sum\\limits_{rs} { P_{rs} } \\left[{ \\left({ pq\\left|{ \\hat{{g} }_{K}^{\\text{SOC} } }\n"
+"\\right|rs} \\right)-\\frac{3}{2}\\left({ pr\\left|{ \\hat{{g} }_{K}^{\\text{SOC} } }\n"
+"\\right|sq} \\right)-\\frac{3}{2}\\left({ sq\\left|{ \\hat{{g} }_{K}^{\\text{SOC} } }\n"
+"\\right|pr} \\right)} \\right] \\\\\n"
+" \\end{array}"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:79
+msgid "and:"
+msgstr "以及："
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:81
+msgid ""
+"\\hat{{h} }_{k}^{1el-\\text{SOC} } \\left({ \\mathrm{\\mathbf{r} }_{i} } \\right)=\\frac{\\alpha\n"
+"^{2} }{2}\\sum\\limits_i { \\sum\\limits_A { Z_{A} r_{iA}^{-3} { \\mathrm{\\mathbf{\\hat{l} }} }_{iA;k} } }"
+msgstr ""
+"\\hat{{h} }_{k}^{1el-\\text{SOC} } \\left({ \\mathrm{\\mathbf{r} }_{i} } \\right)=\\frac{\\alpha\n"
+"^{2} }{2}\\sum\\limits_i { \\sum\\limits_A { Z_{A} r_{iA}^{-3} { \\mathrm{\\mathbf{\\hat{l} }} }_{iA;k} } }"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:85
+msgid ""
+"\\hat{{g} }_{k}^{\\text{SOC} } \\left({ \\mathrm{\\mathbf{r} }_{i,} \\mathrm{\\mathbf{r} }_{j} }\n"
+"\\right)=-\\frac{\\alpha^{2} }{2}\\mathrm{\\mathbf{\\hat{{l} }} }_{ij;k} r_{ij}^{-3}"
+msgstr ""
+"\\hat{{g} }_{k}^{\\text{SOC} } \\left({ \\mathrm{\\mathbf{r} }_{i,} \\mathrm{\\mathbf{r} }_{j} }\n"
+"\\right)=-\\frac{\\alpha^{2} }{2}\\mathrm{\\mathbf{\\hat{{l} }} }_{ij;k} r_{ij}^{-3}"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:89
+msgid ""
+"$\\mathrm{\\mathbf{\\hat{l} }}_{iA} =(\\mathrm{\\mathbf{\\hat{r} }}_{i} "
+"-\\mathrm{\\mathbf{R} }_{A} )\\times \\mathrm{\\mathbf{\\hat{p} }}_{i}$ is "
+"the angular momentum of the $i$'th electron relative to nucleus $A$. The "
+"vector $\\mathrm{\\mathbf{\\hat{r} }}_{iA} ={\\mathrm{\\mathbf{\\hat{r} }} "
+"}_{i} -\\mathrm{\\mathbf{R} }_{A}$ of magnitude $r_{iA}$ is the position of "
+"the $i$'th electron relative to atom $A$. Likewise, the vector "
+"${\\mathrm{\\mathbf{\\hat{r} }} }_{ij} =\\mathrm{\\mathbf{\\hat{r} }}_{i} "
+"-\\mathrm{\\mathbf{\\hat{r} }}_{j}$ of magnitude $r_{ij}$ is the position of"
+" the $i$th electron relative to electron $j$ and $\\mathrm{\\mathbf{\\hat{l}"
+" }}_{ij} =(\\mathrm{\\mathbf{\\hat{r} }}_{i} -\\mathrm{\\mathbf{\\hat{r} "
+"}}_{j} )\\times \\mathrm{\\mathbf{\\hat{p} }}_{i}$ is its angular momentum "
+"relative to this electron. **P** is the charge density matrix of the "
+"electron ground state ($P_{pq} =\\left\\langle { 0SS\\left|{E_{q}^{p} } "
+"\\right|0SS} \\right\\rangle$with $E_{q}^{p} =a_{p\\beta }^{+} a_{q\\beta } "
+"+a_{p\\alpha }^{+} a_{q\\alpha }$ where $a_{p\\sigma }^{+}$ and $a_{q\\sigma"
+" }$ are the usual Fermion creation and annihilation operators)."
+msgstr ""
+"$\\mathrm{\\mathbf{\\hat{l} }}_{iA} =(\\mathrm{\\mathbf{\\hat{r} }}_{i} "
+"-\\mathrm{\\mathbf{R} }_{A} )\\times \\mathrm{\\mathbf{\\hat{p} }}_{i}$ 是第 "
+"$i$ 个电子相对于核 $A$ 的角动量。大小为 $r_{iA}$ 的矢量 $\\mathrm{\\mathbf{\\hat{r} }}_{iA} "
+"={\\mathrm{\\mathbf{\\hat{r} }} }_{i} -\\mathrm{\\mathbf{R} }_{A}$ 是第 $i$ "
+"个电子相对于原子 $A$ 的位置。同样，大小为 $r_{ij}$ 的矢量 ${\\mathrm{\\mathbf{\\hat{r} }} }_{ij} "
+"=\\mathrm{\\mathbf{\\hat{r} }}_{i} -\\mathrm{\\mathbf{\\hat{r} }}_{j}$ 是第 "
+"$i$ 个电子相对于电子 $j$ 的位置，而 $\\mathrm{\\mathbf{\\hat{l} }}_{ij} "
+"=(\\mathrm{\\mathbf{\\hat{r} }}_{i} -\\mathrm{\\mathbf{\\hat{r} }}_{j} "
+")\\times \\mathrm{\\mathbf{\\hat{p} }}_{i}$ 是它相对于该电子的角动量。**P** "
+"是电子基态的电荷密度矩阵（$P_{pq} =\\left\\langle { 0SS\\left|{E_{q}^{p} } \\right|0SS} "
+"\\right\\rangle$，其中 $E_{q}^{p} =a_{p\\beta }^{+} a_{q\\beta } +a_{p\\alpha "
+"}^{+} a_{q\\alpha }$，$a_{p\\sigma }^{+}$ 和 $a_{q\\sigma }$ 是通常的费米子产生和湮灭算符）。"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:109
+msgid ""
+"This operator would be hard to handle exactly; therefore it is common to "
+"introduce mean field and/or effective potential approaches in which the "
+"operator is written as an effective one-electron operator:"
+msgstr "这个算符很难精确处理；因此，通常引入平均场和/或有效势方法，把算符写成一个有效的单电子算符："
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:113
+msgid ""
+"\\hat{{H} }_{\\text{SOC} } \\cong \\sum\\limits_i { "
+"\\mathrm{\\mathbf{\\hat{{h} }} }_{i}^{\\left({\\text{eff} } \\right)} "
+"\\mathrm{\\mathbf{\\hat{{s} }} }_{i} }"
+msgstr ""
+"\\hat{{H} }_{\\text{SOC} } \\cong \\sum\\limits_i { "
+"\\mathrm{\\mathbf{\\hat{{h} }} }_{i}^{\\left({\\text{eff} } \\right)} "
+"\\mathrm{\\mathbf{\\hat{{s} }} }_{i} }"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:116
+#, python-brace-format, python-format
+msgid ""
+"The simplest approximation is to simply use the one-electron part and regard"
+" the nuclear charges as adjustable parameters. Reducing their values from "
+"the exact nuclear charge is supposed to account in an average way for the "
+"screening of the nuclear charge by the electrons. In our code we use the "
+"effective nuclear charges of Koseki et al. "
+"({cite}`schmidt1992phys,koseki1995phys,koseki1998phys`) This approximation "
+"introduces errors which are usually smaller than 10% but sometimes are "
+"larger and may approach 20% in some cases. The approximation is best for "
+"first row main group elements and the first transition row (2p and 3d "
+"elements). For heavier elements it becomes unreliable."
+msgstr ""
+"最简单的近似是只使用单电子部分，并把核电荷视为可调参数。让核电荷的取值低于精确核电荷，是为了以平均的方式计入电子对核电荷的屏蔽。在我们的代码中，我们采用"
+" Koseki "
+"等人的有效核电荷（{cite}`schmidt1992phys,koseki1995phys,koseki1998phys`）。这种近似引入的误差通常小于"
+" 10%，但有时会更大，在某些情况下可能接近 20%。该近似对第一行（第二周期）主族元素和第一过渡系（2p 和 3d "
+"元素）效果最好。对更重的元素它变得不可靠。"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:127
+msgid ""
+"A much better approximation is to take the two-electron terms into account "
+"precisely. Without going into details here -- the situation is as in "
+"Hartree-Fock (or density functional) theory and one gets Coulomb, exchange "
+"and correlation terms. The correlation terms (evaluated in a local DFT "
+"fashion) are negligible and can be safely neglected. They are optionally "
+"included and are not expensive computationally. The Coulomb terms is (after "
+"the one-electron term) the second largest contribution and is expensive to "
+"evaluate exactly. The situation is such that in the Coulomb-part the spin-"
+"other orbit interaction (the second term in the two-electron part) does not "
+"contribute and one only has to deal with the spin-own-orbit contribution. "
+"The exact evaluation is usually too expensive to evaluate. The RI and "
+"seminumeric approximation are much more efficient and introduce only minimal"
+" errors (on the order of usually not more than 1 ppm in g-tensor "
+"calculations for example) and are therefore recommended. The RI "
+"approximation is computationally more efficient. Please note that you have "
+"to specify an auxiliary basis set to take advantage of the RI approximation,"
+" even if the preceding SCF calculation does not make use of any form of RI. "
+"The one-center approximation to the Coulomb term introduces much larger "
+"errors. The fully numeric method is both slower and less accurate and is not"
+" recommended."
+msgstr ""
+"好得多的近似是精确处理双电子项。这里不展开细节——情况与 Hartree-Fock（或密度泛函）理论中一样，会得到库仑项、交换项和相关项。相关项（以局域"
+" DFT "
+"的方式评估）可以忽略，可以放心地将其略去。它们可以选择性地包含在内，且计算上并不昂贵。库仑项是（仅次于单电子项的）第二大贡献，且精确求值代价高昂。实际情况是：在库仑部分中，自旋-"
+"其他轨道相互作用（双电子部分中的第二项）没有贡献，因而只需处理自旋-自身轨道贡献。精确求值通常过于昂贵。RI "
+"和半数值近似要高效得多，且只引入极小的误差（例如在 g 张量计算中通常不超过 1 ppm 的量级），因此推荐使用。RI "
+"近似在计算上更高效。请注意，要利用 RI 近似，必须指定辅助基组，即使前面的 SCF 计算没有使用任何形式的 "
+"RI。对库仑项采用单中心近似会引入大得多的误差。完全数值方法既慢又不够精确，不推荐使用。"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:149
+#, python-format
+msgid ""
+"The exchange term has contributions from both the spin-own-orbit and spin-"
+"other-orbit interaction. These are taken both into account in the mean-field"
+" approximation which is accessed by `Flag 3 = 3`. Here a one-center "
+"approximation is much better than for the Coulomb term since both the "
+"integrals and the density matrix elements are short ranged. Together with "
+"the Coulomb term this gives a very accurate and inexpensive SOC operator. "
+"More complete exchange treatments are described below. The DFT-Veff operator"
+" suffers from not treating the spin-other-orbit part in the exchange, which "
+"gives significant errors (also, local DFT underestimates the exchange "
+"contributions from the spin-same-orbit interaction by some 10% relative to "
+"HF but this is not a major source of error). However, it is interesting to "
+"observe that in the precise analytical evaluation of the SOMF operator, the "
+"spin-other-orbit interaction is exactly -2 times the spin-own-orbit "
+"interaction. Thus, in the DFT framework one gets a *much* better SOC "
+"operator if the sign of the DFT exchange term is simply reversed! This is "
+"accessed by `Flag 3 = 2`."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:167
+msgid "Integral Approximations for SOMF"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:169
+msgid ""
+"The SOMF approximation reduces the two-electron spin-orbit interaction to an"
+" effective one-electron operator that depends on the density matrix. The "
+"remaining Coulomb-like and exchange-like contributions can be evaluated with"
+" different integral approximations. The following implementations use the "
+"same integral strategies as the SCF calculation:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:175
+msgid ""
+"**`RIJK-SOMF`** uses resolution of the identity for both the Coulomb-like "
+"contribution (RI-J) and the exchange-like contribution (RI-K)."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:177
+msgid ""
+"**`RIJCOSX-SOMF`** combines RI-J for the Coulomb-like contribution with the "
+"chain-of-spheres (COSX) seminumerical approximation for the exchange-like "
+"contribution."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:180
+msgid ""
+"**`RIJONX-SOMF`** uses RI-J for the Coulomb-like contribution and evaluates "
+"the exchange-like contribution analytically, without the RI-K or COSX "
+"approximation."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:184
+msgid ""
+"These methods retain the full exchange contribution within their respective "
+"integral approximations, rather than restricting it to one-center integrals "
+"as in `RI-SOMF(1X)`. For comparison, `SOMF` evaluates both Coulomb and "
+"exchange analytically, whereas `RI-SOMF(1X)` uses RI-J together with the "
+"one-center exchange approximation."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:190
+#, python-format
+msgid ""
+"**Automatic selection.** Unless the user requests a particular SOC operator,"
+" ORCA selects the SOMF integral approximation corresponding to the SCF "
+"integral treatment. An SCF calculation using `RIJK`, `RIJCOSX`, or `RIJONX` "
+"therefore selects `RIJK-SOMF`, `RIJCOSX-SOMF`, or `RIJONX-SOMF`, "
+"respectively. Fully analytic exchange and Coulomb correspond to `SOMF`. The "
+"selection can be overridden with the corresponding simple-input keyword (for"
+" example, `RIJK-SOMF`) or by setting the four `SOCFlags` explicitly in "
+"`%rel`."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:199
+#, python-brace-format, python-format
+msgid ""
+"All RI-based variants require an appropriate auxiliary basis for the Coulomb"
+" contribution, and `RIJK-SOMF` also needs an auxiliary basis suitable for "
+"RI-K. If the SCF calculation does not already provide the required auxiliary"
+" basis, one must be supplied separately. The available keywords and their "
+"equivalent `%rel` settings are collected in "
+"{numref}`tab:spectroscopyproperties.soc.keywords.simple`."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:207
+msgid "Exclusion of Atomic Centers"
+msgstr "原子中心的排除"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:209
+#, python-brace-format
+msgid ""
+"In ORCA it is possible to change the spin-orbit coupling operator in order "
+"to exclude contributions from user-defined atoms. This approach can be "
+"useful, for example, in quantifying the contribution of the ligands to the "
+"zero-field splitting (ZFS); for an application of this method see Ref. "
+"{cite}`suturina2015inorgchem`."
+msgstr ""
+"在 ORCA "
+"中可以修改自旋轨道耦合算符，以排除来自用户所定义原子的贡献。这种方法可能很有用，例如用于定量配体对零场分裂（ZFS）的贡献；该方法的一个应用实例参见文献"
+" {cite}`suturina2015inorgchem`。"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:215
+msgid ""
+"This is illustrated for the calculation of the SOC contribution to the ZFS "
+"of the triplet oxygen molecule. Using the input below we start by a normal "
+"calculation of the ZFS, including both oxygen atoms. Note that we use here "
+"the effective nuclear charge operator. This is required as not all "
+"implemented SOC operators are compatible with the decomposition in terms of "
+"individual centers contributions."
+msgstr ""
+"下面以三重态氧分子的 ZFS 的 SOC 贡献计算为例加以说明。使用下面的输入，我们首先进行包含两个氧原子的常规 ZFS "
+"计算。注意，这里我们使用的是有效核电荷算符。这是必需的，因为并非所有已实现的 SOC 算符都与按单个中心贡献进行分解的方式相兼容。"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:245
+#, python-brace-format, python-format
+msgid ""
+"The calculated value of the D parameter is approximately 2.573 cm$^{-1}$. In"
+" a second calculation we exclude the contribution from the first oxygen "
+"atom. For this we change the `%rel` block to the one below."
+msgstr ""
+"计算得到的 D 参数约为 2.573 cm$^{-1}$。在第二次计算中，我们排除第一个氧原子的贡献。为此，我们将 `%rel` 块改为下面的形式。"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:256
+#, python-brace-format
+msgid ""
+"Now the D parameter is calculated to be approximately 0.643 cm$^{-1}$, a "
+"result that deviates quite significantly from half of the value calculated "
+"previously, implying that non-additive effects are important. In addition to"
+" the effective nuclear charge operator, the AMFI-A operator described "
+"previously can be used. Given that this is based on precalculated atomic "
+"densities, it might be preferred for heavier elements where the effective "
+"nuclear charge operator becomes unreliable. The method is not limited to "
+"CASSCF calculations as described above, and can be used in DFT, MRCI and "
+"ROCIS calculations."
+msgstr ""
+"此时计算得到的 D 参数约为 0.643 "
+"cm$^{-1}$，与先前计算值的一半偏离相当显著，表明非可加效应很重要。除有效核电荷算符外，还可以使用前文所述的 AMFI-A "
+"算符。鉴于它基于预先计算的原子密度，对于有效核电荷算符变得不可靠的较重元素，它可能是更好的选择。该方法并不局限于上文所述的 CASSCF 计算，也可用于"
+" DFT、MRCI 和 ROCIS 计算。"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:267
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:272
+#, python-format
+msgid ""
+"Simple input keywords for selecting the SOC operator and their equivalent "
+"`%rel` block settings."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:276
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:377
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:570
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:277
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:384
+msgid "`SOCType`"
+msgstr "`SOCType`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:278
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:411
+msgid "`SOCFlags`"
+msgstr "`SOCFlags`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:279
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:528
+msgid "`SOCMaxCenter`"
+msgstr "`SOCMaxCenter`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:280
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:380
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:573
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:282
+msgid "`ZEFF-SOC`"
+msgstr "`ZEFF-SOC`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:283
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:360
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:390
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:432
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:447
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:477
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:519
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:536
+msgid "`1`"
+msgstr "`1`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:286
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:392
+msgid "Effective nuclear charge approximation"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:288
+msgid "`SOMF`"
+msgstr "`SOMF`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:289
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:295
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:301
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:307
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:313
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:319
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:325
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:331
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:337
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:344
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:351
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:358
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:400
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:457
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:487
+msgid "`3`"
+msgstr "`3`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:290
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:412
+msgid "`1,4,4,0`"
+msgstr "`1,4,4,0`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:291
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:297
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:303
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:309
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:315
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:321
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:327
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:333
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:339
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:346
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:353
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:405
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:462
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:493
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:529
+msgid "`4`"
+msgstr "`4`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:292
+msgid "Fully analytical Coulomb and exchange contributions"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:294
+msgid "`RIJONX-SOMF`"
+msgstr "`RIJONX-SOMF`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:296
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:338
+msgid "`1,3,4,0`"
+msgstr "`1,3,4,0`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:298
+msgid "RI-J Coulomb and fully analytical exchange contributions"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:300
+msgid "`RIJK-SOMF`"
+msgstr "`RIJK-SOMF`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:302
+msgid "`1,3,5,0`"
+msgstr "`1,3,5,0`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:304
+msgid "RI-J Coulomb and RI-K exchange contributions"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:306
+msgid "`RIJCOSX-SOMF`"
+msgstr "`RIJCOSX-SOMF`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:308
+msgid "`1,3,6,0`"
+msgstr "`1,3,6,0`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:310
+msgid "RI-J Coulomb and COSX exchange contributions"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:312
+msgid "`SOMF(1X)`"
+msgstr "`SOMF(1X)`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:314
+msgid "`1,2,3,0`"
+msgstr "`1,2,3,0`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:316
+msgid "Seminumerical Coulomb and one-center exchange contributions"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:318
+msgid "`RI-SOMF`"
+msgstr "`RI-SOMF`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:320
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:326
+msgid "`1,3,3,0`"
+msgstr "`1,3,3,0`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:322
+msgid "Alias for `RI-SOMF(1X)`"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:324
+msgid "`RI-SOMF(1X)`"
+msgstr "`RI-SOMF(1X)`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:328
+msgid "RI-J Coulomb and one-center exchange contributions"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:330
+msgid "`SOMF(4X)`"
+msgstr "`SOMF(4X)`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:332
+msgid "`1,2,4,0`"
+msgstr "`1,2,4,0`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:334
+msgid "Seminumerical Coulomb and fully analytical exchange contributions"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:336
+msgid "`RI-SOMF(4X)`"
+msgstr "`RI-SOMF(4X)`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:340
+msgid ""
+"RI-J Coulomb and fully analytical exchange contributions; equivalent to "
+"`RIJONX-SOMF`"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:343
+msgid "`VEFF-SOC`"
+msgstr "`VEFF-SOC`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:345
+msgid "`1,3,1,1`"
+msgstr "`1,3,1,1`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:347
+msgid ""
+"Effective potential with RI-J Coulomb, local X-alpha exchange and local DFT "
+"correlation contributions"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:350
+msgid "`VEFF(-2X)-SOC`"
+msgstr "`VEFF(-2X)-SOC`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:352
+msgid "`1,3,2,1`"
+msgstr "`1,3,2,1`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:354
+msgid ""
+"Effective potential as in `VEFF-SOC`, but with the sign of the local "
+"exchange contribution reversed"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:357
+msgid "`AMFI`"
+msgstr "`AMFI`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:359
+msgid "`1,4,3,0`"
+msgstr "`1,4,3,0`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:361
+msgid "Atomic mean-field approximation with one-center integrals"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:365
+#, python-brace-format
+msgid ""
+"If no SOC operator is explicitly selected, the SOMF integral approximation "
+"is chosen automatically according to the integral treatment used in the SCF "
+"calculation. See {ref}`sec:spectroscopyproperties.soc.intapproxsomf` for "
+"details."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:373
+#, python-format
+msgid ""
+"`%rel` block keywords relevant to the construction of the spin-orbit "
+"coupling operator."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:378
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:571
+msgid "Option"
+msgstr "选项"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:379
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:572
+msgid "Suboption"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:382
+#, python-brace-format
+msgid "{cspan}`3` **SOC Operator Selection**"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:385
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:427
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:442
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:472
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:514
+msgid "`0`"
+msgstr "`0`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:387
+msgid "No spin-orbit coupling operator"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:395
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:452
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:482
+msgid "`2`"
+msgstr "`2`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:397
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:407
+msgid "Deprecated"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:402
+msgid "Default: mean-field/effective potential operator"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:409
+#, python-brace-format
+msgid ""
+"{cspan}`3` **Construction of the Mean-Field/Effective Potential Operator**"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:414
+msgid ""
+"Example setting for the fully analytical SOMF operator. Specifies the "
+"treatment of the one-electron, Coulomb, exchange and correlation "
+"contributions, respectively. Only operative for `SOCType 3`. If not "
+"explicitly set, the integral approximation is selected automatically."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:421
+msgid "Flag 1"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:423
+msgid "*One-electron contribution*"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:428
+msgid "Neglect the one-electron contribution"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:433
+msgid "Include the one-electron contribution"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:436
+msgid "Flag 2"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:438
+msgid "*Coulomb contribution*"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:443
+msgid "Neglect the Coulomb contribution"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:448
+msgid "Fully numerical evaluation (not recommended)"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:453
+msgid "Seminumerical evaluation"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:458
+msgid "Resolution-of-the-identity approximation (RI-J)"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:463
+msgid "Fully analytical evaluation"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:466
+msgid "Flag 3"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:468
+msgid "*Exchange contribution*"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:473
+msgid "Neglect the exchange contribution"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:478
+msgid "Local X-alpha exchange approximation"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:483
+msgid "Local X-alpha exchange approximation with reversed sign"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:488
+msgid ""
+"Analytical one-center exchange integrals, including the spin-other-orbit "
+"interaction"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:494
+msgid "Fully analytical exchange integrals"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:498
+msgid "`5`"
+msgstr "`5`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:499
+msgid "Resolution-of-the-identity approximation for exchange (RI-K)"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:504
+msgid "`6`"
+msgstr "`6`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:505
+msgid "Chain-of-spheres approximation for exchange (COSX)"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:508
+msgid "Flag 4"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:510
+msgid "*Correlation contribution*"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:515
+msgid "Neglect local DFT correlation"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:520
+msgid "Include local DFT correlation using VWN5"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:522
+msgid "`Xalpha`"
+msgstr "`Xalpha`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:523
+msgid "`0.7`"
+msgstr "`0.7`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:525
+msgid ""
+"Default X-alpha parameter for the local exchange approximation (`SOCFlags` "
+"Flag 3 = `1` or `2`)"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:531
+msgid ""
+"Default: maximum number of atomic centers included in the integrals. Values "
+"other than `4` are not fully consistently implemented; it is recommended to "
+"retain `4` for general SOMF calculations."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:538
+msgid ""
+"Restrict the integrals to one-center contributions, as in the AMFI "
+"approximation"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:541
+#, python-brace-format
+msgid "{cspan}`3` **Effective Nuclear Charges**"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:543
+msgid "`Zeff[Z]`"
+msgstr "`Zeff[Z]`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:544
+msgid "`0.0`"
+msgstr "`0.0`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:546
+msgid ""
+"Example value for the effective nuclear charge of the element with atomic "
+"number `Z`. Operative for `SOCType 1`. For example, `Zeff[26] 0.0` sets the "
+"effective nuclear charge of iron to zero."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:551
+#, python-brace-format
+msgid "{cspan}`3` **Exclusion of Atomic Centers**"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:553
+msgid "`SOCOff`"
+msgstr "`SOCOff`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:554
+msgid "`0,5`"
+msgstr "`0,5`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:556
+msgid ""
+"Example list of atomic indices for which SOC contributions are excluded. "
+"Atomic indices are zero-based. Applicable to SOC operators that support "
+"decomposition into individual atomic-center contributions."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:566
+#, python-format
+msgid "`%casscf` block keywords relevant to spin-orbit coupling calculations."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:575
+#, python-brace-format
+msgid "{cspan}`3` **Relativistic Settings - rel Subblock**"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:577
+msgid "`rel` ... `end`"
+msgstr "`rel` ... `end`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:580
+msgid "Open and close the relativistic settings subblock"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:583
+msgid "`DoSOC`"
+msgstr "`DoSOC`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:584
+msgid "`true`"
+msgstr "`true`"
+
+#: ../../source/contents/spectroscopyproperties/spinorbit.md:585
+msgid "Enable spin-orbit coupling calculations"
+msgstr ""

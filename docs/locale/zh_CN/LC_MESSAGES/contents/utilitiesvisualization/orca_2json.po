@@ -1,0 +1,1959 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:5
+msgid "orca_2json"
+msgstr "orca_2json"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:7
+msgid ""
+"This utility program supports the exchange of external ORCA data like "
+"geometry, orbitals and basisets but also of internal ORCA data like "
+"1-electron and 2-electron integals with other programs."
+msgstr ""
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:12
+msgid "Export ORCA data"
+msgstr ""
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:14
+msgid ""
+"The program reads information like geometries, basis sets, MOs etc. stored "
+"in the `.gbw` file or other equivalent ones as `.uno`, `.mp2nat`, `.qro` "
+"etc. and calculates integrals to export them in JSON standard output "
+"formats. For density information the `.densities` file must also be "
+"available. The program is called as a standalone via command line."
+msgstr ""
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:20
+msgid "**Syntax:**"
+msgstr "**语法：**"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:30
+msgid ""
+"The following ASCII and binary JSON-formats are available as command line "
+"options. It is possible to specify more than one format option."
+msgstr ""
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:40
+#, python-brace-format
+msgid ""
+"In addition two more options are availble. The first of them is used to "
+"translate a basename.property.txt file to a corresponding one in JSON format"
+" (see {ref}`sec:orca_2json.availableinformation.propertyFile`)."
+msgstr ""
+"此外还有两个选项。第一个选项用于将 basename.property.txt 文件转换为对应的 JSON 格式文件（参见 "
+"{ref}`sec:orca_2json.availableinformation.propertyFile`）。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:46
+#, python-brace-format
+msgid ""
+"Finally, orca_2json has the ability to create a .gbw file from a json file. "
+"For this one needs to use the '-gbw' option (see "
+"{ref}`sec:orca_2json.importData`)."
+msgstr ""
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:53
+msgid "Automatic export from ORCA job"
+msgstr "从 ORCA 作业自动导出"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:54
+msgid ""
+"It is also possible to run `orca_2json` on the GBW file automatically at the"
+" end of an ORCA job using the input:"
+msgstr ""
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:62
+msgid ""
+"This will simply run `orca_2json BaseName.gbw` with no additional options, "
+"respecting any applicable configuration file, if present (see below)."
+msgstr "这将直接运行 `orca_2json BaseName.gbw`，不带任何附加选项；若存在适用的配置文件则会遵循该配置（见下文）。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:66
+msgid "Configuration file"
+msgstr "配置文件"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:68
+#, python-brace-format
+msgid ""
+"The data stored in the json file can be configured more individually. Some "
+"information like atom information, geometry and charge are always written in"
+" the outputfile (see {ref}`sec:orca_2json.availableinformation.basic`). "
+"Other data can be requested via keywords in a JSON-formatted configuration "
+"file that either exists for every ORCA output file or for all files in a "
+"directory. Without these configuration files **ALL** available data are "
+"stored except for the densities and the integrals. Because of the huge "
+"amount of data these are only available when explicitly requested in the "
+"configuration file."
+msgstr ""
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:78
+msgid "You can specify a basename-dependend configuration file"
+msgstr ""
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:84
+msgid "or a global file used for all requests in a directory."
+msgstr "或指定一个供某个目录中所有请求使用的全局文件。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:90
+msgid ""
+"Most keywords in the configuration file can be activated or deactivated with"
+" true or false but some keywords like densities or output formats have more "
+"options and require a list of values. If an option is not specifically "
+"selected it is omitted."
+msgstr ""
+"配置文件中的大多数关键字可以用 true 或 false "
+"来启用或停用，但一些关键字（如密度或输出格式）有更多选项，需要一个取值列表。如果未明确选择某个选项，则该选项会被省略。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:95
+msgid "**Structure of the configuration file**:"
+msgstr "**配置文件的结构**："
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:107
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:116
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:164
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:426
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:454
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:473
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:502
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:521
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:554
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:603
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:638
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:694
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:785
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:799
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:841
+msgid "**Example**"
+msgstr "**示例**"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:114
+msgid ""
+"Using the above configuration file in the working directory, *orca_2json* "
+"will not  export the molecular coefficients and the basis set information."
+msgstr "在工作目录中使用上述配置文件时，*orca_2json* 将不会导出分子轨道系数和基组信息。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:118
+msgid ""
+"Here is an example configuration file with most available keywords where "
+"everything is disabled except for the basis set information and the "
+"specified Integrals, all densities stored in the density file are requested "
+"and the output format should be ascii json and binary json. Specific density"
+" files can be chosen, e.g., via `\"Densities\": [\"scfr\"]`."
+msgstr ""
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:147
+msgid "Available information"
+msgstr "可用信息"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:150
+msgid "Property File"
+msgstr "性质文件"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:152
+#, python-brace-format
+msgid ""
+"Beside all information that we will see orca_2json can create, it can also "
+"translate the property file of ORCA (basename.property.txt) to a JSON file. "
+"This option gives access to all properties stored in the property file. (For"
+" more information on property file see {ref}`sec:property_file.detailed`)."
+msgstr ""
+"除了下文将介绍的 orca_2json 能创建的所有信息之外，它还可以将 ORCA 的性质文件（basename.property.txt）转换为 "
+"JSON 文件。该选项可以访问性质文件中存储的所有性质。（有关性质文件的更多信息，参见 "
+"{ref}`sec:property_file.detailed`。）"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:154
+msgid "The **syntax** is:"
+msgstr "**语法**为："
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:160
+msgid "*Where*"
+msgstr "*其中*"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:162
+msgid ""
+"*basename* is the name of the property file **without** the extension "
+"*property.txt*."
+msgstr "*basename* 是**不含**扩展名 *property.txt* 的性质文件名。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:166
+msgid "If we use the following ORCA input (with the name test.inp):"
+msgstr "如果我们使用如下 ORCA 输入（文件名为 test.inp）："
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:176
+msgid ""
+"ORCA will create and store on disk, a file named *\"test.property.txt\"*. "
+"The start of the file will look like this:"
+msgstr "ORCA 会在磁盘上创建并存储一个名为 *\"test.property.txt\"* 的文件。该文件的开头如下："
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:203
+msgid "Then running *orca_2json* in the following way:"
+msgstr "然后按如下方式运行 *orca_2json*："
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:209
+msgid ""
+"ORCA will create a new file on disk, named *\"test.property.json\"*. The "
+"corresponding part of this file will look like this:"
+msgstr "ORCA 会在磁盘上创建一个新文件，名为 *\"test.property.json\"*。该文件中相应的部分如下："
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:253
+msgid ""
+"The `property.json` structure has changed somewhat since ORCA version 6.0 "
+"and so have some of the property components. Converting an version 6.0 "
+"`property.txt` file to the current JSON format is partially possible but "
+"some data may be lost (with a warning)."
+msgstr ""
+"自 ORCA 6.0 版起，`property.json` 的结构有所改变，一些性质组件也随之改变。将 6.0 版的 `property.txt` "
+"文件转换为当前 JSON 格式只能部分实现，某些数据可能会丢失（并给出警告）。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:258
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:819
+msgid "Basic Information"
+msgstr "基本信息"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:259
+msgid "Some basic information will always be written into the JSON-file as"
+msgstr ""
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:261
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:824
+msgid "per Atom"
+msgstr "每个原子"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:261
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:336
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:403
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:418
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:440
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:445
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:489
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:494
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:512
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:535
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:575
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:587
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:616
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:633
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:651
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:661
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:673
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:681
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:689
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:712
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:743
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:772
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:778
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:795
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:824
+msgid "\\-"
+msgstr "\\-"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:261
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:824
+msgid "Coords"
+msgstr "Coords"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:261
+msgid "ElementLabel"
+msgstr "ElementLabel"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:261
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:824
+msgid "ElementNumber"
+msgstr "ElementNumber"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:261
+msgid "Idx"
+msgstr "Idx"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:261
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:824
+msgid "NuclearCharge"
+msgstr "NuclearCharge"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:261
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:824
+msgid "per molecule"
+msgstr "每个分子"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:261
+msgid "BaseName"
+msgstr "BaseName"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:261
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:824
+msgid "Charge"
+msgstr "Charge"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:261
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:824
+msgid "CoordinateUnits"
+msgstr "CoordinateUnits"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:261
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:824
+msgid "HFTyp"
+msgstr "HFTyp"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:261
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:824
+msgid "Multiplicity"
+msgstr "Multiplicity"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:261
+msgid "PointGroup"
+msgstr "PointGroup"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:275
+msgid ""
+"For example using the following configuration file where we set everything "
+"to false:"
+msgstr "例如，使用下面这个把所有项都设为 false 的配置文件："
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:287
+msgid ""
+"will still produce a json file which for the case of a H2 molecule should "
+"look like:"
+msgstr ""
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:332
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:336
+msgid "Densities"
+msgstr "密度"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:334
+msgid "*orca_2json* can also export calculated densities in json format."
+msgstr "*orca_2json* 还可以以 json 格式导出计算得到的密度。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:336
+msgid "densities as available in the .densities file"
+msgstr ".densities 文件中可用的密度"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:340
+msgid "2RDM"
+msgstr "2RDM"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:342
+msgid ""
+"As of ORCA 6.1.0, it is possible to export 2RDM(s) in MO basis as calculated"
+" by the AutoCI module to JSON. See the [AutoCI keywords "
+"table](tab:modelchemistries.autoci.keywords.block) for the available "
+"options. The 2RDMs are not stored inside the `.densities` file, but in their"
+" own `.RDM2` files. These files are removed by default at the end of a "
+"calculation. In order to keep them, please set"
+msgstr ""
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:351
+msgid "The following 2RDMs are available"
+msgstr ""
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:352
+#, python-brace-format
+msgid "`RDM2` (RHF, $\\Gamma_{qs}^{pr}$)"
+msgstr "`RDM2` (RHF, $\\Gamma_{qs}^{pr}$)"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:353
+#, python-brace-format
+msgid "`RDM2_aa` (UHF, $\\Gamma_{q_\\alpha s_\\alpha}^{p_\\alpha r_\\alpha}$)"
+msgstr "`RDM2_aa` (UHF, $\\Gamma_{q_\\alpha s_\\alpha}^{p_\\alpha r_\\alpha}$)"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:354
+#, python-brace-format
+msgid "`RDM2_ab` (UHF, $\\Gamma_{q_\\alpha s_\\beta}^{p_\\alpha r_\\beta}$)"
+msgstr "`RDM2_ab` (UHF, $\\Gamma_{q_\\alpha s_\\beta}^{p_\\alpha r_\\beta}$)"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:355
+#, python-brace-format
+msgid "`RDM2_bb` (UHF, $\\Gamma_{q_\\beta s_\\beta}^{p_\\beta r_\\beta}$)"
+msgstr "`RDM2_bb` (UHF, $\\Gamma_{q_\\beta s_\\beta}^{p_\\beta r_\\beta}$)"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:357
+msgid "Consider the general CI 2RDM:"
+msgstr "考虑一般的 CI 2RDM："
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:359
+#, python-brace-format
+msgid ""
+"$ \\Gamma_{qs}^{pr} = \\frac{1}{2} \\langle \\Psi | e_{pqrs} | \\Psi "
+"\\rangle = \\frac{1}{2} \\langle \\Psi | E_{pq} E_{rs} - \\delta_{rq} E_{ps}"
+" | \\Psi \\rangle . $"
+msgstr ""
+"$ \\Gamma_{qs}^{pr} = \\frac{1}{2} \\langle \\Psi | e_{pqrs} | \\Psi "
+"\\rangle = \\frac{1}{2} \\langle \\Psi | E_{pq} E_{rs} - \\delta_{rq} E_{ps}"
+" | \\Psi \\rangle . $"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:363
+msgid ""
+"For every available combination of `p` and `q`, there will be a matrix `r` x"
+" `s` in the JSON. The values of `p`,`q`,`r`,`s` range from `0` to the number"
+" of basis functions. For example, a fictional case in which there are only 2"
+" basis functions and all elements of the 2RDM have been set to 0 will "
+"produce the following JSON."
+msgstr ""
+"对于 `p` 和 `q` 的每个可用组合，JSON 中都会有一个 `r` x `s` 矩阵。`p`、`q`、`r`、`s` 的取值范围为 `0` "
+"到基函数数。例如，一个只有 2 个基函数且 2RDM 的所有元素都被设为 0 的假想情形将生成如下 JSON。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:380
+msgid ""
+"Please note that the relaxed 2RDMs have been symmetrised to posses the "
+"following permutational symmetry"
+msgstr "请注意，弛豫 2RDM 已被对称化，具有如下置换对称性"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:382
+#, python-brace-format
+msgid ""
+"$ \\Gamma_{qs}^{pr} = \\Gamma_{ps}^{qr} = \\Gamma_{qr}^{ps} = "
+"\\Gamma_{pr}^{qs} = \\Gamma_{sq}^{rp} = \\Gamma_{rq}^{sp} = "
+"\\Gamma_{sp}^{rq} = \\Gamma_{rp}^{sq}. $"
+msgstr ""
+"$ \\Gamma_{qs}^{pr} = \\Gamma_{ps}^{qr} = \\Gamma_{qr}^{ps} = "
+"\\Gamma_{pr}^{qs} = \\Gamma_{sq}^{rp} = \\Gamma_{rq}^{sp} = "
+"\\Gamma_{sp}^{rq} = \\Gamma_{rp}^{sq}. $"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:386
+msgid "Syntax"
+msgstr "语法"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:387
+msgid "*\"Densities\" : [list of densities]*"
+msgstr "*\"Densities\" : [密度列表]*"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:389
+msgid ""
+"Where *list of densities* should be a list of strings with the expected "
+"densities."
+msgstr "其中 *密度列表* 应为包含所需密度的字符串列表。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:391
+msgid ""
+"**NOTE** By default densities, due to their potential size, are not exported"
+" to a json file."
+msgstr "**注意** 默认情况下，由于密度可能非常庞大，不会将其导出到 json 文件。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:393
+msgid ""
+"**NOTE** An empty bracket syntax (*\"Densities\" : []*) will cause the "
+"program to crash."
+msgstr "**注意** 空括号语法（*\"Densities\" : []*）会导致程序崩溃。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:395
+msgid ""
+"**NOTE** There is the string \"All\" available where the program will export"
+" all available densities."
+msgstr "**注意** 可以使用字符串 \"All\"，程序将导出所有可用的密度。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:399
+msgid "Electron Integrals"
+msgstr "电子积分"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:401
+msgid "The list of available electron integrals is shown in the next table."
+msgstr "可用电子积分的列表见下表。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:403
+msgid "1elIntegrals"
+msgstr "1elIntegrals"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:403
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:415
+msgid "1-electron integrals"
+msgstr "单电子积分"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:403
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:440
+msgid "1elPropertyIntegrals"
+msgstr "1elPropertyIntegrals"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:403
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:437
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:440
+msgid "1-electron property integrals"
+msgstr "单电子性质积分"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:403
+msgid "1elIntegralsRel"
+msgstr "1elIntegralsRel"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:403
+msgid "relativistic 1-electron integrals"
+msgstr "相对论单电子积分"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:403
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:489
+msgid "1elPropertyRelIntegrals"
+msgstr "1elPropertyRelIntegrals"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:403
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:489
+msgid "relativistic 1-electron property integrals"
+msgstr "相对论单电子性质积分"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:403
+msgid "2elIntegrals"
+msgstr "2elIntegrals"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:403
+msgid "two-electron integrals"
+msgstr "双电子积分"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:403
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:661
+msgid "2elNonRedIntegrals"
+msgstr "2elNonRedIntegrals"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:403
+msgid "non-redundant two-electron integrals"
+msgstr "非冗余双电子积分"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:403
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:661
+msgid "2elNonRedRIIntegrals"
+msgstr "2elNonRedRIIntegrals"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:403
+msgid "non-redundant two-electron RI integrals"
+msgstr "非冗余双电子 RI 积分"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:403
+msgid "FockMatrix"
+msgstr "FockMatrix"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:403
+msgid "two-electron contributions to the Fock matrix"
+msgstr "Fock 矩阵的双电子贡献"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:417
+msgid "For 1-electron integrals we use the following notation:"
+msgstr "对于单电子积分，我们采用如下记号："
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:418
+msgid "H"
+msgstr "H"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:418
+msgid "one electron matrix"
+msgstr "单电子矩阵"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:418
+msgid "HMO"
+msgstr "HMO"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:418
+msgid "one electron matrix in MO basis"
+msgstr "MO 基下的单电子矩阵"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:418
+msgid "S"
+msgstr "S"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:418
+msgid "overlap matrix"
+msgstr "重叠矩阵"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:418
+msgid "T"
+msgstr "T"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:418
+msgid "kinetic energy matrix"
+msgstr "动能矩阵"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:418
+msgid "V"
+msgstr "V"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:418
+msgid "nuclear attraction matrix"
+msgstr "核吸引矩阵"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:434
+#, python-brace-format
+msgid ""
+"will produce a json file were only the H-Matrix and the Overlap matrix are "
+"printed (beside the basic information). Please note that for the one "
+"electron relativistic integrals there is a separate variable (see "
+"{ref}`sec:orca_2json.availableinformation.electronintegrals.1elrel`)"
+msgstr ""
+"将生成一个 json 文件，其中（除基本信息外）只输出 H 矩阵和重叠矩阵。请注意，单电子相对论积分有一个单独的变量（参见 "
+"{ref}`sec:orca_2json.availableinformation.electronintegrals.1elrel`）"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:438
+msgid "Also available are 1-electron property integrals."
+msgstr "还可以使用单电子性质积分。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:444
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:493
+msgid "Currently the following options are valid:"
+msgstr "当前有效的选项如下："
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:445
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:494
+msgid "angular_momentum"
+msgstr "angular_momentum"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:445
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:494
+msgid "Angular momentum integrals"
+msgstr "角动量积分"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:445
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:494
+msgid "dipole"
+msgstr "dipole"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:445
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:494
+msgid "Dipole moment integrals"
+msgstr "偶极矩积分"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:445
+msgid "higherMoment"
+msgstr "higherMoment"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:445
+msgid "Octupole moment integrals"
+msgstr "八极矩积分"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:445
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:494
+msgid "quadrupole"
+msgstr "quadrupole"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:445
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:494
+msgid "Quadrupole moment integrals"
+msgstr "四极矩积分"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:445
+msgid "velocity"
+msgstr "velocity"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:445
+msgid "Velocity integrals"
+msgstr "速度积分"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:445
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:494
+msgid "soc"
+msgstr "soc"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:445
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:494
+msgid "Spin-orbit coupling integrals"
+msgstr "自旋轨道耦合积分"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:463
+#, python-brace-format
+msgid ""
+"SOC integrals are computed with the settings chosen in the GBW file, except "
+"for the relativistic Hamiltonian (see "
+"{ref}`sec:orca_2json.availableinformation.electronintegrals.1elrelprop` for "
+"the relativistic version). In the case of SOMF, the SCF density from the "
+"density container is used."
+msgstr ""
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:469
+msgid "1-electron relativistic integrals"
+msgstr "单电子相对论积分"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:471
+#, python-brace-format
+msgid ""
+"1-electron relativistic integrals follow the same notation as the "
+"corresponding non-relativistic ones (see "
+"{ref}`sec:orca_2json.availableinformation.electronintegrals.1el`)."
+msgstr ""
+"单电子相对论积分采用与相应非相对论积分相同的记号（参见 "
+"{ref}`sec:orca_2json.availableinformation.electronintegrals.1el`）。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:480
+msgid ""
+"This example will produce and store in the corresponding json file the "
+"X2C-transformed H-Matrix, as well as the separate potential and kinetic "
+"contributions. Note that while the \"relativistic\" overlap matrix is "
+"available for completeness, in X2C it is identical to the non-relativistic "
+"overlap by construction."
+msgstr ""
+"本示例将在相应的 json 文件中生成并存储经 X2C 变换的 H 矩阵以及单独的势能与动能贡献。请注意，“相对论”重叠矩阵虽然为完整起见也可用，但在 "
+"X2C 中它按构造与非相对论重叠矩阵相同。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:486
+msgid "1-electron relativistic property integrals"
+msgstr "单电子相对论性质积分"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:487
+msgid ""
+"Also available are 1-electron relativistic (X2C) property integrals similar "
+"to the non-relativistic ones but with reduced options."
+msgstr "还可以使用单电子相对论（X2C）性质积分，其与非相对论版本类似，但选项较少。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:509
+msgid "Origin setting"
+msgstr "原点设置"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:510
+msgid ""
+"The origin of the electric property is per default the Cartesian origin but "
+"also the center of mass and the center of nuclear charges can be selected. "
+"Additionally an arbitrary position can be given as x,y,z coordinates when "
+"ori_el = 3 is chosen. Currently the following options are valid:"
+msgstr ""
+"电学性质的原点默认为笛卡尔原点，但也可以选择质心或核电荷中心。此外，若选择 ori_el = 3，还可以以 x,y,z "
+"坐标的形式给定任意位置。当前有效的选项如下："
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:512
+msgid "ori_el"
+msgstr "ori_el"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:512
+msgid "0 - Cartesian origin"
+msgstr "0 - 笛卡尔原点"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:512
+msgid "1 - center of mass"
+msgstr "1 - 质心"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:512
+msgid "2 - center of nuclear charge"
+msgstr "2 - 核电荷中心"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:512
+msgid "3 - arbitrary position"
+msgstr "3 - 任意位置"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:512
+msgid "ori_el_xyz"
+msgstr "ori_el_xyz"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:512
+msgid "position of the origin(x,y,z)"
+msgstr "原点位置（x,y,z）"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:532
+msgid "Fock matrix contributions"
+msgstr "Fock 矩阵贡献"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:534
+msgid ""
+"The following two-electron contributions to the AO-basis Fock matrix can be "
+"exported:"
+msgstr "可以导出 AO 基 Fock 矩阵的以下双电子贡献："
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:535
+msgid "J"
+msgstr "J"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:535
+msgid "Coulomb"
+msgstr "库仑"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:535
+msgid "K"
+msgstr "K"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:535
+msgid "Exchange"
+msgstr "交换"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:535
+msgid "VXC"
+msgstr "VXC"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:535
+msgid "DFT XC potential"
+msgstr "DFT 交换相关势"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:535
+msgid "Vsol"
+msgstr "Vsol"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:535
+msgid "Implicit solvent potential"
+msgstr "隐式溶剂势"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:535
+msgid "F"
+msgstr "F"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:535
+msgid "Total Fock matrix"
+msgstr "总 Fock 矩阵"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:544
+msgid ""
+"All terms are computed using the SCF (spin-)density from the .densities file"
+" (named \"scfp\" and \"scfr\")."
+msgstr "所有项均使用 .densities 文件中的 SCF（自旋）密度（名为 “scfp” 和 “scfr”）计算。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:545
+msgid ""
+"The same settings and approximations (RI, COSX, grids) as in the original "
+"calculation are used."
+msgstr "使用与原计算相同的设置和近似（RI、COSX、网格）。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:546
+#, python-brace-format
+msgid ""
+"All prefactors are already included, such that $\\mathrm{F} = \\mathrm{J} + "
+"\\mathrm{K} + \\mathrm{VXC} + \\mathrm{Vsol}$."
+msgstr ""
+"所有前因子均已包含在内，因此 $\\mathrm{F} = \\mathrm{J} + \\mathrm{K} + \\mathrm{VXC} + "
+"\\mathrm{Vsol}$。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:547
+#, python-brace-format
+msgid ""
+"For consistency, the output dimensions are always $N_\\text{spin-ops} "
+"\\times N_\\text{AO} \\times N_\\text{AO}$, even though all matrices are "
+"symmetric and some terms (J and Vsol) are equal for alpha/beta in the UHF "
+"case."
+msgstr ""
+"为保持一致，输出维度始终为 $N_\\text{spin-ops} \\times N_\\text{AO} \\times "
+"N_\\text{AO}$，尽管所有矩阵都是对称的，且在 UHF 情形下某些项（J 和 Vsol）对 α/β 相同。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:549
+#, python-brace-format
+msgid ""
+"The 1-electron contributions (\"H\") are not included and must be requested "
+"separately (see "
+"{ref}`sec:orca_2json.availableinformation.electronintegrals.1el`, as well as"
+" {ref}`sec:orca_2json.availableinformation.electronintegrals.1elrel` for the"
+" relativistic case)."
+msgstr ""
+"单电子贡献（\"H\"）不包含在内，必须单独请求（参见 "
+"{ref}`sec:orca_2json.availableinformation.electronintegrals.1el`；相对论情形参见 "
+"{ref}`sec:orca_2json.availableinformation.electronintegrals.1elrel`）。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:563
+msgid "2-electron integrals"
+msgstr "双电子积分"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:565
+msgid ""
+"ORCA_2json can produce and write on disk three main categories of 2-electron"
+" integrals."
+msgstr "ORCA_2json 可以生成三类主要的双电子积分并写入磁盘。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:566
+#, python-brace-format
+msgid ""
+"Two-electron integrals in atomic basis "
+"({ref}`sec:orca_2json.availableinformation.electronintegrals.2el.AO`)"
+msgstr ""
+"原子基组下的双电子积分（{ref}`sec:orca_2json.availableinformation.electronintegrals.2el.AO`）"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:567
+#, python-brace-format
+msgid ""
+"Two-electron integrals in molecular basis "
+"({ref}`sec:orca_2json.availableinformation.electronintegrals.2el.MO`)"
+msgstr ""
+"分子基组下的双电子积分（{ref}`sec:orca_2json.availableinformation.electronintegrals.2el.MO`）"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:568
+#, python-brace-format
+msgid ""
+"Two-electron integrals using the resolution of identity approximation (RI). "
+"({ref}`sec:orca_2json.availableinformation.electronintegrals.2el.RI`)"
+msgstr ""
+"使用恒等算符分解近似（RI）的双电子积分。（{ref}`sec:orca_2json.availableinformation.electronintegrals.2el.RI`）"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:571
+msgid "2-electron integrals in AO basis"
+msgstr "AO 基下的双电子积分"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:573
+msgid ""
+"In atomic basis the two-electron integrals can be saved in Coulomb order or "
+"in Exchange order. The keywords for the two options are shown in the next "
+"table."
+msgstr "在原子基组下，双电子积分可以按库仑排序或交换排序保存。这两个选项的关键字见下表。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:575
+msgid "AO_PQRS"
+msgstr "AO_PQRS"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:575
+msgid "AO basis integrals in Coulomb order"
+msgstr "按库仑排序的 AO 基积分"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:575
+msgid "AO_PRQS"
+msgstr "AO_PRQS"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:575
+msgid "AO basis integrals in Exchange order"
+msgstr "按交换排序的 AO 基积分"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:582
+msgid "2-electron integrals in MO basis"
+msgstr "MO 基下的双电子积分"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:584
+msgid ""
+"In molecular basis, ORCA follows the accepted notation where by I,J,K and L "
+"we specify \"internal\" orbitals, meaning occupied in the reference "
+"wavefunction while by A,B,C and D we specify \"external\" orbitals, meaning "
+"orbitals that are empty in the reference wavefunction. With P,Q,R and S we "
+"specify all possible orbitals, meaning both \"internal\" and \"external\". "
+"The available keywords in *\"orca_2json\"* for the two-electron integrals in"
+" the molecular basis are the ones shown in the table below:"
+msgstr ""
+"在分子基组下，ORCA 遵循公认的记号：I、J、K 和 L 表示“内部”轨道，即参考波函数中被占据的轨道；A、B、C 和 D "
+"表示“外部”轨道，即参考波函数中空的轨道；P、Q、R 和 S 则表示所有可能的轨道，即“内部”和“外部”两者。*\"orca_2json\"* "
+"中可用于分子基组双电子积分的关键字如下表所示："
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:587
+msgid "MO_IJKL"
+msgstr "MO_IJKL"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:587
+msgid "Coulomb 0-external"
+msgstr "库仑 0 外轨道"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:587
+msgid "MO_IJKA"
+msgstr "MO_IJKA"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:587
+msgid "Coulomb 1-external"
+msgstr "库仑 1 外轨道"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:587
+msgid "MO_IJAB"
+msgstr "MO_IJAB"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:587
+msgid "Coulomb 2-external"
+msgstr "库仑 2 外轨道"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:587
+msgid "MO_IABC"
+msgstr "MO_IABC"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:587
+msgid "Coulomb 3-external"
+msgstr "库仑 3 外轨道"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:587
+msgid "MO_ABCD"
+msgstr "MO_ABCD"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:587
+msgid "Coulomb 4-external"
+msgstr "库仑 4 外轨道"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:587
+msgid "MO_PQRS"
+msgstr "MO_PQRS"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:587
+msgid "Coulomb ALL integrals"
+msgstr "库仑全部积分"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:587
+msgid "MO_IKJL"
+msgstr "MO_IKJL"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:587
+msgid "Exchange 0-external"
+msgstr "交换 0 外轨道"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:587
+msgid "MO_IKJA"
+msgstr "MO_IKJA"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:587
+msgid "Exchange 1-external"
+msgstr "交换 1 外轨道"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:587
+msgid "MO_IAJB"
+msgstr "MO_IAJB"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:587
+msgid "Exchange 2-external"
+msgstr "交换 2 外轨道"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:587
+msgid "MO_IBAC"
+msgstr "MO_IBAC"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:587
+msgid "Exchange 3-external"
+msgstr "交换 3 外轨道"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:587
+msgid "MO_ACBD"
+msgstr "MO_ACBD"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:587
+msgid "Exchange 4-external"
+msgstr "交换 4 外轨道"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:587
+msgid "MO_PRQS"
+msgstr "MO_PRQS"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:587
+msgid "Exchange ALL integrals"
+msgstr "交换全部积分"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:612
+msgid "RI 2-electron integrals"
+msgstr "RI 双电子积分"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:614
+msgid ""
+"Using the Resolution of Identity (RI) one can create the integrals in a more"
+" efficient way. There are two main categories of RI integrals: the 3-index "
+"integrals, where only only half of the transformation has taken place, and "
+"the 4-index integrlas where the integrals are totally transformed in the "
+"molecular basis. The notation of the integrals follows the one we just "
+"described for the two-electron integrals in the molecular basis."
+msgstr ""
+"使用恒等算符分解（RI）可以更高效地生成积分。RI 积分有两大类：3 指标积分，即只完成了一半变换；以及 4 "
+"指标积分，即积分被完全变换到分子基组。这些积分的记号遵循上文对分子基组双电子积分所述的记号。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:616
+msgid "RI_IJV"
+msgstr "RI_IJV"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:616
+msgid "RI 3-index 0-external"
+msgstr "RI 3 指标 0 外轨道"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:616
+msgid "RI_IAV"
+msgstr "RI_IAV"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:616
+msgid "RI 3-index 1-external"
+msgstr "RI 3 指标 1 外轨道"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:616
+msgid "RI_ABV"
+msgstr "RI_ABV"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:616
+msgid "RI 3-index 2-external"
+msgstr "RI 3 指标 2 外轨道"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:616
+msgid "RI_IJKL"
+msgstr "RI_IJKL"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:616
+msgid "RI 4-index Coulomb 0-external"
+msgstr "RI 4 指标 库仑 0 外轨道"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:616
+msgid "RI_IJKA"
+msgstr "RI_IJKA"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:616
+msgid "RI 4-index Coulomb 1-external"
+msgstr "RI 4 指标 库仑 1 外轨道"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:616
+msgid "RI_IJAB"
+msgstr "RI_IJAB"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:616
+msgid "RI 4-index Coulomb 2-external"
+msgstr "RI 4 指标 库仑 2 外轨道"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:616
+msgid "RI_IABC"
+msgstr "RI_IABC"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:616
+msgid "RI 4-index Coulomb 3-external"
+msgstr "RI 4 指标 库仑 3 外轨道"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:616
+msgid "RI_ABCD"
+msgstr "RI_ABCD"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:616
+msgid "RI 4-index Coulomb 4-external"
+msgstr "RI 4 指标 库仑 4 外轨道"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:616
+msgid "RI_IKJL"
+msgstr "RI_IKJL"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:616
+msgid "RI 4-index Exchange 0-external"
+msgstr "RI 4 指标 交换 0 外轨道"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:616
+msgid "RI_IKJA"
+msgstr "RI_IKJA"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:616
+msgid "RI 4-index Exchange 1-external"
+msgstr "RI 4 指标 交换 1 外轨道"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:616
+msgid "RI_IAJB"
+msgstr "RI_IAJB"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:616
+msgid "RI 4-index Exchange 2-external"
+msgstr "RI 4 指标 交换 2 外轨道"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:616
+msgid "RI_IBAC"
+msgstr "RI_IBAC"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:616
+msgid "RI 4-index Exchange 3-external"
+msgstr "RI 4 指标 交换 3 外轨道"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:616
+msgid "RI_ACBD"
+msgstr "RI_ACBD"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:616
+msgid "RI 4-index Exchange 4-external"
+msgstr "RI 4 指标 交换 4 外轨道"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:632
+msgid ""
+"In addition to the integrals in case of RI integrals also the used RI Metric"
+" is available through the option Vaux:"
+msgstr "除积分外，对于 RI 积分，还可以通过选项 Vaux 获得所使用的 RI 度规："
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:633
+msgid "Vaux"
+msgstr "Vaux"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:633
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:651
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:661
+msgid "true/false"
+msgstr "true/false"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:647
+msgid "Full Integral Transformation"
+msgstr "完全积分变换"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:649
+msgid ""
+"The full transformation integrals can be selected via the FullTrafo keyword."
+msgstr "可以通过 FullTrafo 关键字选择完全变换积分。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:651
+msgid "FullTrafo"
+msgstr "FullTrafo"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:657
+msgid "More 2-electron integrals"
+msgstr "更多双电子积分"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:659
+msgid ""
+"Also the non-redundant 2-electron integrals are available for the RI and the"
+" nonRI case. Therefore the options 2elNonRedIntegrals or "
+"2elNonRedRIIntegrals must be specified."
+msgstr ""
+"RI 和非 RI 情形下也提供非冗余双电子积分，为此必须指定选项 2elNonRedIntegrals 或 2elNonRedRIIntegrals。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:668
+msgid "Orbital Windows, AuxBasisType and Threshold"
+msgstr "轨道窗口、AuxBasisType 与阈值"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:670
+msgid ""
+"The orbital window can either be selected automatically by the "
+"transformation routine or given by the user via the OrbWin keyword. The "
+"internal and external space (i0,i1,a0,a1) is defined via an integer list."
+msgstr ""
+"轨道窗口既可以由变换例程自动选择，也可以由用户通过 OrbWin 关键字指定。内部和外部空间 (i0,i1,a0,a1) 通过整数列表定义。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:672
+msgid "for example:"
+msgstr "例如："
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:673
+msgid "OrbWin"
+msgstr "OrbWin"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:673
+msgid "[0,8,9,15]"
+msgstr "[0,8,9,15]"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:673
+msgid "[0,12,13,30,0,12,13,30]"
+msgstr "[0,12,13,30,0,12,13,30]"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:679
+msgid ""
+"The default AUX basis type is AuxC but can be changed with the keyword "
+"AuxBasisType. Please keep in mind that only those basis types used during "
+"the ORCA run can be selected."
+msgstr ""
+"默认的 AUX 基组类型为 AuxC，但可通过关键字 AuxBasisType 更改。请记住，只能选择 ORCA 运行期间使用过的基组类型。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:681
+msgid "AuxBasisType"
+msgstr "AuxBasisType"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:681
+msgid "AuxJ"
+msgstr "AuxJ"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:681
+msgid "AuxJK"
+msgstr "AuxJK"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:681
+msgid "AuxC"
+msgstr "AuxC"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:687
+msgid ""
+"To reduce the number of the integrals the keyword Thresh can be used to "
+"decrease the selected integrals to save disk space. This effects ONLY the "
+"printing and not the accuracy of the generated integrals. The default print "
+"threshold is 1.e-15."
+msgstr ""
+"为了减少积分数量，可以使用关键字 Thresh 对所选积分进行筛选以节省磁盘空间。这只影响输出，而不影响所生成积分的精度。默认输出阈值为 1.e-15。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:689
+msgid "Thresh"
+msgstr "Thresh"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:689
+msgid "printout threshold (default 1.e-15)"
+msgstr "输出阈值（默认 1.e-15）"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:707
+msgid "TDDFT amplitude data (CIS/RPA)"
+msgstr "TDDFT 振幅数据（CIS/RPA）"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:709
+msgid ""
+"The TDDFT amplitudes and root informations can be requested. The available "
+"options are:"
+msgstr "可以请求 TDDFT 振幅和根的相关信息。可用选项有："
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:712
+msgid "CIS"
+msgstr "CIS"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:712
+msgid "TDDFT amplitudes"
+msgstr "TDDFT 振幅"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:712
+msgid "CISNRoots"
+msgstr "CISNRoots"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:712
+msgid "informations of all roots"
+msgstr "所有根的信息"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:712
+msgid "CISROOT"
+msgstr "CISROOT"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:712
+msgid "List of roots"
+msgstr "根的列表"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:719
+msgid ""
+"**Example** Print Selected roots. Root number corresponds to `STATE` number "
+"from ORCA output file."
+msgstr "**示例** 输出所选的根。根编号对应 ORCA 输出文件中的 `STATE` 编号。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:728
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:750
+msgid "**Example** Print all roots."
+msgstr "**示例** 输出所有根。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:738
+msgid "STEOM amplitude data"
+msgstr "STEOM 振幅数据"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:740
+msgid ""
+"The STEOM singles amplitudes and root informations can be requested. The "
+"available options are:"
+msgstr "可以请求 STEOM 单激发振幅和根的相关信息。可用选项有："
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:743
+msgid "STEOM"
+msgstr "STEOM"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:743
+msgid "STEOM singles amplitudes"
+msgstr "STEOM 单激发振幅"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:743
+msgid "STEOMRootsSinglet"
+msgstr "STEOMRootsSinglet"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:743
+msgid "List of singlet roots"
+msgstr "单重态根的列表"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:743
+msgid "STEOMRootsTriplet"
+msgstr "STEOMRootsTriplet"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:743
+msgid "List of triplet roots"
+msgstr "三重态根的列表"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:757
+msgid ""
+"**Example** Print selected roots. Root number corresponds to `IROOT` number "
+"from ORCA output file."
+msgstr "**示例** 输出所选的根。根编号对应 ORCA 输出文件中的 `IROOT` 编号。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:768
+msgid "JSON Format"
+msgstr "JSON 格式"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:770
+msgid ""
+"The JSON Format that is created can also be defined in the configuration "
+"file through the *JSONFormats* variable."
+msgstr "所创建的 JSON 格式也可以在配置文件中通过 *JSONFormats* 变量定义。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:772
+msgid "JSONFormats"
+msgstr "JSONFormats"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:772
+msgid "JSON output format"
+msgstr "JSON 输出格式"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:776
+msgid "The available JSON formats are:"
+msgstr "可用的 JSON 格式有："
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:778
+msgid "json"
+msgstr "json"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:778
+msgid "ASCII JSON format"
+msgstr "ASCII JSON 格式"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:778
+msgid "bson"
+msgstr "bson"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:778
+msgid "binary JSON format"
+msgstr "二进制 JSON 格式"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:778
+msgid "ubjson"
+msgstr "ubjson"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:778
+msgid "universal binary json format"
+msgstr ""
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:778
+msgid "msgpck"
+msgstr "msgpck"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:778
+msgid "MessagePack format"
+msgstr "MessagePack 格式"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:793
+msgid "MO Coefficients"
+msgstr "MO 系数"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:795
+msgid "MOCoefficients"
+msgstr "MOCoefficients"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:795
+msgid "molecule orbital information (true\\false)"
+msgstr "分子轨道信息（true\\false）"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:807
+msgid "Import JSON data into ORCA"
+msgstr ""
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:809
+msgid ""
+"Some information like geometry, basis set and Molecular orbitals stored in "
+"the json format written by orca_2json can be used to create a new gbw-file "
+"to be specified as an orbital file in the orca input. The program is called "
+"as a standalone via command line."
+msgstr ""
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:821
+msgid ""
+"In order to create a functional gbw-file the following information must be "
+"provided:"
+msgstr ""
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:824
+msgid "Basis"
+msgstr "Basis"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:824
+msgid "MolecularOrbitals"
+msgstr "MolecularOrbitals"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:836
+msgid "**NOTE**"
+msgstr "**注意**"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:838
+msgid ""
+"Please keep in mind that *MolecularOrbitals* is a composite of 2 different "
+"components, namely *\"EnergyUnit\"* and *\"MOs\"*. Then *\"MOs\"* contains "
+"*\"MOCoefficients\"*, *\"Occupancy\"*, *\"OrbitalEnergy\"*, "
+"\"OrbitalSymLabel\"* and \"OrbitalSymmetry\"*."
+msgstr ""
+"请记住，*MolecularOrbitals* 由 2 个不同组件组合而成，即 *\"EnergyUnit\"* 和 *\"MOs\"*。而 "
+"*\"MOs\"* 包含 "
+"*\"MOCoefficients\"*、*\"Occupancy\"*、*\"OrbitalEnergy\"*、\"OrbitalSymLabel\"*"
+" 和 \"OrbitalSymmetry\"*。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:843
+msgid ""
+"The following file (let's call it *filename.json*) is a json file for H_2 "
+"molecule with STO-3G basis set."
+msgstr ""
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:886
+msgid "running then the command"
+msgstr "然后运行命令"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:892
+msgid "should create a gbw file that ORCA can read."
+msgstr ""
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:895
+msgid "Definition of the real solid harmonic Gaussian orbitals"
+msgstr ""
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:897
+msgid ""
+"When integrals over real solid harmonic Gaussian orbitals are issued into a "
+"JSON file, the precise definition of these orbitals becomes important. ORCA "
+"uses its own peculiar conventions for the arrangement and the phases of the "
+"individual components of the orbital shells."
+msgstr ""
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:902
+#, python-brace-format
+msgid ""
+"The definitions of the angular parts of all shell components up to angular "
+"momentum $n$ ($\\ell=10$) are documented below. These correspond to the real"
+" solid harmonics $S_{\\ell,m}(x,y,z)$ that are normalized the following way:"
+msgstr ""
+"下面记录了直至角动量 $n$（$\\ell=10$）的所有壳层分量角度部分的定义。它们对应于实球谐函数 "
+"$S_{\\ell,m}(x,y,z)$，其归一化方式如下："
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:907
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"    \\int_0^\\pi\\sin\\vartheta\\,d\\vartheta\n"
+"    \\int_{-\\pi}^\\pi d\\varphi\\,r^{-2\\ell}S^2_{\\ell,m}(x,y,z)=1\n"
+"  \\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"    \\int_0^\\pi\\sin\\vartheta\\,d\\vartheta\n"
+"    \\int_{-\\pi}^\\pi d\\varphi\\,r^{-2\\ell}S^2_{\\ell,m}(x,y,z)=1\n"
+"  \\end{aligned}"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:912
+msgid ""
+"$R_\\ell(r)$ is the common radial part of a shell with angular momentum "
+"$\\ell$ that consists of a specific basis set dependent linear combination "
+"of Gaussian primitives. It is normalized independently:"
+msgstr ""
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:916
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"    \\int_0^\\infty r^{2\\ell+2}R^2_\\ell(r)\\,dr=1\n"
+"  \\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"    \\int_0^\\infty r^{2\\ell+2}R^2_\\ell(r)\\,dr=1\n"
+"  \\end{aligned}"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:920
+msgid ""
+"The factors $r^2$ and $\\sin\\vartheta$ in these integrals arise from the "
+"volume element in spherical polar coordinates:"
+msgstr "这些积分中的因子 $r^2$ 和 $\\sin\\vartheta$ 来自球极坐标中的体积元："
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:923
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"    x &= r\\sin\\vartheta\\cos\\varphi \\\\\n"
+"    y &= r\\sin\\vartheta\\sin\\varphi \\\\\n"
+"    z &= r\\cos\\vartheta \\\\\n"
+"    dx\\,dy\\,dz &= r^2\\sin\\vartheta\\,dr\\,d\\vartheta\\,d\\varphi\n"
+"  \\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"    x &= r\\sin\\vartheta\\cos\\varphi \\\\\n"
+"    y &= r\\sin\\vartheta\\sin\\varphi \\\\\n"
+"    z &= r\\cos\\vartheta \\\\\n"
+"    dx\\,dy\\,dz &= r^2\\sin\\vartheta\\,dr\\,d\\vartheta\\,d\\varphi\n"
+"  \\end{aligned}"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:930
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:1080
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:1108
+msgid ""
+"Please note that the symmetry module is currently still restricted to a "
+"maximum angular momentum quantum number of 8."
+msgstr "请注意，对称性模块目前仍限于最大角动量量子数 8。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:933
+msgid "Angular momentum $s$ ($l = 0$)"
+msgstr "角动量 $s$（$l = 0$）"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:935
+msgid ""
+"\\begin{aligned}\n"
+"    s &= \\frac{1}{2\\sqrt{\\pi} }\\,R_s(r)\n"
+"  \\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"    s &= \\frac{1}{2\\sqrt{\\pi} }\\,R_s(r)\n"
+"  \\end{aligned}"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:939
+msgid "Angular momentum $p$ ($l = 1$)"
+msgstr "角动量 $p$（$l = 1$）"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:941
+msgid ""
+"\\begin{aligned}\n"
+"    N_p &= \\frac{1}{2}\\sqrt{\\frac{3}{\\pi} } \\\\\n"
+"    p^{(0) } = p_{0\\phantom{+} } &= N_p\\,z\\,R_p(r) \\\\\n"
+"    p^{(1) } = p_{+1} &= N_p\\,x\\,R_p(r) \\\\\n"
+"    p^{(2) } = p_{-1} &= N_p\\,y\\,R_p(r)\n"
+"  \\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"    N_p &= \\frac{1}{2}\\sqrt{\\frac{3}{\\pi} } \\\\\n"
+"    p^{(0) } = p_{0\\phantom{+} } &= N_p\\,z\\,R_p(r) \\\\\n"
+"    p^{(1) } = p_{+1} &= N_p\\,x\\,R_p(r) \\\\\n"
+"    p^{(2) } = p_{-1} &= N_p\\,y\\,R_p(r)\n"
+"  \\end{aligned}"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:948
+msgid "Angular momentum $d$ ($l = 2$)"
+msgstr "角动量 $d$（$l = 2$）"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:950
+msgid ""
+"\\begin{aligned}\n"
+"    N_d &= \\frac{1}{2}\\sqrt{\\frac{15}{\\pi} } \\\\\n"
+"    d^{(0) } = d_{0\\phantom{+} } &= \\frac{\\sqrt{3} }{6}\\,N_d\\left(3z^2-r^2\\right)R_d(r) \\\\\n"
+"    d^{(1) } = d_{+1} &= N_d\\,xz\\,R_d(r) \\\\\n"
+"    d^{(2) } = d_{-1} &= N_d\\,yz\\,R_d(r) \\\\\n"
+"    d^{(3) } = d_{+2} &= N_d\\,\\frac{x^2-y^2}{2}\\,R_d(r) \\\\\n"
+"    d^{(4) } = d_{-2} &= N_d\\,xy\\,R_d(r)\n"
+"  \\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"    N_d &= \\frac{1}{2}\\sqrt{\\frac{15}{\\pi} } \\\\\n"
+"    d^{(0) } = d_{0\\phantom{+} } &= \\frac{\\sqrt{3} }{6}\\,N_d\\left(3z^2-r^2\\right)R_d(r) \\\\\n"
+"    d^{(1) } = d_{+1} &= N_d\\,xz\\,R_d(r) \\\\\n"
+"    d^{(2) } = d_{-1} &= N_d\\,yz\\,R_d(r) \\\\\n"
+"    d^{(3) } = d_{+2} &= N_d\\,\\frac{x^2-y^2}{2}\\,R_d(r) \\\\\n"
+"    d^{(4) } = d_{-2} &= N_d\\,xy\\,R_d(r)\n"
+"  \\end{aligned}"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:959
+msgid "Angular momentum $f$ ($l = 3$)"
+msgstr "角动量 $f$（$l = 3$）"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:961
+msgid ""
+"\\begin{aligned}\n"
+"    N_f &= \\frac{1}{2}\\sqrt{\\frac{105}{\\pi} } \\\\\n"
+"    f^{(0) } = f_{0\\phantom{+} } &= \\frac{\\sqrt{15} }{30}\\,N_f\\,z\\left(5z^2-3r^2\\right)R_f(r) \\\\\n"
+"    f^{(1) } = f_{+1} &= \\frac{\\sqrt{10} }{20}\\,N_f\\,x\\left(5z^2-r^2\\right)R_f(r) \\\\\n"
+"    f^{(2) } = f_{-1} &= \\frac{\\sqrt{10} }{20}\\,N_f\\,y\\left(5z^2-r^2\\right)R_f(r) \\\\\n"
+"    f^{(3) } = f_{+2} &= \\frac{1}{2}\\,N_f\\left(x^2-y^2\\right)z\\,R_f(r) \\\\\n"
+"    f^{(4) } = f_{-2} &= N_f\\,xyz\\,R_f(r) \\\\\n"
+"    f^{(5) } = f_{+3} &= -\\frac{\\sqrt{6} }{12}\\,N_f\\,x\\left(x^2-3y^2\\right)R_f(r) \\\\\n"
+"    f^{(6) } = f_{-3} &= -\\frac{\\sqrt{6} }{12}\\,N_f\\,y\\left(3x^2-y^2\\right)R_f(r)\n"
+"  \\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"    N_f &= \\frac{1}{2}\\sqrt{\\frac{105}{\\pi} } \\\\\n"
+"    f^{(0) } = f_{0\\phantom{+} } &= \\frac{\\sqrt{15} }{30}\\,N_f\\,z\\left(5z^2-3r^2\\right)R_f(r) \\\\\n"
+"    f^{(1) } = f_{+1} &= \\frac{\\sqrt{10} }{20}\\,N_f\\,x\\left(5z^2-r^2\\right)R_f(r) \\\\\n"
+"    f^{(2) } = f_{-1} &= \\frac{\\sqrt{10} }{20}\\,N_f\\,y\\left(5z^2-r^2\\right)R_f(r) \\\\\n"
+"    f^{(3) } = f_{+2} &= \\frac{1}{2}\\,N_f\\left(x^2-y^2\\right)z\\,R_f(r) \\\\\n"
+"    f^{(4) } = f_{-2} &= N_f\\,xyz\\,R_f(r) \\\\\n"
+"    f^{(5) } = f_{+3} &= -\\frac{\\sqrt{6} }{12}\\,N_f\\,x\\left(x^2-3y^2\\right)R_f(r) \\\\\n"
+"    f^{(6) } = f_{-3} &= -\\frac{\\sqrt{6} }{12}\\,N_f\\,y\\left(3x^2-y^2\\right)R_f(r)\n"
+"  \\end{aligned}"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:972
+msgid "Angular momentum $g$ ($l = 4$)"
+msgstr "角动量 $g$（$l = 4$）"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:974
+msgid ""
+"\\begin{aligned}\n"
+"    N_g &= \\frac{3}{2}\\sqrt{\\frac{35}{\\pi} } \\\\\n"
+"    g^{(0) } = g_{0\\phantom{+} } &= \\frac{\\sqrt{35} }{280}\\,N_g\\left(35z^4-30z^2r^2+3r^4\\right)R_g(r) \\\\\n"
+"    g^{(1) } = g_{+1} &= \\frac{\\sqrt{14} }{28}\\,N_g\\,xz\\left(7z^2-3r^2\\right)R_g(r) \\\\\n"
+"    g^{(2) } = g_{-1} &= \\frac{\\sqrt{14} }{28}\\,N_g\\,yz\\left(7z^2-3r^2\\right)R_g(r) \\\\\n"
+"    g^{(3) } = g_{+2} &= \\frac{\\sqrt{7} }{28}\\,N_g\\left(x^2-y^2\\right)\\left(7z^2-r^2\\right)R_g(r) \\\\\n"
+"    g^{(4) } = g_{-2} &= \\frac{\\sqrt{7} }{14}\\,N_g\\,xy\\left(7z^2-r^2\\right)R_g(r) \\\\\n"
+"    g^{(5) } = g_{+3} &= -\\frac{\\sqrt{2} }{4}\\,N_g\\,x\\left(x^2-3y^2\\right)z\\,R_g(r) \\\\\n"
+"    g^{(6) } = g_{-3} &= -\\frac{\\sqrt{2} }{4}\\,N_g\\,y\\left(3x^2-y^2\\right)z\\,R_g(r) \\\\\n"
+"    g^{(7) } = g_{+4} &= -\\frac{1}{8}\\,N_g\\left(x^4-6x^2y^2+y^4\\right)R_g(r) \\\\\n"
+"    g^{(8) } = g_{-4} &= -\\frac{1}{2}\\,N_g\\,xy\\left(x^2-y^2\\right)R_g(r)\n"
+"  \\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"    N_g &= \\frac{3}{2}\\sqrt{\\frac{35}{\\pi} } \\\\\n"
+"    g^{(0) } = g_{0\\phantom{+} } &= \\frac{\\sqrt{35} }{280}\\,N_g\\left(35z^4-30z^2r^2+3r^4\\right)R_g(r) \\\\\n"
+"    g^{(1) } = g_{+1} &= \\frac{\\sqrt{14} }{28}\\,N_g\\,xz\\left(7z^2-3r^2\\right)R_g(r) \\\\\n"
+"    g^{(2) } = g_{-1} &= \\frac{\\sqrt{14} }{28}\\,N_g\\,yz\\left(7z^2-3r^2\\right)R_g(r) \\\\\n"
+"    g^{(3) } = g_{+2} &= \\frac{\\sqrt{7} }{28}\\,N_g\\left(x^2-y^2\\right)\\left(7z^2-r^2\\right)R_g(r) \\\\\n"
+"    g^{(4) } = g_{-2} &= \\frac{\\sqrt{7} }{14}\\,N_g\\,xy\\left(7z^2-r^2\\right)R_g(r) \\\\\n"
+"    g^{(5) } = g_{+3} &= -\\frac{\\sqrt{2} }{4}\\,N_g\\,x\\left(x^2-3y^2\\right)z\\,R_g(r) \\\\\n"
+"    g^{(6) } = g_{-3} &= -\\frac{\\sqrt{2} }{4}\\,N_g\\,y\\left(3x^2-y^2\\right)z\\,R_g(r) \\\\\n"
+"    g^{(7) } = g_{+4} &= -\\frac{1}{8}\\,N_g\\left(x^4-6x^2y^2+y^4\\right)R_g(r) \\\\\n"
+"    g^{(8) } = g_{-4} &= -\\frac{1}{2}\\,N_g\\,xy\\left(x^2-y^2\\right)R_g(r)\n"
+"  \\end{aligned}"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:987
+msgid "Angular momentum $h$ ($l = 5$)"
+msgstr "角动量 $h$（$l = 5$）"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:989
+msgid ""
+"\\begin{aligned}\n"
+"    N_h &= \\frac{1}{2}\\sqrt{\\frac{11}{\\pi} } \\\\\n"
+"    h^{(0) }  = h_{0\\phantom{+} } &= \\frac{1}{8}\\,N_h\\,z\\left(63z^4-70z^2r^2+15r^4\\right)R_h(r) \\\\\n"
+"    h^{(1) }  = h_{+1} &= \\frac{\\sqrt{15} }{8}\\,N_h\\,x\\left(21z^4-14z^2r^2+r^4\\right)R_h(r) \\\\\n"
+"    h^{(2) }  = h_{-1} &= \\frac{\\sqrt{15} }{8}\\,N_h\\,y\\left(21z^4-14z^2r^2+r^4\\right)R_h(r) \\\\\n"
+"    h^{(3) }  = h_{+2} &= \\frac{\\sqrt{105} }{4}\\,N_h\\left(x^2-y^2\\right)z\\left(3z^2-r^2\\right)R_h(r) \\\\\n"
+"    h^{(4) }  = h_{-2} &= \\frac{\\sqrt{105} }{2}\\,N_h\\,xyz\\left(3z^2-r^2\\right)R_h(r) \\\\\n"
+"    h^{(5) }  = h_{+3} &= -\\frac{\\sqrt{70} }{16}\\,N_h\\,x\\left(x^2-3y^2\\right)\\left(9z^2-r^2\\right)R_h(r) \\\\\n"
+"    h^{(6) }  = h_{-3} &= -\\frac{\\sqrt{70} }{16}\\,N_h\\,y\\left(3x^2-y^2\\right)\\left(9z^2-r^2\\right)R_h(r) \\\\\n"
+"    h^{(7) }  = h_{+4} &= -\\frac{3\\sqrt{35} }{8}\\,N_h\\left(x^4-6x^2y^2+y^4\\right)z\\,R_h(r) \\\\\n"
+"    h^{(8) }  = h_{-4} &= -\\frac{3\\sqrt{35} }{2}\\,N_h\\,xy\\left(x^2-y^2\\right)z\\,R_h(r) \\\\\n"
+"    h^{(9) }  = h_{+5} &= \\frac{3\\sqrt{14} }{16}\\,N_h\\,x\\left(x^4-10x^2y^2+5y^4\\right)R_h(r) \\\\\n"
+"    h^{(10) } = h_{-5} &= \\frac{3\\sqrt{14} }{16}\\,N_h\\,y\\left(5x^4-10x^2y^2+y^4\\right)R_h(r)\n"
+"  \\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"    N_h &= \\frac{1}{2}\\sqrt{\\frac{11}{\\pi} } \\\\\n"
+"    h^{(0) }  = h_{0\\phantom{+} } &= \\frac{1}{8}\\,N_h\\,z\\left(63z^4-70z^2r^2+15r^4\\right)R_h(r) \\\\\n"
+"    h^{(1) }  = h_{+1} &= \\frac{\\sqrt{15} }{8}\\,N_h\\,x\\left(21z^4-14z^2r^2+r^4\\right)R_h(r) \\\\\n"
+"    h^{(2) }  = h_{-1} &= \\frac{\\sqrt{15} }{8}\\,N_h\\,y\\left(21z^4-14z^2r^2+r^4\\right)R_h(r) \\\\\n"
+"    h^{(3) }  = h_{+2} &= \\frac{\\sqrt{105} }{4}\\,N_h\\left(x^2-y^2\\right)z\\left(3z^2-r^2\\right)R_h(r) \\\\\n"
+"    h^{(4) }  = h_{-2} &= \\frac{\\sqrt{105} }{2}\\,N_h\\,xyz\\left(3z^2-r^2\\right)R_h(r) \\\\\n"
+"    h^{(5) }  = h_{+3} &= -\\frac{\\sqrt{70} }{16}\\,N_h\\,x\\left(x^2-3y^2\\right)\\left(9z^2-r^2\\right)R_h(r) \\\\\n"
+"    h^{(6) }  = h_{-3} &= -\\frac{\\sqrt{70} }{16}\\,N_h\\,y\\left(3x^2-y^2\\right)\\left(9z^2-r^2\\right)R_h(r) \\\\\n"
+"    h^{(7) }  = h_{+4} &= -\\frac{3\\sqrt{35} }{8}\\,N_h\\left(x^4-6x^2y^2+y^4\\right)z\\,R_h(r) \\\\\n"
+"    h^{(8) }  = h_{-4} &= -\\frac{3\\sqrt{35} }{2}\\,N_h\\,xy\\left(x^2-y^2\\right)z\\,R_h(r) \\\\\n"
+"    h^{(9) }  = h_{+5} &= \\frac{3\\sqrt{14} }{16}\\,N_h\\,x\\left(x^4-10x^2y^2+5y^4\\right)R_h(r) \\\\\n"
+"    h^{(10) } = h_{-5} &= \\frac{3\\sqrt{14} }{16}\\,N_h\\,y\\left(5x^4-10x^2y^2+y^4\\right)R_h(r)\n"
+"  \\end{aligned}"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:1004
+msgid "Angular momentum $i$ ($l = 6$)"
+msgstr "角动量 $i$（$l = 6$）"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:1006
+msgid ""
+"\\begin{aligned}\n"
+"    N_i &= \\frac{1}{2}\\sqrt{\\frac{13}{\\pi} } \\\\\n"
+"    i^{(0) }  = i_{0\\phantom{+} } &= \\frac{1}{16}\\,N_i\\left(231z^6-315z^4r^2+105z^2r^4-5r^6\\right)R_i(r) \\\\\n"
+"    i^{(1) }  = i_{+1} &= \\frac{\\sqrt{21} }{8}\\,N_i\\,xz\\left(33z^4-30z^2r^2+5r^4\\right)R_i(r) \\\\\n"
+"    i^{(2) }  = i_{-1} &= \\frac{\\sqrt{21} }{8}\\,N_i\\,yz\\left(33z^4-30z^2r^2+5r^4\\right)R_i(r) \\\\\n"
+"    i^{(3) }  = i_{+2} &= \\frac{\\sqrt{210} }{32}\\,N_i\\left(x^2-y^2\\right)\\left(33z^4-18z^2r^2+r^4\\right)R_i(r) \\\\\n"
+"    i^{(4) }  = i_{-2} &= \\frac{\\sqrt{210} }{16}\\,N_i\\,xy\\left(33z^4-18z^2r^2+r^4\\right)R_i(r) \\\\\n"
+"    i^{(5) }  = i_{+3} &= -\\frac{\\sqrt{210} }{16}\\,N_i\\,x\\left(x^2-3y^2\\right)z\\left(11z^2-3r^2\\right)R_i(r) \\\\\n"
+"    i^{(6) }  = i_{-3} &= -\\frac{\\sqrt{210} }{16}\\,N_i\\,y\\left(3x^2-y^2\\right)z\\left(11z^2-3r^2\\right)R_i(r) \\\\\n"
+"    i^{(7) }  = i_{+4} &= -\\frac{3\\sqrt{7} }{16}\\,N_i\\left(x^4-6x^2y^2+y^4\\right)\\left(11z^2-r^2\\right)R_i(r) \\\\\n"
+"    i^{(8) }  = i_{-4} &= -\\frac{3\\sqrt{7} }{4}\\,N_i\\,xy\\left(x^2-y^2\\right)\\left(11z^2-r^2\\right)R_i(r) \\\\\n"
+"    i^{(9) }  = i_{+5} &= \\frac{3\\sqrt{154} }{16}\\,N_i\\,x\\left(x^4-10x^2y^2+5y^4\\right)z\\,R_i(r) \\\\\n"
+"    i^{(10) } = i_{-5} &= \\frac{3\\sqrt{154} }{16}\\,N_i\\,y\\left(5x^4-10x^2y^2+y^4\\right)z\\,R_i(r) \\\\\n"
+"    i^{(11) } = i_{+6} &= \\frac{\\sqrt{462} }{32}\\,N_i\\left(x^2-y^2\\right)\\left(x^4-14x^2y^2+y^4\\right)R_i(r) \\\\\n"
+"    i^{(12) } = i_{-6} &= \\frac{\\sqrt{462} }{16}\\,N_i\\,xy\\left(x^2-3y^2\\right)\\left(3x^2-y^2\\right)R_i(r)\n"
+"  \\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"    N_i &= \\frac{1}{2}\\sqrt{\\frac{13}{\\pi} } \\\\\n"
+"    i^{(0) }  = i_{0\\phantom{+} } &= \\frac{1}{16}\\,N_i\\left(231z^6-315z^4r^2+105z^2r^4-5r^6\\right)R_i(r) \\\\\n"
+"    i^{(1) }  = i_{+1} &= \\frac{\\sqrt{21} }{8}\\,N_i\\,xz\\left(33z^4-30z^2r^2+5r^4\\right)R_i(r) \\\\\n"
+"    i^{(2) }  = i_{-1} &= \\frac{\\sqrt{21} }{8}\\,N_i\\,yz\\left(33z^4-30z^2r^2+5r^4\\right)R_i(r) \\\\\n"
+"    i^{(3) }  = i_{+2} &= \\frac{\\sqrt{210} }{32}\\,N_i\\left(x^2-y^2\\right)\\left(33z^4-18z^2r^2+r^4\\right)R_i(r) \\\\\n"
+"    i^{(4) }  = i_{-2} &= \\frac{\\sqrt{210} }{16}\\,N_i\\,xy\\left(33z^4-18z^2r^2+r^4\\right)R_i(r) \\\\\n"
+"    i^{(5) }  = i_{+3} &= -\\frac{\\sqrt{210} }{16}\\,N_i\\,x\\left(x^2-3y^2\\right)z\\left(11z^2-3r^2\\right)R_i(r) \\\\\n"
+"    i^{(6) }  = i_{-3} &= -\\frac{\\sqrt{210} }{16}\\,N_i\\,y\\left(3x^2-y^2\\right)z\\left(11z^2-3r^2\\right)R_i(r) \\\\\n"
+"    i^{(7) }  = i_{+4} &= -\\frac{3\\sqrt{7} }{16}\\,N_i\\left(x^4-6x^2y^2+y^4\\right)\\left(11z^2-r^2\\right)R_i(r) \\\\\n"
+"    i^{(8) }  = i_{-4} &= -\\frac{3\\sqrt{7} }{4}\\,N_i\\,xy\\left(x^2-y^2\\right)\\left(11z^2-r^2\\right)R_i(r) \\\\\n"
+"    i^{(9) }  = i_{+5} &= \\frac{3\\sqrt{154} }{16}\\,N_i\\,x\\left(x^4-10x^2y^2+5y^4\\right)z\\,R_i(r) \\\\\n"
+"    i^{(10) } = i_{-5} &= \\frac{3\\sqrt{154} }{16}\\,N_i\\,y\\left(5x^4-10x^2y^2+y^4\\right)z\\,R_i(r) \\\\\n"
+"    i^{(11) } = i_{+6} &= \\frac{\\sqrt{462} }{32}\\,N_i\\left(x^2-y^2\\right)\\left(x^4-14x^2y^2+y^4\\right)R_i(r) \\\\\n"
+"    i^{(12) } = i_{-6} &= \\frac{\\sqrt{462} }{16}\\,N_i\\,xy\\left(x^2-3y^2\\right)\\left(3x^2-y^2\\right)R_i(r)\n"
+"  \\end{aligned}"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:1023
+msgid "Angular momentum $k$ ($l = 7$)"
+msgstr "角动量 $k$（$l = 7$）"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:1025
+msgid ""
+"Note that in ORCA 6.0 and earlier, basis functions of angular momentum "
+"quantum number 7 had the label $j$, in contrast to the usual convention in "
+"spectroscopy where the letter $j$ is skipped. This inconsistency has been "
+"corrected in the ORCA 6.1 release."
+msgstr ""
+"请注意，在 ORCA 6.0 及更早版本中，角动量量子数为 7 的基函数以 $j$ 标记，这与光谱学中通常跳过字母 $j$ 的惯例不同。该不一致已在 "
+"ORCA 6.1 版本中修正。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:1029
+msgid ""
+"\\begin{aligned}\n"
+"N_k &= \\frac{1}{2}\\sqrt{\\frac{15}{\\pi} } \\\\\n"
+"k^{(0) }  = k_{0\\phantom{+} } &= \\frac{1}{16}\\,N_k\\,z\\left(429z^6-693z^4r^2+315z^2r^4-35r^6\\right)R_k(r) \\\\\n"
+"k^{(1) }  = k_{+1} &= \\frac{\\sqrt{7} }{32}\\,N_k\\,x\\left(429z^6-495z^4r^2+135z^2r^4-5r^6\\right)R_k(r) \\\\\n"
+"k^{(2) }  = k_{-1} &= \\frac{\\sqrt{7} }{32}\\,N_k\\,y\\left(429z^6-495z^4r^2+135z^2r^4-5r^6\\right)R_k(r) \\\\\n"
+"k^{(3) }  = k_{+2} &= \\frac{\\sqrt{42} }{32}\\,N_k\\left(x^2-y^2\\right)z\\left(143z^4-110z^2r^2+15r^4\\right)R_k(r) \\\\\n"
+"k^{(4) }  = k_{-2} &= \\frac{\\sqrt{42} }{16}\\,N_k\\,xyz\\left(143z^4-110z^2r^2+15r^4\\right)R_k(r) \\\\\n"
+"k^{(5) }  = k_{+3} &= -\\frac{\\sqrt{21} }{32}\\,N_k\\,x\\left(x^2-3y^2\\right)\\left(143z^4-66z^2r^2+3r^4\\right)R_k(r) \\\\\n"
+"k^{(6) }  = k_{-3} &= -\\frac{\\sqrt{21} }{32}\\,N_k\\,y\\left(3x^2-y^2\\right)\\left(143z^4-66z^2r^2+3r^4\\right)R_k(r) \\\\\n"
+"k^{(7) }  = k_{+4} &= -\\frac{\\sqrt{231} }{16}\\,N_k\\left(x^4-6x^2y^2+y^4\\right)z\\left(13z^2-3r^2\\right)R_k(r) \\\\\n"
+"k^{(8) }  = k_{-4} &= -\\frac{\\sqrt{231} }{4}\\,N_k\\,xy\\left(x^2-y^2\\right)z\\left(13z^2-3r^2\\right)R_k(r) \\\\\n"
+"k^{(9) }  = k_{+5} &= \\frac{\\sqrt{231} }{32}\\,N_k\\,x\\left(x^4-10x^2y^2+5y^4\\right)\\left(13z^2-r^2\\right)R_k(r) \\\\\n"
+"k^{(10) } = k_{-5} &= \\frac{\\sqrt{231} }{32}\\,N_k\\,y\\left(5x^4-10x^2y^2+y^4\\right)\\left(13z^2-r^2\\right)R_k(r) \\\\\n"
+"k^{(11) } = k_{+6} &= \\frac{\\sqrt{6006} }{32}\\,N_k\\left(x^2-y^2\\right)\\left(x^4-14x^2y^2+y^4\\right)z\\,R_k(r) \\\\\n"
+"k^{(12) } = k_{-6} &= \\frac{\\sqrt{6006} }{16}\\,N_k\\,xy\\left(x^2-3y^2\\right)\\left(3x^2-y^2\\right)z\\,R_k(r) \\\\\n"
+"k^{(13) } = k_{+7} &= -\\frac{\\sqrt{429} }{32}\\,N_k\\,x\\left(x^6-21x^4y^2+35x^2y^4-7y^6\\right)R_k(r) \\\\\n"
+"k^{(14) } = k_{-7} &= -\\frac{\\sqrt{429} }{32}\\,N_k\\,y\\left(7x^6-35x^4y^2+21x^2y^4-y^6\\right)R_k(r)\n"
+"  \\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"N_k &= \\frac{1}{2}\\sqrt{\\frac{15}{\\pi} } \\\\\n"
+"k^{(0) }  = k_{0\\phantom{+} } &= \\frac{1}{16}\\,N_k\\,z\\left(429z^6-693z^4r^2+315z^2r^4-35r^6\\right)R_k(r) \\\\\n"
+"k^{(1) }  = k_{+1} &= \\frac{\\sqrt{7} }{32}\\,N_k\\,x\\left(429z^6-495z^4r^2+135z^2r^4-5r^6\\right)R_k(r) \\\\\n"
+"k^{(2) }  = k_{-1} &= \\frac{\\sqrt{7} }{32}\\,N_k\\,y\\left(429z^6-495z^4r^2+135z^2r^4-5r^6\\right)R_k(r) \\\\\n"
+"k^{(3) }  = k_{+2} &= \\frac{\\sqrt{42} }{32}\\,N_k\\left(x^2-y^2\\right)z\\left(143z^4-110z^2r^2+15r^4\\right)R_k(r) \\\\\n"
+"k^{(4) }  = k_{-2} &= \\frac{\\sqrt{42} }{16}\\,N_k\\,xyz\\left(143z^4-110z^2r^2+15r^4\\right)R_k(r) \\\\\n"
+"k^{(5) }  = k_{+3} &= -\\frac{\\sqrt{21} }{32}\\,N_k\\,x\\left(x^2-3y^2\\right)\\left(143z^4-66z^2r^2+3r^4\\right)R_k(r) \\\\\n"
+"k^{(6) }  = k_{-3} &= -\\frac{\\sqrt{21} }{32}\\,N_k\\,y\\left(3x^2-y^2\\right)\\left(143z^4-66z^2r^2+3r^4\\right)R_k(r) \\\\\n"
+"k^{(7) }  = k_{+4} &= -\\frac{\\sqrt{231} }{16}\\,N_k\\left(x^4-6x^2y^2+y^4\\right)z\\left(13z^2-3r^2\\right)R_k(r) \\\\\n"
+"k^{(8) }  = k_{-4} &= -\\frac{\\sqrt{231} }{4}\\,N_k\\,xy\\left(x^2-y^2\\right)z\\left(13z^2-3r^2\\right)R_k(r) \\\\\n"
+"k^{(9) }  = k_{+5} &= \\frac{\\sqrt{231} }{32}\\,N_k\\,x\\left(x^4-10x^2y^2+5y^4\\right)\\left(13z^2-r^2\\right)R_k(r) \\\\\n"
+"k^{(10) } = k_{-5} &= \\frac{\\sqrt{231} }{32}\\,N_k\\,y\\left(5x^4-10x^2y^2+y^4\\right)\\left(13z^2-r^2\\right)R_k(r) \\\\\n"
+"k^{(11) } = k_{+6} &= \\frac{\\sqrt{6006} }{32}\\,N_k\\left(x^2-y^2\\right)\\left(x^4-14x^2y^2+y^4\\right)z\\,R_k(r) \\\\\n"
+"k^{(12) } = k_{-6} &= \\frac{\\sqrt{6006} }{16}\\,N_k\\,xy\\left(x^2-3y^2\\right)\\left(3x^2-y^2\\right)z\\,R_k(r) \\\\\n"
+"k^{(13) } = k_{+7} &= -\\frac{\\sqrt{429} }{32}\\,N_k\\,x\\left(x^6-21x^4y^2+35x^2y^4-7y^6\\right)R_k(r) \\\\\n"
+"k^{(14) } = k_{-7} &= -\\frac{\\sqrt{429} }{32}\\,N_k\\,y\\left(7x^6-35x^4y^2+21x^2y^4-y^6\\right)R_k(r)\n"
+"  \\end{aligned}"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:1048
+msgid "Angular momentum $l$ ($l = 8$)"
+msgstr "角动量 $l$（$l = 8$）"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:1050
+msgid ""
+"Note that in ORCA 6.0 and earlier, basis functions of angular momentum "
+"quantum number 8 were never actually supported. The likely result when "
+"attempting to use them was a crash."
+msgstr "请注意，在 ORCA 6.0 及更早版本中，实际上从不支持角动量量子数为 8 的基函数，尝试使用它们的结果很可能是程序崩溃。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:1053
+msgid ""
+"Also note that the symbol $l$ is reserved in basis set files for $sp$ shells"
+" that have a common set of Gaussian exponents. Thus for angular momentum 8 "
+"and higher, the numerical value needs to be used instead of the letter."
+msgstr ""
+"另请注意，在基组文件中，符号 $l$ 被保留用于具有同一组高斯指数的 $sp$ 壳层。因此，对于角动量 8 及更高的情形，需要使用数字而非字母。"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:1057
+msgid ""
+"\\begin{aligned}\n"
+"N_l &= \\frac{1}{2}\\sqrt{\\frac{17}{\\pi} } \\\\\n"
+"l^{(0) }  = l_{0\\phantom{+} } &= \\frac{1}{128}\\,N_l\\left(6435z^8-12012z^6r^2+6930z^4r^4-1260z^2r^6+35r^8\\right)R_l(r) \\\\\n"
+"l^{(1) }  = l_{+1} &= \\frac{3}{32}\\,N_l\\,xz\\left(715z^6-1001z^4r^2+385z^2r^4-35r^6\\right)R_l(r) \\\\\n"
+"l^{(2) }  = l_{-1} &= \\frac{3}{32}\\,N_l\\,yz\\left(715z^6-1001z^4r^2+385z^2r^4-35r^6\\right)R_l(r) \\\\\n"
+"l^{(3) }  = l_{+2} &= \\frac{3\\sqrt{70} }{64}\\,N_l\\left(x^2-y^2\\right)\\left(143z^6-143z^4r^2+33z^2r^4-r^6\\right)R_l(r) \\\\\n"
+"l^{(4) }  = l_{-2} &= \\frac{3\\sqrt{70} }{32}\\,N_l\\,xy\\left(143z^6-143z^4r^2+33z^2r^4-r^6\\right)R_l(r) \\\\\n"
+"l^{(5) }  = l_{+3} &= -\\frac{\\sqrt{1155} }{32}\\,N_l\\,x\\left(x^2-3y^2\\right)z\\left(39z^4-26z^2r^2+3r^4\\right)R_l(r) \\\\\n"
+"l^{(6) }  = l_{-3} &= -\\frac{\\sqrt{1155} }{32}\\,N_l\\,y\\left(3x^2-y^2\\right)z\\left(39z^4-26z^2r^2+3r^4\\right)R_l(r) \\\\\n"
+"l^{(7) }  = l_{+4} &= -\\frac{3\\sqrt{77} }{64}\\,N_l\\,\\left(x^4-6x^2y^2+y^4\\right)\\left(65z^4-26z^2r^2+r^4\\right)R_l(r) \\\\\n"
+"l^{(8) }  = l_{-4} &= -\\frac{3\\sqrt{77} }{16}\\,N_l\\,xy\\left(x^2-y^2\\right)\\left(65z^4-26z^2r^2+r^4\\right)R_l(r) \\\\\n"
+"l^{(9) }  = l_{+5} &= \\frac{3\\sqrt{1001} }{32}\\,N_l\\,x\\left(x^4-10x^2y^2+5y^4\\right)z\\left(5z^2-r^2\\right)R_l(r) \\\\\n"
+"l^{(10) } = l_{-5} &= \\frac{3\\sqrt{1001} }{32}\\,N_l\\,y\\left(5x^4-10x^2y^2+y^4\\right)z\\left(5z^2-r^2\\right)R_l(r) \\\\\n"
+"l^{(11) } = l_{+6} &= \\frac{\\sqrt{858} }{64}\\,N_l\\left(x^2-y^2\\right)\\left(x^4-14x^2y^2+y^4\\right)\\left(15z^2-r^2\\right)R_l(r) \\\\\n"
+"l^{(12) } = l_{-6} &= \\frac{\\sqrt{858} }{32}\\,N_l\\,xy\\left(x^2-3y^2\\right)\\left(3x^2-y^2\\right)\\left(15z^2-r^2\\right)R_l(r) \\\\\n"
+"l^{(13) } = l_{+7} &= -\\frac{3\\sqrt{715} }{32}\\,N_l\\,x\\left(x^6-21x^4y^2+35x^2y^4-7y^6\\right)z\\,R_l(r) \\\\\n"
+"l^{(14) } = l_{-7} &= -\\frac{3\\sqrt{715} }{32}\\,N_l\\,y\\left(7x^6-35x^4y^2+21x^2y^4-y^6\\right)z\\,R_l(r) \\\\\n"
+"l^{(15) } = l_{+8} &= -\\frac{3\\sqrt{715} }{128}\\,N_l\\left(x^8-28x^6y^2+70x^4y^4-28x^2y^6+y^8\\right)R_l(r) \\\\\n"
+"l^{(16) } = l_{-8} &= -\\frac{3\\sqrt{715} }{16}\\,N_l\\,xy\\left(x^2-y^2\\right)\\left(x^4-6x^2y^2+y^4\\right)R_l(r)\n"
+"  \\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"N_l &= \\frac{1}{2}\\sqrt{\\frac{17}{\\pi} } \\\\\n"
+"l^{(0) }  = l_{0\\phantom{+} } &= \\frac{1}{128}\\,N_l\\left(6435z^8-12012z^6r^2+6930z^4r^4-1260z^2r^6+35r^8\\right)R_l(r) \\\\\n"
+"l^{(1) }  = l_{+1} &= \\frac{3}{32}\\,N_l\\,xz\\left(715z^6-1001z^4r^2+385z^2r^4-35r^6\\right)R_l(r) \\\\\n"
+"l^{(2) }  = l_{-1} &= \\frac{3}{32}\\,N_l\\,yz\\left(715z^6-1001z^4r^2+385z^2r^4-35r^6\\right)R_l(r) \\\\\n"
+"l^{(3) }  = l_{+2} &= \\frac{3\\sqrt{70} }{64}\\,N_l\\left(x^2-y^2\\right)\\left(143z^6-143z^4r^2+33z^2r^4-r^6\\right)R_l(r) \\\\\n"
+"l^{(4) }  = l_{-2} &= \\frac{3\\sqrt{70} }{32}\\,N_l\\,xy\\left(143z^6-143z^4r^2+33z^2r^4-r^6\\right)R_l(r) \\\\\n"
+"l^{(5) }  = l_{+3} &= -\\frac{\\sqrt{1155} }{32}\\,N_l\\,x\\left(x^2-3y^2\\right)z\\left(39z^4-26z^2r^2+3r^4\\right)R_l(r) \\\\\n"
+"l^{(6) }  = l_{-3} &= -\\frac{\\sqrt{1155} }{32}\\,N_l\\,y\\left(3x^2-y^2\\right)z\\left(39z^4-26z^2r^2+3r^4\\right)R_l(r) \\\\\n"
+"l^{(7) }  = l_{+4} &= -\\frac{3\\sqrt{77} }{64}\\,N_l\\,\\left(x^4-6x^2y^2+y^4\\right)\\left(65z^4-26z^2r^2+r^4\\right)R_l(r) \\\\\n"
+"l^{(8) }  = l_{-4} &= -\\frac{3\\sqrt{77} }{16}\\,N_l\\,xy\\left(x^2-y^2\\right)\\left(65z^4-26z^2r^2+r^4\\right)R_l(r) \\\\\n"
+"l^{(9) }  = l_{+5} &= \\frac{3\\sqrt{1001} }{32}\\,N_l\\,x\\left(x^4-10x^2y^2+5y^4\\right)z\\left(5z^2-r^2\\right)R_l(r) \\\\\n"
+"l^{(10) } = l_{-5} &= \\frac{3\\sqrt{1001} }{32}\\,N_l\\,y\\left(5x^4-10x^2y^2+y^4\\right)z\\left(5z^2-r^2\\right)R_l(r) \\\\\n"
+"l^{(11) } = l_{+6} &= \\frac{\\sqrt{858} }{64}\\,N_l\\left(x^2-y^2\\right)\\left(x^4-14x^2y^2+y^4\\right)\\left(15z^2-r^2\\right)R_l(r) \\\\\n"
+"l^{(12) } = l_{-6} &= \\frac{\\sqrt{858} }{32}\\,N_l\\,xy\\left(x^2-3y^2\\right)\\left(3x^2-y^2\\right)\\left(15z^2-r^2\\right)R_l(r) \\\\\n"
+"l^{(13) } = l_{+7} &= -\\frac{3\\sqrt{715} }{32}\\,N_l\\,x\\left(x^6-21x^4y^2+35x^2y^4-7y^6\\right)z\\,R_l(r) \\\\\n"
+"l^{(14) } = l_{-7} &= -\\frac{3\\sqrt{715} }{32}\\,N_l\\,y\\left(7x^6-35x^4y^2+21x^2y^4-y^6\\right)z\\,R_l(r) \\\\\n"
+"l^{(15) } = l_{+8} &= -\\frac{3\\sqrt{715} }{128}\\,N_l\\left(x^8-28x^6y^2+70x^4y^4-28x^2y^6+y^8\\right)R_l(r) \\\\\n"
+"l^{(16) } = l_{-8} &= -\\frac{3\\sqrt{715} }{16}\\,N_l\\,xy\\left(x^2-y^2\\right)\\left(x^4-6x^2y^2+y^4\\right)R_l(r)\n"
+"  \\end{aligned}"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:1078
+msgid "Angular momentum $m$ ($l = 9$)"
+msgstr "角动量 $m$（$l = 9$）"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:1083
+msgid ""
+"\\begin{aligned}\n"
+"N_m &= \\frac{1}{2}\\sqrt{\\frac{19}{\\pi} } \\\\\n"
+"m^{(0) }  = m_{0\\phantom{+} } &= \\frac{1}{128}\\,N_m\\,z\\left(12155z^8-25740z^6r^2+18018z^4r^4-4620z^2r^6+315r^8\\right)R_m \\\\\n"
+"m^{(1) }  = m_{+1} &= \\frac{3\\sqrt{5}}{128}\\,N_m\\,x\\left(2431z^8-4004z^6r^2+2002z^4r^4-308z^2r^6+7r^8\\right)R_m \\\\\n"
+"m^{(2) }  = m_{-1} &= \\frac{3\\sqrt{5}}{128}\\,N_m\\,y\\left(2431z^8-4004z^6r^2+2002z^4r^4-308z^2r^6+7r^8\\right)R_m \\\\\n"
+"m^{(3) }  = m_{+2} &= \\frac{3\\sqrt{110}}{64}\\,N_m\\bigl(x^2-y^2\\bigr)z\\left(221z^6-273z^4r^2+91z^2r^4-7r^6\\right)R_m \\\\\n"
+"m^{(4) }  = m_{-2} &= \\frac{3\\sqrt{110}}{32}\\,N_m\\,xyz\\left(221z^6-273z^4r^2+91z^2r^4-7r^6\\right)R_m \\\\\n"
+"m^{(5) }  = m_{+3} &= \\frac{\\sqrt{2310}}{128}\\,N_m\\,x\\left(x^2-3y^2\\right)\\left(221z^6-195z^4r^2+39z^2r^4-r^6\\right)R_m \\\\\n"
+"m^{(6) }  = m_{-3} &= \\frac{\\sqrt{2310}}{128}\\,N_m\\,y\\left(3x^2-y^2\\right)\\left(221z^6-195z^4r^2+39z^2r^4-r^6\\right)R_m \\\\\n"
+"m^{(7) }  = m_{+4} &= \\frac{3\\sqrt{5005}}{64}\\,N_m\\left(x^4-6x^2y^2+y^4\\right)z\\left(17z^4-10z^2r^2+r^4\\right)R_m \\\\\n"
+"m^{(8) }  = m_{-4} &= \\frac{3\\sqrt{5005}}{16}\\,N_m\\,xy\\left(x^2-y^2\\right)z\\left(17z^4-10z^2r^2+r^4\\right)R_m \\\\\n"
+"m^{(9) }  = m_{+5} &= \\frac{3\\sqrt{286}}{128}\\,N_m\\,x\\left(x^4-10x^2y^2+5y^4\\right)\\left(85z^4-30z^2r^2+r^4\\right)R_m \\\\\n"
+"m^{(10)}  = m_{-5} &= \\frac{3\\sqrt{286}}{128}\\,N_m\\,y\\left(5x^4-10x^2y^2+y^4\\right)\\left(85z^4-30z^2r^2+r^4\\right)R_m \\\\\n"
+"m^{(11)}  = m_{+6} &= \\frac{\\sqrt{4290}}{64}\\,N_m\\left(x^2-y^2\\right)\\left(x^4-14x^2y^2+y^4\\right)z\\left(17z^2-3r^2\\right)R_m \\\\\n"
+"m^{(12)}  = m_{-6} &= \\frac{\\sqrt{4290}}{32}\\,N_m\\,xy\\left(x^2-3y^2\\right)\\left(3x^2-y^2\\right)z\\left(17z^2-3r^2\\right)R_m \\\\\n"
+"m^{(13)}  = m_{+7} &= \\frac{3\\sqrt{1430}}{256}\\,N_m\\,x\\left(x^6-21x^4y^2+35x^2y^4-7y^6\\right)\\left(17z^2-r^2\\right)R_m \\\\\n"
+"m^{(14)}  = m_{-7} &= \\frac{3\\sqrt{1430}}{256}\\,N_m\\,y\\left(7x^6-35x^4y^2+21x^2y^4-y^6\\right)\\left(17z^2-r^2\\right)R_m \\\\\n"
+"m^{(15)}  = m_{+8} &= \\frac{3\\sqrt{12155}}{128}\\,N_m\\left(x^8-28x^6y^2+70x^4y^4-28x^2y^6+y^8\\right)zR_m \\\\\n"
+"m^{(16)}  = m_{-8} &= \\frac{3\\sqrt{12155}}{16}\\,N_m\\,xy\\left(x^2-y^2\\right)\\left(x^4-6x^2y^2+y^4\\right)zR_m \\\\\n"
+"m^{(17)}  = m_{+9} &= \\frac{\\sqrt{24310}}{256}\\,N_m\\,x\\left(x^2-3y^2\\right)\\left(x^6-33x^4y^2+27x^2y^4-3y^6\\right)R_m \\\\\n"
+"m^{(18)}  = m_{-9} &= \\frac{\\sqrt{24310}}{256}\\,N_m\\,y\\left(3x^2-y^2\\right)\\left(3x^6-27x^4y^2+33x^2y^4-y^6\\right)R_m\n"
+"  \\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"N_m &= \\frac{1}{2}\\sqrt{\\frac{19}{\\pi} } \\\\\n"
+"m^{(0) }  = m_{0\\phantom{+} } &= \\frac{1}{128}\\,N_m\\,z\\left(12155z^8-25740z^6r^2+18018z^4r^4-4620z^2r^6+315r^8\\right)R_m \\\\\n"
+"m^{(1) }  = m_{+1} &= \\frac{3\\sqrt{5}}{128}\\,N_m\\,x\\left(2431z^8-4004z^6r^2+2002z^4r^4-308z^2r^6+7r^8\\right)R_m \\\\\n"
+"m^{(2) }  = m_{-1} &= \\frac{3\\sqrt{5}}{128}\\,N_m\\,y\\left(2431z^8-4004z^6r^2+2002z^4r^4-308z^2r^6+7r^8\\right)R_m \\\\\n"
+"m^{(3) }  = m_{+2} &= \\frac{3\\sqrt{110}}{64}\\,N_m\\bigl(x^2-y^2\\bigr)z\\left(221z^6-273z^4r^2+91z^2r^4-7r^6\\right)R_m \\\\\n"
+"m^{(4) }  = m_{-2} &= \\frac{3\\sqrt{110}}{32}\\,N_m\\,xyz\\left(221z^6-273z^4r^2+91z^2r^4-7r^6\\right)R_m \\\\\n"
+"m^{(5) }  = m_{+3} &= \\frac{\\sqrt{2310}}{128}\\,N_m\\,x\\left(x^2-3y^2\\right)\\left(221z^6-195z^4r^2+39z^2r^4-r^6\\right)R_m \\\\\n"
+"m^{(6) }  = m_{-3} &= \\frac{\\sqrt{2310}}{128}\\,N_m\\,y\\left(3x^2-y^2\\right)\\left(221z^6-195z^4r^2+39z^2r^4-r^6\\right)R_m \\\\\n"
+"m^{(7) }  = m_{+4} &= \\frac{3\\sqrt{5005}}{64}\\,N_m\\left(x^4-6x^2y^2+y^4\\right)z\\left(17z^4-10z^2r^2+r^4\\right)R_m \\\\\n"
+"m^{(8) }  = m_{-4} &= \\frac{3\\sqrt{5005}}{16}\\,N_m\\,xy\\left(x^2-y^2\\right)z\\left(17z^4-10z^2r^2+r^4\\right)R_m \\\\\n"
+"m^{(9) }  = m_{+5} &= \\frac{3\\sqrt{286}}{128}\\,N_m\\,x\\left(x^4-10x^2y^2+5y^4\\right)\\left(85z^4-30z^2r^2+r^4\\right)R_m \\\\\n"
+"m^{(10)}  = m_{-5} &= \\frac{3\\sqrt{286}}{128}\\,N_m\\,y\\left(5x^4-10x^2y^2+y^4\\right)\\left(85z^4-30z^2r^2+r^4\\right)R_m \\\\\n"
+"m^{(11)}  = m_{+6} &= \\frac{\\sqrt{4290}}{64}\\,N_m\\left(x^2-y^2\\right)\\left(x^4-14x^2y^2+y^4\\right)z\\left(17z^2-3r^2\\right)R_m \\\\\n"
+"m^{(12)}  = m_{-6} &= \\frac{\\sqrt{4290}}{32}\\,N_m\\,xy\\left(x^2-3y^2\\right)\\left(3x^2-y^2\\right)z\\left(17z^2-3r^2\\right)R_m \\\\\n"
+"m^{(13)}  = m_{+7} &= \\frac{3\\sqrt{1430}}{256}\\,N_m\\,x\\left(x^6-21x^4y^2+35x^2y^4-7y^6\\right)\\left(17z^2-r^2\\right)R_m \\\\\n"
+"m^{(14)}  = m_{-7} &= \\frac{3\\sqrt{1430}}{256}\\,N_m\\,y\\left(7x^6-35x^4y^2+21x^2y^4-y^6\\right)\\left(17z^2-r^2\\right)R_m \\\\\n"
+"m^{(15)}  = m_{+8} &= \\frac{3\\sqrt{12155}}{128}\\,N_m\\left(x^8-28x^6y^2+70x^4y^4-28x^2y^6+y^8\\right)zR_m \\\\\n"
+"m^{(16)}  = m_{-8} &= \\frac{3\\sqrt{12155}}{16}\\,N_m\\,xy\\left(x^2-y^2\\right)\\left(x^4-6x^2y^2+y^4\\right)zR_m \\\\\n"
+"m^{(17)}  = m_{+9} &= \\frac{\\sqrt{24310}}{256}\\,N_m\\,x\\left(x^2-3y^2\\right)\\left(x^6-33x^4y^2+27x^2y^4-3y^6\\right)R_m \\\\\n"
+"m^{(18)}  = m_{-9} &= \\frac{\\sqrt{24310}}{256}\\,N_m\\,y\\left(3x^2-y^2\\right)\\left(3x^6-27x^4y^2+33x^2y^4-y^6\\right)R_m\n"
+"  \\end{aligned}"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:1106
+msgid "Angular momentum $n$ ($l = 10$)"
+msgstr "角动量 $n$（$l = 10$）"
+
+#: ../../source/contents/utilitiesvisualization/orca_2json.md:1111
+msgid ""
+"\\begin{aligned}\n"
+"N_n &= \\frac{1}{2}\\sqrt{\\frac{21}{\\pi} } \\\\\n"
+"n^{(0) }  = n_{0\\phantom{+0}} &= \\frac{1}{256}\\,N_n\\left(46189z^{10}-109395z^8r^2+90090z^6r^4-30030z^4r^6+3465z^2r^8-63r^{10}\\right)R_n \\\\\n"
+"n^{(1) }  = n_{+1\\phantom{0}} &= \\frac{\\sqrt{55}}{128}\\,N_n\\,xz\\left(4199z^8-7956z^6r^2+4914r^4z^4-1092z^2r^6+63r^8\\right)R_n \\\\\n"
+"n^{(2) }  = n_{-1\\phantom{0}} &= \\frac{\\sqrt{55}}{128}\\,N_n\\,yz\\left(4199z^8-7956z^6r^2+4914r^4z^4-1092z^2r^6+63r^8\\right)R_n \\\\\n"
+"n^{(3) }  = n_{+2\\phantom{0}} &= \\frac{\\sqrt{165}}{256}\\,N_n\\left(x^2-y^2\\right)\\left(4199z^8-6188z^6r^2+2730z^4r^4-364z^2r^6+7r^8\\right)R_n \\\\\n"
+"n^{(4) }  = n_{-2\\phantom{0}} &= \\frac{\\sqrt{165}}{128}\\,N_n\\,xy\\left(4199z^8-6188z^6r^2+2730z^4r^4-364z^2r^6+7r^8\\right)R_n \\\\\n"
+"n^{(5) }  = n_{+3\\phantom{0}} &= \\frac{\\sqrt{4290}}{128}\\,N_n\\,x\\left(x^2-3y^2\\right)z\\left(323z^6-357z^4r^2+105z^2r^4-7r^6\\right)R_n \\\\\n"
+"n^{(6) }  = n_{-3\\phantom{0}} &= \\frac{\\sqrt{4290}}{128}\\,N_n\\,y\\left(3x^2-y^2\\right)z\\left(323z^6-357z^4r^2+105z^2r^4-7r^6\\right)R_n \\\\\n"
+"n^{(7) }  = n_{+4\\phantom{0}} &= \\frac{\\sqrt{2145}}{128}\\,N_n\\left(x^4-6x^2y^2+y^4\\right)\\left(323z^6-255z^4r^2+45z^2r^4-r^6\\right)R_n \\\\\n"
+"n^{(8) }  = n_{-4\\phantom{0}} &= \\frac{\\sqrt{2145}}{32}\\,N_n\\,xy\\left(x^2-y^2\\right)\\left(323z^6-255z^4r^2+45z^2r^4-r^6\\right)R_n \\\\\n"
+"n^{(9) }  = n_{+5\\phantom{0}} &= \\frac{\\sqrt{858}}{128}\\,N_n\\,x\\left(x^4-10x^2y^2+5y^4\\right)z\\left(323z^4-170z^2r^2+15r^4\\right)R_n \\\\\n"
+"n^{(10)}  = n_{-5\\phantom{0}} &= \\frac{\\sqrt{858}}{128}\\,N_n\\,y\\left(5x^4-10x^2y^2+y^4\\right)z\\left(323z^4-170z^2r^2+15r^4\\right)R_n \\\\\n"
+"n^{(11)}  = n_{+6\\phantom{0}} &= \\frac{\\sqrt{4290}}{512}\\,N_n\\left(x^2-y^2\\right)\\left(x^4-14x^2y^2+y^4\\right)\\bigl(323z^4-102z^2r^2+3r^4\\bigr)R_n \\\\\n"
+"n^{(12)}  = n_{-6\\phantom{0}} &= \\frac{\\sqrt{4290}}{256}\\,N_n\\,xy\\left(x^2-3y^2\\right)\\left(3x^2-y^2\\right)\\bigl(323z^4-102z^2r^2+3r^4\\bigr)R_n \\\\\n"
+"n^{(13)}  = n_{+7\\phantom{0}} &= \\frac{\\sqrt{72930}}{256}\\,N_n\\,x\\left(x^6-21x^4y^2+35x^2y^4-7y^6\\right)z\\left(19z^2-3r^2\\right)R_n \\\\\n"
+"n^{(14)}  = n_{-7\\phantom{0}} &= \\frac{\\sqrt{72930}}{256}\\,N_n\\,y\\left(7x^6-35x^4y^2+21x^2y^4-y^6\\right)z\\left(19z^2-3r^2\\right)R_n \\\\\n"
+"n^{(15)}  = n_{+8\\phantom{0}} &= \\frac{\\sqrt{12155}}{256}\\,N_n\\left(x^8-28x^6y^2+70x^4y^4-28x^2y^6+y^8\\right)\\left(19z^2-r^2\\right)R_n \\\\\n"
+"n^{(16)}  = n_{-8\\phantom{0}} &= \\frac{\\sqrt{12155}}{32}\\,N_n\\,xy\\left(x^2-y^2\\right)\\left(x^4-6x^2y^2+y^4\\right)\\left(19z^2-r^2\\right)R_n \\\\\n"
+"n^{(17)}  = n_{+9\\phantom{0}} &= \\frac{\\sqrt{461890}}{256}\\,N_n\\,x\\left(x^2-3y^2\\right)\\left(x^6-33x^4y^2+27x^2y^4-3y^6\\right)zR_n \\\\\n"
+"n^{(18)}  = n_{-9\\phantom{0}} &= \\frac{\\sqrt{461890}}{256}\\,N_n\\,y\\left(3x^2-y^2\\right)\\left(3x^6-27x^4y^2+33x^2y^4-y^6\\right)zR_n \\\\\n"
+"n^{(19)}  = n_{+10}           &= \\frac{\\sqrt{92378}}{512}\\,N_n\\left(x^2-y^2\\right)\\left(x^8-44x^6y^2+166x^4y^4-44x^2y^6+y^8\\right)R_n \\\\\n"
+"n^{(20)}  = n_{-10}           &= \\frac{\\sqrt{92378}}{256}\\,N_n\\,xy\\left(x^4-10x^2y^2+5y^4\\right)\\left(5x^4-10x^2y^2+y^4\\right)R_n\n"
+"  \\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"N_n &= \\frac{1}{2}\\sqrt{\\frac{21}{\\pi} } \\\\\n"
+"n^{(0) }  = n_{0\\phantom{+0}} &= \\frac{1}{256}\\,N_n\\left(46189z^{10}-109395z^8r^2+90090z^6r^4-30030z^4r^6+3465z^2r^8-63r^{10}\\right)R_n \\\\\n"
+"n^{(1) }  = n_{+1\\phantom{0}} &= \\frac{\\sqrt{55}}{128}\\,N_n\\,xz\\left(4199z^8-7956z^6r^2+4914r^4z^4-1092z^2r^6+63r^8\\right)R_n \\\\\n"
+"n^{(2) }  = n_{-1\\phantom{0}} &= \\frac{\\sqrt{55}}{128}\\,N_n\\,yz\\left(4199z^8-7956z^6r^2+4914r^4z^4-1092z^2r^6+63r^8\\right)R_n \\\\\n"
+"n^{(3) }  = n_{+2\\phantom{0}} &= \\frac{\\sqrt{165}}{256}\\,N_n\\left(x^2-y^2\\right)\\left(4199z^8-6188z^6r^2+2730z^4r^4-364z^2r^6+7r^8\\right)R_n \\\\\n"
+"n^{(4) }  = n_{-2\\phantom{0}} &= \\frac{\\sqrt{165}}{128}\\,N_n\\,xy\\left(4199z^8-6188z^6r^2+2730z^4r^4-364z^2r^6+7r^8\\right)R_n \\\\\n"
+"n^{(5) }  = n_{+3\\phantom{0}} &= \\frac{\\sqrt{4290}}{128}\\,N_n\\,x\\left(x^2-3y^2\\right)z\\left(323z^6-357z^4r^2+105z^2r^4-7r^6\\right)R_n \\\\\n"
+"n^{(6) }  = n_{-3\\phantom{0}} &= \\frac{\\sqrt{4290}}{128}\\,N_n\\,y\\left(3x^2-y^2\\right)z\\left(323z^6-357z^4r^2+105z^2r^4-7r^6\\right)R_n \\\\\n"
+"n^{(7) }  = n_{+4\\phantom{0}} &= \\frac{\\sqrt{2145}}{128}\\,N_n\\left(x^4-6x^2y^2+y^4\\right)\\left(323z^6-255z^4r^2+45z^2r^4-r^6\\right)R_n \\\\\n"
+"n^{(8) }  = n_{-4\\phantom{0}} &= \\frac{\\sqrt{2145}}{32}\\,N_n\\,xy\\left(x^2-y^2\\right)\\left(323z^6-255z^4r^2+45z^2r^4-r^6\\right)R_n \\\\\n"
+"n^{(9) }  = n_{+5\\phantom{0}} &= \\frac{\\sqrt{858}}{128}\\,N_n\\,x\\left(x^4-10x^2y^2+5y^4\\right)z\\left(323z^4-170z^2r^2+15r^4\\right)R_n \\\\\n"
+"n^{(10)}  = n_{-5\\phantom{0}} &= \\frac{\\sqrt{858}}{128}\\,N_n\\,y\\left(5x^4-10x^2y^2+y^4\\right)z\\left(323z^4-170z^2r^2+15r^4\\right)R_n \\\\\n"
+"n^{(11)}  = n_{+6\\phantom{0}} &= \\frac{\\sqrt{4290}}{512}\\,N_n\\left(x^2-y^2\\right)\\left(x^4-14x^2y^2+y^4\\right)\\bigl(323z^4-102z^2r^2+3r^4\\bigr)R_n \\\\\n"
+"n^{(12)}  = n_{-6\\phantom{0}} &= \\frac{\\sqrt{4290}}{256}\\,N_n\\,xy\\left(x^2-3y^2\\right)\\left(3x^2-y^2\\right)\\bigl(323z^4-102z^2r^2+3r^4\\bigr)R_n \\\\\n"
+"n^{(13)}  = n_{+7\\phantom{0}} &= \\frac{\\sqrt{72930}}{256}\\,N_n\\,x\\left(x^6-21x^4y^2+35x^2y^4-7y^6\\right)z\\left(19z^2-3r^2\\right)R_n \\\\\n"
+"n^{(14)}  = n_{-7\\phantom{0}} &= \\frac{\\sqrt{72930}}{256}\\,N_n\\,y\\left(7x^6-35x^4y^2+21x^2y^4-y^6\\right)z\\left(19z^2-3r^2\\right)R_n \\\\\n"
+"n^{(15)}  = n_{+8\\phantom{0}} &= \\frac{\\sqrt{12155}}{256}\\,N_n\\left(x^8-28x^6y^2+70x^4y^4-28x^2y^6+y^8\\right)\\left(19z^2-r^2\\right)R_n \\\\\n"
+"n^{(16)}  = n_{-8\\phantom{0}} &= \\frac{\\sqrt{12155}}{32}\\,N_n\\,xy\\left(x^2-y^2\\right)\\left(x^4-6x^2y^2+y^4\\right)\\left(19z^2-r^2\\right)R_n \\\\\n"
+"n^{(17)}  = n_{+9\\phantom{0}} &= \\frac{\\sqrt{461890}}{256}\\,N_n\\,x\\left(x^2-3y^2\\right)\\left(x^6-33x^4y^2+27x^2y^4-3y^6\\right)zR_n \\\\\n"
+"n^{(18)}  = n_{-9\\phantom{0}} &= \\frac{\\sqrt{461890}}{256}\\,N_n\\,y\\left(3x^2-y^2\\right)\\left(3x^6-27x^4y^2+33x^2y^4-y^6\\right)zR_n \\\\\n"
+"n^{(19)}  = n_{+10}           &= \\frac{\\sqrt{92378}}{512}\\,N_n\\left(x^2-y^2\\right)\\left(x^8-44x^6y^2+166x^4y^4-44x^2y^6+y^8\\right)R_n \\\\\n"
+"n^{(20)}  = n_{-10}           &= \\frac{\\sqrt{92378}}{256}\\,N_n\\,xy\\left(x^4-10x^2y^2+5y^4\\right)\\left(5x^4-10x^2y^2+y^4\\right)R_n\n"
+"  \\end{aligned}"

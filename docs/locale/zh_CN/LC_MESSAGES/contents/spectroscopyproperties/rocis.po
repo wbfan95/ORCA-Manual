@@ -1,0 +1,1139 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:5
+msgid "Excited States via ROCIS and ROCIS/DFT"
+msgstr "用 ROCIS 和 ROCIS/DFT 处理激发态"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:7
+msgid ""
+"The ORCA program package can perform configuration interaction with single "
+"excitations (CIS)  calculations using a restricted open-shell Hartee-Fock "
+"(ROHF) reference function.  It produces excitation energies, absorption "
+"energies and CD intensities. It was designed with the aim to reproduce and -"
+" even more importantly - reliably predict transition metal L-edges as "
+"observed in X-ray absorption spectroscopy (XAS)."
+msgstr ""
+"ORCA 程序包可以使用限制性开壳层哈特里-福克（ROHF）参考波函数进行单激发组态相互作用（CIS）计算。它给出激发能、吸收能量和 CD "
+"强度。该模块的设计目标是重现——更重要的是——可靠预测 X 射线吸收谱（XAS）中观察到的过渡金属 L 边。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:14
+#, python-brace-format
+msgid ""
+"The original ROCIS implementation {cite}`roemelt2013`, {cite}`roemelt2013b` "
+"is able to perform the CIS calculations only on top of a high-spin ROHF "
+"reference function. Starting in ORCA 6.0 the new  General Spin ROCIS (GS-"
+"ROCIS) implementation {cite}`gouveia2025JPCA`, {cite}`gouveia2025SOC` is "
+"also available upon request by the user. This new implementation can perform"
+" the CIS calculation on top of any spin coupling situation obtained with the"
+" CSF-ROHF method. This includes the high-spin situations covered previously "
+"by the original implementation."
+msgstr ""
+"最初的 ROCIS 实现 {cite}`roemelt2013`、{cite}`roemelt2013b` 只能在高自旋 ROHF "
+"参考波函数的基础上进行 CIS 计算。从 ORCA 6.0 开始，新的通用自旋 ROCIS（GS-ROCIS）实现 "
+"{cite}`gouveia2025JPCA`、{cite}`gouveia2025SOC` 也可根据用户要求使用。这一新实现可以在用 CSF-ROHF"
+" 方法得到的任何自旋耦合情形的基础上进行 CIS 计算，其中包括原实现此前所覆盖的高自旋情形。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:22
+msgid "General Description"
+msgstr "总体描述"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:25
+msgid "General Spin ROCIS"
+msgstr "通用自旋 ROCIS"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:27
+msgid "The GS-ROCIS method is described as follows:"
+msgstr "GS-ROCIS 方法描述如下："
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:29
+msgid ""
+"Starting from a reference CSF constructed in the genealogical coupling "
+"scheme (obtained by a `CSF-ROHF` calculation), four classes of excited CSFs "
+"are defined according to the occupation number of the orbitals involved in "
+"the excitation."
+msgstr ""
+"从按谱系耦合方案（genealogical coupling scheme）构造的参考 CSF（由 `CSF-ROHF` "
+"计算得到）出发，根据激发所涉及轨道的占据数定义了四类激发 CSF。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:32
+msgid "These excitation classes are:"
+msgstr "这些激发类别为："
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:33
+msgid "DOMO to SOMO excitations -  $\\left| \\Phi_i^t \\right\\rangle$"
+msgstr "DOMO 到 SOMO 的激发 -  $\\left| \\Phi_i^t \\right\\rangle$"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:34
+msgid "SOMO to VMO excitations - $\\left| \\Phi_t^a \\right\\rangle$"
+msgstr "SOMO 到 VMO 的激发 - $\\left| \\Phi_t^a \\right\\rangle$"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:35
+msgid "DOMO to VMO excitations - $\\left| \\Phi_i^a \\right\\rangle$"
+msgstr "DOMO 到 VMO 的激发 - $\\left| \\Phi_i^a \\right\\rangle$"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:36
+#, python-brace-format
+msgid ""
+"DOMO to VMO excitations coupled with SOMO to SOMO excitations - $\\left| "
+"\\Phi_{ui}^{at} \\right\\rangle$"
+msgstr ""
+"DOMO 到 VMO 的激发与 SOMO 到 SOMO 的激发相耦合 - $\\left| \\Phi_{ui}^{at} "
+"\\right\\rangle$"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:38
+msgid "This way, the GS-ROCIS wavefunction is defined as:"
+msgstr "这样，GS-ROCIS 波函数定义为："
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:40
+msgid ""
+"\\begin{array}{l}\n"
+"  \\Psi_{GS-ROCIS} = c_0 \\left| \\Phi_0 \\right\\rangle + \\sum_{i,t}{c_i^t\\left| \\Phi_i^t \\right\\rangle} + \\sum_{t,a}{c_t^a\\left| \\Phi_t^a \\right\\rangle}\n"
+"  + \\sum_{i,a}{c_i^a\\left| \\Phi_i^a \\right\\rangle} + \\sum_{i,t,a,u\\neq t}{c_{ui}^{at}\\left| \\Phi_{ui}^{at} \\right\\rangle}\n"
+" \\end{array}"
+msgstr ""
+"\\begin{array}{l}\n"
+"  \\Psi_{GS-ROCIS} = c_0 \\left| \\Phi_0 \\right\\rangle + \\sum_{i,t}{c_i^t\\left| \\Phi_i^t \\right\\rangle} + \\sum_{t,a}{c_t^a\\left| \\Phi_t^a \\right\\rangle}\n"
+"  + \\sum_{i,a}{c_i^a\\left| \\Phi_i^a \\right\\rangle} + \\sum_{i,t,a,u\\neq t}{c_{ui}^{at}\\left| \\Phi_{ui}^{at} \\right\\rangle}\n"
+" \\end{array}"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:46
+msgid ""
+"Where the expansion coefficients $c_p^q$ are determined in the CI procedure."
+msgstr "其中展开系数 $c_p^q$ 在 CI 过程中确定。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:48
+msgid "`GS-ROCIS` can be requested by:"
+msgstr "可以通过以下方式请求 `GS-ROCIS`："
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:60
+#, python-format
+msgid ""
+"A number of basic variables in the `%rocis` block control the settings of "
+"the Davidson procedure that is used to solve the CI problem:"
+msgstr "`%rocis` 块中的若干基本变量控制用于求解 CI 问题的 Davidson 流程的设置："
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:73
+msgid ""
+"The amount of output produced during the calculation is controlled via the "
+"`PrintLevel` variable:"
+msgstr "计算过程中产生的输出量通过 `PrintLevel` 变量控制："
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:81
+msgid ""
+"Note, that this does not influence which spectra are calculated or printed."
+msgstr "注意，这并不影响计算或打印哪些光谱。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:84
+msgid ""
+"The `orca_rocis` module provides two ways of choosing the orbital excitation"
+" space: by orbital energy or orbital number. In the former case an energy "
+"window has to be specified and the program will then take all orbitals, "
+"whose orbital energies lie within this window, into account. Note, that one "
+"actually has to define two orbital windows: One for the donor and the second"
+" for the acceptor orbital. The input of the windows is done as an array: The"
+" first two numbers define the donor space while the last two numbers define "
+"the acceptor space."
+msgstr ""
+"`orca_rocis` "
+"模块提供两种选择轨道激发空间的方式：按轨道能量或按轨道编号。在前一种情况下，必须指定一个能量窗口，程序随后会纳入所有轨道能量位于该窗口内的轨道。注意，实际上必须定义两个轨道窗口：一个用于施主（donor）轨道，第二个用于受主（acceptor）轨道。窗口以数组形式输入：前两个数字定义施主空间，后两个数字定义受主空间。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:100
+msgid ""
+"The default is to keep core orbitals and very high lying virtual orbitals "
+"out of their respective orbital excitation spaces. Since these orbitals span"
+" a space that is usually not reachable with regular UV/Vis spectroscopy, "
+"this is a reasonable approximation. One has to keep in mind that an orbital "
+"energy window makes only sense if the orbitals used in the calculation have "
+"a well-defined orbital energy. As a consequence one cannot use an orbital "
+"energy window for a calculation with localized orbitals. The second way to "
+"specify the excitation space is by orbital numbering."
+msgstr ""
+"默认做法是把芯轨道和能量很高的虚轨道排除在各自的轨道激发空间之外。由于这些轨道所张成的空间通常是常规紫外-"
+"可见（UV/Vis）光谱无法触及的，这是一个合理的近似。必须记住，只有当计算所用轨道具有明确的轨道能量时，轨道能量窗口才有意义。因此，使用定域轨道的计算不能采用轨道能量窗口。指定激发空间的第二种方式是按轨道编号。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:117
+msgid ""
+"In restricted calculations only one set of spatial orbitals is created. "
+"Hence it is not necessary to provide orbital windows for $\\alpha$ and "
+"$\\beta$ electrons separately. Of course, only doubly or singly occupied "
+"orbitals can act as donor orbitals and only singly and nonoccupied orbitals "
+"can act as acceptor orbitals. The program recognises nonoccupied orbitals in"
+" the donor space and doubly occupied orbitals in the acceptor space and "
+"removes both."
+msgstr ""
+"在限制性计算中只生成一套空间轨道，因此无需分别为 $\\alpha$ 电子和 $\\beta$ "
+"电子提供轨道窗口。当然，只有双占据或单占据轨道才能充当施主轨道，也只有单占据和未占据轨道才能充当受主轨道。程序会识别出施主空间中的未占据轨道和受主空间中的双占据轨道，并把两者都移除。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:125
+msgid ""
+"The absorption spectrum calculated on the basis of the pure dipole "
+"approximation for your calculation is always printed."
+msgstr "基于纯偶极近似为所进行的计算得到的吸收光谱总是会被打印出来。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:128
+#, python-brace-format
+msgid ""
+"Furthermore like in TD-DFT (section {ref}`sec:spectroscopyproperties.tddft`)"
+" or CASSCF one may obtain  intensities by evaluating the 2nd order "
+"oscillation strengths, or the full semi-classical oscillation strengths."
+msgstr ""
+"此外，与 TD-DFT（见 {ref}`sec:spectroscopyproperties.tddft` 一节）或 CASSCF "
+"中一样，也可以通过计算二阶振子强度或完整的半经典振子强度来获得强度。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:133
+msgid ""
+"The exact oscillation strengths behave like the multipole expansion in the "
+"velocity representation."
+msgstr "精确的振子强度在速度表示下的行为与多极展开类似。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:136
+msgid ""
+"They are by definition origin independent they do not suffer from artificial"
+" negative values like the multipole moments beyond 1st order."
+msgstr "它们按定义与原点无关，不会像一阶以上的多极矩那样出现人为的负值。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:140
+msgid ""
+"They are used with the multipole moments up to 2nd order to regenerate the "
+"electric dipole, electric quadrupole and magnetic dipole contributions in "
+"either length or the velocity representation."
+msgstr "它们与最高至二阶的多极矩一起使用，可以在长度表示或速度表示下重新生成电偶极、电四极和磁偶极贡献。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:155
+#, python-brace-format
+msgid ""
+"Further details can be found in the section "
+"{ref}`sec:spectroscopyproperties.ops`."
+msgstr "更多细节见 {ref}`sec:spectroscopyproperties.ops` 一节。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:157
+msgid ""
+"The user can control which orbital excitations to include in the ROCIS "
+"problem:"
+msgstr "用户可以控制把哪些轨道激发纳入 ROCIS 问题："
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:174
+msgid "By default, all excitations are included."
+msgstr "默认包含所有激发。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:176
+msgid ""
+"When the program finishes the ROCIS calculation it gives the excitation "
+"energy together with the composition for each root and the respective spin "
+"coupling situation. According to the number of labels of the respective "
+"functions $\\left|\\Phi \\right\\rangle$, contributions from excited "
+"configuration state functions belonging to the different excitation classes "
+"are given by two, three or four numbers."
+msgstr ""
+"程序完成 ROCIS 计算后，会给出每个根的激发能及其组成以及相应的自旋耦合情形。根据函数 $\\left|\\Phi \\right\\rangle$"
+" 所带标记的数目，属于不同激发类别的激发组态态函数的贡献由两个、三个或四个数字给出。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:197
+#, python-brace-format
+msgid ""
+"Furthermore the ROCIS is able to calculate the effect of spin-orbit coupling"
+" (SOC) on the calculated ground and excited states. It introduces SOC in the"
+" framework of quasi-degenerate perturbation theory (QDPT). The SOC "
+"Hamiltonian is diagonalized in the basis of the calculated ROCIS states "
+"$\\left| \\Psi_I^{SM} \\right\\rangle$, where $I$ is the root label and $S$ "
+"and $M$ are the spin and magnetic spin quantum numbers, "
+"respectively{cite}`neese1998inorgchem`, {cite}`roemelt2013`."
+msgstr ""
+"此外，ROCIS 还能计算自旋轨道耦合（SOC）对所计算的基态和激发态的影响。它在准简并微扰理论（QDPT）框架内引入 SOC。SOC "
+"哈密顿量在所计算的 ROCIS 态 $\\left| \\Psi_I^{SM} \\right\\rangle$ 的基下对角化，其中 $I$ "
+"是根的标记，$S$ 和 $M$ "
+"分别是自旋量子数和磁自旋量子数{cite}`neese1998inorgchem`、{cite}`roemelt2013`。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:214
+#, python-brace-format
+msgid ""
+"After the SOC calculation the program will produce additional spectra for "
+"the SOC corrected results. The spectra contain transitions from the $2S+1$ "
+"lowest lying states into all excited states, where S is the spin quantum "
+"number of the electronic ground state. These $2S+1$ lowest states may be "
+"split up in the order of 1-100 cm$^{-1}$. Due to the small magnitude of the "
+"splitting, all of the  $2S+1$ states can be significantly populated even at "
+"low temperatures. Experimentally, the intensity of a given transition is "
+"dependent on the population of the corresponding initial state. With the "
+"`TEMPERATURE` keyword the population of the theoretically calculated states "
+"can be manipulated by the varying the fictive temperature of the system. It "
+"has to be mentioned that the electric quadrupole transitions between spin-"
+"orbit coupled states are not well defined and are likely to give "
+"unreasonable results. Hence it is recommended to use the `Decomposefosc` "
+"keyword only for calculations that do not include SOC."
+msgstr ""
+"SOC 计算完成后，程序会为经 SOC 校正的结果生成额外的光谱。这些光谱包含从 $2S+1$ 个最低能态到所有激发态的跃迁，其中 S "
+"是电子基态的自旋量子数。这 $2S+1$ 个最低能态可能发生 1-100 cm$^{-1}$ 量级的分裂。由于分裂很小，即使低温下这 $2S+1$ "
+"个态也可能都有显著的布居。在实验上，给定跃迁的强度取决于相应初态的布居。借助 `TEMPERATURE` "
+"关键字，可以通过改变体系的虚拟温度来调整理论计算各态的布居。必须指出，自旋轨道耦合态之间的电四极跃迁定义并不完善，很可能给出不合理的结果。因此，建议只在不含"
+" SOC 的计算中使用 `Decomposefosc` 关键字。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:267
+#, python-brace-format
+msgid ""
+"If the `PrintLevel` value is set to 3 or higher, the program will print out "
+"the composition of the SOC corrected states in the basis of states $\\left| "
+"\\Psi_I^{SM} \\right\\rangle$."
+msgstr ""
+"若 `PrintLevel` 取值设为 3 或更高，程序将以 $\\left| \\Psi_I^{SM} \\right\\rangle$ 态为基打印经"
+" SOC 校正各态的组成。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:343
+#, python-brace-format, python-format
+msgid ""
+"Further details of the SOC calculation such as the procedure of SOC integral"
+" calculation can be controlled via the `%rel` block (section "
+"{ref}`sec:essentials.relativistic`."
+msgstr ""
+"SOC 计算的更多细节（例如 SOC 积分的计算流程）可以通过 `%rel` 块控制（见 "
+"{ref}`sec:essentials.relativistic` 一节。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:349
+msgid "Original ROCIS Implementation"
+msgstr "原始 ROCIS 实现"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:351
+#, python-brace-format
+msgid ""
+"It is still possible to use the original implementation of "
+"ROCIS{cite}`roemelt2013`, {cite}`roemelt2013b` which is able to perform CIS "
+"calculations only on top of a high-spin ROHF reference function. All spins "
+"of the unpaired electrons have to be coupled ferromagnetically to give a "
+"total spin of $S = \\frac{1}{2}N$, where $N$ is the number of unpaired "
+"electrons."
+msgstr ""
+"仍然可以使用 ROCIS 的原始实现 {cite}`roemelt2013`、{cite}`roemelt2013b`，它只能在高自旋 ROHF "
+"参考波函数的基础上进行 CIS 计算。所有未配对电子的自旋都必须以铁磁方式耦合，使总自旋为 $S = \\frac{1}{2}N$，其中 $N$ "
+"是未配对电子数。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:357
+msgid "The usage of the original ROCIS implementation can be requested by:"
+msgstr "可以通过以下方式请求使用原始 ROCIS 实现："
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:365
+msgid ""
+"In our experience ROHF calculations suffer a lot from convergence problems. "
+"UHF calculations generally exhibit better convergence properties. In most "
+"cases the quasi-restricted orbitals (qro's) of a UHF calculation resemble "
+"the ROHF orbitals. Thus the original ROCIS features the ability to start a "
+"calculation on top of a UHF calculation. It will automatically create the "
+"qro's and build the reference determinant with them. If one wants to avoid "
+"the (small) errors that are introduced by this procedure, one may take the "
+"qro's of a UHF calculation as starting orbitals for a subsequent ROHF "
+"calculation."
+msgstr ""
+"根据我们的经验，ROHF 计算很容易出现收敛问题，而 UHF 计算通常具有更好的收敛性质。在大多数情况下，UHF 计算的准限制性轨道（qro）与 "
+"ROHF 轨道十分相近。因此，原始 ROCIS 支持在 UHF 计算的基础上启动计算：它会自动生成 qro "
+"并用它们构建参考行列式。如果想避免这一流程引入的（微小）误差，可以把 UHF 计算的 qro 作为后续 ROHF 计算的起始轨道。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:377
+msgid "ROCIS/DFT"
+msgstr "ROCIS/DFT"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:380
+msgid ""
+"Currently, `ROCIS/DFT` is not implemented for the general-spin (`GS-ROCIS`) "
+"procedure."
+msgstr "目前，`ROCIS/DFT` 尚未在通用自旋（`GS-ROCIS`）流程中实现。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:383
+#, python-brace-format
+msgid ""
+"For many transition metal compounds the description of the electronic ground"
+" and excited states by Hartree-Fock theory and CIS is of rather poor "
+"quality. Especially covalency and relative spin state energetics are not "
+"reproduced correctly. This in turn might lead to wrong intensity "
+"distributions in the calculated L-edge spectra. In the majority of these "
+"cases the quality of the description and hence the predicted L-edge spectra "
+"can be significantly improved with the ROCIS/DFT method{cite}`roemelt2013`. "
+"It features the usage of a restricted open-shell Kohn-Sham matrix as "
+"reference  and also uses the DFT orbitals for setting up the excited "
+"configuration state  functions in the CI expansion. The two electron "
+"integrals that include the DFT orbitals are scaled according to their nature"
+" and their position in the CI matrix by the parameters $c_{1}$, $c_{2}$ and "
+"$c_{3}$. They all lie in the interval \\[0;1\\]. Parameters $c_{1}$ and "
+"$c_{2}$ scale coulomb- and exchange- like terms in the diagonal part of the "
+"CI matrix, whereas $c_{3}$ reduces the size of all off-diagonal elements of "
+"the CI matrix. For example:"
+msgstr ""
+"对许多过渡金属化合物而言，用 Hartree-Fock 理论和 CIS "
+"描述电子基态和激发态的质量相当差，尤其是共价性和不同自旋态的相对能量无法正确重现。这进而可能导致计算的 L 边光谱强度分布出错。在大多数这类情形下，用 "
+"ROCIS/DFT 方法{cite}`roemelt2013` 可以显著改善描述质量，从而改善预测的 L 边光谱。该方法的特色是使用限制性开壳层 "
+"Kohn-Sham 矩阵作为参考，并在 CI 展开中用 DFT 轨道构建激发组态态函数。包含 DFT 轨道的双电子积分按其性质及其在 CI "
+"矩阵中的位置，用参数 $c_{1}$、$c_{2}$ 和 $c_{3}$ 进行缩放。它们都位于区间 \\[0;1\\] 内。参数 $c_{1}$ 和 "
+"$c_{2}$ 缩放 CI 矩阵对角部分中的类库仑项和类交换项，而 $c_{3}$ 缩减 CI 矩阵所有非对角元的幅度。例如："
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:401
+msgid ""
+"\\begin{array}{l}\n"
+" H_{ia,ia}^{\\text{DFT/ROCIS} } =F_{aa}^{C\\left( \\text{KS} \\right)} -F_{ii}^{C\\left( \\text{KS}\n"
+"\\right)} -c_{1} \\left({ ii\\vert aa} \\right)+2c_{2} \\left({ ia\\vert ia}\n"
+"\\right) \\\\\n"
+" H_{ia,jb}^{\\text{DFT/ROCIS} } =c_{3} \\left\\{{ \\delta_{ij} F_{ab}^{C\\left( \\text{KS}\n"
+"\\right)} -\\delta_{ab} F_{ji}^{C\\left( \\text{KS} \\right)} -\\left({ ij\\vert ab}\n"
+"\\right)+2\\left({ ia\\vert jb} \\right)} \\right\\} \\end{array}"
+msgstr ""
+"\\begin{array}{l}\n"
+" H_{ia,ia}^{\\text{DFT/ROCIS} } =F_{aa}^{C\\left( \\text{KS} \\right)} -F_{ii}^{C\\left( \\text{KS}\n"
+"\\right)} -c_{1} \\left({ ii\\vert aa} \\right)+2c_{2} \\left({ ia\\vert ia}\n"
+"\\right) \\\\\n"
+" H_{ia,jb}^{\\text{DFT/ROCIS} } =c_{3} \\left\\{{ \\delta_{ij} F_{ab}^{C\\left( \\text{KS}\n"
+"\\right)} -\\delta_{ab} F_{ji}^{C\\left( \\text{KS} \\right)} -\\left({ ij\\vert ab}\n"
+"\\right)+2\\left({ ia\\vert jb} \\right)} \\right\\} \\end{array}"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:410
+#, python-brace-format
+msgid ""
+"The three default parameters $c_{1} = 0.18$, $c_{2} = 0.20$ and $c_{3} = "
+"0.40$ have been optimized for a test set of molecules and their excited "
+"states on a B3LYP/def2-TZVP(-f) level of theory but can be freely "
+"chosen{cite}`roemelt2013`. It is most likely that for a different "
+"combination of test molecules, functional and basis set, a different set of "
+"parameters gives better results. Since the parameters are chosen with regard"
+" of a good \\\"balance\\\" between orbital energies, Coulomb and exchange "
+"integrals, a new set of parameters should at least crudely resemble their "
+"relative proportions."
+msgstr ""
+"三个默认参数 $c_{1} = 0.18$、$c_{2} = 0.20$ 和 $c_{3} = 0.40$ 已在 B3LYP/def2-TZVP(-f)"
+" "
+"理论水平下针对一组测试分子及其激发态做了优化，但也可以自由选取{cite}`roemelt2013`。对于测试分子、泛函和基组的不同组合，很可能另一组参数会给出更好的结果。由于这些参数的选取兼顾了轨道能量与库仑积分、交换积分之间良好的\\\"平衡\\\"，一组新参数至少应粗略保持它们的相对比例。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:420
+msgid "The ROCIS/DFT method can be requested by the following keywords:"
+msgstr "可以通过以下关键字请求 ROCIS/DFT 方法："
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:432
+msgid "Resolution of the Identity"
+msgstr "恒等算符分解"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:434
+msgid ""
+"If calculations on large molecules are conducted, the integral "
+"transformation will be the most time-consuming part. Therefore it is "
+"strongly recommended to use the resolution of the identity (RI) "
+"approximation in those cases. It effectively reduces the computational costs"
+" of the transformation step by only introducing minor errors to the "
+"calculation. It has to be kept in mind that in order to keep the introduced "
+"errors small, one has to provide a reasonable auxiliary basis sets along "
+"with your normal basis set input."
+msgstr ""
+"如果对大分子进行计算，积分变换将是最耗时的部分。因此，强烈建议在这类情况下使用恒等算符分解（RI）近似。它能在只给计算引入微小误差的同时，有效降低变换步骤的计算成本。必须记住，为了使引入的误差保持很小，除了常规基组输入之外，还必须提供合理的辅助基组。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:484
+msgid "Core PNO-ROCIS, PNO-ROCIS/DFT"
+msgstr "Core PNO-ROCIS 与 PNO-ROCIS/DFT"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:486
+#, python-brace-format
+msgid ""
+"It has been shown {cite}`2018pnorocis` that it is possible to combine the "
+"powerful machinery of Pair Natural Orbitals (PNOs) with the ROCIS and "
+"ROCIS/DFT methods to formulate the core PNO-ROCIS and PNO-ROCIS/DFT methods."
+" The usage of PNOs here is somewhat unconventional since they are not used "
+"to treat electron correlation effects in a state specific manner. Rather, "
+"the PNOs are used to identify the relevant part of the virtual space that "
+"can be reached by excitation out of local core orbitals. This subspace of "
+"the virtual space is local, thus leading to a linear scaling, state "
+"universal method."
+msgstr ""
+"{cite}`2018pnorocis` 表明，可以把对自然轨道（PNO）的强大机制与 ROCIS 和 ROCIS/DFT 方法相结合，构建 core "
+"PNO-ROCIS 与 PNO-ROCIS/DFT 方法。这里 PNO 的用法有些非常规：它们不是用于以特定态（state-"
+"specific）的方式处理电子相关效应，而是用于识别从定域芯轨道出发的激发所能到达的虚空间的相关部分。虚空间的这一子空间是定域的，因此得到的是一种线性标度、对态普适的方法。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:496
+msgid ""
+"The PNO-ROCIS calculations can be requested with the following keywords:"
+msgstr "可以通过以下关键字请求 PNO-ROCIS 计算："
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:507
+#, python-brace-format
+msgid ""
+"As shown in reference{cite}`2018pnorocis`, a universal TCutPNO 1e-11 "
+"threshold can be defined for all edges provided that the PNOs are "
+"constructed by taking into account all the available core orbitals in the "
+"systems. For example in the case of a 1st row transition metal this will be "
+"the 9 1s, 2s, 2p, 3s and 3p MOs. These orbitals will be identified "
+"automatically by the program provided that the elements for which the XAS "
+"calculation will be performed are specified within the XASElems keyword."
+msgstr ""
+"如文献 {cite}`2018pnorocis` 所示，只要在构建 PNO 时考虑了体系中所有可用的芯轨道，就可以为所有边定义统一的 TCutPNO "
+"1e-11 阈值。例如对于第一行过渡金属，这就是 9 个 1s、2s、2p、3s 和 3p 分子轨道（MO）。只要在 XASElems "
+"关键字中指定了要进行 XAS 计算的元素，程序就会自动识别这些轨道。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:531
+msgid ""
+"From this point and on the programm will proceed the usual way. This will "
+"result in extraordinary computation speeding ups without loss in accuracy."
+msgstr "从这一点开始，程序将按常规方式继续进行。这将带来巨大的计算加速，而不损失精度。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:536
+msgid "Transition Metal L-Edges with ROCIS or DFT/ROCIS"
+msgstr "用 ROCIS 或 DFT/ROCIS 计算过渡金属 L 边"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:540
+msgid ""
+"The ROCIS method was designed to calculate transition metal L-edge spectra "
+"of large molecules as they are observed in X-ray absorption spectroscopy "
+"(XAS). An L-edge results when an electron is promoted from the 2p shell of a"
+" transition metal ion into the valence d shell by an X-ray photon. Strong "
+"spin-orbit coupling in the 2p shell and p-d coupling phenomena complicate "
+"the interpretation and even more so the prediction of these spectra. It has "
+"to be kept in mind that the present program applies a variety of "
+"approximations which might lead to observable deviations from experimentally"
+" determined spectra. However, we believe that the results obtained from the "
+"program are in general qualitatively correct and in most cases accurate "
+"close to the experimental uncertainty. In cases where quantitative accuracy "
+"is not met, the provided results might still give some insight into the "
+"mechanisms of intensity distribution in the spectra."
+msgstr ""
+"ROCIS 方法的设计目标是计算在 X 射线吸收谱（XAS）中观察到的过渡金属 L 边光谱。当 X 射线光子把一个电子从过渡金属离子的 2p "
+"壳层激发到价层 d 壳层时，就产生 L 边。2p 壳层中的强自旋轨道耦合以及 p-d "
+"耦合现象使这些光谱的解释——尤其是预测——变得复杂。必须记住，本程序采用了多种近似，可能导致与实验测定光谱的可观察偏差。不过我们相信，程序给出的结果总体上是定性正确的，且在大多数情况下其精度接近实验不确定度。在未达到定量精度的情形下，所给出的结果或许仍能为了解光谱中强度分布的机制提供一些启示。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:555
+#, python-brace-format
+msgid ""
+"The special input structure for orbital windows described in "
+"{ref}`sec:spectroscopyproperties.excitedstates.rocis` allows the user to "
+"restrict the donor orbital space to the transition metal 2p shell. The "
+"acceptor orbital space is the same as in regular UV/Vis spectroscopy. It "
+"should include all singly occupied molecular orbitals and as many virtual "
+"orbitals as one can afford in the calculation (preferably all). The number "
+"of roots should be chosen large enough so that at least all 2p-3d single "
+"excitations are calculated. In many cases even more roots are required since"
+" doubly excited or charge transfer states may become important. Moreover the"
+" strong SOC apparent in the 2p shell of transition metal ions necessitates "
+"the additional calculation of excited states with a total spin of $S' = S + "
+"1$ and $S' = S -1$ where $S$ is the total spin of the electronic ground "
+"state. Accordingly, additional excitation classes introduce excited "
+"configuration state functions with a lower and higher spin multiplicity."
+msgstr ""
+"{ref}`sec:spectroscopyproperties.excitedstates.rocis` "
+"中描述的轨道窗口的特殊输入结构允许用户把施主轨道空间限制为过渡金属的 2p 壳层。受主轨道空间与常规紫外-"
+"可见光谱中的相同。它应包含所有单占据分子轨道以及计算所能容纳的尽可能多的虚轨道（最好是全部）。根数应选得足够大，以便至少计算出所有 2p-3d "
+"单激发。在许多情况下甚至需要更多的根，因为双激发态或电荷转移态可能变得重要。此外，过渡金属离子 2p 壳层中显著的强 SOC 要求额外计算总自旋为 "
+"$S' = S + 1$ 和 $S' = S -1$ 的激发态，其中 $S$ "
+"是电子基态的总自旋。相应地，附加的激发类别会引入具有较低和较高自旋多重度的激发组态态函数。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:571
+msgid "for $S' = S + 1$:"
+msgstr "对于 $S' = S + 1$："
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:572
+#, python-brace-format
+msgid "DOMO to SOMO excitations -  $\\left| \\Phi_i^{t+} \\right\\rangle$"
+msgstr "DOMO 到 SOMO 的激发 -  $\\left| \\Phi_i^{t+} \\right\\rangle$"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:573
+#, python-brace-format
+msgid "SOMO to VMO excitations - $\\left| \\Phi_t^{a+} \\right\\rangle$"
+msgstr "SOMO 到 VMO 的激发 - $\\left| \\Phi_t^{a+} \\right\\rangle$"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:574
+#, python-brace-format
+msgid "DOMO to VMO excitations - $\\left| \\Phi_i^{a+} \\right\\rangle$"
+msgstr "DOMO 到 VMO 的激发 - $\\left| \\Phi_i^{a+} \\right\\rangle$"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:576
+msgid "for $S' = S -1$:"
+msgstr "对于 $S' = S -1$："
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:577
+#, python-brace-format
+msgid "DOMO to SOMO excitations -  $\\left| \\Phi_i^{t-} \\right\\rangle$"
+msgstr "DOMO 到 SOMO 的激发 -  $\\left| \\Phi_i^{t-} \\right\\rangle$"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:578
+#, python-brace-format
+msgid "SOMO to VMO excitations - $\\left| \\Phi_t^{a-} \\right\\rangle$"
+msgstr "SOMO 到 VMO 的激发 - $\\left| \\Phi_t^{a-} \\right\\rangle$"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:579
+#, python-brace-format
+msgid "DOMO to VMO excitations - $\\left| \\Phi_i^{a-} \\right\\rangle$"
+msgstr "DOMO 到 VMO 的激发 - $\\left| \\Phi_i^{a-} \\right\\rangle$"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:580
+#, python-brace-format
+msgid "SOMO to SOMO excitations - $\\left| \\Phi_t^{u-} \\right\\rangle$"
+msgstr "SOMO 到 SOMO 的激发 - $\\left| \\Phi_t^{u-} \\right\\rangle$"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:583
+msgid ""
+"Depending on the ground state multiplicity and/or occupation of the involved"
+" orbitals, some excitations are not possible. The program automatically "
+"includes only the allowed excitations into the respective multiplicities."
+msgstr "取决于基态自旋多重度以及相关轨道的占据情况，某些激发是不可能发生的。程序会自动只把允许的激发纳入相应的多重度。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:588
+msgid ""
+"Inclusion of configuration state functions with higher or lower multiplicity"
+" is invoked with the keywords `DoLowerMult` and `DoHigherMult`, "
+"respectively."
+msgstr "包含较低或较高多重度的组态态函数分别由关键字 `DoLowerMult` 和 `DoHigherMult` 调用。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:599
+msgid ""
+"The program will conduct a separate Davidson procedure for each "
+"multiplicity. Subsequently it gives the excitation energies and compositions"
+" of the calculated excited states for all included multiplicities."
+msgstr "程序会对每个多重度分别执行一次 Davidson 流程，随后给出所有纳入的多重度下所计算激发态的激发能和组成。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:604
+#, python-brace-format
+msgid "Here is an example calculation of L-edge XAS on \\[FeCl$_4$\\]$^{2-}$:"
+msgstr "下面是对 \\[FeCl$_4$\\]$^{2-}$ 进行 L 边 XAS 计算的示例："
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:647
+#, python-brace-format
+msgid ""
+"After all CI calculations are finished, the program gives a list of all "
+"calculated roots with their excitation energies and their multiplicities. It"
+" is this number that will be referred to as label $I$ in the decomposition "
+"of spin-orbit coupled states in the basis $\\left| \\Psi_{I}^{SM} "
+"\\right\\rangle$. It is very important to note, that when states with "
+"different multiplicities are calculated this number might deviate from the "
+"number that appears in the respective CI part of the output. If one gets "
+"confused about the numbering of the states, the state energies might act as "
+"a guideline through the output of the program."
+msgstr ""
+"所有 CI 计算完成后，程序会列出所有计算得到的根及其激发能和多重度。在对以 $\\left| \\Psi_{I}^{SM} "
+"\\right\\rangle$ 为基的自旋轨道耦合态进行分解时，标记 $I$ "
+"指的正是这个编号。必须非常注意：当计算了不同多重度的态时，这个编号可能与输出中相应 CI "
+"部分出现的编号不一致。如果对态的编号感到困惑，可以借助各态的能量在程序输出中加以辨别。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:731
+msgid ""
+"Without SOC the spin exclusion rule applies which means that only excited "
+"states with a total spin equal to the ground state spin ($S' = S$) give rise"
+" to non-vanishing intensities. Hence, only these transitions are listed in "
+"the spectra before SOC."
+msgstr ""
+"在没有 SOC 时，自旋排除规则适用，即只有总自旋等于基态自旋（$S' = S$）的激发态才给出非零强度。因此，SOC 之前的光谱中只列出这些跃迁。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:785
+msgid ""
+"After calculation of SOC in the basis of all calculated ROCIS roots, the "
+"program prints out the composition of the spin-orbit coupled states (if "
+"`PrintLevel` \\>2) and the corresponding absorption spectrum."
+msgstr ""
+"在以所有计算得到的 ROCIS 根为基完成 SOC 计算后，程序会打印自旋轨道耦合态的组成（若 `PrintLevel` \\>2）及相应的吸收光谱。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:910
+#, python-brace-format
+msgid ""
+"The obtained spectra can be prepared for ploting with the use of "
+"`orca_mapspc`. Check section {ref}`sec:utilities.mapspc` for details."
+msgstr "得到的光谱可以用 `orca_mapspc` 进行绘图前的处理。详细信息见 {ref}`sec:utilities.mapspc` 一节。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:914
+msgid "Resonant Inelastic Scattering Spectroscopy"
+msgstr "共振非弹性散射光谱"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:919
+msgid "General"
+msgstr "概述"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:921
+msgid ""
+"Starting from ORCA version 4.0 ROCIS module can be used to calculate RIXS "
+"spectra"
+msgstr "从 ORCA 4.0 版开始，ROCIS 模块可用于计算 RIXS 光谱"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:924
+msgid ""
+"The present implementation is directly based on the Kramers Heisenerg Dirac "
+"(KDH) expression formula for near resonant and resonant conditions"
+msgstr "本实现直接基于近共振与共振条件下的 Kramers-Heisenberg-Dirac（KDH）表达式"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:927
+msgid ""
+"\\left|{ {\\alpha _{\\rho \\lambda } }({E_{ex} },{E_{sc} }) } "
+"\\right|_{Total}^2 = { \\sum\\limits_F { \\left|{ \\sum\\limits_V { "
+"\\frac{{\\left\\langle F \\right|{ m_\\rho }\\left| V "
+"\\right\\rangle\\left\\langle V \\right|{ m_\\lambda }\\left| I "
+"\\right\\rangle} }{{{E_{VI} } - { E_{ex} } - i\\frac{1}{2}{\\Gamma _V} }} } "
+"} \\right|} ^2}\\left\\{{ \\frac{{{\\Gamma _F} }}{{{{({E_{FV} } - { E_{ex} }"
+" + { E_{sc} }) }^2} + \\frac{1}{4}{\\Gamma _F}^2} }} \\right\\}"
+msgstr ""
+"\\left|{ {\\alpha _{\\rho \\lambda } }({E_{ex} },{E_{sc} }) } "
+"\\right|_{Total}^2 = { \\sum\\limits_F { \\left|{ \\sum\\limits_V { "
+"\\frac{{\\left\\langle F \\right|{ m_\\rho }\\left| V "
+"\\right\\rangle\\left\\langle V \\right|{ m_\\lambda }\\left| I "
+"\\right\\rangle} }{{{E_{VI} } - { E_{ex} } - i\\frac{1}{2}{\\Gamma _V} }} } "
+"} \\right|} ^2}\\left\\{{ \\frac{{{\\Gamma _F} }}{{{{({E_{FV} } - { E_{ex} }"
+" + { E_{sc} }) }^2} + \\frac{1}{4}{\\Gamma _F}^2} }} \\right\\}"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:929
+msgid ""
+"\\left|{ {\\alpha _{\\rho \\lambda } }({E_{ex} },{E_{sc} },V) } "
+"\\right|_{resonant}^2 = \\sum\\limits_F { {{\\left|{ \\left\\langle F "
+"\\right|{ m_\\rho }\\left| V \\right\\rangle} \\right|}^2}{{\\left|{ "
+"\\left\\langle V \\right|{ m_\\lambda }\\left| I \\right\\rangle} "
+"\\right|}^2} } f({E_{VI} },{E_{FV} },{E_{ex} },{E_{sc} },{\\Gamma "
+"_V},{\\Gamma _F})"
+msgstr ""
+"\\left|{ {\\alpha _{\\rho \\lambda } }({E_{ex} },{E_{sc} },V) } "
+"\\right|_{resonant}^2 = \\sum\\limits_F { {{\\left|{ \\left\\langle F "
+"\\right|{ m_\\rho }\\left| V \\right\\rangle} \\right|}^2}{{\\left|{ "
+"\\left\\langle V \\right|{ m_\\lambda }\\left| I \\right\\rangle} "
+"\\right|}^2} } f({E_{VI} },{E_{FV} },{E_{ex} },{E_{sc} },{\\Gamma "
+"_V},{\\Gamma _F})"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:931
+msgid ""
+"\\left|{ {\\alpha _{\\rho \\lambda } }({E_{VI} },{E_{sc} }) } "
+"\\right|_{Direct}^2 = \\sum\\limits_V { \\left|{ {\\alpha _{\\rho \\lambda }"
+" }({E_{VI} },{E_{sc} },V) } \\right|_{resonant}^2}"
+msgstr ""
+"\\left|{ {\\alpha _{\\rho \\lambda } }({E_{VI} },{E_{sc} }) } "
+"\\right|_{Direct}^2 = \\sum\\limits_V { \\left|{ {\\alpha _{\\rho \\lambda }"
+" }({E_{VI} },{E_{sc} },V) } \\right|_{resonant}^2}"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:933
+msgid ""
+"The resonance scattering cross section for total and direct cases, averaged "
+"over all orientations of the molecule and integrated over all directions and"
+" polarizations of scattered radiation is given in equations:"
+msgstr "总情形和直接情形的共振散射截面（对分子的所有取向平均，并对散射辐射的所有方向和偏振积分）由下列方程给出："
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:938
+msgid ""
+"\\sigma _{_{RXES} }^{Total}({E_{ex} },{E_{sc} }) = \\frac{{8\\pi "
+"E_{sc}^3{E_{ex} }} }{{9{c^4} }}\\sum\\limits_{\\rho ,\\lambda  = x,y,z} { "
+"\\left|{ {\\alpha _{\\rho \\lambda } }({E_{ex} },{E_{sc} }) } "
+"\\right|_{Total}^2}"
+msgstr ""
+"\\sigma _{_{RXES} }^{Total}({E_{ex} },{E_{sc} }) = \\frac{{8\\pi "
+"E_{sc}^3{E_{ex} }} }{{9{c^4} }}\\sum\\limits_{\\rho ,\\lambda  = x,y,z} { "
+"\\left|{ {\\alpha _{\\rho \\lambda } }({E_{ex} },{E_{sc} }) } "
+"\\right|_{Total}^2}"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:940
+msgid ""
+"\\sigma _{_{RXES} }^{Direct}({E_{ex} },{E_{sc} }) = \\frac{{8\\pi "
+"E_{sc}^3{E_{ex} }} }{{9{c^4} }}\\sum\\limits_{\\rho ,\\lambda  = x,y,z} { "
+"\\left|{ {\\alpha _{\\rho \\lambda } }({E_{ex} },{E_{sc} }) } "
+"\\right|_{Direct}^2}"
+msgstr ""
+"\\sigma _{_{RXES} }^{Direct}({E_{ex} },{E_{sc} }) = \\frac{{8\\pi "
+"E_{sc}^3{E_{ex} }} }{{9{c^4} }}\\sum\\limits_{\\rho ,\\lambda  = x,y,z} { "
+"\\left|{ {\\alpha _{\\rho \\lambda } }({E_{ex} },{E_{sc} }) } "
+"\\right|_{Direct}^2}"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:942
+msgid ""
+"Interference effects can be then derived in a straightforward way from "
+"equation:"
+msgstr "随后可以直接由方程得到干涉效应："
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:945
+#, python-brace-format
+msgid ""
+"\\sigma _{RXES}^{interference}(E_{ex}^{},E_{sc}^{}) = \\sigma "
+"_{RXES}^{Total}(E_{ex}^{},E_{sc}^{}) - \\sigma "
+"_{RXES}^{Direct}(E_{ex}^{},E_{sc}^{})"
+msgstr ""
+"\\sigma _{RXES}^{interference}(E_{ex}^{},E_{sc}^{}) = \\sigma "
+"_{RXES}^{Total}(E_{ex}^{},E_{sc}^{}) - \\sigma "
+"_{RXES}^{Direct}(E_{ex}^{},E_{sc}^{})"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:947
+msgid ""
+"In order to access RIXS spectroscopy in the ROCIS module one needs in "
+"addition to specify a 2nd donor space. This is specified by defining an "
+"OrbWin array with 6 elements: The first four elements define the ranges of "
+"the two donor spaces while the last two elements the respective acceptor "
+"space range."
+msgstr ""
+"为了在 ROCIS 模块中使用 RIXS 光谱，还需要额外指定第二个施主空间。这通过定义一个含 6 个元素的 OrbWin "
+"数组来完成：前四个元素定义两个施主空间的范围，后两个元素定义相应受主空间的范围。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:957
+msgid ""
+"An important difference with respect to the conventional ROCIS or DFT/ROCIS "
+"calculations is the fact that two donor spaces of very different energy "
+"ranges are involved (e.g. K-edge, L-edge) which requires to restrict "
+"somewhat the acceptor space and saturate it with as many states as possible."
+msgstr ""
+"与常规 ROCIS 或 DFT/ROCIS 计算的一个重要区别在于，这里涉及两个能量范围差别很大的施主空间（例如 K 边、L "
+"边），因此需要适当限制受主空间，并用尽可能多的态使其饱和。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:963
+msgid ""
+"The main calling commands in order to perform a RIXS calculation within both"
+" ROCIS and CASSCF blocks are the following:"
+msgstr "在 ROCIS 和 CASSCF 块内执行 RIXS 计算的主要调用命令如下："
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:966
+msgid ""
+"DoRIXS true. Similar to absorption spectroscopy, this requests the RIXS "
+"calculation to be performed based on the calculated non-relativistic ground "
+"state multiplicity States"
+msgstr "DoRIXS true。与吸收光谱类似，它请求基于计算得到的非相对论基态多重度的各态执行 RIXS 计算。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:970
+msgid ""
+"DoRIXSSOC true. By turning-on this flag the RIXS is calculated by taking in "
+"account the relativistically corrected Ms States."
+msgstr "DoRIXSSOC true。打开该标志后，RIXS 的计算将把经相对论校正的 Ms 态考虑在内。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:973
+msgid ""
+"DoElastic true. This flag indicates whether the resonant condition in which "
+"the initial and Final states coincide should be taken into account. Note "
+"that the intensity of this spectral feature might be overestimated as "
+"presently the non resonant terms are not treated"
+msgstr "DoElastic true。该标志指示是否应考虑初态与末态相重合的共振条件。注意，由于目前未处理非共振项，这一光谱特征的强度可能被高估"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:978
+msgid "The respective ROCIS input reads then as follows:"
+msgstr "相应的 ROCIS 输入如下所示："
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1001
+msgid ""
+"When running the calculation one can monitor if the requested NRoots were "
+"sufficient enough to select the states dominated by both the donor orbital "
+"spaces"
+msgstr "运行计算时，可以检查所请求的 NRoots 是否足够多，能否选出由两个施主轨道空间主导的态"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1022
+msgid ""
+"If that is not the case the respective RIXS calculations will not be "
+"performed and a Warning Message will be generated:"
+msgstr "如果不满足这一条件，将不会执行相应的 RIXS 计算，并生成一条警告信息："
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1035
+msgid ""
+"A successful run on the other hand will generate the following messages for "
+"RIXS and RIXSSOC calculations."
+msgstr "而成功运行时，RIXS 和 RIXSSOC 计算会生成以下信息。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1066
+msgid ""
+"In both cases the number of involved Initial, Final and Intermediate states "
+"is specified explicitly."
+msgstr "在两种情形下，所涉及的初态、末态和中间态的数目都被明确给出。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1069
+msgid ""
+"For example in the case of RIXSSOC 2 Ms Ground states, 78 Intermediate "
+"states and 214 Final states are involved. Then the RIXS cross section for "
+"elastic and inelastic scattering will be generated by 432 (2\\*(2+214)) "
+"Ground-Final State-Pairs and 78 Intermediate States per Ground-Final state "
+"pair."
+msgstr ""
+"例如在 RIXSSOC 情形中，涉及 2 个 Ms 基态、78 个中间态和 214 个末态。此时弹性和非弹性散射的 RIXS 截面将由 "
+"432（2\\*(2+214)）个基态-末态对和每个基态-末态对 78 个中间态生成。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1076
+msgid "Processing the spectra with `orca_mapspc`"
+msgstr "用 `orca_mapspc` 处理光谱"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1078
+msgid "By calling `orca_mapspc` with the following keywords:"
+msgstr "用以下关键字调用 `orca_mapspc`："
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1085
+msgid ""
+"The program will process the `test.el_inel.rocis.rixssoc` file with the "
+"following parameters:"
+msgstr "程序将按以下参数处理 `test.el_inel.rocis.rixssoc` 文件："
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1088
+msgid "Energy range along x : 871-876 eV"
+msgstr "沿 x 的能量范围：871-876 eV"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1090
+msgid "Energy range along y: -1-34 eV"
+msgstr "沿 y 的能量范围：-1-34 eV"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1092
+msgid "-l indicates Lorentzian broadening"
+msgstr "-l 表示 Lorentzian 展宽"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1094
+msgid "Width along x (gamma): 0.4 eV"
+msgstr "沿 x 的宽度（gamma）：0.4 eV"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1096
+msgid "Width along y (gamma): 0.4 eV"
+msgstr "沿 y 的宽度（gamma）：0.4 eV"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1098
+msgid "Points along x: 125"
+msgstr "沿 x 的点数：125"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1100
+msgid "Points along y:125"
+msgstr "沿 y 的点数：125"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1102
+msgid "Shift to be applied along Incident energy/Emission axis: 20 eV"
+msgstr "沿入射能量/发射轴施加的位移：20 eV"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1104
+msgid ""
+"The y axis will be Energy Transfer axis. If -eaxis2 is the y axis will be "
+"then Emission Energy axis"
+msgstr "y 轴将为能量转移轴。若给定 -eaxis2，则 y 轴将为发射能量轴"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1107
+msgid "All this information is printed during the data processing:"
+msgstr "所有这些信息都会在数据处理过程中打印出来："
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1157
+msgid ""
+"Successful run will generate the following files: The RIXS planes of the "
+"Total, Direct and Interference RIXS intensity as indicated in the above "
+"equations:"
+msgstr ""
+"成功运行将生成以下文件：即上式所示的总（Total）、直接（Direct）与干涉（Interference）RIXS 强度的 RIXS 平面图："
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1167
+msgid ""
+"In addition one obtains the integrated spectra at constant Incident energies"
+" (CIE):"
+msgstr "此外还可以得到固定入射能量（CIE）下的积分光谱："
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1174
+msgid "as well as at constant Emission/Energy Transfer energies (CEE/CET):"
+msgstr "以及固定发射/能量转移能量（CEE/CET）下的积分光谱："
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1183
+msgid ""
+"DFT/ROCIS calculated RIXS planes for ${[Cu{(N{H_3})_4}]^{2 - } }$. Left: "
+"Total RIXS Intensity, Middle: Direct RIXS intensity and Right: Interference "
+"RIXS intensity. Lorentzian lineshape broadening with constant widths along "
+"Incident and Energy Transfer axis (0.5 and 0.2 eV respectively) were used "
+"throughout."
+msgstr ""
+"${[Cu{(N{H_3})_4}]^{2 - } }$ 的 DFT/ROCIS 计算 RIXS 平面图。左：总 RIXS 强度；中：直接 RIXS "
+"强度；右：干涉 RIXS 强度。全程采用沿入射能量轴和能量转移轴宽度恒定的 Lorentzian 线型展宽（分别为 0.5 和 0.2 eV）。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1192
+msgid "Generating Cuts"
+msgstr "生成切片"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1194
+msgid "Cuts along x and y axis can be generated with two ways:"
+msgstr "可以用两种方式生成沿 x 轴和 y 轴的切片："
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1196
+msgid ""
+"1\\) At first, this action can be performed by adding the following "
+"keywords: `uex` and `udw` accounting for generating cuts at constant "
+"Incident Energies (CIE) and at constant Emission (CEE)/or at constant Energy"
+" Transfer (CET) respectively, together with the desired number of cuts."
+msgstr ""
+"1\\) 首先，可以通过添加以下关键字来实现：`uex` 和 "
+"`udw`，分别用于生成固定入射能量（CIE）以及固定发射（CEE）/或固定能量转移（CET）的切片，同时给出所需的切片数目。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1202
+msgid ""
+"2\\) Alternatively, the energies of the desired cuts can be specified as "
+"lists in the files udex.inp (user defined excitations) udem.inp (user "
+"defined emissions)"
+msgstr "2\\) 或者，也可以在文件 udex.inp（用户定义激发）和 udem.inp（用户定义发射）中以列表形式指定所需切片的能量"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1206
+msgid "For example if in udex.inp one specifies:"
+msgstr "例如，如果在 udex.inp 中指定："
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1213
+msgid "and for the cuts along Energy Transfer axis one just specify -udw3"
+msgstr "而对于沿能量转移轴的切片，只需指定 -udw3"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1220
+msgid "Then at the end one gets:"
+msgstr "最后将得到："
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1242
+msgid ""
+"The files `*_rxes_fs.dat` are RXES spectra containing all individual "
+"contributions from all Final states together with the Direct, the Total and "
+"the Interference contributions at the given constant Incident Energy."
+msgstr ""
+"文件 `*_rxes_fs.dat` 为 RXES 光谱，包含在给定固定入射能量下来自所有末态的全部各自贡献以及 Direct、Total 和 "
+"Interference 贡献。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1247
+msgid ""
+"Similarly, the `*_rxes_vs.dat` are RXES spectra containing individual "
+"contributions of the Intermediate states, together with the Direct the Total"
+" and the Interference contributions at the given constant Incident Energy"
+msgstr ""
+"类似地，`*_rxes_vs.dat` 为 RXES 光谱，包含在给定固定入射能量下各中间态的各自贡献以及 Direct、Total 和 "
+"Interference 贡献"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1252
+msgid ""
+"Likewise, the respective `*_xas_fs.dat` and `*_xas_vs.dat` are XAS type "
+"spectra with individual contributions at a given constant Emission or Energy"
+" transfer Energy"
+msgstr ""
+"同样，相应的 `*_xas_fs.dat` 和 `*_xas_vs.dat` 为 XAS 型光谱，包含在给定固定发射能量或能量转移能量下的各自贡献"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1256
+msgid "These files are Energy vs Intensity files and read like:"
+msgstr "这些文件为能量-强度文件，格式如下："
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1258
+msgid "1\\) for `*fs.dat`"
+msgstr "1\\) 针对 `*fs.dat`"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1264
+msgid "2\\) for `*vs.dat`"
+msgstr "2\\) 针对 `*vs.dat`"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1270
+msgid ""
+"In the first case S -1(0-0) represents the individual contribution of a "
+"given Ground-Final state pair. The numbering follows the numbering of the "
+"output file e.g.:"
+msgstr "在第一种情况下，S -1(0-0) 表示给定基态-末态对的各自贡献。编号遵循输出文件的编号，例如："
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1280
+msgid "Hence, in this case S -1 represents the elastic scattering intensity."
+msgstr "因此，在这种情形下 S -1 表示弹性散射强度。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1282
+msgid ""
+"In the second case S -1(45) represents the individual contribution of a "
+"given Intermediate state."
+msgstr "在第二种情况下，S -1(45) 表示给定中间态的各自贡献。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1291
+msgid ""
+"In this case S -1 represents the intensity contribution of the first "
+"Intermediate state."
+msgstr "在这种情形下，S -1 表示第一个中间态的强度贡献。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1294
+msgid ""
+"Starting from ORCA 4.2 in every RIXS requested calculation the Off resonant "
+"XES spectrum is automatically generated in every RIXS requested calculation."
+msgstr "从 ORCA 4.2 开始，在每个请求 RIXS 的计算中都会自动生成非共振 XES 光谱。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1344
+msgid ""
+"Hence also the myfile-rixs.out file can also be processed with the "
+"`orca_mapspc` to generate the respective XES spectra:"
+msgstr "因此，myfile-rixs.out 文件也可以用 `orca_mapspc` 处理，以生成相应的 XES 光谱："
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1352
+msgid "ROCIS Magnetic Properties"
+msgstr "ROCIS 磁性质"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1356
+msgid ""
+"Several magnetic properies are availiable in the ROCIS method Including "
+"g-tensors (G-Matrix), zero field splittings (ZFS), hyperfine couplings "
+"(HFCs) and electric field gradients (EFGs)."
+msgstr "ROCIS 方法可以提供多种磁性质，包括 g 张量（G-Matrix）、零场分裂（ZFS）、超精细耦合（HFC）和电场梯度（EFG）。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1360
+#, python-brace-format
+msgid ""
+"The g-tensors as well as the zfs are calculated on the basis of the "
+"Effective Hamiltonian as well in the sum over states (SOS) framework. HFCs "
+"are calculated in the SOS framework while EFGs are calculated as expectation"
+" values. Please consult also the respective discussion in the MRCI chapter "
+"(section {ref}`sec:modelchemistries.mrci`)"
+msgstr ""
+"g 张量和 ZFS 基于有效哈密顿量以及态求和（sum-over-states，SOS）框架计算。HFC 在 SOS 框架内计算，而 EFG "
+"则作为期望值计算。另请参阅 MRCI 一章（{ref}`sec:modelchemistries.mrci` 一节）中的相关讨论"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1380
+msgid "This will enter the calculation in the ROCIS Spin Hamiltonian section"
+msgstr "这将使计算进入 ROCIS 自旋哈密顿量部分"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1389
+msgid "Natural Transition Orbitals/ Natural Difference Orbitals"
+msgstr "自然跃迁轨道/自然差分轨道"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1393
+#, python-brace-format
+msgid ""
+"Likewise to CIS and TD-DFT (section "
+"{ref}`sec:spectroscopyproperties.tddft.natTransOrb`) The nature of the "
+"calculated excited states in ROCIS and DFT/ROCIS can be analyzed by using "
+"the Natural Transition Orbitals (NTO) or Natural Difference Orbitals (NDO) "
+"machineries.{cite}`felix2014`"
+msgstr ""
+"与 CIS 和 TD-DFT（见 {ref}`sec:spectroscopyproperties.tddft.natTransOrb` "
+"一节）类似，ROCIS 和 DFT/ROCIS "
+"中计算的激发态的性质可以用自然跃迁轨道（NTO）或自然差分轨道（NDO）机制进行分析。{cite}`felix2014`"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1400
+msgid ""
+"The NTO analysis is based on the transition density between ground and "
+"excited states. Hence is valid for singly excited states and for states of "
+"the same multiplicity."
+msgstr "NTO 分析基于基态与激发态之间的跃迁密度，因此只对单激发态以及多重度相同的态有效。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1404
+msgid ""
+"The NDO analysis on the otherhand is somewhat more flexible in this respect "
+"as it is based on the difference density between ground and excited states."
+msgstr "而 NDO 分析在这方面更为灵活，因为它基于基态与激发态之间的差分密度。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1408
+msgid ""
+"Presently, only one analysis (NTO or NDO) can be performed at a time while "
+"when both flags are on the NTO analysis switches off."
+msgstr "目前每次只能执行一种分析（NTO 或 NDO）；当两个标志都打开时，NTO 分析会被关闭。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1412
+msgid ""
+"To request for NTOs or NDOs the user needs to provide which states are to be"
+" calculated:"
+msgstr "要请求 NTO 或 NDO，用户需要提供要计算哪些态："
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1425
+msgid "Which gives:"
+msgstr "结果如下："
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1463
+#, python-brace-format
+msgid ""
+"For closed shell cases the orbitals are save in similar way to TDDFT and CIS"
+" (section {ref}`sec:spectroscopyproperties.tddft.natTransOrb`). In the case "
+"of open shell cases for convenience donor orbitals are saved with orbital "
+"operator 0 while acceptor orbitals with orbital operator 1. This needs to be"
+" specified in the `orca_plot` program and should not be confused with the "
+"`spin-up` and `spin-down` orbitals in the UHF and UKS cases."
+msgstr ""
+"对于闭壳层情形，轨道以与 TDDFT 和 CIS 类似的方式保存（见 "
+"{ref}`sec:spectroscopyproperties.tddft.natTransOrb` "
+"一节）。对于开壳层情形，为方便起见，施主轨道以轨道算符 0 保存，而受主轨道以轨道算符 1 保存。这需要在 `orca_plot` 程序中指定，且不应与"
+" UHF 和 UKS 情形下的 `spin-up` 和 `spin-down` 轨道相混淆。"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1472
+msgid "Keyword List"
+msgstr "关键字列表"
+
+#: ../../source/contents/spectroscopyproperties/rocis.md:1483
+#, python-format
+msgid "`%rocis` block input keywords."
+msgstr "`%rocis` 块输入关键字。"

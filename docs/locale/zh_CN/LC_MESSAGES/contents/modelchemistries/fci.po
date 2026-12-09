@@ -1,0 +1,222 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/modelchemistries/fci.md:4
+msgid "Full Configuration Interaction"
+msgstr "完全组态相互作用"
+
+#: ../../source/contents/modelchemistries/fci.md:6
+#, python-brace-format
+msgid ""
+"ORCA provides several exact and approximate approaches to tackle the full "
+"configuration interaction (FCI) problem. These methods are accessible via "
+"the CASSCF module (see Section {ref}`sec:modelchemistries.casscf`) or the "
+"ICE module (described in Section {ref}`sec:modelchemistries.iceci`)."
+msgstr ""
+"ORCA 提供了多种精确和近似的方法来处理完全组态相互作用（FCI）问题。这些方法可通过 CASSCF 模块（参见 "
+"{ref}`sec:modelchemistries.casscf` 节）或 ICE 模块（在 "
+"{ref}`sec:modelchemistries.iceci` 节中介绍）使用。"
+
+#: ../../source/contents/modelchemistries/fci.md:9
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/contents/modelchemistries/fci.md:11
+#, python-format
+msgid ""
+"In the following, we compute the FCI energy of the lithium hydride molecule "
+"using the CASSCF module, where a typical input requires the declaration of "
+"an active space. The latter defines the number of active electrons and "
+"orbitals, which are evaluated with the FCI ansatz. In the special case that "
+"all electrons and orbitals are treated with the FCI ansatz, we can use the "
+"keyword `DoFCI` in the `%casscf` block and let the program set the active "
+"space accordingly. In this example, we focus on the singlet ground state. "
+"Note that excited states for arbitrary multiplicities can be computed with "
+"the keywords `Mult` and `NRoots`. The FCI approach is invariant to orbital "
+"rotations and thus orbital optimization is skipped in the CASSCF module. "
+"Nevertheless, it is important to employ a set of meaningful orbitals, e.g. "
+"from a converged Hartree-Fock calculation, to reduce the number of FCI "
+"iterations."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/fci.md:23
+msgid ""
+"The output of the Hartree-Fock calculation also reports on the total number "
+"of electrons and orbitals in your system (see snippet below)."
+msgstr "Hartree-Fock 计算的输出还会报告体系中电子和轨道的总数（参见下面的输出片段）。"
+
+#: ../../source/contents/modelchemistries/fci.md:30
+msgid ""
+"In the given example, there are 4 electrons in 20 orbitals, which is a "
+"CAS(4,20). Reading the converged RHF orbitals, we can start the FCI "
+"calculation."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/fci.md:50
+msgid ""
+"The output reports on the detailed CI settings, the number of configuration "
+"state functions (CSFs), and the CI convergence thresholds."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/fci.md:73
+msgid ""
+"The program then prints the actual CI iterations, the final energy, and the "
+"composition of the wave function in terms of configurations (CFGs)."
+msgstr "随后程序会打印实际的 CI 迭代、最终能量，以及以组态（CFG）表示的波函数组成。"
+
+#: ../../source/contents/modelchemistries/fci.md:117
+#, python-brace-format
+msgid ""
+"Aside from energies, the CASSCF module offers a number of properties "
+"(g-tensors, ZFS, ...), which are described in Section "
+"{ref}`sec:modelchemistries.casscf.properties`."
+msgstr ""
+"除能量之外，CASSCF 模块还提供若干性质（g 张量、ZFS 等），在 "
+"{ref}`sec:modelchemistries.casscf.properties` 节中介绍。"
+
+#: ../../source/contents/modelchemistries/fci.md:119
+#, python-brace-format
+msgid ""
+"The exact solution of the FCI problem has very steep scaling and is thus "
+"limited to smaller problems (at most active spaces of 16 electrons in 16 "
+"orbitals). Larger systems are accessible with approximate solutions, e.g. "
+"with the density matrix renormalization group approach (DMRG), described in "
+"Section {ref}`sec:modelchemistries.dmrg`, or the iterative configuration "
+"expansion (ICE) reported in Section {ref}`sec:modelchemistries.iceci`. For "
+"fun, we repeat the calculation with the ICE-CI ansatz, which offers a more "
+"traditional approach to get an approximate full-CI result."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/fci.md:140
+#, python-brace-format
+msgid ""
+"The single most important parameter to control the accuracy is `TGen`. It is"
+" printed with the more refined settings in the output. We note in passing "
+"that the wave function expansion and its truncation can be carried out in "
+"the basis of CSFs, configurations, or determinants. The different strategies"
+" are discussed in detail by Chilkuri *et al.* "
+"{cite}`chilkuri_ice1,chilkuri_ice2`."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/fci.md:230
+#, python-brace-format
+msgid ""
+"With Hartree-Fock orbitals and the default settings, the ICE converges in 3 "
+"macroiterations to an energy of $-8.048134047513~E_\\text{h}$. The deviation"
+" from the exact solution is just $3.8 \\times 10^{-6}~E_\\text{h}$ in this "
+"example."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/fci.md:233
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/modelchemistries/fci.md:238
+#, python-format
+msgid "`%casscf` block input keywords relevant for FCI calculations."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/fci.md:242
+#: ../../source/contents/modelchemistries/fci.md:267
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/modelchemistries/fci.md:243
+#: ../../source/contents/modelchemistries/fci.md:268
+msgid "Option"
+msgstr "选项"
+
+#: ../../source/contents/modelchemistries/fci.md:244
+#: ../../source/contents/modelchemistries/fci.md:269
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/modelchemistries/fci.md:246
+msgid "`DoFCI`"
+msgstr "`DoFCI`"
+
+#: ../../source/contents/modelchemistries/fci.md:247
+msgid "`true`"
+msgstr "`true`"
+
+#: ../../source/contents/modelchemistries/fci.md:248
+#, python-format
+msgid ""
+"Automatically choose the full active space and solve the FCI problem in the "
+"`%casscf` module"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/fci.md:250
+msgid "`Mult`"
+msgstr "`Mult`"
+
+#: ../../source/contents/modelchemistries/fci.md:251
+#: ../../source/contents/modelchemistries/fci.md:255
+#: ../../source/contents/modelchemistries/fci.md:272
+#: ../../source/contents/modelchemistries/fci.md:276
+msgid "`<int>`"
+msgstr "`<int>`"
+
+#: ../../source/contents/modelchemistries/fci.md:252
+msgid "Define the spin multiplicity of the target state"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/fci.md:254
+msgid "`NRoots`"
+msgstr "`NRoots`"
+
+#: ../../source/contents/modelchemistries/fci.md:256
+msgid "Define the number of roots to compute"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/fci.md:263
+#, python-format
+msgid "`%ice` block input keywords relevant for approximate FCI calculations."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/fci.md:271
+msgid "`NEl`"
+msgstr "`NEl`"
+
+#: ../../source/contents/modelchemistries/fci.md:273
+msgid "Define the number of active electrons"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/fci.md:275
+msgid "`NOrb`"
+msgstr "`NOrb`"
+
+#: ../../source/contents/modelchemistries/fci.md:277
+msgid "Define the number of active orbitals"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/fci.md:279
+msgid "`TGen`"
+msgstr "`TGen`"
+
+#: ../../source/contents/modelchemistries/fci.md:280
+msgid "`<real>`"
+msgstr "`<real>`"
+
+#: ../../source/contents/modelchemistries/fci.md:281
+msgid "Generator selection threshold controlling the ICE accuracy"
+msgstr ""

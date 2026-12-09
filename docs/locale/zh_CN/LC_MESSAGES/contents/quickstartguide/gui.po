@@ -1,0 +1,107 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/quickstartguide/gui.md:4
+msgid "Graphical User Interfaces (GUI)"
+msgstr "图形用户界面（GUI）"
+
+#: ../../source/contents/quickstartguide/gui.md:8
+#, python-brace-format
+msgid ""
+"Currently, there is no native graphical user interface (GUI) developed by "
+"the ORCA developers. However, there are several programs that provide "
+"functionalities to create ORCA inputs and read, and visualize ORCA output "
+"files. Some useful programs are outlined in "
+"{numref}`tab:quickstartguide.gui.programlist` and some applications can be "
+"found at the [ORCA tutorials "
+"website](https://www.faccts.de/docs/orca/tutorials/)."
+msgstr ""
+
+#: ../../source/contents/quickstartguide/gui.md:11
+msgid ""
+"None of the programs mentioned are developed by the ORCA team. We can "
+"therefore not guarantee their functionality. Please contact the developers "
+"of the respective program in case of problems and feature requests."
+msgstr "上述程序均非 ORCA 团队开发，因此我们无法保证其功能。如遇问题或有功能需求，请联系相应程序的开发者。"
+
+#: ../../source/contents/quickstartguide/gui.md:17
+msgid "Selected programs that may be used as GUI to ORCA."
+msgstr "可用作 ORCA 图形界面的部分程序。"
+
+#: ../../source/contents/quickstartguide/gui.md:22
+msgid "Program"
+msgstr "程序"
+
+#: ../../source/contents/quickstartguide/gui.md:23
+msgid "Platform"
+msgstr "平台"
+
+#: ../../source/contents/quickstartguide/gui.md:24
+msgid "Comment"
+msgstr "说明"
+
+#: ../../source/contents/quickstartguide/gui.md:25
+msgid "[Avogadro 2](https://two.avogadro.cc/index.html)"
+msgstr "[Avogadro 2](https://two.avogadro.cc/index.html)"
+
+#: ../../source/contents/quickstartguide/gui.md:26
+#: ../../source/contents/quickstartguide/gui.md:29
+msgid "Windows, Linux, MacOS"
+msgstr "Windows、Linux、MacOS"
+
+#: ../../source/contents/quickstartguide/gui.md:27
+msgid ""
+"3D molecule builder, creation of ORCA input, visualization of ORCA outputs."
+msgstr "3D 分子构建，创建 ORCA 输入文件，可视化 ORCA 输出文件。"
+
+#: ../../source/contents/quickstartguide/gui.md:28
+msgid "[ChimeraX](https://www.cgl.ucsf.edu/chimerax/)"
+msgstr "[ChimeraX](https://www.cgl.ucsf.edu/chimerax/)"
+
+#: ../../source/contents/quickstartguide/gui.md:30
+msgid ""
+"Visualization of ORCA outputs. Very powerful visualization suite. The "
+"[SEQCROW](https://github.com/QChASM/SEQCROW) plugin is very useful. It can "
+"be downloaded from the `Tools/More`$\\rightarrow$`Tools` menu."
+msgstr ""
+"可视化 ORCA 输出文件。功能十分强大的可视化套件。[SEQCROW](https://github.com/QChASM/SEQCROW) "
+"插件非常有用，可通过 `Tools/More`$\\rightarrow$`Tools` 菜单下载。"
+
+#: ../../source/contents/quickstartguide/gui.md:31
+msgid "[Chemcraft](https://www.chemcraftprog.com/)"
+msgstr "[Chemcraft](https://www.chemcraftprog.com/)"
+
+#: ../../source/contents/quickstartguide/gui.md:32
+msgid "Windows, Linux"
+msgstr "Windows、Linux"
+
+#: ../../source/contents/quickstartguide/gui.md:33
+msgid ""
+"3D molecule builder, creation of ORCA input, visualization of ORCA outputs. "
+"For Linux, we recommend to use the Windows version via a virtual machine."
+msgstr "3D 分子构建，创建 ORCA 输入文件，可视化 ORCA 输出文件。对于 Linux，我们建议通过虚拟机使用其 Windows 版本。"
+
+#: ../../source/contents/quickstartguide/gui.md:37
+msgid ""
+"The ORCA enhanced version of Avogadro 1 was not further developed or tested "
+"for ORCA 6 and beyond! We recommend to try Avogadro 2 instead."
+msgstr "面向 ORCA 的 Avogadro 1 增强版未再针对 ORCA 6 及更高版本进行开发或测试！我们建议改用 Avogadro 2。"

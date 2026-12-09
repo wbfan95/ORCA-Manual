@@ -1,0 +1,563 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:2
+msgid "Orbital and Density Plots"
+msgstr "轨道与密度绘图"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:4
+msgid ""
+"There are two types of graphics output possible in ORCA - two dimensional "
+"contour plots and three dimensional surface plots. The quantities that can "
+"be plotted are the atomic orbitals, molecular orbitals, natural orbitals, "
+"the total electron density or the total spin density. The graphics is "
+"controlled through the block `%plots`."
+msgstr ""
+"ORCA 有两种图形输出类型——二维等值线图和三维曲面图。可以绘制的量有原子轨道、分子轨道、自然轨道、总电子密度或总自旋密度。图形通过 `%plots`"
+" 块控制。"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:11
+msgid "Contour Plots"
+msgstr "等值线图"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:13
+msgid "The contour plots are controlled via the following variables"
+msgstr "等值线图通过以下变量控制"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:61
+msgid ""
+"The input was:\\ `v1 = 0, 0, 0; v2 = 1, 0, 0; v3 = 0, 1, 0; min1= -8; max1= "
+"8; min2= -8; max2= 8; dim1= 50; dim2=50; Format = HPGL; NCont = 200; Icont ="
+" 1; Skeleton= true; Atoms = true; MO(\"Test-DFT-H2CO+-MO7xy.plt\",7,1);`"
+msgstr ""
+
+#: ../../source/contents/utilitiesvisualization/plots.md:64
+msgid "NOTE:"
+msgstr "注意："
+
+#: ../../source/contents/utilitiesvisualization/plots.md:66
+msgid ""
+"The command `MO(\"MyOrbital-15xy.plt\",15,0);` is to be interpreted as "
+"follows: `MO` means that a MO is to be plotted. \\\"`MyOrbital-15xy.plt`\\\""
+" is the file to be created. `15` is the number of the MO to be drawn "
+"(remember: counting starts at orbital 0!) and `0` is the operator the "
+"orbital belongs to. For a RHF (or RKS) calculation there is only one "
+"operator which has number 0. For a UHF (or UKS) calculation there are two "
+"operators - the spin-up orbitals belong to operator 0 and the spin-down "
+"orbitals belong to operator 1. For ROHF calculations there may be many "
+"operators but at the end all orbitals will be collected in one set of "
+"vectors. Thus the operator is always $=$0 in ROHF."
+msgstr ""
+"命令 `MO(\"MyOrbital-15xy.plt\",15,0);` 应作如下解读：`MO` 表示要绘制一个 "
+"MO。\\\"`MyOrbital-15xy.plt`\\\" 是要创建的文件。`15` 是要绘制的 MO 编号（记住：编号从轨道 0 "
+"开始计数！），`0` 是该轨道所属的算符。对于 RHF（或 RKS）计算，只有一个算符，编号为 0。对于 UHF（或 "
+"UKS）计算，有两个算符——自旋向上的轨道属于算符 0，自旋向下的轨道属于算符 1。对于 ROHF "
+"计算，可能存在多个算符，但最终所有轨道都会汇集到一组向量中。因此在 ROHF 中算符始终为 $=$0。"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:78
+msgid ""
+"The `ELDENS` (plot of the total electron density) and `SPINDENS` (plot of "
+"the total spin density) commands work analogous to the `MO` with the obvious"
+" difference that there is no MO or operator to be defined."
+msgstr ""
+"命令 `ELDENS`（总电子密度图）和 `SPINDENS`（总自旋密度图）的用法与 `MO` 类似，明显区别在于无需定义 MO 或算符。"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:83
+msgid ""
+"Analogous to `ELDENS` and `SPINDENS`, post-HF densities can be selected "
+"using the keyword extended by the respective method. `ELDENSMDCI` / "
+"`SPINDENSMDCI` will plot the MDCI density, of course only if is available. "
+"`ELDENSMP2RE` and `SPINDENSMP2RE` will work with the MP2 relaxed density, "
+"while `ELDENSMP2UR` and `SPINDENSMP2UR` will yield the MP2 unrelaxed "
+"density. The OO-RI-MP2 densities can be requested by `ELDENSOO` or "
+"`SPINDENSOO`. Similarly, AutoCI relaxed densities can be plotted by using "
+"the `ELDENSAUTOCIRE` and `SPINDENSAUTOCIRE` keywords, and the unrelaxed "
+"densities by using `ELDENSAUTOCIUR` and `SPINDENSAUTOCIUR`."
+msgstr ""
+"与 `ELDENS` 和 `SPINDENS` 类似，可以在关键字后加上相应方法名来选择 post-HF 密度。`ELDENSMDCI` / "
+"`SPINDENSMDCI` 将绘制 MDCI 密度（当然前提是它可用）。`ELDENSMP2RE` 和 `SPINDENSMP2RE` 使用 MP2 "
+"弛豫密度，而 `ELDENSMP2UR` 和 `SPINDENSMP2UR` 则给出 MP2 未弛豫密度。OO-RI-MP2 密度可通过 "
+"`ELDENSOO` 或 `SPINDENSOO` 请求。类似地，AutoCI 弛豫密度可使用 `ELDENSAUTOCIRE` 和 "
+"`SPINDENSAUTOCIRE` 关键字绘制，未弛豫密度可使用 `ELDENSAUTOCIUR` 和 `SPINDENSAUTOCIUR` 绘制。"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:94
+msgid ""
+"The `UNO` option plots natural orbitals of the UHF wavefunction (if they are"
+" available). No operator can be given for this command because there is only"
+" one set of UHF-NOs. Similarly, using `UCO` option can be used to plot the "
+"UHF corresponding orbitals."
+msgstr ""
+"`UNO` 选项绘制 UHF 波函数的自然轨道（如果可用）。该命令不能指定算符，因为只有一组 UHF-NO。类似地，`UCO` 选项可用于绘制 UHF "
+"对应轨道。"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:99
+msgid ""
+"If the program cannot find the plot module (\"Bad command or filename\") try"
+" to use `ProgPlot=\"orca_plot.exe\"` in the `%method` block or point to the "
+"explicit path."
+msgstr ""
+"如果程序找不到绘图模块（“Bad command or filename”），请尝试在 `%method` 块中使用 "
+"`ProgPlot=\"orca_plot.exe\"` 或指定明确的路径。"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:103
+msgid ""
+"The defining vectors `v2` and `v3` are required to be orthonormal. The "
+"program will use a Schmidt orthonormalization of `v3` with respect to `v2` "
+"to ensure orthonormality. If you do not like this make sure that the input "
+"vectors are already orthogonal."
+msgstr ""
+"定义向量 `v2` 和 `v3` 必须正交归一。程序会对 `v3` 相对于 `v2` 做 Schmidt "
+"正交归一化，以保证正交归一性。如果不希望如此，请确保输入的向量本身已经正交。"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:108
+msgid ""
+"`at1`, `at2` and `at3` can be used instead of `v1`, `v2` and `v3`. In this "
+"case say `v1` is taken as the coordinates of atom `at1`. Mixed definitions "
+"where say `v2` is explicitly given and say `v3` is defined through `at3` are"
+" possible. A value of -1 for `at1`, `at2` and `at3` signals that `at1`, "
+"`at2` and `at3` are not to be used. This type of definition may sometimes be"
+" more convenient."
+msgstr ""
+"可以用 `at1`、`at2` 和 `at3` 代替 `v1`、`v2` 和 `v3`。此时，比如 `v1` 取为原子 `at1` "
+"的坐标。也可以采用混合定义，比如 `v2` 显式给出，而 `v3` 通过 `at3` 定义。`at1`、`at2` 和 `at3` 的取值为 -1 表示"
+" `at1`、`at2` 和 `at3` 不被使用。这种定义方式有时更为方便。"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:115
+msgid ""
+"Variables can be assigned several times. The \"actual\" value a variable has"
+" is stored together with the command to generate a plot (`MO`, `ELDENS` or "
+"`SPINDENS`). Thus after each plot command the format or orientation of the "
+"plot can be changed for the next one."
+msgstr ""
+"变量可以被多次赋值。变量的“当前”值与生成绘图的命令（`MO`、`ELDENS` 或 "
+"`SPINDENS`）一起存储。因此，在每条绘图命令之后，都可以为下一次绘图改变格式或取向。"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:120
+msgid ""
+"The `Origin` format produces a straightforward ASCII file with x, y and z "
+"values that can be read into your favorite contour plot program or you could"
+" write a small program that reads such files and converts them to whatever "
+"format is more appropriate for you."
+msgstr ""
+"`Origin` 格式会生成一个包含 x、y 和 z 值的简单 ASCII "
+"文件，可以将其读入您惯用的等值线绘图程序，也可以编写一个小程序读取这类文件，并将其转换为更适合您的格式。"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:125
+msgid ""
+"I usually use Word for Windows to open the `HPGL` files which appears to "
+"work fine. Double clicking on the graphics will allow modification of "
+"linewidth etc. For some reason that is not clear to me some graphics "
+"programs do not like the HPGL code that is produced by ORCA. If you are an "
+"HPGL expert and you have a suggestion - let me know."
+msgstr ""
+"我通常用 Word for Windows 打开 `HPGL` 文件，效果似乎不错。双击图形即可修改线宽等。出于我不甚明了的原因，一些图形程序不接受 "
+"ORCA 生成的 HPGL 代码。如果您是 HPGL 专家并有建议，请告诉我。"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:133
+msgid "Surface Plots"
+msgstr "曲面图"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:136
+msgid "General Points"
+msgstr "一般说明"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:138
+msgid ""
+"Surface plots can, for example, be created through an interface to Leif "
+"Laaksonen's ***gOpenMol*** program. This program can be obtained free of "
+"charge over the internet. It runs on a wide variety of platforms, is easy to"
+" use, produces high quality graphics and is easy to interface[^winprob] - "
+"thank you Leif for making this program available!"
+msgstr ""
+"例如，可以通过与 Leif Laaksonen 的 ***gOpenMol*** "
+"程序的接口创建曲面图。该程序可以在互联网上免费获得。它可在多种平台上运行，易于使用，能生成高质量图形，并且易于对接[^winprob]——感谢 Leif"
+" 让该程序得以面世！"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:145
+msgid "The relevant `[PLOTS]` section looks like this:"
+msgstr "相关的 `[PLOTS]` 部分如下所示："
+
+#: ../../source/contents/utilitiesvisualization/plots.md:175
+msgid ""
+"it is admittedly inconvenient to manually input the dimension of the cube "
+"that is used for plotting. If you do nothing such that `min1 = max1 = min2 ="
+" max2 = min3 = max3=0` then the program will try to be smart and figure out "
+"a good cube size by itself. It will look at the minimum and maximum values "
+"of the coordinates and then add 7 bohrs to each dimension in the hope to "
+"properly catch all wavefunction tails."
+msgstr ""
+"诚然，手动输入用于绘图的立方体尺寸并不方便。如果您不做任何设置，使得 `min1 = max1 = min2 = max2 = min3 = "
+"max3=0`，程序会自动推算一个合适的立方体大小：它会查看坐标的最小值和最大值，然后在每个维度上加 7 bohr，以期恰当地涵盖波函数的所有尾部。"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:184
+msgid ""
+"Sometimes you will want to produce orbital plots after you looked at the "
+"output file and decided which orbitals you are interested in. In this case "
+"you can also run the `orca_plot` program in a crude interactive form by "
+"invoking it as:"
+msgstr ""
+"有时，您会在查看输出文件并确定感兴趣的轨道之后才想生成轨道图。在这种情况下，也可以按如下方式调用 `orca_plot` 程序，以简单的交互形式运行："
+
+#: ../../source/contents/utilitiesvisualization/plots.md:193
+msgid ""
+"This will provide you with a subset of the capabilities of this program but "
+"may already be enough to produce the plots you want to look at. Note that "
+"for the name of the GBW-file you may as well input files that result from "
+"natural orbitals (normally `*.uno`), corresponding orbitals (normally "
+"`*.uco`) or localized orbitals (normally `*.loc`). Once in the interactive "
+"program, by entering '1' for 'Enter type of plot,' you will access a list of"
+" available plot capabilities relevant to your current calculation  file "
+"(MyGBWFile.gbw):"
+msgstr ""
+"这只提供该程序的部分功能，但可能已足以生成您想查看的图形。注意，在 GBW 文件名处也可以输入来自自然轨道（通常为 `*.uno`）、对应轨道（通常为 "
+"`*.uco`）或定域轨道（通常为 `*.loc`）的文件。进入交互程序后，在 “Enter type of plot,” 处输入 "
+"“1”，即可看到与您当前计算文件（MyGBWFile.gbw）相关的可用绘图功能列表："
+
+#: ../../source/contents/utilitiesvisualization/plots.md:265
+#, python-brace-format
+msgid ""
+"The $\\pi^{\\ast}$ orbital of H$_{2}$CO as calculated by the RI-BP/VDZP "
+"method."
+msgstr "用 RI-BP/VDZP 方法计算的 H$_{2}$CO 的 $\\pi^{\\ast}$ 轨道。"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:270
+#, python-brace-format
+msgid ""
+"The visualization of fractional occupation weighted densities (FOD) is "
+"described in {numref}`sec:spectroscopyproperties.fod.plot`."
+msgstr "分数占据加权密度（FOD）的可视化在 {numref}`sec:spectroscopyproperties.fod.plot` 中描述。"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:274
+msgid "Interface to gOpenMol"
+msgstr "与 gOpenMol 的接口"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:276
+msgid "Here is a short summary of how to produce these plots with gOpenMol:"
+msgstr "下面简要总结如何用 gOpenMol 生成这些图："
+
+#: ../../source/contents/utilitiesvisualization/plots.md:278
+msgid ""
+"First of all the molecular geometry must be save by choosing `XYZFile=true` "
+"in the `[OUTPUT]` block. This will produce a straightforward ascii file "
+"containing the molecular geometry (or simply `! XYZFile`)."
+msgstr ""
+"首先必须保存分子几何结构，即在 `[OUTPUT]` 块中选择 `XYZFile=true`。这会生成一个包含分子几何结构的简单 ascii "
+"文件（或直接使用 `! XYZFile`）。"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:283
+msgid ""
+"After having produced the plot files start ***gOpenMol*** and choose "
+"***File-Import-Coords*** . In the dialog choose the *XYZ* format and select "
+"the file. Then press ***apply*** and ***dismiss*** . The molecule should now"
+" be displayed in the graphics window."
+msgstr ""
+"生成绘图文件后，启动 ***gOpenMol*** 并选择 ***File-Import-Coords*** 。在对话框中选择 *XYZ* "
+"格式并选定文件，然后按 ***apply*** 和 ***dismiss*** 。此时分子应显示在图形窗口中。"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:288
+msgid "You can change the appearance by choosing ***View-Atom type*** ."
+msgstr "可以通过选择 ***View-Atom type*** 更改外观。"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:290
+msgid ""
+"The color of the background can be changed with ***Colour-Background*** ."
+msgstr "背景颜色可通过 ***Colour-Background*** 更改。"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:293
+msgid ""
+"After having done all this choose ***Plot-Contour*** and select the "
+"***Browse*** button to select the appropriate file. Then press ***Import "
+"File*** to read it in. NOTE: you can only directly read files that were "
+"produced in `gOpenMol_bin` format. If you have chosen `gOpenMol_ascii` you "
+"must first use the ***gOpenMol*** file conversion utility under ***Run-"
+"Pltfile (conversion)*** to produce the binary plt file."
+msgstr ""
+"完成上述步骤后，选择 ***Plot-Contour***，点击 ***Browse*** 按钮选定相应文件，然后按 ***Import File***"
+" 将其读入。注意：只能直接读取以 `gOpenMol_bin` 格式生成的文件。如果选择的是 `gOpenMol_ascii`，则必须先使用 "
+"***Run-Pltfile (conversion)*** 下的 ***gOpenMol*** 文件转换工具生成二进制 plt 文件。"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:301
+msgid ""
+"After having read the plt file choose the appropriate isocontour value (one "
+"for the positive and one for the negative lobes of an orbital) and select "
+"suitable colors via ***Colour(n)*** to the right of the isocontour value. "
+"The ***Details*** button allows you to choose between solid and mesh "
+"representation and other things."
+msgstr ""
+"读入 plt 文件后，选择合适的等值面数值（轨道的正瓣和负瓣各取一个），并通过等值面数值右侧的 ***Colour(n)*** "
+"选择合适的颜色。***Details*** 按钮可在实体与网格表示之间进行选择，还可以进行其他设置。"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:307
+msgid ""
+"Once the plot looks the way you like, use ***File-Hardcopy*** to produce a "
+"publication quality postscript or bitmap picture that can be imported into "
+"any word processing or graphics software."
+msgstr ""
+"当图形达到满意效果后，使用 ***File-Hardcopy*** 生成出版质量的 postscript 或位图图片，可将其导入任何文字处理或图形软件。"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:312
+msgid "Interface to Molekel"
+msgstr "与 Molekel 的接口"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:314
+msgid ""
+"The Molekel program (<http://ugovaretto.github.io/molekel/>) is another "
+"beautiful and easy-to-use graphics tool that is recommended in combination "
+"with ORCA. You may even find it a little easier to use than gOpenMol but "
+"this may be a matter of personal taste. In order to produce plots with "
+"Molekel follow the following procedure:"
+msgstr ""
+"Molekel 程序（<http://ugovaretto.github.io/molekel/>）是另一个美观且易用的图形工具，推荐与 ORCA "
+"配合使用。您甚至可能觉得它比 gOpenMol 更易上手，但这或许只是个人喜好问题。要用 Molekel 生成图形，请按以下步骤操作："
+
+#: ../../source/contents/utilitiesvisualization/plots.md:320
+msgid ""
+"Produce Gaussian-Cube files (and optionally also an XYZ file) with ORCA as "
+"described above."
+msgstr "如上所述，用 ORCA 生成 Gaussian-Cube 文件（也可以同时生成 XYZ 文件）。"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:323
+msgid ""
+"Start Molekel and use the right mouse button to obtain the **Load** menu."
+msgstr "启动 Molekel，单击鼠标右键调出 **Load** 菜单。"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:326
+msgid "Choose the format **xyz** to load your coordinates"
+msgstr "选择 **xyz** 格式载入坐标"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:328
+msgid "Use the right mouse button again to select the **Surface** menu"
+msgstr "再次用鼠标右键选择 **Surface** 菜单"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:330
+msgid "Choose the format \"Gaussian Cube\" and click **Load Surface**"
+msgstr "选择 “Gaussian Cube” 格式并点击 **Load Surface**"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:332
+msgid "Click on **Both Signs** if you visualize an orbital or spin density"
+msgstr "如果要可视化轨道或自旋密度，请点击 **Both Signs**"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:334
+msgid "Select a suitable contour value in the **Cutoff** box."
+msgstr "在 **Cutoff** 框中选择合适的等值线数值。"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:336
+msgid "Click on **Create Surface**. That's it!"
+msgstr "点击 **Create Surface**。就这样！"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:338
+msgid ""
+"In the **Color** menu (also available via the right mouse button) you can "
+"adjust the colors and in the main menu the display options for your "
+"molecule. Default settings are in a startup file that you can modify to suit"
+" your taste. More details are in the Molekel manual -- check it out; it can "
+"do many other useful things for you too!"
+msgstr ""
+"在 **Color** "
+"菜单（也可以通过单击鼠标右键打开）中可以调整颜色，并在主菜单中设置分子的显示选项。默认设置存放在一个启动文件中，您可以按照自己的喜好修改。更多细节请参阅"
+" Molekel 手册——值得一读；它还能为您做许多其他有用的事情！"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:351
+#, python-brace-format
+msgid ""
+"Visualization of three-dimensional representation of MOs, natural orbitals,"
+"  electron densities, and spin densities is usually more intuitive than  "
+"examining MO coefficients and it is  is described in detail in section  "
+"{ref}`sec:utilities.plots`. The files necessary for such visualizations  can"
+" be readily generated with ORCA in various ways and then opened in  "
+"visualization software such as `gOpenMol` and `Molekel`.[^molekel] In the "
+"following example, we briefly describe visualization of MOs."
+msgstr ""
+"MO、自然轨道、电子密度和自旋密度的三维可视化通常比查看 MO 系数更直观，{ref}`sec:utilities.plots` "
+"一节对此有详细描述。此类可视化所需的文件可以很容易地用 ORCA 以多种方式生成，然后在 `gOpenMol` 和 `Molekel` "
+"等可视化软件中打开。[^molekel] 在下面的示例中，我们简要介绍 MO 的可视化。"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:359
+msgid ""
+"To visualize MOs with`gOpenMol`, the `plt` file of MOs can be generated in "
+"the  `gOpenMol_bin` format from the `gbw` file using `orca_plot` utility "
+"program or directly from the ORCA run through the `%plots` block of the "
+"input file:"
+msgstr ""
+"要用 `gOpenMol` 可视化 MO，可以使用 `orca_plot` 实用程序从 `gbw` 文件以 `gOpenMol_bin` 格式生成 MO"
+" 的 `plt` 文件，也可以在 ORCA 运行中通过输入文件的 `%plots` 块直接生成："
+
+#: ../../source/contents/utilitiesvisualization/plots.md:377
+msgid ""
+"In this input file, the `MO(\"CO-4.plt\",4,0);` command is used to evaluare "
+"MO labeled as 4 for operator 0 and then to strore it in the \\\"CO-4.plt\\\""
+" file.  For RHF and ROHF, one should always use operator 0. For UHF, "
+"operators 0 and 1  correspond to spin-up and spin-down orbitals, "
+"respectively."
+msgstr ""
+"在该输入文件中，命令 `MO(\"CO-4.plt\",4,0);` 用于计算标记为 4、算符为 0 的 MO，然后将其存储到 "
+"\\\"CO-4.plt\\\" 文件中。对于 RHF 和 ROHF，应始终使用算符 0。对于 UHF，算符 0 和 1 "
+"分别对应自旋向上和自旋向下轨道。"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:382
+#, python-brace-format
+msgid ""
+"When the produced `plt` files are opened with `gOpenMol` (see section "
+"{ref}`sec:utilities.plots.surface` for details), the textbook-like $\\pi$ "
+"and $\\pi^{\\ast}$ MOs  of the CO molecule are visualized as in Figure "
+"{numref}`fig:629`."
+msgstr ""
+"用 `gOpenMol` 打开生成的 `plt` 文件（详情参见 {ref}`sec:utilities.plots.surface` 一节），CO "
+"分子的教科书式 $\\pi$ 和 $\\pi^{\\ast}$ MO 便被可视化，如图 {numref}`fig:629` 所示。"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:391
+#: ../../source/contents/utilitiesvisualization/plots.md:435
+msgid "(a) "
+msgstr "(a) "
+
+#: ../../source/contents/utilitiesvisualization/plots.md:391
+#: ../../source/contents/utilitiesvisualization/plots.md:435
+msgid "(b) "
+msgstr "(b) "
+
+#: ../../source/contents/utilitiesvisualization/plots.md:394
+msgid ""
+"(a) $\\pi$ and (b) $\\pi^\\ast$ MOs of the CO molecule obtained from the "
+"interface of `ORCA` to `gOpenMol`."
+msgstr ""
+
+#: ../../source/contents/utilitiesvisualization/plots.md:397
+msgid ""
+"If the `gOpenMol_ascii` file format was requested, gOpenMol conversion "
+"utility or some other tools might then be needed to convert this human-"
+"readable file to  the machine-readable `gOpenMol_bin` format."
+msgstr ""
+"如果请求的是 `gOpenMol_ascii` 文件格式，则可能需要使用 gOpenMol 转换工具或其他工具，将这种人类可读的文件转换为机器可读的 "
+"`gOpenMol_bin` 格式。"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:401
+msgid ""
+"In order to use the interface to `Molekel`, an ASCII file in the  `Cube` or "
+"`Gaussian_Cube` format needs to be generated. Such ASCII files can be "
+"actually transferred between platforms. The `Cube` format can be requested "
+"in  the `%plots` block as:"
+msgstr ""
+"要使用与 `Molekel` 的接口，需要生成 `Cube` 或 `Gaussian_Cube` 格式的 ASCII 文件。这类 ASCII "
+"文件实际上可以在不同平台之间传输。`Cube` 格式可在 `%plots` 块中按如下方式请求："
+
+#: ../../source/contents/utilitiesvisualization/plots.md:420
+#, python-brace-format
+msgid ""
+"To visualize MOs strored in the `*.cube` file, start `Molekel` and,  via a "
+"right mouse click, load the `*.xyz` file and/or the `*.cube` file.  "
+"lternatively, navigate to the surface menu, select the \"gaussian-cube\" "
+"format, and load the surface. For orbitals, click the \"both signs\" button "
+"and select a countour value in the \"cutoff\" field. Then, click \"create "
+"surface\".  The colour schemes and other fine details of the plots can be "
+"easily adjusted as desired. Finally, create files via the \"snapshot\" "
+"feature of `Molekel`. Figure {numref}`fig:631` demonstrates a `Molekel` "
+"variant of Figure {numref}`fig:629`."
+msgstr ""
+"要可视化存储在 `*.cube` 文件中的 MO，启动 `Molekel`，通过鼠标右键载入 `*.xyz` 文件和/或 `*.cube` "
+"文件。或者，进入表面菜单，选择 “gaussian-cube” 格式并载入表面。对于轨道，点击 “both signs” 按钮，并在 “cutoff” "
+"字段中选择一个等值线数值，然后点击 “create surface”。绘图的配色方案和其他细节可以按需轻松调整。最后，通过 `Molekel` 的 "
+"“snapshot” 功能创建文件。图 {numref}`fig:631` 展示了图 {numref}`fig:629` 的 `Molekel` 版本。"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:438
+msgid ""
+"(a) $\\pi$ and (b) $\\pi^\\ast$ MOs of the CO molecule obtained from the "
+"interface of `ORCA` to `Molekel`."
+msgstr ""
+
+#: ../../source/contents/utilitiesvisualization/plots.md:441
+msgid ""
+"It is worth noting that there are several other freeware programs, such as "
+"`UCSF CHIMERA`, that can read `Gaussian_Cube` files and provide high-quality"
+" plots."
+msgstr "值得注意的是，还有其他一些免费软件（如 `UCSF CHIMERA`）可以读取 `Gaussian_Cube` 文件并提供高质量的图形。"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:444
+#, python-brace-format
+msgid ""
+"In some situations, visualization of the electronic structure in terms of "
+"localized molecular orbitals might be quite helpful. As unitary  "
+"transformations among occupied orbitals do not change the total  "
+"wavefunction, such transformations can be applied to the canonical SCF "
+"orbitals with no change of the physical content of the SCF  wavefunction. "
+"The localized orbitals correspond more closely to the  pictures of orbitals "
+"that chemists often enjoy to think about. Localized orbitals according to "
+"the Pipek-Mezey population-localization scheme are quite easy to compute. "
+"For example, the following run  reproduces the calculations reported by "
+"Pipek and Mezey in their  original paper for the N$_{2}$O$_{4}$ molecule."
+msgstr ""
+"在某些情况下，用定域分子轨道来可视化电子结构可能非常有帮助。由于占据轨道之间的酉变换不改变总波函数，这类变换可以施加于正则 SCF 轨道，而不会改变 "
+"SCF 波函数的物理内容。定域轨道更贴近化学家乐于构想的轨道图像。按 Pipek-Mezey "
+"布居定域方案计算的定域轨道很容易得到。例如，下面的运行重现了 Pipek 和 Mezey 在其原始论文中对 N$_{2}$O$_{4}$ "
+"分子报道的计算。"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:477
+#, python-format
+msgid ""
+"Based on the output file of this job, localized MOs consist of six core like"
+" orbitals (one for each N and one for each O), two distinct lone pairs on "
+"each oxygen, a $\\sigma$- and a $\\pi$-bonding orbital for each N-O bond and"
+" one N-N $\\sigma$-bonding orbital which corresponds to the dominant "
+"resonance structure of this molecule. You will also find a file with the "
+"extension `.loc` in the directory where you run the calculation. Like the "
+"standard `gbw` file, it can used to extract files for plotting or as input "
+"for another calculation (warning! The localized orbitals have no well "
+"defined orbital energy. If you do use them as input for another calculation "
+"use `GuessMode=CMatrix` in the `%scf` block)."
+msgstr ""
+"根据该作业的输出文件，定域 MO 由六个类芯轨道（每个 N 和每个 O 各一个）、每个氧原子上的两个不同孤对电子、每个 N-O 键的一个 "
+"$\\sigma$ 成键轨道和一个 $\\pi$ 成键轨道，以及一个对应于该分子主要共振结构的 N-N $\\sigma$ "
+"成键轨道组成。您还会在运行计算的目录中找到一个扩展名为 `.loc` 的文件。与标准 `gbw` "
+"文件一样，它可用于提取绘图文件，或作为另一次计算的输入（警告！定域轨道没有明确定义的轨道能量。如果确实要将它们用作另一次计算的输入，请在 `%scf` "
+"块中使用 `GuessMode=CMatrix`）。"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:345
+msgid ""
+"There were some reports of problems with the program on Windows platforms. "
+"Apparently it is better to choose the display settings as \"true color 32 "
+"bit\" rather than \"high 16 bit\". Thanks to Thomas Brunold!"
+msgstr ""
+"曾有报道称该程序在 Windows 平台上存在问题。显然，显示设置选择 “true color 32 bit” 而非 “high 16 bit” "
+"更好。感谢 Thomas Brunold！"
+
+#: ../../source/contents/utilitiesvisualization/plots.md:489
+msgid ""
+"The `Molekel` developers ask for the following citation -- please do as they"
+" ask:"
+msgstr "`Molekel` 开发者要求引用以下文献——请照做："
+
+#: ../../source/contents/utilitiesvisualization/plots.md:492
+msgid ""
+"MOLEKEL 4.2, P. Flukiger, H.P. Lüthi, S. Portmann, J. Weber, Swiss Center "
+"for Scientific Computing, Manno (Switzerland), 2000-2006."
+msgstr ""
+"MOLEKEL 4.2, P. Flukiger, H.P. Lüthi, S. Portmann, J. Weber, Swiss Center "
+"for Scientific Computing, Manno (Switzerland), 2000-2006."
+
+#: ../../source/contents/utilitiesvisualization/plots.md:495
+#, python-brace-format
+msgid ""
+"S. Portmann, H.P.Łüthi. MOLEKEL: An Interactive Molecular Graphics Tool. "
+"CHIMIA (2000), [54]{.underline}, 766-770. The program appears to be "
+"maintained by Ugo Varetto at this time."
+msgstr ""
+"S. Portmann, H.P.Łüthi. MOLEKEL: An Interactive Molecular Graphics Tool. "
+"CHIMIA (2000), [54]{.underline}, 766-770. 该程序目前似乎由 Ugo Varetto 维护。"

@@ -1,0 +1,97 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/spectroscopyproperties/postHF_magprop.md:5
+msgid "MP2 Level Magnetic Properties"
+msgstr "MP2 水平的磁性质"
+
+#: ../../source/contents/spectroscopyproperties/postHF_magprop.md:7
+#, python-brace-format
+msgid ""
+"Presently, hyperfine couplings (excluding the $A_\\text{orb}$ term), "
+"g-tensors, and shielding tensors without GIAOs can be calculated for both "
+"canonical and RI-MP2 and double-hybrid DFT without the frozen core "
+"approximation. The $A_\\text{orb}$ term of the hyperfine couplings is "
+"available only for RI-MP2 and double-hybrid DFT with and without frozen core"
+" approximation. In case the RIJCOSX approximation is used, the keywords "
+"`Z_GridX`, `Z_GridX_RHS`, `KCOpt`, `KC_GridX` and `KC_IntAccX` are relevant "
+"-- see sections {ref}`sec:modelchemistries.mp2.rijcosxrigrad` and "
+"{ref}`sec:modelchemistries.mp2.2ndder`. NMR shielding and g-tensor "
+"calculations with GIAOs are available for RI-MP2 and double-hybrid DFT with "
+"or without a frozen core. The implementation is described in detail in "
+"refs {cite}`Stoychev2018RIMP2NMR,Tran2020RIMP2GIAO` and the available "
+"options are shown in section {ref}`sec:modelchemistries.mp2.rimp2.response`."
+" Note that for double-hybrid DFT the correct properties are printed after "
+"the density heading containing \"Method : MP2\" and \"Level : Relaxed "
+"density\".  DLPNO-MP2 (and double-hybrid) shielding tensors are also "
+"available - see section {ref}`sec:modelchemistries.mp2.dlpnoresp`."
+msgstr ""
+"目前，在不采用冻结芯近似的情况下，正则 MP2 与 RI-MP2 以及双杂化 DFT 均可计算超精细耦合（不含 $A_\\text{orb}$ 项）、g"
+" 张量以及不含 GIAO 的屏蔽张量。超精细耦合的 $A_\\text{orb}$ 项仅适用于 RI-MP2 和双杂化 "
+"DFT（无论是否采用冻结芯近似）。如果使用 RIJCOSX 近似，则相关关键字为 "
+"`Z_GridX`、`Z_GridX_RHS`、`KCOpt`、`KC_GridX` 和 `KC_IntAccX`——参见 "
+"{ref}`sec:modelchemistries.mp2.rijcosxrigrad` 与 "
+"{ref}`sec:modelchemistries.mp2.2ndder` 两节。带 GIAO 的 NMR 屏蔽与 g 张量计算可用于 RI-MP2 "
+"和双杂化 DFT（无论是否采用冻结芯）。该实现详见文献 "
+"{cite}`Stoychev2018RIMP2NMR,Tran2020RIMP2GIAO`，可用选项见 "
+"{ref}`sec:modelchemistries.mp2.rimp2.response` 一节。请注意，对于双杂化 DFT，正确的性质打印在包含 "
+"\"Method : MP2\" 和 \"Level : Relaxed density\" 的密度标题之后。另外还提供 DLPNO-"
+"MP2（和双杂化）屏蔽张量——参见 {ref}`sec:modelchemistries.mp2.dlpnoresp` 一节。"
+
+#: ../../source/contents/spectroscopyproperties/postHF_magprop.md:28
+msgid "Calculating Properties from Existing Densities"
+msgstr "从已有密度计算性质"
+
+#: ../../source/contents/spectroscopyproperties/postHF_magprop.md:30
+msgid ""
+"Occasionally, one may calculate a density matrix using an expensive "
+"correlated method such as CCSD and realize afterwards that a certain "
+"property such as the quadrupole moment or a hyperfine coupling constant "
+"(HFCC) is also required. Rather than start the whole calculation from "
+"scratch, one may wish to use the existing density matrix to calculate the "
+"properties. For this purpose, we have experimentally introduced a "
+"\"properties only\" calculation mode, whereby the MOs are read from an "
+"existing *BaseName.gbw* file and the densities are read from an existing "
+"*BaseName.densities* file and only the property calculations are performed. "
+"Note however, that this presents many possibilities for error, so **only use"
+" it as a last resort and be very careful with the results**!"
+msgstr ""
+"有时，用户可能先用 CCSD "
+"这类昂贵的相关方法计算了一个密度矩阵，事后才发现还需要某个性质，例如四极矩或超精细耦合常数（HFCC）。与其从头重新进行整个计算，不如利用已有的密度矩阵来计算性质。为此，我们试验性地引入了一种\"仅计算性质\"（properties"
+" only）的计算模式：从已有的 *BaseName.gbw* 文件读取 MOs，从已有的 *BaseName.densities* "
+"文件读取密度，并且只执行性质计算。但请注意，这存在很多出错的可能，因此**请仅在万不得已时使用，并对结果格外小心**！"
+
+#: ../../source/contents/spectroscopyproperties/postHF_magprop.md:43
+msgid "Take, for example, this CCSD calculation:"
+msgstr "以如下 CCSD 计算为例："
+
+#: ../../source/contents/spectroscopyproperties/postHF_magprop.md:58
+msgid ""
+"This produces the files *BO-CCSD.gbw* and *BO-CCSD.densities*. To obtain the"
+" CCSD quadrupole moment and HFCCs without repeating the whole calculation, "
+"we can copy these two files into a new directory (highly recommended!) and "
+"start a second job with the `!PropertiesOnly` keyword. Note that the "
+"basename of the second job must be identical!"
+msgstr ""
+"该计算会生成文件 *BO-CCSD.gbw* 和 *BO-CCSD.densities*。要在不重复整个计算的情况下获得 CCSD 四极矩和 "
+"HFCCs，可以将这两个文件复制到一个新目录中（强烈推荐！），然后使用 `!PropertiesOnly` "
+"关键字启动第二个任务。请注意，第二个任务的文件基名必须完全相同！"

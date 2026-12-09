@@ -1,0 +1,1866 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:2
+msgid ""
+"Simulation and Fit of Vibronic Structure in Electronic Spectra, Resonance "
+"Raman Excitation Profiles and Spectra with the orca_asa Program"
+msgstr "用 orca_asa 程序模拟与拟合电子光谱中的电子振动结构、共振拉曼激发轮廓与光谱"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:4
+msgid "Deprecated since ORCA 6.0.0"
+msgstr "自 ORCA 6.0.0 起已弃用"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:6
+msgid ""
+"The `orca_asa` program is no longer supported. It is still included in the "
+"6.0.0 release and the documentation is preserved below. However, it may not "
+"function correctly and will be removed in a future ORCA version!"
+msgstr ""
+"`orca_asa` 程序已不再受支持。它仍包含在 6.0.0 发行版中，相关文档保留如下。但它可能无法正常运行，并将在未来的 ORCA 版本中被移除！"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:9
+msgid ""
+"The `!NMScan` and `!NMGrad` keywords are still available but these "
+"calculations may fail or not generate valid input for `orca_asa`.  Please "
+"use the [ESD module](#sec:spectroscopyproperties.esd) instead, if "
+"applicable."
+msgstr ""
+"`!NMScan` 和 `!NMGrad` 关键字仍然可用，但这些计算可能会失败，或无法为 `orca_asa` 生成有效输入。如适用，请改用 [ESD"
+" 模块](#sec:spectroscopyproperties.esd)。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:15
+#, python-brace-format
+msgid ""
+"In this section various aspects of the simulation and fit of optical "
+"spectra, including absorption, fluorescence, and resonance Raman are "
+"considered. This part of the ORCA is fairly autonomous and can also be used "
+"in a data analysis context, not only in a \"quantum chemistry\" mode. The "
+"program is called `orca_asa`, where ASA stands for \"[A]{.underline}dvanced "
+"[ S]{.underline}pectral [ A]{.underline}nalysis\". The program was entirely "
+"designed by Dr. Taras Petrenko."
+msgstr ""
+"本节讨论光学光谱（包括吸收、荧光和共振拉曼）模拟与拟合的各个方面。ORCA "
+"的这一部分相当独立，不仅可以在“量子化学”模式下使用，也可以用于数据分析场景。该程序名为 `orca_asa`，其中 ASA "
+"代表“[A]{.underline}dvanced [ S]{.underline}pectral [ "
+"A]{.underline}nalysis”（高级光谱分析）。该程序完全由 Taras Petrenko 博士设计。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:24
+msgid ""
+"The general philosophy is as follows: An ORCA run produces the necessary "
+"data to be fed into the `orca_asa` program and writes an initial input file."
+" This input file may be used to directly run `orca_asa` in order to predict "
+"an absorption, fluorescence or resonance Raman spectrum. Alternatively, the "
+"input file may be edited to change the parameters used in the simulations. "
+"Last -- but certainly not least -- the `orca_asa` program can be used to "
+"perform a fit of the model parameters relative to experimental data."
+msgstr ""
+"总体思路如下：ORCA 运行会产生馈入 `orca_asa` 程序所需的必要数据，并写出一个初始输入文件。该输入文件可直接用于运行 "
+"`orca_asa`，以预测吸收、荧光或共振拉曼光谱；也可以编辑该输入文件，更改模拟中所用的参数。最后——但同样重要——`orca_asa` "
+"程序还可用于针对实验数据对模型参数进行拟合。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:38
+#, python-brace-format
+msgid ""
+"All examples below are taken from {cite}`petrenko2007analysis`, which must "
+"be cited if you perform any work with the `orca_asa` program!"
+msgstr ""
+"以下所有示例均取自 {cite}`petrenko2007analysis`；只要使用 `orca_asa` 程序开展任何工作，都必须引用该文献！"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:41
+msgid "General Description of the Program"
+msgstr "程序的一般描述"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:43
+msgid ""
+"The program input comprises the following information: (1) model and "
+"specification of the model parameters characterizing the electronic "
+"structure of a molecule, as well as lineshape factors; (2) spectral ranges "
+"and resolution for simulations; (3) specification of vibrational transitions"
+" for rR excitation profile and spectra generation; (4) certain algorithm-"
+"selecting options depending on the model; (5) fitting options."
+msgstr ""
+"程序输入包含以下信息：（1）模型以及对表征分子电子结构的模型参数和线型因子的设定；（2）用于模拟的光谱范围和分辨率；（3）用于生成 rR "
+"激发轮廓和光谱的振动跃迁设定；（4）依模型而定的某些算法选择选项；（5）拟合选项。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:51
+#, python-format
+msgid ""
+"All optional parameters (1)-(3) are given in the `%sim` block, and fitting "
+"options are in the `%fit` block. The model parameters are specified within "
+"various blocks that will be described below. The program `orca_asa` is "
+"interfaced to ORCA and inherits its input style. The input for `orca_asa` "
+"run can be also generated upon ORCA run."
+msgstr ""
+"所有可选参数（1）-（3）在 `%sim` 块中给出，拟合选项则在 `%fit` 块中给出。模型参数在下文将描述的各种块中设定。程序 "
+"`orca_asa` 与 ORCA 相衔接，并沿用其输入风格。`orca_asa` 运行所需的输入也可以在 ORCA 运行时生成。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:57
+msgid ""
+"The current implementation features so called \"simple\", \"independent "
+"mode, displaced harmonic oscillator\" (IMDHO), and \"independent mode, "
+"displaced harmonic oscillator with frequency alteration\" (IMDHOFA) models."
+msgstr ""
+"当前实现提供所谓的“简单”（simple）、“独立模式位移谐振子”（IMDHO，independent mode, displaced harmonic"
+" oscillator）以及“独立模式位移谐振子并带频率改变”（IMDHOFA，independent mode, displaced harmonic"
+" oscillator with frequency alteration）模型。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:63
+msgid "Spectral Simulation Procedures: Input Structure and Model Parameters"
+msgstr "光谱模拟流程：输入结构与模型参数"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:66
+msgid "Example: Simple Mode"
+msgstr "示例：简单模式"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:68
+msgid ""
+"This model represents the simplest approach which is conventionally used in "
+"analysis of absorption spectra. It neglects vibrational structure of "
+"electronic transitions and approximates each individual electronic band by a"
+" standard lineshape, typically a Gaussian, Lorentzian or mixed (Voigt) "
+"function. This model can only make sense if vibrational progressions are not"
+" resolved in electronic spectra. Upon this approximation the intensity of "
+"absorption spectrum depends on the energy of the incident photon ($E_{L} )$,"
+" the electronic transition energy ($E_{T} )$, the transition electric dipole"
+" moment ($\\mathrm{\\mathbf{M} }$, evaluated at the ground-state equilibrium"
+" geometry). Lineshape factors are specified by homogeneous linewidth "
+"$\\Gamma$ and standard deviation parameter $\\sigma$ corresponding to "
+"Gaussian distribution of transition energies. The following example "
+"illustrates a simple input for simulation of absorption bandshapes using "
+"various intensity and lineshape parameters."
+msgstr ""
+"该模型是吸收光谱分析中惯用的最简单方法。它忽略电子跃迁的振动结构，并用标准线型（通常为 Gaussian、Lorentzian 或混合的 Voigt "
+"函数）来近似每个单独的电子谱带。只有当电子光谱中分辨不出振动级列时，该模型才有意义。在此近似下，吸收光谱的强度取决于入射光子能量（$E_{L} "
+")$）、电子跃迁能量（$E_{T} )$）和跃迁电偶极矩（$\\mathrm{\\mathbf{M} }$，在基态平衡几何处取值）。线型因子由均匀线宽 "
+"$\\Gamma$ 和对应于跃迁能量高斯分布的标准偏差参数 $\\sigma$ 描述。下面的示例给出了使用各种强度和线型参数模拟吸收谱带形状的简单输入。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:120
+#, python-format
+msgid ""
+"The parameters of of the final electronic states reached by the respective "
+"transitions are specified in the `$el_states` block. The spectral range and "
+"resolution used in the calculation are defined by the `AbsRange` and "
+"`NAbsPoints` keywords in `%sim` block. The calculation of the absorption "
+"spectrum is automatically invoked if `NAbsPoints>1`. After the `orca_asa` "
+"run you will find in your directory file `example001.abs.dat` containing "
+"absorption spectrum in simple two-column ASCII format suitable to be plotted"
+" with any spreadsheet program. Absorption spectra corresponding to "
+"individual electronic transitions are stored in file `example001.abs.as.dat`"
+" ( the suffix \"`as`\" stands for \"All States\")."
+msgstr ""
+"各跃迁所到达的末态电子态的参数在 `$el_states` 块中设定。计算所用的光谱范围和分辨率由 `%sim` 块中的 `AbsRange` 和 "
+"`NAbsPoints` 关键字定义。若 `NAbsPoints>1`，则自动进行吸收光谱计算。`orca_asa` 运行结束后，可以在目录中找到文件 "
+"`example001.abs.dat`，其中以简单的两列 ASCII "
+"格式给出吸收光谱，适合用任何电子表格程序绘图。与各电子跃迁相对应的吸收光谱存储在文件 `example001.abs.as.dat` 中（后缀 "
+"\"`as`\" 代表 \"All States\"，即“所有态”）。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:135
+msgid ""
+"Absorption spectrum generated after orca_asa run on file `example001.inp.` "
+"Three bands have different lineshape pararameters. Note that although all "
+"transitions are characterized by the same transition electric dipole moment "
+"their intensities are scaled proportionally to the transition energies."
+msgstr ""
+"对文件 `example001.inp.` 运行 orca_asa "
+"后生成的吸收光谱。三个谱带具有不同的线型参数。注意，尽管所有跃迁都以相同的跃迁电偶极矩表征，但其强度按跃迁能量成比例缩放。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:142
+msgid ""
+"The output of the program run also contains information about oscillator "
+"strengths and full-width-half-maximum (FWHM) parameters corresponding to "
+"each electronic band:"
+msgstr "程序运行的输出还包含与每个电子谱带对应的振子强度和半高全宽（FWHM）参数的信息："
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:166
+#, python-format
+msgid ""
+"Note that although all three types of lineshape functions are symmetric this"
+" is not true for the overall shapes of individual absorption bands since the"
+" extinction coefficient (absorption cross-section) is also proportional to "
+"the incident photon energy. Therefore, if the linewidth is larger than 10% "
+"of the peak energy the asymmetry of the electronic band can be quite "
+"noticeable."
+msgstr ""
+"注意，尽管这三种线型函数本身都是对称的，但由于消光系数（吸收截面）也与入射光子能量成正比，单个吸收谱带的整体形状并不对称。因此，若线宽大于峰能量的 "
+"10%，电子谱带的不对称性可能相当明显。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:174
+msgid ""
+"Example: Modelling of Absorption and Fluorescence Spectra within the IMDHO "
+"Model"
+msgstr "示例：在 IMDHO 模型中模拟吸收与荧光光谱"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:176
+msgid ""
+"The IMDHO model is the simplest approach that successfully allows for the "
+"prediction of vibrational structure in electronic spectra as well as rR "
+"intensities for a large variety of real systems. This model assumes:"
+msgstr "IMDHO 模型是最简单的方法，它能成功预测大量真实体系的电子光谱振动结构以及 rR 强度。该模型假设："
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:180
+msgid "harmonic ground- and excited-state potential energy surfaces;"
+msgstr "谐性的基态与激发态势能面；"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:182
+msgid ""
+"origin shift of the excited-state potential energy surface relative to the "
+"ground-state one;"
+msgstr "激发态势能面相对基态势能面的原点位移；"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:185
+msgid ""
+"no vibrational frequency alteration or normal mode rotation occurs in the "
+"excited state;"
+msgstr "激发态中不发生振动频率改变或简正振动模式旋转；"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:188
+msgid "no coordinate dependence of the electronic transition dipole moment."
+msgstr "电子跃迁偶极矩不依赖于坐标。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:190
+msgid ""
+"In addition to the parameters that enter the \"Simple model\" defined above "
+"it requires some information about the vibrational degrees of freedom. The "
+"required information consists of the ground-state vibrational frequencies "
+"$\\left\\{{ \\omega_{gm} } \\right\\}$ and (dimensionless) origin shifts "
+"$\\left\\{{ \\Delta_{mi} } \\right\\}$, where $i$ and $m$ refer to "
+"electronic states and normal modes respectively. $\\Delta$ is expressed in "
+"terms of dimensionless normal coordinates. Accordingly, for the IMDHO model "
+"one has to specify the following blocks"
+msgstr ""
+"除上述“简单模型”所包含的参数之外，它还需要一些关于振动自由度的信息。所需信息包括基态振动频率 $\\left\\{{ \\omega_{gm} } "
+"\\right\\}$ 和（无量纲的）原点位移 $\\left\\{{ \\Delta_{mi} } \\right\\}$，其中 $i$ 和 $m$ "
+"分别指电子态和简正振动模式。$\\Delta$ 以无量纲简正坐标表示。因此，对于 IMDHO 模型，必须指定以下块"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:199
+#, python-format
+msgid ""
+"The `$el_states` block contains the parameters $E_{T}, \\Gamma, \\sigma, "
+"\\mathrm{\\mathbf{M} }$ for each electronic state. By default $E_{T}$ is "
+"assumed to be adiabatic minima separation energy. Alternatively, it can be "
+"redefined to denote for the vertical transition energy.This is achieved by "
+"specifiying the keyword `EnInput=EV` in the `%sim` block."
+msgstr ""
+"`$el_states` 块包含每个电子态的参数 $E_{T}, \\Gamma, \\sigma, \\mathrm{\\mathbf{M} "
+"}$。默认情况下，$E_{T}$ 被视为绝热极小值间隔能量；也可以将其重新定义为垂直跃迁能量。这通过在 `%sim` 块中指定关键字 "
+"`EnInput=EV` 来实现。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:206
+msgid "A `$vib_freq_gs` block specifies ground-state vibrational frequencies."
+msgstr "`$vib_freq_gs` 块给出基态振动频率。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:209
+msgid ""
+"A `$sdnc` block contains parameters $\\left\\{{ \\Delta_{mi} } \\right\\}$ "
+"in matrix form such that the $i$-th column represents the dimensionless "
+"displacements along all normal modes for the $i$-th excited-state PES."
+msgstr ""
+"`$sdnc` 块以矩阵形式包含参数 $\\left\\{{ \\Delta_{mi} } \\right\\}$，其中第 $i$ "
+"列表示沿所有简正模式、对应于第 $i$ 个激发态 PES 的无量纲位移。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:214
+msgid ""
+"The file `example002.inp` provides the input for simulation of absorption "
+"and fluorescence spectra of a system characterized by significant "
+"displacements of the excited-state origin along 5 normal coordinates."
+msgstr ""
+"文件 `example002.inp` 给出了对一个体系的吸收与荧光光谱进行模拟的输入，该体系的特点是激发态原点沿 5 个简正坐标有显著位移。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:291
+#, python-brace-format, python-format
+msgid ""
+"The calculation of absorption and fluorescence spectra is automatically "
+"invoked if the parameters `NAbsPoints>1` and `NFlPoints> 1`. The input file "
+"also contains the optional block `$ss `which specifies the Stokes shift "
+"$\\lambda$ for each electronic transition. This parameter is equal to the "
+"energy separation between the 0-0 vibrational peaks in the absorption and "
+"fluorescence spectra as shown in {numref}`fig:716` . In general $\\lambda$ "
+"accounts for solvent induced effects as well as unresolved vibrational "
+"structure corresponding to low-frequency modes that are not specified in the"
+" input. Note that we have specified parameters `AbsScaleMode=Rel` and "
+"`FlScaleMode=Rel` in `%sim` block in order to ensure that the simulated "
+"spectra are normalized to unity. The calculated absorption and fluorescence "
+"spectra are stored in `example002.abs.dat` and `example002.fl.dat` files, "
+"respectively."
+msgstr ""
+"若参数 `NAbsPoints>1` 且 `NFlPoints> 1`，则自动进行吸收与荧光光谱计算。输入文件还包含可选块 `$ss "
+"`，它给出每个电子跃迁的 Stokes 位移 $\\lambda$。如 {numref}`fig:716` 所示，该参数等于吸收光谱与荧光光谱中 0-0"
+" 振动峰之间的能量间隔。一般而言，$\\lambda$ 既涵盖溶剂诱导效应，也涵盖输入中未指定的低频模式所对应的未分辨振动结构。注意，我们在 "
+"`%sim` 块中指定了参数 `AbsScaleMode=Rel` 和 `FlScaleMode=Rel`，以确保模拟光谱归一化为 "
+"1。计算得到的吸收光谱和荧光光谱分别存储在 `example002.abs.dat` 和 `example002.fl.dat` 文件中。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:308
+#, python-brace-format
+msgid ""
+"Absorption and fluorescence spectra generated after `orca_asa` run on the "
+"file `example002.inp.` If the homogeneous broadening is set to be $\\Gamma ="
+" 10 \\, \\text{cm}^{-1}$ one can resolve underlying vibrational structure "
+"and identify various fundamental and combination transitions."
+msgstr ""
+"对文件 `example002.inp.` 运行 `orca_asa` 后生成的吸收与荧光光谱。若均匀展宽设为 $\\Gamma = 10 \\, "
+"\\text{cm}^{-1}$，则可以分辨出底层的振动结构，并识别各种基频与合频跃迁。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:316
+msgid ""
+"Example: Modelling of Absorption and Fluorescence Spectra within the IMDHOFA"
+" Model"
+msgstr "示例：在 IMDHOFA 模型中模拟吸收与荧光光谱"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:318
+#, python-format
+msgid ""
+"IMDHOFA (Independent Mode Displaced Harmonic Oscillators with Frequency "
+"Alteration) is based on the same assumptions as the IMDHO model except for "
+"vibrational frequency alteration in excited state can take place. The file "
+"`example003.inp` features almost the same input parameters as "
+"`example002.inp`. The IMDHOFA model is invoked by the keyword "
+"`Model=IMDHOFA` in the `%sim` block. Additionally, one has to provide the "
+"obligatory block `$vib_freq_es`. It contains the excited-state vibrational "
+"frequencies $\\left\\{{ \\omega_{emi} } \\right\\}$ in matrix form such that"
+" the $i$-th column represents the vibrational frequencies of all normal "
+"modes for the $i$-th excited-state PES."
+msgstr ""
+"IMDHOFA（Independent Mode Displaced Harmonic Oscillators with Frequency "
+"Alteration，带频率改变的独立模式位移谐振子）与 IMDHO 模型基于相同的假设，只是允许激发态中发生振动频率改变。文件 "
+"`example003.inp` 的输入参数与 `example002.inp` 几乎相同。IMDHOFA 模型通过 `%sim` 块中的关键字 "
+"`Model=IMDHOFA` 调用。此外，还必须提供必需的块 `$vib_freq_es`，它以矩阵形式包含激发态振动频率 $\\left\\{{ "
+"\\omega_{emi} } \\right\\}$，其中第 $i$ 列表示第 $i$ 个激发态 PES 中所有简正模式的振动频率。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:347
+#, python-brace-format
+msgid ""
+"Absorption and fluorescence spectra generated after `orca_asa` run on the "
+"file `example003.inp`. Also, the high-resolution spectra corresponding to "
+"homogeneous broadening $\\Gamma = 10 \\, \\text{cm}^{-1}$ are shown."
+msgstr ""
+"对文件 `example003.inp` 运行 `orca_asa` 后生成的吸收与荧光光谱。图中还给出了均匀展宽 $\\Gamma = 10 \\, "
+"\\text{cm}^{-1}$ 时的高分辨率光谱。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:354
+msgid ""
+"Example: Modelling of Effective Broadening, Effective Stokes Shift and "
+"Temperature Effects in Absorption and Fluorescence Spectra within the IMDHO "
+"Model"
+msgstr "示例：在 IMDHO 模型中模拟吸收与荧光光谱的有效展宽、有效 Stokes 位移与温度效应"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:356
+#, python-format
+msgid ""
+"For the IMDHO model the `orca_asa` is capable to model absorption and "
+"emission spectra in the finite-temperature approximation. While the keyword "
+"`Model=IMDHO ` assumes the zero-temperature approximation, the value of "
+"`Model=IMDHOT` invokes the calculation of the spectra for the finite "
+"temperature which is specified by the paramter `TK` in the block `%sim`:"
+msgstr ""
+"对于 IMDHO 模型，`orca_asa` 能够在有限温近似下模拟吸收与发射光谱。关键字 `Model=IMDHO ` 采用零温近似，而取值 "
+"`Model=IMDHOT` 则会调用有限温度下的光谱计算，该温度由块 `%sim` 中的参数 `TK` 指定："
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:433
+#, python-brace-format
+msgid ""
+"This example illustrates a typical situation in large molecules which "
+"feature a number of low frequency modes with significant values of "
+"dimensionless displacements for a given excited-state PES. In the case of "
+"high density of vibrational states with frequencies below or comparable to "
+"the intrincic value of FWHM (determined by $\\Gamma$ and $\\sigma$) the "
+"vibrational progression is unresolved, whereby the spectra become very "
+"diffuse and show large separation between the maxima of absorption and "
+"emission spectra ({numref}`fig:717`). Besides, upon the condition $h\\nu_{i}"
+" \\leqslant kT$ the effective bandwidths and positions of maxima in the "
+"spectra can be strongly subject to temperature effects."
+msgstr ""
+"本示例展示了大分子中的典型情形：此类分子具有多个低频模式，它们对给定激发态 PES 的无量纲位移取值显著。当振动态密度很高、其频率低于或与 FWHM "
+"的内禀值（由 $\\Gamma$ 和 $\\sigma$ "
+"决定）相当时，振动级列无法分辨，光谱因此变得非常弥散，且吸收与发射光谱的极大值之间相距很远（{numref}`fig:717`）。此外，在 "
+"$h\\nu_{i} \\leqslant kT$ 的条件下，光谱的有效带宽和极大值位置可能强烈受到温度效应的影响。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:448
+msgid ""
+"Absorption and fluorescence spectra for T$=$0 K (blue) and T$=$300 K (red) "
+"generated after `orca_asa` run on the file `example004.inp`. Black lines "
+"show spectra corresponding to the case where all low-frequency modes were "
+"excluded from the calculation."
+msgstr ""
+"对文件 `example004.inp` 运行 `orca_asa` 后生成的 T$=$0 K（蓝色）与 T$=$300 "
+"K（红色）吸收和荧光光谱。黑线表示所有低频模式均被排除在计算之外时的光谱。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:455
+msgid ""
+"The effective Stokes shift and linewidth parameters which are evaluated in "
+"the simple self-consistent procedure are given in the output of the "
+"`orca_asa` run:"
+msgstr "通过简单的自洽流程求出的有效 Stokes 位移和线宽参数在 `orca_asa` 运行的输出中给出："
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:479
+#, python-brace-format
+msgid ""
+"Note that the evaluation of the effective parameters is rather approximate "
+"and these values can noticeable deviate from those which can be directly "
+"deduced from the calculated spectra. However, such an information usually "
+"provides the proper order of magnitude of the effective vibronic broadening "
+"and Stokes shift. As indicated in the program output above, the effective "
+"bandshape has predominantly a Gaussian character which varies with the "
+"temperature so that $\\sigma = 1125 \\, \\text{cm}^{-1}$ ($T = 0$ K) and "
+"$\\sigma =1414 \\, \\text{cm}^{-1}$ ($T=300$ K). Indeed, as shown in "
+"{numref}`fig:719` the absorption spectrum at $T=300$ K can be well fitted "
+"using Gaussian lineshape with $\\sigma = 1388 \\, \\text{cm}^{-1}$ (FWHM$= "
+"3270 \\, \\text{cm}^{-1}$). One can see that at higher temperatures the "
+"deviation between the spectrum and its Gauss fit becomes even smaller."
+msgstr ""
+"注意，有效参数的求取相当近似，这些数值与直接从计算光谱推得的数值可能有明显偏差。不过，这类信息通常能给出有效电子振动展宽和 Stokes "
+"位移的合理数量级。如上面的程序输出所示，有效谱带形状主要为高斯型，且随温度变化：$\\sigma = 1125 \\, "
+"\\text{cm}^{-1}$（$T = 0$ K）、$\\sigma =1414 \\, \\text{cm}^{-1}$（$T=300$ "
+"K）。事实上，如 {numref}`fig:719` 所示，$T=300$ K 时的吸收光谱可用 $\\sigma = 1388 \\, "
+"\\text{cm}^{-1}$（FWHM$= 3270 \\, "
+"\\text{cm}^{-1}$）的高斯线型很好地拟合。可以看出，温度越高，光谱与其高斯拟合之间的偏差越小。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:493
+#, python-brace-format
+msgid ""
+"In molecules the normal distribution of the electronic transition energies "
+"in the ensemble would give rise to a Gaussian bandshape of the absorption "
+"band. However, the corresponding standard deviation is expected to be of the"
+" order of 100 cm$^{-1}$, whereby a typical Gaussian bandwidth of the order "
+"of 1000 cm$^{-1}$ appears to result from unresolved vibronic progression. In"
+" general, this statement is supported by quantum chemical calculation of the"
+" model parameters. In principle the effective bandwidth parameters can also "
+"be used for characterization and assignement of individual electronic bands."
+msgstr ""
+"在分子中，系综内电子跃迁能量的正态分布会使吸收谱带呈高斯形。然而，相应的标准偏差预计在 100 cm$^{-1}$ 量级，因此 1000 "
+"cm$^{-1}$ "
+"量级的典型高斯带宽看来源于未分辨的电子振动级列。一般而言，模型参数的量子化学计算支持这一论断。原则上，有效带宽参数也可用于表征和指认各个电子谱带。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:506
+msgid ""
+"Absorption spectrum (blue) for $T=300$ K generated after `orca_asa` run on "
+"the file `example004.inp`. Red line represents the Gauss-fit of the "
+"calculated spectrum."
+msgstr ""
+"对文件 `example004.inp` 运行 `orca_asa` 后生成的 $T=300$ K 吸收光谱（蓝色）。红线表示计算光谱的高斯拟合。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:512
+msgid ""
+"Example: Modelling of Absorption and Resonance Raman Spectra for the "
+"1-$^1$A$_g$ $\\rightarrow$ 1-$^1$B$_u$ Transition in "
+"*trans*-1,3,5-Hexatriene"
+msgstr ""
+"示例：*trans*-1,3,5-己三烯中 1-$^1$A$_g$ $\\rightarrow$ 1-$^1$B$_u$ 跃迁的吸收与共振拉曼光谱模拟"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:514
+#, python-brace-format
+msgid ""
+"The hexatriene molecule is characterized by 9 totally-symmetric normal modes"
+" which dominate vibrational structure in absorption and are active in rR "
+"spectra corresponding to the strongly dipole-allowed $1-^{1}A_{g} "
+"\\rightarrow 1-^{1}B_{u}$ transition around 40000 cm$^{-1}$ . Except for "
+"some peculiarities related to the neglect of normal mode rotations in the "
+"excited state the optical spectra are quite satisfactorily described by the "
+"IMDHO model."
+msgstr ""
+"己三烯分子具有 9 个全对称简正振动模式，它们主导吸收光谱的振动结构，并在与 40000 cm$^{-1}$ 附近强偶极允许的 $1-^{1}A_{g}"
+" \\rightarrow 1-^{1}B_{u}$ 跃迁相对应的 rR 光谱中有活性。除了与忽略激发态中简正振动模式旋转有关的一些特点之外，IMDHO"
+" 模型对光学光谱的描述相当令人满意。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:522
+msgid ""
+"The following input exemplifies simulation of absorption spectrum and rR "
+"spectra for an arbitrary predefined number of excitation energies."
+msgstr "下面的输入示例演示了在任意预设数量的激发能下对吸收光谱和 rR 光谱的模拟。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:589
+#: ../../source/contents/spectroscopyproperties/asageneral.md:800
+msgid "After the `orca_asa` run the following files will be created:"
+msgstr "`orca_asa` 运行后将创建以下文件："
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:591
+#, python-brace-format
+msgid ""
+"`example005abs.dat` contains the simulated absorption spectrum. It is shown "
+"in {numref}`fig:720`."
+msgstr "`example005abs.dat` 包含模拟的吸收光谱，如 {numref}`fig:720` 所示。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:594
+#, python-brace-format
+msgid ""
+"`example005.o4.rrs.39500.dat`, `example005.o4.rrs.39800.dat` and "
+"`example005.o4.rrs.41400.dat` contain the simulated rR spectra for "
+"excitation energies at 39500, 39800 and 41400 cm$^{-1}$, respectively. The "
+"suffix \"`o4`\" stands for the order of Raman scattering specified in the "
+"input by keyword `RamanOrder=4`. The rR specta are shown in "
+"{numref}`fig:721`."
+msgstr ""
+"`example005.o4.rrs.39500.dat`、`example005.o4.rrs.39800.dat` 和 "
+"`example005.o4.rrs.41400.dat` 分别包含激发能为 39500、39800 和 41400 cm$^{-1}$ 的模拟 rR "
+"光谱。后缀 \"`o4`\" 代表输入中由关键字 `RamanOrder=4` 指定的拉曼散射阶数。rR 光谱如 {numref}`fig:721` "
+"所示。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:601
+msgid ""
+"`example005.o4.rrs.39500.stk`, `example005.o4.rrs.39800.stk` and "
+"`example005.o4.rrs.41400.stk` provide Raman shifts and intensities for each "
+"vibrational transition. Corresponding vibrational states are specified by "
+"the quantum numbers of excited modes."
+msgstr ""
+"`example005.o4.rrs.39500.stk`、`example005.o4.rrs.39800.stk` 和 "
+"`example005.o4.rrs.41400.stk` 给出每个振动跃迁的拉曼位移和强度。相应的振动态由被激发模式的量子数指定。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:609
+#, python-brace-format
+msgid ""
+"Absorption spectrum corresponding to $1-^{1}A_{g} \\rightarrow 1-^{1}B_{u}$ "
+"transition in *trans*-1,3,5-hexatriene generated after `orca_asa` run on the"
+" file `example005.inp`."
+msgstr ""
+"对文件 `example005.inp` 运行 `orca_asa` 后生成的 *trans*-1,3,5-己三烯中 $1-^{1}A_{g} "
+"\\rightarrow 1-^{1}B_{u}$ 跃迁的吸收光谱。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:618
+#, python-brace-format
+msgid ""
+"Resonance Raman spectra for 3 different excitation energies which fall in "
+"resonance with $1-^{1}A_{g} \\rightarrow 1-^{1}B_{u}$ transition in "
+"*trans*-1,3,5-hexatriene."
+msgstr ""
+"与 *trans*-1,3,5-己三烯中 $1-^{1}A_{g} \\rightarrow 1-^{1}B_{u}$ 跃迁发生共振的 3 "
+"个不同激发能下的共振拉曼光谱。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:625
+#, python-format
+msgid ""
+"By default the program provides rR spectra on an arbitrary scale since only "
+"relative rR intensities within a single rR spectrum are of major concern in "
+"most practical cases. However, one can put rR spectra corresponding to "
+"different excitation energies on the same intensity scale by providing the "
+"keyword `RSISM=ASR` in `%sim` block (RSISM -- Raman Spectra Intensity "
+"Scaling Mode; ASR -- All Spectra Relative). By default `RSISM=SSR` (SSR -- "
+"Single Spectrum Relative) for which each rR spectrum is normalized so that "
+"the most intense band in it has intensity 1.0. The relative intensities of "
+"bands in rR spectra measured for different excitation energies can be "
+"compared if they are appropriately normalized relative to the intensity of a"
+" reference signal (e.g. Raman band of the solvent). We also keep in mind the"
+" possibility to extend our methodology in order to provide the absolute "
+"measure of rR intensities in terms of the full or differential cross-"
+"sections."
+msgstr ""
+"默认情况下，程序以任意标度给出 rR 光谱，因为在大多数实际情形中，人们主要关心单个 rR 光谱内部的相对 rR 强度。不过，通过在 `%sim` "
+"块中给出关键字 `RSISM=ASR`（RSISM——拉曼光谱强度标度模式；ASR——所有光谱相对），可以把不同激发能对应的 rR "
+"光谱放到同一强度标度上。默认值为 `RSISM=SSR`（SSR——单光谱相对），此时每个 rR 光谱都经过归一化，使其中最强的谱带强度为 "
+"1.0。对于不同激发能下测得的 rR "
+"光谱，只要相对某个参考信号（如溶剂的拉曼谱带）的强度做了适当归一化，就可以比较其中谱带的相对强度。我们还考虑到了扩展方法的可能，以便用总截面或微分截面来提供"
+" rR 强度的绝对量度。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:641
+msgid ""
+"Within the harmonic model, for a single electronic state neither relative rR"
+" intensities nor absorption bandshapes in the case of `AbsScaleMode=Rel` do "
+"depend on the values of the electronic transition dipole moment (unless it "
+"is precisely zero)."
+msgstr ""
+"在谐性模型中，对于单个电子态，无论是相对 rR 强度还是 `AbsScaleMode=Rel` "
+"情形下的吸收谱带形状，都不依赖于电子跃迁偶极矩的数值（除非它严格为零）。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:647
+msgid ""
+"In the example above resonance Raman spectra have been generated for all "
+"vibrational transitions with total excitation number up to the value "
+"specified by the parameter `RamanOrder`. Its is also possible to make "
+"explicit specification of vibrational states corresponding to various "
+"fundamental, overtone and combination bands via the `$rr_vib_states` block. "
+"In such a case rR spectra involving only these vibrational transitions will "
+"be generated separately."
+msgstr ""
+"在上面的示例中，已为总激发数不超过参数 `RamanOrder` 所指定值的所有振动跃迁生成了共振拉曼光谱。此外，也可以通过 "
+"`$rr_vib_states` 块显式指定与各种基频、泛频和合频谱带相对应的振动态。此时，将单独生成仅涉及这些振动跃迁的 rR 光谱。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:680
+msgid ""
+"Each vibrational transition is specified via the subblock which has the "
+"following structure:"
+msgstr "每个振动跃迁通过具有如下结构的子块来指定："
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:689
+msgid ""
+"This means that the $k$-th transition is characteriezed by excitation "
+"numbers $q_{i}$ for modes $m_{i}$ so that corresponding Raman shift is equal"
+" to $\\nu =\\sum\\nolimits{ q_{i} \\nu_{i} }$, where $\\nu_{i}$ is "
+"vibrational frequency of the mode $m_{i}$."
+msgstr ""
+"这表示第 $k$ 个跃迁由模式 $m_{i}$ 的激发数 $q_{i}$ 表征，相应的拉曼位移等于 $\\nu =\\sum\\nolimits{ "
+"q_{i} \\nu_{i} }$，其中 $\\nu_{i}$ 为模式 $m_{i}$ 的振动频率。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:694
+msgid ""
+"After the `orca_asa` run the following files will be created in addition:"
+msgstr "此外，`orca_asa` 运行后还将创建以下文件："
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:697
+#, python-brace-format
+msgid ""
+"`example005.us.rrs.39500.dat`, `example005.us.rrs.39800.dat` and "
+"`example005.us.rrs.41400.dat` contain the simulated rR spectra involving "
+"only vibrational transitions specified in the `$rr_vib_states` block, for "
+"excitations energies at 39500, 39800 and 41400 cm$^{-1}$, respectively. The "
+"suffix \"us\" stands for \"User specified vibrational States\"."
+msgstr ""
+"`example005.us.rrs.39500.dat`、`example005.us.rrs.39800.dat` 和 "
+"`example005.us.rrs.41400.dat` 分别包含仅涉及 `$rr_vib_states` 块中所指定振动跃迁的模拟 rR "
+"光谱，对应激发能为 39500、39800 和 41400 cm$^{-1}$。后缀 \"us\" 代表 \"User specified "
+"vibrational States\"，即“用户指定的振动态”。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:704
+msgid ""
+"`example005.us.rrs.39500.stk`, `example005.us.rrs.39800.stk` and "
+"`example005.us.rrs.41400.stk` provide Raman shifts and intensities for each "
+"vibrational transition specified in the `$rr_vib_states` block."
+msgstr ""
+"`example005.us.rrs.39500.stk`、`example005.us.rrs.39800.stk` 和 "
+"`example005.us.rrs.41400.stk` 给出 `$rr_vib_states` 块中指定的每个振动跃迁的拉曼位移和强度。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:710
+msgid ""
+"Example: Modelling of Absorption Spectrum and Resonance Raman Profiles for "
+"the 1-$^1$A$_g$ $\\rightarrow$ 1-$^1$B$_u$ Transition in "
+"*trans*-1,3,5-Hexatriene"
+msgstr ""
+"示例：*trans*-1,3,5-己三烯中 1-$^1$A$_g$ $\\rightarrow$ 1-$^1$B$_u$ "
+"跃迁的吸收光谱与共振拉曼轮廓模拟"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:712
+msgid ""
+"The following example illustrates an input for simulation of absorption "
+"bandshape and resonance Raman profiles (RRP):"
+msgstr "下面的示例给出了模拟吸收谱带形状和共振拉曼轮廓（RRP）的输入："
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:788
+msgid ""
+"The keyword `RamanOrder=2` will invoke generation of rR profiles for all "
+"vibrational transitions with total excitation number up to 2 in the range of"
+" excitation energies specified by the keywords `RRPRange` and `NRRPPoints`. "
+"Likewise, rR profiles for the vibrational states given in the "
+"`$rr_vib_states` block will be generated separately. Since in most cases "
+"only relative rR intensities are important, and one would be interested to "
+"compare absorption bandshape and shapes of individual rR profiles, the "
+"keyword `CAR = 0.8` is used to scale rR profiles for all vibrational "
+"transitions by a common factor in such a way that the ratio of the maximum "
+"of all rR intensities and the maximum of absorption band is equal to 0.8."
+msgstr ""
+"关键字 `RamanOrder=2` 将对总激发数不超过 2 的所有振动跃迁，在由关键字 `RRPRange` 和 `NRRPPoints` "
+"指定的激发能范围内生成 rR 轮廓。同样，`$rr_vib_states` 块中给出的振动态的 rR 轮廓也将单独生成。由于在大多数情况下只有相对 rR"
+" 强度才是重要的，而且人们通常希望比较吸收谱带形状与各条 rR 轮廓的形状，因此使用关键字 `CAR = 0.8` 以一个公共因子对所有振动跃迁的 rR"
+" 轮廓进行缩放，使所有 rR 强度的最大值与吸收谱带最大值之比等于 0.8。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:802
+#, python-brace-format
+msgid ""
+"`example006.abs.dat` contains the simulated absorption spectrum "
+"({numref}`fig:722`)."
+msgstr "`example006.abs.dat` 包含模拟的吸收光谱（{numref}`fig:722`）。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:805
+#, python-brace-format
+msgid ""
+"`example006.o1.rrp.dat` and `example006.o2.rrp.dat` contain rR profiles for "
+"vibrational transitions with total excitation numbers 1 and 2, respectively."
+" RR profiles for all fundamental bands (from the file "
+"`example006.o1.rrp.dat`) are shown in {numref}`fig:722`."
+msgstr ""
+"`example006.o1.rrp.dat` 和 `example006.o2.rrp.dat` 分别包含总激发数为 1 和 2 的振动跃迁的 rR "
+"轮廓。所有基频谱带的 RR 轮廓（来自文件 `example006.o1.rrp.dat`）如 {numref}`fig:722` 所示。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:811
+msgid ""
+"`example006.o1.info` and `example006.o1.info `contain specification of "
+"vibrational transitions with total excitation numbers 1 and 2, respectively,"
+" as well as corresponding Raman shifts."
+msgstr ""
+"`example006.o1.info` 和 `example006.o1.info ` 分别给出总激发数为 1 和 2 "
+"的振动跃迁的设定以及相应的拉曼位移。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:815
+msgid ""
+"`example006.us.rrp.1.dat–example006.us.rrp.5.da`t contain rR profiles for "
+"vibrational transitions 1--5 specified in the `$rr_vib_states` block."
+msgstr ""
+"`example006.us.rrp.1.dat–example006.us.rrp.5.da`t 包含 `$rr_vib_states` "
+"块中指定的振动跃迁 1--5 的 rR 轮廓。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:822
+msgid ""
+"Absorption spectrum and resonance Raman profiles of fundamental bands "
+"corresponding to $1-^1A_g \\rightarrow 1-^1B_u$ transition in "
+"*trans*-1,3,5-hexatriene."
+msgstr "*trans*-1,3,5-己三烯中 $1-^1A_g \\rightarrow 1-^1B_u$ 跃迁的吸收光谱及基频谱带的共振拉曼轮廓。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:828
+msgid "Fitting of Experimental Spectra"
+msgstr "实验光谱的拟合"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:831
+msgid "Example: Gauss-Fit of Absorption Spectrum"
+msgstr "示例：吸收光谱的高斯拟合"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:833
+#, python-brace-format
+msgid ""
+"An absorption spectrum basically consists of a number of absorption bands. "
+"Each absorption band corresponds to a transition of the ground electronic "
+"state to an excited electronic state. In molecules such transitions are "
+"usually considerably broadened. In many cases there will be overlapping "
+"bands and one would need to deconvolute the broad absorption envelope into "
+"contributions from individual transitions. Within the \"Simple model\" the "
+"`orca_asa` program enables fit of an absorption spectrum with a sum of "
+"standard lineshape functions (Gaussian, Lorentzian) or more general Voigt "
+"functions. In most cases, one simply performs a \"Gauss-Fit\". That is, it "
+"is assumed that the shape of each individual band is that of a Gaussian "
+"function. Then one applies as many (or as few) Gaussians as are necessary "
+"for an accurate representation of the absorption envelope. In order to "
+"explain the fitting procedures within the \"Simple model\" let us consider "
+"an experimental absorption spectrum in {numref}`fig:723`:"
+msgstr ""
+"吸收光谱基本上由若干吸收谱带组成。每个吸收谱带对应于从基电子态到某个激发电子态的跃迁。在分子中，这类跃迁通常被显著展宽。在许多情况下会出现谱带重叠，需要把宽的吸收包络去卷积为各个跃迁的贡献。在“简单模型”内，`orca_asa`"
+" 程序可以用标准线型函数（Gaussian、Lorentzian）或更一般的 Voigt "
+"函数之和来拟合吸收光谱。在大多数情况下，只需进行“高斯拟合”（Gauss-"
+"Fit）：即假定每个谱带的形状为高斯函数，然后使用精确表示吸收包络所需数量（可多可少）的高斯函数。为说明“简单模型”内的拟合流程，让我们考虑 "
+"{numref}`fig:723` 中的实验吸收光谱："
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:853
+msgid ""
+"Experimental absorption spectrum. Bars indicate transition energies which "
+"were used for the initial guess in the input for spectral fitting."
+msgstr "实验吸收光谱。竖线标记在光谱拟合输入中用作初始猜测的跃迁能量。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:858
+#, python-brace-format
+msgid ""
+"As shown in {numref}`fig:723` one can identify roughly 7 electronic bands. "
+"The initial estimates of transition energies corresponding to the maxima and"
+" shoulders in the absorption spectrum (indicated by bars in "
+"{numref}`fig:723`) and rather approximate values of inhomogeneous broadening"
+" and transition dipole moment components are specified in the `$el_states` "
+"block of the input file for the spectral fitting:"
+msgstr ""
+"如 {numref}`fig:723` 所示，大致可以识别出 7 个电子谱带。在用于光谱拟合的输入文件的 `$el_states` "
+"块中，给出了与吸收光谱极大值和肩峰相对应的跃迁能量（在 {numref}`fig:723` "
+"中以竖线标出）的初始估计，以及非均匀展宽和跃迁偶极矩分量的相当粗略的数值："
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:949
+msgid ""
+"The functionality of the constraint block `$el_states_c` should be "
+"understood as follows: 1) 0 flag indicates that the corresponding parameter "
+"in the `$el_state` block will not be varied in the fitting; 2) if the number"
+" corresponding to a certain parameter coincides with the number of the "
+"corresponding electronic state this parameter will be varied independently. "
+"Thus, the block `$el_states_c` in the input indicates that all transition "
+"energies, inhomogeneous linewidths and x-components of the transition "
+"electric dipole moment will be varied independently, while homogeneous "
+"linewidths, y- and z-components of the transition dipole moment will be "
+"fixed to their initial values."
+msgstr ""
+"约束块 `$el_states_c` 的功能应理解如下：1) 标志 0 表示 `$el_state` 块中相应的参数在拟合中不变动；2) "
+"若某一参数对应的数字与相应电子态的编号一致，则该参数将被独立变动。因此，输入中的 `$el_states_c` "
+"块表示所有跃迁能量、非均匀线宽以及跃迁电偶极矩的 x 分量都将被独立变动，而均匀线宽以及跃迁偶极矩的 y 和 z 分量则固定为其初始值。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:960
+msgid "The following considerations are important:"
+msgstr "以下几点考虑很重要："
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:962
+msgid ""
+"Since in conventional absorption spectroscopy one deals with the "
+"orientationally averaged absorption cross-section, the signal intensity is "
+"proportional to the square of the transition electric dipole moment "
+"$\\left|{ \\mathrm{\\mathbf{M} }} \\right|^{2}$. Thus, the intensities do "
+"not depend on the values of the individual components of "
+"$\\mathrm{\\mathbf{M} }$ as long as $\\left|{ \\mathrm{\\mathbf{M} }} "
+"\\right|^{2}= \\text{const}$. Therefore, we have allowed to vary only "
+"$M_{x}$ components. Otherwise there can be problems in convergence of the "
+"fitting algorithm."
+msgstr ""
+"由于常规吸收光谱学处理的是取向平均的吸收截面，信号强度与跃迁电偶极矩的平方 $\\left|{ \\mathrm{\\mathbf{M} }} "
+"\\right|^{2}$ 成正比。因此，只要 $\\left|{ \\mathrm{\\mathbf{M} }} \\right|^{2}= "
+"\\text{const}$，强度就不依赖于 $\\mathrm{\\mathbf{M} }$ 各分量的数值。所以，我们只允许变动 $M_{x}$ "
+"分量，否则拟合算法可能出现收敛问题。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:973
+#, python-format
+msgid ""
+"The sum of the weights of experimental points which enter the mean absolute "
+"difference function employed in the minimization is always kept equal to the"
+" number of experimental points. In the case of equidistant experimental "
+"photon energies all weights are assumed to be equal. However, in "
+"experimental electronic spectra the density of spectral points can increase "
+"significantly upon going from high- to low-energy spectral regions, which is"
+" due to the fact that experimental absorption spectra are initially acquired"
+" on the wavelength scale. In such a case the quality of the fit can be "
+"noticeably biased towards low-energy spectral region. Therefore, it is "
+"advisable to adjust relative weights of experimental points according to the"
+" their density which is controlled by the keyword `WeightsAdjust` in the "
+"`%fit` block. Although this parameter is not crucial for the present "
+"example, in general, it will provide a more balanced fit."
+msgstr ""
+"进入极小化中所用平均绝对差函数的实验点权重之和始终保持等于实验点数目。当实验光子能量等间隔时，所有权重假定相等。然而，在实验电子光谱中，从高能区走向低能区时谱点密度会显著增大，这是因为实验吸收光谱最初是在波长标度上采集的。在这种情形下，拟合质量可能明显偏向低能光谱区。因此，建议根据实验点的密度调整其相对权重，这由"
+" `%fit` 块中的关键字 `WeightsAdjust` 控制。尽管该参数对当前示例并不关键，但一般而言它会使拟合更加均衡。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:989
+#, python-format
+msgid ""
+"The parameters `E0Step`, `TMStep`, `E0SDStep` in the `%fit` block specify "
+"the initial dimension of the simplex in the space of $E_{T} "
+",\\mathrm{\\mathbf{M} }, \\sigma$ and should roughly correspond to the "
+"expected uncertainty of initial guess on these parameters in the "
+"`$el_states` block relative to their actual values. The quality of the fit "
+"can noticeably deteriorate if the parameters specifying initial steps are "
+"too low or too high."
+msgstr ""
+"`%fit` 块中的参数 `E0Step`、`TMStep`、`E0SDStep` 指定单纯形在 $E_{T} "
+",\\mathrm{\\mathbf{M} }, \\sigma$ 空间中的初始尺度，它应大致对应于 `$el_states` "
+"块中这些参数的初始猜测相对于其实际数值的预期不确定度。若指定初始步长的参数过低或过高，拟合质量会明显变差。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:997
+msgid ""
+"The fit run of `orca_asa` on file `example007.inp` will converge upon "
+"approximately 3600 function evaluations (for `MWADRelTol=1e-5`). The results"
+" of the fit will be stored in file `example007.001.inp` which has the same "
+"structure as the input file `example007.inp`. Thus, if the fit is not "
+"satisfactory and/or it is not fully converged it can be refined in a "
+"subsequent `orca_asa` run upon which file `example007.002.inp` will be "
+"created, and so on. Some model parameters in intermediate files can be be "
+"additionally modified and/or some constraints can be lifted or imposed if so"
+" desired. The output file `example007.001.inp` will contain fitted model "
+"parameters stored in the `$el_states` block:"
+msgstr ""
+"对文件 `example007.inp` 运行 `orca_asa` 拟合，将在约 3600 "
+"次函数求值后收敛（`MWADRelTol=1e-5`）。拟合结果将存储在文件 `example007.001.inp` 中，其结构与输入文件 "
+"`example007.inp` 相同。因此，如果拟合结果不满意和/或尚未完全收敛，可以在后续的 `orca_asa` 运行中继续改进，届时将创建文件 "
+"`example007.002.inp`，依此类推。如有需要，可以另外修改中间文件中的某些模型参数，和/或解除或施加某些约束。输出文件 "
+"`example007.001.inp` 将把拟合得到的模型参数存储在 `$el_states` 块中："
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1020
+msgid ""
+"The overall quality of the fit is determined by the parameter MWAD which "
+"upon convergence reaches the value of $\\approx$0.009 (MWAD stands for Mean "
+"Weighted Absolute Difference)."
+msgstr ""
+"拟合的总体质量由参数 MWAD 决定，收敛时其值达到 $\\approx$0.009（MWAD 即 Mean Weighted Absolute "
+"Difference，平均加权绝对差）。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1024
+#, python-brace-format
+msgid ""
+"After the `orca_asa` run files `absexp.fit.dat` and `absexp.fit.as.dat` will"
+" be created. Both files contain the experimental and fitted spectra which "
+"are shown in {numref}`fig:724` . In addition, the file `absexp.fit.as.dat` "
+"will contain individual contributions to the absorption spectrum "
+"corresponding to different excited states."
+msgstr ""
+"`orca_asa` 运行后将创建文件 `absexp.fit.dat` 和 "
+"`absexp.fit.as.dat`。两个文件都包含实验光谱与拟合光谱，如 {numref}`fig:724` 所示。此外，文件 "
+"`absexp.fit.as.dat` 还将包含不同激发态对吸收光谱的各自贡献。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1033
+msgid ""
+"Comparison of the experimental (black curve) and fitted (red) absorption "
+"spectra corresponding to the fit run of `orca_asa` on the file "
+"`example007.inp`. Blue curves represent individual contributions to the "
+"absorption spectrum from each state."
+msgstr ""
+"对文件 `example007.inp` 运行 `orca_asa` "
+"拟合所得的实验（黑线）与拟合（红色）吸收光谱对比。蓝色曲线表示每个态对吸收光谱的各自贡献。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1039
+#, python-brace-format
+msgid ""
+"Since there is a noticeable discrepancy between the fitted and experimental "
+"spectra around 13000 cm$^{-1}$ ({numref}`fig:724`) it is worthwhile to "
+"refine the fit after adding parameters for a new state in the file "
+"`example007.001.inp`:"
+msgstr ""
+"由于在 13000 cm$^{-1}$ 附近拟合光谱与实验光谱之间存在明显差异（{numref}`fig:724`），值得在文件 "
+"`example007.001.inp` 中加入一个新态的参数后再改进拟合："
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1059
+#, python-brace-format
+msgid ""
+"Actually, the character of the discrepancy in the present case is very "
+"similar to that in {numref}`fig:721` (section "
+"{ref}`sec:spectroscopyproperties.asa.input.paraimdho`) where a vibronically "
+"broadened absorption spectrum was fitted with a Gaussian lineshape. Thus, "
+"the poor fit in the region around 1300 cm$^{-1}$ is most likely due to the "
+"essentially asymmetric character of the vibronic broadening rather than to "
+"the presence of another electronic band."
+msgstr ""
+"实际上，本例中差异的性质与 {numref}`fig:721`（见 "
+"{ref}`sec:spectroscopyproperties.asa.input.paraimdho` "
+"一节）中用高斯线型拟合电子振动展宽的吸收光谱的情形非常相似。因此，1300 cm$^{-1}$ "
+"附近区域拟合不佳的最可能原因不是存在另一个电子谱带，而是电子振动展宽本质上具有不对称性。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1067
+#, python-brace-format
+msgid ""
+"As shown in {numref}`fig:725` the refined fit leads to much better agreement"
+" between the experimental and fitted absorption spectra (MWAD$=$0.0045)."
+msgstr "如 {numref}`fig:725` 所示，改进后的拟合使实验吸收光谱与拟合吸收光谱吻合得好得多（MWAD$=$0.0045）。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1074
+msgid ""
+"Comparison of the experimental (black) and fitted (red) absorption spectra "
+"corresponding to the fit run of `orca_asa` on the file `example007.001.inp`."
+" Blue curves represent individual contributions to the absorption spectrum "
+"from each state."
+msgstr ""
+"对文件 `example007.001.inp` 运行 `orca_asa` "
+"拟合所得的实验（黑线）与拟合（红色）吸收光谱对比。蓝色曲线表示每个态对吸收光谱的各自贡献。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1080
+msgid ""
+"Due to some peculiarities of the simplex algorithm for function "
+"minimization, you can still refine the fit by rerunning `orca_asa` on the "
+"file `example007.002.inp`! This leads to an even lower value of the "
+"parameter MWAD$=$ 0.0038, and therefore to better agreement of experimental "
+"and fitted spectra (even though the previous run has been claimed to be "
+"converged)."
+msgstr ""
+"由于函数极小化单纯形算法的某些特点，仍可以通过对文件 `example007.002.inp` 重新运行 `orca_asa` 来进一步改进拟合！这会使"
+" MWAD 参数取得更低的值（MWAD$=$0.0038），从而使实验光谱与拟合光谱吻合得更好（尽管上一次运行已声称收敛）。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1087
+msgid ""
+"It is also possible to perform a fit using the same value of inhomogeneous "
+"linewidth for all electronic states. For this purpose one needs to choose as"
+" a guess the same linewidth parameters in the `$el_states ` block:"
+msgstr "也可以在拟合时对所有电子态采用相同的非均匀线宽数值。为此，需要在 `$el_states ` 块中选取相同的线宽参数作为猜测值："
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1105
+msgid "In addition the constraint block should be modified as follows:"
+msgstr "此外，约束块应修改如下："
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1120
+msgid ""
+"The constraint parameters for the inhomogeneous broadening were chosen to be"
+" 1, which means that formally $\\sigma_{1}$ corresponding to the first state"
+" is varied independently while the linewidths $\\left\\{{ \\sigma_{i} }  "
+"\\right\\}$ for other bands are varied in such a way that the ratios "
+"$\\sigma  _{i} /\\sigma_{1}$ are kept fixed to their initial values, whereby"
+" the same linewidth parameter will be used for all states."
+msgstr ""
+"非均匀展宽的约束参数选为 1，这意味着形式上第一个态对应的 $\\sigma_{1}$ 被独立变动，而其他谱带的线宽 $\\left\\{{ "
+"\\sigma_{i} }  \\right\\}$ 的变动方式是保持比值 $\\sigma  _{i} /\\sigma_{1}$ "
+"固定为初始值，从而使所有态使用同一线宽参数。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1132
+msgid ""
+"Comparison of the experimental (black) and fitted (red) absorption spectra "
+"corresponding to the fit run of `orca_asa` on the file `example007.002.inp` "
+"in which equal broadening was assumed for all electronic bands. Blue curves "
+"represent individual contributions to the absorption spectrum from each "
+"state."
+msgstr ""
+"对文件 `example007.002.inp` 运行 `orca_asa` "
+"拟合所得的实验（黑线）与拟合（红色）吸收光谱对比，其中假定所有电子谱带具有相等的展宽。蓝色曲线表示每个态对吸收光谱的各自贡献。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1139
+#, python-brace-format
+msgid ""
+"One can see ({numref}`fig:726`) that the assumption of equal linewidths for "
+"all electronic bands leads to a rather pronounced deterioration of the "
+"quality of the fit in the low-energy spectral range (MWAD$=$0.017). "
+"Apparently, this discrepancy can be fixed assuming more electronic states at"
+" higher energies."
+msgstr ""
+"可以看出（{numref}`fig:726`），所有电子谱带采用相同线宽的假定使低能光谱区的拟合质量明显变差（MWAD$=$0.017）。显然，在较高能量处引入更多电子态即可消除这一偏差。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1145
+msgid "NOTE"
+msgstr "注意"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1147
+msgid ""
+"The homogeneous linewidth parameters can also be included in the fit in a "
+"similar way. However, one can see that in most cases they appear to be much "
+"smaller than corresponding Gaussian linewidth parameters."
+msgstr "均匀线宽参数也可以用类似方式纳入拟合。不过可以看出，在大多数情况下它们似乎比相应的高斯线宽参数小得多。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1152
+msgid ""
+"Gauss-fit of absorption spectra is coventionally performed assuming the same"
+" linewidth parameters for all bands. However, since a large portion of "
+"Gaussian broadening is mainly due to the unresolved vibronic structure in "
+"the spectra which can significantly vary depending on the nature of "
+"transition, the assumption of unequal Gaussian bandwidths seems to be a "
+"physical one."
+msgstr ""
+"吸收光谱的高斯拟合通常假定所有谱带具有相同的线宽参数。然而，由于高斯展宽的很大一部分主要来自光谱中未分辨的电子振动结构，而后者会随跃迁的性质显著变化，因此假定各高斯带宽不相等似乎更符合物理实际。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1160
+msgid ""
+"Example: Fit of Absorption and Resonance Raman Spectra for 1-$^1$A$_g$ "
+"$\\rightarrow$ 1-$^1$B$_u$ Transition in *trans*-1,3,5-Hexatriene"
+msgstr ""
+"示例：*trans*-1,3,5-己三烯中 1-$^1$A$_g$ $\\rightarrow$ 1-$^1$B$_u$ 跃迁的吸收与共振拉曼光谱拟合"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1162
+msgid ""
+"Below we provide an example of the fit of the lineshape parameters and "
+"$\\left\\{{\\Delta_{m} } \\right\\}$ corresponding to the strongly dipole-"
+"allowed 1-$^{1}$A$_{g}$ $\\rightarrow$1-$^{1}$B$_{u}$ transition in "
+"hexatriene. It is known that the most intense bands in rR spectra correspond"
+" to the most vibronically active in absorption spectrum. For the IMDHO model"
+" this correlation is determined by the values of $\\left\\{{ \\Delta_{m} }  "
+"\\right\\}$. Thus, the larger $\\Delta$, the larger is the rR intensity of a"
+" given mode and the more pronounced is the progression in the absorption "
+"spectrum corresponding to this mode. In principle, if all vibrational "
+"transitions in absorption are well resolved it is possible to determine "
+"$\\left\\{{ \\Delta  _{m} } \\right\\}$ by a fit of the absorption spectrum "
+"alone. In practice this task is ambiguous due to the limited resolution of "
+"the experimental absorption spectra. The observation of a rR spectrum "
+"enables the identification of the vibrational modes that are responsible for"
+" the progression in the absorption spectrum, as well as a quantitative "
+"analysis in terms of $\\left\\{{ \\Delta_{m} } \\right\\}$. The file "
+"`example006.inp `provides a brute-force example on how to approach the fit "
+"employing the minimal possible experimental information: 1) An absorption "
+"spectrum; 2) relative rR intensities of fundamental bands for a given "
+"excitation energy. The rR spectrum upon the excitation in resonance with the"
+" 0-0 vibronic band at 39809 cm$^{-1}$ is shown in {numref}`fig:715`."
+msgstr ""
+"下面我们给出对己三烯中强偶极允许的 1-$^{1}$A$_{g}$ $\\rightarrow$1-$^{1}$B$_{u}$ 跃迁的线型参数和 "
+"$\\left\\{{\\Delta_{m} } \\right\\}$ 进行拟合的示例。众所周知，rR "
+"光谱中最强的谱带对应于吸收光谱中电子振动活性最强的模式。对 IMDHO 模型而言，这种关联由 $\\left\\{{ \\Delta_{m} }  "
+"\\right\\}$ 的数值决定：$\\Delta$ 越大，给定模式的 rR "
+"强度越大，吸收光谱中与该模式对应的级列也越显著。原则上，如果吸收光谱中的所有振动跃迁都分辨良好，仅凭吸收光谱的拟合即可确定 $\\left\\{{ "
+"\\Delta  _{m} } \\right\\}$。但实际上，由于实验吸收光谱的分辨率有限，这一任务存在多解性。观测 rR "
+"光谱则可以识别造成吸收光谱级列的振动模式，并基于 $\\left\\{{ \\Delta_{m} } \\right\\}$ 进行定量分析。文件 "
+"`example006.inp ` 提供了一个“暴力求解”式的示例，展示如何仅利用最少的实验信息进行拟合：1) 一条吸收光谱；2) "
+"给定激发能下基频谱带的相对 rR 强度。与 39809 cm$^{-1}$ 处 0-0 电子振动带发生共振的激发所产生的 rR 光谱如 "
+"{numref}`fig:715` 所示。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1190
+msgid ""
+"Experimental Resonance Raman spectrum corresponding to 1-$^1$A$_g$ "
+"$\\rightarrow$ 1-$^1$B$_u$ transition in *trans*-1,3,5-hexatriene."
+msgstr "*trans*-1,3,5-己三烯中 1-$^1$A$_g$ $\\rightarrow$ 1-$^1$B$_u$ 跃迁的实验共振拉曼光谱。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1195
+msgid ""
+"The experimental rR spectrum has enabled the identification of seven "
+"vibrational modes that give rise to the most intense resonance Raman bands. "
+"Therefore, they are expected to have the largest excited-state displacements"
+" and the most pronounced effect on the vibrational structure of the "
+"absorption spectrum. Their vibrational frequencies have been entered as "
+"input for the fit as shown below:"
+msgstr ""
+"借助实验 rR "
+"光谱，识别出了产生最强共振拉曼谱带的七个振动模式。因此，预计它们具有最大的激发态位移，并对吸收光谱的振动结构产生最显著的影响。它们的振动频率已作为拟合输入给出，如下所示："
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1346
+msgid ""
+"The input of rR intensities for an arbitrary number of excitation energies "
+"follows the keyword `$rrs_exp` block:"
+msgstr "任意数量激发能的 rR 强度输入位于关键字 `$rrs_exp` 块之后："
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1355
+msgid ""
+"The first \"1\" in the last line denotes the number of the rR spectrum for "
+"which specification starts below. If the second number is the same as the "
+"number of the spectrum, then it means that only relative intensities for the"
+" first rR spectrum are meaningful in the fit. If several spectra are given "
+"in the input then the second number may have a different value, e.g.:"
+msgstr ""
+"最后一行中的第一个 “1” 表示其设定在下方开始的 rR 光谱的编号。若第二个数字与该光谱的编号相同，则意味着拟合中只有第一条 rR "
+"光谱的相对强度是有意义的。若输入中给出了多条光谱，则第二个数字可以取不同的值，例如："
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1369
+msgid ""
+"This input is to be interpreted as indicating that 3 rR spectra are provided"
+" and the relative intensities for the first spectrum are given on the same "
+"scale as the second one that will be accounted for in the fit. The value of "
+"the excitation energies and the number of vibrational transitions specified "
+"are indispensable within the blocks specifying intensities for each rR "
+"spectrum."
+msgstr ""
+"该输入应理解为：提供了 3 条 rR 光谱，且第一条光谱的相对强度与第二条光谱在同一标度上给出，拟合中将把这一点考虑在内。在为每条 rR "
+"光谱指定强度的块中，激发能数值和所指定振动跃迁的数目是必不可少的。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1376
+msgid ""
+"Following the number of vibrational transitions given by the keyword `NTr` "
+"one has to specify each vibrational transition and its intensity. Thus, in "
+"the present case there are seven subblocks with the following structure:"
+msgstr "在关键字 `NTr` 给出的振动跃迁数目之后，必须逐一指定每个振动跃迁及其强度。因此，在当前情形下有七个具有如下结构的子块："
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1387
+msgid ""
+"This means that the $k$-th transition has intensity $I$ and weight $W$ in "
+"the mean absolute difference function that is used for the minimization ($W$"
+" is an optional parameter). The following 2 lines specify the vibrational "
+"transitions by providing excitation numbers $q_{i}$ for modes $m_{i}$ so "
+"that the corresponding Raman shift is equal to $\\nu =\\sum\\limits_ { q_{i}"
+" \\nu  _{i} }$, where $\\nu_{i}$ is vibrational frequency of the mode "
+"$m_{i}$."
+msgstr ""
+"这表示第 $k$ 个跃迁在用于极小化的平均绝对差函数中具有强度 $I$ 和权重 $W$（$W$ 为可选参数）。随后两行通过给出模式 $m_{i}$ "
+"的激发数 $q_{i}$ 来指定振动跃迁，相应的拉曼位移等于 $\\nu =\\sum\\limits_ { q_{i} \\nu  _{i} "
+"}$，其中 $\\nu_{i}$ 为模式 $m_{i}$ 的振动频率。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1395
+msgid ""
+"The parameters that are to be varied are specified within the constraint "
+"blocks `$el_states_c` and `$sdnc_c`. Both blocks have the same structure and"
+" number of parameters as `$el_states` and `$sdnc`, respectively. A parameter"
+" from the `$el_states` block is supposed to be independently varied if its "
+"counterpart from the `$el_states_c` block is equal to the number of the "
+"electronic state. Likewise, a parameter from the `$sdnc` block is supposed "
+"to be independently varied if its counterpart from the `$sdnc_c` block is "
+"equal to the number of the normal mode. Model parameters that are set to 0 "
+"in the corresponding constraint blocks are not varied in the fit. The values"
+" of the following parameters may be important for the quality of the fit:"
+msgstr ""
+"待变动的参数在约束块 `$el_states_c` 和 `$sdnc_c` 中指定。这两个块分别与 `$el_states` 和 `$sdnc` "
+"具有相同的结构和参数数目。若 `$el_states_c` 块中某参数的对应项等于该电子态的编号，则 `$el_states` "
+"块中的该参数将被独立变动；同样，若 `$sdnc_c` 块中某参数的对应项等于该简正模式的编号，则 `$sdnc` "
+"块中的该参数将被独立变动。在相应约束块中被置为 0 的模型参数在拟合中不变动。下列参数的取值可能对拟合质量很重要："
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1407
+#, python-format
+msgid ""
+"`CWAR` in the `%fit` block specifies the weight of absorption relative to "
+"the weight of rR intensities in the difference function to be minimized. If "
+"this parameter was not specified the fit would be almost insensitive to the "
+"rR intensities in the input, since typically the number of experimental "
+"absorption points is much larger than the number of rR transitions in the "
+"input. In most cases the value of `CWAR` in the range 1.0--5.0 is a good "
+"choice since the error in the measured experimental intensity is expected to"
+" be much smaller for absorption than for resonance Raman."
+msgstr ""
+"`%fit` 块中的 `CWAR` 指定待极小化差函数中吸收相对于 rR 强度的权重。若未指定该参数，拟合将对输入中的 rR "
+"强度几乎不敏感，因为实验吸收点的数目通常远大于输入中 rR 跃迁的数目。在大多数情况下，`CWAR` 取 1.0--5.0 "
+"范围内的值是不错的选择，因为吸收的测量强度误差预计远小于共振拉曼。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1417
+#, python-format
+msgid ""
+"`SDNCStep` in the `%fit` block specifies the initial dimension of the "
+"simplex in the space of $\\left\\{{ \\Delta_{m} } \\right\\}$ and should "
+"roughly correspond to the expected uncertainty of initial guess on "
+"$\\left\\{{ \\Delta_{m} } \\right\\}$ in the `$sdnc `block compared to their"
+" actual values. You can notice in the present example that if this parameter"
+" is too large (\\>2.0) or too small (\\<0.4) the quality of the fit may "
+"significantly deteriorate"
+msgstr ""
+"`%fit` 块中的 `SDNCStep` 指定单纯形在 $\\left\\{{ \\Delta_{m} } \\right\\}$ "
+"空间中的初始尺度，它应大致对应于 `$sdnc ` 块中 $\\left\\{{ \\Delta_{m} } \\right\\}$ "
+"的初始猜测相对于其实际数值的预期不确定度。在本示例中可以注意到，若该参数过大（\\>2.0）或过小（\\<0.4），拟合质量可能显著变差"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1425
+msgid ""
+"Although the default initial dimensions of the simplex have reasonable "
+"values for different types of parameters it may turn out to be helpful in "
+"some cases to modify the default values:"
+msgstr "尽管单纯形的默认初始尺度对不同类型的参数都是合理的取值，但在某些情况下修改默认值可能会有所帮助："
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1440
+msgid ""
+"The fit run of `orca_asa` on the file `example008.inp` will converge upon "
+"approximately 700 function evaluations (for `MWADRelTol=1e-4`). The results "
+"of the fit will be stored in file `example008.001.inp` which has the same "
+"structure as the input file `example008.inp`. Thus, if the fit is not "
+"satisfactory and/or it is not fully converged it can be refined in "
+"subsequent `orca_asa` run upon which file `example008.002.inp` will be "
+"created, and so on. Some model parameters in intermediate files can be be "
+"additionally modified and/or some constraints can be lifted if so desired. "
+"The output file `example008.001.inp` will contain fitted displacement "
+"parameters $\\left\\{{ \\Delta_{m} } \\right\\}$stored in the `$sdnc` block:"
+msgstr ""
+"对文件 `example008.inp` 运行 `orca_asa` 拟合，将在约 700 "
+"次函数求值后收敛（`MWADRelTol=1e-4`）。拟合结果将存储在文件 `example008.001.inp` 中，其结构与输入文件 "
+"`example008.inp` 相同。因此，如果拟合结果不满意和/或尚未完全收敛，可以在后续的 `orca_asa` 运行中继续改进，届时将创建文件 "
+"`example008.002.inp`，依此类推。如有需要，可以另外修改中间文件中的某些模型参数，和/或解除某些约束。输出文件 "
+"`example008.001.inp` 将把拟合得到的位移参数 $\\left\\{{ \\Delta_{m} } \\right\\}$ 存储在 "
+"`$sdnc` 块中："
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1465
+msgid ""
+"In the present example, these parameters are actually in very close "
+"agreement with those published for the hexatriene molecule!"
+msgstr "在本示例中，这些参数实际上与文献中发表的己三烯分子的数值非常吻合！"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1468
+msgid ""
+"The overall quality of the fit is determined by the parameter MWAD which "
+"upon convergence reaches the value of $\\approx$0.027. The fitted rR "
+"intensities are presented in the commented lines next to the experimental rR"
+" intensities in file `example008.001.inp`:"
+msgstr ""
+"拟合的总体质量由参数 MWAD 决定，收敛时其值达到 $\\approx$0.027。拟合得到的 rR 强度以注释行的形式列在文件 "
+"`example008.001.inp` 中实验 rR 强度的旁边："
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1509
+#, python-brace-format
+msgid ""
+"The file hex-abs.fit.dat will contain the experimental and fitted absorption"
+" spectra in ASCII format which can be plotted in order to visualize the "
+"quality of absorption fit ({numref}`fig:728`)."
+msgstr ""
+"文件 hex-abs.fit.dat 将以 ASCII "
+"格式包含实验吸收光谱和拟合吸收光谱，通过绘图可以直观查看吸收拟合的质量（{numref}`fig:728`）。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1517
+msgid ""
+"Experimental (black) and fitted (red) absorption spectrum corresponding to "
+"1-$^1$A$_g$ $\\rightarrow$ 1-$^1$B$_u$ transition in 1,3,5 "
+"*trans*-hexatriene."
+msgstr ""
+"1,3,5 *trans*-己三烯中 1-$^1$A$_g$ $\\rightarrow$ 1-$^1$B$_u$ "
+"跃迁的实验（黑线）与拟合（红色）吸收光谱。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1524
+msgid ""
+"The more experimental rR intensities are included in the analysis the more "
+"reliable is the fit. In principle it is possible to obtain fully consistent "
+"results even if only a limited number of vibrational transitions is "
+"provided. However, in such a case it is desirable to include into analysis "
+"at least a single Raman transition involving the mode for which $\\Delta$ is"
+" to be determined."
+msgstr ""
+"纳入分析的实验 rR 强度越多，拟合就越可靠。原则上，即使只提供有限数目的振动跃迁，也可能得到完全自洽的结果。但在这种情况下，最好至少把涉及待确定 "
+"$\\Delta$ 的模式的一个拉曼跃迁纳入分析。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1532
+msgid ""
+"The quality of the fit can be improved if the IMDHOFA model is invoked and "
+"excited-state vibrational frequencies are allowed to vary."
+msgstr "如果调用 IMDHOFA 模型并允许激发态振动频率变动，拟合质量可以得到改善。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1536
+msgid ""
+"Due to the initial guess and dimension of the simplex, as well as some "
+"peculiarities of the simplex algorithm for function minimization, you can "
+"still refine the fit by rerunning `orca_asa` on file `example008.001.inp` "
+"that may lead to an even lower value of the parameter `MWAD = 0.021`, and "
+"therefore to better agreement of experimental and fitted spectra (even "
+"though the previous run has been claimed to be converged)."
+msgstr ""
+"由于初始猜测和单纯形尺度，以及函数极小化单纯形算法的某些特点，仍可以通过对文件 `example008.001.inp` 重新运行 `orca_asa`"
+" 来进一步改进拟合，这可使参数 `MWAD = 0.021` 的值更低，从而使实验光谱与拟合光谱吻合得更好（尽管上一次运行已声称收敛）。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1544
+msgid "In this respect it appears to be wise to perform the fit in 3 steps:"
+msgstr "就此而言，分 3 步进行拟合似乎是明智的："
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1546
+#, python-brace-format, python-format
+msgid ""
+"Fit the preresonance region below the 0-0 vibronic band with a single "
+"Lorentzian band, from which the adiabatic transition energy $E_{0}$, and "
+"homogeneous linewidth $\\Gamma$ are obtained. The range for fit of the "
+"absorption spectrum can be specified by the `AbsRange` keyword in the `%fit`"
+" block."
+msgstr ""
+"用单个 Lorentzian 谱带拟合 0-0 电子振动带以下的预共振区，由此得到绝热跃迁能量 $E_{0}$ 和均匀线宽 "
+"$\\Gamma$。吸收光谱的拟合范围可由 `%fit` 块中的 `AbsRange` 关键字指定。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1552
+msgid ""
+"Fix $E_{0}$ and $\\Gamma$, and optimize $\\left\\{{ \\Delta_{m} } "
+"\\right\\}$ fitting the entire spectral range and rR intensities."
+msgstr ""
+"固定 $E_{0}$ 和 $\\Gamma$，通过拟合整个光谱范围和 rR 强度来优化 $\\left\\{{ \\Delta_{m} } "
+"\\right\\}$。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1556
+#, python-brace-format
+msgid ""
+"Lift constraints on $E_{0}$ and $\\Gamma$, and reoptimize simultaneously all"
+" parameters."
+msgstr "解除对 $E_{0}$ 和 $\\Gamma$ 的约束，并同时重新优化所有参数。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1561
+#, python-brace-format
+msgid ""
+"Example: Single-Mode Fit of Absorption and Fluorescence Spectra for "
+"1-$^1$A$_g$ $\\rightarrow$ 1-$^1$B$_{2u}$ Transition in Tetracene"
+msgstr "示例：并四苯中 1-$^1$A$_g$ $\\rightarrow$ 1-$^1$B$_{2u}$ 跃迁的吸收与荧光光谱单模式拟合"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1563
+#, python-brace-format
+msgid ""
+"In this section we provide an example and discuss the most important aspects"
+" of joint fit of fluorescence and absorption spectra. {numref}`fig:729` "
+"displays the experimental emission and absorption spectra corresponding to "
+"1-$^1$A$_g$ $\\rightarrow$ 1-$^1$B$_{2u}$ transition in tetracene."
+msgstr ""
+"本节给出一个示例，并讨论荧光与吸收光谱联合拟合的最重要的方面。{numref}`fig:729` 展示了并四苯中 1-$^1$A$_g$ "
+"$\\rightarrow$ 1-$^1$B$_{2u}$ 跃迁的实验发射光谱和吸收光谱。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1572
+msgid ""
+"Deconvoluted absorption (red) and fluorescence (blue) spectra of tetracene "
+"in cyclohexane upon the assumption of a single vibronically active mode. The"
+" black solid lines represent experimental spectra."
+msgstr "在单个电子振动活性模式的假设下，环己烷中并四苯的去卷积吸收（红色）与荧光（蓝色）光谱。黑色实线表示实验光谱。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1578
+msgid ""
+"Both spectra show pronounced effective vibrational progressions that are "
+"dominated by 3 and 5 peaks, respectively. As can be shown on the basis of "
+"quantum chemical calculations this progression has essentially multimode "
+"character. However, the experimental spectra can be well fitted under the "
+"assumption of a single vibronically active mode. The input has the following"
+" structure:"
+msgstr ""
+"两条光谱都显示出明显的有效振动级列，分别以 3 个和 5 "
+"个峰为主。基于量子化学计算可以表明，该级列本质上具有多模式特征。然而，在单个电子振动活性模式的假设下，实验光谱可以得到很好的拟合。输入具有如下结构："
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1701
+#, python-format
+msgid ""
+"The parameter `CWAF=1.0` in the `%fit` block specifies the weight of "
+"absorption relative to the weight of fluorescence in the difference function"
+" to be minimized. If this parameter was not specified the quality of the fit"
+" would be biased towards the spectrum with a larger number of experimental "
+"points. In some typical situations where the error in the measured "
+"experimental intensity is expected to be smaller for absorption than for "
+"emission it is desirable to choose the value of `CWAF` to be more than 1.0."
+msgstr ""
+"`%fit` 块中的参数 `CWAF=1.0` "
+"指定待极小化差函数中吸收相对于荧光的权重。若未指定该参数，拟合质量将偏向实验点较多的光谱。在一些典型情形下，吸收的测量强度误差预计小于发射，此时宜将 "
+"`CWAF` 取为大于 1.0 的值。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1710
+#, python-brace-format
+msgid ""
+"In order to account for a broad featureless background signal in the "
+"absorption spectrum above 24000 cm$^{-1}$, the second band was included into"
+" the analysis and approximated with a Voigt lineshape which means also that "
+"the corresponding frequency in the `$vib_freq_gs` block and displacement "
+"parameter in the `$sdnc ` block are fixed to zero in the fit. Thus, the "
+"`$el_states ` block contains an initial guess on the transition energies, "
+"transition electric dipole moments and linewidth parameters for 2 states:"
+msgstr ""
+"为了照顾 24000 cm$^{-1}$ 以上吸收光谱中宽而无结构的背景信号，分析中纳入了第二条谱带并用 Voigt 线型近似，这也意味着拟合中 "
+"`$vib_freq_gs` 块中的相应频率和 `$sdnc ` 块中的位移参数被固定为零。因此，`$el_states ` 块包含 2 "
+"个态的跃迁能量、跃迁电偶极矩和线宽参数的初始猜测："
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1726
+#, python-brace-format
+msgid ""
+"The initial value of the adiabatic minima separation energy for the first "
+"state was approximated by the energy corresponding to the first vibronic "
+"peak in the absorption spectrum (21100 cm$^{-1})$. The transition energies "
+"and linewidth parameters are varied independently as indicated in the "
+"`$el_states_c` block. Since we allow to fit only bandshapes, but not the "
+"overall intensities of the spectra, only relative absolute values of the "
+"transition electric dipole moments of two bands are important. Therefore it "
+"is reasonable to fix all components of the transition moment for the first "
+"state and vary only $M_{x}$ component for the second one:"
+msgstr ""
+"第一个态的绝热极小值间隔能量的初始值用吸收光谱中第一个电子振动峰所对应的能量（21100 cm$^{-1})$）来近似。跃迁能量和线宽参数按 "
+"`$el_states_c` "
+"块所示被独立变动。由于我们只允许拟合谱带形状而不拟合光谱的总强度，因此只有两条谱带跃迁电偶极矩的相对绝对值才是重要的。所以，合理的做法是固定第一个态的跃迁矩的所有分量，只变动第二个态的"
+" $M_{x}$ 分量："
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1744
+msgid ""
+"Since we assume the absorption by both states and emission only from the "
+"first one, it is necessary to include Boolean arrays \\$abs_bool and "
+"\\$fl_bool which specify states which will be included in the treatment of "
+"the absorption and fluorescence spectra, respectively:"
+msgstr ""
+"由于我们假定两个态都有吸收、而只有第一个态有发射，因此需要包含布尔数组 \\$abs_bool 和 "
+"\\$fl_bool，它们分别指定在吸收光谱和荧光光谱的处理中纳入哪些态："
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1763
+msgid ""
+"We need also to vary the value of vibrational frequency of the mode which "
+"determines separation of vibrational peaks in the spectra. This is done via "
+"the constraint block `$vib_freq_gs_c`:"
+msgstr "我们还需要变动决定光谱中振动峰间隔的那个模式的振动频率数值。这通过约束块 `$vib_freq_gs_c` 来完成："
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1773
+msgid ""
+"Note that it is meaningless to include into the treatment the Stokes shift "
+"for the second state which give rise to the background signal in the "
+"absorption since the corresponding emission is not present. Therefore "
+"$\\lambda$ for the second state is fixed to zero as indicated in the `$ss ` "
+"block and its constraint counterpart `$ss_c`:"
+msgstr ""
+"注意，对产生吸收中背景信号的第二个态而言，把其 Stokes 位移纳入处理毫无意义，因为相应的发射并不存在。因此，如 `$ss ` 块及其约束对应块 "
+"`$ss_c` 所示，第二个态的 $\\lambda$ 被固定为零："
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1791
+#, python-brace-format
+msgid ""
+"The fit run of `orca_asa` on file `example009.inp` will converge upon "
+"approximately 700 function evaluations (for `MWADRelTol=1e-4`). The file "
+"`example009.001.inp` will contain the fitted effective values of the "
+"vibrational frequency and dimensionless displacement: $\\omega = 1404 \\, "
+"\\text{cm}^{-1}$, $\\Delta = 1.35$. One can notice that the fit is rather "
+"poor in the low- and high-energy edges of the absorption and fluorescence "
+"spectra, respectively ({numref}`fig:729`). The source of this discrepancy is"
+" the single-mode approximation which was employed here. The quality of the "
+"fit can be significantly improved assuming several modes with non-zero "
+"displacement parameters. Note that in such a case the proper guess on the "
+"number of active modes and corresponding dimensionless displacements can be "
+"deduced from quantum chemical calculations."
+msgstr ""
+"对文件 `example009.inp` 运行 `orca_asa` 拟合，将在约 700 次函数求值后收敛（`MWADRelTol=1e-4`）。文件"
+" `example009.001.inp` 将包含拟合得到的有效振动频率和无量纲位移数值：$\\omega = 1404 \\, "
+"\\text{cm}^{-1}$、$\\Delta = "
+"1.35$。可以注意到，拟合在吸收光谱的低能端和荧光光谱的高能端分别相当差（{numref}`fig:729`）。这一偏差的根源是此处采用的单模式近似。若假定若干具有非零位移参数的模式，拟合质量可以显著改善。注意，在这种情况下，活性模式的数目及相应无量纲位移的合理猜测可以由量子化学计算推得。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1807
+msgid ""
+"Quantum-Chemically Assisted Simulations and Fits of Optical Bandshapes and "
+"Resonance Raman Intensities"
+msgstr "量子化学辅助的光学谱带形状与共振拉曼强度模拟和拟合"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1809
+msgid ""
+"In this section we finally connect the spectra simulation algorithms to "
+"actual quantum chemical calculations and outline a detailed approach for the"
+" analysis of absorption, fluorescence and resonance Raman spectra within the"
+" IMDHO model. Our procedure becomes highly efficient and nearly automatic if"
+" analytical excited state derivatives with respect to nuclear displacements "
+"are available. However, this availability is not mandatory and hence, "
+"spectral predictions may as well be achieved by means of normal mode scan "
+"calculations for high-level electronic structure methods for which analytic "
+"gradients have not been implemented."
+msgstr ""
+"本节最终把光谱模拟算法与实际的量子化学计算联系起来，并概述在 IMDHO "
+"模型内分析吸收、荧光和共振拉曼光谱的详细方案。如果有相对于核位移的解析激发态导数可用，我们的流程将非常高效且近乎自动化。不过，这并非必需，因此对于尚未实现解析梯度的高水平电子结构方法，光谱预测同样可以通过简正振动模式扫描计算来实现。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1821
+msgid ""
+"Example: Quantum-Chemically Assisted Analysis and Fit of the Absorption and "
+"Resonance Raman Spectra for 1-$^1$A$_g$ $\\rightarrow$ 1-$^1$B$_u$ "
+"Transition in *trans*-1,3,5-Hexatriene"
+msgstr ""
+"示例：*trans*-1,3,5-己三烯中 1-$^1$A$_g$ $\\rightarrow$ 1-$^1$B$_u$ "
+"跃迁的吸收与共振拉曼光谱的量子化学辅助分析与拟合"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1823
+msgid ""
+"The following input file for an ORCA run invokes the calculation of the "
+"excited-state origin displacements along all normal modes by means of energy"
+" and excited state gradient calculations at the ground-state equilibrium "
+"geometry. The method is valid for the IMDHO model for which the excited-"
+"state energy gradient along a given normal mode and corresponding origin "
+"shift are related in a very simple way."
+msgstr ""
+"下面的 ORCA 运行输入文件通过在基态平衡几何处进行能量和激发态梯度计算，调用沿所有简正振动模式的激发态原点位移的计算。该方法适用于 IMDHO "
+"模型，对它而言，沿给定简正振动模式的激发态能量梯度与相应的原点位移之间存在非常简单的关系。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1877
+#, python-brace-format, python-format
+msgid ""
+"In the ORCA run the TDDFT excited state gradient calculations are performed "
+"on top of a TDDFT calculation. Note, that the numbers of the excited-states "
+"which have to be included into analysis and input file for spectral "
+"simulations must be specified after the `States` keyword in the `%rr` block."
+" They should also be consistent with the required number of roots in the "
+"`%tddft` block. The 1-$^{1}$B$_{u}$ excited state appears to be the first "
+"root in the TDDFT calculation. Therefore, `NRoots=1` in the `%tddft` block, "
+"and `States=1` in the `%rr` block. One should also provide the name of the "
+"file containing the nuclear Hessian matrix via the `HessName` keyword in the"
+" `%rr` block. Here we used the `.hess` file obtained in a frequency "
+"calculation at the BHLYP/SV(P) level of theory."
+msgstr ""
+"在 ORCA 运行中，TDDFT 激发态梯度计算在 TDDFT 计算的基础上进行。注意，必须纳入分析并写入光谱模拟输入文件的激发态编号必须在 `%rr`"
+" 块中 `States` 关键字之后给出。它们还应与 `%tddft` 块中所要求的根数一致。1-$^{1}$B$_{u}$ 激发态在 TDDFT "
+"计算中表现为第一个根。因此，`%tddft` 块中取 `NRoots=1`，`%rr` 块中取 `States=1`。还应通过 `%rr` 块中的 "
+"`HessName` 关键字提供包含核 Hessian 矩阵的文件名。这里我们使用在 BHLYP/SV(P) 理论水平下振动频率计算得到的 "
+"`.hess` 文件。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:1890
+msgid ""
+"After the ORCA calculation you will find in your directory a file called "
+"`example010.asa.inp` that is appropriate to be used together with the "
+"`orca_asa program` as defined in the preceding sections."
+msgstr ""
+"ORCA 计算结束后，可以在目录中找到一个名为 `example010.asa.inp` 的文件，它适合与前文各节所定义的 `orca_asa "
+"program` 配合使用。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:2002
+#, python-format
+msgid ""
+"This input file can be used to construct theoretical absorption and rR "
+"spectra. **In order to compare experimental and theoretical rR spectra, it "
+"is necessary to use in both cases excitation energies that are approximately"
+" in resonance with the same vibrational transitions in the absorption "
+"spectrum. Therefore, in the case of the absorption spectrum with resolved or"
+" partially resolved vibrational structure it is necessary to modify the "
+"transition energies in the `%el_states ` such that they coincide with the "
+"experimentally observed 0-0 vibrational peaks.** It is also desirable to "
+"roughly adjust homogeneous and, possibly, inhomogeneous linewidth parameters"
+" such that the experimental and calculated absorption spectra show similar "
+"slopes in the preresonance region (below the 0-0 transition). Then the "
+"assignment of experimental rR spectra can be done on the basis of comparison"
+" with the theoretical rR spectra calculated for the corresponding "
+"experimental excitation energies. For the sake of consistency and simplicity"
+" it is better to use those excitation energies which fall into the "
+"preresonace region and/or are in resonance with the 0-0 transition. **In the"
+" case of diffuse absorption spectra (i.e. those not showing resolved "
+"vibrational structure) it is also necessary to adjust the theoretical "
+"transition energies and linewidth parameters such that experimental and "
+"calculated positions of absorption maxima roughly coincide, and "
+"corresponding slopes below the maxima have a similar behavior.** According "
+"to above mentioned considerations one needs to modify the `%el_states` block"
+" in the file `example010.asa.inp`:"
+msgstr ""
+"该输入文件可用于构建理论吸收光谱和 rR 光谱。**为了比较实验与理论 rR "
+"光谱，两种情形都必须使用与吸收光谱中相同振动跃迁近似共振的激发能。因此，对于振动结构已分辨或部分分辨的吸收光谱，必须修改 `%el_states ` "
+"中的跃迁能量，使其与实验观测到的 0-0 振动峰一致。** "
+"同时，最好大致调整均匀线宽以及（可能的）非均匀线宽参数，使实验吸收光谱与计算吸收光谱在预共振区（0-0 "
+"跃迁以下）表现出相近的斜率。然后，通过与按相应实验激发能计算的理论 rR 光谱进行比较，即可完成实验 rR "
+"光谱的指认。为保持一致性和简单性，最好使用落入预共振区和/或与 0-0 "
+"跃迁发生共振的激发能。**对于弥散的吸收光谱（即未显示可分辨振动结构的光谱），也必须调整理论跃迁能量和线宽参数，使实验与计算的吸收极大值位置大致重合，且极大值以下的相应斜率表现出相近的行为。**"
+" 根据上述考虑，需要修改文件 `example010.asa.inp` 中的 `%el_states` 块："
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:2033
+#, python-brace-format
+msgid ""
+"The calculated absorption spectrum obtained by providing `AbsScaleMode= "
+"Rel`, `AbsRange= 39000`, `49000` and `NAbsPoints= 2000` is shown in "
+"{numref}`fig:730`. Upon comparison with the experimental spectrum one can "
+"notice that the BHLYP functional gives relatively small discrepancies with "
+"somewhat lower intensity in the low-frequency edge and larger intensity on "
+"the high-energy side of the spectrum. Besides, there is a noticeable "
+"mismatch in the separation between individual vibronic peaks which is due to"
+" overestimation of vibrational frequencies by the BHLYP functional "
+"(typically by $\\approx$ 10%)."
+msgstr ""
+"通过给出 `AbsScaleMode= Rel`、`AbsRange= 39000`、`49000` 和 `NAbsPoints= 2000` "
+"得到的计算吸收光谱如 {numref}`fig:730` 所示。与实验光谱比较可以发现，BHLYP "
+"泛函给出的偏差相对较小，只是光谱低频端的强度略低、高能侧的强度略高。此外，各电子振动峰之间的间隔存在明显的不匹配，这是由 BHLYP "
+"泛函高估振动频率（典型高估 $\\approx$ 10%）所致。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:2043
+#, python-format
+msgid ""
+"You can arbitrarily vary various normal coordinate displacements in `%sdnc` "
+"block within 10--30% of their values in order to observe modifications of "
+"the calculated spectrum. This will tell you how these parameters influence "
+"the spectrum and probably it will be possible to obtain better initial "
+"guesses for the fit. In the present example you will find that reduction of "
+"the absolute value of the displacement parameter corresponding to the ninth "
+"mode by $\\approx$ 10%, and reduction of vibrational frequencies by "
+"$\\approx$ 10% can noticeably improve the spectral envelope. Such a quick "
+"analysis suggests that experimentally observed peaks in the absorption "
+"spectrum represent different vibrational transitions corresponding to a "
+"single electronically excited state rather than to different electronic "
+"excitations. This conclusion will be confirmed upon establishing the fact "
+"that the absorption and rR spectra can be successfully fitted based on the "
+"assumption of a single electronic transition."
+msgstr ""
+"可以把 `%sdnc` 块中各简正坐标位移在其数值的 10--30% "
+"范围内任意变动，以观察计算光谱的变化。由此可以了解这些参数如何影响光谱，并且或许能得到更好的拟合初始猜测。在本示例中你会发现，把与第九个模式对应的位移参数的绝对值减小"
+" $\\approx$ 10%，并把振动频率减小 $\\approx$ "
+"10%，可以明显改善光谱包络。这种快速分析表明，吸收光谱中实验观测到的峰对应于单一电子激发态的不同振动跃迁，而非不同的电子激发。一旦确认吸收光谱和 rR"
+" 光谱能够在单一电子跃迁的假设下成功拟合，这一结论就会得到证实。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:2062
+msgid ""
+"Experimental and calculated at the BHLYP/SV(P) and B3LYP/SV(P) levels of "
+"theory absorption (left panel) and rR spectra (right panel) corresponding to"
+" 1-$^1$A$_g$ $\\rightarrow$ 1-$^1$B$_u$ transition in "
+"*trans*-1,3,5-hexatriene."
+msgstr ""
+"*trans*-1,3,5-己三烯中 1-$^1$A$_g$ $\\rightarrow$ 1-$^1$B$_u$ 跃迁的实验光谱以及在 "
+"BHLYP/SV(P) 和 B3LYP/SV(P) 理论水平下计算的吸收光谱（左图）和 rR 光谱（右图）。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:2068
+#, python-format
+msgid ""
+"In order to calculate the rR spectrum for experimental excitation energies "
+"you need to specify its value through `RRSE` keyword in `%sim` block as well"
+" as possibly to modify the parameters related to the spectral range and "
+"linewidth of rR bands which are suitable for comparison with the "
+"experimental rR spectrum:"
+msgstr ""
+"为了计算实验激发能下的 rR 光谱，需要通过 `%sim` 块中的 `RRSE` 关键字给定其数值，并且可能需要修改与光谱范围和 rR "
+"谱带线宽相关的参数，使其适合与实验 rR 光谱进行比较："
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:2090
+#, python-brace-format
+msgid ""
+"The calculated rR spectrum is shown in {numref}`fig:730`. In the input we "
+"have invoked the calculation of rR intensities for the transitions with up "
+"to 3 vibrational quanta in the final vibrational state (`RamanOrder = 3`). "
+"Make sure that the rR intensity pattern in the given spectral range does not"
+" change noticeably upon further increase of this parameter. Typically, the "
+"larger are the normal coordinate displacements the greater order of Raman "
+"scattering is required in the calculation to account for all the most "
+"intense transitions in the rR spectrum. The inclusion of vibrational "
+"transitions beyond the fundamentals is a particular feature of the "
+"`orca_asa` program."
+msgstr ""
+"计算得到的 rR 光谱如 {numref}`fig:730` 所示。在输入中，我们调用了末振动态最多含 3 个振动量子的跃迁的 rR "
+"强度计算（`RamanOrder = 3`）。请确认在进一步增大该参数时，给定光谱范围内的 rR "
+"强度分布没有明显变化。一般而言，简正坐标位移越大，计算中所需的拉曼散射阶数就越高，以便涵盖 rR 光谱中所有最强的跃迁。把基频以外的振动跃迁纳入计算是 "
+"`orca_asa` 程序的一个特色。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:2102
+#, python-brace-format
+msgid ""
+"Comparison of the calculated and experimental rR spectra ({numref}`fig:730`)"
+" mainly shows discrepancies in the values of the Raman shifts that are "
+"mainly related to the low accuracy of the vibrational frequencies obtained "
+"at the BHLYP level (typically overestimated by $\\approx$ 10%). However, the"
+" intensity patterns of the calculated and experimental rR spectra show very "
+"nice agreement with experiment that is already sufficient to assign the "
+"experimental peaks to individual vibrational transitions. This can be done "
+"upon examination of file `example010.asa.o3.rrs.39808.stk` which provides "
+"intensity, Raman shift, and specification for each vibrational transition. "
+"It is actually one of the most consistent procedures that enables one to "
+"identify different fundamental, overtone and combination bands in the "
+"experimentally observed rR spectrum. Such an assignment is a necessary "
+"prerequisite for the fit. The current example is relatively straightforward "
+"since the spectral region 1--1700 cm$^{-1}$ is actually dominated by "
+"fundamental bands while the most intense overtone and combination "
+"transitions occur at higher frequencies. However, in many cases even the "
+"low-frequency spectral range is characterized by significant contributions "
+"from overtone and combination bands that sometimes are even more intense "
+"than fundamental transitions! Thus, quantum chemical calculations can "
+"greatly facilitate the assignment of experimental rR bands."
+msgstr ""
+"计算与实验 rR 光谱的比较（{numref}`fig:730`）主要显示出拉曼位移数值上的差异，这主要与 BHLYP "
+"水平下振动频率精度较低有关（典型高估 $\\approx$ 10%）。不过，计算与实验 rR "
+"光谱的强度分布彼此吻合得非常好，这已足以把实验峰指认为各个振动跃迁。这一步可以通过查看文件 "
+"`example010.asa.o3.rrs.39808.stk` 完成，它给出每个振动跃迁的强度、拉曼位移和跃迁说明。这实际上是在实验观测的 rR "
+"光谱中识别不同基频、泛频和合频谱带的最可靠流程之一。这样的指认是拟合的必要前提。当前示例相对简单，因为 1--1700 cm$^{-1}$ "
+"光谱区实际上由基频谱带主导，而最强的泛频与合频跃迁出现在更高频率处。然而，在许多情况下，即使是低频光谱区也有来自泛频和合频谱带的显著贡献，它们有时甚至比基频跃迁更强！因此，量子化学计算可以大大方便实验"
+" rR 谱带的指认。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:2125
+msgid ""
+"After having performed the assignment it is advisable to discard those modes"
+" from the analysis that are not involved in any of the experimentally "
+"observed fundamental, overtone, or combination rR bands with noticeable "
+"intensities. In the present example these are the modes 6, 8, 10--12 from "
+"the input file given above. For these modes it is implied that the fitted "
+"displacement parameters are zero. You will find that the calculated "
+"displacement values are rather small indeed. Also it is advisable to change "
+"the ground-state vibrational frequencies in the `$vib_freq_gs` block to "
+"their experimental values."
+msgstr ""
+"完成指认后，建议把未出现在任何具有可观强度的实验观测基频、泛频或合频 rR 谱带中的模式从分析中剔除。在本示例中，即上面给出的输入文件中的模式 "
+"6、8、10--12。对这些模式而言，拟合的位移参数隐含为零。你会发现计算得到的位移数值确实相当小。此外，建议把 `$vib_freq_gs` "
+"块中的基态振动频率改为其实验值。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:2135
+msgid "Below is the modified input file for the fit run:"
+msgstr "下面是用于拟合运行的修改后的输入文件："
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:2262
+msgid ""
+"In addition to the experimental intensities of fundamental bands the input "
+"file also contains the information about some overtone and combination "
+"transitions. Note that it is not really necessary to include all of them "
+"them into the fit, in particular if some of the rR bands are strongly "
+"overlapping with each other."
+msgstr ""
+"除基频谱带的实验强度外，输入文件还包含一些泛频与合频跃迁的信息。注意，并不需要把所有这些跃迁都纳入拟合，尤其是当某些 rR 谱带彼此强烈重叠时。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:2268
+msgid ""
+"Fitted normal coordinate displacements of the excited-state origin show nice"
+" agreement with the published values:"
+msgstr "拟合得到的激发态原点简正坐标位移与文献发表的数值吻合良好："
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:2286
+#, python-brace-format
+msgid ""
+"It is not really important to employ the BHLYP/SV(P) method in the frequency"
+" calculations in order to obtain the `.hess` file (this was merely done to "
+"be consistent with the TDDFT/BHLYP/SV(P) method for the excited-state model "
+"parameters calculation). The frequency calculations can for example be "
+"carried out at the BP86/TZVP or RI-SCS-MP2/TZVP level of theory. This will "
+"provide displacements pattern very similar to that of the BHLYP/SV(P) "
+"method, but much more accurate vibrational frequencies which will further "
+"facilitate the assignment of rR spectra ({numref}`fig:730`). However, such a"
+" procedure can be inconsistent if the two methods give noticeably different "
+"normal mode compositions and/or vibrational frequencies. From our experience"
+" it can lead to significant overestimation of the excited-state "
+"displacements for some low-frequency modes."
+msgstr ""
+"为获得 `.hess` 文件而在振动频率计算中采用 BHLYP/SV(P) 方法其实并不重要（这样做只是为了与计算激发态模型参数所用的 "
+"TDDFT/BHLYP/SV(P) 方法保持一致）。频率计算例如可以在 BP86/TZVP 或 RI-SCS-MP2/TZVP "
+"理论水平下进行。这将给出与 BHLYP/SV(P) 方法非常相似的位移模式，但振动频率精确得多，从而进一步方便 rR "
+"光谱的指认（{numref}`fig:730`）。不过，如果两种方法给出的简正振动模式组成和/或振动频率明显不同，这样的流程可能不自洽。根据我们的经验，这可能会导致某些低频模式的激发态位移被显著高估。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:2302
+#, python-format
+msgid ""
+"It is known that predicted dimensionless normal coordinate displacements "
+"critically depend on the fraction of the \"exact\" Hartree-Fock exchange "
+"(EEX) included in hybrid functionals. In general no universal amount of EEX "
+"exists that provides a uniformly good description for all systems and "
+"states. Typically, for a given molecule either the BHLYP/TZVP (50% of EEX) "
+"or B3LYP/TZVP (20% of EEX) methods yields simulated spectra that compare "
+"very well with those from experiment if vibrational frequencies are "
+"appropriately scaled."
+msgstr ""
+"众所周知，预测的无量纲简正坐标位移严重依赖于杂化泛函中所含“精确”Hartree-Fock "
+"交换（EEX）的比例。一般而言，不存在能对所有体系和态都统一给出良好描述的普适 EEX "
+"比例。通常，对于给定分子，只要振动频率经过适当缩放，BHLYP/TZVP（50% EEX）或 B3LYP/TZVP（20% "
+"EEX）方法得到的模拟光谱就能与实验光谱吻合得很好。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:2314
+msgid ""
+"Important Notes about Proper Comparison of Experimental and Quantum "
+"Chemically Calculated Resonance Raman Spectra"
+msgstr "关于实验光谱与量子化学计算共振拉曼光谱正确比较的重要说明"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:2316
+#, python-format
+msgid ""
+"In order to compare experimental and theoretical rR spectra, **it is "
+"necessary to use in both cases excitation energies that are approximately in"
+" resonance with the same vibrational transitions in the absorption "
+"spectrum**. Therefore, in the case of diffuse absorption spectra (i.e. those"
+" not showing resolved vibrational structure) one needs to adjust the "
+"transition energies and linewidth paramters in the `%el_states` block such "
+"that the envelopes of the experimental and theoretical spectra rouhgly "
+"coincide, and then to employ experimental values of excitation energies to "
+"construct theoretical rR spectra. Typically in the case of diffuse "
+"absorption spectra rR profiles are rather smooth. Therefore, even though "
+"excitation energies are not in resonance with the same vibrational "
+"transition in the absorption spectrum, the rR spectra are not expected to "
+"vary significantly in the case of such mismatch."
+msgstr ""
+"为了比较实验与理论 rR "
+"光谱，**两种情形都必须使用与吸收光谱中相同振动跃迁近似共振的激发能**。因此，对于弥散的吸收光谱（即未显示可分辨振动结构的光谱），需要调整 "
+"`%el_states` 块中的跃迁能量和线宽参数，使实验光谱与理论光谱的包络大致重合，然后用实验激发能数值构建理论 rR "
+"光谱。在弥散吸收光谱的情形下，rR 轮廓通常相当平滑。因此，即使激发能与吸收光谱中同一振动跃迁不发生共振，在这种失配情形下 rR "
+"光谱预计也不会有显著变化。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:2331
+#, python-format
+msgid ""
+"In the case of the absorption spectrum with resolved or partially resolved "
+"vibrational structure it is necessary to modify the transition energies in "
+"the `%el_states` block such that the calculated and experimentally observed "
+"0-0 vibrational peaks coincide, and modify linewidth parameters so that the "
+"low-energy slopes in the calculated and experimental spectra have a similar "
+"behavior."
+msgstr ""
+"对于振动结构已分辨或部分分辨的吸收光谱，必须修改 `%el_states` 块中的跃迁能量，使计算的 0-0 振动峰与实验观测到的 0-0 "
+"振动峰一致，并修改线宽参数，使计算光谱与实验光谱的低能斜率表现出相近的行为。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:2338
+#, python-brace-format
+msgid ""
+"Consider a single-mode model system for which \"experimental\" and "
+"calculated absorption spectra are shown in {numref}`fig:731`."
+msgstr "考虑一个单模式模型体系，其“实验”吸收光谱与计算吸收光谱如 {numref}`fig:731` 所示。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:2345
+msgid ""
+"Experimental and theoretical absorption spectra for a single-mode model "
+"system. The calculated spectrum is adjusted such that the position of 0-0 "
+"peak coincide with the experimental one."
+msgstr "单模式模型体系的实验吸收光谱与理论吸收光谱。计算光谱经过调整，使其 0-0 峰的位置与实验峰一致。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:2351
+#, python-brace-format
+msgid ""
+"Comparison of the calculated and experimental spectra shows that some "
+"adjustment of the linewidth parameters is neceassy before construction of "
+"theoretical rR spectra. One can directly compare calculated and experimental"
+" rR spectra upon the excitation at 16200 cm$^{-1}$ which is in resonance "
+"with the 0-0 vibronic band. However, it is not consistent to use "
+"experimental values of the excitation energy in the calculation of rR "
+"spectrum which is in resonance with one of the other vibronic bands since "
+"the separation between vibrational peaks in the experimental and calculated "
+"spectra is different whereby positions of the peaks in both spectra do not "
+"coincide. Instead **one should use the excitaition energy which corresponds "
+"to the same vibronic peak in the calculated absorption spectrum as in the "
+"experimental one**. Alternatively, one can adjust theoretical value of "
+"vibrational frequency such that positions of corresponding vibronic peaks in"
+" the spectra coincide, and then use experimental values of excitation "
+"energies for the calculation of rR spectra."
+msgstr ""
+"计算光谱与实验光谱的比较表明，在构建理论 rR 光谱之前需要对线宽参数作一些调整。激发能 16200 cm$^{-1}$ 与 0-0 "
+"电子振动带共振，此时可以直接比较计算与实验的 rR 光谱。然而，若计算的 rR "
+"光谱与其他某个电子振动带共振，则在计算中使用实验激发能数值并不自洽，因为实验光谱与计算光谱中振动峰的间隔不同，两条光谱中峰的位置并不重合。相反，**应当使用在计算吸收光谱中与实验光谱中同一电子振动峰相对应的激发能**。或者，也可以调整振动频率的理论值，使光谱中相应电子振动峰的位置重合，然后用实验激发能数值计算"
+" rR 光谱。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:2369
+msgid ""
+"Example: Normal Mode Scan Calculations of Model Parameters for 1-$^1$A$_g$ "
+"$\\rightarrow$ 1-$^1$B$_u$ Transition in *trans*-1,3,5-Hexatriene"
+msgstr ""
+"示例：*trans*-1,3,5-己三烯中 1-$^1$A$_g$ $\\rightarrow$ 1-$^1$B$_u$ "
+"跃迁模型参数的简正振动模式扫描计算"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:2371
+msgid ""
+"If excited state gradients are not available (which is the case for many of "
+"the electronic structure methods supported by ORCA), you have to resort to a"
+" more laborious procedure -- single point calculations at geometries that "
+"are displaced along the various normal modes of the system. This roughly "
+"corresponds to taking numerical derivatives -- however, once this extra "
+"effort is invested more information can be obtained from the calculation "
+"than what would be possible from an analytic derivative calculation."
+msgstr ""
+"如果没有激发态梯度（ORCA "
+"支持的许多电子结构方法都属于这种情况），就不得不采用更费力的流程——在沿体系各简正振动模式位移后的几何结构处进行单点计算。这大致相当于求数值导数——不过，一旦投入了这份额外的工作，就能从计算中获得比解析导数计算更多的信息。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:2380
+msgid ""
+"The present example illustrates the application of normal mode scan "
+"calculations for the evaluation of excited state harmonic parameters that "
+"are necessary to simulate optical spectra within the IMDHO model. This "
+"method can be applied with any method like CIS, CASSCF, MRCI or TD-DFT."
+msgstr ""
+"本示例演示了应用简正振动模式扫描计算来求取在 IMDHO 模型内模拟光学光谱所需的激发态谐性参数。该方法可与 CIS、CASSCF、MRCI 或 TD-"
+"DFT 等任何方法结合使用。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:2386
+#, python-brace-format
+msgid ""
+"The reference wavefunctions for the multireference calculations reported "
+"below are of the state-averaged CASSCF (SA-CASSCF) type. The complete active"
+" space CAS(6,6) includes all 6 valence shell $\\pi$-orbitals. The average is"
+" taken over the first four states which was found necessary in order to "
+"include the ground state and the strongly allowed 1-$^{1}$B$_{u}$state."
+msgstr ""
+"下文报道的多参考计算的参考波函数属于态平均 CASSCF（SA-CASSCF）类型。完全活性空间 CAS(6,6) 包含全部 6 个价层 $\\pi$ "
+"轨道。平均在前四个态上进行，事实证明这是把基态和强允许的 1-$^{1}$B$_{u}$ 态都包含进来所必需的。"
+
+#: ../../source/contents/spectroscopyproperties/asageneral.md:2493
+msgid ""
+"The file containing the Hessian matrix (`\"hexatriene_bp86.hess\"`) was "
+"obtained from the BP86/TZVP frequency calculations. The keyword `NMList` "
+"provides the list of the normal modes to be scanned. These should be only "
+"the totally symmetric vibrations, since only they can be significant for "
+"absorption and resonance Raman spectra within the constraints of the IMDHO "
+"model. The `FreqAlter` flag indicates whether frequency alterations are "
+"assumed in the post-scan potential surface fit. The Parameter `EnStep` is "
+"used to select the appropriate step during the scan calculations. The value "
+"is chosen such that the average energy change (in Eh) in both directions is "
+"not less than this parameter."
+msgstr ""
+"包含 Hessian 矩阵的文件（`\"hexatriene_bp86.hess\"`）来自 BP86/TZVP 振动频率计算。关键字 `NMList`"
+" 给出要扫描的简正振动模式列表。这些应当只是全对称振动，因为在 IMDHO "
+"模型的限制范围内，只有它们才可能对吸收光谱和共振拉曼光谱有显著影响。`FreqAlter` 标志指示在扫描后的势能面拟合中是否假定存在频率改变。参数 "
+"`EnStep` 用于在扫描计算中选择合适的步长。该数值的选取原则是：两个方向上的平均能量变化（以 Eh 计）都不小于该参数。"

@@ -1,0 +1,1208 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:5
+msgid "Transition State Searches"
+msgstr "过渡态搜索"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:7
+msgid "Transition State Search Theory"
+msgstr "过渡态搜索理论"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:9
+#, python-brace-format
+msgid ""
+"As transition state finder we implemented the well-established eigenvector "
+"following algorithm using a P-RFO step as implemented by Baker "
+"{cite}`baker1986comp`. This algorithm is a quasi-Newton like algorithm."
+msgstr ""
+"作为过渡态搜索工具，我们实现了成熟的本征向量跟踪算法，并采用 Baker {cite}`baker1986comp` 所实现的 P-RFO "
+"步。该算法是一种类准牛顿算法。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:13
+msgid ""
+"The Taylor series of the energy, truncated after the quadratic term, is:"
+msgstr "能量在二次项之后截断的泰勒级数为："
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:15
+#, python-brace-format
+msgid ""
+"E=E_{0} +g_{q}\\,^{+}\\Delta q_{q} +\\frac{1}{2}\\Delta q\\, "
+"^{+}\\mathrm{H}_{q} \\Delta q"
+msgstr ""
+"E=E_{0} +g_{q}\\,^{+}\\Delta q_{q} +\\frac{1}{2}\\Delta q\\, "
+"^{+}\\mathrm{H}_{q} \\Delta q"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:18
+msgid ""
+"The Newton-Raphson step to get from the actual point to a stationary point "
+"is:"
+msgstr "从当前点到达驻点的 Newton-Raphson 步为："
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:21
+msgid ""
+"\\Delta q=- \\mathrm{H}_{q}^{-1} g_{q} =\\sum{ -\\frac{V_{i}^{+} g_{q} V_{i}"
+" }{b_{i} }}"
+msgstr ""
+"\\Delta q=- \\mathrm{H}_{q}^{-1} g_{q} =\\sum{ -\\frac{V_{i}^{+} g_{q} V_{i}"
+" }{b_{i} }}"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:24
+#, python-brace-format
+msgid ""
+"with $V_{i}$ and $b_{i}$ as eigenvectors and eigenvalues of the Hessian "
+"$\\mathrm{H}_{q}$. This step leads to the nearest stationary point on the "
+"PES. This stationary point can be a minimum or a saddle point, according to "
+"the curvature of the PES at the actual point."
+msgstr ""
+"其中 $V_{i}$ 和 $b_{i}$ 为 Hessian $\\mathrm{H}_{q}$ "
+"的本征向量和本征值。该步到达势能面（PES）上最近的驻点。根据当前点处 PES 的曲率，该驻点可以是极小值点，也可以是鞍点。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:29
+#, python-brace-format
+msgid ""
+"With a simple shift of the Hessian eigenvalues $b_{i}$ in this equation one "
+"can guide the step to a stationary point with the required characteristics "
+"(Hessian with exactly one negative eigenvalue). The transition state search "
+"is separated into two different optimization problems. The energy is "
+"maximized along one Hessian eigenmode and minimized along the remaining "
+"3$N-7(6)$ eigenmodes. We introduce two different shift parameters "
+"$\\lambda_{p}$ and $\\lambda_{n}$, where $\\lambda_{p}$ is the shift "
+"parameter for the eigenmode being maximized and $\\lambda_{n}$ shifts the "
+"Hessian eigenvalues of the modes being minimized. This method allows us to "
+"maximize along any mode, not only the one with smallest eigenvalue. Starting"
+" from two different RFO-matrices for the different optimization problems "
+"(see description above) we get for $\\lambda_{p}$ and $\\lambda_{n}$:"
+msgstr ""
+"在此方程中，只需对 Hessian 本征值 $b_{i}$ 作简单的移动，便可以引导该步到达具有所需特征的驻点（Hessian "
+"恰有一个负本征值）。过渡态搜索被分解为两个不同的优化问题：能量沿一个 Hessian 本征模被最大化，而沿其余 3$N-7(6)$ "
+"个本征模被最小化。我们引入两个不同的移动参数 $\\lambda_{p}$ 和 $\\lambda_{n}$，其中 $\\lambda_{p}$ "
+"是被最大化本征模的移动参数，$\\lambda_{n}$ 则移动被最小化各模的 Hessian "
+"本征值。该方法使我们能够沿任意模进行最大化，而不仅限于本征值最小的模。从对应于这两个优化问题的两个不同 RFO 矩阵出发（见上文描述），可得 "
+"$\\lambda_{p}$ 和 $\\lambda_{n}$："
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:43
+msgid ""
+"\\lambda_{p} =\\frac{1}{2}b_{k} +\\frac{1}{2}\\sqrt{ b_{k}^{2} +4F_{k}^{2} } \\quad\n"
+"\\text{and} \\quad \\sum\\limits_{i\\ne k} { \\frac{F_{i}^{2} }{\\lambda_{n} -b_{i} } } = \\lambda_{n}"
+msgstr ""
+"\\lambda_{p} =\\frac{1}{2}b_{k} +\\frac{1}{2}\\sqrt{ b_{k}^{2} +4F_{k}^{2} } \\quad\n"
+"\\text{and} \\quad \\sum\\limits_{i\\ne k} { \\frac{F_{i}^{2} }{\\lambda_{n} -b_{i} } } = \\lambda_{n}"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:47
+#, python-brace-format
+msgid ""
+"whereas $F_{i} =V_{i}^{+} g$ is the component of $g$ along the Hessian "
+"eigenmode $V_{i}$ and $\\lambda_{n}$ has to get solved iteratively. The "
+"solution for $\\lambda_{n}$ has to be negative and lower than $b_{2}$ (or "
+"lower than $b_{1}$, if not the lowest mode is being followed). If the "
+"Hessian has more than one negative eigenvalue, these properties might not be"
+" fulfilled, and the Hessian would have to be modified. In our implementation"
+" the Hessian diagonal elements are either shifted or reversed in such a "
+"case."
+msgstr ""
+"其中 $F_{i} =V_{i}^{+} g$ 是 $g$ 沿 Hessian 本征模 $V_{i}$ 的分量，而 $\\lambda_{n}$ "
+"需要迭代求解。$\\lambda_{n}$ 的解必须为负且低于 $b_{2}$（如果跟踪的不是最低模，则须低于 $b_{1}$）。如果 Hessian "
+"有不止一个负本征值，这些性质可能得不到满足，此时就必须对 Hessian 进行修改。在我们的实现中，这种情况下会将 Hessian 对角元移动或反转。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:56
+msgid ""
+"Once the shift parameters are known the P-RFO step $h$ is calculated as "
+"follows:"
+msgstr "求得移动参数之后，P-RFO 步 $h$ 按下式计算："
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:59
+msgid ""
+"\\Delta q_{k} = -\\frac{\\bar{{F} }_{k} V_{k} }{b_{k} -\\lambda_{p} } \\quad"
+"  \\text{and} \\quad \\Delta q_{i} = -\\frac{\\bar{{F} }_{i} V_{i} }{b_{i} "
+"-\\lambda_{n} } \\quad \\text{with} \\quad i=1\\dots n,\\, \\, \\, i\\ne k"
+msgstr ""
+"\\Delta q_{k} = -\\frac{\\bar{{F} }_{k} V_{k} }{b_{k} -\\lambda_{p} } \\quad"
+"  \\text{and} \\quad \\Delta q_{i} = -\\frac{\\bar{{F} }_{i} V_{i} }{b_{i} "
+"-\\lambda_{n} } \\quad \\text{with} \\quad i=1\\dots n,\\, \\, \\, i\\ne k"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:62
+msgid "\\Delta q=\\sum\\limits_{j=1}^n { \\Delta q_{j} }"
+msgstr "\\Delta q=\\sum\\limits_{j=1}^n { \\Delta q_{j} }"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:67
+msgid "Introduction to Transition State Searches"
+msgstr "过渡态搜索简介"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:69
+msgid ""
+"If you provide a good estimate for the structure of the transition state "
+"(TS) structure, then you can find the respective transition state with the "
+"following keywords OptTS and ScanTS (in this example we take the structure "
+"with highest energy of the above relaxed surface scan):"
+msgstr ""
+"如果对过渡态（TS）结构已有较好的估计，就可以用 OptTS 和 ScanTS "
+"关键字找到相应的过渡态（在本例中，我们取上述弛豫势能面扫描中能量最高的结构）："
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:97
+msgid ""
+"You need a good guess of the TS structure. Relaxed surface scans can help in"
+" almost all cases (see also example above)."
+msgstr "需要对 TS 结构有较好的猜测。弛豫势能面扫描在几乎所有情况下都能提供帮助（另见上面的例子）。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:100
+msgid ""
+"For TS optimization (in contrast to geometry optimization) an exact Hessian,"
+" a Hybrid Hessian or a modification of selected second derivatives is "
+"necessary."
+msgstr ""
+"对于 TS 优化（与几何优化不同），必须使用精确 Hessian、混合 Hessian（Hybrid Hessian）或对选定二阶导数进行修改。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:104
+msgid ""
+"Analytic Hessian evaluation is available for HF and SCF methods, including "
+"the RI and RIJCOSX approximations and canonical MP2."
+msgstr "HF 和 SCF 方法可以使用解析 Hessian 计算，包括 RI 和 RIJCOSX 近似以及正则 MP2。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:107
+#, python-brace-format
+msgid ""
+"Check the eigenmodes of the optimized structure for the eigenmode with a "
+"single imaginary frequency. You can also visualize this eigenmode with "
+"`orca_pltvib` (section {ref}`sec:spectroscopyproperties.vib.animation`) or "
+"any other visualization program that reads ORCA output files."
+msgstr ""
+"检查优化结构的本征模，寻找具有单个虚频的本征模。也可以用 `orca_pltvib`（见 "
+"{ref}`sec:spectroscopyproperties.vib.animation` 节）或任何其他能读取 ORCA "
+"输出文件的可视化程序将该本征模可视化。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:113
+msgid ""
+"If the Hessian is calculated during the TS optimization, it is stored as "
+"basename.001.hess, if it is recalculated several times, then the "
+"subsequently calculated Hessians are stored as basename.002.hess, "
+"basename.003.hess, ..."
+msgstr ""
+"如果在 TS 优化过程中计算 Hessian，它会存储为 basename.001.hess；如果重新计算多次，则随后计算的 Hessian 依次存储为"
+" basename.002.hess、basename.003.hess……"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:118
+msgid ""
+"If you are using the Hybrid Hessian, then you have to check carefully at the"
+" beginning of the TS optimization (after the first three to five cycles) "
+"whether the algorithm is following the correct mode (see TIP below). If this"
+" is not the case you can use the same Hybrid Hessian again via the inhess "
+"read keyword and try to target a different mode (via the `TS_Mode` keyword, "
+"see below)."
+msgstr ""
+"如果使用混合 Hessian，则必须在 TS 优化开始时（前 3 至 5 个循环之后）仔细检查算法是否在跟踪正确的模（见下方的 "
+"TIP）。如果不是，可以通过 inhess read 关键字再次使用同一个混合 Hessian，并尝试以另一个模为目标（通过 `TS_Mode` "
+"关键字，见下文）。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:126
+msgid ""
+"In the example above the TS mode is of local nature. In such a case you can "
+"directly combine the relaxed surface scan with the TS optimization with the"
+msgstr "在上面的例子中，TS 模具有局域性质。在这种情况下，可以使用"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:134
+msgid "command, as used in the following example:"
+msgstr "命令将弛豫势能面扫描与 TS 优化直接结合起来，如下例所示："
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:159
+msgid ""
+"The algorithm performs the relaxed surface scan, aborts the Scan after the "
+"maximum is surmounted, chooses the optimized structure with highest energy, "
+"calculates the second derivative of the scanned coordinate and finally "
+"performs a TS optimization."
+msgstr "该算法执行弛豫势能面扫描，在越过最大值后中止扫描，选择能量最高的优化结构，计算被扫描坐标的二阶导数，最后进行 TS 优化。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:164
+msgid ""
+"If you do not want the scan to be aborted after the highest point has been "
+"reached but be carried out up to the last point, then you have to type:"
+msgstr "如果不想让扫描在到达最高点后被中止，而是一直执行到最后一个点，则需要输入："
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:175
+#, python-brace-format
+msgid ""
+"As transition state finder we implemented the quasi-Newton like Hessian mode"
+" following "
+"algorithm.{cite}`schlegel1987ab,schlegel1995modern,schlegel1998encyclopedia,eckert1997comp,horn1991comp,baker1986comp,hess2008chem,harvey1998theor,li2002theor`"
+" This algorithm maximizes the energy with respect to one (usually the "
+"lowest) eigenmode and minimizes with respect to the remaining $3N-7$(6) "
+"eigenmodes of the Hessian."
+msgstr ""
+"作为过渡态搜索工具，我们实现了类准牛顿的 Hessian "
+"模跟踪算法。{cite}`schlegel1987ab,schlegel1995modern,schlegel1998encyclopedia,eckert1997comp,horn1991comp,baker1986comp,hess2008chem,harvey1998theor,li2002theor`"
+" 该算法沿一个（通常是最低的）本征模最大化能量，并沿 Hessian 其余 $3N-7$(6) 个本征模最小化能量。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:184
+msgid ""
+"You can check at an early stage if the optimization will lead to the "
+"\"correct\" transition state. After the first optimization step you find the"
+" following output for the redundant internal coordinates:"
+msgstr "可以在早期阶段检查优化是否会得到“正确的”过渡态。第一步优化之后，您会在冗余内坐标的输出中看到以下内容："
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:216
+msgid ""
+"Every Hessian eigenmode can be represented by a linear combination of the "
+"redundant internal coordinates. In the last column of this list the internal"
+" coordinates, that represent a big part of the mode which is followed "
+"uphill, are labelled. The numbers reflect their magnitude in the TS "
+"eigenvector (fraction of this internal coordinate in the linear combination "
+"of the eigenvector of the TS mode). Thus at this point you can already check"
+" whether your TS optimization is following the right mode (which is the case"
+" in our example, since we are interested in the abstraction of H1 from C0 by"
+" O5."
+msgstr ""
+"每个 Hessian "
+"本征模都可以表示为冗余内坐标的线性组合。在该列表的最后一列中，标出了构成沿上坡方向所跟踪模的主要部分的那些内坐标。这些数字反映它们在 TS "
+"本征向量中的大小（该内坐标在 TS 模本征向量线性组合中所占的份额）。因此，此时您已经可以检查 TS "
+"优化是否在跟踪正确的模（在我们的例子中正是如此，因为我们感兴趣的是 O5 从 C0 上夺取 H1。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:226
+msgid ""
+"If you want the algorithm to follow a different mode than the one with "
+"lowest eigenvalue, you can either choose the number of the mode or you can "
+"give an internal coordinate that should be strongly involved in this mode "
+"using the `TS_Mode` keyword."
+msgstr "如果希望算法跟踪本征值最低的模以外的模，既可以指定模的编号，也可以用 `TS_Mode` 关键字给出一个应强烈参与该模的内坐标。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:232
+msgid ""
+"If you look for a TS of a breaking bond the respective internal coordinate "
+"might not be included in the list of redundant internal coordinates due to "
+"the bond distance being slightly too large, leading to slow or even no "
+"convergence at all. In order to prevent that behavior a region of atoms that"
+" are active in the TS search can be defined, consisting of e.g. the two "
+"atoms of the breaking bond. During the automatic generation of the internal "
+"coordinates the bond radii of these atoms (and their neighbouring atoms) are"
+" increased, making it more probable that breaking or forming bonds in the TS"
+" are detected as bonds. See keywords `TS_Active_Atoms` and "
+"`TS_Active_Atoms_Factor` in the keywords list below."
+msgstr ""
+"如果要寻找断键的 TS，由于键距略微偏大，相应的内坐标可能不会包含在冗余内坐标列表中，从而导致收敛缓慢甚至完全不收敛。为避免这种情况，可以定义一个在 "
+"TS 搜索中活跃的原子区域，例如由断键的两个原子组成。在自动生成内坐标的过程中，这些原子（及其相邻原子）的成键半径会被增大，使 TS "
+"中正在断裂或形成的键更有可能被识别为键。参见下方关键字列表中的 `TS_Active_Atoms` 和 `TS_Active_Atoms_Factor`"
+" 关键字。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:245
+msgid "Hessians for Transition State Calculations"
+msgstr "过渡态计算的 Hessian"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:247
+msgid ""
+"For transition state (TS) optimization a simple initial Hessian, which is "
+"used for minimization, is not sufficient. In a TS optimization we are "
+"looking for a first order saddle point, and thus for a point on the PES "
+"where the curvature is negative in the direction of the TS mode (the TS mode"
+" is also called transition state vector, the only eigenvector of the Hessian"
+" at the TS geometry with a negative eigenvalue). Starting from an initial "
+"guess structure the algorithm used in the ORCA TS optimization has to climb "
+"uphill with respect to the TS mode, which means that the starting structure "
+"has to be near the TS and the initial Hessian has to account for the "
+"negative curvature of the PES at that point. The simple force-field Hessians"
+" cannot account for this, since they only know harmonic potentials and thus "
+"positive curvature."
+msgstr ""
+"对于过渡态（TS）优化，用于极小化的简单初始 Hessian 是不够的。TS 优化寻找的是一阶鞍点，即 PES 上沿 TS 模方向曲率为负的点（TS "
+"模也称为过渡态向量，它是 TS 几何结构处 Hessian 中唯一具有负本征值的本征向量）。从初始猜测结构出发，ORCA TS 优化所用的算法必须沿 "
+"TS 模向上爬，这意味着初始结构必须接近 TS，而且初始 Hessian 必须能反映该点处 PES 的负曲率。简单的力场 Hessian "
+"无法反映这一点，因为它们只包含谐振势，因而曲率恒为正。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:260
+#, python-brace-format
+msgid ""
+"The most straightforward option in this case would be (after having looked "
+"for a promising initial guess structure with the help of a relaxed surface "
+"scan) to calculate the exact Hessian before starting the TS optimization. "
+"With this Hessian (depending on the quality of the initial guess structure) "
+"we know the TS eigenvector with its negative eigenvalue and we have also "
+"calculated the exact force constants for all other eigenmodes (which should "
+"have positive force constants). For the HF, DFT methods and MP2, the "
+"analytic Hessian evaluation is available and is the best choice, for details"
+" see section Frequencies ({ref}`sec:structurereactivity.frequencies`)."
+msgstr ""
+"在这种情况下，最直接的做法（在借助弛豫势能面扫描找到有希望的初始猜测结构之后）是先计算精确 Hessian，再开始 TS 优化。有了这个 "
+"Hessian（取决于初始猜测结构的质量），我们就能知道具有负本征值的 TS "
+"本征向量，并且也计算了所有其他本征模的精确力常数（这些力常数应为正值）。对于 HF、DFT 方法和 MP2，可以使用解析 Hessian "
+"计算，这是最佳选择；详见 Frequencies 一节（{ref}`sec:structurereactivity.frequencies`）。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:271
+msgid ""
+"When only the gradients are available (most notably the CASSCF), the "
+"numerical calculation of the exact Hessian is very time consuming, and one "
+"could ask if it is really necessary to calculate the full exact Hessian "
+"since the only special thing (compared to the simple force-field Hessians) "
+"that we need is the TS mode with a negative eigenvalue."
+msgstr ""
+"当只有梯度可用时（最典型的是 CASSCF），数值计算精确 Hessian 非常耗时。既然（与简单力场 Hessian "
+"相比）我们唯一需要的特殊信息只是具有负本征值的 TS 模，那么是否真的有必要计算完整的精确 Hessian，就值得考虑。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:277
+#, python-brace-format
+msgid ""
+"Here ORCA provides two different possibilities to speed up the Hessian "
+"calculation, depending on the nature of the TS mode: the Hybrid Hessian and "
+"the calculation of the Hessian value of an internal coordinate. For both "
+"possibilities the initial Hessian is based on a force-field Hessian and only"
+" parts of it are calculated exactly. If the TS mode is of very local nature,"
+" which would be the case when e.g. cleaving or forming a bond, then the "
+"exactly calculated part of the Hessian can be the second derivative of only "
+"one internal coordinate, the one which is supposed to make up the TS mode "
+"(the formed or cleaved bond). If the TS mode is more complicated and more "
+"delocalized, as e.g. in a concerted proton transfer reaction, then the "
+"hybrid Hessian, a Hessian matrix in which the numerical second derivatives "
+"are calculated only for those atoms, which are involved in the TS mode (for "
+"more details, see section {ref}`sec:structurereactivity.optimization`), "
+"should be sufficient. If you are dealing with more complicated cases where "
+"these two approaches do not succeed, then you still have the possibility to "
+"start the TS optimization with a full exact Hessian."
+msgstr ""
+"根据 TS 模的性质，ORCA 提供了两种加速 Hessian 计算的途径：混合 Hessian（Hybrid Hessian）和内坐标 Hessian"
+" 值的计算。在这两种途径中，初始 Hessian 都以力场 Hessian 为基础，只精确计算其中的一部分。如果 TS "
+"模具有很强的局域性——例如在断裂或形成键时就是这样——那么精确计算的部分可以只是单一内坐标的二阶导数，即预期构成 TS "
+"模的那个内坐标（形成或断裂的键）。如果 TS 模更复杂、更离域，例如在协同质子转移反应中，那么混合 Hessian——一种只对参与 TS "
+"模的那些原子计算数值二阶导数的 Hessian 矩阵（更多细节见 {ref}`sec:structurereactivity.optimization`"
+" 节）——就应该足够了。如果遇到这两种方法都不奏效的更复杂情况，仍然可以用完整的精确 Hessian 开始 TS 优化。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:295
+msgid ""
+"Numerical Frequency calculations are quite expensive. You can first "
+"calculate the Hessian at a lower level of theory or with a smaller basis set"
+" and use this Hessian as input for a subsequent TS optimization:"
+msgstr ""
+"数值振动频率计算的代价相当高。可以先在较低的理论水平下或用较小的基组计算 Hessian，并将该 Hessian 用作后续 TS 优化的输入："
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:306
+msgid ""
+"Another possibility to save computational time is to calculate exact Hessian"
+" values only for those atoms which are crucial for the TS optimization and "
+"to use approximate Hessian values for the rest. This option is very useful "
+"for big systems, where only a small part of the molecule changes its "
+"geometry during the transition and hence the information of the full exact "
+"Hessian is not necessary. With this option the coupling of the selected "
+"atoms are calculated exactly and the remaining Hessian matrix is filled up "
+"with a model initial Hessian:"
+msgstr ""
+"另一种节省计算时间的可能做法是：只对那些对 TS 优化至关重要的原子计算精确 Hessian 值，而对其余原子使用近似的 Hessian "
+"值。该选项对大体系非常有用：分子在过渡过程中只有一小部分改变几何结构，因此并不需要完整精确 Hessian "
+"所包含的信息。采用该选项时，所选原子之间的耦合将被精确计算，而 Hessian 矩阵的其余部分则用模型初始 Hessian 填充："
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:323
+msgid ""
+"For some molecules the PES near the TS can be very far from ideal for a "
+"Newton-Raphson step. In such a case ORCA can recalculate the Hessian after a"
+" number of steps:"
+msgstr ""
+"对某些分子来说，TS 附近的 PES 可能极不适合 Newton-Raphson 步。在这种情况下，ORCA 可以在若干步之后重新计算 Hessian："
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:334
+msgid ""
+"Another solution in that case is to switch on the trust radius update, which"
+" reduces the step size if the Newton-Raphson steps behave unexpected and "
+"ensures bigger step size if the PES seems to be quite quadratic:"
+msgstr ""
+"这种情况下的另一种解决办法是开启信任半径更新：当 Newton-Raphson 步表现异常时减小步长，而当 PES "
+"看起来相当接近二次型时保证较大的步长："
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:348
+msgid "Special Coordinates for Transition State Optimizations"
+msgstr "过渡态优化的特殊坐标"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:350
+msgid ""
+"When searching for a transition state involving the breaking (or forming) of"
+" a  bond, the corresponding internal coordinate may not be automatically "
+"included  in the set of redundant internal coordinates. Adding such "
+"coordinates can  significantly improve convergence. In these cases - and "
+"others where manual control is required - you can explicitly  add or remove "
+"coordinates from the autogenerated redundant internal coordinate   set "
+"(alternatively, check the `TS_Active_Atoms` keyword)."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:358
+#, python-format
+msgid ""
+"Internal coordinates can be manually adjusted through the  "
+"[`modify_internal`](#sec:structurereactivity.geomopt.modifredint) block "
+"within `%geom`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:361
+msgid "ScanTS option"
+msgstr "ScanTS 选项"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:363
+msgid ""
+"For TS modes of rather local nature (involving only one bond or an angle; no"
+" concerted movements over multiple atoms) we implemented the ScanTS feature."
+" Here the user can carry out a relaxed surface scan and a TS optimization in"
+" one calculation. After the relaxed surface scan the algorithm chooses the "
+"optimized structure of the scan with highest energy as initial guess "
+"structure and the two neighbouring structures for the calculation of the "
+"second derivative of the scanned coordinate (e.g., if scan step number 4 "
+"gives the structure with highest energy, then structure `basename.004.xyz` "
+"is the initial guess for the TS optimization; the structures "
+"`basename.003.xyz` and `basename.005.xyz` are used for the calculation of "
+"the second derivative). Before the first step of the subsequent TS "
+"optimization the energies and gradients for all three structures are "
+"calculated. The gradients are then transformed to internal coordinates. The "
+"diagonal Hessian value of the scanned coordinate is then calculated via "
+"finite difference of the internal gradients of the two given structures (003"
+" and 005 in our example)."
+msgstr ""
+"对于局域性较强的 TS 模（只涉及一个键或一个角；不涉及多个原子的协同运动），我们实现了 ScanTS "
+"功能。用户可以在一次计算中同时完成弛豫势能面扫描和 TS "
+"优化。弛豫势能面扫描结束后，算法选取扫描中能量最高的优化结构作为初始猜测结构，并选取与它相邻的两个结构用于计算被扫描坐标的二阶导数（例如，若扫描第 4 "
+"步给出能量最高的结构，则结构 `basename.004.xyz` 就是 TS 优化的初始猜测；结构 `basename.003.xyz` 和 "
+"`basename.005.xyz` 用于计算二阶导数）。在随后的 TS "
+"优化第一步之前，会先计算这三个结构的能量和梯度，再将梯度变换到内坐标。然后通过这两个给定结构（本例中为 003 和 "
+"005）的内梯度的有限差分计算被扫描坐标的对角 Hessian 值。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:380
+msgid ""
+"For the construction of the initial Hessian a model force field Hessian is "
+"built up (this Hessian has got only diagonal entries and zeros as off-"
+"diagonal elements). The exactly calculated diagonal Hessian value replaces "
+"the model force field Hessian entry for the respective internal coordinate."
+msgstr ""
+"构建初始 Hessian 时会先建立一个模型力场 Hessian（该 Hessian 只有对角元素，非对角元素为零）。精确计算得到的对角 Hessian"
+" 值将替换模型力场 Hessian 中相应内坐标的元素。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:386
+msgid ""
+"If the user already performed a regular relaxed surface scan without the "
+"subsequent TS optimization, then he can nevertheless use these structures "
+"for the same procedure. A relaxed surface scan always gives you the xyz-"
+"files and gbw-files of the optimized structures of each scan step. A "
+"separate TS optimization can be carried out where the structure with highest"
+" energy is the starting structure. Additionally the two files with the two "
+"adjacent structures (as explained above) have to be provided (via the "
+"Hess_Internal keyword, see below). Furthermore, the internal coordinate, for"
+" which the diagonal Hessian value has to be calculated, has to be given (the"
+" previously scanned coordinate). This exact Hessian calculation is only "
+"possible for one internal coordinate:"
+msgstr ""
+"如果用户已经执行过常规的弛豫势能面扫描但没有进行后续的 TS 优化，仍然可以将这些结构用于同样的流程。弛豫势能面扫描总是会给出每个扫描步优化结构的 "
+"xyz 文件和 gbw 文件。可以进行一次单独的 TS 优化，以能量最高的结构作为起始结构。此外，还必须通过 Hess_Internal "
+"关键字（见下文）提供包含这两个相邻结构的两个文件（如上所述）。另外，还必须给出需要计算对角 Hessian 值的内坐标（即之前扫描的坐标）。这种精确 "
+"Hessian 计算只对一个内坐标可行："
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:411
+msgid ""
+"Additionally the manipulation of the diagonal Hessian values of the internal"
+" Hessian is possible for further internal coordinates, but without an extra "
+"calculation. Here the user can just define a value (in Eh/Bohr$^2$)."
+msgstr ""
+"此外，还可以对更多内坐标直接设定内 Hessian 的对角 Hessian 值，而无需额外计算。此时用户只需定义一个数值（单位为 "
+"Eh/Bohr$^2$）。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:427
+msgid ""
+"The definition of such Hessian (diagonal) elements is possible for multiple "
+"internal coordinates. These just replace the values of the force field model"
+" Hessian."
+msgstr "可以为多个内坐标定义这类 Hessian（对角）元素。它们只是替换力场模型 Hessian 中的相应数值。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:432
+msgid "Hybrid Hessian"
+msgstr "混合 Hessian"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:434
+msgid ""
+"We implemented the calculation of a \"Hybrid Hessian\" as an alternative to "
+"the full Hessian calculation for TS optimization. Here only those parts of "
+"the Hessian, that are important for the TS optimization, are calculated "
+"exactly. For this calculation we define two kinds of atoms: atoms whose "
+"couplings with the other atoms are treated exactly (E) and atoms whose "
+"couplings are treated approximately (A)."
+msgstr ""
+"我们实现了“混合 Hessian”的计算，作为 TS 优化中完整 Hessian 计算的替代方案。这里只精确计算 Hessian 中对 TS "
+"优化重要的那些部分。在此计算中我们定义两类原子：与其他原子的耦合被精确处理的原子（E），以及耦合被近似处理的原子（A）。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:441
+msgid ""
+"In a first step an Almloef model Hessian is built up in redundant internal "
+"coordinates and transformed to Cartesian coordinates. This Hessian gives the"
+" second derivative elements for atom pairs A/A. In a second step the second "
+"derivative elements between pairs E/E and E/A are calculated numerically as "
+"in a numerical frequency calculation:"
+msgstr ""
+"第一步，在冗余内坐标下建立 Almloef 模型 Hessian，并变换为笛卡尔坐标。该 Hessian 给出 A/A "
+"原子对的二阶导数元素。第二步，像数值振动频率计算那样，数值计算 E/E 和 E/A 原子对之间的二阶导数元素："
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:447
+msgid ""
+"\\frac{\\bm{\\Delta E} }{\\Delta i_{B} \\Delta j_{C} }=\\frac{\\bm{\\Delta\n"
+"E} }{\\Delta j_{C} \\Delta i_{B} }=\\frac{g_{j,C}^{i,B} -g_{j,C}^{eq.}\n"
+"}{displ.}"
+msgstr ""
+"\\frac{\\bm{\\Delta E} }{\\Delta i_{B} \\Delta j_{C} }=\\frac{\\bm{\\Delta\n"
+"E} }{\\Delta j_{C} \\Delta i_{B} }=\\frac{g_{j,C}^{i,B} -g_{j,C}^{eq.}\n"
+"}{displ.}"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:452
+msgid "with:"
+msgstr "其中："
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:454
+msgid "$i,j$"
+msgstr "$i,j$"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:456
+msgid "x-, y- or z-direction"
+msgstr "x、y 或 z 方向"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:456
+msgid "$B,C$"
+msgstr "$B,C$"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:457
+msgid "pairs of E/E, E/A, A/E"
+msgstr "E/E、E/A、A/E 原子对"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:457
+msgid "$displ.$"
+msgstr "$displ.$"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:458
+msgid "magnitude of displacement"
+msgstr "位移的幅度"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:458
+#, python-brace-format
+msgid "$g_{j,C}^{eq.}$"
+msgstr "$g_{j,C}^{eq.}$"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:459
+msgid "force on atom $C$ in direction $j$ in current geometry"
+msgstr "当前几何结构下原子 $C$ 在 $j$ 方向所受的力"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:459
+#, python-brace-format
+msgid "$g_{j,C}^{i,B}$"
+msgstr "$g_{j,C}^{i,B}$"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:460
+msgid ""
+"force on atom $C$ in direction $j$ after displacement of atom $B$ in "
+"direction $i$"
+msgstr "原子 $B$ 沿 $i$ 方向位移之后，原子 $C$ 在 $j$ 方向所受的力"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:464
+msgid "Partial Hessian Vibrational Analysis"
+msgstr "部分 Hessian 振动分析"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:466
+#, python-brace-format
+msgid ""
+"We implemented the Partial Hessian Vibrational Analysis (PHVA), as published"
+" by Li, Jensen in {cite}`li2002theor`, for the analysis of the nature of "
+"stationary points of structures obtained with QM/MM optimizations."
+msgstr ""
+"我们实现了 Li 和 Jensen 所发表的部分 Hessian 振动分析（PHVA）{cite}`li2002theor`，用于分析 QM/MM "
+"优化所得结构的驻点性质。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:490
+msgid ""
+"This procedure should be used for QM/MM optimized structures only to verify "
+"the nature of the stationary point and have an estimate of the ZPE."
+msgstr "对于 QM/MM 优化得到的结构，该流程只应用于验证驻点的性质并获得零点能（ZPE）的估计。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:495
+msgid ""
+"Here we shortly describe the procedure: In PHVA we divide the system into "
+"two parts $B$ (of size $n$ atoms) and $C$ (size $N-n$). Let the atom set $B$"
+" belong to the region where the chemical change is localized. The Partial "
+"Hessian matrix is built up as follows:"
+msgstr ""
+"这里简要描述该流程：在 PHVA 中，我们将体系分为两部分 $B$（含 $n$ 个原子）和 $C$（含 $N-n$ 个原子）。设原子集合 $B$ "
+"属于化学变化定域于其中的区域。部分 Hessian 矩阵构建如下："
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:500
+#, python-brace-format
+msgid ""
+"\\begin{pmatrix}\n"
+"K_{BB} & 0  \\\\\n"
+" 0  & K_{CC}^{\\varepsilon }\\\\\n"
+"\\end{pmatrix}"
+msgstr ""
+"\\begin{pmatrix}\n"
+"K_{BB} & 0  \\\\\n"
+" 0  & K_{CC}^{\\varepsilon }\\\\\n"
+"\\end{pmatrix}"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:506
+msgid "With:"
+msgstr "其中："
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:508
+#, python-brace-format
+msgid "K_{BB} \\quad : x,y,z \\quad \\text{direction}"
+msgstr "K_{BB} \\quad : x,y,z \\quad \\text{direction}"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:510
+#, python-brace-format
+msgid ""
+"K_{CC}^{\\varepsilon } =\n"
+"\\begin{pmatrix}\n"
+"\\varepsilon & 0 & 0 \\\\\n"
+" 0 & \\ddots & 0  \\\\\n"
+" 0  & 0 & \\varepsilon \\\\\n"
+"\\end{pmatrix}, \\, \\varepsilon =10^{-8} \\, \\text{au},"
+msgstr ""
+"K_{CC}^{\\varepsilon } =\n"
+"\\begin{pmatrix}\n"
+"\\varepsilon & 0 & 0 \\\\\n"
+" 0 & \\ddots & 0  \\\\\n"
+" 0  & 0 & \\varepsilon \\\\\n"
+"\\end{pmatrix}, \\, \\varepsilon =10^{-8} \\, \\text{au},"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:518
+msgid "this corresponds to using near-infinite masses for the atoms in $C$."
+msgstr "这相当于对 $C$ 中的原子使用近乎无限大的质量。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:520
+msgid "With this procedure we get the following eigenvalue structure:"
+msgstr "通过该流程，我们得到如下本征值结构："
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:522
+msgid ""
+"Six zero eigenvalues with modes corresponding to translational and "
+"rotational motion of the entire molecule."
+msgstr "六个零本征值，对应的模式为整个分子的平动和转动。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:525
+#, python-brace-format
+msgid ""
+"$3(N - n) - 6$ small (less than 1 cm$^{-1})$ eigenvalues with modes "
+"corresponding mainly to internal motion within region $C$."
+msgstr "$3(N - n) - 6$ 个小（小于 1 cm$^{-1})$ 的本征值，其模式主要对应区域 $C$ 内部的运动。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:528
+#, python-brace-format
+msgid ""
+"Three eigenvalues (typically less than 10 cm$^{-1})$ with modes "
+"corresponding mainly to motion of region $C$ relative to region $B$."
+msgstr "三个（通常小于 10 cm$^{-1})$ 的本征值，其模式主要对应区域 $C$ 相对于区域 $B$ 的运动。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:531
+msgid ""
+"$(3n - 3)$ eigenvalues with modes corresponding mainly to relative motion of"
+" $B$ and $C$ as well as internal motion within region $B$."
+msgstr "$(3n - 3)$ 个本征值，其模式主要对应 $B$ 与 $C$ 的相对运动以及区域 $B$ 内部的运动。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:536
+msgid "Tranistion State Theory Keywords"
+msgstr "过渡态理论关键字"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:542
+#, python-format
+msgid ""
+"`%geom` block input keywords and options for transition state geometry "
+"optimization."
+msgstr "用于过渡态几何优化的 `%geom` 块输入关键字和选项。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:546
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:547
+msgid "Option / Value"
+msgstr "选项 / 值"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:548
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:549
+msgid "`OptTS`"
+msgstr "`OptTS`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:551
+msgid "Transition structure optimization. Included as `!OptTS`"
+msgstr "过渡态结构优化。以 `!OptTS` 方式启用。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:552
+msgid "`Scan`"
+msgstr "`Scan`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:554
+msgid "Must include `!ScanTS` for transition state scan."
+msgstr "进行过渡态扫描必须包含 `!ScanTS`。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:556
+msgid "`B 1 2 = v1, v2, N end`"
+msgstr "`B 1 2 = v1, v2, N end`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:557
+msgid "Scan atom 1 to atom 2 bond distance from v1 to v2 in N steps."
+msgstr "以 N 步将原子 1 与原子 2 之间的键长从 v1 扫描到 v2。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:559
+msgid "`B 1 2 [v1 v2 ...] end`"
+msgstr "`B 1 2 [v1 v2 ...] end`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:560
+msgid "Scan atom 1 to atom 2 bond with custom step values."
+msgstr "以自定义的各步取值扫描原子 1 到原子 2 的键。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:562
+msgid "`A 1 2 3 end`"
+msgstr "`A 1 2 3 end`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:563
+msgid "Scan an angle using atoms 1,2,3."
+msgstr "使用原子 1,2,3 扫描一个键角。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:565
+msgid "`D 1 2 3 4 end`"
+msgstr "`D 1 2 3 4 end`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:566
+msgid "Scan a dihedral of atoms 1,2,3,4."
+msgstr "扫描原子 1,2,3,4 的二面角。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:567
+msgid "`Simul_Scan`"
+msgstr "`Simul_Scan`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:568
+#: ../../source/contents/structurereactivity/optimizations_TS.md:571
+#: ../../source/contents/structurereactivity/optimizations_TS.md:628
+#: ../../source/contents/structurereactivity/optimizations_TS.md:637
+msgid "`true`"
+msgstr "`true`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:569
+msgid "Enable simultaneous multidimensional scans (up to 3 coordinates)."
+msgstr "启用同步多维扫描（最多 3 个坐标）。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:570
+msgid "`FullScan`"
+msgstr "`FullScan`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:572
+msgid "Forces full surface scan before TS optimization (`!ScanTS`)."
+msgstr "在 TS 优化（`!ScanTS`）之前强制进行完整势能面扫描。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:573
+msgid "`TS_search`"
+msgstr "`TS_search`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:574
+msgid "`EF`"
+msgstr "`EF`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:575
+msgid "Enable TS search using Eigenvector Following."
+msgstr "启用基于本征向量跟踪（Eigenvector Following）的 TS 搜索。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:576
+msgid "`TS_Mode`"
+msgstr "`TS_Mode`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:577
+#, python-brace-format
+msgid "`{M 0} end`"
+msgstr "`{M 0} end`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:578
+msgid "Follow eigenvector 0 (lowest mode)."
+msgstr "跟踪本征向量 0（最低的模）。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:580
+#, python-brace-format
+msgid "`{B 0 1} end`"
+msgstr "`{B 0 1} end`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:581
+msgid "Follow bond between atoms 0 and 1."
+msgstr "跟踪原子 0 和 1 之间的键。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:583
+#, python-brace-format
+msgid "`{A 2 1 0} end`"
+msgstr "`{A 2 1 0} end`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:584
+msgid "Follow angle between atoms 2, 1, and 0."
+msgstr "跟踪原子 2、1 和 0 之间的键角。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:586
+#, python-brace-format
+msgid "`{D 3 2 1 0} end`"
+msgstr "`{D 3 2 1 0} end`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:587
+msgid "Follow dihedral between atoms 3, 2, 1, and 0."
+msgstr "跟踪原子 3、2、1 和 0 之间的二面角。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:588
+msgid "`TS_Active_Atoms`"
+msgstr "`TS_Active_Atoms`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:589
+#, python-brace-format
+msgid "`{ 1 2 3 } end`"
+msgstr "`{ 1 2 3 } end`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:590
+msgid ""
+"Atoms that are involved in TS, e.g. for proton transfer the proton, its "
+"acceptor and its donor"
+msgstr "参与 TS 的原子，例如质子转移中的质子及其受体和给体"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:591
+msgid "`TS_Active_Atoms_Factor`"
+msgstr "`TS_Active_Atoms_Factor`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:592
+msgid "`1.5`"
+msgstr "`1.5`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:593
+msgid ""
+"Factor by which the cutoff for bonds is increased for the above defined "
+"atoms. Default 1.5, i.e. increased by 50%"
+msgstr "对上述定义的原子，成键判断所用截断值增大的倍数。默认为 1.5，即增大 50%"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:594
+msgid "`inhess`"
+msgstr "`inhess`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:595
+msgid "`unit`"
+msgstr "`unit`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:596
+msgid "Start optimization with a unit matrix Hessian."
+msgstr "以单位矩阵 Hessian 开始优化。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:598
+msgid "`Read`"
+msgstr "`Read`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:599
+msgid "Read Hessian from external file. Requires `InHessName`."
+msgstr "从外部文件读取 Hessian。需要 `InHessName`。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:600
+msgid "`InHessName`"
+msgstr "`InHessName`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:601
+msgid "`\"filename.hess\"`"
+msgstr "`\"filename.hess\"`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:602
+msgid ""
+"Specifies file containing the Hessian (e.g., `.hess`, `.opt`, `.carthess`)."
+msgstr "指定包含 Hessian 的文件（例如 `.hess`、`.opt`、`.carthess`）。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:604
+msgid "`Lindh`"
+msgstr "`Lindh`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:605
+msgid "Use Lindh’s model Hessian (only for redundant coordinates)."
+msgstr "使用 Lindh 的模型 Hessian（仅适用于冗余坐标）。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:607
+msgid "`Almloef`"
+msgstr "`Almloef`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:608
+msgid "Use Almloef’s model Hessian."
+msgstr "使用 Almloef 的模型 Hessian。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:610
+msgid "`Schlegel`"
+msgstr "`Schlegel`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:611
+msgid "Use Schlegel’s model Hessian."
+msgstr "使用 Schlegel 的模型 Hessian。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:613
+msgid "`Swart`"
+msgstr "`Swart`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:614
+msgid "Use Swart and Bickelhaupt’s model Hessian."
+msgstr "使用 Swart 和 Bickelhaupt 的模型 Hessian。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:616
+msgid "`XTB0`"
+msgstr "`XTB0`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:617
+msgid "Use GFN0-xTB Hessian."
+msgstr "使用 GFN0-xTB Hessian。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:619
+msgid "`XTB1`"
+msgstr "`XTB1`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:620
+msgid "Use GFN1-xTB Hessian."
+msgstr "使用 GFN1-xTB Hessian。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:622
+msgid "`XTB2`"
+msgstr "`XTB2`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:623
+msgid "Use GFN2-xTB Hessian."
+msgstr "使用 GFN2-xTB Hessian。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:625
+msgid "`GFNFF`"
+msgstr "`GFNFF`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:626
+msgid "Use GFN-FF Hessian."
+msgstr "使用 GFN-FF Hessian。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:627
+msgid "`Calc_Hess`"
+msgstr "`Calc_Hess`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:629
+msgid "Calculate numerical Hessian at the beginning of optimization."
+msgstr "在优化开始时计算数值 Hessian。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:630
+msgid "`Recalc_Hess`"
+msgstr "`Recalc_Hess`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:631
+#: ../../source/contents/structurereactivity/optimizations_TS.md:682
+msgid "`5`"
+msgstr "`5`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:632
+msgid "Recalculate Hessian every 5 cycles."
+msgstr "每 5 个循环重新计算一次 Hessian。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:633
+msgid "`Hybrid_Hess`"
+msgstr "`Hybrid_Hess`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:634
+#, python-brace-format
+msgid "`{0 1 5 6} end`"
+msgstr "`{0 1 5 6} end`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:635
+msgid "Calculate exact Hessian for specified atoms, use model for the rest."
+msgstr "对指定原子计算精确 Hessian，其余原子使用模型 Hessian。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:636
+msgid "`NumHess`"
+msgstr "`NumHess`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:638
+msgid "Request numerical Hessian."
+msgstr "请求计算数值 Hessian。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:639
+msgid "`Hess_Internal`"
+msgstr "`Hess_Internal`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:640
+#, python-brace-format
+msgid "`{A 3 2 1 D 2.0}`"
+msgstr "`{A 3 2 1 D 2.0}`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:641
+msgid "Manually set Hessian value (Eh/Bohr²) for angle between atoms 3-2-1."
+msgstr "手动设置原子 3-2-1 键角的 Hessian 值（Eh/Bohr²）。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:643
+msgid "`reset 5`"
+msgstr "`reset 5`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:644
+msgid "Reset modified Hessian values after 5 cycles."
+msgstr "5 个循环后重置已修改的 Hessian 值。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:646
+#, python-brace-format
+msgid "`{B 1 0 C}`"
+msgstr "`{B 1 0 C}`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:647
+msgid "Coordinates for Hessian refinement after a relaxed surface scan."
+msgstr "用于在弛豫势能面扫描之后细化 Hessian 的坐标。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:649
+msgid "`XYZ1` `\"scanName.003.xyz\"`"
+msgstr "`XYZ1` `\"scanName.003.xyz\"`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:650
+msgid "Structure file before maximum in scan."
+msgstr "扫描中极大值之前的结构文件。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:652
+msgid "`XYZ2` `\"ScanName.005.xyz\"`"
+msgstr "`XYZ2` `\"ScanName.005.xyz\"`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:653
+msgid "Structure file after maximum in scan."
+msgstr "扫描中极大值之后的结构文件。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:655
+msgid "`GBW1` `\"ScanName.003.gbw\"`"
+msgstr "`GBW1` `\"ScanName.003.gbw\"`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:656
+msgid "Optional GBW file before max in scan."
+msgstr "扫描中极大值之前的可选 GBW 文件。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:658
+msgid "`GBW2` `\"ScanName.005.xyz\"`"
+msgstr "`GBW2` `\"ScanName.005.xyz\"`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:659
+msgid "Optional GBW file after max in scan."
+msgstr "扫描中极大值之后的可选 GBW 文件。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:660
+msgid "`Update`"
+msgstr "`Update`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:661
+msgid "`Powell`"
+msgstr "`Powell`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:662
+msgid "Use Powell update for Hessian."
+msgstr "对 Hessian 使用 Powell 更新。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:664
+msgid "`Bofill`"
+msgstr "`Bofill`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:665
+msgid "Use Bofill update (default for TS optimization)."
+msgstr "使用 Bofill 更新（TS 优化的默认选项）。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:667
+msgid "`BFGS`"
+msgstr "`BFGS`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:668
+msgid "Use BFGS update (default for geometry optimization)."
+msgstr "使用 BFGS 更新（几何优化的默认选项）。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:669
+msgid "`HESS_Modification`"
+msgstr "`HESS_Modification`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:670
+msgid "`Shift_Diag`"
+msgstr "`Shift_Diag`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:671
+msgid "Shift diagonal elements of Hessian (default)."
+msgstr "平移 Hessian 的对角元（默认）。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:673
+msgid "`EV_Reverse`"
+msgstr "`EV_Reverse`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:674
+msgid "Reverse sign of diagonal elements."
+msgstr "反转对角元的符号。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:675
+msgid "`HESS_MinEV`"
+msgstr "`HESS_MinEV`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:676
+msgid "`0.0001`"
+msgstr "`0.0001`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:677
+msgid "Minimum allowed Hessian eigenvalue."
+msgstr "允许的最小 Hessian 本征值。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:678
+msgid "`NResetHess`"
+msgstr "`NResetHess`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:679
+msgid "`20`"
+msgstr "`20`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:680
+msgid "Rebuild model Hessian after 20 steps (BFGS only)."
+msgstr "20 步后重建模型 Hessian（仅适用于 BFGS）。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:681
+msgid "`NStepsInResetHess`"
+msgstr "`NStepsInResetHess`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:683
+msgid "Number of previous steps used to inform new model Hessian."
+msgstr "用于构建新模型 Hessian 的先前步数。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:684
+msgid "`Trust`"
+msgstr "`Trust`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:685
+msgid "`-0.3`"
+msgstr "`-0.3`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:686
+msgid "Use fixed trust radius of 0.3 au (negative sign indicates fixed)."
+msgstr "使用 0.3 au 的固定信任半径（负号表示固定）。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:687
+msgid "`modify_internal`"
+msgstr "`modify_internal`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:688
+#, python-brace-format
+msgid "`{B 10 0 A} end`"
+msgstr "`{B 10 0 A} end`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:689
+msgid "Add bond between atoms 0 and 10."
+msgstr "在原子 0 和 10 之间添加键。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:691
+#, python-brace-format
+msgid "`{A 8 9 10 R} end`"
+msgstr "`{A 8 9 10 R} end`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:692
+msgid "Remove angle between atoms 8, 9, and 10."
+msgstr "移除原子 8、9 和 10 之间的键角。"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:694
+#, python-brace-format
+msgid "`{D 7 8 9 10 R} end`"
+msgstr "`{D 7 8 9 10 R} end`"
+
+#: ../../source/contents/structurereactivity/optimizations_TS.md:695
+msgid "Remove dihedral between atoms 7, 8, 9, and 10."
+msgstr "移除原子 7、8、9 和 10 之间的二面角。"

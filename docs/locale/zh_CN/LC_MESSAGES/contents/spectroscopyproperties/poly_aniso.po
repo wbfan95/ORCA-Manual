@@ -1,0 +1,1150 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:5
+msgid "Interface to POLY_ANISO Module"
+msgstr "POLY_ANISO 模块接口"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:8
+msgid "General Description"
+msgstr "总体描述"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:10
+#, python-brace-format
+msgid ""
+"The `POLY_ANISO` is a stand-alone utility allowing for a semi-*ab initio* "
+"description of the (low-lying) electronic structure and magnetic properties "
+"of polynuclear compounds. The model behind it is based on the *localised* "
+"nature of the magnetic orbitals (i.e. the $d$ and $f$ orbitals containing "
+"unpaired electrons). For many compounds of interest, the localised character"
+" of the magnetic orbitals leads to very weak character of the exchange "
+"interaction between magnetic centers. Due to this weakness of the inter-site"
+" interaction, the molecular orbitals and corresponding localised ground and "
+"excited states may be optimized in the absence of the magnetic interaction "
+"at all. For this purpose, various fragmentation models may be applied. The "
+"most commonly used fragmentation model is exemplified in "
+"{numref}`fig:ThumbnailFragment`:"
+msgstr ""
+"`POLY_ANISO` "
+"是一个独立的实用程序，用于以半*从头算*的方式描述多核化合物的（低能）电子结构和磁性质。其背后的模型基于磁轨道的*局域*本性（即含有未配对电子的 $d$"
+" 和 $f$ "
+"轨道）。对于许多令人感兴趣的化合物，磁轨道的局域性使磁性中心之间的交换相互作用变得非常弱。由于位点间相互作用很弱，分子轨道以及相应的局域基态和激发态完全可以在不存在磁相互作用的情况下进行优化。为此，可以采用多种片段化模型。最常用的片段化模型如"
+" {numref}`fig:ThumbnailFragment` 所示："
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:26
+msgid "Fragmentation model of a polynuclear compound."
+msgstr "多核化合物的片段化模型。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:30
+msgid ""
+"The upper scheme shows a schematic overview of a tri-nuclear compound and "
+"the resulting three mononuclear fragments obtained by *diamagnetic atom "
+"substitution method*. By this scheme, the neighbouring magnetic centers, "
+"containing unpaired electrons are computationally replaced by their "
+"diamagnetic equivalents. As example, transition metal (TM) sites are best "
+"described by either a diamagnetic Zn(II) or Sc(III), in function of which "
+"one is the closest (in terms of charge and atomic radius). For lanthanides "
+"(LN), the same principle is applicable, La(III), Lu(III) or Y(III) are best "
+"suited to replace a given magnetic lanthanide. Individual mononuclear metal "
+"fragments are then investigated by the common `CASSCF`+`SOC`/`NEVPT2`+ "
+"`SOC`/`SINGLE_ANISO` computational method. A single `datafile` for each "
+"magnetic site, produced by the `SINGLE_ANISO` run, is needed by the "
+"`POLY_ANISO` code as input."
+msgstr ""
+"上图示意性地展示了一个三核化合物，以及通过*抗磁性原子替换法*得到的三个单核片段。按照这一方案，含有未配对电子的相邻磁性中心在计算中被其抗磁性等价物替换。例如，过渡金属（TM）位点最好用抗磁性的"
+" Zn(II) 或 Sc(III) "
+"来描述，具体取决于哪一个（就电荷和原子半径而言）最接近。对于镧系元素（LN），同样的原理也适用，La(III)、Lu(III) 或 Y(III) "
+"最适合替换给定的磁性镧系离子。随后用常见的 `CASSCF`+`SOC`/`NEVPT2`+ `SOC`/`SINGLE_ANISO` "
+"计算方法研究各个单核金属片段。`POLY_ANISO` 程序需要每个磁性位点一个由 `SINGLE_ANISO` 运行产生的 `datafile` "
+"文件作为输入。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:45
+#, python-brace-format
+msgid ""
+"Magnetic interaction between metal sites is very important for accurate "
+"description of low-lying states and their properties. While the full "
+"exchange interaction is quite complex (e.g. requiring a multipolar "
+"description employing a large set of parameters "
+"{cite}`Vier2016,Iwahara2015`), in a simplified model it can be viewed as a "
+"sum of various interaction mechanisms: magnetic exchange, dipole-dipole "
+"interaction, antisymmetric exchange, etc. In the `POLY_ANISO` code we have "
+"implemented several mechanisms, which can be invoked simultaneously for each"
+" interacting pair."
+msgstr ""
+"金属位点之间的磁相互作用对于准确描述低能态及其性质非常重要。虽然完整的交换相互作用相当复杂（例如需要采用大量参数进行多极描述 "
+"{cite}`Vier2016,Iwahara2015`），但在简化模型中可以将其视为多种相互作用机制的加和：磁交换、偶极-"
+"偶极相互作用、反对称交换等。在 `POLY_ANISO` 程序中我们实现了若干种机制，它们可以对每个相互作用对同时启用。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:55
+#, python-brace-format
+msgid ""
+"The description of the magnetic exchange interaction is done within the "
+"Lines model{cite}`LinesModel`. This model is exact in three cases:"
+msgstr "磁交换相互作用的描述在 Lines 模型{cite}`LinesModel` 的框架内进行。该模型在三种情况下是精确的："
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:58
+msgid "interaction between two isotropic spins (Heisenberg),"
+msgstr "两个各向同性自旋之间的相互作用（Heisenberg），"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:60
+msgid ""
+"interaction between one Ising spin (only S$_Z$ component) and one isotropic "
+"(i.e. usual) spin, and"
+msgstr "一个 Ising 自旋（只有 S$_Z$ 分量）与一个各向同性（即通常的）自旋之间的相互作用，以及"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:63
+msgid "interaction between two Ising spins."
+msgstr "两个 Ising 自旋之间的相互作用。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:65
+msgid ""
+"In all other cases when magnetic sites have intermediate anisotropy (i.e. "
+"when the spin-orbit coupling and crystal field effects are of comparable "
+"strengths), the Lines model represents an approximation. However, it was "
+"successfully applied for a wide variety of polynuclear compounds so far."
+msgstr ""
+"在所有其他情况下，当磁性位点具有中等各向异性（即自旋轨道耦合与晶体场效应强度相当）时，Lines "
+"模型只是一种近似。然而，迄今为止它已成功应用于多种多样的多核化合物。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:71
+msgid ""
+"In addition to the magnetic exchange, magnetic dipole-dipole interaction can"
+" be accounted exactly, by using the *ab initio* computed magnetic moment for"
+" each metal site (as available inside the `datafile`). In the case of "
+"strongly anisotropic lanthanide compounds (like Ho$^{3+}$ or Dy$^{3+}$), the"
+" magnetic dipole-dipole interaction is usually the dominant one. For "
+"example, a system containing two magnetic dipoles $\\vec{\\mu}_{1}$ and "
+"$\\vec{\\mu}_{2}$, separated by distance $\\vec{\\textit{r} }$ have a total "
+"energy:"
+msgstr ""
+"除磁交换之外，磁偶极-偶极相互作用也可以被精确考虑，方法是使用每个金属位点*从头算*计算得到的磁矩（可在 `datafile` "
+"内获得）。对于强各向异性的镧系化合物（如 Ho$^{3+}$ 或 Dy$^{3+}$），磁偶极-偶极相互作用通常占主导地位。例如，一个包含两个磁偶极 "
+"$\\vec{\\mu}_{1}$ 和 $\\vec{\\mu}_{2}$、相距 $\\vec{\\textit{r} }$ 的体系，其总能量为："
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:80
+msgid ""
+"E_{dip} = \\frac{\\mu_{Bohr}^2}{r^3}[ \\vec{\\mu}_{1} \\cdot \\vec{\\mu}_{2}"
+" - 3 (\\vec{\\mu}_{1} \\vec{n}_{1,2}) \\cdot (\\vec{\\mu}_{2} "
+"\\vec{n}_{1,2})],"
+msgstr ""
+"E_{dip} = \\frac{\\mu_{Bohr}^2}{r^3}[ \\vec{\\mu}_{1} \\cdot \\vec{\\mu}_{2}"
+" - 3 (\\vec{\\mu}_{1} \\vec{n}_{1,2}) \\cdot (\\vec{\\mu}_{2} "
+"\\vec{n}_{1,2})],"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:82
+#, python-brace-format
+msgid ""
+"where $\\vec{\\mu}_{1,2}$ are the magnetic moments of sites 1 and 2, "
+"respectively; $r$ is the distance between the two magnetic dipoles, "
+"$\\vec{n}_{1,2}$ is the directional vector connecting the two magnetic "
+"dipoles (of unit length). $\\mu_{Bohr}^2$ is the square of the Bohr "
+"magneton; with an approximate value of 0.43297 in $cm^{-1}$/T. As inferred "
+"from the above Equation, the dipolar magnetic interaction depends on the "
+"distance and on the angle between the magnetic moments on magnetic centers. "
+"Therefore, the Cartesian coordinates of all non-equivalent magnetic centers "
+"must be provided in the input."
+msgstr ""
+"其中 $\\vec{\\mu}_{1,2}$ 分别是位点 1 和位点 2 的磁矩；$r$ 是两个磁偶极之间的距离，$\\vec{n}_{1,2}$ "
+"是连接两个磁偶极的方向矢量（单位长度）。$\\mu_{Bohr}^2$ 是玻尔磁子的平方，其近似值为 0.43297 "
+"$cm^{-1}$/T。由上式可以推断，偶极磁相互作用取决于磁性中心上磁矩之间的距离和夹角。因此，输入中必须提供所有非等价磁性中心的笛卡尔坐标。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:92
+msgid "In brief, the `POLY_ANISO` is performing the following operations:"
+msgstr "简而言之，`POLY_ANISO` 执行以下操作："
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:94
+msgid "read the input and information from the datafiles"
+msgstr "读取输入以及数据文件中的信息"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:96
+msgid "build the exchange coupled basis"
+msgstr "构建交换耦合基"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:98
+msgid ""
+"compute the magnetic exchange, magnetic dipole-dipole, and other magnetic "
+"Hamiltonians using the *ab initio*-computed spin and orbital momenta of "
+"individual magnetic sites and the input parameters"
+msgstr "利用各个磁性位点*从头算*计算得到的自旋和轨道动量以及输入参数，计算磁交换、磁偶极-偶极以及其他磁性哈密顿量"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:103
+msgid ""
+"sum up all the magnetic interaction Hamiltonians and diagonalise the total "
+"interaction Hamiltonian"
+msgstr "将所有磁相互作用哈密顿量加和起来，并对总相互作用哈密顿量进行对角化"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:106
+msgid ""
+"rewrite the spin and magnetic moment in the exchange-coupled eigenstates "
+"basis"
+msgstr "在交换耦合本征态基组下重写自旋和磁矩"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:109
+msgid ""
+"use the obtained spin and magnetic momenta for the computation of the "
+"magnetic properties of entire poly-nuclear compound"
+msgstr "使用得到的自旋和磁矩计算整个多核化合物的磁性质"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:112
+msgid ""
+"The actual values of the inter-site magnetic exchange could be derived from "
+"e.g. broken-symmetry DFT calculations. Alternatively, they could be regarded"
+" as fitting parameters, while their approximate values could be extracted by"
+" minimising the standard deviation between measured and calculated magnetic "
+"data."
+msgstr ""
+"位点间磁交换的实际数值可以由例如对称破缺 DFT "
+"计算得到。或者，它们也可以被视为拟合参数，其近似值可以通过最小化实测磁数据与计算磁数据之间的标准偏差来提取。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:118
+msgid "Files"
+msgstr "文件"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:120
+msgid ""
+"`POLY_ANISO` is called independently of ORCA for now. In the future versions"
+" of ORCA  we will aim for a deeper integration, for a better experience."
+msgstr "目前，`POLY_ANISO` 是独立于 ORCA 调用的。在未来的 ORCA 版本中，我们将致力于更深入的集成，以带来更好的使用体验。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:130
+msgid ""
+"The actual names of the `poly_aniso.input` and `poly_aniso.output` are not "
+"hard coded, and can take any names. A bash script for a more convenient "
+"usage of `POLY_ANISO` can be provided upon request or made available on the "
+"Forum."
+msgstr ""
+"`poly_aniso.input` 和 `poly_aniso.output` 的实际名称并未硬编码，可以采用任意名称。如需更方便地使用 "
+"`POLY_ANISO`，可以按需提供 bash 脚本，或在论坛上发布。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:135
+msgid "Input Files"
+msgstr "输入文件"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:137
+msgid "The program `POLY_ANISO` needs the following files:"
+msgstr "程序 `POLY_ANISO` 需要以下文件："
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:139
+msgid "`aniso_i.input`"
+msgstr "`aniso_i.input`"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:140
+msgid ""
+"This is an ASCII text file generated by the `CASSCF`/`SOC`/ `SINGLE_ANISO` "
+"run. It should be provided for `POLY_ANISO` as `aniso_i.input` (i=1,2,3, "
+"etc.): one file for each magnetic center. In cases when the entire "
+"polynuclear cluster or molecule has exact point group symmetry, only "
+"`aniso_i.input` files for crystallographically non-equivalent centers should"
+" be given. This saves computational time since equivalent metal sites do not"
+" need to be computed *ab initio*."
+msgstr ""
+"这是由 `CASSCF`/`SOC`/ `SINGLE_ANISO` 运行生成的 ASCII 文本文件。应将其作为 "
+"`aniso_i.input`（i=1,2,3 等）提供给 "
+"`POLY_ANISO`：每个磁性中心一个文件。当整个多核簇合物或分子具有严格的点群对称性时，只需给出晶体学上非等价中心的 "
+"`aniso_i.input` 文件。由于等价的金属位点无需进行*从头算*计算，这样可以节省计算时间。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:142
+msgid "`poly_aniso.input`"
+msgstr "`poly_aniso.input`"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:143
+msgid ""
+"The standard input file defining the computed system and various input "
+"parameters. This file can take any name."
+msgstr "定义所计算体系和各种输入参数的标准输入文件。此文件可以采用任意名称。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:146
+msgid "Output Files"
+msgstr "输出文件"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:149
+msgid "List of Keywords"
+msgstr "关键字列表"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:151
+msgid ""
+"This section describes the keywords used to control the `POLY_ANISO` input "
+"file. Only two keywords `NNEQ`, `PAIR` (and `SYMM` if the polynuclear "
+"cluster has symmetry) are mandatory for a minimal execution of the program, "
+"while the other keywords allow customisation of the execution of the "
+"`POLY_ANISO`."
+msgstr ""
+"本节介绍用于控制 `POLY_ANISO` 输入文件的关键字。要在最小配置下运行程序，只有 `NNEQ` 和 `PAIR` 两个关键字（以及 "
+"`SYMM`，若多核簇合物具有对称性）是必需的，其余关键字允许对 `POLY_ANISO` 的执行进行定制。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:157
+msgid ""
+"The format of the \"poly_aniso.input\" file resembles to a certain extent "
+"the input file for `SINGLE_ANISO` program. The input file must start with "
+"\"`&POLY_ANISO`\" text."
+msgstr ""
+"“poly_aniso.input” 文件的格式在一定程度上类似于 `SINGLE_ANISO` "
+"程序的输入文件。输入文件必须以“`&POLY_ANISO`”文本开头。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:161
+msgid "Mandatory Keywords Defining the Calculation"
+msgstr "定义计算的必需关键字"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:163
+msgid "*Keywords defining the polynuclear cluster:*"
+msgstr "*定义多核簇合物的关键字：*"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:165
+msgid ""
+"`NNEQ` This keyword defines several important parameters of the calculation."
+" On the first line after the keyword the program reads 2 values: 1) the "
+"number of types of different magnetic centers (NON-EQ) of the cluster and 2)"
+" a letter `T` or `F` in the second position of the same line. The number of "
+"NON-EQ is the total number of magnetic centers of the cluster which cannot "
+"be related by point group symmetry. In the second position the answer to the"
+" question: \"Have all NON-EQ centers been computed *ab initio*?\" is given: "
+"T for True and F for False. On the following line the program will read NON-"
+"EQ values specifying the number of equivalent centers of each type. On the "
+"following line the program will read NON-EQ integer numbers specifying the "
+"number of low-lying spin-orbit functions from each center forming the local "
+"exchange basis."
+msgstr ""
+"`NNEQ` 该关键字定义计算的若干重要参数。在关键字之后的第一行，程序读取 2 个值：1）簇合物中不同磁性中心类型（NON-EQ）的数目，以及 "
+"2）同一行第二个位置上的字母 `T` 或 `F`。NON-EQ "
+"数目是簇合物中不能通过点群对称性相互关联的磁性中心总数。第二个位置给出如下问题的答案：“所有 NON-EQ 中心是否都已进行*从头算*计算？”：T "
+"表示真，F 表示假。在接下来的一行，程序将读取 NON-EQ 个数值，指明每种类型等价中心的数目。在接下来的一行，程序将读取 NON-EQ "
+"个整数，指明来自每个中心、构成局域交换基的低能自旋轨道函数的数目。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:178
+msgid ""
+"Some examples valid for situations where all sites have been computed *ab "
+"initio* (case T, True):"
+msgstr "以下示例适用于所有位点均已进行*从头算*计算的情形（T，True 情形）："
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:188
+#, python-brace-format
+msgid ""
+"There are two kinds of magnetic centers in the cluster; both have been "
+"computed *ab initio*; the cluster consists of 3 magnetic centers: one center"
+" of the first kind and two centers of the second kind. From each center we "
+"take into the exchange coupling only the ground doublet. As a result, the "
+"$N_{exch}=2^{1}\\times2^{2}=8$, and the two datafiles `aniso_1.input` (for-"
+"type 1) and `aniso_2.input` (for-type 2) files must be present."
+msgstr ""
+"簇合物中有两种磁性中心；两者都已进行*从头算*计算；该簇合物由 3 个磁性中心组成：1 个第一种中心和 2 "
+"个第二种中心。从每个中心进入交换耦合的只有基态二重态。结果是 $N_{exch}=2^{1}\\times2^{2}=8$，并且必须存在 "
+"`aniso_1.input`（对应类型 1）和 `aniso_2.input`（对应类型 2）这两个数据文件。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:203
+#, python-brace-format
+msgid ""
+"There are three kinds of magnetic centers in the cluster; all three have "
+"been computed *ab initio*; the cluster consists of four magnetic centers: "
+"two centers of the first kind, one center of the second kind and one center "
+"of the third kind. From each of the centers of the first kind we take into "
+"exchange coupling four spin-orbit states, two states from the second kind "
+"and three states from the third center. As a result the "
+"$N_{exch}=4^{2}\\times2^{1}\\times3^{1}=96$. Three files `aniso_i.input` for"
+" each center ($i=1,2,3$) must be present."
+msgstr ""
+"簇合物中有三种磁性中心；三者都已进行*从头算*计算；该簇合物由四个磁性中心组成：两个第一种中心、一个第二种中心和一个第三种中心。从每个第一种中心进入交换耦合的有四个自旋轨道态，来自第二种中心的有两个态，来自第三种中心的有三个态。结果是"
+" $N_{exch}=4^{2}\\times2^{1}\\times3^{1}=96$。必须存在每个中心（$i=1,2,3$）的三个 "
+"`aniso_i.input` 文件。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:219
+#, python-brace-format
+msgid ""
+"There are six kinds of magnetic centers in the cluster; all six have been "
+"computed *ab initio*; the cluster consists of 6 magnetic centers: one center"
+" of each kind. From the center of the first kind we take into exchange "
+"coupling two spin-orbit states, four states from the second center, three "
+"states from the third center, five states from the fourth center and two "
+"states from the fifth and sixth centers. As a result the "
+"$N_{exch}=2^1\\times4^{1}\\times3^{1}\\times5^{1}\\times2^{1}\\times2^{1}=480$."
+" Six files `aniso_i.input` for each center ($i=1,2,...,6$) must be present."
+msgstr ""
+"簇合物中有六种磁性中心；六者都已进行*从头算*计算；该簇合物由 6 "
+"个磁性中心组成：每种各一个中心。从第一种中心进入交换耦合的有两个自旋轨道态，来自第二种中心的有四个态，来自第三种中心的有三个态，来自第四种中心的有五个态，来自第五和第六种中心的各有两个态。结果是"
+" "
+"$N_{exch}=2^1\\times4^{1}\\times3^{1}\\times5^{1}\\times2^{1}\\times2^{1}=480$。必须存在每个中心（$i=1,2,...,6$）的六个"
+" `aniso_i.input` 文件。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:229
+msgid ""
+"Only in cases when some centers have NOT been computed *ab initio* (i.e. for"
+" which no `aniso_i.input` file exists), the program will read an additional "
+"line consisting of NON-EQ letters ($A$ or $B$) specifying the type of each "
+"of the NON-EQ centers: $A$ - the center is computed *ab initio* and $B$ - "
+"the center is considered isotropic. On the following number-of-B-centers "
+"line(s) the isotropic $g$ factors of the center(s) defined as $B$ are read. "
+"The spin of the B center(s) is defined: $S=(N-1)/2$, where $N$ is the "
+"corresponding number of states to be taken into the exchange coupling for "
+"this particular center. Some examples valid for mixed situations: the system"
+" consists of centers computed *ab initio* and isotropic centers (case $F$, "
+"False):"
+msgstr ""
+"只有在部分中心尚未进行*从头算*计算（即不存在相应 `aniso_i.input` 文件）的情况下，程序才会额外读取一行，该行由 NON-EQ "
+"个字母（$A$ 或 $B$）组成，指明每个 NON-EQ 中心的类型：$A$ 表示该中心已进行*从头算*计算，$B$ "
+"表示该中心被视为各向同性。在其后等于 B 中心数目的行（或多行）上，程序读取定义为 $B$ 的中心的各向同性 $g$ 因子。B "
+"中心的自旋定义为：$S=(N-1)/2$，其中 $N$ "
+"是该特定中心进入交换耦合的相应态数。以下示例适用于混合情形：体系由已进行*从头算*计算的中心和各向同性中心组成（$F$，False 情形）："
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:250
+#, python-brace-format
+msgid ""
+"There are two kinds of magnetic centers in the cluster; the center of the "
+"first type has been computed *ab initio*, while the centers of the second "
+"type are considered isotropic with $g_X=g_Y=g_Z$=2.3; the cluster consists "
+"of three magnetic centers: one center of the first kind and two centers of "
+"the second kind. Only the ground doublet state from each center is "
+"considered for the exchange coupling. As a result the "
+"$N_{exch}=2^1\\times2^2=8$. File `aniso_i.input` (for-type 1) must be "
+"present."
+msgstr ""
+"簇合物中有两种磁性中心；第一种中心已进行*从头算*计算，而第二种中心被视为各向同性，$g_X=g_Y=g_Z$=2.3；该簇合物由三个磁性中心组成：1 "
+"个第一种中心和 2 个第二种中心。进入交换耦合的只有每个中心的基态二重态。结果是 $N_{exch}=2^1\\times2^2=8$。必须存在 "
+"`aniso_i.input` 文件（对应类型 1）。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:269
+#, python-brace-format
+msgid ""
+"There are three kinds of magnetic centers in the cluster; the first center "
+"type has been computed *ab initio*, while the centers of the second and "
+"third types are considered empirically with $g_X=g_Y=$2.3; $g_Z$=2.0 (second"
+" type) and $g_X=g_Y=$2.0; $g_Z$=2.5 (third type); the cluster consists of "
+"four magnetic centers: two centers of the first kind, one center of the "
+"second kind and one center of the third kind. From each of the centers of "
+"the first kind, four spin-orbit states are considered for the exchange "
+"coupling, two states from the second kind and three states from the center "
+"of the third kind. As a result the "
+"$N_{exch}=4^{2}\\times2^{1}\\times3^{1}=96$. The file `aniso_i.input` must "
+"be present."
+msgstr ""
+"簇合物中有三种磁性中心；第一种中心已进行*从头算*计算，而第二种和第三种中心按经验处理：$g_X=g_Y=$2.3；$g_Z$=2.0（第二种）以及 "
+"$g_X=g_Y=$2.0；$g_Z$=2.5（第三种）；该簇合物由四个磁性中心组成：两个第一种中心、一个第二种中心和一个第三种中心。每个第一种中心进入交换耦合的有四个自旋轨道态，第二种中心有两个态，第三种中心有三个态。结果是"
+" $N_{exch}=4^{2}\\times2^{1}\\times3^{1}=96$。必须存在 `aniso_i.input` 文件。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:293
+#, python-brace-format
+msgid ""
+"There are six kinds of magnetic centers in the cluster; only three centers "
+"have been computed *ab initio*, while the other three centers are considered"
+" isotropic; the $g$ factors of the first center is 2.12 (S=1/2); of the "
+"second center 2.43 (S=3/2); of the fifth center 2.00 (S=1/2); the entire "
+"cluster consists of six magnetic centers: one center of each kind. From the "
+"center of the first kind, two spin-orbit states are considered in the "
+"exchange coupling, four states from the second center, three states from the"
+" third center, five states from the fourth center and two states from the "
+"fifth and sixth centers. As a result the "
+"$N_{exch}=2^{1}\\times4^{1}\\times3^{1}\\times5^{1}\\times2^{1}\\times2^{1}=480$."
+" Three files `aniso_3.input` and `aniso_4.input` and `aniso_6.input` must be"
+" present."
+msgstr ""
+"簇合物中有六种磁性中心；只有三个中心进行了*从头算*计算，其余三个中心被视为各向同性；第一个中心的 $g$ 因子为 2.12（S=1/2）；第二个中心为"
+" 2.43（S=3/2）；第五个中心为 "
+"2.00（S=1/2）；整个簇合物由六个磁性中心组成：每种各一个中心。第一种中心进入交换耦合的有两个自旋轨道态，来自第二种中心的有四个态，来自第三种中心的有三个态，来自第四种中心的有五个态，来自第五和第六种中心的各有两个态。结果是"
+" "
+"$N_{exch}=2^{1}\\times4^{1}\\times3^{1}\\times5^{1}\\times2^{1}\\times2^{1}=480$。必须存在"
+" `aniso_3.input`、`aniso_4.input` 和 `aniso_6.input` 这三个文件。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:306
+msgid ""
+"There is no maximal value for `NNEQ`, although the calculation becomes quite"
+" heavy in case the number of exchange functions is large."
+msgstr "`NNEQ` 没有最大值限制，但当交换函数数目较大时，计算会变得相当繁重。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:309
+msgid ""
+"`SYMM` Specifies rotation matrices to symmetry equivalent sites. This "
+"keyword is mandatory in the case more centers of a given type are present in"
+" the calculation. This keyword is mandatory when the calculated polynuclear "
+"compound has exact crystallographic point group symmetry. In other words, "
+"when the number of equivalent centers of any kind $i$ is larger than 1, this"
+" keyword must be employed. Here the rotation matrices from the one center to"
+" all the other of the same type are declared. On the following line the "
+"program will read the number 1 followed on the next lines by as many "
+"$3\\times3$ rotation matrices as the total number of equivalent centers of "
+"type 1. Then the rotation matrices of centers of type 2, 3 and so on, follow"
+" in the same format. When the rotation matrices contain irrational numbers "
+"(e.g. $\\sin\\frac{\\pi}{6}=\\frac{\\sqrt{3} }{2}$), then more digits than "
+"presented in the examples below are advised to be given: $\\frac{\\sqrt{3} "
+"}{2}=0.8660254$. Examples:"
+msgstr ""
+"`SYMM` "
+"指定到对称等价位点的旋转矩阵。当计算中存在某一给定类型的多个中心时，该关键字是必需的。当所计算的多核化合物具有严格的晶体学点群对称性时，该关键字也是必需的。换言之，当任何类型"
+" $i$ 的等价中心数目大于 1 时，都必须使用该关键字。此处声明从一个中心到同类型所有其他中心的旋转矩阵。在其后一行，程序将读取数字 "
+"1，随后各行给出与类型 1 等价中心总数相同数目的 $3\\times3$ 旋转矩阵。然后按相同格式依次给出类型 2、3 "
+"等中心的旋转矩阵。当旋转矩阵包含无理数（例如 $\\sin\\frac{\\pi}{6}=\\frac{\\sqrt{3} "
+"}{2}$）时，建议给出的位数多于下面示例中所示：$\\frac{\\sqrt{3} }{2}=0.8660254$。示例："
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:346
+msgid ""
+"The cluster computed here is a tri-nuclear compound, with one center "
+"computed *ab initio*, while the other two centers, related to each other by "
+"inversion, are considered isotropic with $g_X=g_Y=g_Z=2.3$. The rotation "
+"matrix for the first center is $I$ (identity, unity) since the center is "
+"unique. For the centers of type 2, there are two matrices $3\\times3$ since "
+"we have two centers in the cluster. The rotation matrix of the first center "
+"of type 2 is Identity while the rotation matrix for the equivalent center of"
+" type 2 is the inversion matrix."
+msgstr ""
+"此处计算的簇合物是一个三核化合物，其中一个中心进行了*从头算*计算，而另外两个中心（彼此通过反演相关联）被视为各向同性，$g_X=g_Y=g_Z=2.3$。第一个中心的旋转矩阵为"
+" $I$（identity，即单位矩阵），因为该中心是唯一的。对于类型 2 的中心，由于簇合物中有两个中心，因此有两个 $3\\times3$ "
+"矩阵。类型 2 第一个中心的旋转矩阵是单位矩阵，而类型 2 等价中心的旋转矩阵是反演矩阵。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:381
+msgid ""
+"In this input a tetranuclear compound is defined, all centers are computed "
+"*ab initio*. There are two centers of type \"1\", related one to each other "
+"by $C_2$ symmetry around the Cartesian Z axis. Therefore the `SYMM` keyword "
+"is mandatory. There are two matrices for centers of type 1, and one matrix "
+"(identity) for the centers of type 2 and type 3."
+msgstr ""
+"此输入定义了一个四核化合物，所有中心都进行了*从头算*计算。有两个类型为“1”的中心，它们彼此通过围绕笛卡尔 Z 轴的 $C_2$ 对称性相关联。因此 "
+"`SYMM` 关键字是必需的。类型 1 的中心有两个矩阵，类型 2 和类型 3 的中心各有一个矩阵（单位矩阵）。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:398
+msgid ""
+"In this case the computed system has no symmetry. Therefore, the `SYMM` "
+"keyword is not required. `End of Input` Specifies the end of the input file."
+" No keywords after this one will be processed."
+msgstr ""
+"此例中计算的体系没有对称性，因此不需要 `SYMM` 关键字。`End of Input` 指定输入文件的结束。该关键字之后的关键字将不再被处理。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:402
+msgid "Keywords Defining the Magnetic Exchange Interactions"
+msgstr "定义磁交换相互作用的关键字"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:404
+msgid ""
+"This section defines the keywords used to set up the interacting pairs of "
+"magnetic centers and the corresponding exchange interactions."
+msgstr "本节定义用于设置磁性中心相互作用对及相应交换相互作用的关键字。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:407
+msgid ""
+"A few words about the numbering of the magnetic centers of the cluster in "
+"the `POLY_ANISO`. First all equivalent centers of the type 1 are numbered, "
+"then all equivalent centers of the type 2, etc. These labels of the magnetic"
+" centers are used further for the declaration of the magnetic coupling."
+msgstr ""
+"这里简要说明 `POLY_ANISO` 中簇合物磁性中心的编号方式：先对类型 1 的所有等价中心编号，再对类型 2 "
+"的所有等价中心编号，依此类推。这些磁性中心的标号随后用于声明磁耦合。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:415
+msgid "`PAIR` or `LIN1`"
+msgstr "`PAIR` 或 `LIN1`"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:416
+msgid ""
+"This keyword defines the interacting pairs of magnetic centers and the "
+"corresponding exchange interaction. A few words about the numbering of the "
+"magnetic centers of the cluster in the `POLY_ANISO`. First all equivalent "
+"centers of the type 1 are numbered, then all equivalent centers of the type "
+"2, etc. These labels of the magnetic centers are used now for the "
+"declaration of the magnetic coupling. Interaction Hamiltonian is:"
+msgstr ""
+"该关键字定义磁性中心的相互作用对及相应的交换相互作用。这里简要说明 `POLY_ANISO` 中簇合物磁性中心的编号方式：先对类型 1 "
+"的所有等价中心编号，再对类型 2 的所有等价中心编号，依此类推。这些磁性中心的标号此时用于声明磁耦合。相互作用哈密顿量为："
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:427
+msgid "\\hat{H}_{Lines} = -\\sum_{p=1}^{N_{pairs} } J_{p}\\hat{s}_{i}\\hat{s}_{j},"
+msgstr "\\hat{H}_{Lines} = -\\sum_{p=1}^{N_{pairs} } J_{p}\\hat{s}_{i}\\hat{s}_{j},"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:429
+#, python-brace-format
+msgid ""
+"where $i$ an $j$ are the indices of the metal sites of the interacting pair "
+"$p$; $J_{p}$ is the user-defined magnetic exchange interaction between the "
+"corresponding metal sites; $\\hat{s}_{i}$ and $\\hat{s}_{j}$ are the `ab "
+"initio` spin operators for the low-lying exchange eigenstates."
+msgstr ""
+"其中 $i$ 和 $j$ 是相互作用对 $p$ 中金属位点的索引；$J_{p}$ "
+"是用户定义的相应金属位点之间的磁交换相互作用；$\\hat{s}_{i}$ 和 $\\hat{s}_{j}$ 是低能交换本征态的 `ab initio`"
+" 自旋算符。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:445
+msgid ""
+"The input above is applicable for a tri-nuclear molecule. Two interactions "
+"are antiferromagnetic while ferromagnetic interaction is given for the last "
+"interacting pair."
+msgstr "上面的输入适用于三核分子。其中两个相互作用为反铁磁性，而最后一个相互作用对为铁磁性。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:450
+msgid "`LIN3`"
+msgstr "`LIN3`"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:451
+msgid ""
+"This keyword defines a more involved exchange interaction, where the user is"
+" allowed to define 3 parameters for each interacting pair. The interaction "
+"Hamiltonian is given by:"
+msgstr "该关键字定义一种更复杂的交换相互作用，允许用户为每个相互作用对定义 3 个参数。相互作用哈密顿量为："
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:456
+msgid ""
+"\\hat{H}_{Lines} = -\\sum_{p=1}^{N_{pairs} } \n"
+"  \\sum_{\\alpha} J_{p,\\alpha}\\hat{s}_{i,\\alpha}\\hat{s}_{j,\\alpha},"
+msgstr ""
+"\\hat{H}_{Lines} = -\\sum_{p=1}^{N_{pairs} } \n"
+"  \\sum_{\\alpha} J_{p,\\alpha}\\hat{s}_{i,\\alpha}\\hat{s}_{j,\\alpha},"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:459
+msgid "where the $\\alpha$ defines the Cartesian axis $x,y,z$."
+msgstr "其中 $\\alpha$ 表示笛卡尔轴 $x,y,z$。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:468
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:490
+msgid "The input above is applicable for a mononuclear molecule."
+msgstr "上面的输入适用于单核分子。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:471
+msgid "`LIN9`"
+msgstr "`LIN9`"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:472
+msgid ""
+"This keyword defines a more involved exchange interaction, where the user is"
+" allowed to define 9 parameters for each interacting pair. The interaction "
+"Hamiltonian is given by:"
+msgstr "该关键字定义一种更复杂的交换相互作用，允许用户为每个相互作用对定义 9 个参数。相互作用哈密顿量为："
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:477
+msgid ""
+"\\hat{H}_{Lines} = -\\sum_{p=1}^{N_{pairs} } \n"
+"  \\sum_{\\alpha,\\beta} J_{p,\\alpha,\\beta} \\hat{s}_{i,\\alpha}\\hat{s}_{j,\\beta},"
+msgstr ""
+"\\hat{H}_{Lines} = -\\sum_{p=1}^{N_{pairs} } \n"
+"  \\sum_{\\alpha,\\beta} J_{p,\\alpha,\\beta} \\hat{s}_{i,\\alpha}\\hat{s}_{j,\\beta},"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:480
+msgid "where the $\\alpha$ and $\\beta$ defines the Cartesian axis $x,y,z$."
+msgstr "其中 $\\alpha$ 和 $\\beta$ 表示笛卡尔轴 $x,y,z$。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:493
+msgid "`COOR`"
+msgstr "`COOR`"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:494
+msgid ""
+"The `COOR` keyword turns ON the computation of the dipolar coupling for "
+"those interacting pairs which were declared under `PAIR`, `LIN3` or `LIN9` "
+"keywords. On the NON-EQ lines following the keyword the program will read "
+"the symmetrised Cartesian coordinates of NON-EQ magnetic centers: one set of"
+" symmetrised Cartesian coordinates for each type of magnetic centers of the "
+"system. The *symmetrized Cartesian coordinates* are obtained by translating "
+"the original coordinates to the origin of Coordinate system, such that by "
+"applying the corresponding SYMM rotation matrix onto the input COOR data, "
+"the position of all other sites are generated."
+msgstr ""
+"该 `COOR` 关键字开启在 `PAIR`、`LIN3` 或 `LIN9` 关键字下声明的相互作用对的偶极耦合计算。在该关键字之后的 NON-EQ "
+"行中，程序将读取 NON-EQ "
+"个磁性中心的对称化笛卡尔坐标：体系中每种磁性中心各有一组对称化笛卡尔坐标。*对称化笛卡尔坐标*是将原始坐标平移至坐标系原点后得到的，这样，将相应的 "
+"SYMM 旋转矩阵作用于输入的 COOR 数据，即可生成所有其他位点的位置。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:516
+msgid "The magnetic dipole-dipole Hamiltonian is computed as follows:"
+msgstr "磁偶极-偶极哈密顿量的计算方式如下："
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:519
+msgid ""
+"\\hat{H}_{dip} = \\mu_{Bohr}^2 \\sum_{p=1}^{N_{pairs}}\n"
+"  \\frac{ \\hat{\\mu}_{i}\\hat{\\mu}_{j} -3(\\hat{\\mu}_{i} \\vec{n}_{i,j} )\n"
+"  (\\hat{\\mu}_{j} \\vec{n}_{i,j})} { \\vec{r_{i,j}^{3}}}"
+msgstr ""
+"\\hat{H}_{dip} = \\mu_{Bohr}^2 \\sum_{p=1}^{N_{pairs}}\n"
+"  \\frac{ \\hat{\\mu}_{i}\\hat{\\mu}_{j} -3(\\hat{\\mu}_{i} \\vec{n}_{i,j} )\n"
+"  (\\hat{\\mu}_{j} \\vec{n}_{i,j})} { \\vec{r_{i,j}^{3}}}"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:523
+#, python-brace-format
+msgid ""
+"and is added to $\\hat{H}_{exch}$ computed using other models. The "
+"$\\hat{H}_{dip}$ is added for all magnetic pairs."
+msgstr "并将其加到用其他模型计算的 $\\hat{H}_{exch}$ 上。对所有磁性中心对都会加上 $\\hat{H}_{dip}$。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:528
+msgid "Optional General Keywords to Control the Input"
+msgstr "控制输入的可选一般关键字"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:530
+msgid ""
+"Normally `POLY_ANISO` runs without specifying any of the following keywords."
+" However, some properties are only computed if it is requested by the "
+"respective keyword. Argument(s) to the keyword are always supplied on the "
+"next line of the input file."
+msgstr ""
+"通常情况下，`POLY_ANISO` "
+"无需指定以下任何关键字即可运行。不过，某些性质只有在通过相应关键字请求时才会计算。关键字的参数总是在输入文件的下一行给出。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:536
+msgid "`MLTP`"
+msgstr "`MLTP`"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:537
+#, python-brace-format
+msgid ""
+"The number of molecular multiplets (i.e. groups of spin-orbital eigenstates)"
+" for which $g$, $D$ and higher magnetic tensors will be calculated (default "
+"`MLTP`=1). The program reads two lines: the first is the number of "
+"multiplets ($N_{MULT}$) and the second the array of $N_{MULT}$ numbers "
+"specifying the dimension (multiplicity) of each multiplet. Example:"
+msgstr ""
+"要计算 $g$、$D$ 及更高阶磁张量的分子多重态（即自旋轨道本征态的组）的数目（默认 "
+"`MLTP`=1）。程序读取两行：第一行是多重态数目（$N_{MULT}$），第二行是 $N_{MULT}$ "
+"个数的数组，指明每个多重态的维度（多重度）。示例："
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:551
+#, python-brace-format
+msgid ""
+"`POLY_ANISO` will compute the EPR $g$ and $D$- tensors for 10 groups of "
+"states. The groups 1 and 4-10 are doublets ($\\tilde{S} = |1/2\\rangle$), "
+"while the groups 2 and 3 are quadruplets, having the effective spin "
+"$\\tilde{S} = |3/2\\rangle$. For the latter cases, the ZFS (D-) tensors will"
+" be computed. We note here that large degeneracies are quite common for "
+"exchange coupled systems, and the data for this keyword can only be rendered"
+" after the inspection of the exchange spectra."
+msgstr ""
+"`POLY_ANISO` 将为 10 组态计算 EPR $g$ 和 $D$ 张量。第 1 组和第 4-10 组是二重态（$\\tilde{S} = "
+"|1/2\\rangle$），而第 2 组和第 3 组是四重态，其有效自旋为 $\\tilde{S} = "
+"|3/2\\rangle$。对于后两种情形，将计算 "
+"ZFS（D）张量。需要指出的是，大的简并度在交换耦合体系中相当常见，该关键字的数据只能在考察交换谱之后才能给出。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:562
+msgid "`TINT`"
+msgstr "`TINT`"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:563
+#, python-brace-format
+msgid ""
+"Specifies the temperature points for the evaluation of the magnetic "
+"susceptibility. The program will read three numbers: $T_{min}$, $T_{max}$, "
+"and $nT$."
+msgstr "指定计算磁化率所用的温度点。程序将读取三个数：$T_{min}$、$T_{max}$ 和 $nT$。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:567
+#, python-brace-format
+msgid "$T_{min}$ - the minimal temperature (Default 0.0 K)"
+msgstr "$T_{min}$ - 最低温度（默认 0.0 K）"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:570
+#, python-brace-format
+msgid "$T_{max}$ - the maximal temperature (Default 300.0 K)"
+msgstr "$T_{max}$ - 最高温度（默认 300.0 K）"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:573
+msgid "$nT$ - number of temperature points (Default 301)"
+msgstr "$nT$ - 温度点数目（默认 301）"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:575
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:597
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:613
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:738
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:799
+msgid "Example:"
+msgstr "示例："
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:582
+msgid ""
+"`POLY_ANISO` will compute temperature dependence of the magnetic "
+"susceptibility in 331 points evenly distributed in temperature interval: 0.0"
+" K - 330.0 K."
+msgstr "`POLY_ANISO` 将在温度区间 0.0 K - 330.0 K 内均匀分布的 331 个点上计算磁化率的温度依赖性。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:586
+msgid "`HINT`"
+msgstr "`HINT`"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:587
+#, python-brace-format
+msgid ""
+"Specifies the field points for the evaluation of the molar magnetisation. "
+"The program will read three numbers: $H_{min}$, $H_{max}$, $nH$."
+msgstr "指定计算摩尔磁化强度所用的磁场点。程序将读取三个数：$H_{min}$、$H_{max}$ 和 $nH$。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:591
+#, python-brace-format
+msgid "$H_{min}$ - the minimal field (Default 0.0 T)"
+msgstr "$H_{min}$ - 最小磁场（默认 0.0 T）"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:593
+#, python-brace-format
+msgid "$H_{max}$ - the maximal filed (Default 10.0 T)"
+msgstr "$H_{max}$ - 最大磁场（默认 10.0 T）"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:595
+msgid "$nH$ - number of field points (Default 101)"
+msgstr "$nH$ - 磁场点数目（默认 101）"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:604
+msgid ""
+"`POLY_ANISO` will compute the molar magnetisation in 201 points evenly "
+"distributed in field interval: 0.0 T - 20.0 T."
+msgstr "`POLY_ANISO` 将在磁场区间 0.0 T - 20.0 T 内均匀分布的 201 个点上计算摩尔磁化强度。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:608
+msgid "`TMAG`"
+msgstr "`TMAG`"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:609
+msgid ""
+"Specifies the temperature(s) at which the field-dependent magnetisation is "
+"calculated. Default is one temperature point, T = 2.0 K."
+msgstr "指定计算场依赖磁化强度的温度。默认为一个温度点，T = 2.0 K。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:620
+msgid "`ENCU`"
+msgstr "`ENCU`"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:621
+msgid ""
+"The keyword expects to read two integer numbers. The two parameters (`NK` "
+"and `MG`) are used to define the cut-off energy for the lowest states for "
+"which Zeeman interaction is taken into account exactly. The contribution to "
+"the magnetisation coming from states that are higher in energy than $E$ (see"
+" below) is done by second order perturbation theory. The program will read "
+"two integer numbers: $NK$ and $MG$. Default values are: $NK=100, MG=100$."
+msgstr ""
+"该关键字需要读取两个整数。这两个参数（`NK` 和 `MG`）用于定义最低态的截断能量，对这些态将精确考虑 Zeeman 相互作用。能量高于 "
+"$E$（见下文）的态对磁化强度的贡献通过二阶微扰理论处理。程序将读取两个整数：$NK$ 和 $MG$。默认值为：$NK=100, MG=100$。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:631
+#, python-brace-format
+msgid ""
+"E=NK \\cdot k_{Boltz} \\cdot \\texttt{TMAG}_{max} + MG \\cdot \\mu_{Bohr} "
+"\\cdot H_{max}"
+msgstr ""
+"E=NK \\cdot k_{Boltz} \\cdot \\texttt{TMAG}_{max} + MG \\cdot \\mu_{Bohr} "
+"\\cdot H_{max}"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:633
+msgid ""
+"The field-dependent magnetisation is calculated at the maximal temperature "
+"value given by `TMAG` keyword. Example:"
+msgstr "场依赖磁化强度在 `TMAG` 关键字给出的最高温度值处计算。示例："
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:642
+#, python-brace-format
+msgid "If $H_{max}$ = 10 T and `TMAG` = 1.8 K, then the cut-off energy is:"
+msgstr "如果 $H_{max}$ = 10 T 且 `TMAG` = 1.8 K，则截断能量为："
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:645
+#, python-brace-format
+msgid ""
+"E=250 \\cdot k_{Boltz} \\cdot 1.8 + 150 \\cdot \\mu_{Bohr} \\cdot 10 = "
+"1013.06258 (cm^{-1})"
+msgstr ""
+"E=250 \\cdot k_{Boltz} \\cdot 1.8 + 150 \\cdot \\mu_{Bohr} \\cdot 10 = "
+"1013.06258 (cm^{-1})"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:647
+#, python-brace-format
+msgid ""
+"This means that the magnetisation arising from all exchange states with "
+"energy lower than $E = 1013.06258 (cm^{-1})$ will be computed exactly (i.e. "
+"are included in the exact Zeeman diagonalisation) The keywords `NCUT`, "
+"`ERAT` and `ENCU` have similar purpose. If two of them are used at the same "
+"time, the following priority is defined: `NCUT > ENCU > ERAT`."
+msgstr ""
+"这意味着所有能量低于 $E = 1013.06258 (cm^{-1})$ 的交换态所产生的磁化强度都将被精确计算（即被纳入精确的 Zeeman "
+"对角化中）。关键字 `NCUT`、`ERAT` 和 `ENCU` 的用途类似。如果同时使用其中两个，则定义如下优先级：`NCUT > ENCU > "
+"ERAT`。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:656
+msgid "`UBAR`"
+msgstr "`UBAR`"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:657
+msgid ""
+"With `UBAR` set to \\\"true\\\", the blocking barrier of a single-molecule "
+"magnet is estimated. The default is not to compute it. The method prints "
+"transition matrix elements of the magnetic moment according to the Figure "
+"below:"
+msgstr "将 `UBAR` 设为“true”时，将估计单分子磁体的阻塞势垒。默认不计算它。该方法按下图打印磁矩的跃迁矩阵元："
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:663
+msgid "![image](../../images/singleaniso1.*)"
+msgstr "![image](../../images/singleaniso1.*)"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:663
+msgid "image"
+msgstr "图片"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:665
+#, python-brace-format
+msgid ""
+"In this figure, a qualitative performance picture of the investigated "
+"single-molecular magnet is estimated by the strengths of the transition "
+"matrix elements of the magnetic moment connecting states with opposite "
+"magnetisations ($n+ \\rightarrow n-$). The height of the barrier is "
+"qualitatively estimated by the energy at which the matrix element ($n+ "
+"\\rightarrow n-$) is large enough to induce significant tunnelling splitting"
+" at usual magnetic fields (internal) present in the magnetic crystals "
+"(0.01-0.1 Tesla). For the above example, the blocking barrier closes at the "
+"state ($8+ \\rightarrow 8-$). All transition matrix elements of the magnetic"
+" moment are given as $((|\\mu_X|+|\\mu_Y|+|\\mu_Z|)/3)$. The data is given "
+"in Bohr magnetons ($\\mu_{Bohr}$). Example:"
+msgstr ""
+"在此图中，通过连接具有相反磁化方向（$n+ \\rightarrow "
+"n-$）的态的磁矩跃迁矩阵元的强度，可以定性地估计所研究单分子磁体的性能图像。势垒高度通过如下能量定性地估计：在该能量处，矩阵元（$n+ "
+"\\rightarrow n-$）大到足以在磁晶体中通常存在的（内部）磁场（0.01-0.1 "
+"Tesla）下引起显著的隧穿分裂。对于上例，阻塞势垒终止于态（$8+ \\rightarrow 8-$）。磁矩的所有跃迁矩阵元均以 "
+"$((|\\mu_X|+|\\mu_Y|+|\\mu_Z|)/3)$ 的形式给出。数据以玻尔磁子（$\\mu_{Bohr}$）为单位。示例："
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:685
+msgid "`ERAT`"
+msgstr "`ERAT`"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:686
+msgid ""
+"This flag is used to define the cut-off energy for the low-lying exchange-"
+"coupled states for which Zeeman interaction is taken into account exactly. "
+"The program will read one single real number specifying the ratio of the "
+"energy states which are included in the exact Zeeman Hamiltonian. As "
+"example, a value of 0.5 means that the lowest half of the energy states "
+"included in the spin-orbit calculation are used for exact Zeeman "
+"diagonalisation. Example:"
+msgstr ""
+"该标志用于定义低能交换耦合态的截断能量，对这些态将精确考虑 Zeeman 相互作用。程序将读取一个实数，指明包含在精确 Zeeman "
+"哈密顿量中的能态比例。例如，取值 0.5 表示自旋轨道计算所包含的能态中较低的一半用于精确的 Zeeman 对角化。示例："
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:701
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:727
+msgid ""
+"The keywords `NCUT`, `ERAT` and `ENCU` have similar purpose. If two of them "
+"are used at the same time, the following priority is defined: `NCUT > ENCU >"
+" ERAT`."
+msgstr ""
+"关键字 `NCUT`、`ERAT` 和 `ENCU` 的用途类似。如果同时使用其中两个，则定义如下优先级：`NCUT > ENCU > ERAT`。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:706
+msgid "`NCUT`"
+msgstr "`NCUT`"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:707
+#, python-brace-format
+msgid ""
+"This flag is used to define the cut-off energy for the low-lying exchange "
+"states for which Zeeman interaction is taken into account exactly. The "
+"contribution to the magnetisation arising from states that are higher in "
+"energy than lowest $N_{CUT}$ states, is done by second-order perturbation "
+"theory. The program will read one integer number. In case the number is "
+"larger than the total number of exchange states($N_{exch}$, then the "
+"$N_{CUT}$ is set to $N_{SS}$ (which means that the molar magnetisation will "
+"be computed exactly, using full Zeeman diagonalisation for all field "
+"points). The field-dependent magnetisation is calculated at the temperature "
+"value(s) defined by `TMAG`. Example:"
+msgstr ""
+"该标志用于定义低能交换态的截断能量，对这些态将精确考虑 Zeeman 相互作用。能量高于最低 $N_{CUT}$ "
+"个态的那些态对磁化强度的贡献通过二阶微扰理论处理。程序将读取一个整数。如果该数大于交换态总数（$N_{exch}$），则 $N_{CUT}$ 被设为 "
+"$N_{SS}$（这意味着摩尔磁化强度将被精确计算，对所有磁场点使用完整的 Zeeman 对角化）。场依赖磁化强度在 `TMAG` "
+"定义的温度值处计算。示例："
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:732
+msgid "`MVEC`"
+msgstr "`MVEC`"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:733
+msgid ""
+"`MVEC`, define a number of directions for which the magnetisation vector "
+"will be computed. The directions are given as vectors specifying the "
+"direction *i* of the applied magnetic field)."
+msgstr "`MVEC` 定义若干方向，将计算这些方向上的磁化强度矢量。这些方向以矢量形式给出，指明所加磁场的方向 *i*）。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:749
+msgid "`ZEEM`"
+msgstr "`ZEEM`"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:750
+msgid ""
+"This keyword allows to compute Zeeman splitting spectra along certain "
+"directions of applied field. Directions of applied field are given as three "
+"real number for each direction, specifying the projections along each "
+"direction: Example:"
+msgstr "该关键字允许沿所加磁场的若干方向计算 Zeeman 分裂谱。所加磁场的方向对每个方向以三个实数给出，指明沿每个方向的投影。示例："
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:767
+msgid ""
+"The above input will request computation of the Zeeman spectra along six "
+"directions: Cartesian axes X, Y, Z (directions 1,2 and 3), and between any "
+"two Cartesian axes: YZ, XZ and XY, respectively. The program will re-"
+"normalise the input vectors according to unity length. In combination with "
+"`PLOT` keyword, the corresponding `zeeman_energy_xxx.png` images will be "
+"produced."
+msgstr ""
+"上面的输入将请求沿六个方向计算 Zeeman 谱：笛卡尔轴 X、Y、Z（方向 1、2 和 3），以及任意两个笛卡尔轴之间的方向：YZ、XZ 和 "
+"XY。程序会按单位长度对输入矢量重新归一化。与 `PLOT` 关键字结合使用时，将生成相应的 `zeeman_energy_xxx.png` 图像。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:776
+msgid "`MAVE`"
+msgstr "`MAVE`"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:777
+#, python-brace-format
+msgid ""
+"The keyword requires two integer numbers, denoted `MAVE_nsym` and "
+"`MAVE_ngrid`. The parameters `MAVE_nsym` and `MAVE_ngrid` specify the grid "
+"density in the computation of powder molar magnetisation. The program uses "
+"Lebedev-Laikov distribution of points on the unit sphere. The parameters are"
+" integer numbers: $n_{sym}$ and $n_{grid}$. The $n_{sym}$ defines which part"
+" of the sphere is used for averaging. It takes one of the three values: 1 "
+"(half-sphere), 2 (a quarter of a sphere) or 3 (an octant of the sphere). "
+"$n_{grid}$ takes values from 1 (the smallest grid) till 32 (the largest "
+"grid, i.e. the densest). The default is to consider integration over a half-"
+"sphere (since $M(H)=-M(-H)$): $n_{sym}=1$ and $n_{sym}=15$ (i.e 185 points "
+"distributed over half-sphere). In case of symmetric compounds, powder "
+"magnetisation may be averaged over a smaller part of the sphere, reducing "
+"thus the number of points for the integration. The user is responsible to "
+"choose the appropriate integration scheme. Note that the program's default "
+"is rather conservative."
+msgstr ""
+"该关键字需要两个整数，记为 `MAVE_nsym` 和 `MAVE_ngrid`。参数 `MAVE_nsym` 和 `MAVE_ngrid` "
+"指定计算粉末摩尔磁化强度时的网格密度。程序使用单位球面上的 Lebedev-Laikov 点分布。这两个参数是整数：$n_{sym}$ 和 "
+"$n_{grid}$。$n_{sym}$ 定义用于平均的球面部分，取三个值之一：1（半球）、2（四分之一球）或 3（八分之一球）。$n_{grid}$ "
+"取值从 1（最小网格）到 32（最大网格，即最密网格）。默认考虑在半球上积分（因为 $M(H)=-M(-H)$）：$n_{sym}=1$ 和 "
+"$n_{sym}=15$（即分布在半球上的 185 "
+"个点）。对于对称性好的化合物，粉末磁化强度可以在球面的较小部分上平均，从而减少积分点数。用户应自行选择合适的积分方案。请注意，程序的默认设置相当保守。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:806
+msgid "`TEXP`"
+msgstr "`TEXP`"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:807
+#, python-brace-format
+msgid ""
+"This keyword allows computation of the magnetic susceptibility $\\chi T(T)$ "
+"at experimental points. On the line below the keyword, the number of "
+"experimental points $N_T$ is defined, and on the next $N_T$ lines the "
+"program reads the experimental temperature (in K) and the experimental "
+"magnetic susceptibility (in $cm^{3}Kmol^{-1}$). The magnetic susceptibility "
+"routine will also print the standard deviation from the experiment."
+msgstr ""
+"该关键字允许在实验点上计算磁化率 $\\chi T(T)$。在关键字之下的行中定义实验点数目 $N_T$，在其后的 $N_T$ "
+"行中，程序读取实验温度（单位 K）和实验磁化率（单位 $cm^{3}Kmol^{-1}$）。磁化率例程还会打印与实验值的标准偏差。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:833
+msgid "`HEXP`"
+msgstr "`HEXP`"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:834
+#, python-brace-format
+msgid ""
+"This keyword allows computation of the molar magnetisation $M_{mol}(H)$ at "
+"experimental points. On the line below the keyword, the number of "
+"experimental points $N_H$ is defined, and on the next $N_H$ lines the "
+"program reads the experimental field intensity (in Tesla) and the "
+"experimental magnetisation (in $\\mu_{Bohr}$). The magnetisation routine "
+"will print the standard deviation from the experiment."
+msgstr ""
+"该关键字允许在实验点上计算摩尔磁化强度 $M_{mol}(H)$。在关键字之下的行中定义实验点数目 $N_H$，在其后的 $N_H$ "
+"行中，程序读取实验磁场强度（单位 Tesla）和实验磁化强度（单位 $\\mu_{Bohr}$）。磁化强度例程会打印与实验值的标准偏差。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:860
+msgid "`ZJPR`"
+msgstr "`ZJPR`"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:861
+#, python-brace-format
+msgid ""
+"This keyword specifies the value (in $cm^{-1}$) of a phenomenological "
+"parameter of a mean molecular field acting on the spin of the complex (the "
+"average intermolecular exchange constant). It is used in the calculation of "
+"all magnetic properties (not for spin Hamiltonians) (Default is 0.0)."
+msgstr ""
+"该关键字指定一个唯象参数的数值（单位 "
+"$cm^{-1}$），该参数描述作用于配合物自旋的平均分子场（即平均分子间交换常数）。它用于所有磁性质的计算（不用于自旋哈密顿量）（默认值为 0.0）。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:873
+msgid "`XFIE`"
+msgstr "`XFIE`"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:874
+msgid ""
+"This keyword specifies the value (in T) of applied magnetic field for the "
+"computation of magnetic susceptibility by $dM/dH$ and $M/H$ formulas. A "
+"comparison with the usual formula (in the limit of zero applied field) is "
+"provided. (Default is 0.0). Example:"
+msgstr ""
+"该关键字指定所加磁场的数值（单位 T），用于按 $dM/dH$ 和 $M/H$ 公式计算磁化率。同时会提供与常用公式（零外加场极限）的比较。（默认值为 "
+"0.0）。示例："
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:886
+msgid ""
+"This keyword together with the keyword `PLOT` will enable the generation of "
+"two additional plots: `XT_with_field_dM_over_dH.png` and "
+"`XT_with_field_M_over_H.png`, one for each of the two above formula used, "
+"alongside with respective `gnuplot` scripts and gnuplot datafiles."
+msgstr ""
+"该关键字与 `PLOT` 关键字一起使用时，将额外生成两幅图：`XT_with_field_dM_over_dH.png` 和 "
+"`XT_with_field_M_over_H.png`，分别对应上面使用的两个公式，同时生成相应的 `gnuplot` 脚本和 gnuplot "
+"数据文件。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:893
+msgid "`TORQ`"
+msgstr "`TORQ`"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:894
+#, python-brace-format
+msgid ""
+"This keyword specifies the number of angular points for the computation of "
+"the magnetisation torque function, $\\vec{\\tau}_{\\alpha}$ as function of "
+"the temperature, field strength and field orientation."
+msgstr "该关键字指定计算磁化强度扭矩函数 $\\vec{\\tau}_{\\alpha}$ 所用的角度点数目，该函数是温度、磁场强度和磁场取向的函数。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:904
+msgid ""
+"The torque is computed at all temperature given by `TMAG` or `HEXP_temp` "
+"inputs. Three rotations around Cartesian axes X, Y and Z are performed."
+msgstr "扭矩在 `TMAG` 或 `HEXP_temp` 输入给出的所有温度下计算。绕笛卡尔轴 X、Y 和 Z 进行三次旋转。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:908
+msgid "`PRLV`"
+msgstr "`PRLV`"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:909
+msgid "This keyword controls the print level."
+msgstr "该关键字控制打印级别。"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:911
+msgid "2 - normal. (Default)"
+msgstr "2 - 正常。（默认）"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:913
+msgid "3 or larger (debug)"
+msgstr "3 或更大（调试）"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:915
+msgid "`PLOT`"
+msgstr "`PLOT`"
+
+#: ../../source/contents/spectroscopyproperties/poly_aniso.md:916
+msgid ""
+"Set to \\\"true\\\", the program generates a few plots (png or eps format) "
+"via an interface to the linux program *gnuplot*. The interface generates a "
+"datafile, a *gnuplot* script and attempts execution of the script for "
+"generation of the image. The plots are generated only if the respective "
+"function is invoked. The magnetic susceptibility, molar magnetisation and "
+"blocking barrier (`UBAR`) plots are generated. The files are named: "
+"`XT_no_field.dat`, `XT_no_field.plt`, `XT_no_field.png`, `MH.dat`, `MH.plt`,"
+" `MH.png`, `BARRIER_TME.dat`, `BARRIER_ENE.dat`, `BARRIER.plt` and "
+"`BARRIER.png`, `zeeman_energy_xxx.png` etc. All files produced by "
+"`SINGLE_ANISO` are referenced in the corresponding output section. Example:"
+msgstr ""
+"设为“true”时，程序通过与 linux 程序 *gnuplot* 的接口生成若干图件（png 或 eps 格式）。该接口生成一个数据文件和一个 "
+"*gnuplot* "
+"脚本，并尝试执行该脚本以生成图像。只有调用相应功能时才会生成图。会生成磁化率、摩尔磁化强度和阻塞势垒（`UBAR`）的图。文件名为：`XT_no_field.dat`、`XT_no_field.plt`、`XT_no_field.png`、`MH.dat`、`MH.plt`、`MH.png`、`BARRIER_TME.dat`、`BARRIER_ENE.dat`、`BARRIER.plt`、`BARRIER.png`、`zeeman_energy_xxx.png`"
+" 等。`SINGLE_ANISO` 产生的所有文件都在相应的输出部分中列出。示例："

@@ -1,0 +1,894 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/modelchemistries/dmrg.md:4
+msgid "Density Matrix Renormalization Group (DMRG)"
+msgstr "密度矩阵重正化群（DMRG）"
+
+#: ../../source/contents/modelchemistries/dmrg.md:7
+msgid "*The `BLOCK` code in ORCA is only available on the Linux platform!*"
+msgstr "*ORCA 中的 `BLOCK` 代码仅在 Linux 平台上可用！*"
+
+#: ../../source/contents/modelchemistries/dmrg.md:10
+#, python-brace-format
+msgid ""
+"`BLOCK` is an implementation of the density matrix renormalization group "
+"(DMRG) algorithm from the Chan group. "
+"{cite}`chan2002jcp,chan2004jcp,gosh2008jcp,sharma2012jcp,sharma2011AnnRev` "
+"The references given should be cited when using this part of the program. "
+"`BLOCK` is platform dependent and several crashes have been reported in the "
+"past. Please contact the [`BLOCK` "
+"developers](https://github.com/sanshar/Block) when you are affected."
+msgstr ""
+"`BLOCK` 是 Chan "
+"课题组开发的密度矩阵重正化群（DMRG）算法的一种实现。{cite}`chan2002jcp,chan2004jcp,gosh2008jcp,sharma2012jcp,sharma2011AnnRev`"
+" 使用程序的这一部分时，应引用所给出的文献。`BLOCK` 依赖于具体平台，过去曾报告过若干次崩溃。如果受到影响，请联系 [`BLOCK` "
+"开发者](https://github.com/sanshar/Block)。"
+
+#: ../../source/contents/modelchemistries/dmrg.md:12
+msgid ""
+"The DMRG is a variational wavefunction method. It can be viewed as (i) an "
+"efficient method for strong correlation in large complete active spaces, "
+"(ii) a brute-force method to systematically approach FCI for a large number "
+"of electrons and orbitals, and (iii) a polynomial-cost route to exact "
+"correlation in pseudo-one-dimensional molecules, such as chains and rings."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:14
+msgid ""
+"Although the algorithm is somewhat complicated compared to many quantum "
+"chemistry methods, significant effort has been devoted in `BLOCK` to ensure "
+"that it can be run in a simple black-box fashion. In most cases, only a "
+"single keyword needs to be specified."
+msgstr ""
+"尽管与许多量子化学方法相比该算法有些复杂，但 `BLOCK` 中投入了大量精力，以确保它能以简单的黑箱方式运行。在大多数情况下，只需指定一个关键字。"
+
+#: ../../source/contents/modelchemistries/dmrg.md:16
+msgid ""
+"To provide an idea of how the DMRG can be used, here are some examples. The "
+"timings will vary depending on your computational setup, but the following "
+"are calculations that run in a few hours to a day on a single 12-core Xeon "
+"Westmere cluster node:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:18
+msgid ""
+"Complete active space (CAS) CI calculations for active spaces with up to 30 "
+"electrons in 30 active orbitals, targetting up to 1--10 states, e.g. "
+"Jacobsen's catalyst in a 32-electron, 25-orbital active space"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:20
+msgid ""
+"One-dimensional chain molecules, with \"widths\" of up to 4 orbitals, and "
+"about 100 orbitals in total, e.g. the $\\pi$-active space of a 4$\\times$25 "
+"graphene nanoribbon"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:22
+msgid ""
+"FCI benchmark solutions in molecules with fewer than 20 electrons, and up to"
+" 100 orbitals, e.g. C$_2$ in a cc-pVTZ basis, D$_{\\text{2h}}$ symmetry (12 "
+"electrons in 60 orbitals)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:24
+#: ../../source/contents/modelchemistries/dmrg.md:34
+msgid "Accuracies in energy differences or total energies of about 1 kcal/mol"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:26
+msgid ""
+"The following are calculations which are possible with the `BLOCK` code, but"
+" which are challenging, and require large memory (e.g. up to 8 GB per core) "
+"and computational time (e.g. from a day to more than a week on up to 6 "
+"12-core Xeon Westmere nodes):"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:28
+#, python-brace-format
+msgid ""
+"Complete active space (CAS) CI calculations in active spaces with around 40 "
+"electrons in 40 active orbitals, targetting a few states, for example, an "
+"Fe(II)-porphine (40 electrons in 38 orbitals) with an active space of Fe 3d,"
+" 4d, and all porphine $\\pi$ and $\\sigma$ donor orbitals, or an Fe 3d, S 3p"
+" active-space calculation for \\[Fe$_4$S$_4$(SCH$_3$)$_4$\\]$^{2-}$"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:30
+msgid ""
+"One-dimensional chain molecules, with \"widths\" of up to 6 orbitals, and "
+"about 100 total orbitals"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:32
+msgid ""
+"Champion FCI benchmark solutions in small molecules, such as butadiene in a "
+"cc-pVDZ basis (22 electrons in 82 orbitals)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:36
+msgid ""
+"If any of these calculations interest you, then you might want to try a DMRG"
+" calculation with `BLOCK`!"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:39
+msgid "Technical Capabilities"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:41
+msgid "Currently, `BLOCK` implements the following:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:43
+msgid "An efficient DMRG algorithm for quantum chemistry Hamiltonians"
+msgstr "针对量子化学哈密顿量的高效 DMRG 算法"
+
+#: ../../source/contents/modelchemistries/dmrg.md:45
+msgid ""
+"Full spin-adaptation (SU(2) symmetry) and Abelian point-group symmetries"
+msgstr "完全自旋适配（SU(2) 对称性）与阿贝尔点群对称性"
+
+#: ../../source/contents/modelchemistries/dmrg.md:47
+msgid "State-averaged excited states"
+msgstr "态平均激发态"
+
+#: ../../source/contents/modelchemistries/dmrg.md:49
+#, python-brace-format
+msgid ""
+"Note that the standalone version of `BLOCK` may provide more capabilities "
+"than are available through the external interface. See the `BLOCK` website "
+"for details {cite}`chan`."
+msgstr "请注意，`BLOCK` 的独立版本可能提供比外部接口更多的功能。详情请参阅 `BLOCK` 网站 {cite}`chan`。"
+
+#: ../../source/contents/modelchemistries/dmrg.md:52
+msgid "How to Cite"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:54
+msgid ""
+"We would appreciate it if you cite the following papers in publications "
+"resulting from the use of `BLOCK`:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:66
+msgid ""
+"In addition, useful DMRG references relevant to quantum chemistry can be "
+"found in the review below by Chan and Sharma."
+msgstr "此外，与量子化学相关的有用 DMRG 文献可参见下面 Chan 和 Sharma 的综述。"
+
+#: ../../source/contents/modelchemistries/dmrg.md:76
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/contents/modelchemistries/dmrg.md:78
+msgid ""
+"Within ORCA, the `BLOCK` program is accessed as part of the CASSCF module. "
+"`BLOCK` can be run in two modes: CASCI mode (no orbital optimization) or "
+"CASSCF mode. To enable CASCI mode, set `MaxIter 1`."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:88
+#, python-brace-format
+msgid ""
+"For small-molecule CASCI it may be possible to correlate all orbitals. In "
+"general, similar to a standard CASSCF calculation, it is necessary to select"
+" a sensible active space to correlate. (See Section "
+"{ref}`sec:modelchemistries.dmrg.commands.casscf` on CASSCF.) This is the "
+"responsibility of the user."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:90
+msgid ""
+"Once the orbitals to correlate have been chosen, and the wavefunction "
+"symmetries and quantum numbers are specified, the accuracy of the DMRG "
+"calculation is governed by two parameters: the maximum number of "
+"renormalized states $M$, and the order and localization of the orbitals."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:92
+msgid ""
+"The most important parameter in the DMRG calculation is $M$, the number of "
+"renormalized states. This defines the maximum size of the wave-function "
+"expansion, which is $O(M^2)$ in length in the renormalized basis. As $M$ is "
+"increased, the DMRG energy converges to the exact (FCI or CASCI) limit."
+msgstr ""
+"DMRG 计算中最重要的参数是 $M$，即重正化态的数目。它定义了波函数展开的最大尺寸，在重正化基下其长度为 $O(M^2)$。随着 $M$ "
+"增大，DMRG 能量收敛到精确的（FCI 或 CASCI）极限。"
+
+#: ../../source/contents/modelchemistries/dmrg.md:94
+msgid ""
+"The DMRG maps orbitals onto a 1D lattice. Thus, the best results are "
+"achieved if strongly interacting orbitals are placed next to each other. For"
+" this reason, the DMRG energy is not generally invariant to orbital "
+"rotations within the active space, and orbital rotation and ordering can "
+"improve the DMRG energy for a given $M$. As $M$ is increased, the DMRG "
+"energy becomes less and less sensitive to the orbital ordering and "
+"localization."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:96
+msgid ""
+"To minimize the number of wavefunction-optimization steps, it is often "
+"advantageous to perform DMRG calculations at small $M$, then increase $M$ to"
+" the final maximum value. This sequence of optimizations is governed by the "
+"*sweep schedule*, which specifies how many optimization steps (sweeps) to "
+"perform at each intermediate value of $M$."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:98
+#, python-brace-format
+msgid ""
+"The above may seem to make running a DMRG calculation more complicated than "
+"a usual quantum-chemistry calculation. However, `BLOCK` provides a set of "
+"default settings which eliminate the need to specify the above parameters by"
+" hand. We highly recommend that you first learn to use the `BLOCK` program "
+"*with these default settings*. In the default mode, the orbitals are ordered"
+" automatically (Fiedler-vector method "
+"{cite}`Fiedler1973,Fiedler1975,Atkins1998,Barcza2011`) and a default sweep "
+"schedule is set."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:100
+msgid ""
+"An example of a default CASCI calculation on the C$_2$ molecule, correlating"
+" all electrons in a VTZ basis, is given here:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:125
+#, python-brace-format
+msgid ""
+"Once you are familiar with the default mode, we recommend exploring the "
+"localization of orbitals. In general, DMRG benefits from the use of "
+"localized orbitals, and these should be used unless the high symmetry of the"
+" molecule (e.g. D$_{2h}$ symmetry) provides compensating computational "
+"benefits. We recommend using \"split-localized\" orbitals, which correspond "
+"to localizing the occupied and virtual orbitals separately. An example of a "
+"split-localized default DMRG calculation on the porphine molecule, "
+"correlating the full $\\pi$-space (26 electrons in 24 orbitals), in a cc-"
+"pVDZ basis is given in Sec. "
+"{ref}`sec:modelchemistries.dmrg.example.porphine`."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:127
+msgid ""
+"For a given `MaxM`, it can take a long time to tightly converge DMRG "
+"calculations (e.g. to the default `1e-9` tolerance). To decrease computation"
+" time, you may wish to loosen the default tight sweep tolerance or control "
+"the maximum number of sweep iterations with the commands `SweepTol` and "
+"`MaxIter`."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:130
+msgid "Orbital Optimization"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:132
+msgid ""
+"Orbital optimization (mixing the external/internal space with the active "
+"space, not to be confused with orbital rotation and ordering in the active "
+"space) in a DMRG calculation can be performed by using the `BLOCK` program "
+"as the `CIStep` within a CASSCF calculation, as described above. For the "
+"moment, spin densities and related properties are not available for this "
+"`CIStep`."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:134
+msgid ""
+"During the optimization iterations it is important that the active orbitals "
+"maintain their overlap and ordering with previous iterations. This is done "
+"using `ActConstrains`. This flag is set by default."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:143
+msgid ""
+"In general, performing a DMRG calculation with orbital optimization is quite"
+" expensive. Therefore, it is often best to carry out the orbital "
+"optimization using a small value of `MaxM` (enabled by the default "
+"parameters `MaxM = 25` and the resulting sweep schedule), and to carry out a"
+" final single-point calculation using a larger value of `MaxM`."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:146
+msgid "Advanced Options"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:148
+#, python-brace-format
+msgid ""
+"There may be times when one wants finer control of the DMRG calculation. All"
+" keywords are shown in the *complete set of `BLOCK` options* "
+"{ref}`sec:modelchemistries.dmrg.commands.block` below. The `StartM` command "
+"allows one to change the starting number of states in DMRG calculations. It "
+"is also possible to specify the entire sweep schedule manually. A sweep-"
+"schedule example follows:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:166
+msgid "The commands above are:"
+msgstr "上述命令为："
+
+#: ../../source/contents/modelchemistries/dmrg.md:168
+msgid ""
+"`MaxIter`, which corresponds to the maximum number of sweeps done by DMRG"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:170
+msgid ""
+"`NSchedule`, which specifies the total number of schedule parameters that "
+"will be specified"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:172
+msgid ""
+"`Sche_Iteration`, which details the sweep number at which to change the "
+"parameters of the calculation. Notice that the count begins at 0"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:174
+msgid "`Sche_M`, which is the number of renormalized states at each sweep"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:176
+msgid "`Sche_SweepTol`, which is the tolerance of the Davidson algorithm"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:178
+msgid ""
+"`Sche_Noise`, which is the amount of perturbative noise added in each sweep"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:180
+msgid ""
+"`TwoDot_to_OneDot`, which specifies the sweep at which the switch is made "
+"from a twodot to an onedot algorithm. The recommended choice is to start "
+"with the twodot algorithm and then switch to the onedot algorithm a few "
+"sweeps after the maximum $M$ has been reached. To do a calculation entirely "
+"with the twodot or the onedot algorithm, replace the `TwoDot_to_OneDot` line"
+" with `TwoDot 1` or `OneDot 1`"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:182
+msgid ""
+"`Switch_Rst`, which defines the switching threshold of orbital gradient "
+"below which DMRG turns to the onedot algorithm and restarts from previous "
+"operators and wavefunction. This is essential to avoid oscillation of energy"
+" values in the orbital optimization"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:184
+msgid ""
+"The default DMRG sweep schedule is selected automatically according to the "
+"choice of computational mode. By default two different sets of predefined "
+"schedules are supported for CASCI and CASSCF computations, respectively."
+msgstr "默认的 DMRG 扫描方案会根据所选计算模式自动确定。默认情况下，CASCI 和 CASSCF 计算分别支持两套不同的预定义方案。"
+
+#: ../../source/contents/modelchemistries/dmrg.md:186
+msgid ""
+"In CASCI mode, the default schedule corresponds to the following: starting "
+"from a given `StartM` (where the default is 250 and 8 sweeps), increase to a"
+" value of 1000 (8 sweeps) and increment by 1000 every 4 iterations until "
+"`MaxM` is reached. The algorithm switches from twodot to onedot two sweeps "
+"after `MaxM` has been reached."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:188
+msgid ""
+"In CASSCF mode, the orbital optimization requires many fewer renormalized "
+"states to converge the wavefunction with respect to orbital rotations. The "
+"default schedule therefore starts with `StartM` (where the default is 25 and"
+" 2 sweeps), and increments by a factor of 2 every 2 sweeps until `MaxM` is "
+"reached. The algorithm continues the sweep at `MaxM` by decreasing the "
+"Davidson tolerance `Sche_SweepTol` and noise level `Sche_Noise` every 2 "
+"cycles by a factor of 10, until `Sche_SweepTol` becomes smaller than "
+"`SweepTol`."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:190
+msgid ""
+"For better control of the orbital ordering, we also provide a genetic-"
+"algorithm minimization method of a weighted exchange matrix. The genetic "
+"algorithm usually provides a superior orbital ordering to the default "
+"ordering, but can itself take some time to run for large numbers of "
+"orbitals. The genetic algorithm can be enabled by"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:201
+#, python-format
+msgid "within the `%casscf` input."
+msgstr "在 `%casscf` 输入中。"
+
+#: ../../source/contents/modelchemistries/dmrg.md:204
+msgid "Troubleshooting"
+msgstr "故障排除"
+
+#: ../../source/contents/modelchemistries/dmrg.md:206
+msgid ""
+"The two most common problems with DMRG calculations are that (i) convergence"
+" with `MaxM` is slower than desired, or (ii) the DMRG sweeps get stuck in a "
+"local minimum. Problem (i) is governed by the orbital ordering and choice of"
+" orbitals. To improve convergence, turn on the genetic-algorithm orbital "
+"ordering."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:208
+msgid ""
+"If you suspect that (ii) is occurring, the simplest thing to do is to "
+"increase the starting number of states with `StartM` (e.g. from 500 to 1000 "
+"states). Local minima can also sometimes be avoided by increasing the noise "
+"in the DMRG schedule, e.g. by a factor of 10. To check that you are stuck in"
+" a local minimum, you can carry out a DMRG extrapolation (see the extended "
+"manual on the `BLOCK` website)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:210
+#, python-brace-format
+msgid ""
+"Note that the present DMRG-SCF establishes the input order of active-space "
+"orbitals according to their Hartree--Fock occupancy, even if these orbitals "
+"are ultimately canonical or split-localized canonical in nature. This is "
+"specified by `HF_Occ`, in which the Hartree--Fock occupancy is derived by "
+"default from the one-electron integrals. Other options for obtaining the "
+"occupancy are available (see "
+"{ref}`sec:modelchemistries.dmrg.commands.block`)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:212
+msgid ""
+"Sometimes the energy values produced from one SCF cycle to another may "
+"oscillate. Such a nonlinear numerical behaviour may occur typically in the "
+"last few iterations, most likely caused by the loss of a certain "
+"distribution of quantum numbers (e.g. particle number, irrep symmetry, and "
+"spin) in the blocking and decimation procedure due to an incomplete many-"
+"body basis. On the other hand, the loss of quantum numbers is the main "
+"source of energy discontinuities on potential-energy curves calculated by "
+"DMRG-SCF using a small number of renormalized states."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:214
+msgid ""
+"In the current release of the DMRG-SCF implementation, the number of quantum"
+" states is locked to avoid these problems. The locking mechanism is turned "
+"on when the orbital gradient falls below a certain threshold defined by the "
+"keyword `Switch_Rst` (default: 0.001). The DMRG calculation then starts from"
+" previous operators and wavefunction in which a perturbative noise is not "
+"added. Locking quantum states and restarting the DMRG wavefunction not only "
+"ensures a smooth convergence towards the final energy but also minimizes the"
+" number of iterations. Note that the locking procedure introduces an "
+"arbitrariness to the final energy, when a very small $M$ is used, since the "
+"final digits of the energy depend on where the locking begins. It is "
+"therefore not recommended to start locking too early in iterations, which "
+"could trap the orbital solution in a local minimum. Finally, the quality of "
+"the resulting orbitals can be checked by carrying out a DMRG calculation "
+"with sufficient renormalized states. Using the default value of "
+"`Switch_Rst`, DMRG-SCF usually results in orbitals that are good enough to "
+"reproduce the CASSCF energy."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:218
+msgid "Example: Porphine $\\pi$-Active-Space Calculation"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:220
+msgid ""
+"We provide a step-by-step basis for localizing the $\\pi$ orbitals of the "
+"porphine molecule and running a CASSCF-DMRG calculation on this system. It "
+"is important to obtain an initial set of orbitals, rotate the orbitals that "
+"are going to be localized, localize them, and finally run the CASSCF "
+"calculation. We will abbreviate the coordinates as $\\left[\\dots\\right]$ "
+"after showing the coordinates in the first input file, but please note that "
+"they always need to be included."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:222
+msgid "First obtain RHF orbitals:"
+msgstr "首先获得 RHF 轨道："
+
+#: ../../source/contents/modelchemistries/dmrg.md:270
+msgid ""
+"We then swap orbitals with $\\pi$ character so they are adjacent to each "
+"other in the active space. ($\\pi$ orbitals are identified by looking at the"
+" MO coefficients.) When they are adjacent in the active space, they can be "
+"easily localized in the next step."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:302
+msgid ""
+"After rotating the orbitals, we localize the 13 occupied $\\pi$ orbitals. "
+"This is performed using the `orca_loc` code. The input file follows."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:317
+msgid ""
+"After localizing the occupied orbitals, we localize the 11 virtual $\\pi$ "
+"orbitals using the `orca_loc` code once again. The input file follows."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:332
+msgid ""
+"After these steps are complete, we run a CASSCF-DMRG calculation. The "
+"standard input file is shown below."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:355
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/modelchemistries/dmrg.md:357
+msgid ""
+"The complete set of `BLOCK`-related options available through the ORCA "
+"interface is shown below."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:363
+#, python-format
+msgid "`%casscf` and `DMRG` sub-block keywords relevant to DMRG calculations."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:367
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/modelchemistries/dmrg.md:368
+msgid "Option"
+msgstr "选项"
+
+#: ../../source/contents/modelchemistries/dmrg.md:369
+msgid "Suboption"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:370
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/modelchemistries/dmrg.md:372
+#, python-brace-format
+msgid "{cspan}`3` **CASSCF Settings**"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:374
+msgid "`CIStep`"
+msgstr "`CIStep`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:375
+msgid "`DMRGCI`"
+msgstr "`DMRGCI`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:377
+msgid "Use `BLOCK` as the CI solver"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:379
+#: ../../source/contents/modelchemistries/dmrg.md:499
+msgid "`MaxIter`"
+msgstr "`MaxIter`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:380
+#: ../../source/contents/modelchemistries/dmrg.md:385
+#: ../../source/contents/modelchemistries/dmrg.md:438
+#: ../../source/contents/modelchemistries/dmrg.md:448
+#: ../../source/contents/modelchemistries/dmrg.md:468
+#: ../../source/contents/modelchemistries/dmrg.md:493
+msgid "`1`"
+msgstr "`1`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:382
+msgid "In CASCI mode, set `MaxIter 1` to disable orbital optimization"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:384
+msgid "`ActConstrains`"
+msgstr "`ActConstrains`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:387
+msgid ""
+"Maintain shape and ordering of active orbitals during orbital optimization"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:389
+#, python-brace-format
+msgid "{cspan}`3` **Optional DMRG Settings - DMRG Subblock**"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:391
+msgid "`DMRG` ... `end`"
+msgstr "`DMRG` ... `end`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:394
+msgid "Open and close the DMRG settings subblock"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:397
+msgid "`StartM`"
+msgstr "`StartM`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:398
+#: ../../source/contents/modelchemistries/dmrg.md:403
+#: ../../source/contents/modelchemistries/dmrg.md:532
+msgid "`25`"
+msgstr "`25`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:399
+msgid ""
+"CASSCF mode: number of renormalized states for a single root at the start of"
+" the schedule. `250` for CASCI mode."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:402
+msgid "`MaxM`"
+msgstr "`MaxM`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:404
+msgid ""
+"CASSCF mode: maximum number of renormalized states for a single root. `250` "
+"for CASCI mode."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:407
+msgid "`DryRun`"
+msgstr "`DryRun`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:408
+msgid "`false`"
+msgstr "`false`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:409
+msgid "Just create an input for `BLOCK`"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:412
+msgid "`SweepTol`"
+msgstr "`SweepTol`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:413
+msgid "`1e-9`"
+msgstr "`1e-9`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:414
+msgid "Energy tolerance for the sweeps"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:417
+msgid "`Auto_Ordering`"
+msgstr "`Auto_Ordering`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:418
+msgid "`Fiedler`"
+msgstr "`Fiedler`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:419
+msgid ""
+"Default: let `BLOCK` optimize the active-orbital ordering with the Fiedler-"
+"vector method"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:423
+msgid "`NoReorder`"
+msgstr "`NoReorder`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:424
+msgid "Skip orbital reordering"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:428
+msgid "`GAOpt`"
+msgstr "`GAOpt`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:429
+msgid ""
+"Let `BLOCK` optimize the active-orbital ordering using a genetic algorithm"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:432
+msgid "`HF_Occ`"
+msgstr "`HF_Occ`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:433
+#: ../../source/contents/modelchemistries/dmrg.md:453
+#: ../../source/contents/modelchemistries/dmrg.md:458
+#: ../../source/contents/modelchemistries/dmrg.md:488
+msgid "`0`"
+msgstr "`0`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:434
+msgid "User-defined initial Hartree--Fock occupancy manually"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:439
+msgid ""
+"Default: initial Hartree--Fock occupancy based on the values of the one-"
+"electron integrals"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:443
+#: ../../source/contents/modelchemistries/dmrg.md:473
+msgid "`2`"
+msgstr "`2`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:444
+msgid ""
+"Initial Hartree--Fock occupancy based on the energy ordering of canonical "
+"orbitals"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:447
+msgid "`TwoDot_to_OneDot`"
+msgstr "`TwoDot_to_OneDot`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:449
+msgid "Switch from two-dot expressions to one-dot"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:452
+msgid "`OneDot`"
+msgstr "`OneDot`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:454
+msgid "Only one-dot expressions; in CASCI mode only"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:457
+msgid "`TwoDot`"
+msgstr "`TwoDot`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:459
+msgid "Only two-dot expressions; in CASCI mode only"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:462
+msgid "`Switch_Rst`"
+msgstr "`Switch_Rst`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:463
+msgid "`1e-3`"
+msgstr "`1e-3`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:464
+msgid ""
+"Threshold of orbital gradient below which DMRG switches to the one-dot "
+"expression by reading the previous wavefunction"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:467
+msgid "`WarmUp`"
+msgstr "`WarmUp`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:469
+msgid ""
+"Wilson warm-up type. Use the full configuration space of the `n` sites next "
+"to the system as environment states during warm-up."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:478
+msgid "`3`"
+msgstr "`3`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:479
+msgid "Default"
+msgstr "默认值"
+
+#: ../../source/contents/modelchemistries/dmrg.md:483
+msgid "`4`"
+msgstr "`4`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:487
+msgid "`NonSpinAdapted`"
+msgstr "`NonSpinAdapted`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:489
+msgid "Default: use spin-adapted DMRG"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:494
+msgid ""
+"Use non-spin-adapted DMRG, in which spin-density calculations are available"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:496
+#, python-brace-format
+msgid "{cspan}`3` *Define a Schedule for DMRG*"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:500
+msgid "`14`"
+msgstr "`14`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:501
+msgid "Example value for the maximum number of DMRG iterations or sweeps"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:504
+msgid "`NSchedule`"
+msgstr "`NSchedule`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:505
+msgid "`-1`"
+msgstr "`-1`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:506
+msgid ""
+"Use the default sweep schedule in CASSCF mode (`0` for CASCI mode). For "
+"values > 0 a manually specified number of schedule parameters is used; all "
+"schedule parameters must then be set manually."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:509
+msgid "`Sche_Iteration`"
+msgstr "`Sche_Iteration`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:510
+msgid "`0, 4, 8`"
+msgstr "`0, 4, 8`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:511
+msgid "Vector with sweep numbers at which schedule parameters are changed"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:514
+msgid "`Sche_M`"
+msgstr "`Sche_M`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:515
+msgid "`50, 100, 500`"
+msgstr "`50, 100, 500`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:516
+msgid "Vector with corresponding `M` values in the manual schedule"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:519
+msgid "`Sche_SweepTol`"
+msgstr "`Sche_SweepTol`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:520
+msgid "`1e-4, 1e-6, 1e-9`"
+msgstr "`1e-4, 1e-6, 1e-9`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:521
+msgid "Vector with sweep tolerances in the manual schedule"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:524
+msgid "`Sche_Noise`"
+msgstr "`Sche_Noise`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:525
+msgid "`1e-8, 1e-11, 0.0`"
+msgstr "`1e-8, 1e-11, 0.0`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:526
+msgid "Vector with noise levels in the manual schedule"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:528
+#, python-brace-format
+msgid "{cspan}`3` *Define a separate MaxM for DMRG-NEVPT2*"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dmrg.md:531
+msgid "`NEVPT2_MaxM`"
+msgstr "`NEVPT2_MaxM`"
+
+#: ../../source/contents/modelchemistries/dmrg.md:533
+msgid "Maximum number of renormalized states for DMRG-NEVPT2; default: `MaxM`"
+msgstr ""

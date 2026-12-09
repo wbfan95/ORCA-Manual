@@ -1,0 +1,835 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/essentials/shark.md:2
+msgid "The SHARK Integral Package and Task Driver"
+msgstr "SHARK 积分程序包与任务驱动框架"
+
+#: ../../source/contents/essentials/shark.md:6
+msgid ""
+"Starting with ORCA 5.0 very large changes have taken place in the way that "
+"the program handles integrals and integral related tasks like building Fock "
+"matrices. SHARK is a powerful and efficient infrastructure that greatly "
+"facilitates the handling of these tasks. This allows developers to write "
+"highly streamlined code with optimal performance and a high degree of "
+"reliability. Compared to the way ORCA handled integrals before ORCA 5.0, "
+"tens of thousands of lines of codes, often duplicated or nearly duplicated "
+"from closely related parts of the program could be eliminated. From the "
+"perspective of the user, the visible changes to the input and output of the "
+"program compared to ORCA 4.2.1 and earlier are relatively limited. However, "
+"under the hood, the changes are vast and massive and will ensure that ORCA's"
+" infrastructure is modern and very well suited for the future of scientific "
+"computing."
+msgstr ""
+"从 ORCA 5.0 开始，程序处理积分以及与积分相关的任务（如构建 Fock 矩阵）的方式发生了非常大的变化。SHARK "
+"是一个强大而高效的基础设施，极大地便利了这些任务的处理。它使开发者能够编写高度精简、性能最优且高度可靠的代码。与 ORCA 5.0 "
+"之前处理积分的方式相比，可以省去数万行代码，这些代码通常是从程序中密切相关的部分复制或近乎复制而来的。从用户的角度来看，与 ORCA 4.2.1 "
+"及更早版本相比，程序输入和输出方面的可见变化相对有限。然而，在底层，这些变化是巨大而深远的，将确保 ORCA "
+"的基础设施是现代化的，并且非常适合科学计算的未来。"
+
+#: ../../source/contents/essentials/shark.md:8
+msgid "The benefits of SHARK for the users of ORCA are:"
+msgstr "SHARK 为 ORCA 用户带来的好处包括："
+
+#: ../../source/contents/essentials/shark.md:10
+msgid ""
+"Improved code efficiency that is consistent through all program tasks. In "
+"particular, complicated two-electron integrals, for example in the context "
+"of GIAOs, two-electron spin-orbit coupling and two-electron spin-spin "
+"coupling integrals are handled with vastly improved efficiency. Also, "
+"integral digestion has been vastly improved with very large benefits for "
+"calculations that build many Fock matrices at a time, for example in CIS/TD-"
+"DFT, analytic Hessians or response property calculations."
+msgstr ""
+"代码效率提高，并且在所有程序任务中保持一致。特别是，复杂的双电子积分——例如 GIAO、双电子自旋轨道耦合和双电子自旋-"
+"自旋耦合积分——的处理效率得到极大提高。此外，积分消化（integral digestion）也得到大幅改进，对于一次构建大量 Fock "
+"矩阵的计算（例如 CIS/TD-DFT、解析 Hessian 或响应性质计算）收益非常大。"
+
+#: ../../source/contents/essentials/shark.md:12
+msgid ""
+"Improved code reliability, since all integrals now run through a well "
+"debugged, common interface"
+msgstr "代码可靠性提高，因为现在所有积分都经由一个经过充分调试的公共接口处理"
+
+#: ../../source/contents/essentials/shark.md:14
+msgid ""
+"Shorter development times. The new infrastructure is so user friendly to "
+"programmers that writing new code that makes use of SHARK is much faster "
+"than in the past."
+msgstr "更短的开发时间。新基础设施对程序员非常友好，编写使用 SHARK 的新代码比过去快得多。"
+
+#: ../../source/contents/essentials/shark.md:16
+msgid ""
+"SHARK handles basis sets much better than the old infrastructure. Whether "
+"the basis sets used follow a segmented contraction, general contraction or "
+"partial general contraction is immaterial since the algorithms have been "
+"optimized carefully for each kind of basis throughout."
+msgstr ""
+"SHARK "
+"对基组的处理比旧基础设施好得多。所用的基组采用分段收缩、广义收缩还是部分广义收缩并不重要，因为算法已经针对每一种基组类型进行了全程的精心优化。"
+
+#: ../../source/contents/essentials/shark.md:19
+msgid "Integral Algorithm"
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:21
+msgid ""
+"One cornerstone of SHARK is a new integral algorithm that allows for highly "
+"efficient evaluation of molecular integrals. The algorithm is based on the "
+"beautiful McMurchie-Davidson algorithm which leads to the following equation"
+" for a given two-electron integral:"
+msgstr ""
+"SHARK 的基石之一是一种新的积分算法，它能够高效地计算分子积分。该算法基于优美的 McMurchie-Davidson "
+"算法，对于给定的双电子积分，它给出如下方程："
+
+#: ../../source/contents/essentials/shark.md:23
+msgid ""
+"({\\mu _A}{\\nu _B}|{\\kappa _C}{\\tau _D}) = C\\sum\\limits_{tuv} { "
+"E_t^{\\mu \\nu ;x}E_u^{\\mu \\nu ;y}E_v^{\\mu \\nu ;z} } "
+"\\sum\\limits_{t'u'v'} { E_{t'}^{\\kappa \\tau ;x}E_{u'}^{\\kappa \\tau "
+";y}E_{v'}^{\\kappa \\tau ;z}{{( - 1) }^{t' + u' + v'} }{R_{t + t',u + u',v +"
+" v'} }}"
+msgstr ""
+"({\\mu _A}{\\nu _B}|{\\kappa _C}{\\tau _D}) = C\\sum\\limits_{tuv} { "
+"E_t^{\\mu \\nu ;x}E_u^{\\mu \\nu ;y}E_v^{\\mu \\nu ;z} } "
+"\\sum\\limits_{t'u'v'} { E_{t'}^{\\kappa \\tau ;x}E_{u'}^{\\kappa \\tau "
+";y}E_{v'}^{\\kappa \\tau ;z}{{( - 1) }^{t' + u' + v'} }{R_{t + t',u + u',v +"
+" v'} }}"
+
+#: ../../source/contents/essentials/shark.md:27
+msgid "Here"
+msgstr "其中"
+
+#: ../../source/contents/essentials/shark.md:29
+msgid ""
+"C = 8{\\pi ^{{\\raise0.5ex\\hbox{$\\scriptstyle 5$}\n"
+"\\kern-0.1em/\\kern-0.15em\n"
+"\\lower0.25ex\\hbox{$\\scriptstyle 2$} }} } = { 139.947346620998902770103}"
+msgstr ""
+"C = 8{\\pi ^{{\\raise0.5ex\\hbox{$\\scriptstyle 5$}\n"
+"\\kern-0.1em/\\kern-0.15em\n"
+"\\lower0.25ex\\hbox{$\\scriptstyle 2$} }} } = { 139.947346620998902770103}"
+
+#: ../../source/contents/essentials/shark.md:35
+msgid ""
+"and the primitive Cartesian Gaussian basis functions $\\{\\mu_A\\}$ where "
+"$A$ is the atomic center, where basis function $\\mu$ is centered at "
+"position ${{{\\mathbf{R} }_A} }$. In order to catch a glimpse of what the "
+"McMurchie-Davidson algorithm is about, consider two unnormalized, primitive "
+"Gaussians centered at atoms $A$ and $B$, respectively:"
+msgstr ""
+"以及原始（primitive）笛卡尔高斯基函数 $\\{\\mu_A\\}$，其中 $A$ 是原子中心，基函数 $\\mu$ 位于位置 "
+"${{{\\mathbf{R} }_A} }$ 处。为了初步了解 McMurchie-Davidson 算法的思想，考虑分别以原子 $A$ 和 $B$ "
+"为中心的两个未归一化的原始高斯函数："
+
+#: ../../source/contents/essentials/shark.md:37
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"{ G_A} &= x_A^iy_A^jz_A^k\\exp ( - \\alpha R_A^2) \\\\\n"
+"  { G_B} &= x_B^{i'}y_B^{j'}z_B^{k'}\\exp ( - \\beta R_B^2)\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"{ G_A} &= x_A^iy_A^jz_A^k\\exp ( - \\alpha R_A^2) \\\\\n"
+"  { G_B} &= x_B^{i'}y_B^{j'}z_B^{k'}\\exp ( - \\beta R_B^2)\\end{aligned}"
+
+#: ../../source/contents/essentials/shark.md:43
+msgid ""
+"By means of the Gaussian product theorem, the two exponentials are "
+"straightforwardly rewritten as:"
+msgstr "利用高斯乘积定理，这两个指数函数可以直接改写为："
+
+#: ../../source/contents/essentials/shark.md:45
+msgid ""
+"\\exp ( - \\alpha R_A^2)\\exp ( - \\beta R_B^2) = { K_{AB} }\\exp\\Bigl( - "
+"(\\alpha  + \\beta)r_P^2\\Bigr)"
+msgstr ""
+"\\exp ( - \\alpha R_A^2)\\exp ( - \\beta R_B^2) = { K_{AB} }\\exp\\Bigl( - "
+"(\\alpha  + \\beta)r_P^2\\Bigr)"
+
+#: ../../source/contents/essentials/shark.md:49
+#: ../../source/contents/essentials/shark.md:73
+msgid "With"
+msgstr "其中"
+
+#: ../../source/contents/essentials/shark.md:51
+msgid ""
+"{K_{AB} } = \\exp\\left( - { \\textstyle{{\\alpha \\beta } \\over{ \\alpha  "
+"+ \\beta } }}{\\left|{ {{\\mathbf{R} }_A} - { {\\mathbf{R} }_B} } "
+"\\right|^2}\\right)"
+msgstr ""
+"{K_{AB} } = \\exp\\left( - { \\textstyle{{\\alpha \\beta } \\over{ \\alpha  "
+"+ \\beta } }}{\\left|{ {{\\mathbf{R} }_A} - { {\\mathbf{R} }_B} } "
+"\\right|^2}\\right)"
+
+#: ../../source/contents/essentials/shark.md:55
+msgid ""
+"$r_P^2 = { \\left|{ {\\mathbf{r} } - { {\\mathbf{R} }_P} } \\right|^2}$ is "
+"the electronic position relative to the point"
+msgstr ""
+"$r_P^2 = { \\left|{ {\\mathbf{r} } - { {\\mathbf{R} }_P} } \\right|^2}$ "
+"是电子相对于点"
+
+#: ../../source/contents/essentials/shark.md:57
+msgid ""
+"{{\\mathbf{R} }_P} = { \\textstyle{\\alpha  \\over{ \\alpha  + \\beta } "
+"}}{{\\mathbf{R} }_A} + { \\textstyle{\\beta  \\over{ \\alpha  + \\beta } "
+"}}{{\\mathbf{R} }_B}"
+msgstr ""
+"{{\\mathbf{R} }_P} = { \\textstyle{\\alpha  \\over{ \\alpha  + \\beta } "
+"}}{{\\mathbf{R} }_A} + { \\textstyle{\\beta  \\over{ \\alpha  + \\beta } "
+"}}{{\\mathbf{R} }_B}"
+
+#: ../../source/contents/essentials/shark.md:61
+#, python-brace-format
+msgid ""
+"at which the new Gaussian is centered. The ingenious invention of McMurchie "
+"and Davidson was to realize that the complicated polynomial that arises from"
+" multiplying the two primitive Cartesian Gaussians can be nicely written in "
+"terms of Hermite polynomials $\\left\\{\\Lambda  \\right\\}$. In one "
+"dimension:"
+msgstr ""
+"处的位置；新高斯函数以该点为中心。McMurchie 和 Davidson "
+"的巧妙发明在于认识到：两个原始笛卡尔高斯函数相乘所产生的复杂多项式可以漂亮地用 Hermite 多项式 $\\left\\{\\Lambda  "
+"\\right\\}$ 来表示。在一维情形下："
+
+#: ../../source/contents/essentials/shark.md:63
+msgid "x_A^ix_B^{i'} = \\sum\\limits_{t = 0}^{i + i'} { {E_t} }"
+msgstr "x_A^ix_B^{i'} = \\sum\\limits_{t = 0}^{i + i'} { {E_t} }"
+
+#: ../../source/contents/essentials/shark.md:67
+msgid "And hence:"
+msgstr "因此："
+
+#: ../../source/contents/essentials/shark.md:69
+msgid ""
+"{G_A}{G_B} = { K_{AB} }\\sum\\limits_{t = 0}^{i + i'} { E_t^{AB} } "
+"\\sum\\limits_{u = 0}^{j + j'} { E_u^{AB} } \\sum\\limits_{v = 0}^{k + k'} {"
+" E_v^{AB}\\Lambda _{tuv}^{AB} }"
+msgstr ""
+"{G_A}{G_B} = { K_{AB} }\\sum\\limits_{t = 0}^{i + i'} { E_t^{AB} } "
+"\\sum\\limits_{u = 0}^{j + j'} { E_u^{AB} } \\sum\\limits_{v = 0}^{k + k'} {"
+" E_v^{AB}\\Lambda _{tuv}^{AB} }"
+
+#: ../../source/contents/essentials/shark.md:75
+msgid ""
+"\\Lambda _{tuv}^{AB} = { \\left({ {\\partial  \\over{ \\partial{ X_P} }} } "
+"\\right)^{\\!\\!t} }{\\left({ {\\partial  \\over{ \\partial{ Y_P} }} } "
+"\\right)^{\\!\\!u} }{\\left({ {\\partial  \\over{ \\partial{ Z_P} }} } "
+"\\right)^{\\!\\!v} }\\exp\\Bigl( - (\\alpha  + \\beta )R_P^2\\Bigr)"
+msgstr ""
+"\\Lambda _{tuv}^{AB} = { \\left({ {\\partial  \\over{ \\partial{ X_P} }} } "
+"\\right)^{\\!\\!t} }{\\left({ {\\partial  \\over{ \\partial{ Y_P} }} } "
+"\\right)^{\\!\\!u} }{\\left({ {\\partial  \\over{ \\partial{ Z_P} }} } "
+"\\right)^{\\!\\!v} }\\exp\\Bigl( - (\\alpha  + \\beta )R_P^2\\Bigr)"
+
+#: ../../source/contents/essentials/shark.md:79
+msgid ""
+"This means that the original four center integral is reduced to a sum of "
+"two-center integrals over Hermite Gaussian functions. These integrals are "
+"denoted as"
+msgstr "这意味着原来的四中心积分被约化为对 Hermite 高斯函数的两中心积分之和。这些积分记为"
+
+#: ../../source/contents/essentials/shark.md:81
+msgid ""
+"{R_{t + t',u + u',v + v'} } = \\int{ \\int{ \\Lambda "
+"_{tuv}^{AB}({{\\mathbf{r} }_1};{{\\mathbf{R} }_P})\\Lambda "
+"_{t'u'v'}^{CD}({{\\mathbf{r} }_2};{{\\mathbf{R} }_Q})r_{12}^{ - "
+"1}d{{\\mathbf{r} }_1}d{{\\mathbf{r} }_2} } }"
+msgstr ""
+"{R_{t + t',u + u',v + v'} } = \\int{ \\int{ \\Lambda "
+"_{tuv}^{AB}({{\\mathbf{r} }_1};{{\\mathbf{R} }_P})\\Lambda "
+"_{t'u'v'}^{CD}({{\\mathbf{r} }_2};{{\\mathbf{R} }_Q})r_{12}^{ - "
+"1}d{{\\mathbf{r} }_1}d{{\\mathbf{r} }_2} } }"
+
+#: ../../source/contents/essentials/shark.md:85
+msgid ""
+"With these definitions one understands the McMurchie Davidson algorithm as "
+"consisting of three steps:"
+msgstr "基于这些定义，可以把 McMurchie-Davidson 算法理解为包含以下三个步骤："
+
+#: ../../source/contents/essentials/shark.md:87
+msgid ""
+"Transformation of the Bra function product into the Hermite Gaussian Basis"
+msgstr "把 Bra 函数乘积变换到 Hermite 高斯基"
+
+#: ../../source/contents/essentials/shark.md:89
+msgid ""
+"Transformation of the Ket function product into the Hermite Gaussian Basis"
+msgstr "把 Ket 函数乘积变换到 Hermite 高斯基"
+
+#: ../../source/contents/essentials/shark.md:91
+msgid "Calculation of the Hermite Gaussian electron repulsion integral"
+msgstr "计算 Hermite 高斯电子排斥积分"
+
+#: ../../source/contents/essentials/shark.md:93
+msgid ""
+"SHARK is the realization that these three steps can be efficiently executed "
+"by a triple matrix product:"
+msgstr "SHARK 正是基于这样的认识：这三个步骤可以通过一个三重矩阵乘积高效地执行："
+
+#: ../../source/contents/essentials/shark.md:95
+msgid ""
+"({\\mu _A}{\\nu _B}|{\\kappa _C}{\\tau _D}) = { \\left({ {{\\mathbf{E} "
+"}^\\text{bra} }{\\mathbf{R} }{{\\mathbf{E} }^\\text{ket} }} \\right)_{\\mu "
+"\\nu ,\\kappa \\tau } }"
+msgstr ""
+"({\\mu _A}{\\nu _B}|{\\kappa _C}{\\tau _D}) = { \\left({ {{\\mathbf{E} "
+"}^\\text{bra} }{\\mathbf{R} }{{\\mathbf{E} }^\\text{ket} }} \\right)_{\\mu "
+"\\nu ,\\kappa \\tau } }"
+
+#: ../../source/contents/essentials/shark.md:99
+msgid ""
+"Here ${{{\\mathbf{E} }^\\text{bra} }}$ and ${{{\\mathbf{E} }^\\text{ket} }}$"
+" collect the $E$ coefficients for all members of the shell product on the "
+"bra and ket side ($E_{\\mu \\nu ,tuv}^\\text{bra}$ and "
+"$E_{\\kappa\\tau,tuv}^\\text{ket}$), respectively, and ${\\mathbf{R} }$ "
+"collects the integrals over Hermite Gaussian functions (${R_{tuv,t'u'v'} "
+"}$)."
+msgstr ""
+"这里，${{{\\mathbf{E} }^\\text{bra} }}$ 和 ${{{\\mathbf{E} }^\\text{ket} }}$ "
+"分别收集 bra 侧和 ket 侧壳层乘积中所有成员的 $E$ 系数（$E_{\\mu \\nu ,tuv}^\\text{bra}$ 和 "
+"$E_{\\kappa\\tau,tuv}^\\text{ket}$），而 ${\\mathbf{R} }$ 收集对 Hermite "
+"高斯函数的积分（${R_{tuv,t'u'v'} }$）。"
+
+#: ../../source/contents/essentials/shark.md:101
+msgid "There are many benefits to this formulation:"
+msgstr "这种表述方式有许多优点："
+
+#: ../../source/contents/essentials/shark.md:103
+msgid ""
+"The integral is factorized allowing steps to be performed independent of "
+"each other. For example, the E matrices can be calculated at the beginning "
+"of the calculation and reused whenever needed. Their storage is "
+"unproblematic."
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:105
+msgid ""
+"Matrix multiplications lead to extremely efficient formation of the target "
+"integrals and drive the hardware at peak performance."
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:107
+msgid ""
+"Steps like contraction of primitive integrals and transformation from the "
+"Cartesian to the spherical Harmonics basis can be folded into the definition"
+" of the E matrices thus leading to extremely efficient code with next to no "
+"overhead creates by short loops."
+msgstr "诸如原始积分收缩以及从笛卡尔基到球谐基的变换等步骤可以并入 E 矩阵的定义中，从而得到极其高效的代码，几乎不产生由短循环带来的开销。"
+
+#: ../../source/contents/essentials/shark.md:109
+msgid ""
+"Programming integrals becomes very easy and efficient. Other types of "
+"integrals as well as derivative integrals are readily approached in the same"
+" way. Also, two- and three-index repulsion integrals, as needed for the RI "
+"approximation are also readily formulated in this way."
+msgstr ""
+"积分的程序设计变得非常容易且高效。其他类型的积分以及导数积分都可以用同样的方式轻松处理。此外，RI "
+"近似所需的双指标和三指标排斥积分也很容易用这种方式表述。"
+
+#: ../../source/contents/essentials/shark.md:111
+msgid "One-electron integrals are equally readily done with this approach."
+msgstr "单电子积分同样可以用这种方法轻松完成。"
+
+#: ../../source/contents/essentials/shark.md:113
+msgid ""
+"There is a very large number of technicalities that we will not describe in "
+"this manual which is only intended to provide the gist of the algorithm."
+msgstr "还有大量技术细节本手册不会描述，本手册只想给出该算法的要点。"
+
+#: ../../source/contents/essentials/shark.md:116
+msgid "Libint"
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:118
+msgid ""
+"SHARK and the libint2 integral library are integrated into a common "
+"integral-evaluation environment. Integral types that are available only in "
+"one implementation are evaluated there (for example, F12 integrals in "
+"libint, and specialized GIAO, spin-orbit and spin-spin integrals in SHARK). "
+"SHARK also provides native electron-repulsion integral derivatives, "
+"including second geometric derivatives. For integral types available in more"
+" than one implementation, the program can select an efficient route. The "
+"reason for this hybrid approach is the following:"
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:120
+msgid ""
+"The SHARK integral algorithm is at its best for higher angular momentum "
+"functions ($l>2$, notably $f$- and $g$-functions) which is where the "
+"efficiency of the matrix multiplications leads to very large computational "
+"benefits. Integrals over, say, four $f$- or $g$-functions perform much "
+"faster (up to a factor of five) than with traditional integral algorithms. "
+"However, for low angular momenta, there is overhead created by the matrix "
+"multiplications and also by the fact that the McMurchie Davidson algorithm "
+"is known to not be the most FLOP count efficient algorithm. To some extent, "
+"this is take care of by using highly streamlined routines for low angular "
+"momenta that perform extremely well. However, there are penalties for "
+"intermediate angular momenta, where the efficiency of the matrix "
+"multiplications has not set in and the integrals are too complicated for "
+"hand coding. These integrals perform best with libint and consequently, the "
+"program will, by default, select libint to perform such integral batches."
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:123
+msgid "Native and Obara--Saika Integral Engines"
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:125
+msgid ""
+"For the evaluation of electron-repulsion integrals, SHARK offers its native "
+"McMurchie--Davidson-based implementation and an implementation based on the "
+"Obara--Saika recurrence relations. These algorithms have complementary "
+"performance characteristics. In general, Obara--Saika is attractive for "
+"shell quartets involving low angular momenta, whereas the native SHARK "
+"implementation benefits from its matrix-based formulation for higher angular"
+" momenta. Neither algorithm is uniformly faster for every shell quartet."
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:133
+#, python-format
+msgid "The integral engine is selected in the `%shark` block:"
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:141
+msgid ""
+"With `IntEngine Native` (the default), SHARK uses its established native "
+"integral kernels for the supported batches. **`IntEngine ObaraSaika` does "
+"not force the Obara--Saika algorithm for every integral batch.** Instead, it"
+" activates an automatic hybrid mode. For each supported shell-quartet type, "
+"SHARK selects either the native or the Obara--Saika implementation using an "
+"internally defined decision table based on the angular momenta of the "
+"shells. This selection is performed within the integral loop and does not "
+"require the user to select algorithms for individual integrals."
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:150
+msgid ""
+"The Obara--Saika hybrid mode can improve the efficiency of calculations in "
+"which the explicit generation of electron-repulsion integrals is an "
+"important part of the computational cost. The performance advantage depends "
+"on the basis set, the angular-momentum distribution of its shells and the "
+"task being performed. In particular, a faster SCF integral evaluation does "
+"not imply faster analytical gradients in every case. The default `Native` "
+"setting remains a sound choice, while `ObaraSaika` is an alternative worth "
+"testing for computationally demanding calculations with explicit integrals."
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:159
+msgid ""
+"This **Native/Obara--Saika** choice concerns integral evaluation *within* "
+"SHARK. It is distinct from the `FockFlag` setting, which controls the "
+"selection between SHARK and libint implementations where both are available."
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:164
+msgid "Basis Set Types"
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:166
+#, python-brace-format
+msgid ""
+"One significant aspect of molecular integral evaluation is the type of "
+"contraction that is present in a Gaussian basis set. The most general type "
+"of basis set is met in the \"general contraction\" scheme. Here all "
+"primitive Gaussian basis functions of a given angular momentum are collected"
+" in a vector $\\left\\{\\phi  \\right\\}$. In general, all primitives will "
+"contribute to all basis functions $\\left\\{\\varphi  \\right\\}$ of this "
+"same angular momentum. Hence, we can write:"
+msgstr ""
+"分子积分计算的一个重要方面是高斯基组中收缩的类型。最一般的基组类型出现在“广义收缩”方案中。在这里，给定角动量的所有原始高斯基函数被收集在一个向量 "
+"$\\left\\{\\phi  \\right\\}$ 中。一般而言，所有原始函数都会贡献给同一角动量的所有基函数 "
+"$\\left\\{\\varphi  \\right\\}$。因此，可以写成："
+
+#: ../../source/contents/essentials/shark.md:168
+msgid ""
+"\\left(\\begin{array}{l}\n"
+"          \\varphi_1 \\\\\n"
+"          \\varphi_2 \\\\\n"
+"          ~\\vdots \\\\\n"
+"          \\varphi_{{N_l} }\n"
+"        \\end{array}\\right) =\n"
+"  \\left(\\begin{array}{llll}{ {d_{11} }} & { {d_{11} }} &  \\cdots  & { {d_{1{M_l} }} }  \\\\\n"
+"   { {d_{21} }} & { {d_{21} }} &  \\cdots  & { {d_{2{M_l} }} }  \\\\\n"
+"    ~\\vdots  &  ~\\vdots  &  \\ddots  &  ~\\vdots   \\\\\n"
+"   { {d_{{N_l}1} }} & { {d_{{N_l}2} }} &  \\cdots  & { {d_{{N_l}{M_l} }} }\n"
+"        \\end{array}\\right)        \\left(\\begin{array}{l}\n"
+"          \\phi_1 \\\\\n"
+"          \\phi_2 \\\\\n"
+"          ~\\vdots \\\\\n"
+"          \\phi_{{M_l} }\n"
+"        \\end{array}\\right)"
+msgstr ""
+"\\left(\\begin{array}{l}\n"
+"          \\varphi_1 \\\\\n"
+"          \\varphi_2 \\\\\n"
+"          ~\\vdots \\\\\n"
+"          \\varphi_{{N_l} }\n"
+"        \\end{array}\\right) =\n"
+"  \\left(\\begin{array}{llll}{ {d_{11} }} & { {d_{11} }} &  \\cdots  & { {d_{1{M_l} }} }  \\\\\n"
+"   { {d_{21} }} & { {d_{21} }} &  \\cdots  & { {d_{2{M_l} }} }  \\\\\n"
+"    ~\\vdots  &  ~\\vdots  &  \\ddots  &  ~\\vdots   \\\\\n"
+"   { {d_{{N_l}1} }} & { {d_{{N_l}2} }} &  \\cdots  & { {d_{{N_l}{M_l} }} }\n"
+"        \\end{array}\\right)        \\left(\\begin{array}{l}\n"
+"          \\phi_1 \\\\\n"
+"          \\phi_2 \\\\\n"
+"          ~\\vdots \\\\\n"
+"          \\phi_{{M_l} }\n"
+"        \\end{array}\\right)"
+
+#: ../../source/contents/essentials/shark.md:187
+msgid ""
+"Where ${N_l}$ and ${M_l}$ are the number of actual basis functions and "
+"primitives respectively. Typically, the number of primitives is much larger "
+"than the number of basis functions. The matrix ${\\mathbf{d} }$ collects the"
+" contraction coefficients for each angular momentum. Typical basis sets that"
+" follow this contraction pattern are atomic natural orbital (ANO) basis "
+"sets. They are typically based on large primitive sets of Gaussians. Such "
+"basis sets put very demands on the integral package since there are many "
+"integrals over primitive Gaussian basis functions that need to be generated."
+" If the integral package does not take advantage of the general contraction,"
+" then this integral evaluation will be highly redundant since identical "
+"integrals will be calculated ${N_l}$ times (and hence, integrals over four "
+"generally contracted shells will be redundantly generated ${N_l^4}$ times). "
+"SHARK takes full advantage of general contraction for all one- and two-"
+"electron integrals that it can generate. Here, the unique advantages of the "
+"integral factorization come to full benefit since all integral quadruples of"
+" a given atom quadruple/angular momentum quadruple can be efficiently "
+"generated by just two large matrix multiplications."
+msgstr ""
+"其中 ${N_l}$ 和 ${M_l}$ 分别是实际基函数和原始函数的数目。通常，原始函数的数目远大于基函数的数目。矩阵 ${\\mathbf{d} "
+"}$ "
+"收集每个角动量的收缩系数。遵循这种收缩模式的典型基组是原子自然轨道（ANO）基组。它们通常建立在大的原始高斯集合之上。这类基组对积分程序包的要求非常高，因为需要生成大量对原始高斯基函数的积分。如果积分程序包没有利用广义收缩，那么这种积分计算将高度冗余，因为相同的积分会被计算"
+" ${N_l}$ 次（因此，四个广义收缩壳层的积分会被冗余地生成 ${N_l^4}$ 次）。SHARK "
+"对它所能生成的所有单电子和双电子积分都充分利用广义收缩。在这里，积分因式分解的独特优势得到充分发挥，因为给定原子四元组/角动量四元组的所有积分四元组只需两次大型矩阵乘法即可高效生成。"
+
+#: ../../source/contents/essentials/shark.md:189
+msgid ""
+"The opposite of general contraction is met with segmented contraction. Here "
+"each basis function involves a number of primitives:"
+msgstr "与广义收缩相对的是分段收缩。在这里，每个基函数涉及若干个原始函数："
+
+#: ../../source/contents/essentials/shark.md:191
+msgid "{\\varphi _\\mu } = \\sum\\limits_k { {d_{k\\mu } }{\\phi _k} }"
+msgstr "{\\varphi _\\mu } = \\sum\\limits_k { {d_{k\\mu } }{\\phi _k} }"
+
+#: ../../source/contents/essentials/shark.md:195
+msgid ""
+"Quite typically, none of the ${{\\phi _k} }$ that occur in the contraction "
+"of one basis functions occurs in any other basis function. Typical basis "
+"sets of this form are the \"def2\" basis sets of the Karlsruhe group. They "
+"are readily handled by most integral packages and both SHARK and libint are "
+"efficient in this case. The third class of basis sets is met, when general "
+"contraction is combined with segmented contraction. Basis sets of this type "
+"are, for example, the correlation consistent (cc) basis sets. We call such "
+"basis sets \"partially generally contracted\". In such basis sets, part of "
+"the basis functions are generally contracted (for example, the s- and "
+"p-functions in main group elements), while other basis functions (e. g. "
+"polarization functions, diffuse functions, core correlation functions) are "
+"not generally contracted. It is difficult to take full advantage of such "
+"basis sets given their complicated structure. In ORCA 5, special code has "
+"been provided that transforms the basis set into an intermediate basis set "
+"that does not contain any redundancies and hence drives SHARK or libint at "
+"peak performance."
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:197
+msgid ""
+"In assessing the efficiency vs the accuracy of different integral "
+"algorithms, it is clear that segmented basis sets lead to the highest "
+"possible efficiency if they are well constructed. For such basis set the "
+"pre-screening that is an essential step of any integral direct algorithm "
+"performs best. The highest possible accuracy (per basis functions) is met "
+"with generally contracted basis sets. However, here the pre-screening "
+"becomes rather inefficient since it can only be performed at the level of "
+"atom/angular momentum combinations rather than individual shell quadruples. "
+"Thus, as soon as a given atom/angular momentum combination leads to any non-"
+"negligible integral, all integrals for this combination need to be "
+"calculated. This can create a sizeable overhead in conventional integral-"
+"direct algorithms. However, algorithms designed to exploit general "
+"contraction, including conventional RI-JK exchange, can substantially reduce"
+" this penalty, so generally contracted basis sets can also be practical for "
+"SCF calculations and geometry optimizations. The relative efficiency remains"
+" dependent on the basis set, system size and integral algorithm. General "
+"contraction is particularly attractive when subsequent correlated "
+"calculations dominate the total time. For partial general contraction, our "
+"algorithm performs very nearly as efficiently as for segmented contraction "
+"in SCF calculations. However, since the intermediate basis set is larger "
+"than the original orbital basis, certain limited performance penalties can "
+"arise in some job types."
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:200
+msgid "Task Drivers"
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:202
+msgid ""
+"In traditional algorithms, quantum chemical programs frequently contain many"
+" instances of nested loops over basis function shells, the integral package "
+"is called and the integrals are \"digested\" for a given task. While these "
+"steps are inevitable, programming them repeatedly is laborious and error "
+"prone. In addition, improvements, say in the handling of contractions or "
+"symmetry, need to implemented in many different places. In the SHARK "
+"infrastructure all of this is unnecessary since it is programmed in an "
+"object-oriented fashion, where the programmer does not need to take care of "
+"any detail. Hence, developers only need to write short code sections that "
+"distribute the generated integrals into whatever data structure they need, "
+"while the SHARK interface takes care of all technical aspects and triggers "
+"the sophisticated and efficient machinery that underlies it."
+msgstr ""
+"在传统算法中，量子化学程序经常包含许多对基函数壳层的嵌套循环，随后调用积分程序包，并把积分“消化”以用于给定任务。虽然这些步骤不可避免，但反复对它们编程既费力又容易出错。此外，改进（例如在收缩或对称性的处理方面）需要在许多不同的地方实现。在"
+" SHARK "
+"基础设施中，所有这些都是不必要的，因为它以面向对象的方式编程，程序员无需操心任何细节。因此，开发者只需编写简短的代码段，把生成的积分分配到他们需要的任何数据结构中，而"
+" SHARK 接口会处理所有技术细节，并触发其底层精密而高效的机制。"
+
+#: ../../source/contents/essentials/shark.md:204
+msgid ""
+"Given this situation, the future of ORCA will involve SHARK taking care of "
+"nearly of the compute intensive, laborious tasks, while ORCA will organize "
+"and trigger all of these tasks. ORCA and SHARK communicate via a lean and "
+"well-defined interface to exchange the necessary data. In this way, a "
+"modern, efficient, easy to use and readily maintainable development "
+"environment is created."
+msgstr ""
+"鉴于这种情况，ORCA 的未来将是：由 SHARK 负责几乎所有计算密集且繁琐费力的任务，而 ORCA 负责组织和触发所有这些任务。ORCA 和 "
+"SHARK 通过一个精简且定义良好的接口通信，以交换必要的数据。这样，就创建了一个现代化、高效、易用且易于维护的开发环境。"
+
+#: ../../source/contents/essentials/shark.md:207
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/essentials/shark.md:212
+msgid "Simple input keywords for SHARK."
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:216
+#: ../../source/contents/essentials/shark.md:238
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/essentials/shark.md:217
+#: ../../source/contents/essentials/shark.md:240
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/essentials/shark.md:219
+msgid "`UseShark`"
+msgstr "`UseShark`"
+
+#: ../../source/contents/essentials/shark.md:220
+msgid "Activates SHARK (default)"
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:222
+msgid "`NoUseShark`"
+msgstr "`NoUseShark`"
+
+#: ../../source/contents/essentials/shark.md:223
+msgid ""
+"Obsolete legacy switch. SHARK cannot be disabled for calculations that "
+"require molecular integrals."
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:226
+msgid ""
+"SHARK is the integral infrastructure used by ORCA. The former non-SHARK "
+"integral code is no longer available for molecular integral calculations, so"
+" `NoUseShark` must not be used to attempt to select a legacy integral "
+"implementation."
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:234
+#, python-format
+msgid "`%shark` block input keywords and options."
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:239
+msgid "Option"
+msgstr "选项"
+
+#: ../../source/contents/essentials/shark.md:242
+msgid "`IntEngine`"
+msgstr "`IntEngine`"
+
+#: ../../source/contents/essentials/shark.md:243
+msgid "`Native`"
+msgstr "`Native`"
+
+#: ../../source/contents/essentials/shark.md:244
+msgid "Native SHARK integral engine (default)."
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:247
+msgid "`ObaraSaika`"
+msgstr "`ObaraSaika`"
+
+#: ../../source/contents/essentials/shark.md:248
+#, python-brace-format
+msgid ""
+"Automatic hybrid selection between native SHARK and Obara--Saika integral "
+"kernels for supported integral batches; see "
+"{ref}`sec:essentials.shark.intengine`."
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:250
+msgid "`UseGeneralContraction`"
+msgstr "`UseGeneralContraction`"
+
+#: ../../source/contents/essentials/shark.md:251
+msgid "`true`/`false`"
+msgstr "`true`/`false`"
+
+#: ../../source/contents/essentials/shark.md:252
+msgid ""
+"Turns the general contraction algorithm on or off. Normally this should not "
+"be set manually since the program determines the contraction case "
+"automatically."
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:254
+msgid "`Printlevel`"
+msgstr "`Printlevel`"
+
+#: ../../source/contents/essentials/shark.md:255
+#: ../../source/contents/essentials/shark.md:275
+msgid "`0`"
+msgstr "`0`"
+
+#: ../../source/contents/essentials/shark.md:256
+msgid "Suppress SHARK output"
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:259
+#: ../../source/contents/essentials/shark.md:279
+msgid "`1`"
+msgstr "`1`"
+
+#: ../../source/contents/essentials/shark.md:260
+msgid "Default amount of output"
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:263
+msgid "`2`"
+msgstr "`2`"
+
+#: ../../source/contents/essentials/shark.md:264
+msgid "Increased output level"
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:267
+msgid "`>2`"
+msgstr "`>2`"
+
+#: ../../source/contents/essentials/shark.md:268
+msgid ""
+"Debug-level printing (not recommended; produces very large amounts of "
+"output)"
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:270
+msgid "`PartialGCFlag`"
+msgstr "`PartialGCFlag`"
+
+#: ../../source/contents/essentials/shark.md:271
+msgid "`-1`"
+msgstr "`-1`"
+
+#: ../../source/contents/essentials/shark.md:272
+msgid ""
+"Let the program decide whether to use partial general contraction (PGC)"
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:276
+msgid "Do not use PGC"
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:280
+msgid "Enforce PGC (even for ANO basis sets)"
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:282
+msgid "`FockFlag`"
+msgstr "`FockFlag`"
+
+#: ../../source/contents/essentials/shark.md:283
+msgid "`SHARK_libint_hybrid`"
+msgstr "`SHARK_libint_hybrid`"
+
+#: ../../source/contents/essentials/shark.md:284
+msgid "Default: hybrid mode using both SHARK and libint"
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:287
+msgid "`force_shark`"
+msgstr "`force_shark`"
+
+#: ../../source/contents/essentials/shark.md:288
+msgid "Force SHARK implementation where possible"
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:291
+msgid "`force_libint`"
+msgstr "`force_libint`"
+
+#: ../../source/contents/essentials/shark.md:292
+msgid "Force libint implementation where possible"
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:294
+msgid "`RIJFlag`"
+msgstr "`RIJFlag`"
+
+#: ../../source/contents/essentials/shark.md:295
+msgid "`RIJ_Auto`"
+msgstr "`RIJ_Auto`"
+
+#: ../../source/contents/essentials/shark.md:296
+msgid "Default: program automatically chooses the best algorithm"
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:299
+msgid "`Split_rij`"
+msgstr "`Split_rij`"
+
+#: ../../source/contents/essentials/shark.md:300
+msgid "SHARK Split-RI-J algorithm"
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:303
+msgid "`Split_rij_2003`"
+msgstr "`Split_rij_2003`"
+
+#: ../../source/contents/essentials/shark.md:304
+msgid ""
+"Highly efficient re-implementation of the original 2003 algorithm (most "
+"commonly used)"
+msgstr ""
+
+#: ../../source/contents/essentials/shark.md:307
+msgid "`rij_regular`"
+msgstr "`rij_regular`"
+
+#: ../../source/contents/essentials/shark.md:308
+msgid "Traditional three-center integral evaluation (not recommended)"
+msgstr ""

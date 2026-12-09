@@ -1,0 +1,449 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/modelchemistries/casdft.md:5
+msgid "CASSCF and DFT"
+msgstr "CASSCF 与 DFT"
+
+#: ../../source/contents/modelchemistries/casdft.md:7
+msgid ""
+"The Complete Active Space Self-Consistent Field "
+"([CASSCF](sec:modelchemistries.casscf)) method is effective at describing "
+"static correlation effects, which occur in cases such as open-shell "
+"molecules or the dissociation of covalent bonds. However, CASSCF is "
+"insufficient for describing dynamic correlation and is often too inaccurate "
+"for realistic predictions of energies and molecular properties."
+msgstr ""
+"完全活性空间自洽场（[CASSCF](sec:modelchemistries.casscf)）方法能有效描述静态相关效应，这类效应出现在开壳层分子或共价键解离等情形中。然而，CASSCF"
+" 不足以描述动态相关，在能量和分子性质的实际预测中往往精度不够。"
+
+#: ../../source/contents/modelchemistries/casdft.md:9
+msgid ""
+"Hybrid approaches that combine CASSCF with Density Functional Theory "
+"([DFT](sec:modelchemistries.dft)) have been developed as alternatives to "
+"traditional second-order perturbation theory methods like "
+"[NEVPT2](sec:modelchemistries.nevpt2) and "
+"[CASPT2](sec:modelchemistries.caspt2)."
+msgstr ""
+"将 CASSCF 与密度泛函理论（[DFT](sec:modelchemistries.dft)）相结合的杂化方法已被发展出来，作为 "
+"[NEVPT2](sec:modelchemistries.nevpt2) 和 "
+"[CASPT2](sec:modelchemistries.caspt2) 等传统二阶微扰理论方法的替代方案。"
+
+#: ../../source/contents/modelchemistries/casdft.md:11
+msgid "Since ORCA 6.1, the following hybrid CASSCF-DFT methods are available:"
+msgstr "自 ORCA 6.1 起，可使用以下 CASSCF-DFT 杂化方法："
+
+#: ../../source/contents/modelchemistries/casdft.md:12
+msgid ""
+"Long-range CASSCF short-range DFT "
+"([srDFT](sec:modelchemistries.casdft.general.srdft))"
+msgstr "长程 CASSCF 短程 DFT（[srDFT](sec:modelchemistries.casdft.general.srdft)）"
+
+#: ../../source/contents/modelchemistries/casdft.md:13
+msgid ""
+"Multi-Configurational Pair Density Functional Theory "
+"([MCPDFT](sec:modelchemistries.casdft.general.mcpdft))"
+msgstr "多组态对密度泛函理论（[MCPDFT](sec:modelchemistries.casdft.general.mcpdft)）"
+
+#: ../../source/contents/modelchemistries/casdft.md:16
+msgid "General Description"
+msgstr "总体描述"
+
+#: ../../source/contents/modelchemistries/casdft.md:23
+msgid "Multi-Configurational Pair Density Functional Theory"
+msgstr "多组态对密度泛函理论"
+
+#: ../../source/contents/modelchemistries/casdft.md:25
+msgid "MCPDFT evaluates the Kohn-Sham DFT energy"
+msgstr "MCPDFT 计算 Kohn-Sham DFT 能量"
+
+#: ../../source/contents/modelchemistries/casdft.md:27
+msgid ""
+"E &= E^{1} + E^{\\text{H}} + E^{\\text{xc}}[\\rho,\\Pi] \\\\\n"
+"  &= \\sum_{pq} h_{pq} D_{pq} + \\frac{1}{2} \\sum_{pqrs} D_{pq} D_{rs} g_{pqrs} + E^{\\text{xc}}[\\rho,\\Pi]"
+msgstr ""
+"E &= E^{1} + E^{\\text{H}} + E^{\\text{xc}}[\\rho,\\Pi] \\\\\n"
+"  &= \\sum_{pq} h_{pq} D_{pq} + \\frac{1}{2} \\sum_{pqrs} D_{pq} D_{rs} g_{pqrs} + E^{\\text{xc}}[\\rho,\\Pi]"
+
+#: ../../source/contents/modelchemistries/casdft.md:32
+#, python-brace-format
+msgid ""
+"using the one-body density matrix ($D_{pq}$) and the two-body density matrix"
+" ($d_{pqrs}$), both obtained from a preceding CASSCF calculation."
+msgstr "其中使用了一体密度矩阵（$D_{pq}$）和两体密度矩阵（$d_{pqrs}$），二者均由前置的 CASSCF 计算得到。"
+
+#: ../../source/contents/modelchemistries/casdft.md:34
+#, python-brace-format
+msgid ""
+"To account for spin polarization in open-shell systems and to improve the "
+"accuracy in general,  the exchange-correlation (xc) energy employs the on-"
+"top pair density $\\Pi(\\boldsymbol{r})$"
+msgstr "为了处理开壳层体系中的自旋极化并总体上提高精度，交换相关（xc）能采用 on-top 对密度 $\\Pi(\\boldsymbol{r})$"
+
+#: ../../source/contents/modelchemistries/casdft.md:37
+#, python-brace-format
+msgid ""
+"\\Pi = \\sum_{pqrs} d_{pqrs} \\, \\phi_p(\\boldsymbol{r}) \\, "
+"\\phi_q(\\boldsymbol{r}) \\, \\phi_r(\\boldsymbol{r}) \\, "
+"\\phi_s(\\boldsymbol{r})"
+msgstr ""
+"\\Pi = \\sum_{pqrs} d_{pqrs} \\, \\phi_p(\\boldsymbol{r}) \\, "
+"\\phi_q(\\boldsymbol{r}) \\, \\phi_r(\\boldsymbol{r}) \\, "
+"\\phi_s(\\boldsymbol{r})"
+
+#: ../../source/contents/modelchemistries/casdft.md:41
+msgid "This enables the computation of alpha and beta electron densities:"
+msgstr "由此可以计算 α 和 β 电子密度："
+
+#: ../../source/contents/modelchemistries/casdft.md:43
+#, python-brace-format
+msgid "\\rho_{\\alpha/\\beta} = \\frac{1}{2} \\left( \\rho \\pm \\sqrt{ \\rho^2 - 2 \\Pi } \\right)"
+msgstr ""
+"\\rho_{\\alpha/\\beta} = \\frac{1}{2} \\left( \\rho \\pm \\sqrt{ \\rho^2 - 2"
+" \\Pi } \\right)"
+
+#: ../../source/contents/modelchemistries/casdft.md:47
+#, python-brace-format
+msgid ""
+"For spatial points $\\boldsymbol{r}$ where dynamic correlation is suppressed"
+" ($\\rho^2 \\ge 2\\Pi$), well-established exchange-correlation functionals "
+"from single-reference DFT can be applied directly using Eq. {eq}`eqn:casdft-"
+"func-trans`. This technique is known as *functional "
+"translation*.{cite}`LiManni2014`"
+msgstr ""
+"对于动态相关受到抑制的空间点 $\\boldsymbol{r}$（$\\rho^2 \\ge 2\\Pi$），可以直接利用式 "
+"{eq}`eqn:casdft-func-trans` 应用单参考 DFT "
+"中成熟的交换相关泛函。这一技术被称为*泛函转译*。{cite}`LiManni2014`"
+
+#: ../../source/contents/modelchemistries/casdft.md:50
+#, python-brace-format
+msgid ""
+"In the original MCPDFT method,{cite}`LiManni2014` regions where $\\rho^2 < "
+"2\\Pi$ were approximated by setting $\\rho_{\\alpha/\\beta} = "
+"\\frac{1}{2}\\rho$. MCPDFT functionals based on this approach are prefixed "
+"with `t`, e.g., `tLDA` for translated LDA."
+msgstr ""
+"在最初的 MCPDFT 方法中，{cite}`LiManni2014` 对于 $\\rho^2 < 2\\Pi$ 的区域，通过令 "
+"$\\rho_{\\alpha/\\beta} = \\frac{1}{2}\\rho$ 来近似处理。基于这一方法的 MCPDFT 泛函以 `t` "
+"为前缀，例如 `tLDA` 表示转译后的 LDA。"
+
+#: ../../source/contents/modelchemistries/casdft.md:53
+#, python-brace-format
+msgid ""
+"However, in many systems, regions with $\\rho^2 < 2\\Pi$ contain important "
+"information and should not be neglected or approximated. Since "
+"$\\rho_{\\alpha/\\beta}$ becomes complex in these regions, dedicated "
+"exchange-correlation functionals and their functional derivatives are "
+"required.{cite}`Becke1995,Rodrigues2023` Using Eq. {eq}`eqn:casdft-func-"
+"trans` without approximation is called *complex functional "
+"translation*.{cite}`Rodrigues2023` These functionals are prefixed with `ct`,"
+" e.g., `ctLDA`."
+msgstr ""
+"然而，在许多体系中，$\\rho^2 < 2\\Pi$ 的区域包含重要信息，不应被忽略或近似。由于 $\\rho_{\\alpha/\\beta}$ "
+"在这些区域变为复数，因此需要专门的交换相关泛函及其泛函导数。{cite}`Becke1995,Rodrigues2023` 不作近似地使用式 "
+"{eq}`eqn:casdft-func-trans` 被称为*复数泛函转译*。{cite}`Rodrigues2023` 这类泛函以 `ct` "
+"为前缀，例如 `ctLDA`。"
+
+#: ../../source/contents/modelchemistries/casdft.md:58
+msgid "In ORCA 6.1 the following MCPDFT functionals are available:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/casdft.md:61
+msgid "List of available MCPDFT functionals."
+msgstr "可用 MCPDFT 泛函列表。"
+
+#: ../../source/contents/modelchemistries/casdft.md:73
+#, python-brace-format
+msgid ""
+"The original MCPDFT is not variational. A variational form that minimizes "
+"the MCPDFT energy{cite}`Scott2024` is not yet available in ORCA."
+msgstr "最初的 MCPDFT 不是变分的。使 MCPDFT 能量最小化的变分形式{cite}`Scott2024` 目前在 ORCA 中尚未提供。"
+
+#: ../../source/contents/modelchemistries/casdft.md:76
+#, python-brace-format
+msgid ""
+"For excited-state MCPDFT methods, see Sec. "
+"{ref}`sec:modelchemistries.casdft.excited`."
+msgstr "关于激发态 MCPDFT 方法，参见 {ref}`sec:modelchemistries.casdft.excited` 一节。"
+
+#: ../../source/contents/modelchemistries/casdft.md:82
+msgid "Long-Range CASSCF Short-Range DFT"
+msgstr "长程 CASSCF 短程 DFT"
+
+#: ../../source/contents/modelchemistries/casdft.md:84
+#, python-brace-format
+msgid ""
+"Dynamic electron correlation is most significant when electrons are close "
+"together, making it a short-range phenomenon. The srDFT "
+"method{cite}`Fromager2007` addresses this by applying DFT to the short-range"
+" part of the interaction and CASSCF to the long-range (static correlation) "
+"component."
+msgstr ""
+"电子彼此靠近时动态电子相关最为显著，因此它是一种短程现象。srDFT 方法{cite}`Fromager2007` 的处理方式是：将 DFT "
+"应用于相互作用的短程部分，而将 CASSCF 应用于长程（静态相关）部分。"
+
+#: ../../source/contents/modelchemistries/casdft.md:87
+msgid "The srDFT energy expression is:"
+msgstr "srDFT 的能量表达式为："
+
+#: ../../source/contents/modelchemistries/casdft.md:89
+msgid "E = \\bra{0} \\hat{H}^{\\text{lr}} \\ket{0} + E^{\\text{sr-H}} + E^{\\text{sr-xc}}"
+msgstr ""
+"E = \\bra{0} \\hat{H}^{\\text{lr}} \\ket{0} + E^{\\text{sr-H}} + "
+"E^{\\text{sr-xc}}"
+
+#: ../../source/contents/modelchemistries/casdft.md:93
+msgid ""
+"where $\\hat{H}^{\\text{lr}}$ is the long-range Hamiltonian evaluated with "
+"the CASSCF wavefunction $\\ket{0}$, and $E^{\\text{sr-H}}$ and "
+"$E^{\\text{sr-xc}}$ are the short-range Hartree and exchange-correlation "
+"energies."
+msgstr ""
+"其中 $\\hat{H}^{\\text{lr}}$ 是用 CASSCF 波函数 $\\ket{0}$ "
+"计算的长程哈密顿量，$E^{\\text{sr-H}}$ 和 $E^{\\text{sr-xc}}$ 分别是短程 Hartree 能和交换相关能。"
+
+#: ../../source/contents/modelchemistries/casdft.md:95
+msgid ""
+"Range separation of explicit two-electron interactions for CASSCF and DFT "
+"affects two quantities:"
+msgstr "对 CASSCF 和 DFT 的显式双电子相互作用进行距离分离会影响以下两个量："
+
+#: ../../source/contents/modelchemistries/casdft.md:97
+msgid "the **Coulomb operator** that is now split into a lr and sr part"
+msgstr "**库仑算符**现在被拆分为 lr 和 sr 两部分"
+
+#: ../../source/contents/modelchemistries/casdft.md:99
+msgid ""
+"  \\frac{1}{r_{12}} &= \\hat{g}^{\\text{lr}} + \\hat{g}^{\\text{sr}} \\\\\n"
+"  &= \\frac{\\text{erf}(\\mu r_{12})}{r_{12}} + \\frac{\\text{erfc}(\\mu r_{12})}{r_{12}}"
+msgstr ""
+"  \\frac{1}{r_{12}} &= \\hat{g}^{\\text{lr}} + \\hat{g}^{\\text{sr}} \\\\\n"
+"  &= \\frac{\\text{erf}(\\mu r_{12})}{r_{12}} + \\frac{\\text{erfc}(\\mu r_{12})}{r_{12}}"
+
+#: ../../source/contents/modelchemistries/casdft.md:104
+msgid "leading to range-separated two-electron integrals"
+msgstr "从而得到距离分离的双电子积分"
+
+#: ../../source/contents/modelchemistries/casdft.md:106
+msgid ""
+"  g_{pqrs}^{\\text{lr}} = \\int\\int \\phi_p(\\boldsymbol{r}_1)\\phi_q(\\boldsymbol{r}_1) \\, \\hat{g}^{\\text{lr}} \\, \\phi_r(\\boldsymbol{r}_2)\\phi_s(\\boldsymbol{r}_2)\n"
+"  \\, d\\boldsymbol{r}_1 \\, d\\boldsymbol{r}_2"
+msgstr ""
+"  g_{pqrs}^{\\text{lr}} = \\int\\int \\phi_p(\\boldsymbol{r}_1)\\phi_q(\\boldsymbol{r}_1) \\, \\hat{g}^{\\text{lr}} \\, \\phi_r(\\boldsymbol{r}_2)\\phi_s(\\boldsymbol{r}_2)\n"
+"  \\, d\\boldsymbol{r}_1 \\, d\\boldsymbol{r}_2"
+
+#: ../../source/contents/modelchemistries/casdft.md:111
+msgid "and $g_{pqrs}^{\\text{sr}}$."
+msgstr "以及 $g_{pqrs}^{\\text{sr}}$。"
+
+#: ../../source/contents/modelchemistries/casdft.md:113
+msgid ""
+"dedicated **short-range xc functionals** in $E^{\\text{sr-xc}}$ that are   "
+"damped for an increasing fraction of CASSCF"
+msgstr "以及 $E^{\\text{sr-xc}}$ 中随 CASSCF 成分增加而被阻尼的专用**短程 xc 泛函**"
+
+#: ../../source/contents/modelchemistries/casdft.md:115
+msgid ""
+"An empirical **short-range damping parameter** $\\mu$ controls the balance "
+"between the short-range and long-range mixing. Setting $\\mu$ to $0$ (zero) "
+"restores the single-reference Kohn-Sham DFT energy, as appropriate for a "
+"state-specific ground-state calculation. In contrast, increasing $\\mu$ to "
+"very large values ($\\mu > 100$) effectively recovers the CASSCF solution."
+msgstr ""
+"经验性的**短程阻尼参数** $\\mu$ 控制着短程与长程混合之间的平衡。将 $\\mu$ 设为 $0$（零）即恢复单参考 Kohn-Sham DFT"
+" 能量，这适用于特定态的基态计算。相反，将 $\\mu$ 增大到很大的值（$\\mu > 100$）则实际上恢复出 CASSCF 解。"
+
+#: ../../source/contents/modelchemistries/casdft.md:120
+#, python-brace-format
+msgid ""
+"Unlike [MCPDFT](sec:modelchemistries.casdft.general.mcpdft), srDFT is "
+"variationally minimized with respect to orbital and CI coefficients. "
+"Currently, this is only implemented for exchange-correlation functionals "
+"dependent on one-electron densities. For singlets, only total electron "
+"density $\\rho$ is used; for other spin multiplicities, both $\\rho$, spin-"
+"density $m$, and their derivatives are considered.{cite}`Hedegaard2018`"
+msgstr ""
+"与 [MCPDFT](sec:modelchemistries.casdft.general.mcpdft) 不同，srDFT 对轨道和 CI "
+"系数进行变分极小化。目前，这只对依赖单电子密度的交换相关泛函实现了。对于单重态，仅使用总电子密度 $\\rho$；对于其他自旋多重度，则同时考虑 "
+"$\\rho$、自旋密度 $m$ 及其导数。{cite}`Hedegaard2018`"
+
+#: ../../source/contents/modelchemistries/casdft.md:122
+msgid ""
+"After convergence, the final srDFT energies can be re-evaluated using the "
+"on-top pair density as in "
+"[MCPDFT](sec:modelchemistries.casdft.general.mcpdft)"
+msgstr ""
+"收敛之后，可以像 [MCPDFT](sec:modelchemistries.casdft.general.mcpdft) 中那样，利用 on-top "
+"对密度重新计算最终的 srDFT 能量"
+
+#: ../../source/contents/modelchemistries/casdft.md:125
+msgid "The following srDFT functionals are available in ORCA 6.1:"
+msgstr "ORCA 6.1 中可使用以下 srDFT 泛函："
+
+#: ../../source/contents/modelchemistries/casdft.md:128
+msgid "List of available srDFT functionals."
+msgstr "可用 srDFT 泛函列表。"
+
+#: ../../source/contents/modelchemistries/casdft.md:140
+msgid "Computational Aspects"
+msgstr "计算方面"
+
+#: ../../source/contents/modelchemistries/casdft.md:142
+msgid ""
+"In ORCA 6.1 the CASDFT methods  "
+"[MCPDFT](sec:modelchemistries.casdft.general.mcpdft) and "
+"[srDFT](sec:modelchemistries.casdft.general.srdft)  are implemented in the "
+"[TRAH-CASSCF](sec:modelchemistries.casscf.basic.trah) module. They can be "
+"invoked by adding the desired functional to the standard "
+"[CASSCF](sec:modelchemistries.casscf) input."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/casdft.md:147
+#, python-brace-format
+msgid ""
+"For example, a state-averaged CASDFT calculation on ethylene with $\\pi$ and"
+" ${\\pi}^*$ orbitals in the active space:"
+msgstr "例如，对乙烯进行态平均 CASDFT 计算，活性空间中包含 $\\pi$ 和 ${\\pi}^*$ 轨道："
+
+#: ../../source/contents/modelchemistries/casdft.md:177
+msgid ""
+"Note that the [RIJK](sec:essentials.ri.rijk) approximation is not yet "
+"available for CASDFT."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/casdft.md:179
+msgid ""
+"Note that translated sr functionals are also available. In that case, "
+"complex translation has to be switched off in the `%method` block"
+msgstr "请注意，也可使用转译后的 sr 泛函。在这种情况下，必须在 `%method` 块中关闭复数转译"
+
+#: ../../source/contents/modelchemistries/casdft.md:192
+msgid ""
+"In contrast to single-reference [DFT](sec:modelchemistries.dft), the "
+"[RIJ](sec:essentials.ri.rij) and [RIJCOSX](sec:essentials.ri.rijcosx) "
+"approximations are **not activated by default**. If desired, they must be "
+"explicitly given in the ORCA input file:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/casdft.md:209
+msgid "Excited States"
+msgstr "激发态"
+
+#: ../../source/contents/modelchemistries/casdft.md:211
+msgid ""
+"Excited states can be calculated using state-averaged (SA) methods as in "
+"standard [CASSCF](sec:modelchemistries.casscf.excitedstates) calculations."
+msgstr ""
+"可以像标准 [CASSCF](sec:modelchemistries.casscf.excitedstates) "
+"计算中那样，用态平均（SA）方法计算激发态。"
+
+#: ../../source/contents/modelchemistries/casdft.md:213
+#, python-brace-format
+msgid ""
+"For MCPDFT, energies are evaluated from state-specific one- and two-body "
+"densities of a converged SA-CASSCF calculation.{cite}`LiManni2014`"
+msgstr "对于 MCPDFT，能量由收敛的 SA-CASSCF 计算所得的特定态单体和两体密度计算得到。{cite}`LiManni2014`"
+
+#: ../../source/contents/modelchemistries/casdft.md:215
+#, python-brace-format
+msgid ""
+"For srDFT, an approximate energy is first minimized using the averaged "
+"densities.  Final srDFT energies are then evaluated from state-specific (SS)"
+" densities.{cite}`Helmich-Paris2025`"
+msgstr ""
+"对于 srDFT，首先利用平均密度对近似能量进行极小化。随后由特定态（SS）密度计算最终的 srDFT 能量。{cite}`Helmich-"
+"Paris2025`"
+
+#: ../../source/contents/modelchemistries/casdft.md:223
+msgid "(a)"
+msgstr "(a)"
+
+#: ../../source/contents/modelchemistries/casdft.md:223
+msgid "(b)"
+msgstr "(b)"
+
+#: ../../source/contents/modelchemistries/casdft.md:226
+msgid ""
+"Three lowest potential energy curves of ethylene twist calculated with "
+"various srLDA methods."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/casdft.md:229
+#, python-brace-format
+msgid ""
+"As shown in {numref}`fig:CASDFT-c2h4-excited`, srDFT with SS densities may "
+"produce false minima for twisted ethylene. MCPDFT suffers from similar "
+"issues."
+msgstr ""
+"如 {numref}`fig:CASDFT-c2h4-excited` 所示，使用 SS 密度的 srDFT 对扭曲乙烯可能产生虚假极小值。MCPDFT"
+" 也存在类似问题。"
+
+#: ../../source/contents/modelchemistries/casdft.md:232
+#, python-brace-format
+msgid ""
+"To mitigate this, one can diagonalize a linearized CI-DFT Hamiltonian that "
+"accounts for deviations from averaged "
+"densities:{cite}`Pedersen2004,Hedegaard2015,Helmich-Paris2025`"
+msgstr ""
+"为缓解这一问题，可以对一个线性化的 CI-DFT "
+"哈密顿量进行对角化，该哈密顿量考虑了对平均密度的偏离：{cite}`Pedersen2004,Hedegaard2015,Helmich-"
+"Paris2025`"
+
+#: ../../source/contents/modelchemistries/casdft.md:234
+msgid ""
+"E^{\\text{CI-DFT}} &\\approx \\bra{0} \\hat{h} \\ket{0} + \\delta_{1\\, \\text{srDFT}} \\, \\bra{0} \\hat{g}^{\\text{lr}} \\ket{0}  \\\\\n"
+"&+ E^{\\text{(sr)H}}[\\rho^{\\text{SA}}] + E^{\\text{(sr)xc}}[\\rho^{\\text{SA}},\\Pi^{\\text{SA}}] \\\\\n"
+"&+ \\int \\left. \\left( \\frac{ \\partial E^{\\text{Hxc}}[\\rho,\\Pi]}{\\partial \\rho} \\right) \\right|_* \\, \\Delta \\rho \\, d\\mathbf{r}\n"
+" + \\int \\left. \\left( \\frac{ \\partial E^{\\text{xc}}[\\rho,\\Pi]}{\\partial \\Pi} \\right) \\right|_* \\, \\Delta \\Pi \\, d\\mathbf{r}"
+msgstr ""
+"E^{\\text{CI-DFT}} &\\approx \\bra{0} \\hat{h} \\ket{0} + \\delta_{1\\, \\text{srDFT}} \\, \\bra{0} \\hat{g}^{\\text{lr}} \\ket{0}  \\\\\n"
+"&+ E^{\\text{(sr)H}}[\\rho^{\\text{SA}}] + E^{\\text{(sr)xc}}[\\rho^{\\text{SA}},\\Pi^{\\text{SA}}] \\\\\n"
+"&+ \\int \\left. \\left( \\frac{ \\partial E^{\\text{Hxc}}[\\rho,\\Pi]}{\\partial \\rho} \\right) \\right|_* \\, \\Delta \\rho \\, d\\mathbf{r}\n"
+" + \\int \\left. \\left( \\frac{ \\partial E^{\\text{xc}}[\\rho,\\Pi]}{\\partial \\Pi} \\right) \\right|_* \\, \\Delta \\Pi \\, d\\mathbf{r}"
+
+#: ../../source/contents/modelchemistries/casdft.md:241
+#, python-brace-format
+msgid ""
+"As shown in {numref}`fig:CASDFT-c2h4-excited`, the CI-DFT variant (e.g., "
+"`sr-ctLDA`) resolves the false-minimum problem and yields the best agreement"
+" with the highly correlated [MRCI+Q](sec:modelchemistries.autoci.ficmrci) "
+"method."
+msgstr ""
+"如 {numref}`fig:CASDFT-c2h4-excited` 所示，CI-DFT 变体（例如 `sr-"
+"ctLDA`）解决了虚假极小值问题，并且与高度相关的 [MRCI+Q](sec:modelchemistries.autoci.ficmrci) "
+"方法吻合得最好。"
+
+#: ../../source/contents/modelchemistries/casdft.md:244
+msgid "The CI-DFT approach can be specified via the simple keyword input"
+msgstr "CI-DFT 方法可以通过简单关键字输入来指定"
+
+#: ../../source/contents/modelchemistries/casdft.md:257
+msgid "or via the method block"
+msgstr "或通过方法块来指定"
+
+#: ../../source/contents/modelchemistries/casdft.md:277
+msgid "In ORCA 6.1 the following CI-DFT keywords are available:"
+msgstr "ORCA 6.1 中可使用以下 CI-DFT 关键字："
+
+#: ../../source/contents/modelchemistries/casdft.md:280
+msgid "List of available CI-DFT keywords."
+msgstr "可用 CI-DFT 关键字列表。"

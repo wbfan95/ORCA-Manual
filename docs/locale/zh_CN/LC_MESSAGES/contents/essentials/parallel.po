@@ -1,0 +1,631 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/essentials/parallel.md:4
+msgid "Parallel and Multi-Process Runs"
+msgstr "并行与多进程运行"
+
+#: ../../source/contents/essentials/parallel.md:6
+#, python-brace-format
+msgid ""
+"Most of the important modules in ORCA can run in parallel or in multi-"
+"process mode. There are parallel versions for Linux, MAC and Windows "
+"computers which make use of [OpenMPI (open-source MPI "
+"implementation)](https://www.open-mpi.org/) and Microsoft MPI (Windows "
+"only). Parallel execution means that the different processes perform the "
+"task in a synchronous manner, communicating results and synchronizing "
+"execution (via MPI). The multi-process mode also employs multiple processes."
+" But these work independently, not knowing - and not needing to know what "
+"the other processes are doing. The latest ORCA version can even combine both"
+" modes. Please see the remarks in "
+"{ref}`sec:essentials.parallel.hints.multiprocess` for more details."
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:8
+msgid ""
+"Parallel (or multi-process) execution is requested in the input via the "
+"`!Pal<n>` simple input keyword with $n \\geq 2$"
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:14
+msgid "or via the `NProcs` setting within the `%pal` block."
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:22
+msgid ""
+"Assuming that the MPI libraries are properly installed on your computer, it "
+"is fairly easy to run the parallel version of ORCA. You simply specify the "
+"number of parallel processes in the input and call (serial) ORCA (with full "
+"path). The parallelized modules of ORCA are started by the (serial) ORCA "
+"driver. If the driver finds `PAL4` or `%pal NProcs 4 end` (e.g.) in the "
+"input, it will start up the parallel modules instead of the serial ones."
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:25
+msgid "Do not start the ORCA driver with `mpirun`!"
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:28
+#, python-brace-format
+msgid ""
+"Please see section {ref}`sec:essentials.parallel.hints` for what else has to"
+" be taken care of for a successful parallel run of ORCA."
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:33
+msgid "Parallel and Multi-Process Modules"
+msgstr "并行与多进程模块"
+
+#: ../../source/contents/essentials/parallel.md:35
+msgid ""
+"The following modules and utility programs are presently parallelized - or "
+"usable in multi-process mode."
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:38
+msgid "List of Parallelized Modules"
+msgstr "已并行化模块列表"
+
+#: ../../source/contents/essentials/parallel.md:41
+msgid "AUTOCI - all methods"
+msgstr "AUTOCI - 所有方法"
+
+#: ../../source/contents/essentials/parallel.md:42
+msgid "CASSCF / NEVPT2 / CASPT2 / CASSCFRESP"
+msgstr "CASSCF / NEVPT2 / CASPT2 / CASSCFRESP"
+
+#: ../../source/contents/essentials/parallel.md:43
+msgid "CIPSI"
+msgstr "CIPSI"
+
+#: ../../source/contents/essentials/parallel.md:44
+msgid "CIS/TDDFT / CISRESP"
+msgstr "CIS/TDDFT / CISRESP"
+
+#: ../../source/contents/essentials/parallel.md:45
+msgid "EDA"
+msgstr "EDA"
+
+#: ../../source/contents/essentials/parallel.md:46
+msgid "GRAD"
+msgstr "GRAD"
+
+#: ../../source/contents/essentials/parallel.md:47
+msgid "GUESS"
+msgstr "GUESS"
+
+#: ../../source/contents/essentials/parallel.md:48
+msgid "LEANSCF"
+msgstr "LEANSCF"
+
+#: ../../source/contents/essentials/parallel.md:49
+msgid "MAGRELAX"
+msgstr "MAGRELAX"
+
+#: ../../source/contents/essentials/parallel.md:50
+msgid "MCRPA"
+msgstr "MCRPA"
+
+#: ../../source/contents/essentials/parallel.md:51
+msgid "MDCI (Canonical- and DLPNO-Methods)"
+msgstr "MDCI（正则方法与 DLPNO 方法）"
+
+#: ../../source/contents/essentials/parallel.md:52
+msgid "MM"
+msgstr "MM"
+
+#: ../../source/contents/essentials/parallel.md:53
+msgid "MP2 and RI-MP2 (including Gradients)"
+msgstr "MP2 和 RI-MP2（包括梯度）"
+
+#: ../../source/contents/essentials/parallel.md:54
+msgid "MRCI"
+msgstr "MRCI"
+
+#: ../../source/contents/essentials/parallel.md:55
+msgid "PC"
+msgstr "PC"
+
+#: ../../source/contents/essentials/parallel.md:56
+msgid "PLOT"
+msgstr "PLOT"
+
+#: ../../source/contents/essentials/parallel.md:57
+msgid "PNMR"
+msgstr "PNMR"
+
+#: ../../source/contents/essentials/parallel.md:58
+msgid "POP"
+msgstr "POP"
+
+#: ../../source/contents/essentials/parallel.md:59
+msgid "PROP"
+msgstr "PROP"
+
+#: ../../source/contents/essentials/parallel.md:60
+msgid "PROPINT"
+msgstr "PROPINT"
+
+#: ../../source/contents/essentials/parallel.md:61
+msgid "REL"
+msgstr "REL"
+
+#: ../../source/contents/essentials/parallel.md:62
+msgid "ROCIS"
+msgstr "ROCIS"
+
+#: ../../source/contents/essentials/parallel.md:63
+msgid "SCFGRAD"
+msgstr "SCFGRAD"
+
+#: ../../source/contents/essentials/parallel.md:64
+msgid "SCFRESP (with SCFHessian)"
+msgstr "SCFRESP（含 SCFHessian）"
+
+#: ../../source/contents/essentials/parallel.md:65
+msgid "STARTUP"
+msgstr "STARTUP"
+
+#: ../../source/contents/essentials/parallel.md:66
+msgid "VPOT"
+msgstr "VPOT"
+
+#: ../../source/contents/essentials/parallel.md:69
+#, python-brace-format
+msgid ""
+"For a complete list of all modules and the description of their "
+"functionality, please refer to "
+"{ref}`sec:orcaarchitecture.components.components`."
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:71
+msgid ""
+"The efficiency of the parallel modules is such that for RI-DFT perhaps up to"
+" 16 processors are a good idea while for hybrid DFT and Hartree-Fock a few "
+"more processors are appropriate. Above this, the overhead becomes "
+"significant and the parallelization loses efficiency. Coupled-cluster "
+"calculations usually scale well up to at least 8 processors but probably it "
+"is also worthwhile to try 16."
+msgstr ""
+"并行模块的效率大致如下：对于 RI-DFT，使用至多 16 个处理器或许是不错的选择；对于杂化 DFT 和 Hartree-"
+"Fock，则适合再多用几个处理器。超过这一规模后，开销会变得显著，并行化效率随之下降。耦合簇计算通常至少在 8 个处理器上扩展性良好，但尝试 16 "
+"个处理器可能也是值得的。"
+
+#: ../../source/contents/essentials/parallel.md:74
+msgid "List of Multi-Process Modules"
+msgstr "多进程模块列表"
+
+#: ../../source/contents/essentials/parallel.md:77
+msgid "Numerical Gradients, Frequencies, Overtones-and-Combination-Bands"
+msgstr "数值梯度、振动频率、泛频与合频带"
+
+#: ../../source/contents/essentials/parallel.md:78
+msgid "VPT2"
+msgstr "VPT2"
+
+#: ../../source/contents/essentials/parallel.md:79
+msgid "NEB (Nudged Elastic Band)"
+msgstr "轻推弹性带（NEB）"
+
+#: ../../source/contents/essentials/parallel.md:80
+msgid "GOAT (Global Optimizer Algorithm)"
+msgstr "GOAT（全局优化算法）"
+
+#: ../../source/contents/essentials/parallel.md:83
+#, python-brace-format
+msgid ""
+"For numerical frequencies or gradient runs it makes sense to choose `NProcs "
+"= 4` or `8` times `6*Number of Atoms`. For VPT2 on larger systems you may "
+"well even try `16` times `6*Number of Atoms` - if you use multiple processes"
+" per displacement. Please check out section "
+"{ref}`sec:essentials.parallel.hints` for what you have to take care of for "
+"such calculations."
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:86
+msgid ""
+"Parallelization is a difficult undertaking and there are many different "
+"protocols that work differently for different machines. Please understand "
+"that we cannot provide support for each and every platform. We are trying "
+"our best to make the parallelization transparent and provide executables for"
+" various platforms but we cannot guarantee that they always work on every "
+"system. Please see the download information for details of the version."
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:90
+msgid "Hints on the Use of Parallel ORCA"
+msgstr "并行 ORCA 使用提示"
+
+#: ../../source/contents/essentials/parallel.md:92
+msgid ""
+"Many questions that are asked in the discussion forum deal with the parallel"
+" version of ORCA. Please understand that we cannot possibly provide one-on-"
+"one support for every parallel computer in the world. So, please make every "
+"effort to solve the technical problems locally together with your system "
+"administrator. Here are some explanations about what is special to the "
+"parallel version, which problems might arise from this and how to deal with "
+"them."
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:97
+msgid "Single Node Runs"
+msgstr "单节点运行"
+
+#: ../../source/contents/essentials/parallel.md:99
+msgid ""
+"Parallel ORCA can be used with OpenMPI (on Linux and MAC) or MS-MPI (on "
+"Windows) only. Please see the download information for details of the "
+"relevant OpenMPI version for your platform."
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:101
+msgid ""
+"The OpenMPI version is configurable in a large variety of ways, which cannot"
+" be covered here. For a more detailed explanation of all available options, "
+"cf. <http://www.open-mpi.org>"
+msgstr ""
+"OpenMPI 版本可以通过非常多种方式进行配置，此处无法一一涵盖。有关所有可用选项的更详细说明，请参见 <http://www.open-"
+"mpi.org>"
+
+#: ../../source/contents/essentials/parallel.md:103
+msgid ""
+"Please note that the OpenMPI version is dynamically linked, that is, it "
+"needs at runtime the OpenMPI libraries (and several other standard "
+"libraries). If you compile MPI on your own computer, you also need to have a"
+" Fortran compiler, as `mpirun` will contain Fortran bindings."
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:105
+msgid ""
+"Remember to set `PATH` and `LD_LIBRARY_PATH` to `mpirun` and the MPI "
+"libraries."
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:107
+msgid ""
+"Many problems arise because ORCA does not find its parallel executables. To "
+"avoid this, it is crucial to call ORCA with its complete pathname. The "
+"easiest and safest way to do so is to include the directory with the ORCA "
+"executables in your `$PATH`. Then start the calculation:"
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:118
+msgid ""
+"This seems redundant, but it really is important if you want to run a "
+"parallel calculation to call ORCA with the full path. Otherwise it will not "
+"be able to find the parallel executables."
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:120
+msgid ""
+"It is recommended to run ORCA in local (not NFS-mounted) scratch directories"
+" (`/tmp1` or `/usr/local` e.g.) and to renew these directories for each run "
+"to avoid confusion with left-overs of a previous run."
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:122
+msgid "It has proven convenient to use \"wrapper\" scripts. These scripts should"
+msgstr "事实证明，使用“wrapper”脚本非常方便。这些脚本应当："
+
+#: ../../source/contents/essentials/parallel.md:133
+msgid ""
+"A basic example of such a submission script for the parallel ORCA version is"
+" shown later in this section. This is for the Torque/PBS queuing system, "
+"running on Apple Mac OS X."
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:135
+msgid "Parallel ORCA distinguishes the following cases of disk availability:"
+msgstr "并行 ORCA 区分以下几种磁盘可用性情况："
+
+#: ../../source/contents/essentials/parallel.md:137
+msgid ""
+"each process works on its own (private) scratch directory (the data on this "
+"directory cannot be seen by any other process). This is flagged by "
+"**\"working on local scratch directories\"**"
+msgstr ""
+"每个进程在各自（私有）的临时目录上工作（该目录中的数据对任何其他进程均不可见）。这种情况以 **\"working on local scratch "
+"directories\"** 标记"
+
+#: ../../source/contents/essentials/parallel.md:138
+msgid ""
+"all processes work in a common scratch directory (all processes can see all "
+"file data). ORCA will distinguish two situations:"
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:139
+msgid ""
+"all processes are on the same node - flagged by **\"working on a common "
+"directory\"**"
+msgstr "所有进程位于同一节点上——以 **\"working on a common directory\"** 标记"
+
+#: ../../source/contents/essentials/parallel.md:140
+msgid ""
+"the processes are distributed over multiple nodes but accessing a shared "
+"filesystem - flagged by **\"working on a shared directory\"**"
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:141
+msgid ""
+"there are at least 2 groups of processes on different scratch directories, "
+"one of the groups consisting of more than 1 process - flagged by **\"working"
+" on distributed directories\"**"
+msgstr ""
+"在不同临时目录上至少存在 2 组进程，且其中一组包含多于 1 个进程——以 **\"working on distributed "
+"directories\"** 标记"
+
+#: ../../source/contents/essentials/parallel.md:143
+msgid ""
+"Parallel ORCA will find out which of these cases exists and will handle the "
+"I/O respectively. If ORCA states disk availability differently from what you"
+" would expect, check the number of available nodes and/or the distribution "
+"pattern (`fill_up` / `round_robin`)."
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:145
+msgid ""
+"It is possible to pass additional MPI parameters to `mpirun` by adding these"
+" arguments to the ORCA call - all arguments enclosed in a single pair of "
+"quotes:"
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:151
+msgid "or, for multiple arguments,"
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:160
+msgid "Multi-Node Runs - Remote Execution"
+msgstr "多节点运行——远程执行"
+
+#: ../../source/contents/essentials/parallel.md:162
+msgid ""
+"If parallel ORCA finds a file named `MyMol.nodes` in the directory where it "
+"is running, it will use the nodes listed in this file to start the processes"
+" on, provided your input file was `MyMol.inp`. You can use this file as your"
+" machinefile specifying your nodes, using the usual OpenMPI machinefile "
+"notation."
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:169
+msgid "or"
+msgstr "或"
+
+#: ../../source/contents/essentials/parallel.md:178
+msgid ""
+"If you run the parallel ORCA version on only one computer, you do not need "
+"to provide a nodefile, and neither have to enable an `rsh`/`ssh` access, as "
+"in this case the processes will simply be forked. If you start ORCA within a"
+" queueing system, you also do not need to provide a nodefile. The queueing "
+"system will care for it."
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:180
+msgid ""
+"If the ORCA environment variables are not equally defined on all "
+"participating compute nodes it might be advisable to export these variables."
+" This can be achieved by passing the following additional parameters to "
+"`mpirun` via the ORCA call:"
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:186
+msgid ""
+"OpenMPI requires that the `PATH` environment variable be set to find "
+"executables on remote nodes. As it is not always possible to change the "
+"startup scripts accordingly, OpenMPI provides the additional option "
+"`--prefix`. Calling ORCA and requesting multiple processes for the "
+"parallelized modules should then look like"
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:193
+msgid "if not started via a queueing system."
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:195
+msgid ""
+"As ORCA is dynamically linked it also needs to know the location of the ORCA"
+" libraries. This can be communicated via"
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:204
+msgid "Multi-Process Calculations"
+msgstr "多进程计算"
+
+#: ../../source/contents/essentials/parallel.md:206
+msgid ""
+"An additional remark on multi-process numerical calculations (frequencies, "
+"gradient, (hybrid) Hessian), VPT2, NEB, and GOAT:"
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:208
+msgid ""
+"The processes that execute these calculations do not work in parallel, but "
+"independently, often in a totally asynchronous manner. The numerical "
+"calculations will start as many processes as you dedicated for the parallel "
+"parts before and they will run on the same nodes. If your calculation runs "
+"on multiple nodes, you have to set the environment variable `RSH_COMMAND` to"
+" either `rsh` or `ssh`. If `RSH_COMMAND` is not defined, ORCA will abort. "
+"This prevents that all processes of a multi-node run are started on the "
+"master node."
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:210
+msgid ""
+"The parallelization of NumCalc has provides some additional flexibility. If "
+"before ORCA would start `NProcs` displacements with a single process each, "
+"the user can decide on how many processes should work together on a single "
+"displacement by additionally using the `NProcs_Group` keyword within the "
+"`%pal` block"
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:212
+msgid "For this the `NProcs` keyword got a sibling:"
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:221
+msgid ""
+"This setting will make ORCA use 32 processes, with 4 processes working on "
+"the same displacement, thus running 8 displacements simultaneously."
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:223
+msgid "The methods that can profit from this new feature are"
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:224
+msgid "all NumCalc methods: NumGrad, NumFreq, VPT2, Overtones, NEB, and GOAT"
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:225
+msgid ""
+"the analytical (parallel) Hessian, leading to a nice increase of parallel "
+"performance for really large calculations"
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:227
+msgid ""
+"It is highly recommended to choose `NProcs_Group` to be an integer divisor "
+"of `NProcs`."
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:229
+msgid ""
+"For convenience a respective flexible simple input keyword "
+"`!PAL<n>(<i>x<j>)` is available with $n \\geq 2$, $i,j \\geq 1$, $n = i "
+"\\times j$. Some examples are given below."
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:242
+msgid ""
+"`mpirun` automatically binds processes as of the start of the v1.8 series. "
+"For NumCalc this can result in all displacements being run on the same set "
+"of cores, leading to severe performance degradation. There are different "
+"workarounds for this:"
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:244
+msgid ""
+"You can switch off this behaviour by passing `--bind-to none` as an "
+"additional MPI parameter to ORCA."
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:245
+msgid ""
+"Alternatively you can disable the binding via environment setting: "
+"`OMPI_MCA_hwloc_base_binding_policy none`"
+msgstr "或者，也可以通过环境设置禁用绑定：`OMPI_MCA_hwloc_base_binding_policy none`"
+
+#: ../../source/contents/essentials/parallel.md:246
+msgid ""
+"The most efficient solution is to use a resource manager (such as SLURM, PBS"
+" or others) and make sure Open MPI was built to support it. These resource "
+"managers will make sure that each job will run on a different set of cores. "
+"This way you will have the advantage of binding without the problem of "
+"running multiple calculations on the same cores."
+msgstr ""
+"最有效的解决方案是使用资源管理器（如 SLURM、PBS 等），并确保 Open MPI "
+"在编译时已启用对它的支持。这些资源管理器会确保每个作业在不同的核心组上运行。这样，您既能获得进程绑定的好处，又不会出现在相同核心上运行多个计算的问题。"
+
+#: ../../source/contents/essentials/parallel.md:250
+msgid ""
+"If your system administration does not allow to connect via `rsh`/`ssh` to "
+"other compute nodes, you unfortunately cannot make use of parallel sub-"
+"calculations within NumCalc runs. This affects NEB as well as GOAT, VPT2, "
+"Overtone-and-Combination-Bands, and Numerical Frequencies and Gradients."
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:253
+msgid "Wrapper script to start ORCA"
+msgstr "用于启动 ORCA 的 wrapper 脚本"
+
+#: ../../source/contents/essentials/parallel.md:308
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/essentials/parallel.md:313
+msgid "Simple input keywords related to parallel and multi-process execution."
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:317
+#: ../../source/contents/essentials/parallel.md:334
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/essentials/parallel.md:318
+#: ../../source/contents/essentials/parallel.md:336
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/essentials/parallel.md:320
+msgid "`PAL<n>`"
+msgstr "`PAL<n>`"
+
+#: ../../source/contents/essentials/parallel.md:321
+msgid "Request n parallel processes. $n \\geq 2$."
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:323
+msgid "`PAL<n>(<i>x<j>)`"
+msgstr "`PAL<n>(<i>x<j>)`"
+
+#: ../../source/contents/essentials/parallel.md:324
+msgid "Run $i$ groups of $j$ workers. $n \\geq 2$, $i,j \\geq 1$, $n = i \\times j$"
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:330
+msgid ""
+"`%pal` block input keywords related to parallel and multi-process execution."
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:335
+msgid "Option"
+msgstr "选项"
+
+#: ../../source/contents/essentials/parallel.md:338
+msgid "`NProcs`"
+msgstr "`NProcs`"
+
+#: ../../source/contents/essentials/parallel.md:339
+#: ../../source/contents/essentials/parallel.md:343
+#: ../../source/contents/essentials/parallel.md:347
+msgid "`<int>`"
+msgstr "`<int>`"
+
+#: ../../source/contents/essentials/parallel.md:340
+msgid "Total number of parallel processes"
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:342
+msgid "`NProcs_World`"
+msgstr "`NProcs_World`"
+
+#: ../../source/contents/essentials/parallel.md:344
+msgid "Alias for the total number of parallel processes"
+msgstr ""
+
+#: ../../source/contents/essentials/parallel.md:346
+msgid "`NProcs_Group`"
+msgstr "`NProcs_Group`"
+
+#: ../../source/contents/essentials/parallel.md:348
+msgid ""
+"Number of parallel processes per sub-task in NumCalc-style group execution"
+msgstr ""

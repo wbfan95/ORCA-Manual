@@ -1,0 +1,381 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/essentials/stabilityanalysis.md:2
+msgid "SCF Stability Analysis"
+msgstr "SCF 稳定性分析"
+
+#: ../../source/contents/essentials/stabilityanalysis.md:6
+#, python-brace-format
+msgid ""
+"The SCF stability will give an indication whether the SCF solution is at a "
+"local minimum or a saddle "
+"point.{cite}`SeegerPopleXVIIIStability,AhlrichsDFTStability` It is available"
+" for RHF/RKS and UHF/UKS, as well as for general ROHF references in the "
+"Hartree--Fock treatment. The corresponding general ROKS stability and "
+"response formulation is not included in this implementation. In the latter "
+"case, the SCF is restarted by default using new unrestricted start orbitals "
+"if an instability was detected. For a demonstration, consider the following "
+"input:"
+msgstr ""
+
+#: ../../source/contents/essentials/stabilityanalysis.md:23
+#, python-brace-format
+msgid ""
+"The `HCORE` guess leads to a symmetric/restricted guess, which does not "
+"yield the unrestricted solution. The same is often true for other guess "
+"options. For more details on the stability analysis, see Section "
+"{ref}`sec:essentials.stabilityanalysis`."
+msgstr ""
+
+#: ../../source/contents/essentials/stabilityanalysis.md:25
+#, python-brace-format
+msgid ""
+"The SCF stability analysis evaluates the electronic Hessian (with respect to"
+" orbital rotations) at the point indicated by the SCF solution to determine "
+"the lowest eigenvalues of the Hessian. If one or more negative eigenvalues "
+"are found, the SCF solution corresponds to a saddle point and not a true "
+"local minimum in the space considered in the analysis. A typical case are "
+"stretched bonds of diatomics, where the symmetry of the initial guess leads "
+"to a restricted solution instead of the often preferred unrestricted one. "
+"Several spaces are theoretically possible{cite}`SeegerPopleXVIIIStability`. "
+"The stability matrix is constructed for the orbital-rotation space "
+"appropriate to the chosen reference. Restricted and unrestricted HF/KS and "
+"general ROHF references are supported; a general ROKS counterpart is not "
+"implemented. The details of the rotation space and of any subsequent restart"
+" depend on the reference type.{cite}`AhlrichsDFTStability` In the following,"
+" HF is used to indicate both HF and KS. Consider the following input (unless"
+" indicated otherwise, default values are shown):"
+msgstr ""
+
+#: ../../source/contents/essentials/stabilityanalysis.md:62
+#, python-brace-format
+msgid ""
+"The determination of the electronic Hessian is structurally comparable to "
+"the TDHF/CIS/TDDFT procedure. Thus, many options are very similar and the "
+"user is encouraged to read the section on TDDFT (Section "
+"{ref}`sec:spectroscopyproperties.tddft`) to clarify some of the options "
+"given here. Since one is usually only interested in the qualitative "
+"determination \"stable or not?\", three roots should be sufficient to find "
+"the lowest eigenvalue. By the same philosophy, `StabMaxDim`, `StabMaxIter`, "
+"`StabNGuess` and the convergence criteria were chosen. The parameter "
+"`StabLambda` refers to the $\\lambda$ of equation 37 of reference "
+"{cite}`SeegerPopleXVIIIStability`, which determines the mixing of the "
+"original SCF solution and the new orbitals to yield a new guess. Choosing "
+"this value is not trivial, since positive and negative values can lead to "
+"different new solutions (at least in principle). The convergence of the "
+"ensuing SCF depends on it, as well, since all SCF procedures require a "
+"sufficiently good guess to converge in a decent number of iterations (or "
+"even at all)."
+msgstr ""
+"电子 Hessian 的求解在结构上可与 TDHF/CIS/TDDFT 流程类比，因此许多选项非常相似，建议用户阅读 TDDFT "
+"一节（{ref}`sec:spectroscopyproperties.tddft`）以澄清此处给出的部分选项。由于通常只关心“稳定与否？”这一定性判断，三个根就足以找到最低本征值。基于同样的理念，我们选定了"
+" `StabMaxDim`、`StabMaxIter`、`StabNGuess` 以及收敛判据。参数 `StabLambda` 对应文献 "
+"{cite}`SeegerPopleXVIIIStability` 中方程 37 的 $\\lambda$，它决定原始 SCF "
+"解与新轨道之间的混合，从而产生新的初猜。这一取值的选择并非易事，因为正值和负值可能给出不同的新解（至少原则上如此）。随后 SCF "
+"的收敛也取决于它，因为所有 SCF 流程都需要足够好的初猜，才能在合理的迭代次数内收敛（甚至才能收敛）。"
+
+#: ../../source/contents/essentials/stabilityanalysis.md:64
+msgid ""
+"The orbital window and the energy window can be specified. Note that the "
+"`StabEWin` will be overridden by the appropriate `StabOrbWin` values. The "
+"automatic determination is also influenced by the `%method FrozenCore` "
+"settings. Tests have shown that significant curtailing of the actual orbital"
+" window can drastically influence the results to the point of qualitative "
+"failure."
+msgstr ""
+
+#: ../../source/contents/essentials/stabilityanalysis.md:66
+msgid "Current limitations on the method are:"
+msgstr "该方法目前存在的限制如下："
+
+#: ../../source/contents/essentials/stabilityanalysis.md:68
+#, python-brace-format
+msgid ""
+"Only single-point-like calculations are supported. For geometry "
+"optimizations etc., one must use the guess MORead feature "
+"{ref}`sec:essentials.initialguess` to employ the guess obtained here. "
+"Likewise, one must extract a geometry and run a separate calculation if one "
+"is interested in the SCF stability."
+msgstr ""
+"仅支持类似单点的计算。对于几何优化等任务，必须使用 MORead 初猜功能 {ref}`sec:essentials.initialguess` "
+"来采用此处得到的初猜。同样，如果关心 SCF 稳定性，也必须提取几何结构并单独运行计算。"
+
+#: ../../source/contents/essentials/stabilityanalysis.md:70
+msgid ""
+"As for TD-DFT, NORI, RIJONX, RIJCOSX, and RI-JK are supported for the "
+"applicable reference types. The RI-JK calculation can use direct or "
+"conventional integral handling as well as transformed MO intermediates."
+msgstr ""
+
+#: ../../source/contents/essentials/stabilityanalysis.md:72
+msgid ""
+"Other, more advanced features like finite-temperature calculations and "
+"relativistic calculations (beside ECPs) are not possible at this time."
+msgstr "其他更高级的功能，如有限温度计算和相对论计算（ECP 除外），目前尚不可用。"
+
+#: ../../source/contents/essentials/stabilityanalysis.md:74
+msgid ""
+"Overall, the user is cautioned against using the stability analysis blindly "
+"without critically evaluating the result in terms of energy difference and "
+"by investigating the orbitals (by the printout or by plotting). Its "
+"usefulness cannot be denied, but it is certainly not black-box."
+msgstr ""
+"总的来说，提醒用户不要盲目使用稳定性分析，而应结合能量差、并借助打印输出或作图来考察轨道，从而对结果进行审慎的评估。它的有用性毋庸置疑，但它显然不是一个黑箱。"
+
+#: ../../source/contents/essentials/stabilityanalysis.md:76
+msgid ""
+"An SCF stability analysis with default settings can be requested via "
+"`Stability`, `SCFStability`, `SCFStab` or `Stab` on the simple input line."
+msgstr ""
+
+#: ../../source/contents/essentials/stabilityanalysis.md:81
+msgid "RI-Transformed MO Integrals for Stability Analysis"
+msgstr ""
+
+#: ../../source/contents/essentials/stabilityanalysis.md:83
+msgid ""
+"The iterative stability eigenvalue calculation can reuse RI-transformed "
+"molecular-orbital integrals instead of forming its two-electron contribution"
+" in every matrix-vector product. Use `RITrafo(STAB)` (synonym "
+"`RI4IndexMO(STAB)`) for RI-approximated four-index MO integral blocks or "
+"`RI3IndexMO(STAB)` to retain metric-orthogonalized three-index MO "
+"intermediates. The corresponding `No...` options disable each selection. "
+"These switches affect only the stability analysis; `RITrafo`, `RI4IndexMO`, "
+"and `RI3IndexMO` without a suffix enable their route across the supported "
+"CIS, CP-SCF, and stability tasks. A suitable RI auxiliary basis, such as a "
+"`/JK` fitting basis for RI-JK, is required."
+msgstr ""
+
+#: ../../source/contents/essentials/stabilityanalysis.md:94
+msgid "For example:"
+msgstr "例如："
+
+#: ../../source/contents/essentials/stabilityanalysis.md:107
+#, python-brace-format
+msgid ""
+"The transformed-integral route incurs a transformation and storage cost, "
+"which is often repaid for medium-sized systems and many stability "
+"iterations. The direct calculation may be better for large active MO spaces "
+"or restricted memory. See {ref}`sec:essentials.ri.ritrafo` for the complete "
+"list of keywords and the differences between the three- and four-index "
+"representations."
+msgstr ""
+
+#: ../../source/contents/essentials/stabilityanalysis.md:115
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/essentials/stabilityanalysis.md:120
+msgid "Simple input keywords for the SCF stability analysis."
+msgstr ""
+
+#: ../../source/contents/essentials/stabilityanalysis.md:124
+#: ../../source/contents/essentials/stabilityanalysis.md:150
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/essentials/stabilityanalysis.md:125
+#: ../../source/contents/essentials/stabilityanalysis.md:152
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/essentials/stabilityanalysis.md:127
+msgid "`SCFStability`"
+msgstr "`SCFStability`"
+
+#: ../../source/contents/essentials/stabilityanalysis.md:128
+msgid "Activates the stability analysis with default settings"
+msgstr ""
+
+#: ../../source/contents/essentials/stabilityanalysis.md:129
+msgid "`Stability`"
+msgstr "`Stability`"
+
+#: ../../source/contents/essentials/stabilityanalysis.md:130
+#: ../../source/contents/essentials/stabilityanalysis.md:132
+#: ../../source/contents/essentials/stabilityanalysis.md:134
+msgid ""
+"Activates the stability analysis with default settings. Analogous to "
+"`SCFStability`."
+msgstr ""
+
+#: ../../source/contents/essentials/stabilityanalysis.md:131
+msgid "`SCFStab`"
+msgstr "`SCFStab`"
+
+#: ../../source/contents/essentials/stabilityanalysis.md:133
+msgid "`Stab`"
+msgstr "`Stab`"
+
+#: ../../source/contents/essentials/stabilityanalysis.md:135
+msgid "`RITrafo(STAB)`, `RI4IndexMO(STAB)`"
+msgstr "`RITrafo(STAB)`, `RI4IndexMO(STAB)`"
+
+#: ../../source/contents/essentials/stabilityanalysis.md:136
+msgid "Use RI-approximated four-index MO integrals for stability analysis"
+msgstr ""
+
+#: ../../source/contents/essentials/stabilityanalysis.md:137
+msgid "`RI3IndexMO(STAB)`"
+msgstr "`RI3IndexMO(STAB)`"
+
+#: ../../source/contents/essentials/stabilityanalysis.md:138
+msgid "Use transformed three-index RI MO intermediates for stability analysis"
+msgstr ""
+
+#: ../../source/contents/essentials/stabilityanalysis.md:139
+msgid "`NoRITrafo(STAB)`, `NoRI4IndexMO(STAB)`, `NoRI3IndexMO(STAB)`"
+msgstr "`NoRITrafo(STAB)`, `NoRI4IndexMO(STAB)`, `NoRI3IndexMO(STAB)`"
+
+#: ../../source/contents/essentials/stabilityanalysis.md:140
+msgid "Disable the corresponding transformed-integral route"
+msgstr ""
+
+#: ../../source/contents/essentials/stabilityanalysis.md:146
+#, python-format
+msgid ""
+"`%scf` block input keywords and options for the SCF stability analysis."
+msgstr ""
+
+#: ../../source/contents/essentials/stabilityanalysis.md:151
+msgid "Option"
+msgstr "选项"
+
+#: ../../source/contents/essentials/stabilityanalysis.md:154
+msgid "`StabPerform`"
+msgstr "`StabPerform`"
+
+#: ../../source/contents/essentials/stabilityanalysis.md:155
+#: ../../source/contents/essentials/stabilityanalysis.md:159
+msgid "`true`/`false`"
+msgstr "`true`/`false`"
+
+#: ../../source/contents/essentials/stabilityanalysis.md:156
+msgid "Activate/deactivate the SCF stability analysis"
+msgstr ""
+
+#: ../../source/contents/essentials/stabilityanalysis.md:158
+msgid "`StabRestartUHFifUnstable`"
+msgstr "`StabRestartUHFifUnstable`"
+
+#: ../../source/contents/essentials/stabilityanalysis.md:160
+msgid "Restart the UHF-SCF if unstable"
+msgstr ""
+
+#: ../../source/contents/essentials/stabilityanalysis.md:162
+msgid "`StabNRoots`"
+msgstr "`StabNRoots`"
+
+#: ../../source/contents/essentials/stabilityanalysis.md:163
+#: ../../source/contents/essentials/stabilityanalysis.md:167
+#: ../../source/contents/essentials/stabilityanalysis.md:171
+#: ../../source/contents/essentials/stabilityanalysis.md:175
+msgid "`<int>`"
+msgstr "`<int>`"
+
+#: ../../source/contents/essentials/stabilityanalysis.md:164
+msgid "Number of eigenpairs sought (default = `3`)"
+msgstr ""
+
+#: ../../source/contents/essentials/stabilityanalysis.md:166
+msgid "`StabMaxDim`"
+msgstr "`StabMaxDim`"
+
+#: ../../source/contents/essentials/stabilityanalysis.md:168
+msgid "Davidson expansion space = MaxDim * NRoots (default = `3`)"
+msgstr ""
+
+#: ../../source/contents/essentials/stabilityanalysis.md:170
+msgid "`StabMaxIter`"
+msgstr "`StabMaxIter`"
+
+#: ../../source/contents/essentials/stabilityanalysis.md:172
+msgid "Maximum number of Davidson iterations (default = `100`)"
+msgstr ""
+
+#: ../../source/contents/essentials/stabilityanalysis.md:174
+msgid "`StabNGuess`"
+msgstr "`StabNGuess`"
+
+#: ../../source/contents/essentials/stabilityanalysis.md:176
+msgid "Size of initial guess matrix: 4096 x 4096 (default = `4096`)"
+msgstr ""
+
+#: ../../source/contents/essentials/stabilityanalysis.md:178
+msgid "`StabDTol`"
+msgstr "`StabDTol`"
+
+#: ../../source/contents/essentials/stabilityanalysis.md:179
+#: ../../source/contents/essentials/stabilityanalysis.md:183
+msgid "`0.0001`"
+msgstr "`0.0001`"
+
+#: ../../source/contents/essentials/stabilityanalysis.md:180
+msgid "Convergence criterion from iteration to iteration"
+msgstr ""
+
+#: ../../source/contents/essentials/stabilityanalysis.md:182
+msgid "`StabRTol`"
+msgstr "`StabRTol`"
+
+#: ../../source/contents/essentials/stabilityanalysis.md:184
+msgid "Convergence criterion max residual norm"
+msgstr ""
+
+#: ../../source/contents/essentials/stabilityanalysis.md:186
+msgid "`StabLambda`"
+msgstr "`StabLambda`"
+
+#: ../../source/contents/essentials/stabilityanalysis.md:187
+msgid "`+0.5`"
+msgstr "`+0.5`"
+
+#: ../../source/contents/essentials/stabilityanalysis.md:188
+msgid "Mixing parameter"
+msgstr ""
+
+#: ../../source/contents/essentials/stabilityanalysis.md:190
+msgid "`StabOrbWin`"
+msgstr "`StabOrbWin`"
+
+#: ../../source/contents/essentials/stabilityanalysis.md:191
+msgid "`-1, -1, -1, -1, -1, -1, -1, -1 `"
+msgstr "`-1, -1, -1, -1, -1, -1, -1, -1 `"
+
+#: ../../source/contents/essentials/stabilityanalysis.md:192
+msgid ""
+"Defines the donor/acceptor spaces, 4 parameters for RHF, 8 paramters for UHF"
+" (4 alpha, 4 beta) orbital window, -1 refers to automatic determination"
+msgstr ""
+
+#: ../../source/contents/essentials/stabilityanalysis.md:194
+msgid "`StabEWin`"
+msgstr "`StabEWin`"
+
+#: ../../source/contents/essentials/stabilityanalysis.md:195
+msgid "`-5.0, 5.0`"
+msgstr "`-5.0, 5.0`"
+
+#: ../../source/contents/essentials/stabilityanalysis.md:196
+msgid "Lower and upper cutoff in Eh for automatic freezing"
+msgstr ""

@@ -1,0 +1,92 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/orcaarchitecture/conversionfactors.md:2
+msgid "Units and Conversion Factors"
+msgstr "单位与换算因子"
+
+#: ../../source/contents/orcaarchitecture/conversionfactors.md:6
+msgid ""
+"Internally the program uses atomic units. This means that the unit of energy"
+" is the Hartree (Eh) and the unit of length is the Bohr radius ($a_0$). The "
+"following conversion factors to other units are used:"
+msgstr ""
+"程序内部使用原子单位。这意味着能量单位为 Hartree（Eh），长度单位为 Bohr 半径（$a_0$）。使用以下换算因子将其换算为其他单位："
+
+#: ../../source/contents/orcaarchitecture/conversionfactors.md:11
+msgid "Conversion factors used in ORCA."
+msgstr ""
+
+#: ../../source/contents/orcaarchitecture/conversionfactors.md:15
+msgid "1 Eh"
+msgstr "1 Eh"
+
+#: ../../source/contents/orcaarchitecture/conversionfactors.md:16
+#: ../../source/contents/orcaarchitecture/conversionfactors.md:21
+#: ../../source/contents/orcaarchitecture/conversionfactors.md:26
+#: ../../source/contents/orcaarchitecture/conversionfactors.md:31
+#: ../../source/contents/orcaarchitecture/conversionfactors.md:36
+msgid "="
+msgstr "="
+
+#: ../../source/contents/orcaarchitecture/conversionfactors.md:17
+msgid "27.2113834 eV"
+msgstr "27.2113834 eV"
+
+#: ../../source/contents/orcaarchitecture/conversionfactors.md:20
+msgid "1 eV"
+msgstr "1 eV"
+
+#: ../../source/contents/orcaarchitecture/conversionfactors.md:22
+#, python-brace-format
+msgid "8065.54477 cm$^{-1}$"
+msgstr "8065.54477 cm$^{-1}$"
+
+#: ../../source/contents/orcaarchitecture/conversionfactors.md:23
+msgid "= 23.0605 $\\frac{\\text{kcal}}{\\text{mol}}$"
+msgstr ""
+
+#: ../../source/contents/orcaarchitecture/conversionfactors.md:25
+#, python-brace-format
+msgid "1 cm$^{-1}$"
+msgstr "1 cm$^{-1}$"
+
+#: ../../source/contents/orcaarchitecture/conversionfactors.md:27
+msgid "29979.2458 MHz"
+msgstr "29979.2458 MHz"
+
+#: ../../source/contents/orcaarchitecture/conversionfactors.md:30
+msgid "1 $a_0$"
+msgstr "1 $a_0$"
+
+#: ../../source/contents/orcaarchitecture/conversionfactors.md:32
+msgid "0.5291772083 Å"
+msgstr "0.5291772083 Å"
+
+#: ../../source/contents/orcaarchitecture/conversionfactors.md:35
+msgid "1 a.t.u."
+msgstr "1 a.t.u."
+
+#: ../../source/contents/orcaarchitecture/conversionfactors.md:37
+#, python-brace-format
+msgid "2.4188843 10$^{-17}$ s"
+msgstr "2.4188843 10$^{-17}$ s"

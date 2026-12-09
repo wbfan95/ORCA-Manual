@@ -1,0 +1,54 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/modelchemistries/mrcc.md:5
+msgid "Arbitrary Order Coupled-Cluster (MRCC interface)"
+msgstr "任意阶耦合簇（MRCC 接口）"
+
+#: ../../source/contents/modelchemistries/mrcc.md:6
+msgid ""
+"Various higher order theories (CC3, CISDT, CCSDTQ, MP4) are implemented "
+"using the [automatic code-generation](sec:modelchemistries.autoci). In "
+"addition,  ORCA features an interface to Kallay's powerful MRCC program. "
+"This program must be obtained separately. The interface is restricted to "
+"single point energies but can be used for rigid scan calculations or "
+"numerical frequencies."
+msgstr ""
+"多种高阶理论（CC3、CISDT、CCSDTQ、MP4）通过[自动代码生成](sec:modelchemistries.autoci)实现。此外，ORCA"
+" 还提供与 Kallay 功能强大的 MRCC 程序的接口。该程序需要单独获取。该接口仅限于单点能计算，但可用于刚性扫描计算或基于数值 Hessian "
+"的振动频率计算。"
+
+#: ../../source/contents/modelchemistries/mrcc.md:9
+msgid "The use of the interface is simple:"
+msgstr "该接口的使用很简单："
+
+#: ../../source/contents/modelchemistries/mrcc.md:27
+msgid "The Method string can be any of:"
+msgstr "Method 字符串可以是以下任意一种："
+
+#: ../../source/contents/modelchemistries/mrcc.md:42
+msgid ""
+"It is not a good idea, of course, to use this code for CCSD or CCSD(T) or "
+"CISD. Its real power lies in performing the higher order calculations. Open-"
+"shell calculations can presently not be done with the interface."
+msgstr ""
+"当然，用这个代码来做 CCSD、CCSD(T) 或 CISD 并不是好主意；它真正的威力在于执行更高阶的计算。目前尚无法用该接口进行开壳层计算。"

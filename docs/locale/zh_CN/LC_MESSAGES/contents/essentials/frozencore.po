@@ -1,0 +1,851 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/essentials/frozencore.md:2
+msgid "Frozen Core Options"
+msgstr "冻结芯选项"
+
+#: ../../source/contents/essentials/frozencore.md:6
+#, python-brace-format
+msgid ""
+"The frozen core (FC) approximation is usually applied in correlated "
+"calculation and consists in neglecting correlation effects for electrons in "
+"the low-lying core orbitals. The FC approximation and the number of core "
+"electrons per element can be adjusted in the `%method` block. The default "
+"number of core electrons per element is listed in "
+"{numref}`tab:essentials.frozencore.defaults`."
+msgstr ""
+
+#: ../../source/contents/essentials/frozencore.md:9
+msgid "Default values for number of frozen core electrons."
+msgstr "冻芯电子数的默认值。"
+
+#: ../../source/contents/essentials/frozencore.md:13
+msgid "H"
+msgstr "H"
+
+#: ../../source/contents/essentials/frozencore.md:30
+msgid "He"
+msgstr "He"
+
+#: ../../source/contents/essentials/frozencore.md:31
+#: ../../source/contents/essentials/frozencore.md:48
+#: ../../source/contents/essentials/frozencore.md:67
+#: ../../source/contents/essentials/frozencore.md:68
+msgid "0"
+msgstr "0"
+
+#: ../../source/contents/essentials/frozencore.md:49
+msgid "Li"
+msgstr "Li"
+
+#: ../../source/contents/essentials/frozencore.md:50
+msgid "Be"
+msgstr "Be"
+
+#: ../../source/contents/essentials/frozencore.md:61
+msgid "B"
+msgstr "B"
+
+#: ../../source/contents/essentials/frozencore.md:62
+msgid "C"
+msgstr "C"
+
+#: ../../source/contents/essentials/frozencore.md:63
+msgid "N"
+msgstr "N"
+
+#: ../../source/contents/essentials/frozencore.md:64
+msgid "O"
+msgstr "O"
+
+#: ../../source/contents/essentials/frozencore.md:65
+msgid "F"
+msgstr "F"
+
+#: ../../source/contents/essentials/frozencore.md:66
+msgid "Ne"
+msgstr "Ne"
+
+#: ../../source/contents/essentials/frozencore.md:79
+#: ../../source/contents/essentials/frozencore.md:80
+#: ../../source/contents/essentials/frozencore.md:81
+#: ../../source/contents/essentials/frozencore.md:82
+#: ../../source/contents/essentials/frozencore.md:83
+#: ../../source/contents/essentials/frozencore.md:84
+#: ../../source/contents/essentials/frozencore.md:103
+#: ../../source/contents/essentials/frozencore.md:104
+msgid "2"
+msgstr "2"
+
+#: ../../source/contents/essentials/frozencore.md:85
+msgid "Na"
+msgstr "Na"
+
+#: ../../source/contents/essentials/frozencore.md:86
+msgid "Mg"
+msgstr "Mg"
+
+#: ../../source/contents/essentials/frozencore.md:97
+msgid "Al"
+msgstr "Al"
+
+#: ../../source/contents/essentials/frozencore.md:98
+msgid "Si"
+msgstr "Si"
+
+#: ../../source/contents/essentials/frozencore.md:99
+msgid "P"
+msgstr "P"
+
+#: ../../source/contents/essentials/frozencore.md:100
+msgid "S"
+msgstr "S"
+
+#: ../../source/contents/essentials/frozencore.md:101
+msgid "Cl"
+msgstr "Cl"
+
+#: ../../source/contents/essentials/frozencore.md:102
+msgid "Ar"
+msgstr "Ar"
+
+#: ../../source/contents/essentials/frozencore.md:115
+#: ../../source/contents/essentials/frozencore.md:116
+#: ../../source/contents/essentials/frozencore.md:117
+#: ../../source/contents/essentials/frozencore.md:118
+#: ../../source/contents/essentials/frozencore.md:119
+#: ../../source/contents/essentials/frozencore.md:120
+#: ../../source/contents/essentials/frozencore.md:139
+#: ../../source/contents/essentials/frozencore.md:140
+#: ../../source/contents/essentials/frozencore.md:141
+#: ../../source/contents/essentials/frozencore.md:142
+#: ../../source/contents/essentials/frozencore.md:143
+#: ../../source/contents/essentials/frozencore.md:144
+#: ../../source/contents/essentials/frozencore.md:145
+#: ../../source/contents/essentials/frozencore.md:146
+#: ../../source/contents/essentials/frozencore.md:147
+#: ../../source/contents/essentials/frozencore.md:148
+#: ../../source/contents/essentials/frozencore.md:149
+#: ../../source/contents/essentials/frozencore.md:150
+msgid "10"
+msgstr "10"
+
+#: ../../source/contents/essentials/frozencore.md:121
+msgid "K"
+msgstr "K"
+
+#: ../../source/contents/essentials/frozencore.md:122
+msgid "Ca"
+msgstr "Ca"
+
+#: ../../source/contents/essentials/frozencore.md:123
+msgid "Sc"
+msgstr "Sc"
+
+#: ../../source/contents/essentials/frozencore.md:124
+msgid "Ti"
+msgstr "Ti"
+
+#: ../../source/contents/essentials/frozencore.md:125
+msgid "V"
+msgstr "V"
+
+#: ../../source/contents/essentials/frozencore.md:126
+msgid "Cr"
+msgstr "Cr"
+
+#: ../../source/contents/essentials/frozencore.md:127
+msgid "Mn"
+msgstr "Mn"
+
+#: ../../source/contents/essentials/frozencore.md:128
+msgid "Fe"
+msgstr "Fe"
+
+#: ../../source/contents/essentials/frozencore.md:129
+msgid "Co"
+msgstr "Co"
+
+#: ../../source/contents/essentials/frozencore.md:130
+msgid "Ni"
+msgstr "Ni"
+
+#: ../../source/contents/essentials/frozencore.md:131
+msgid "Cu"
+msgstr "Cu"
+
+#: ../../source/contents/essentials/frozencore.md:132
+msgid "Zn"
+msgstr "Zn"
+
+#: ../../source/contents/essentials/frozencore.md:133
+msgid "Ga"
+msgstr "Ga"
+
+#: ../../source/contents/essentials/frozencore.md:134
+msgid "Ge"
+msgstr "Ge"
+
+#: ../../source/contents/essentials/frozencore.md:135
+msgid "As"
+msgstr "As"
+
+#: ../../source/contents/essentials/frozencore.md:136
+msgid "Se"
+msgstr "Se"
+
+#: ../../source/contents/essentials/frozencore.md:137
+msgid "Br"
+msgstr "Br"
+
+#: ../../source/contents/essentials/frozencore.md:138
+msgid "Kr"
+msgstr "Kr"
+
+#: ../../source/contents/essentials/frozencore.md:151
+#: ../../source/contents/essentials/frozencore.md:152
+#: ../../source/contents/essentials/frozencore.md:153
+#: ../../source/contents/essentials/frozencore.md:154
+#: ../../source/contents/essentials/frozencore.md:155
+#: ../../source/contents/essentials/frozencore.md:156
+#: ../../source/contents/essentials/frozencore.md:175
+#: ../../source/contents/essentials/frozencore.md:176
+msgid "18"
+msgstr "18"
+
+#: ../../source/contents/essentials/frozencore.md:157
+msgid "Rb"
+msgstr "Rb"
+
+#: ../../source/contents/essentials/frozencore.md:158
+msgid "Sr"
+msgstr "Sr"
+
+#: ../../source/contents/essentials/frozencore.md:159
+msgid "Y"
+msgstr "Y"
+
+#: ../../source/contents/essentials/frozencore.md:160
+msgid "Zr"
+msgstr "Zr"
+
+#: ../../source/contents/essentials/frozencore.md:161
+msgid "Nb"
+msgstr "Nb"
+
+#: ../../source/contents/essentials/frozencore.md:162
+msgid "Mo"
+msgstr "Mo"
+
+#: ../../source/contents/essentials/frozencore.md:163
+msgid "Tc"
+msgstr "Tc"
+
+#: ../../source/contents/essentials/frozencore.md:164
+msgid "Ru"
+msgstr "Ru"
+
+#: ../../source/contents/essentials/frozencore.md:165
+msgid "Rh"
+msgstr "Rh"
+
+#: ../../source/contents/essentials/frozencore.md:166
+msgid "Pd"
+msgstr "Pd"
+
+#: ../../source/contents/essentials/frozencore.md:167
+msgid "Ag"
+msgstr "Ag"
+
+#: ../../source/contents/essentials/frozencore.md:168
+msgid "Cd"
+msgstr "Cd"
+
+#: ../../source/contents/essentials/frozencore.md:169
+msgid "In"
+msgstr "In"
+
+#: ../../source/contents/essentials/frozencore.md:170
+msgid "Sn"
+msgstr "Sn"
+
+#: ../../source/contents/essentials/frozencore.md:171
+msgid "Sb"
+msgstr "Sb"
+
+#: ../../source/contents/essentials/frozencore.md:172
+msgid "Te"
+msgstr "Te"
+
+#: ../../source/contents/essentials/frozencore.md:173
+msgid "I"
+msgstr "I"
+
+#: ../../source/contents/essentials/frozencore.md:174
+msgid "Xe"
+msgstr "Xe"
+
+#: ../../source/contents/essentials/frozencore.md:177
+#: ../../source/contents/essentials/frozencore.md:178
+#: ../../source/contents/essentials/frozencore.md:179
+#: ../../source/contents/essentials/frozencore.md:180
+#: ../../source/contents/essentials/frozencore.md:181
+#: ../../source/contents/essentials/frozencore.md:182
+#: ../../source/contents/essentials/frozencore.md:183
+#: ../../source/contents/essentials/frozencore.md:184
+#: ../../source/contents/essentials/frozencore.md:185
+#: ../../source/contents/essentials/frozencore.md:186
+msgid "28"
+msgstr "28"
+
+#: ../../source/contents/essentials/frozencore.md:187
+#: ../../source/contents/essentials/frozencore.md:188
+#: ../../source/contents/essentials/frozencore.md:189
+#: ../../source/contents/essentials/frozencore.md:190
+#: ../../source/contents/essentials/frozencore.md:191
+#: ../../source/contents/essentials/frozencore.md:192
+#: ../../source/contents/essentials/frozencore.md:211
+#: ../../source/contents/essentials/frozencore.md:212
+#: ../../source/contents/essentials/frozencore.md:213
+#: ../../source/contents/essentials/frozencore.md:304
+#: ../../source/contents/essentials/frozencore.md:305
+#: ../../source/contents/essentials/frozencore.md:306
+#: ../../source/contents/essentials/frozencore.md:307
+#: ../../source/contents/essentials/frozencore.md:308
+#: ../../source/contents/essentials/frozencore.md:309
+#: ../../source/contents/essentials/frozencore.md:310
+#: ../../source/contents/essentials/frozencore.md:311
+#: ../../source/contents/essentials/frozencore.md:312
+#: ../../source/contents/essentials/frozencore.md:313
+#: ../../source/contents/essentials/frozencore.md:314
+#: ../../source/contents/essentials/frozencore.md:315
+#: ../../source/contents/essentials/frozencore.md:316
+msgid "36"
+msgstr "36"
+
+#: ../../source/contents/essentials/frozencore.md:193
+msgid "Cs"
+msgstr "Cs"
+
+#: ../../source/contents/essentials/frozencore.md:194
+msgid "Ba"
+msgstr "Ba"
+
+#: ../../source/contents/essentials/frozencore.md:195
+msgid "La"
+msgstr "La"
+
+#: ../../source/contents/essentials/frozencore.md:196
+msgid "Hf"
+msgstr "Hf"
+
+#: ../../source/contents/essentials/frozencore.md:197
+msgid "Ta"
+msgstr "Ta"
+
+#: ../../source/contents/essentials/frozencore.md:198
+msgid "W"
+msgstr "W"
+
+#: ../../source/contents/essentials/frozencore.md:199
+msgid "Re"
+msgstr "Re"
+
+#: ../../source/contents/essentials/frozencore.md:200
+msgid "Os"
+msgstr "Os"
+
+#: ../../source/contents/essentials/frozencore.md:201
+msgid "Ir"
+msgstr "Ir"
+
+#: ../../source/contents/essentials/frozencore.md:202
+msgid "Pt"
+msgstr "Pt"
+
+#: ../../source/contents/essentials/frozencore.md:203
+msgid "Au"
+msgstr "Au"
+
+#: ../../source/contents/essentials/frozencore.md:204
+msgid "Hg"
+msgstr "Hg"
+
+#: ../../source/contents/essentials/frozencore.md:205
+msgid "Tl"
+msgstr "Tl"
+
+#: ../../source/contents/essentials/frozencore.md:206
+msgid "Pb"
+msgstr "Pb"
+
+#: ../../source/contents/essentials/frozencore.md:207
+msgid "Bi"
+msgstr "Bi"
+
+#: ../../source/contents/essentials/frozencore.md:208
+msgid "Po"
+msgstr "Po"
+
+#: ../../source/contents/essentials/frozencore.md:209
+msgid "At"
+msgstr "At"
+
+#: ../../source/contents/essentials/frozencore.md:210
+msgid "Rn"
+msgstr "Rn"
+
+#: ../../source/contents/essentials/frozencore.md:214
+#: ../../source/contents/essentials/frozencore.md:215
+#: ../../source/contents/essentials/frozencore.md:216
+#: ../../source/contents/essentials/frozencore.md:217
+#: ../../source/contents/essentials/frozencore.md:218
+#: ../../source/contents/essentials/frozencore.md:219
+#: ../../source/contents/essentials/frozencore.md:220
+#: ../../source/contents/essentials/frozencore.md:221
+#: ../../source/contents/essentials/frozencore.md:222
+#: ../../source/contents/essentials/frozencore.md:317
+msgid "46"
+msgstr "46"
+
+#: ../../source/contents/essentials/frozencore.md:223
+#: ../../source/contents/essentials/frozencore.md:224
+#: ../../source/contents/essentials/frozencore.md:225
+#: ../../source/contents/essentials/frozencore.md:226
+#: ../../source/contents/essentials/frozencore.md:227
+#: ../../source/contents/essentials/frozencore.md:228
+#: ../../source/contents/essentials/frozencore.md:247
+#: ../../source/contents/essentials/frozencore.md:248
+#: ../../source/contents/essentials/frozencore.md:249
+#: ../../source/contents/essentials/frozencore.md:340
+#: ../../source/contents/essentials/frozencore.md:341
+#: ../../source/contents/essentials/frozencore.md:342
+#: ../../source/contents/essentials/frozencore.md:343
+#: ../../source/contents/essentials/frozencore.md:344
+#: ../../source/contents/essentials/frozencore.md:345
+#: ../../source/contents/essentials/frozencore.md:346
+#: ../../source/contents/essentials/frozencore.md:347
+#: ../../source/contents/essentials/frozencore.md:348
+#: ../../source/contents/essentials/frozencore.md:349
+#: ../../source/contents/essentials/frozencore.md:350
+#: ../../source/contents/essentials/frozencore.md:351
+#: ../../source/contents/essentials/frozencore.md:352
+#: ../../source/contents/essentials/frozencore.md:353
+msgid "68"
+msgstr "68"
+
+#: ../../source/contents/essentials/frozencore.md:229
+msgid "Fr"
+msgstr "Fr"
+
+#: ../../source/contents/essentials/frozencore.md:230
+msgid "Ra"
+msgstr "Ra"
+
+#: ../../source/contents/essentials/frozencore.md:231
+msgid "Ac"
+msgstr "Ac"
+
+#: ../../source/contents/essentials/frozencore.md:232
+msgid "Rf"
+msgstr "Rf"
+
+#: ../../source/contents/essentials/frozencore.md:233
+msgid "Db"
+msgstr "Db"
+
+#: ../../source/contents/essentials/frozencore.md:234
+msgid "Sg"
+msgstr "Sg"
+
+#: ../../source/contents/essentials/frozencore.md:235
+msgid "Bh"
+msgstr "Bh"
+
+#: ../../source/contents/essentials/frozencore.md:236
+msgid "Hs"
+msgstr "Hs"
+
+#: ../../source/contents/essentials/frozencore.md:237
+msgid "Mt"
+msgstr "Mt"
+
+#: ../../source/contents/essentials/frozencore.md:238
+msgid "Ds"
+msgstr "Ds"
+
+#: ../../source/contents/essentials/frozencore.md:239
+msgid "Rg"
+msgstr "Rg"
+
+#: ../../source/contents/essentials/frozencore.md:240
+msgid "Cn"
+msgstr "Cn"
+
+#: ../../source/contents/essentials/frozencore.md:241
+msgid "Nh"
+msgstr ""
+
+#: ../../source/contents/essentials/frozencore.md:242
+msgid "Fl"
+msgstr ""
+
+#: ../../source/contents/essentials/frozencore.md:243
+msgid "Mc"
+msgstr ""
+
+#: ../../source/contents/essentials/frozencore.md:244
+msgid "Lv"
+msgstr ""
+
+#: ../../source/contents/essentials/frozencore.md:245
+msgid "Ts"
+msgstr ""
+
+#: ../../source/contents/essentials/frozencore.md:246
+msgid "Og"
+msgstr "Og"
+
+#: ../../source/contents/essentials/frozencore.md:250
+#: ../../source/contents/essentials/frozencore.md:251
+#: ../../source/contents/essentials/frozencore.md:252
+#: ../../source/contents/essentials/frozencore.md:253
+#: ../../source/contents/essentials/frozencore.md:254
+#: ../../source/contents/essentials/frozencore.md:255
+#: ../../source/contents/essentials/frozencore.md:256
+#: ../../source/contents/essentials/frozencore.md:257
+#: ../../source/contents/essentials/frozencore.md:258
+#: ../../source/contents/essentials/frozencore.md:259
+#: ../../source/contents/essentials/frozencore.md:260
+#: ../../source/contents/essentials/frozencore.md:261
+#: ../../source/contents/essentials/frozencore.md:262
+#: ../../source/contents/essentials/frozencore.md:263
+#: ../../source/contents/essentials/frozencore.md:264
+msgid "100"
+msgstr "100"
+
+#: ../../source/contents/essentials/frozencore.md:265
+msgid "&nbsp;"
+msgstr ""
+
+#: ../../source/contents/essentials/frozencore.md:283
+msgid "Lan."
+msgstr ""
+
+#: ../../source/contents/essentials/frozencore.md:286
+msgid "Ce"
+msgstr "Ce"
+
+#: ../../source/contents/essentials/frozencore.md:287
+msgid "Pr"
+msgstr "Pr"
+
+#: ../../source/contents/essentials/frozencore.md:288
+msgid "Nd"
+msgstr "Nd"
+
+#: ../../source/contents/essentials/frozencore.md:289
+msgid "Pm"
+msgstr "Pm"
+
+#: ../../source/contents/essentials/frozencore.md:290
+msgid "Sm"
+msgstr "Sm"
+
+#: ../../source/contents/essentials/frozencore.md:291
+msgid "Eu"
+msgstr "Eu"
+
+#: ../../source/contents/essentials/frozencore.md:292
+msgid "Gd"
+msgstr "Gd"
+
+#: ../../source/contents/essentials/frozencore.md:293
+msgid "Tb"
+msgstr "Tb"
+
+#: ../../source/contents/essentials/frozencore.md:294
+msgid "Dy"
+msgstr "Dy"
+
+#: ../../source/contents/essentials/frozencore.md:295
+msgid "Ho"
+msgstr "Ho"
+
+#: ../../source/contents/essentials/frozencore.md:296
+msgid "Er"
+msgstr "Er"
+
+#: ../../source/contents/essentials/frozencore.md:297
+msgid "Tm"
+msgstr "Tm"
+
+#: ../../source/contents/essentials/frozencore.md:298
+msgid "Yb"
+msgstr "Yb"
+
+#: ../../source/contents/essentials/frozencore.md:299
+msgid "Lu"
+msgstr "Lu"
+
+#: ../../source/contents/essentials/frozencore.md:319
+msgid "Act."
+msgstr ""
+
+#: ../../source/contents/essentials/frozencore.md:322
+msgid "Th"
+msgstr "Th"
+
+#: ../../source/contents/essentials/frozencore.md:323
+msgid "Pa"
+msgstr "Pa"
+
+#: ../../source/contents/essentials/frozencore.md:324
+msgid "U"
+msgstr "U"
+
+#: ../../source/contents/essentials/frozencore.md:325
+msgid "Np"
+msgstr "Np"
+
+#: ../../source/contents/essentials/frozencore.md:326
+msgid "Pu"
+msgstr "Pu"
+
+#: ../../source/contents/essentials/frozencore.md:327
+msgid "Am"
+msgstr "Am"
+
+#: ../../source/contents/essentials/frozencore.md:328
+msgid "Cm"
+msgstr "Cm"
+
+#: ../../source/contents/essentials/frozencore.md:329
+msgid "Bk"
+msgstr "Bk"
+
+#: ../../source/contents/essentials/frozencore.md:330
+msgid "Cf"
+msgstr "Cf"
+
+#: ../../source/contents/essentials/frozencore.md:331
+msgid "Es"
+msgstr "Es"
+
+#: ../../source/contents/essentials/frozencore.md:332
+msgid "Fm"
+msgstr "Fm"
+
+#: ../../source/contents/essentials/frozencore.md:333
+msgid "Md"
+msgstr "Md"
+
+#: ../../source/contents/essentials/frozencore.md:334
+msgid "No"
+msgstr "No"
+
+#: ../../source/contents/essentials/frozencore.md:335
+msgid "Lr"
+msgstr "Lr"
+
+#: ../../source/contents/essentials/frozencore.md:357
+msgid ""
+"For systems containing heavy elements, core electrons might have higher "
+"orbital energies compared to the orbital energies of valence MOs of some "
+"lighter elements. In that case, core electrons might be included in the "
+"correlation calculation, which ultimately leads to large errors in "
+"correlation energy. In order to prevent this, the MO ordering is checked: Do"
+" all lower energy MOs in the core region have core electron character, i.e. "
+"are they strongly localized on the individual elements? For post-(CAS)SCF "
+"calulations, this check is always performed both after the SCF calculation, "
+"and after the initial guess (because the SCF may be skipped with `!NoIter`)."
+" For other calculations, the check is off by default but may be switched on "
+"with the `CheckFrozenCore` keyword in the `%method` block. If core orbitals "
+"are found in the valence region, while more delocalized orbitals are found "
+"in the core region, the corresponding MO pairs are swapped. This behavior "
+"can be disabled using the `CorrectFrozenCore` keyword."
+msgstr ""
+"对于含重元素的体系，芯电子的轨道能量可能高于某些较轻元素价层 MO "
+"的轨道能量。在这种情况下，芯电子可能被纳入相关计算，最终导致相关能出现较大误差。为防止这种情况，程序会检查 MO 的排序：芯区域中所有能量较低的 MO "
+"是否都具有芯电子特征，即它们是否强烈定域于各个元素？对于后 (CAS)SCF 计算，该检查总是在 SCF 计算之后和初始猜测（初猜）之后进行（因为使用 "
+"`!NoIter` 可以跳过 SCF）。对于其他计算，该检查默认关闭，但可以通过 `%method` 块中的 `CheckFrozenCore` "
+"关键字打开。如果在价层区域发现了芯轨道，而在芯区域中发现的是更加离域的轨道，则会交换相应的 MO 对。可以使用 `CorrectFrozenCore` "
+"关键字禁用此行为。"
+
+#: ../../source/contents/essentials/frozencore.md:377
+msgid "The `FrozenCore` options are applied to all post Hartree-Fock methods."
+msgstr ""
+
+#: ../../source/contents/essentials/frozencore.md:379
+msgid ""
+"If including all electrons is desired, the `!NoFrozenCore` keyword can be "
+"simply inserted. For MP2: Frozen virtual orbitals are not allowed in "
+"gradient runs or geometry optimization!"
+msgstr "如果希望包含所有电子，只需插入 `!NoFrozenCore` 关键字即可。对于 MP2：在梯度计算或几何优化中不允许冻结虚轨道！"
+
+#: ../../source/contents/essentials/frozencore.md:381
+msgid ""
+"If ECPs are used, the number for `NewNCore` has to include the electrons "
+"represented by the ECPs as well. E.g. if an element is supposed to have 60 "
+"electrons in the ECP and additional 8 electrons should be frozen in the "
+"correlation calculation, `NewNCore` should be 68."
+msgstr ""
+
+#: ../../source/contents/essentials/frozencore.md:383
+msgid ""
+"In ORCA we use rather conservative frozencore settings, i. e. a large number"
+" of electrons are included in the correlation treatment. Therefore, we "
+"recommend to use properly optimized correlating basis functions in all "
+"cases, such as the cc-pwCVXZ basis sets."
+msgstr ""
+"在 ORCA 中，我们使用相当保守的冻芯设置，即有大量电子被纳入相关处理。因此，我们建议在所有情况下都使用经过适当优化的相关基函数，例如 cc-"
+"pwCVXZ 基组。"
+
+#: ../../source/contents/essentials/frozencore.md:385
+#, python-brace-format
+msgid ""
+"For DLPNO calculations the virtual space for core-core and core-valence "
+"correlation is adjusted by default, which is described in detail in "
+"section {ref}`sec:modelchemistries.mdci.dlpnocorepno`."
+msgstr ""
+"对于 DLPNO 计算，芯-芯和芯-价相关的虚空间默认会被调整，这在 "
+"{ref}`sec:modelchemistries.mdci.dlpnocorepno` 一节中有详细描述。"
+
+#: ../../source/contents/essentials/frozencore.md:387
+#, python-brace-format
+msgid ""
+"In general, `NewNCore` only has an effect in calculations with "
+"`FC_ELECTRONS`. In calculations using the DLPNO approximation (except DLPNO-"
+"NEVPT2), `NewNCore` has also an effect in the other cases, as is described "
+"in section {ref}`sec:modelchemistries.mdci.dlpnocorepno`."
+msgstr ""
+"一般而言，`NewNCore` 只在使用 `FC_ELECTRONS` 的计算中起作用。在使用 DLPNO 近似的计算中（DLPNO-NEVPT2 "
+"除外），`NewNCore` 在其他情况下也会起作用，详见 {ref}`sec:modelchemistries.mdci.dlpnocorepno` "
+"一节。"
+
+#: ../../source/contents/essentials/frozencore.md:389
+#, python-brace-format
+msgid ""
+"Double-hybrid density functional "
+"(section {ref}`sec:modelchemistries.dft.doublehybriddft`) calculations by "
+"default use the FrozenCore option for the perturbative part, as is the case "
+"for MP2."
+msgstr ""
+"双杂化（DH）密度泛函（见 {ref}`sec:modelchemistries.dft.doublehybriddft` "
+"一节）的计算默认在微扰部分使用 FrozenCore 选项，与 MP2 的情况相同。"
+
+#: ../../source/contents/essentials/frozencore.md:393
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/essentials/frozencore.md:398
+msgid ""
+"`%method` block input keywords and options related to frozen core handling."
+msgstr ""
+
+#: ../../source/contents/essentials/frozencore.md:402
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/essentials/frozencore.md:403
+msgid "Option"
+msgstr "选项"
+
+#: ../../source/contents/essentials/frozencore.md:404
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/essentials/frozencore.md:406
+msgid "`FrozenCore`"
+msgstr "`FrozenCore`"
+
+#: ../../source/contents/essentials/frozencore.md:407
+msgid "`FC_ELECTRONS`"
+msgstr "`FC_ELECTRONS`"
+
+#: ../../source/contents/essentials/frozencore.md:408
+msgid "Freeze all core electrons"
+msgstr ""
+
+#: ../../source/contents/essentials/frozencore.md:411
+msgid "`FC_EWIN`"
+msgstr "`FC_EWIN`"
+
+#: ../../source/contents/essentials/frozencore.md:412
+msgid ""
+"Freeze selected core electrons using an energy window (e.g. for MP2: `%mp2 "
+"EWin EMin,EMax`)"
+msgstr ""
+
+#: ../../source/contents/essentials/frozencore.md:415
+msgid "`FC_NONE`"
+msgstr "`FC_NONE`"
+
+#: ../../source/contents/essentials/frozencore.md:416
+msgid "Disable the frozen core approximation"
+msgstr ""
+
+#: ../../source/contents/essentials/frozencore.md:419
+msgid "`-n`"
+msgstr "`-n`"
+
+#: ../../source/contents/essentials/frozencore.md:420
+msgid "Freeze a total of `n` electrons"
+msgstr ""
+
+#: ../../source/contents/essentials/frozencore.md:422
+msgid "`NewNCore`"
+msgstr "`NewNCore`"
+
+#: ../../source/contents/essentials/frozencore.md:423
+msgid "`<element> <n>`"
+msgstr "`<element> <n>`"
+
+#: ../../source/contents/essentials/frozencore.md:424
+msgid ""
+"Set the number of frozen core electrons for a specific element (e.g. `Bi "
+"68`)"
+msgstr ""
+
+#: ../../source/contents/essentials/frozencore.md:426
+msgid "`CheckFrozenCore`"
+msgstr "`CheckFrozenCore`"
+
+#: ../../source/contents/essentials/frozencore.md:427
+#: ../../source/contents/essentials/frozencore.md:431
+msgid "`true`/`false`"
+msgstr "`true`/`false`"
+
+#: ../../source/contents/essentials/frozencore.md:428
+msgid ""
+"Check whether frozen core orbitals are ordered correctly. Default: `true` "
+"only for post-(CAS)SCF calculations"
+msgstr ""
+
+#: ../../source/contents/essentials/frozencore.md:430
+msgid "`CorrectFrozenCore`"
+msgstr "`CorrectFrozenCore`"
+
+#: ../../source/contents/essentials/frozencore.md:432
+msgid "Rotate valence orbitals out of the core region if necessary"
+msgstr ""

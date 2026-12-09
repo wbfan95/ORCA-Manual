@@ -1,0 +1,196 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/spectroscopyproperties/dleom.md:5
+msgid "Excited States via PNO-based coupled cluster"
+msgstr "基于 PNO 耦合簇的激发态"
+
+#: ../../source/contents/spectroscopyproperties/dleom.md:7
+msgid ""
+"Despite the successes of the DLPNO-CC approximation for ground states,  the "
+"use of PNOs for excited states has been less fruitful. Defining a  PNO-based"
+" scheme for excited states that maintains the balance between  speed and "
+"accuracy observed for ground states is not straightforward.  As an "
+"intermediate solution, the basis for ground-state DLPNO quantities  is "
+"transformed back to the canonical basis and used within the canonical  EOM "
+"routine. This procedure is justified, as the main bottleneck of the  EOM-"
+"CCSD or STEOM-CCSD methods lies in the ground-state calculation.  "
+"Approximating the ground-state CCSD amplitudes with MP2 amplitudes is also  "
+"possible, as done in the EOM-CCSD(2) approach. However, it is not reliable  "
+"and can lead to large errors when the reference HF wave function does not  "
+"provide a reasonable zeroth-order approximation to the ground-state wave  "
+"function. Note that the back-transformed PNO scheme (bt-PNO) described here"
+"  is available for both open-shell (UHF (QROs) or ROHF reference) and  "
+"closed-shell (RHF reference) systems."
+msgstr ""
+"尽管 DLPNO-CC 近似在基态计算中取得了成功，但将 PNO 用于激发态的效果却不尽如人意。要为激发态定义一种能保持基态计算中速度与精度平衡的基于 "
+"PNO 的方案并不容易。作为一种折中方案，基态 DLPNO 量的基被回变换到正则基，并在正则 EOM 程序中使用。这一做法是合理的，因为 EOM-"
+"CCSD 或 STEOM-CCSD 方法的主要瓶颈在于基态计算。也可以像 EOM-CCSD(2) 方法那样用 MP2 振幅近似基态 CCSD "
+"振幅，但这并不可靠，当参考 HF 波函数不能为基态波函数提供合理的零级近似时，可能导致较大误差。注意，这里介绍的回变换 PNO 方案（bt-"
+"PNO）既可用于开壳层体系（UHF（QRO）或 ROHF 参考），也可用于闭壳层体系（RHF 参考）。"
+
+#: ../../source/contents/spectroscopyproperties/dleom.md:24
+msgid "General Description"
+msgstr "总体描述"
+
+#: ../../source/contents/spectroscopyproperties/dleom.md:26
+msgid ""
+"The back-transformation of the ground-state DLPNO-CCSD amplitudes to the  "
+"virtual space involves three steps. The amplitudes in the PNO basis are "
+"first  converted to the PAO basis, then to the atomic orbital (AO) basis, "
+"and finally  to the canonical MO basis[640]. For example, in the closed-"
+"shell case, we have"
+msgstr ""
+"将基态 DLPNO-CCSD 振幅回变换到虚空间包括三个步骤：PNO 基下的振幅先转换到 PAO 基，再转换到原子轨道（AO）基，最后转换到正则 MO "
+"基[640]。例如，在闭壳层情形下，有"
+
+#: ../../source/contents/spectroscopyproperties/dleom.md:31
+msgid ""
+"d_{\\tilde{\\mu}\\tilde{a}_{ij} }^{ij}T^{ij}_{\\tilde{a}_{ij}\\tilde{b}_{ij} }d_{\\tilde{b}_{ij}\\tilde{\\mu} }^{ij} \\Rightarrow\n"
+"L_{\\mu\\tilde{\\mu} }^{ij}T^{ij}_{\\tilde{\\mu}\\tilde{\\nu} }L_{\\tilde{\\nu}\\nu}^{ij} \\Rightarrow\n"
+"C_{a\\mu }^{ij}T^{ij}_{\\mu\\nu}C_{\\nu b}^{ij} \\Rightarrow\n"
+"T^{ij}_{ab},"
+msgstr ""
+"d_{\\tilde{\\mu}\\tilde{a}_{ij} }^{ij}T^{ij}_{\\tilde{a}_{ij}\\tilde{b}_{ij} }d_{\\tilde{b}_{ij}\\tilde{\\mu} }^{ij} \\Rightarrow\n"
+"L_{\\mu\\tilde{\\mu} }^{ij}T^{ij}_{\\tilde{\\mu}\\tilde{\\nu} }L_{\\tilde{\\nu}\\nu}^{ij} \\Rightarrow\n"
+"C_{a\\mu }^{ij}T^{ij}_{\\mu\\nu}C_{\\nu b}^{ij} \\Rightarrow\n"
+"T^{ij}_{ab},"
+
+#: ../../source/contents/spectroscopyproperties/dleom.md:36
+msgid ""
+"d_{\\tilde{\\mu}\\tilde{a}_{ii} }^{i}T^{i}_{\\tilde{a}_{ii} } \\Rightarrow\n"
+"L_{\\mu\\tilde{\\mu} }^{i}T^{i}_{\\tilde{\\mu} } \\Rightarrow\n"
+"C_{a\\mu }^{i}T^{i}_{\\mu} \\Rightarrow\n"
+"T^{i}_{a},"
+msgstr ""
+"d_{\\tilde{\\mu}\\tilde{a}_{ii} }^{i}T^{i}_{\\tilde{a}_{ii} } \\Rightarrow\n"
+"L_{\\mu\\tilde{\\mu} }^{i}T^{i}_{\\tilde{\\mu} } \\Rightarrow\n"
+"C_{a\\mu }^{i}T^{i}_{\\mu} \\Rightarrow\n"
+"T^{i}_{a},"
+
+#: ../../source/contents/spectroscopyproperties/dleom.md:41
+#, python-brace-format
+msgid ""
+"The AO basis functions are denoted as $\\mu,\\nu,\\ldots$, while "
+"$\\tilde{\\mu},\\tilde{\\nu},\\ldots$ refers to PAOs. The missing pairs are "
+"treated using MP2 amplitudes. If all the thresholds are set to zero, the "
+"back-transformed amplitudes match exactly with the canonical RI-EOM-CCSD "
+"ones. On the other hand, when all the thresholds are made infinitely tight, "
+"one obtains the EOM-CCSD(2) results. This PNO-based excited state approach "
+"is available for all the flavors of EOM-CCSD and for STEOM-CCSD in both "
+"open- and closed-shell systems."
+msgstr ""
+"AO 基函数记作 $\\mu,\\nu,\\ldots$，而 $\\tilde{\\mu},\\tilde{\\nu},\\ldots$ 指 "
+"PAO。缺失的对用 MP2 振幅处理。若所有阈值都设为零，回变换振幅与正则 RI-EOM-CCSD 振幅完全一致；反之，当所有阈值取得无限紧时，则得到 "
+"EOM-CCSD(2) 的结果。这种基于 PNO 的激发态方法可用于所有类型的 EOM-CCSD 以及 STEOM-"
+"CCSD，且同时适用于开壳层和闭壳层体系。"
+
+#: ../../source/contents/spectroscopyproperties/dleom.md:50
+msgid ""
+"Below, we list all the parameters that influence the DLPNO-CCSD-based "
+"excited state calculations"
+msgstr "下面列出影响基于 DLPNO-CCSD 的激发态计算的所有参数"
+
+#: ../../source/contents/spectroscopyproperties/dleom.md:64
+msgid "Reference State Energy"
+msgstr "参考态能量"
+
+#: ../../source/contents/spectroscopyproperties/dleom.md:66
+msgid ""
+"It should be noted that the reference energy for PNO-based EOM-CCSD or  "
+"STEOM-CCSD differs slightly from the energy printed for a converged ground-"
+"state  DLPNO-CCSD calculation, as it includes perturbative corrections for "
+"various  truncated quantities."
+msgstr ""
+"应当注意，基于 PNO 的 EOM-CCSD 或 STEOM-CCSD 的参考能量与收敛的基态 DLPNO-CCSD "
+"计算打印的能量略有不同，因为它包含对各种截断量的微扰校正。"
+
+#: ../../source/contents/spectroscopyproperties/dleom.md:83
+msgid ""
+"In the bt-PNO-EOM-CCSD scheme, the CI-like excited state treatment of the "
+"reference state is defined by back-transformed DLPNO amplitudes (or MP2 "
+"amplitudes for the weak pairs). The energy corresponding to this set of "
+"amplitude is printed at the beginning of the EOM calculations."
+msgstr ""
+"在 bt-PNO-EOM-CCSD 方案中，参考态的类 CI 激发态处理由回变换的 DLPNO 振幅（弱对则用 MP2 "
+"振幅）定义。与这组振幅对应的能量会在 EOM 计算开始时打印出来。"
+
+#: ../../source/contents/spectroscopyproperties/dleom.md:95
+msgid ""
+"Therefore, to calculate the total energy of an excited (ionized or electron "
+"attached) state, one needs to add the excitation energy to the reference "
+"state energy in bt-PNO-EOM-CCSD."
+msgstr "因此，要计算激发态（电离态或电子附着态）的总能量，需要把激发能加到 bt-PNO-EOM-CCSD 的参考态能量上。"
+
+#: ../../source/contents/spectroscopyproperties/dleom.md:100
+msgid "Use of Local Orbitals"
+msgstr "局域轨道的使用"
+
+#: ../../source/contents/spectroscopyproperties/dleom.md:102
+msgid ""
+"The use of local orbitals makes it difficult to follow a particular guess  "
+"vector during the Davidson diagonalization process in EOM-CC and STEOM-CC.  "
+"Therefore, it is advisable to recanonicalize the occupied orbitals after  "
+"the ground-state DLPNO-CCSD calculation by setting DoRECAN to true (this  is"
+" only relevant for the closed-shell RHF implementation). It is important  to"
+" note that recanonicalization does not affect the EOM-CCSD energies.  "
+"However, STEOM-CC energies are not invariant to orbital rotations and may  "
+"differ slightly between local and canonical orbitals. In the open-shell  bt-"
+"PNO implementation, a different procedure is followed: all quantities  are "
+"transformed to the delocalized basis before proceeding with the  back-"
+"transformation and the excited-state calculation."
+msgstr ""
+"使用局域轨道时，在 EOM-CC 和 STEOM-CC 的 Davidson 对角化过程中难以跟随特定的猜测向量。因此，建议在基态 DLPNO-CCSD"
+" 计算之后，通过将 DoRECAN 设为 true 对占据轨道重新正则化（这只与闭壳层 RHF 实现有关）。需要注意的是，重新正则化不影响 EOM-"
+"CCSD 能量；但 STEOM-CC 能量对轨道旋转并非不变，在局域轨道和正则轨道下可能略有差异。在开壳层 bt-PNO "
+"实现中，采用另一种流程：先把所有量变换到离域基，然后再进行回变换和激发态计算。"
+
+#: ../../source/contents/spectroscopyproperties/dleom.md:115
+msgid "Some tips and tricks for bt-PNO calculations"
+msgstr "bt-PNO 计算的一些技巧"
+
+#: ../../source/contents/spectroscopyproperties/dleom.md:117
+#, python-brace-format
+msgid ""
+"The bt-PNO scheme with tightPNO settings gives results, which are within "
+"0.01 eV of the canonical EOM-CCSD numbers, at a fraction of the "
+"computational cost{cite}`Dutta2016PNO`. So, use of bt-PNO scheme is always "
+"preferable over canonical calculations."
+msgstr ""
+"采用 tightPNO 设置的 bt-PNO 方案，能以计算成本的一小部分给出与正则 EOM-CCSD 结果相差在 0.01 eV "
+"以内的结果{cite}`Dutta2016PNO`。因此，与正则计算相比，始终更推荐使用 bt-PNO 方案。"
+
+#: ../../source/contents/spectroscopyproperties/dleom.md:122
+msgid ""
+"In the case of an RHF reference, one should set 'DLPNOLINEAR true' and "
+"'NEWDOMAINS true' in the mdci block input to use the 2015 fully linear "
+"scaling implementation, which is more robust than the 2013 implementation "
+"used as default in bt-PNO scheme."
+msgstr ""
+"对于 RHF 参考，应在 mdci 块输入中设置 'DLPNOLINEAR true' 和 'NEWDOMAINS true'，以使用 2015 "
+"年的完全线性标度实现，它比 bt-PNO 方案中默认使用的 2013 年实现更加稳健。"
+
+#: ../../source/contents/spectroscopyproperties/dleom.md:127
+msgid ""
+"The transition moment in bt-PNO-EOM (RHF only) and bt-PNO-STEOM (RHF, UHF "
+"(QROs) or ROHF) is only available using the linear approximation."
+msgstr "bt-PNO-EOM（仅 RHF）和 bt-PNO-STEOM（RHF、UHF（QRO）或 ROHF）中的跃迁矩只能用线性近似得到。"

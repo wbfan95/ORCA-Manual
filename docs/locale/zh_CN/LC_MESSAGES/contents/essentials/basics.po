@@ -1,0 +1,338 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/essentials/basics.md:4
+msgid "Basic Calculation Settings"
+msgstr "基本计算设置"
+
+#: ../../source/contents/essentials/basics.md:10
+msgid "Run Types"
+msgstr "运行类型"
+
+#: ../../source/contents/essentials/basics.md:12
+msgid ""
+"The type of calculation to be performed can be chosen  via the simple input "
+"-- for example, `! Opt` -- or via the `RunTyp` variable in `%method`:"
+msgstr "要执行的计算类型可以通过简单输入——例如 `! Opt`——或通过 `%method` 中的 `RunTyp` 变量来选择："
+
+#: ../../source/contents/essentials/basics.md:22
+#, python-brace-format
+msgid ""
+"The full list of available run types is given in "
+"{numref}`sec:essentials.basics.keywords`. Note that some run types are "
+"triggered automatically under certain conditions and cannot be requested "
+"explicitly via the `RunTyp` keyword."
+msgstr ""
+"可用运行类型的完整列表见 "
+"{numref}`sec:essentials.basics.keywords`。请注意，某些运行类型会在特定条件下自动触发，无法通过 `RunTyp`"
+" 关键字显式请求。"
+
+#: ../../source/contents/essentials/basics.md:28
+msgid "Method Classes"
+msgstr "方法类别"
+
+#: ../../source/contents/essentials/basics.md:29
+msgid ""
+"ORCA provides several classes of methods:  Hartree--Fock (HF), Density "
+"functional theory (DFT),  semi-empirical methods based on the NDDO approach,"
+" etc. This choice is controlled via the simple input, e.g. `!HF`, or via the"
+" `method` variable in the `%method` block:"
+msgstr ""
+"ORCA 提供了几类方法：哈特里-福克（HF）、密度泛函理论（DFT）、基于 NDDO 方法的半经验方法等。这一选择通过简单输入（如 `!HF`）或 "
+"`%method` 块中的 `method` 变量来控制："
+
+#: ../../source/contents/essentials/basics.md:41
+#, python-brace-format
+msgid ""
+"The list of available methods is given in "
+"{numref}`sec:essentials.basics.keywords`."
+msgstr "可用方法的列表见 {numref}`sec:essentials.basics.keywords`。"
+
+#: ../../source/contents/essentials/basics.md:45
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/essentials/basics.md:50
+msgid "Simple input keywords for basic calculation settings."
+msgstr "用于基本计算设置的简单输入关键字。"
+
+#: ../../source/contents/essentials/basics.md:53
+#: ../../source/contents/essentials/basics.md:106
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/essentials/basics.md:54
+#: ../../source/contents/essentials/basics.md:108
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/essentials/basics.md:55
+#, python-brace-format
+msgid "{cspan}`1` *Run Types*"
+msgstr "{cspan}`1` *运行类型*"
+
+#: ../../source/contents/essentials/basics.md:56
+#: ../../source/contents/essentials/basics.md:110
+msgid "`Energy`"
+msgstr "`Energy`"
+
+#: ../../source/contents/essentials/basics.md:57
+#: ../../source/contents/essentials/basics.md:111
+msgid ""
+"Single point energy calculation (Default. Aliases: `SinglePoint`, `SP`)"
+msgstr "单点能量计算（默认。别名：`SinglePoint`、`SP`）"
+
+#: ../../source/contents/essentials/basics.md:58
+msgid "`EnGrad`"
+msgstr "`EnGrad`"
+
+#: ../../source/contents/essentials/basics.md:59
+msgid "Single point energy and gradient calculation (Alias: `EnergyGrad`)"
+msgstr "单点能量与梯度计算（别名：`EnergyGrad`）"
+
+#: ../../source/contents/essentials/basics.md:60
+#: ../../source/contents/essentials/basics.md:116
+msgid "`Opt`"
+msgstr "`Opt`"
+
+#: ../../source/contents/essentials/basics.md:61
+#, python-brace-format
+msgid ""
+"[Geometry optimization](sec:structurereactivity.optimization), see also "
+"{numref}`tab:structurereactivity.optimization.keywords.simple`"
+msgstr ""
+"[几何优化](sec:structurereactivity.optimization)，另见 "
+"{numref}`tab:structurereactivity.optimization.keywords.simple`"
+
+#: ../../source/contents/essentials/basics.md:63
+msgid "`MD`"
+msgstr "`MD`"
+
+#: ../../source/contents/essentials/basics.md:64
+msgid "[Molecular dynamics simulation](sec:moldyn)"
+msgstr "[分子动力学模拟](sec:moldyn)"
+
+#: ../../source/contents/essentials/basics.md:65
+#: ../../source/contents/essentials/basics.md:124
+msgid "`CIM`"
+msgstr "`CIM`"
+
+#: ../../source/contents/essentials/basics.md:66
+#: ../../source/contents/essentials/basics.md:125
+msgid "[Cluster-in-molecules](sec:modelchemistries.mdci.cim) calculation"
+msgstr "[Cluster-in-molecules（分子中簇）](sec:modelchemistries.mdci.cim)计算"
+
+#: ../../source/contents/essentials/basics.md:67
+msgid "`PrintThermoChem`"
+msgstr "`PrintThermoChem`"
+
+#: ../../source/contents/essentials/basics.md:68
+msgid ""
+"[Thermochemistry calculation](sec:structurereactivity.thermochemistry)  from"
+" previously calculated Hessian"
+msgstr "[热化学计算](sec:structurereactivity.thermochemistry)（基于先前计算的 Hessian 矩阵）"
+
+#: ../../source/contents/essentials/basics.md:70
+msgid "`PropertiesOnly`"
+msgstr "`PropertiesOnly`"
+
+#: ../../source/contents/essentials/basics.md:71
+msgid ""
+"[Compute properties](sec:spectroscopyproperties.properties.proponly) from "
+"previously calculated densities"
+msgstr "[计算性质](sec:spectroscopyproperties.properties.proponly)（基于先前计算的密度）"
+
+#: ../../source/contents/essentials/basics.md:73
+msgid "`Docker`"
+msgstr "`Docker`"
+
+#: ../../source/contents/essentials/basics.md:74
+msgid "[Host-guest docking](sec:structurereactivity.docker)"
+msgstr "[主客体对接](sec:structurereactivity.docker)"
+
+#: ../../source/contents/essentials/basics.md:75
+msgid "`EDA`"
+msgstr "`EDA`"
+
+#: ../../source/contents/essentials/basics.md:76
+msgid "[Energy decomposition analysis](sec:spectroscopyproperties.nocv)"
+msgstr "[能量分解分析](sec:spectroscopyproperties.nocv)"
+
+#: ../../source/contents/essentials/basics.md:77
+#: ../../source/contents/essentials/basics.md:127
+msgid "`NMScan`"
+msgstr "`NMScan`"
+
+#: ../../source/contents/essentials/basics.md:78
+#: ../../source/contents/essentials/basics.md:128
+msgid "**Deprecated!** Normal mode scan (Alias: `NormalModeScan`)"
+msgstr "**已弃用！**简正振动模式扫描（别名：`NormalModeScan`）"
+
+#: ../../source/contents/essentials/basics.md:79
+#: ../../source/contents/essentials/basics.md:130
+msgid "`NMGrad`"
+msgstr "`NMGrad`"
+
+#: ../../source/contents/essentials/basics.md:80
+msgid "**Deprecated!** Normal mode gradient (Alias: `NMGradient`)"
+msgstr "**已弃用！**简正振动模式梯度（别名：`NMGradient`）"
+
+#: ../../source/contents/essentials/basics.md:81
+#: ../../source/contents/essentials/basics.md:133
+msgid "`MTR`"
+msgstr "`MTR`"
+
+#: ../../source/contents/essentials/basics.md:82
+#: ../../source/contents/essentials/basics.md:134
+msgid "**Deprecated!** Mode trajectory (Aliases: `MT`, `ModeTrajectory`)"
+msgstr "**已弃用！**模式轨迹（别名：`MT`、`ModeTrajectory`）"
+
+#: ../../source/contents/essentials/basics.md:83
+#, python-brace-format
+msgid "{cspan}`1` *Methods*"
+msgstr "{cspan}`1` *方法*"
+
+#: ../../source/contents/essentials/basics.md:84
+#: ../../source/contents/essentials/basics.md:136
+msgid "`HF`"
+msgstr "`HF`"
+
+#: ../../source/contents/essentials/basics.md:85
+msgid ""
+"[Hartree--Fock](sec:essentials.hartreefock); `RHF`, `UHF`, and `ROHF` also "
+"set the [wavefunction type](sec:modelchemistries.hftype)"
+msgstr ""
+"[哈特里-福克（Hartree-Fock）](sec:essentials.hartreefock)；`RHF`、`UHF` 和 `ROHF` "
+"还会设置[波函数类型](sec:modelchemistries.hftype)"
+
+#: ../../source/contents/essentials/basics.md:87
+#: ../../source/contents/essentials/basics.md:139
+msgid "`DFT`"
+msgstr "`DFT`"
+
+#: ../../source/contents/essentials/basics.md:88
+msgid ""
+"[Density functional theory](sec:modelchemistries.dft); `RKS`, `UKS`, and "
+"`ROKS` also set the [wavefunction type](sec:modelchemistries.hftype)"
+msgstr ""
+"[密度泛函理论](sec:modelchemistries.dft)；`RKS`、`UKS` 和 `ROKS` "
+"还会设置[波函数类型](sec:modelchemistries.hftype)"
+
+#: ../../source/contents/essentials/basics.md:90
+#: ../../source/contents/essentials/basics.md:142
+msgid "`<NDO-Method>`"
+msgstr "`<NDO-Method>`"
+
+#: ../../source/contents/essentials/basics.md:91
+#, python-brace-format
+msgid ""
+"[NDO](sec:modelchemistries.semiempirical.ndo)-based method keywords are "
+"given in  {numref}`tab:modelchemistries.semiempirical.ndo.keywords.simple`"
+msgstr ""
+"基于 [NDO](sec:modelchemistries.semiempirical.ndo) 的方法关键字见 "
+"{numref}`tab:modelchemistries.semiempirical.ndo.keywords.simple`"
+
+#: ../../source/contents/essentials/basics.md:93
+msgid "`<XTB-Method>`"
+msgstr "`<XTB-Method>`"
+
+#: ../../source/contents/essentials/basics.md:94
+#, python-brace-format
+msgid ""
+"[Native xTB](sec:modelchemistries.semiempirical.nativextb)-based method "
+"keywords are given in "
+"{numref}`tab:modelchemistries.semiempirical.nativextb.keywords.simple`"
+msgstr ""
+"基于 [原生 xTB](sec:modelchemistries.semiempirical.nativextb) 的方法关键字见 "
+"{numref}`tab:modelchemistries.semiempirical.nativextb.keywords.simple`"
+
+#: ../../source/contents/essentials/basics.md:96
+msgid "`MM`"
+msgstr "`MM`"
+
+#: ../../source/contents/essentials/basics.md:97
+msgid "[Molecular mechanics](sec:modelchemistries.mm.orca)"
+msgstr "[分子力学](sec:modelchemistries.mm.orca)"
+
+#: ../../source/contents/essentials/basics.md:103
+msgid "`%method` block input keywords for basic calculation settings."
+msgstr "`%method` 块中用于基本计算设置的输入关键字。"
+
+#: ../../source/contents/essentials/basics.md:107
+msgid "Options"
+msgstr "选项"
+
+#: ../../source/contents/essentials/basics.md:109
+msgid "`RunTyp`"
+msgstr "`RunTyp`"
+
+#: ../../source/contents/essentials/basics.md:113
+msgid "`Gradient`"
+msgstr "`Gradient`"
+
+#: ../../source/contents/essentials/basics.md:114
+msgid "Single point energy and gradient calculation"
+msgstr "单点能量与梯度计算"
+
+#: ../../source/contents/essentials/basics.md:117
+msgid ""
+"[Geometry optimization](sec:structurereactivity.optimization)  (Aliases: "
+"`Geom`, `Geometry`, `GeometryOpt`)"
+msgstr ""
+"[几何优化](sec:structurereactivity.optimization)（别名：`Geom`、`Geometry`、`GeometryOpt`）"
+
+#: ../../source/contents/essentials/basics.md:120
+msgid "`Scan`"
+msgstr "`Scan`"
+
+#: ../../source/contents/essentials/basics.md:121
+msgid ""
+"[Unrelaxed geometry parameter scan](sec:essentials.coordinates.parascan) "
+"(Alias: `Trajectory`)"
+msgstr "[未弛豫几何参数扫描](sec:essentials.coordinates.parascan)（别名：`Trajectory`）"
+
+#: ../../source/contents/essentials/basics.md:131
+msgid ""
+"**Deprecated!** Normal mode gradient (Aliases: `NMGradient`, "
+"`NormalModeGradient`)"
+msgstr "**已弃用！**简正振动模式梯度（别名：`NMGradient`、`NormalModeGradient`）"
+
+#: ../../source/contents/essentials/basics.md:135
+msgid "`Method`"
+msgstr "`Method`"
+
+#: ../../source/contents/essentials/basics.md:137
+msgid "(Default) [Hartree--Fock](sec:essentials.hartreefock)"
+msgstr "（默认）[哈特里-福克（Hartree-Fock）](sec:essentials.hartreefock)"
+
+#: ../../source/contents/essentials/basics.md:140
+msgid "[Density functional theory](sec:modelchemistries.dft)"
+msgstr "[密度泛函理论](sec:modelchemistries.dft)"
+
+#: ../../source/contents/essentials/basics.md:143
+#, python-brace-format
+msgid ""
+"[NDO](sec:modelchemistries.semiempirical.ndo)-based method options are given"
+" in  {numref}`tab:modelchemistries.semiempirical.ndo.keywords.block`"
+msgstr ""
+"基于 [NDO](sec:modelchemistries.semiempirical.ndo) 的方法选项见 "
+"{numref}`tab:modelchemistries.semiempirical.ndo.keywords.block`"

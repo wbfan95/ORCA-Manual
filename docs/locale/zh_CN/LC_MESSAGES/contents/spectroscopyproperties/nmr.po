@@ -1,0 +1,1324 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:5
+msgid "Nuclear Magnetic Resonance (NMR) Parameters"
+msgstr "核磁共振（NMR）参数"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:8
+msgid "NMR Chemical Shifts"
+msgstr "NMR 化学位移"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:10
+#, python-brace-format, python-format
+msgid ""
+"NMR chemical shifts at the HF, DFT (standard GGA and hybrid functionals), "
+"CASSCF, as well as the RI- and DLPNO-MP2 and double-hybrid DFT levels  (see "
+"section {ref}`sec:spectroscopyproperties.properties.eprnmr.MP2magnetic` and "
+"references therein), plus AUTOCI coupled-cluster methods (GIAO-CC2, GIAO-"
+"CCSD, GIAO-CCSD(T) and GIAO-CC3, see "
+"{ref}`sec:modelchemistries.autoci.autociresp`) can be obtained from the "
+"EPR/NMR module of ORCA. For the calculation of the NMR shielding tensor the "
+"program utilizes Gauge Including Atomic Orbitals (GIAOs - sometimes also "
+"referred to as London orbitals). "
+"{cite}`londonPR37,ditchfieldJCP72,helgakerChemRev99` In this approach, field"
+" dependent basis functions are introduced, which minimizes the gauge origin "
+"dependence and ensures rapid convergence of the results with the one "
+"electron basis set. {cite}`GaussNIC2000` Note that GIAOs are **NOT** "
+"currently available with CASSCF linear response and a gauge origin must be "
+"provided in the `%eprnmr` block (see "
+"{ref}`sec:spectroscopyproperties.casscfresp`). A complete list of possible "
+"keywords for the eprnmr module can be found in "
+"{ref}`sec:spectroscopyproperties.properties.eprnmr`."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:27
+msgid "Method for NMR Chemical Shifts"
+msgstr "NMR 化学位移的方法"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:27
+msgid "GIAO"
+msgstr "GIAO"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:27
+msgid "[SCF](sec:essentials.cpscf)"
+msgstr "[SCF](sec:essentials.cpscf)"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:29
+#: ../../source/contents/spectroscopyproperties/nmr.md:30
+#: ../../source/contents/spectroscopyproperties/nmr.md:31
+#: ../../source/contents/spectroscopyproperties/nmr.md:33
+msgid "&check;"
+msgstr "&check;"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:29
+msgid "[RI-MP2 and DH-DFT](sec:modelchemistries.mp2.rimp2.response)"
+msgstr "[RI-MP2 和 DH-DFT](sec:modelchemistries.mp2.rimp2.response)"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:30
+msgid "[DLPNO-MP2](sec:modelchemistries.mp2.dlpnoresp)"
+msgstr "[DLPNO-MP2](sec:modelchemistries.mp2.dlpnoresp)"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:31
+msgid "[CASSCF](sec:spectroscopyproperties.casscfresp)"
+msgstr "[CASSCF](sec:spectroscopyproperties.casscfresp)"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:32
+msgid "[CC2, CCSD, CCSD(T), CC3](sec:modelchemistries.autoci.autociresp)"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:37
+msgid "Coupled-cluster shieldings"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:39
+msgid ""
+"AUTOCI provides analytic GIAO shielding tensors for RHF- and UHF-based CC2, "
+"CCSD, CCSD(T) and CC3 in ORCA 7. The following example requests orbital-"
+"relaxed CCSD(T) shieldings for all nuclei:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:60
+#, python-brace-format
+msgid ""
+"The GIAO one- and two-electron integrals are evaluated fully analytically "
+"for AUTOCI NMR. The calculation uses orbital response and correlated "
+"amplitude and multiplier responses. See "
+"{ref}`sec:modelchemistries.autoci.autociresp` for the response formulation "
+"and CC solver options."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:66
+msgid "Basic usage"
+msgstr "基本用法"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:68
+msgid "The use of the chemical shift module is simple:"
+msgstr "化学位移模块的使用很简单："
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:87
+msgid ""
+"The output for the shieldings contains detailed information about the para- "
+"and diamagnetic contribution, the orientation of the tensor, the "
+"eigenvalues, its isotropic part etc. For each atom, an output block with "
+"this information is given :"
+msgstr "屏蔽的输出包含关于顺磁和抗磁贡献、张量取向、本征值、各向同性部分等的详细信息。每个原子都有一个包含这些信息的输出块："
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:121
+#, python-brace-format
+msgid ""
+"Note that all units are given in ppm and the chemical shieldings given are "
+"*absolute* shieldings (see below). At the end of the atom blocks, a summary "
+"is given with the isotropic shieldings and the anisotropy {cite}`masonNMR93`"
+" for each nucleus:"
+msgstr ""
+"请注意，所有单位均为 ppm，给出的化学屏蔽是*绝对*屏蔽（见下文）。在原子块的最后给出了一个汇总，列出每个核的各向同性屏蔽和各向异性 "
+"{cite}`masonNMR93`："
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:140
+#, python-brace-format
+msgid ""
+"Thus, the absolute, isotropic shielding for the $^{13}$C nuclei are "
+"predicted to be 229.5 and 227.6 ppm and for $^{17}$O it is 334.1 ppm. While "
+"basis set convergence using GIAOs is rapid and smooth, it is still "
+"recommended to do NMR calculations with basis sets including tight "
+"exponents, such as the purpose-built pcSseg-$n$. However, TZVPP or QZVP "
+"should be sufficient in most cases. {cite}`auerJCP2003,ochsenfledJCTC2014`"
+msgstr ""
+"因此，$^{13}$C 核的绝对各向同性屏蔽预测值为 229.5 和 227.6 ppm，$^{17}$O 为 334.1 ppm。虽然使用 GIAO "
+"时基组收敛快速而平滑，但仍建议使用含紧致指数的基组进行 NMR 计算，例如专门为此构建的 pcSseg-$n$。不过，在大多数情况下 TZVPP 或 "
+"QZVP 已足够。{cite}`auerJCP2003,ochsenfledJCTC2014`"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:147
+#, python-brace-format
+msgid ""
+"An important thing to note is that in order to compare to experiment, a "
+"standard molecule for the type of nucleus of interest has to be chosen. In "
+"experiment, NMR chemical shifts are usually determined relative to a "
+"standard, for example either CH$_{4}$ or TMS for proton shifts. Hence, the "
+"shieldings for the molecule of interest and a given standard molecule are "
+"calculated, and the relative shieldigs are obtained by subtraction of the "
+"reference value from the computed value. It is of course important that the "
+"reference and target calculations have been done with the same basis set and"
+" functional. This also helps to benefit from error cancellation if the "
+"standard is chosen appropriately (one option is even to consider an "
+"\"internal standard\" - that is to use for example the $^{13}$C shielding of"
+" a methyl group inside the compound of interest as reference)."
+msgstr ""
+"需要注意的重要一点是，为了与实验比较，必须为所关注的核类型选定一个标准分子。在实验中，NMR 化学位移通常相对于某个标准测定，例如质子位移以 "
+"CH$_{4}$ 或 TMS "
+"为标准。因此，需要计算目标分子和给定标准分子的屏蔽，并用计算值减去参考值得到相对屏蔽。当然，重要的是参考计算和目标计算要使用相同的基组和泛函。如果标准选择得当，这也有助于利用误差抵消（一种选择甚至是采用\"内标\"，即例如用目标化合物内部某个甲基的"
+" $^{13}$C 屏蔽作为参考）。"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:161
+#, python-brace-format
+msgid ""
+"Let us consider an example - propionic acid (CH$_3$-CH$_2$COOH). In "
+"databases like the AIST (<http://sdbs.db.aist.go.jp>) the $^{13}$C spectrum "
+"in CDCl$_3$ can be found. The chemical shifts are given as $\\delta_1$ = 8.9"
+" ppm, $\\delta_2$ = 27.6 ppm, $\\delta_3$ = 181.5 ppm. While intuition "
+"already tells us that the carbon of the carboxylic acid group should be "
+"shielded the least and hence shifted to lower fields (larger $\\delta$ "
+"values), let's look at what calculations at the HF, BP86 and B3LYP level of "
+"theory using the SVP and the TZVPP basis sets yield:"
+msgstr ""
+"让我们看一个例子——丙酸（CH$_3$-CH$_2$COOH）。在 "
+"AIST（<http://sdbs.db.aist.go.jp>）等数据库中可以找到其在 CDCl$_3$ 中的 $^{13}$C 谱。化学位移为 "
+"$\\delta_1$ = 8.9 ppm、$\\delta_2$ = 27.6 ppm、$\\delta_3$ = 181.5 "
+"ppm。直觉已经告诉我们，羧基上的碳受到的屏蔽应当最小，因而移向低场（较大的 $\\delta$ 值）。让我们看看用 SVP 和 TZVPP 基组在 "
+"HF、BP86 和 B3LYP 理论水平下的计算给出什么结果："
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:171
+#: ../../source/contents/spectroscopyproperties/nmr.md:196
+msgid "method"
+msgstr "方法"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:171
+msgid "$\\sigma_1$"
+msgstr "$\\sigma_1$"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:171
+msgid "$\\sigma_2$"
+msgstr "$\\sigma_2$"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:171
+msgid "$\\sigma_3$"
+msgstr "$\\sigma_3$"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:171
+msgid "HF/SVP"
+msgstr "HF/SVP"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:171
+msgid "191.7"
+msgstr "191.7"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:171
+msgid "176.6"
+msgstr "176.6"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:171
+msgid "23.7"
+msgstr "23.7"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:171
+#: ../../source/contents/spectroscopyproperties/nmr.md:196
+msgid "HF/TZVPP"
+msgstr "HF/TZVPP"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:171
+msgid "183.5"
+msgstr "183.5"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:171
+msgid "167.1"
+msgstr "167.1"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:171
+msgid "9.7"
+msgstr "9.7"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:171
+msgid "B86/SVP"
+msgstr "B86/SVP"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:171
+msgid "181.9"
+msgstr "181.9"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:171
+msgid "165.8"
+msgstr "165.8"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:171
+msgid "26.5"
+msgstr "26.5"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:171
+#: ../../source/contents/spectroscopyproperties/nmr.md:196
+msgid "B86/TZVPP"
+msgstr "B86/TZVPP"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:171
+msgid "174.7"
+msgstr "174.7"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:171
+msgid "155.5"
+msgstr "155.5"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:171
+msgid "7.6"
+msgstr "7.6"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:171
+msgid "B3LYP/SVP"
+msgstr "B3LYP/SVP"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:171
+msgid "181.8"
+msgstr "181.8"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:171
+msgid "22.9"
+msgstr "22.9"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:171
+#: ../../source/contents/spectroscopyproperties/nmr.md:196
+msgid "B3LYP/TZVPP"
+msgstr "B3LYP/TZVPP"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:171
+msgid "173.9"
+msgstr "173.9"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:171
+msgid "155.0"
+msgstr "155.0"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:171
+msgid "2.9"
+msgstr "2.9"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:180
+msgid ""
+"Looking at these results, we can observe several things - first of all, the "
+"dramatic effect of using too small basis sets, which yields differences of "
+"more than 10 ppm. Second, the results obviously change a lot upon inclusion "
+"of electron correlation by DFT and are functional dependent. Last but not "
+"least, these values have nothing in common with the experimental ones (they "
+"change in the wrong order), as the calculation yields *absolute shieldings* "
+"like in the table above, but the experimental ones are *relative shifts*, in"
+" this case relative to TMS."
+msgstr ""
+"从这些结果可以观察到几点——首先，使用过小的基组会产生显著影响，带来超过 10 ppm 的差异。其次，通过 DFT "
+"引入电子相关后结果变化很大，并且依赖于泛函。最后，这些数值与实验值毫无共同之处（它们的变化顺序不对），因为计算给出的是如上表所示的*绝对屏蔽*，而实验值是*相对位移*，这里是相对于"
+" TMS 的。"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:190
+#, python-brace-format
+msgid ""
+"In order to obtain the relative shifts, we calculate the shieldings "
+"$\\sigma_{TMS}$ of the standard molecule (TMS HF/TZVPP: 194.1 ppm, "
+"BP86/TZVPP: 184.8 ppm, B3LYP/TZVPP: 184.3 ppm) and by using $\\delta_{mol} ="
+" \\sigma_{ref} - \\sigma_{mol}$ we can evaluate the chemical shifts (in ppm)"
+" and directly compare to experiment:"
+msgstr ""
+"为了得到相对位移，我们计算标准分子的屏蔽 $\\sigma_{TMS}$（TMS 的 HF/TZVPP：194.1 "
+"ppm，BP86/TZVPP：184.8 ppm，B3LYP/TZVPP：184.3 ppm），然后利用 $\\delta_{mol} = "
+"\\sigma_{ref} - \\sigma_{mol}$ 求出化学位移（单位 ppm），即可直接与实验比较："
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:196
+msgid "$\\delta_1$"
+msgstr "$\\delta_1$"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:196
+msgid "$\\delta_2$"
+msgstr "$\\delta_2$"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:196
+msgid "$\\delta_3$"
+msgstr "$\\delta_3$"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:196
+msgid "10.6"
+msgstr "10.6"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:196
+msgid "27.0"
+msgstr "27.0"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:196
+msgid "184.4"
+msgstr "184.4"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:196
+msgid "10.1"
+msgstr "10.1"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:196
+msgid "29.3"
+msgstr "29.3"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:196
+msgid "177.2"
+msgstr "177.2"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:196
+msgid "10.4"
+msgstr "10.4"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:196
+msgid "181.4"
+msgstr "181.4"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:196
+msgid "Exp."
+msgstr "实验"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:196
+msgid "8.9"
+msgstr "8.9"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:196
+msgid "27.6"
+msgstr "27.6"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:196
+msgid "181.5"
+msgstr "181.5"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:203
+#, python-brace-format
+msgid ""
+"A few notes on the GIAO implementation in ORCA are in order. The use of "
+"GIAOs lead to some fairly complex molecular one- and two-electron integrals "
+"and a number of extra terms on the right hand side of the coupled-perturbed "
+"SCF equations. The two-electron contributions in particular can be time "
+"consuming to calculate. Thus, the RIJK, RIJDX, and RIJCOSX approximations "
+"were implemented and tested.{cite}`stoychevNMRBench` For the SCF treatment, "
+"by default the approximation used for the SCF is also applied to the GIAO "
+"integrals, but the latter can be changed using the `GIAO_2el` keyword in the"
+" eprnmr input block (see "
+"section {ref}`sec:spectroscopyproperties.properties.eprnmr`). For SCF-level "
+"magnetic response, `RITrafo(CPSCF)` or `RI4IndexMO(CPSCF)` can be used to "
+"select RI-approximated four-index MO integrals for the iterative CP-SCF "
+"equations; see {ref}`sec:essentials.cpscf.ritrafo`. These settings do not "
+"replace the GIAO property integrals themselves. Note that, while the default"
+" COSX grids are typically sufficiently accurate for chemical shifts, the use"
+" of `defgrid3` is recommended for special cases or post-HF calculations. "
+"AUTOCI coupled-cluster shielding calculations instead require fully analytic"
+" `GIAO_1el` and `GIAO_2el` integrals, which are selected by default for this"
+" calculation type."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:223
+msgid ""
+"The user can select the nuclei for which shieldings are calculated. The "
+"response solutions for the three magnetic-field components are shared by the"
+" nuclei, so selecting fewer nuclei does not remove this response cost. At "
+"the HF/DFT level this is a CPSCF calculation; AUTOCI also requires the "
+"correlated response equations. Nucleus selection works in exactly the same "
+"way as for the hyperfine and quadrupole couplings described in the next "
+"section. For example:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:250
+msgid ""
+"NMR chemical shifts are also implemented in combination with implicit "
+"solvent models, hence the NMR keyword can be combined with the CPCM input "
+"block. Note that for calculations including implicit solvent, it is highly "
+"recommended to also optimize the geometries using the same model. "
+"Regardless, explicit solvent--solute interactions observable in NMR (e.g. "
+"H-bonds), cannot be modelled with such a model: solvent molecules must be "
+"included explicitly in the calculation."
+msgstr ""
+"NMR 化学位移也可以与隐式溶剂模型结合使用，因此 NMR 关键字可以与 CPCM "
+"输入块组合。请注意，对于包含隐式溶剂的计算，强烈建议使用同一模型优化几何结构。尽管如此，NMR "
+"中可观察到的显式溶剂—溶质相互作用（如氢键）无法用这类模型描述：必须在计算中显式包含溶剂分子。"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:262
+msgid "Electronic Magnetizability"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:264
+msgid ""
+"The electronic magnetizability tensor describes the second-order change of "
+"the electronic energy in an external magnetic field. With the convention "
+"used in ORCA, it is defined as"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:268
+#, python-brace-format
+msgid ""
+"\\chi_{\\alpha\\beta} =\n"
+"-\\left.\\frac{\\partial^2 E}{\\partial B_\\alpha\\,\\partial B_\\beta}\n"
+"\\right|_{\\mathbf B=\\mathbf 0}."
+msgstr ""
+"\\chi_{\\alpha\\beta} =\n"
+"-\\left.\\frac{\\partial^2 E}{\\partial B_\\alpha\\,\\partial B_\\beta}\n"
+"\\right|_{\\mathbf B=\\mathbf 0}."
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:274
+msgid ""
+"The tensor is symmetric. Its isotropic value is the average of the three "
+"diagonal elements,"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:277
+#, python-brace-format
+msgid ""
+"\\chi_\\mathrm{iso} = \\frac{1}{3}\n"
+"\\left(\\chi_{xx}+\\chi_{yy}+\\chi_{zz}\\right)."
+msgstr ""
+"\\chi_\\mathrm{iso} = \\frac{1}{3}\n"
+"\\left(\\chi_{xx}+\\chi_{yy}+\\chi_{zz}\\right)."
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:282
+msgid ""
+"ORCA calculates the *orbital electronic* magnetizability with [gauge-"
+"including atomic orbitals (GIAOs)](sec:spectroscopyproperties.nmr.shifts). "
+"The calculation includes the first-order orbital relaxation obtained from "
+"the coupled-perturbed HF or Kohn--Sham equations and the explicit second-"
+"order magnetic-field contributions to the energy. The latter include the "
+"diamagnetic one-electron terms and the field dependence of the two-electron "
+"integrals. In DFT calculations, the explicit exchange-correlation (XC) "
+"contribution is included as well. The response and explicit contributions "
+"are combined with the overall negative sign in the definition above. The "
+"calculation does not represent the temperature-dependent spin contribution "
+"to the magnetic susceptibility of an open-shell system."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:294
+msgid ""
+"Magnetizabilities are available for restricted and unrestricted HF and DFT, "
+"including LDA, GGA, hybrid functionals and kinetic-energy-density-dependent "
+"meta-GGAs. For meta-GGAs, the **gauge-invariant Dobson treatment of the "
+"kinetic-energy density is required**. In the usual notation this is"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:299
+msgid ""
+"\\tau_\\mathrm{D} = \\tau -\n"
+"\\frac{|\\mathbf j_\\mathrm{p}|^2}{2\\rho},"
+msgstr ""
+"\\tau_\\mathrm{D} = \\tau -\n"
+"\\frac{|\\mathbf j_\\mathrm{p}|^2}{2\\rho},"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:304
+#, python-brace-format
+msgid ""
+"where $\\mathbf j_\\mathrm{p}$ is the paramagnetic current density. Both its"
+" explicit magnetic-field dependence and the corresponding XC contribution to"
+" the coupled-perturbed response are accounted for. The treatment of $\\tau$ "
+"in magnetic response calculations is discussed in "
+"{ref}`sec:spectroscopyproperties.nmr.tau`. The other `Tau` choices discussed"
+" there should not be used for meta-GGA magnetizabilities."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:311
+#, python-format
+msgid ""
+"A magnetizability calculation is requested with the `Magnetizability` "
+"keyword in the `%eprnmr` block. For example, the following input calculates "
+"the magnetizability of water with the TPSS meta-GGA:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:330
+msgid ""
+"For HF, GGA or hybrid DFT calculations, the functional in the simple input "
+"line may be changed accordingly; the `Tau` setting is only relevant for "
+"functionals that depend on the kinetic-energy density. `Dobson` is also the "
+"default choice for that setting."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:335
+msgid ""
+"The output includes the first-order response energy-curvature tensor, the "
+"explicit second-order energy-curvature tensor and their combination as the "
+"complete magnetizability tensor (in atomic units). It also reports the "
+"principal values and axes, as well as the isotropic magnetizability. A "
+"negative isotropic magnetizability corresponds to a diamagnetic orbital "
+"response in the sign convention used here. As with other magnetic response "
+"properties, basis-set convergence, the SCF convergence threshold and, for "
+"DFT, the numerical integration grid should be checked when high accuracy is "
+"required."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:346
+msgid "NMR Spin-Spin Coupling Constants"
+msgstr "NMR 自旋-自旋耦合常数"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:350
+msgid ""
+"The indirect spin-spin coupling constants observed in NMR spectra of "
+"molecules in solution consist of four contributions: The diamagnetic spin "
+"orbit term:"
+msgstr "溶液中分子的 NMR 谱中观察到的间接自旋-自旋耦合常数由四项贡献组成：抗磁自旋轨道项："
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:354
+msgid ""
+"\\hat{H}_{DSO}=\\frac{1}{2}  \\sum_{ikl} \\frac{ (\\vec{M}_k \\times "
+"\\vec{r}_{ik})(\\vec{M}_l \\times \\vec{r}_{il}) }{r_{ik}^3 ~ r_{il}^3} "
+msgstr ""
+"\\hat{H}_{DSO}=\\frac{1}{2}  \\sum_{ikl} \\frac{ (\\vec{M}_k \\times "
+"\\vec{r}_{ik})(\\vec{M}_l \\times \\vec{r}_{il}) }{r_{ik}^3 ~ r_{il}^3} "
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:357
+msgid "The paramagnetic spin orbit term:"
+msgstr "顺磁自旋轨道项："
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:359
+msgid "\\hat{H}_{PSO}=\\sum_{ik}\\frac{\\vec{M}_k ~ \\vec{l}_{ik} }{r_{ik}^3}"
+msgstr "\\hat{H}_{PSO}=\\sum_{ik}\\frac{\\vec{M}_k ~ \\vec{l}_{ik} }{r_{ik}^3}"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:362
+msgid "The Fermi contact term:"
+msgstr "Fermi 接触项："
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:364
+#, python-brace-format
+msgid "\\hat{H}_{FC}=\\frac{8 ~ \\pi}{3}\\sum_{ik}\\delta(r_i-r_k) ~ \\mathbf{m}_k "
+msgstr "\\hat{H}_{FC}=\\frac{8 ~ \\pi}{3}\\sum_{ik}\\delta(r_i-r_k) ~ \\mathbf{m}_k "
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:367
+msgid "And the spin dipole term:"
+msgstr "以及自旋偶极项："
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:369
+msgid ""
+"\\hat{H}_{SD}=\\sum_{ik} \\mathbf{m}_k^T ~ \\frac{3 ~ \\mathbf{r}_{ik} ~ "
+"\\mathbf{r}_{ik}^{~T}-r_{ik}^2 }{ r_{ik}^5} ~ \\mathbf{s}_{i}"
+msgstr ""
+"\\hat{H}_{SD}=\\sum_{ik} \\mathbf{m}_k^T ~ \\frac{3 ~ \\mathbf{r}_{ik} ~ "
+"\\mathbf{r}_{ik}^{~T}-r_{ik}^2 }{ r_{ik}^5} ~ \\mathbf{s}_{i}"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:372
+msgid ""
+"While the Fermi contact term is usually the most significant, all "
+"contributions can be computed at the HF and DFT level of theory using ORCA. "
+"For this purpose, the keyword `ssall` has to be invoked in the eprnmr input "
+"block, while each of the four terms can be requested using `ssdso`, `sspso`,"
+" `ssfc`, and `sssd`, respectively. For example:"
+msgstr ""
+"虽然 Fermi 接触项通常最为显著，但 ORCA 可以在 HF 和 DFT 理论水平下计算所有这些贡献。为此，需要在 eprnmr 输入块中调用 "
+"`ssall` 关键字，而四项中的每一项都可以分别用 `ssdso`、`sspso`、`ssfc` 和 `sssd` 请求。例如："
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:393
+#, python-brace-format
+msgid ""
+"Results will be given in Hz. Note that the default isotopes used might not "
+"be the ones desired for the calculation of NMR properties, so it is "
+"recommended to define the corresponding isotopes using the `ist` flag. It is"
+" possible to also print the reduced coupling constants $K$ (in units of "
+"$10^{19}\\cdot\\mathrm T\\cdot \\mathrm J^{-2}$), which are independent of "
+"the nuclear isotopes, using the flag `PrintReducedCoupling=True`."
+msgstr ""
+"结果以 Hz 给出。请注意，默认使用的同位素可能不是计算 NMR 性质所想要的，因此建议用 `ist` 标志定义相应的同位素。还可以用标志 "
+"`PrintReducedCoupling=True` 打印约化耦合常数 $K$（单位为 $10^{19}\\cdot\\mathrm T\\cdot "
+"\\mathrm J^{-2}$），它与核同位素无关。"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:401
+msgid ""
+"The CP-SCF equations must be solved for one of the nuclei in each pair and "
+"are the bottleneck of the computation. Therefore, spin-spin coupling "
+"constants are calculated only between nuclei within a certain distance of "
+"eachother (5 Ångstrom by default). The latter can be changed using the "
+"`SpinSpinRThresh` keyword."
+msgstr ""
+"必须对每对核中的一个求解 CP-SCF 方程，这是计算的瓶颈所在。因此，自旋-自旋耦合常数只在彼此距离在一定范围内的核之间计算（默认为 5 "
+"Å）。该距离可以用 `SpinSpinRThresh` 关键字更改。"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:407
+msgid ""
+"If mulitple nuclides are requested, it is also possible to select only "
+"certain element pairs (e.g. only C--H and H--H, without C--C) using the "
+"`SpinSpinElemPairs` keyword. Analogously, the `SpinSpinAtomPairs` keyword "
+"selects the actual pairs of nuclei to consider. The union of the latter two "
+"options is used to *reduce* the selection made using the `Nuclei` input, "
+"after which `SpinSpinRThresh` is applied."
+msgstr ""
+"如果请求了多种核素，还可以用 `SpinSpinElemPairs` 关键字只选择某些元素对（例如只要 C--H 和 H--H，不要 C--"
+"C）。类似地，`SpinSpinAtomPairs` 关键字选择要考虑的实际核对。后两个选项的并集用于*缩减*通过 `Nuclei` "
+"输入所作的选择，然后再应用 `SpinSpinRThresh`。"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:414
+msgid "Here is another example illustrating these additional options:"
+msgstr "下面这个例子演示了这些附加选项："
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:456
+msgid "Coupled-cluster Fermi-contact spin-spin couplings"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:458
+msgid ""
+"AUTOCI currently provides the Fermi-contact contribution to indirect nuclear"
+" spin-spin coupling at CCSD. This implementation uses a UHF reference, "
+"including for closed-shell molecules, and requires the orbital-unrelaxed "
+"treatment. The FC contribution is a second-order response to the Fermi-"
+"contact perturbations of the two nuclei."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:465
+msgid ""
+"**Known bug: CC2/CC3 unrelaxed formulation.** The CC2/CC3 unrelaxed "
+"formulation is currently disabled and will be fixed in the immediate debug "
+"release. Because CC $J$ coupling requires the unrelaxed formulation, "
+"currently only CCSD is available."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:487
+#, python-brace-format
+msgid ""
+"The AUTOCI implementation provides only the FC contribution. The spin-"
+"dipolar, paramagnetic spin-orbit and diamagnetic spin-orbit contributions "
+"described above are not included, so `ssall` must not be used to request the"
+" full coupling with CCSD. CCSD(T) $J$ coupling is not available. Nuclear $J$"
+" coupling is distinct from the electron spin-spin contribution to zero-field"
+" splitting described in {ref}`sec:spectroscopyproperties.epr.d.autoci`."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:497
+msgid "Simulating NMR Spectra"
+msgstr "模拟 NMR 谱"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:499
+#, python-brace-format
+msgid ""
+"From the computed NMR shieldings and spin-spin coupling constants, the "
+"coupled NMR spectra can be simulated. The most typical NMR experiments are "
+"decoupled $^{13}C$ and coupled $^1H$ spectra, so we will focus on these "
+"here. For simulating a full NMR spectrum, we will use ethyl crotonate as an "
+"example, and three steps are required: 1) computation of the spin-spin "
+"coupling constants, 2) computation of the chemcial shieldings and 3) "
+"simulation of the spectrum using a spin-Hamiltonian formalism. Note that "
+"these steps can be carried out independently and different levels of theory "
+"can be used for shieldings and couplings and the order of steps 1 and 2 "
+"doesn't matter."
+msgstr ""
+"利用计算得到的 NMR 屏蔽和自旋-自旋耦合常数，可以模拟有耦合的 NMR 谱。最典型的 NMR 实验是去耦的 $^{13}C$ 谱和耦合的 $^1H$"
+" 谱，因此我们在这里重点关注这两者。为了模拟完整的 NMR 谱，我们以巴豆酸乙酯（ethyl crotonate）为例，需要三个步骤：1）计算自旋-"
+"自旋耦合常数，2）计算化学屏蔽，3）用自旋哈密顿量框架模拟谱图。请注意，这些步骤可以独立进行，屏蔽和耦合可以使用不同的理论水平，步骤 1 和 2 "
+"的先后顺序无关紧要。"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:510
+msgid ""
+"Furthermore, if the spectra are to be simulated with TMS as reference, the "
+"shieldings for TMS are required (the hydrogen and carbon values in this case"
+" are 31.77 and 188.10 ppm, respectively). Here is the input for the "
+"calculation for the coupling constants, which is named "
+"`ethylcrotonate_sscc.inp`:"
+msgstr ""
+"此外，如果要以 TMS 为参考来模拟谱图，则需要 TMS 的屏蔽值（此处氢和碳的值分别为 31.77 和 188.10 "
+"ppm）。下面是耦合常数计算的输入，文件名为 `ethylcrotonate_sscc.inp`："
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:526
+msgid ""
+"The spin-spin coupling constants will be stored in the file "
+"`ethylcrotonate_sscc.property.txt`, which the simulation of the NMR spectrum"
+" will need to read. The NMR shieldings and will be computed in the next "
+"step, for which the input `ethylcrotonate_nmr.inp` looks like this:"
+msgstr ""
+"自旋-自旋耦合常数将存储在文件 `ethylcrotonate_sscc.property.txt` 中，NMR 谱的模拟需要读取该文件。NMR "
+"屏蔽将在下一步计算，其输入文件 `ethylcrotonate_nmr.inp` 如下："
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:538
+msgid ""
+"The final NMR spectrum simulation is carried out using `orca_nmrspectrum`, "
+"which requires a separate input file `ethylcrotonate.nmrspec` which looks "
+"like this (note the required final END statement):"
+msgstr ""
+"最终的 NMR 谱模拟用 `orca_nmrspectrum` 进行，它需要一个单独的输入文件 "
+"`ethylcrotonate.nmrspec`，内容如下（注意末尾必须有 END 语句）："
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:559
+msgid ""
+"and contains the following keywords:\\ `NMRShieldingFile` and "
+"`NMRCouplingFile` denote the `.property.txt` files from which the shielding "
+"tensors and coupling constants will be read by the NMR spectrum module. If "
+"this line is not given, the program will exepect the shieldings or couplings"
+" in the property file of the current calculation."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:566
+msgid ""
+"`NMRSpecFreq` The NMR spectrometer frequency in MHz is decisive for the "
+"looks of the spectrum as shieldings are given in ppm and couplings are given"
+" in Hz. Default is 400 MHz."
+msgstr ""
+"`NMRSpecFreq` NMR 谱仪频率（单位 MHz）对谱图的外观起决定性作用，因为屏蔽以 ppm 给出而耦合以 Hz 给出。默认值为 400 "
+"MHz。"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:570
+msgid ""
+"`NMRCoal` If two lines are closer than this threshold (given in Hz) then the"
+" module will coalesce the lines to one line with double intensity. Default "
+"it 1 Hz."
+msgstr "`NMRCoal` 如果两条谱线比该阈值（以 Hz 给出）更接近，模块会把这两条线合并为一条强度加倍的线。默认值为 1 Hz。"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:574
+msgid ""
+"`NMRREF[X]` Reference value for the absolute shielding of element X used in "
+"the relative shifts of the simulated spectrum. Typically, these are the "
+"absolute shielding values from a separate calculation of TMS, for example, "
+"and will be zero ppm in the simulated spectrum."
+msgstr ""
+"`NMRREF[X]` 元素 X 绝对屏蔽的参考值，用于模拟谱图中的相对位移。通常，这些值来自对 TMS 等的单独计算，在模拟谱图中对应 0 ppm。"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:579
+msgid ""
+"`NMREquiv` The user has to specify groups of NMR equivalent nuclei. These "
+"are typically atoms which interchange on the NMR timescale, like methyl "
+"group protons. The shieldings and couplings will be averaged for each group "
+"specified by the user."
+msgstr ""
+"`NMREquiv` 用户必须指定 NMR 等价核的分组。这些通常是在 NMR "
+"时间尺度上互换的原子，例如甲基质子。对用户指定的每一组，屏蔽和耦合将取平均。"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:584
+msgid ""
+"with this input, `orca_nmrspectrum` is called with two arguments, the first "
+"one is a gbw file which contains all informations about the molecule, "
+"typically this is the gbw file of the nmr or the sscc calculation, and the "
+"name of the input file given above:"
+msgstr ""
+"准备好该输入后，调用 `orca_nmrspectrum` 时需要两个参数：第一个是包含分子全部信息的 gbw 文件，通常就是 nmr 或 sscc "
+"计算的 gbw 文件；第二个是上面给出的输入文件的名称："
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:593
+msgid ""
+"If this calculation is carried out, the NMR spectrum module will read the "
+"files\\ `ethylcrotonate_sscc.property.txt` and "
+"`ethylcrotonate_nmr.property.txt`, extract the shieldings and couplings, "
+"average the equivalent nuclei and set up an effective NMR spin Hamiltonian "
+"for each nucleus:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:600
+#, python-brace-format
+msgid "{H}_{NMR}(p,q)= \\sigma_{p} \\delta_{pq} + J_{pq} I_p I_q."
+msgstr "{H}_{NMR}(p,q)= \\sigma_{p} \\delta_{pq} + J_{pq} I_p I_q."
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:604
+msgid ""
+"This includes all nuclei this nuclear spin couples to and should not contain"
+" too many spins (see `SpinSpinRThres`), as the spin Hamiltonian for each "
+"atom and the nuclei it couples to is diagonalized brute force. Afterwards, "
+"all spin excitations are accumulated and merged into the final spectrum for "
+"each element. For ethyl crotonate the NMR spectrum output looks like this:"
+msgstr ""
+"其中包含该核自旋与之耦合的所有核，且不应包含太多自旋（见 "
+"`SpinSpinRThres`），因为每个原子及其耦合核的自旋哈密顿量是用蛮力方法对角化的。随后，所有自旋激发被累加并合并为每个元素最终的谱图。对于巴豆酸乙酯，NMR"
+" 谱输出如下："
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:662
+msgid ""
+"The first column denotes the atom number of the nucleus the signal arises "
+"from, the second column denotes the line position in ppm and the third line "
+"denotes the relative intensity of the signal. For oxygen, no reference value"
+" was given, so the program will autmatically set the lowest value obtained "
+"in the calculation as reference value."
+msgstr ""
+"第一列表示信号来源核的原子编号，第二列表示谱线位置（单位 "
+"ppm），第三列表示信号的相对强度。对于氧，未给出参考值，程序会自动把计算得到的最小值设为参考值。"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:668
+#, python-brace-format
+msgid ""
+"Using gnuplot, for example, to plot the spectrum, the following plots for "
+"$^{13}C$ and $^1H$ are obtained [^1] :"
+msgstr "例如用 gnuplot 绘制谱图，可以得到如下 $^{13}C$ 和 $^1H$ 的图 [^1]："
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:674
+msgid ""
+"Simulated $^13C$ (top) and 1H (bottom) NMR spectra. Note that as only HH "
+"couplings have been computed, the spectra do not include any CH  couplings "
+"and the carbon spectrum is also uncoupled."
+msgstr "模拟的 $^13C$（上）和 1H（下）NMR 谱。注意，由于只计算了 HH 耦合，谱中不含任何 CH 耦合，碳谱也是未耦合的。"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:678
+msgid ""
+"This makes comparison to experiment and assessment of the computed "
+"parameters much easier, however, it is not as advanced as other codes and "
+"does not, for example, take conformational degrees of freedom etc. into "
+"account. Note that the corresponding property files can also be modified to "
+"tinker with the computed shieldings and couplings."
+msgstr ""
+"这使与实验的比较以及计算参数的评估容易得多，不过它不如其他程序先进，例如不考虑构象自由度等。请注意，还可以修改相应的 property "
+"文件来调整计算得到的屏蔽和耦合。"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:685
+msgid "Visualizing shielding tensors using `orca_plot`"
+msgstr "用 `orca_plot` 可视化屏蔽张量"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:687
+msgid ""
+"For the visualization it is recommended to perform an ORCA NMR calculation "
+"such that the corresponding `gbw` and `density` files required by "
+"`orca_plot` are generted by using the `!keepdens` keyword along with `!NMR`."
+" If `orca_plot` is called in the interactive mode by specifying `orca_plot "
+"myjob.gbw -i` (note that `myjob.gbw`, `myjob.densities` and "
+"`myjob.property.txt` have to be in this directory), then following `1 - type"
+" of plot` and choosing `17 - shielding tensor`, confirming the name of the "
+"property file and then choosing `11 - Generate the plot` will generate a "
+"`.cube` file with shielding tensors depicted as ellipsoids at the "
+"corrsponding nuclei. These can be plotted for example using Avogadro, "
+"isosurface values of around 1.0 and somewhat denser grids for the cube file "
+"(like 100x100x100) are recommended. A typical plot for CF$_3$SCH$_3$ "
+"generated with Avogadro looks like this [^2]:"
+msgstr ""
+"为了进行可视化，建议执行 ORCA NMR 计算，即在 `!NMR` 的同时使用 `!keepdens` 关键字，以生成 `orca_plot` 所需的"
+" `gbw` 和 `density` 文件。如果以交互模式调用 `orca_plot`（指定 `orca_plot myjob.gbw -i`；注意 "
+"`myjob.gbw`、`myjob.densities` 和 `myjob.property.txt` 必须位于当前目录），先选择 `1 - type"
+" of plot`，再选择 `17 - shielding tensor`，确认 property 文件的名称，然后选择 `11 - Generate "
+"the plot`，就会生成一个 `.cube` 文件，其中屏蔽张量以椭球形式画在相应的核上。例如可以用 Avogadro 绘制，建议等值面值取 1.0"
+" 左右，cube 文件用稍密的网格（如 100x100x100）。用 Avogadro 生成的 CF$_3$SCH$_3$ 的典型图如下 [^2]："
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:705
+#, python-brace-format
+msgid ""
+"The shielding tensors of each atom in CF$_{3}$SCH$_{3}$ have been plotted as"
+" ellipsoids (a,b and c axis equivalent to the normalized principle axes of "
+"the shielding tensors) at the given nuclei."
+msgstr "CF$_{3}$SCH$_{3}$ 中每个原子的屏蔽张量以椭球形式画在相应的核上（a、b、c 轴对应于屏蔽张量归一化的主轴）。"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:711
+msgid "Nucleus-independent chemical shielding"
+msgstr "核独立化学屏蔽（NICS）"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:715
+msgid ""
+"Aromaticity is a fundamental concept in chemistry and much attention has "
+"been payed to its analysis in quantum chemistry. One possibility to gain "
+"insight into aromaticity is to sample the ring current effect in NMR close "
+"to the $\\pi$-system. As this is not done by inspecting the chemical "
+"shielding of any of the atoms, this quantity is called nucleus independent "
+"chemical shielding (NICS). Usually, a \"dummy\" atom is placed in the center"
+" of the ring and/or at some distance away from it. In ORCA, one needs to use"
+" a ghost atom, e.g. \"`H:`\" to ensure that the program generates DFT or "
+"COSX grid points in the region on interest. For technical reasons, this atom"
+" must also have at least one basis function, which can be set with `NewGTO`."
+" An s-function with a sufficiently large exponent will not overlap with any "
+"other basis function in the molecule and will thus have no effect on the "
+"results, but only satisfy the technical requirement (note that the extra "
+"grid points may change some of the calculation results by increasing the "
+"accuracy of the numerical integration). If RI is used, a dummy fitting "
+"function must also be added to the AuxJ, AuxJK, and/or AuxC basis set. A "
+"typical input for benzene looks like this:"
+msgstr ""
+"芳香性是化学中的一个基本概念，其在量子化学中的分析受到很多关注。深入认识芳香性的一种可能途径是在 $\\pi$ 体系附近采样 NMR "
+"中的环电流效应。由于这不是通过考察任何原子的化学屏蔽来实现的，这个量被称为核独立化学屏蔽（NICS）。通常，会在环中心处和/或距环一定距离处放置一个\"虚拟\"原子。在"
+" ORCA 中，需要使用幽灵原子，例如 \"`H:`\"，以确保程序在关注区域生成 DFT 或 COSX "
+"网格点。出于技术原因，该原子还必须至少有一个基函数，可以用 `NewGTO` 设置。一个指数足够大的 s "
+"函数不会与分子中的任何其他基函数重叠，因此对结果没有影响，只是满足技术要求（注意额外的网格点可能会通过提高数值积分的精度而改变部分计算结果）。如果使用 "
+"RI，还必须在 AuxJ、AuxJK 和/或 AuxC 基组中加入一个虚拟拟合函数。苯的典型输入如下："
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:755
+msgid "Shielding tensor orbital decomposition"
+msgstr "屏蔽张量的轨道分解"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:759
+#, python-brace-format
+msgid ""
+"It is possible to decompose the NMR shielding tensor into orbital- or "
+"orbital pair contributions. One such option is the Natural Chemical "
+"Shielding analysis (see "
+"Section {ref}`sec:spectroscopyproperties.nbo.ncsanalysis`), while another is"
+" presented here. The shielding tensor for nucleus $A$ can be exactly "
+"decomposed as follows:"
+msgstr ""
+"可以将 NMR 屏蔽张量分解为轨道或轨道对的贡献。其中一种选择是自然化学屏蔽（NCS）分析（见 "
+"{ref}`sec:spectroscopyproperties.nbo.ncsanalysis` 一节），这里介绍另一种。核 $A$ "
+"的屏蔽张量可以精确分解如下："
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:766
+msgid ""
+"\\begin{aligned}\n"
+"\\boldsymbol{\\sigma}^A &=\n"
+"  \\sum_{p}\\left(  \\boldsymbol{\\sigma}^{A,\\text{para} }_p + \\boldsymbol{\\sigma}^{A,\\text{dia} }_p\n"
+"  \\right)\\\\\n"
+"\\boldsymbol{\\sigma}^{A,\\text{para/dia} }_i &=\n"
+"  \\boldsymbol{\\sigma}^{A,\\text{para/dia} }_{ii}\n"
+"  +\\frac{1}{2}\\sum_{j\\ne i}\\left(  \\boldsymbol{\\sigma}^{A,\\text{para/dia} }_{ij} + \\boldsymbol{\\sigma}^{A,\\text{para/dia} }_{ji}\n"
+"  \\right)  +\\sum_{a}\\left(  \\boldsymbol{\\sigma}^{A,\\text{para/dia} }_{ia} + \\boldsymbol{\\sigma}^{A,\\text{para/dia} }_{ai}\n"
+"  \\right)\\\\\n"
+"\\boldsymbol{\\sigma}^{A,\\text{para/dia} }_a &=\n"
+"  \\boldsymbol{\\sigma}^{A,\\text{para/dia} }_{aa}\n"
+"  +\\frac{1}{2}\\sum_{b\\ne a}\\left(  \\boldsymbol{\\sigma}^{A,\\text{para/dia} }_{ab} + \\boldsymbol{\\sigma}^{A,\\text{para/dia} }_{ba}\n"
+"  \\right) \n"
+"\\\\\n"
+"\\boldsymbol{\\sigma}^{A,\\text{para} }_{pq} &= D^\\mathbf{B}_{pq} h^{\\mathbf{M}_A}_{pq}\n"
+"\\\\\n"
+"\\boldsymbol{\\sigma}^{A,\\text{dia} }_{pq} &= D_{pq} h^{\\mathbf{B,M}_A}_{pq}\n"
+"\\\\\n"
+"D_{pq} &= \\sum_{\\mu\\nu\\kappa\\lambda} c_{\\mu p} S_{\\mu\\nu} D_{\\nu\\kappa} S_{\\kappa\\lambda} c_{\\lambda q}\n"
+"\\\\\n"
+"D^\\mathbf{B}_{pq} &= \\sum_{\\mu\\nu\\kappa\\lambda} c_{\\mu p} S_{\\mu\\nu} D^\\mathbf{B}_{\\nu\\kappa} S_{\\kappa\\lambda} c_{\\lambda q}\n"
+"\\\\\n"
+"h^{\\mathbf{M}_A}_{pq} &= \\sum_{\\mu\\nu} c_{\\mu p} h^{\\mathbf{M}_A}_{\\mu\\nu} c_{\\nu q}\n"
+"\\\\\n"
+"h^{\\mathbf{B,M}_A}_{pq} &= \\sum_{\\mu\\nu} c_{\\mu p} h^{\\mathbf{B,M}_A}_{\\mu\\nu} c_{\\nu q}\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"\\boldsymbol{\\sigma}^A &=\n"
+"  \\sum_{p}\\left(  \\boldsymbol{\\sigma}^{A,\\text{para} }_p + \\boldsymbol{\\sigma}^{A,\\text{dia} }_p\n"
+"  \\right)\\\\\n"
+"\\boldsymbol{\\sigma}^{A,\\text{para/dia} }_i &=\n"
+"  \\boldsymbol{\\sigma}^{A,\\text{para/dia} }_{ii}\n"
+"  +\\frac{1}{2}\\sum_{j\\ne i}\\left(  \\boldsymbol{\\sigma}^{A,\\text{para/dia} }_{ij} + \\boldsymbol{\\sigma}^{A,\\text{para/dia} }_{ji}\n"
+"  \\right)  +\\sum_{a}\\left(  \\boldsymbol{\\sigma}^{A,\\text{para/dia} }_{ia} + \\boldsymbol{\\sigma}^{A,\\text{para/dia} }_{ai}\n"
+"  \\right)\\\\\n"
+"\\boldsymbol{\\sigma}^{A,\\text{para/dia} }_a &=\n"
+"  \\boldsymbol{\\sigma}^{A,\\text{para/dia} }_{aa}\n"
+"  +\\frac{1}{2}\\sum_{b\\ne a}\\left(  \\boldsymbol{\\sigma}^{A,\\text{para/dia} }_{ab} + \\boldsymbol{\\sigma}^{A,\\text{para/dia} }_{ba}\n"
+"  \\right) \n"
+"\\\\\n"
+"\\boldsymbol{\\sigma}^{A,\\text{para} }_{pq} &= D^\\mathbf{B}_{pq} h^{\\mathbf{M}_A}_{pq}\n"
+"\\\\\n"
+"\\boldsymbol{\\sigma}^{A,\\text{dia} }_{pq} &= D_{pq} h^{\\mathbf{B,M}_A}_{pq}\n"
+"\\\\\n"
+"D_{pq} &= \\sum_{\\mu\\nu\\kappa\\lambda} c_{\\mu p} S_{\\mu\\nu} D_{\\nu\\kappa} S_{\\kappa\\lambda} c_{\\lambda q}\n"
+"\\\\\n"
+"D^\\mathbf{B}_{pq} &= \\sum_{\\mu\\nu\\kappa\\lambda} c_{\\mu p} S_{\\mu\\nu} D^\\mathbf{B}_{\\nu\\kappa} S_{\\kappa\\lambda} c_{\\lambda q}\n"
+"\\\\\n"
+"h^{\\mathbf{M}_A}_{pq} &= \\sum_{\\mu\\nu} c_{\\mu p} h^{\\mathbf{M}_A}_{\\mu\\nu} c_{\\nu q}\n"
+"\\\\\n"
+"h^{\\mathbf{B,M}_A}_{pq} &= \\sum_{\\mu\\nu} c_{\\mu p} h^{\\mathbf{B,M}_A}_{\\mu\\nu} c_{\\nu q}\\end{aligned}"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:792
+msgid ""
+"Note that for SCF methods (HF or DFT), "
+"$\\boldsymbol{\\sigma}^{A,\\text{para/dia} }_a=0$. To request the analysis, "
+"a valid GBW file must be given with the keyword `LocOrbGBW`, which can "
+"contain any orthonormal MOs in the same basis, e.g. canonical or localized, "
+"although the decomposition above assumes that the Brillouin condition is "
+"fulfilled and may be misleading if performed over NBOs for example. Orbital "
+"contributions over 0.01 ppm are printed -- this is currently not user-"
+"configurable. The separate orbital pair contributions can also be printed "
+"using `Printlevel=3`. The following example input calculates HF and RI-MP2 "
+"shieldings for formaldehyde and decomposes them over Pipek--Mezey localized "
+"orbitals (note that the virtual orbitals are likely not well localized - "
+"`AHFB` would be better suited there). The second sub-calculation just prints"
+" the LMOs for convenient visualization with Avogadro."
+msgstr ""
+"请注意，对于 SCF 方法（HF 或 DFT），$\\boldsymbol{\\sigma}^{A,\\text{para/dia} "
+"}_a=0$。要请求该分析，必须用关键字 `LocOrbGBW` 给出一个有效的 GBW 文件，其中可以包含同一基组下任意正交归一的 "
+"MO，例如正则轨道或定域轨道；不过上面的分解假定 Brillouin 条件成立，若例如在 NBO 上进行则可能产生误导。大于 0.01 ppm "
+"的轨道贡献会被打印——目前不可由用户配置。单独的轨道对贡献也可以用 `Printlevel=3` 打印。下面的示例输入计算甲醛的 HF 和 RI-MP2"
+" 屏蔽，并在 Pipek--Mezey 定域轨道上对其进行分解（注意虚轨道可能定域得不好——`AHFB` 在那里更合适）。第二个子计算只是打印 "
+"LMO，以便用 Avogadro 方便地可视化。"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:836
+msgid "Treatment of Tau in Meta-GGA Functionals"
+msgstr "Meta-GGA 泛函中 τ 的处理"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:838
+#, python-brace-format
+msgid ""
+"For GIAO-based calculations with meta-GGAs, different options are available "
+"for the kinetic energy density $\\tau$. The current-independent $\\tau_0$ is"
+" not gauge-invariant. Ignoring the terms, which produce the gauge-"
+"dependence, leads to an ad-hoc gauge-invariant treatment (this was the "
+"default up to ORCA 5). A gauge-invariant definition $\\tau_\\text{MS}$, "
+"containing an explicit dependence on the magnetic field, was proposed by "
+"Maximoff and Scuseria.{cite}`Maximoff2004` However, this ansatz produces "
+"unphysical paramagnetic contributions to the shielding "
+"tensor.{cite}`Schattenberg2021` The last option, introduced by "
+"Dobson,{cite}`Dobson1993` is gauge-invariant but requires the solution of "
+"the CP-SCF equations, even for pure density functionals. For a discussion "
+"and comparison of these alternatives see refs {cite}`Bates2012` (in the "
+"context of TDDFT) and {cite}`Reimann2015,Schattenberg2021` (in the context "
+"of NMR shielding). Note that the calculated shieldings can differ "
+"substantially between the different approaches! Some other electronic "
+"structure programs use the MS ansatz by default, so be careful when "
+"comparing results between different codes. In ORCA the treatment of $\\tau$ "
+"in GIAO-based calculations is chosen as follows. For [electronic "
+"magnetizabilities](sec:spectroscopyproperties.nmr.magnetizability) with "
+"meta-GGA functionals, only the Dobson treatment is supported."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:868
+msgid "Cartesian Index Conventions for EPR and NMR Tensors"
+msgstr "EPR 和 NMR 张量的笛卡尔指标约定"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:872
+#, python-brace-format
+msgid ""
+"The NMR shielding tensor $\\boldsymbol{\\sigma}$ and the EPR $g$ and $A$ "
+"tensors are in general nonsymmetric matrices. It is therefore important to "
+"know the conventions used with regard to their cartesian indices. These "
+"conventions stipulate the order of the vector--matrix--vector "
+"multiplications in the respective spin Hamiltonians. Unless stated "
+"otherwise, ORCA adopts the following conventions:"
+msgstr ""
+"NMR 屏蔽张量 $\\boldsymbol{\\sigma}$ 以及 EPR 的 $g$ 和 $A$ "
+"张量一般是非对称矩阵。因此，了解其笛卡尔指标所用的约定非常重要。这些约定规定了相应自旋哈密顿量中向量—矩阵—向量乘法的顺序。除非另有说明，ORCA "
+"采用以下约定："
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:879
+msgid ""
+"For the NMR shielding tensor the nuclear Zeeman Hamiltonian assumes the "
+"form:"
+msgstr "对于 NMR 屏蔽张量，核 Zeeman 哈密顿量的形式为："
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:882
+#, python-brace-format
+msgid "H_{\\!I} = -g_N\\beta_N\\mathbf{B}(\\mathbf{1} - \\boldsymbol{\\sigma})\\mathbf{I},"
+msgstr "H_{\\!I} = -g_N\\beta_N\\mathbf{B}(\\mathbf{1} - \\boldsymbol{\\sigma})\\mathbf{I},"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:884
+#, python-brace-format
+msgid "where $\\mathbf{B}$ is the applied magnetic field vector."
+msgstr "其中 $\\mathbf{B}$ 是外加磁场矢量。"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:886
+msgid ""
+"For the EPR $g$ and $A$ tensors the EPR spin Hamiltonian assumes the form:"
+msgstr "对于 EPR 的 $g$ 和 $A$ 张量，EPR 自旋哈密顿量的形式为："
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:889
+#, python-brace-format
+msgid ""
+"H_S = \\beta_e \\mathbf{B}\\mathbf{g}\\mathbf{S} + "
+"\\mathbf{S}\\mathbf{A}\\mathbf{I}."
+msgstr ""
+"H_S = \\beta_e \\mathbf{B}\\mathbf{g}\\mathbf{S} + "
+"\\mathbf{S}\\mathbf{A}\\mathbf{I}."
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:896
+msgid "Paramagnetic NMR Shielding Tensors"
+msgstr "顺磁 NMR 屏蔽张量"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:898
+#, python-brace-format
+msgid ""
+"For systems with spin $S>0$, the nuclear shielding contains a contribution "
+"which arises from the paramagnetism of the unpaired electrons.[^3] This "
+"contribution is temperature-dependent and is called the \"paramagnetic "
+"shielding\" ($\\boldsymbol{\\sigma}^\\mathrm{p}$). It adds to the "
+"temperature-indendent contribution to the shielding, also called the "
+"\"orbital\" contribution:"
+msgstr ""
+"对于自旋 $S>0$ 的体系，核屏蔽中包含一个来自未配对电子顺磁性的贡献。[^3] "
+"该贡献依赖于温度，被称为\"顺磁屏蔽\"（$\\boldsymbol{\\sigma}^\\mathrm{p}$）。它与屏蔽中不依赖温度的贡献相加，后者也称为\"轨道\"贡献："
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:905
+#, python-brace-format
+msgid ""
+"\\boldsymbol{\\sigma} = \\boldsymbol{\\sigma}^\\mathrm{orb} + "
+"\\boldsymbol{\\sigma}^\\mathrm{p}."
+msgstr ""
+"\\boldsymbol{\\sigma} = \\boldsymbol{\\sigma}^\\mathrm{orb} + "
+"\\boldsymbol{\\sigma}^\\mathrm{p}."
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:907
+#, python-brace-format
+msgid ""
+"ORCA currently supports the calculation of "
+"$\\boldsymbol{\\sigma}^\\mathrm{p}$ for systems whose paramagnetism can be "
+"described by the effective EPR spin Hamiltonian"
+msgstr ""
+"对于顺磁性可用如下有效 EPR 自旋哈密顿量描述的体系，ORCA 目前支持计算 $\\boldsymbol{\\sigma}^\\mathrm{p}$："
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:911
+#, python-brace-format
+msgid ""
+"H_S = \\mathbf{S}\\mathbf{D}\\mathbf{S} + \\beta_e "
+"\\mathbf{B}\\mathbf{g}\\mathbf{S} + \\mathbf{S}\\mathbf{A}\\mathbf{I}."
+msgstr ""
+"H_S = \\mathbf{S}\\mathbf{D}\\mathbf{S} + \\beta_e "
+"\\mathbf{B}\\mathbf{g}\\mathbf{S} + \\mathbf{S}\\mathbf{A}\\mathbf{I}."
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:915
+#, python-brace-format
+msgid ""
+"The theoretical background can be found in Refs. "
+"{cite}`VandenHeuvel2013,Soncini2013`. We reproduce here the main equations."
+msgstr "理论背景见文献 {cite}`VandenHeuvel2013,Soncini2013`。这里复述主要方程。"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:918
+#, python-brace-format
+msgid ""
+"For a spin state described by Eq. {eq}`eq:pnmr_SHam`, the paramagnetic "
+"shielding tensor is given by"
+msgstr "对于由式 {eq}`eq:pnmr_SHam` 描述的自旋态，顺磁屏蔽张量由下式给出："
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:921
+#, python-brace-format
+msgid ""
+" \\boldsymbol{\\sigma}^\\mathrm{p} = -\\frac{\\beta_e S(S+1) }{g_N\\beta_N 3kT}\n"
+" \\mathbf{g}\\mathbf{Z}\\mathbf{A},"
+msgstr ""
+" \\boldsymbol{\\sigma}^\\mathrm{p} = -\\frac{\\beta_e S(S+1) }{g_N\\beta_N 3kT}\n"
+" \\mathbf{g}\\mathbf{Z}\\mathbf{A},"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:926
+#, python-brace-format
+msgid ""
+"where $\\mathbf{Z}$ is a dimensionless $3\\times3$ matrix which is "
+"determined by the ZFS and the temperature, as follows: Diagonalization of "
+"the ZFS Hamiltonian $\\mathbf{S}\\mathbf{D}\\mathbf{S}$ yields energy levels"
+" $E_\\lambda$ and eigenstates $|S\\lambda a\\rangle$, where $a$ labels "
+"degenerate states if $E_\\lambda$ is degenerate. Then $\\mathbf{Z}$ is "
+"defined as ($i,j=x,y,z$)"
+msgstr ""
+"其中 $\\mathbf{Z}$ 是一个无量纲的 $3\\times3$ 矩阵，由 ZFS 和温度按下式决定：将 ZFS 哈密顿量 "
+"$\\mathbf{S}\\mathbf{D}\\mathbf{S}$ 对角化得到能级 $E_\\lambda$ 和本征态 $|S\\lambda "
+"a\\rangle$，若 $E_\\lambda$ 简并则由 $a$ 标记简并态。于是 $\\mathbf{Z}$ 定义为（$i,j=x,y,z$）"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:933
+msgid ""
+"\\begin{gathered}\n"
+"Z_{ij} = \\frac{3}{S(S+1) }\\frac{1}{Q_0} \\sum_\\lambda e^{-E_\\lambda/kT}\n"
+"  \\Bigg[\\sum_{a,a'}\\langle S\\lambda a|S_i|S\\lambda a'\\rangle\\langle S\\lambda a'|S_j|S\\lambda\n"
+"  a\\rangle\\\\ +2kT\\sum_{\\lambda'\\neq\\lambda}\\sum_{a,a'} \\frac{\\langle S\\lambda a|S_i|S\\lambda'\n"
+"  a'\\rangle\\langle S\\lambda' a'|S_j|S\\lambda a\\rangle }{E_{\\lambda'}-E_\\lambda} \\Bigg],\\end{gathered}"
+msgstr ""
+"\\begin{gathered}\n"
+"Z_{ij} = \\frac{3}{S(S+1) }\\frac{1}{Q_0} \\sum_\\lambda e^{-E_\\lambda/kT}\n"
+"  \\Bigg[\\sum_{a,a'}\\langle S\\lambda a|S_i|S\\lambda a'\\rangle\\langle S\\lambda a'|S_j|S\\lambda\n"
+"  a\\rangle\\\\ +2kT\\sum_{\\lambda'\\neq\\lambda}\\sum_{a,a'} \\frac{\\langle S\\lambda a|S_i|S\\lambda'\n"
+"  a'\\rangle\\langle S\\lambda' a'|S_j|S\\lambda a\\rangle }{E_{\\lambda'}-E_\\lambda} \\Bigg],\\end{gathered}"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:939
+#, python-brace-format
+msgid ""
+"where $Q_0 = \\sum_{\\lambda',a} e^{-E_\\lambda/kT}$ denotes the partition "
+"function. An important property of the $\\mathbf{Z}$ matrix as defined above"
+" is that it goes to the identity matrix as $\\mathbf{D}/kT$ goes to zero."
+msgstr ""
+"其中 $Q_0 = \\sum_{\\lambda',a} e^{-E_\\lambda/kT}$ 表示配分函数。如上定义的 $\\mathbf{Z}$"
+" 矩阵的一个重要性质是：当 $\\mathbf{D}/kT$ 趋于零时，它趋于单位矩阵。"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:944
+#, python-brace-format
+msgid ""
+"The orbital part of the shielding, $\\boldsymbol{\\sigma}^\\mathrm{orb}$, is"
+" calculated in the same manner as for closed-shell molecules. It is "
+"available in ORCA for the unrestricted HF and DFT methods, for AUTOCI CC2, "
+"CCSD, CCSD(T) and CC3 ({ref}`sec:spectroscopyproperties.nmr.autoci`), and "
+"for MP2 (see Section "
+"{ref}`sec:spectroscopyproperties.properties.eprnmr.MP2magnetic` for more "
+"information on the latter)."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:953
+#, python-brace-format
+msgid ""
+"The `orca_pnmr` tool uses Eq. "
+"[\\[eq:pnmr_sigma\\]](#eq:pnmr_sigma){reference-type=\"eqref\" "
+"reference=\"eq:pnmr_sigma\"} to calculate "
+"$\\boldsymbol{\\sigma}^\\mathrm{p}$. Usage of `orca_pnmr` is described in "
+"Section {ref}`sec:utilities.pnmr`."
+msgstr ""
+"`orca_pnmr` 工具用式 [\\[eq:pnmr_sigma\\]](#eq:pnmr_sigma){reference-"
+"type=\"eqref\" reference=\"eq:pnmr_sigma\"} 计算 "
+"$\\boldsymbol{\\sigma}^\\mathrm{p}$。`orca_pnmr` 的用法见 "
+"{ref}`sec:utilities.pnmr` 一节。"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:973
+msgid "Spin-rotation Constants"
+msgstr "自旋-转动常数"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:975
+#, python-brace-format
+msgid ""
+"Spin-rotation constant calculations are implemented using perturbation-"
+"dependent atomic orbitals following {cite}`Gauss1996_spinrot`. As given in "
+"eq. 34 of that reference, the spin-rotation tensor of nucleus $K$, "
+"$\\mathbf{M}_K$,  is related to the nuclear shielding tensor computed with "
+"GIAOs, $\\boldsymbol{\\sigma}_K^\\text{GIAO}$, and the diamagnetic part of "
+"the shielding tensor with the gauge origin set at that nucleus,  "
+"$\\boldsymbol{\\sigma}_K^\\text{dia}(\\mathbf{R}_K)$:"
+msgstr ""
+"自旋-转动常数的计算采用微扰依赖原子轨道实现，遵循文献 {cite}`Gauss1996_spinrot`。如该文献的式 34 所示，核 $K$ "
+"的自旋-转动张量 $\\mathbf{M}_K$ 与用 GIAO 计算的核屏蔽张量 "
+"$\\boldsymbol{\\sigma}_K^\\text{GIAO}$ 以及规范原点置于该核时的屏蔽张量抗磁部分 "
+"$\\boldsymbol{\\sigma}_K^\\text{dia}(\\mathbf{R}_K)$ 相关联："
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:982
+#, python-brace-format
+msgid ""
+"\\mathbf{M}_K = \n"
+"2 \\gamma_K \\left( \\boldsymbol{\\sigma}_K^\\text{GIAO}  \n"
+"- \\boldsymbol{\\sigma}_K^\\text{dia}(\\mathbf{R}_K) \\right) \\mathbf{I}^{-1}\n"
+"- \\mathbf{M}_K^\\text{nuc}"
+msgstr ""
+"\\mathbf{M}_K = \n"
+"2 \\gamma_K \\left( \\boldsymbol{\\sigma}_K^\\text{GIAO}  \n"
+"- \\boldsymbol{\\sigma}_K^\\text{dia}(\\mathbf{R}_K) \\right) \\mathbf{I}^{-1}\n"
+"- \\mathbf{M}_K^\\text{nuc}"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:989
+#, python-brace-format
+msgid ""
+"where $\\mathbf{M}_K^\\text{nuc}$ is the nuclear component (given in eq. 14 "
+"of the reference), $\\mathbf{I}$ is the inertia tensor, and $\\gamma_K$ is "
+"the nuclear magnetogyric ratio. Accordingly, upon requesting spin-rotation "
+"constants, ORCA automatically computes the NMR shieldings with GIAOs as "
+"well. Note that a complete list of possible keywords for the eprnmr module "
+"can be found in {ref}`sec:spectroscopyproperties.properties.eprnmr`."
+msgstr ""
+"其中 $\\mathbf{M}_K^\\text{nuc}$ 是核贡献（由该文献的式 14 给出），$\\mathbf{I}$ "
+"是惯量张量，$\\gamma_K$ 是核磁旋比。因此，请求自旋-转动常数时，ORCA 也会自动用 GIAO 计算 NMR 屏蔽。请注意，eprnmr "
+"模块全部可用关键字的完整列表见 {ref}`sec:spectroscopyproperties.properties.eprnmr`。"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:995
+#, python-brace-format
+msgid ""
+"The following input shows an example calculation of "
+"$\\mathbf{M}(^{17}\\text{O})$ in  H{sub}`2`{sup}`12`C{sup}`17`O:"
+msgstr ""
+"下面的输入展示 H{sub}`2`{sup}`12`C{sup}`17`O 中 $\\mathbf{M}(^{17}\\text{O})$ 的示例计算："
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:1012
+msgid ""
+"The magnetogyric ratio used can be changed either by choosing the correct "
+"isotope via `ist`, or by providing the nuclear g-factor directly via `ssgn`."
+msgstr "所用的磁旋比可以通过两种方式改变：用 `ist` 选择正确的同位素，或用 `ssgn` 直接提供核 g 因子。"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:1014
+#, python-brace-format
+msgid ""
+"The masses used to compute the inertia tensor are independent of the chosen "
+"isotopes! The example above requests atomic masses of the most abundant "
+"isotope (via the `Mass2016` keyword)  and explicitly specifies those of "
+"{sup}`12`C (which is the default) and {sup}`17`O."
+msgstr ""
+"用于计算惯量张量的质量与所选同位素无关！上面的例子请求了丰度最高同位素的原子质量（通过 `Mass2016` 关键字），并显式指定了 "
+"{sup}`12`C（默认）和 {sup}`17`O 的质量。"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:1021
+msgid "EPRNMR - keywords for magnetic properties"
+msgstr "EPRNMR——磁性质关键字"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:1025
+#, python-brace-format, python-format
+msgid ""
+"Calculation of EPR and NMR response properties can be requested in the "
+"`%eprnmr` input block. The individual flags are given below. For AUTOCI, the"
+" supported method–property combinations are listed in "
+"{ref}`sec:modelchemistries.autoci.autociresp`. The `Solver` options below "
+"apply to CPSCF; CC solvers are selected with `LambdaSolver` and `RespSolver`"
+" in `%autoci`. Explicit two-electron SOC is selected with `%autoci SOC2 "
+"true` and requires a common gauge origin."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:960
+msgid ""
+"The basic plot options for using gnuplot are `plot \"mydata\" using 2:3 w i,"
+" \"mydata\" using 2:3:1 with labels`"
+msgstr ""
+"使用 gnuplot 的基本绘图选项为 `plot \"mydata\" using 2:3 w i, \"mydata\" using 2:3:1 "
+"with labels`"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:963
+msgid ""
+"the same scheme can be applied to visualize polarisability tensors in the "
+"molecular framework using `orca_plot`."
+msgstr "同样的方案也可用于通过 `orca_plot` 在分子框架中可视化极化率张量。"
+
+#: ../../source/contents/spectroscopyproperties/nmr.md:966
+#, python-brace-format
+msgid ""
+"For a comprehensive review on paramagnetic NMR, see e.g. {cite}`Pell2018`."
+msgstr "关于顺磁 NMR 的全面综述，例如可参见 {cite}`Pell2018`。"

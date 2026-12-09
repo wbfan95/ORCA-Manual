@@ -1,0 +1,353 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:2
+msgid "Surface Scans"
+msgstr "势能面扫描"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:4
+msgid ""
+"Relaxed surface scans are an invaluable tool when exploring potential energy"
+" surfaces. They allow the user to vary one or more coordinates (bond "
+"lengths, angles, or dihedrals) while relaxing the remaining degrees of "
+"freedom. This section outlines the theoretical background, gives practical "
+"examples, and summarizes relevant input keywords."
+msgstr ""
+"弛豫势能面扫描是探索势能面时极为有用的工具。它允许用户改变一个或多个坐标（键长、键角或二面角），同时使其余自由度弛豫。本节概述理论背景，给出实际示例，并汇总相关的输入关键字。"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:8
+msgid "Theory"
+msgstr "理论"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:11
+msgid ""
+"In a relaxed surface scan, a selected coordinate is varied over a defined "
+"range, and at each point, a constrained geometry optimization is performed. "
+"This can reveal transition states, reaction mechanisms, or approximate "
+"energy barriers. ORCA supports scans over bond lengths (`B`), bond angles "
+"(`A`), dihedral angles (`D`), and Generalized Internal Coordinates (`G`)."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:13
+msgid ""
+"Multiple coordinates can also be scanned either independently (nested loops)"
+" or simultaneously using the `Simul_Scan` keyword, the latter reducing "
+"computational cost."
+msgstr "多个坐标既可以独立扫描（嵌套循环），也可以使用 `Simul_Scan` 关键字同时扫描，后者可降低计算成本。"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:17
+msgid "Simple Example"
+msgstr "简单示例"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:19
+msgid ""
+"The following input scans the bond length between C and O from 1.35 Å to "
+"1.10 Å in 12 equidistant steps. Each step involves a constrained geometry "
+"optimization."
+msgstr "下面的输入以 12 个等距步长将 C 与 O 之间的键长从 1.35 Å 扫描到 1.10 Å。每一步都包含一次受限几何优化。"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:39
+msgid ""
+"As in constrained geometry optimizations it is possible to start the relaxed"
+" surface scan with a different scan parameter than the value present in your"
+" molecule. But keep in mind that this value should not be too far away from "
+"your initial structure."
+msgstr "与受限几何优化中一样，弛豫势能面扫描开始时的扫描参数可以不同于分子中当前的数值。但请记住，该值不应离初始结构太远。"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:46
+msgid "Complex Example"
+msgstr "复杂示例"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:48
+#, python-brace-format
+msgid ""
+"A more challenging example is shown below. Here, the H-atom abstraction step"
+" from $\\text{CH}_4$ to OH-radical is computed with a relaxed surface scan "
+"(*vide supra*). The job was run as follows:"
+msgstr ""
+"下面给出一个更具挑战性的示例。这里用弛豫势能面扫描（*见上文*）计算了 $\\text{CH}_4$ 被 OH "
+"自由基夺取氢原子的步骤。该作业的运行方式如下："
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:70
+msgid ""
+"It is obvious that the reaction is exothermic and passes through an early "
+"transition state in which the hydrogen jumps from the carbon to the oxygen. "
+"The structure at the maximum of the curve is probably a very good guess for "
+"the true transition state that might be located by a transition state "
+"finder."
+msgstr ""
+"显然，该反应是放热的，并经过一个早期过渡态，其中氢原子从碳原子跳到氧原子上。曲线极大值处的结构很可能是真实过渡态的一个非常好的猜测，该过渡态可以用过渡态搜索方法定位。"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:76
+msgid ""
+"You will probably find that such relaxed surface scans are incredibly useful"
+" but also time consuming. Even the simple job shown below required several "
+"hundred single point and gradient evaluations (convergence problems appear "
+"for the SCF close to the transition state and for the geometry once the "
+"reaction partners actually dissociate -- this is to be expected). Yet, when "
+"you search for a transition state or you want to get insight into the shapes"
+" of the potential energy surfaces involved in a reaction it might be a good "
+"idea to use this feature. One possibility to ease the burden somewhat is to "
+"perform the relaxed surface scan with a \"fast\" method and a smaller basis "
+"set and then do single point calculations on all optimized geometries with a"
+" larger basis set and/or higher level of theory. At least you can hope that "
+"this should give a reasonable approximation to the desired surface at the "
+"higher level of theory -- this is the case if the geometries at the lower "
+"level are reasonable."
+msgstr ""
+"用户可能会发现，这类弛豫势能面扫描极为有用，但也相当耗时。就连下面所示的这个简单作业也需要数百次单点计算和梯度计算（接近过渡态时 SCF "
+"会出现收敛问题，而当反应双方真正解离后，几何优化也会出现收敛问题——这是意料之中的）。不过，当用户要搜索过渡态，或想深入了解反应所涉及势能面的形状时，使用这一功能可能是个好主意。减轻负担的一种办法是：先用"
+" \"快速\" "
+"方法并采用较小的基组进行弛豫势能面扫描，然后在所有优化得到的几何结构上，用更大的基组和/或更高的理论水平进行单点计算。至少可以期望，这能在较高理论水平下给出目标势能面的合理近似——前提是较低理论水平下的几何结构是合理的。"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:95
+msgid ""
+"Relaxed surface scan for the H-atom abstraction from CH$_4$ by OH-radical "
+"(B3LYP/SV(P))."
+msgstr "OH 自由基从 CH$_4$ 上夺取氢原子的弛豫势能面扫描（B3LYP/SV(P)）。"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:99
+msgid "Generalized Internal Coordinates"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:101
+msgid ""
+"[Generalized Internal Coordinates](#sec:structurereactivity.geomopt.incgic)"
+"  provide a complementary description to internal coordinates for studying  "
+"processes that involve multiple bonds, angles, or dihedral coordinates   "
+"during a reaction. Using GICs, a linear combination of internal coordinates"
+"   can be fixed to a desired value for the scan. For example, in an SN2 "
+"reaction,   where one bond is formed while another is broken, the entire "
+"process may be   modeled using the difference between bond distances as the "
+"coordinate."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:109
+msgid ""
+"To request a scan using a GIC, the GIC should first be defined using the   "
+"[`ADD_GIC`](#sec:structurereactivity.geomopt.incgic) block, and the scan   "
+"of this coordinate may then be requested in the `scan` block. For instance,"
+"   the following input scans the difference between the C–Br and C–Cl bond "
+"lengths."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:136
+msgid ""
+"Relaxed surface scan for the SN2 reaction of CH$_3$Cl + Br$^-$ using a "
+"generalized internal Coordinate (B3LYP/SV(P))."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:140
+msgid ""
+"The definition of `ADD_GIC` follows Section [Modifying Redundant "
+"Internal](#sec:structurereactivity.geomopt.modifredint)."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:141
+msgid ""
+"Same as values assigned to [Constrained "
+"Optimizations](#sec:structurereactivity.optimization.constrained), values "
+"for scanning GICs should be expressed using positions and distances  in "
+"Ångströms, and angles in radians."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:144
+msgid ""
+"Inclusion of Cartesian components in a GIC may break the translational "
+"and/or rotational invariance of the optimizer."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:148
+msgid "Multidimensional Scans"
+msgstr "多维扫描"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:150
+msgid ""
+"After several requests from our users ORCA now allows up to three "
+"coordinates to be scanned within one calculation."
+msgstr "应多位用户的要求，ORCA 现在允许在一次计算中扫描最多 3 个坐标。"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:173
+#, python-brace-format
+msgid ""
+"For finding transition state structures of more complicated reaction paths "
+"ORCA now offers its very efficient NEB-TS implementation (see section "
+"{ref}`sec:structurereactivity.neb`)."
+msgstr ""
+"对于寻找更复杂反应路径的过渡态结构，ORCA 现在提供了非常高效的 NEB-TS 实现（参见 "
+"{ref}`sec:structurereactivity.neb` 一节）。"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:178
+msgid ""
+"2-dimensional or even 3-dimensional relaxed surface scans can become very "
+"expensive - e.g. requesting 10 steps per scan, ORCA has to carry out 1000 "
+"constrained optimizations for a 3-D scan."
+msgstr "二维甚至三维的弛豫势能面扫描可能非常昂贵——例如，若每次扫描要求 10 个步长，则三维扫描时 ORCA 必须进行 1000 次受限优化。"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:182
+msgid ""
+"The results can depend on the direction of the individual scans and the "
+"ordering of the scans."
+msgstr "结果可能取决于各次扫描的方向以及扫描的先后顺序。"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:186
+msgid ""
+"Simultaneous multidimensional scans, in which all scan coordinates are  "
+"changed at the same time, can be requested via the following keyword (which "
+"brings the cost of a multidimensional relaxed surface scan down  to the cost"
+" of a single relaxed surface scan):"
+msgstr "所有扫描坐标同时改变的同步多维扫描可以通过以下关键字请求（这使多维弛豫势能面扫描的成本降低到与单次弛豫势能面扫描相同的水平）："
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:200
+msgid "Multiple XYZ File Scans"
+msgstr "多 XYZ 文件扫描"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:202
+msgid ""
+"A different type of scan is implemented in ORCA in conjunction with relaxed "
+"surface scans. Such scans produce a series of structures that are typically "
+"calculated using some ground state method. Afterwards one may want to do "
+"additional or different calculations along the generated pathway such as "
+"excited state calculations or special property calculations. In this "
+"instance, the \"multiple XYZ scan\" feature is useful. If you request "
+"reading from a XYZ file via:"
+msgstr ""
+"ORCA "
+"还实现了一种与弛豫势能面扫描配合使用的不同类型扫描。这类扫描会产生一系列结构，这些结构通常用某种基态方法来计算。之后，用户可能想沿生成的路径做附加的或不同的计算，例如激发态计算或特殊性质计算。在这种情况下，\"多"
+" XYZ 文件扫描\" 功能就很有用。如果用户通过以下方式请求从 XYZ 文件读取："
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:214
+msgid ""
+"this file could contain a number of structures. The format of the file is:"
+msgstr "该文件可以包含若干结构。文件格式为："
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:230
+msgid ""
+"Thus, the structures are simply of the standard XYZ format and they are "
+"provided one after the other. There is no need to add any extra character "
+"between them. This was the case for ORCA versions older than 6.0.0, where "
+"the structures were separated by a \"\\>\" sign. The user can still use this"
+" format, if preferred, but is not needed anymore. After processing the XYZ "
+"file, single point calculations are performed on each structure in sequence "
+"and the results are collected at the end of the run in the same kind of "
+"trajectory`.dat` files as produced from trajectory calculations."
+msgstr ""
+"因此，这些结构就是标准 XYZ 格式，并按顺序依次给出，无需在它们之间添加任何额外字符。ORCA 6.0.0 之前的版本并非如此，那时结构之间用 "
+"\"\\>\" 符号分隔。用户仍可按偏好使用该格式，但已不再需要。处理完 XYZ "
+"文件后，程序会对每个结构依次进行单点计算，并在运行结束时将结果收集到与轨迹计算所产生的文件同类的 trajectory`.dat` 文件中。"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:239
+msgid ""
+"In order to aid in using this feature, the relaxed surface scans produce a "
+"file called `MyJob.allxyz` that is of the correct format to be re-read in a "
+"subsequent run."
+msgstr "为便于使用该功能，弛豫势能面扫描会生成一个名为 `MyJob.allxyz` 的文件，其格式正确，可在后续运行中重新读取。"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:245
+msgid "Surface Scan Keywords"
+msgstr "势能面扫描关键字"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:250
+#, python-format
+msgid ""
+"`%geom` block input keywords and options for surface scanned geometry "
+"optimization."
+msgstr "用于势能面扫描几何优化的 `%geom` 块输入关键字和选项。"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:255
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:256
+msgid "Option / Value"
+msgstr "选项 / 值"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:257
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:258
+msgid "`Scan`"
+msgstr "`Scan`"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:259
+msgid "`B 1 2 = v1, v2, N end`"
+msgstr "`B 1 2 = v1, v2, N end`"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:260
+msgid "Scan atom 1 to atom 2 bond distance from v1 to v2 in N steps."
+msgstr "以 N 步将原子 1 与原子 2 之间的键长从 v1 扫描到 v2。"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:262
+msgid "`B 1 2 [v1 v2 ...] end`"
+msgstr "`B 1 2 [v1 v2 ...] end`"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:263
+msgid "Scan atom 1 to atom 2 bond with custom step values."
+msgstr "以自定义步长值扫描原子 1 与原子 2 之间的键。"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:265
+msgid "`A 1 2 3 end`"
+msgstr "`A 1 2 3 end`"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:266
+msgid "Scan an angle using atoms 1,2,3."
+msgstr "使用原子 1,2,3 扫描一个键角。"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:268
+msgid "`D 1 2 3 4 end`"
+msgstr "`D 1 2 3 4 end`"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:269
+msgid "Scan a dihedral of atoms 1,2,3,4."
+msgstr "扫描原子 1,2,3,4 的二面角。"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:271
+msgid "`G 3 end`"
+msgstr "`G 3 end`"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:272
+msgid ""
+"Scan Generalized Internal coordinate 3 (numbering start from zero) defined "
+"in `ADD_GIC`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:273
+msgid "`Simul_Scan`"
+msgstr "`Simul_Scan`"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:274
+#: ../../source/contents/structurereactivity/optimizations_scans.md:277
+msgid "`true`"
+msgstr "`true`"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:275
+msgid "Enable simultaneous multidimensional scans (up to 3 coordinates)."
+msgstr "启用同步多维扫描（最多 3 个坐标）。"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:276
+msgid "`FullScan`"
+msgstr "`FullScan`"
+
+#: ../../source/contents/structurereactivity/optimizations_scans.md:278
+msgid "Forces full surface scan before TS optimization (`!ScanTS`)."
+msgstr "在 TS 优化（`!ScanTS`）之前强制进行完整势能面扫描。"

@@ -1,0 +1,3939 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:4
+msgid "Dispersion Corrections"
+msgstr "色散校正"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:6
+#, python-brace-format
+msgid ""
+"A major weakness of conventional density functional theory (and Hartree-"
+"Fock) is the lacking description of long-range correlation effects including"
+" London dispersion. London dispersion represents the attractive component of"
+" the van-der-Waals interaction and even though it is a rather weak "
+"interaction, its correct description can be crucial for many cases. This is "
+"specifically the case for non-covalent interactions and extended molecules. "
+"However, there are several well-established dispersion-corrections available"
+" to largely correct for this shortcoming. Within ORCA various options are "
+"available that include Grimme's D3 {cite}`grimme2010chem, grimme2011comp` "
+"and D4 {cite}`caldeweyher2017, caldeweyher2019` corrections as well as the "
+"non-local variant of VV10 (NL, {cite}`vydrov2010chem, hujo2011chem` ) are "
+"available."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:8
+msgid "Some notes on dispersion corrections"
+msgstr "关于色散校正的几点说明"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:11
+msgid ""
+"Dispersion corrections do not only affect non-covalent complexes, but also "
+"conformational energies and structures which are heavily influenced by "
+"intramolecular dispersion. Therefore,  including the dispersion correction "
+"is almost always recommended or  even required (except for a handful of "
+"cases where it cannot, should not or need not be used, see below)."
+msgstr ""
+"色散校正不仅影响非共价复合物，也影响受分子内色散强烈影响的构象能量和结构。因此，几乎所有情况下都建议加入色散校正，甚至可以说是必需的（只有极少数情况不能、不应或无需使用色散校正，见下文）。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:16
+#, python-brace-format
+msgid ""
+"DFT calculations with small basis sets (such as double-$\\zeta$ basis sets) "
+"often yield attractive potential energy surfaces even without the dispersion"
+" correction. However, this is due to basis set superposition error (BSSE), "
+"and the interaction energy brought about by the BSSE frequently does not "
+"match the true interaction energy due to dispersion (because they have "
+"completely different origins). Therefore, although a DFT double zeta "
+"calculation without the dispersion correction may appear to give "
+"qualitatively correct results, or occasionally even better results than a "
+"double zeta calculation with dispersion corrections (because in the latter "
+"case one typically overestimates the total attraction), it is still highly "
+"recommended to \"get the right answer for the right reason\" by reducing the"
+" BSSE and turning on the dispersion correction. The BSSE can be corrected by"
+" a variety of means, for example (1) by using a larger basis set; (2) by "
+"using the counterpoise correction ({ref}`sec:essentials.counterpoise`); or "
+"(3) by using the geometrical counterpoise correction (section "
+"{ref}`sec:essentials.counterpoise.gcp`). Of these, (3) is available at "
+"almost no cost (including analytic gradient contributions), and is "
+"especially suitable for geometry optimization of large molecules. Otherwise "
+"(1) (or its combination with (2)) may be more appropriate due to its higher "
+"accuracy."
+msgstr ""
+"使用小基组（如双 $\\zeta$ 基组）的 DFT "
+"计算即使不加色散校正，也常常给出具有吸引性的势能面。然而，这是由基组重叠误差（BSSE）造成的，而且由 BSSE "
+"带来的相互作用能与色散导致的真实相互作用能往往并不一致（因为二者的来源完全不同）。因此，尽管不加色散校正的 DFT 双 ζ "
+"计算看似能给出定性正确的结果，甚至偶尔比加色散校正的双 ζ 计算结果更好（因为后者通常高估总吸引作用），但仍强烈建议通过减小 BSSE "
+"并开启色散校正来“以正确的理由得到正确的答案”。BSSE 可以通过多种手段校正，例如：（1）使用更大的基组；（2）使用反校正（counterpoise "
+"校正）（{ref}`sec:essentials.counterpoise`）；或（3）使用几何反校正（gCP）（{ref}`sec:essentials.counterpoise.gcp`"
+" 节）。其中，（3）几乎没有额外开销（还包括解析梯度贡献），特别适合大分子的几何优化；否则（1）（或（1）与（2）的组合）可能因精度更高而更为合适。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:37
+msgid ""
+"Functionals that contain VV10-type non-local dispersion (in general, these "
+"are the functionals whose names end with \"-V\") do not need (and cannot be "
+"used together with) dispersion corrections. The same holds for post-HF and "
+"multireference methods, like MP2, CCSD(T), CASSCF and NEVPT2. However, one "
+"can add a dispersion correction on top of HF."
+msgstr ""
+"含有 VV10 型非局域色散的泛函（通常指名称以“-V”结尾的泛函）不需要（也不能与）色散校正联用。post-HF 方法与多参考方法也是如此，例如 "
+"MP2、CCSD(T)、CASSCF 和 NEVPT2。不过，可以在 HF 的基础上添加色散校正。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:43
+msgid ""
+"Certain functionals, especially the Minnesota family of functionals (e.g. "
+"M06-2X), describe medium-range dispersion but miss long-range dispersion. "
+"They give reasonable dispersion energies for small to medium systems but may"
+" slightly underestimate the dispersion energies for large systems. As the "
+"uncorrected functional already accounts for the bulk of the dispersion in "
+"this case, the dispersion correction is much less important than e.g. the "
+"case of B3LYP, and should in general be considered as beneficial but not "
+"mandatory."
+msgstr ""
+"某些泛函，尤其是 Minnesota 系列泛函（如 "
+"M06-2X），能描述中程色散但缺少长程色散。它们对中小体系给出合理的色散能，但对大体系可能略微低估色散能。由于此时未经校正的泛函已经涵盖了大部分色散作用，色散校正远不如在"
+" B3LYP 等情形中那样重要，一般应视为有益但非必需。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:56
+msgid "Grimme's DFT-D3 and DFT-D4"
+msgstr "Grimme 的 DFT-D3 与 DFT-D4"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:58
+#, python-brace-format
+msgid ""
+"DFT-D3 and DFT-D4 are atom-pairwise (atom-triplewise) dispersion corrections"
+" which can be added to the KS-DFT energies and gradient "
+"{cite}`grimme2010chem`. In ORCA, D3 is available for all elements up to Pu "
+"(Z = 94) and D4 up to Lr (Z = 103)."
+msgstr ""
+"DFT-D3 和 DFT-D4 是原子对加和（原子三体加和）的色散校正，可以加到 KS-DFT 的能量和梯度上 "
+"{cite}`grimme2010chem`。在 ORCA 中，D3 适用于直到 Pu（Z = 94）的所有元素，D4 适用于直到 Lr（Z = "
+"103）的所有元素。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:62
+msgid "E_{\\text{DFT-D}} = E_{\\text{KS-DFT}} + E_{\\text{disp}}"
+msgstr "E_{\\text{DFT-D}} = E_{\\text{KS-DFT}} + E_{\\text{disp}}"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:65
+msgid ""
+"$E_{\\text{disp}}$ is then the sum of the two- and three-body contributions "
+"to the dispersion energy, $E_{\\text{disp} } =E^{(2) }+E^{(3) }$. Most "
+"important is the two-body term, which is given at long range by:"
+msgstr ""
+"$E_{\\text{disp}}$ 便是色散能的二体与三体贡献之和，即 $E_{\\text{disp} } =E^{(2) }+E^{(3) "
+"}$。最重要的是二体项，在长程下它由下式给出："
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:70
+msgid ""
+"E_{\\text{disp} } = - \\sum_{A < B} \\sum_{n=6,8} s_{n} \\frac{C_{n}^{AB} "
+"}{r_{AB}^{n} }"
+msgstr ""
+"E_{\\text{disp} } = - \\sum_{A < B} \\sum_{n=6,8} s_{n} \\frac{C_{n}^{AB} "
+"}{r_{AB}^{n} }"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:73
+msgid ""
+"where $C_{n}^{AB}$ denotes the averaged (isotropic) $n^{\\text{th}}$-order "
+"dispersion coefficient for atom pair *AB* and $r_{AB}$ is their internuclear"
+" distance. $s_{n}$ is a functional-dependent scaling factor (see below). In "
+"the general case, an adequate damping function must be employed. The more "
+"recent D4 model basically  uses a similar theory but further introduces an "
+"atomic partial charge dependence of the atomic reference polarizabilities."
+msgstr ""
+"其中 $C_{n}^{AB}$ 表示原子对 *AB* 的平均（各向同性）$n^{\\text{th}}$ 阶色散系数，$r_{AB}$ "
+"为二者的核间距。$s_{n}$ 是依赖于泛函的标度因子（见下文）。在一般情况下，必须采用合适的阻尼函数。较新的 D4 "
+"模型基本上采用类似的理论，但进一步引入了原子参考极化率对原子部分电荷的依赖关系。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:81
+msgid "Damping Functions"
+msgstr "阻尼函数"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:83
+#, python-brace-format
+msgid ""
+"In order to avoid near-singularities for small $r_{AB}$, the dispersion "
+"contribution needs to be damped at short distances. One possible way is to "
+"use rational damping as proposed by Becke and Johnson "
+"{cite}`becke2005chem,johnson2005chem,johnson2006chem`:"
+msgstr ""
+"为避免 $r_{AB}$ 较小时出现近奇点，色散贡献需要在短距离处被阻尼。一种可行的方式是采用 Becke 和 Johnson 提出的有理阻尼 "
+"{cite}`becke2005chem,johnson2005chem,johnson2006chem`："
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:88
+msgid ""
+"E^{(2) }= - \\sum_{A < B} \\sum_{n=6,8} s_{n} \\frac{C_{n}^{AB} }{r_{AB}^{n}"
+" +f(R_{0}^{AB} )^{n} }"
+msgstr ""
+"E^{(2) }= - \\sum_{A < B} \\sum_{n=6,8} s_{n} \\frac{C_{n}^{AB} }{r_{AB}^{n}"
+" +f(R_{0}^{AB} )^{n} }"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:91
+#, python-brace-format
+msgid "with {cite}`johnson2006chem`"
+msgstr "其中 {cite}`johnson2006chem`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:93
+msgid "R_{0}^{AB} =\\sqrt{ \\frac{C_{8}^{AB} }{C_{6}^{AB} } }"
+msgstr "R_{0}^{AB} =\\sqrt{ \\frac{C_{8}^{AB} }{C_{6}^{AB} } }"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:96
+msgid "and"
+msgstr "以及"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:98
+#, python-brace-format
+msgid "f(R_{0}^{AB} )=a_{1} R_{0}^{AB} +a_{2} ."
+msgstr "f(R_{0}^{AB} )=a_{1} R_{0}^{AB} +a_{2} ."
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:101
+#, python-brace-format
+msgid ""
+"Damping the dispersion contribution to zero for short ranges (as in Ref. "
+"{cite}`grimme2010chem`) is also possible:"
+msgstr "也可以将短程处的色散贡献阻尼为零（如文献 {cite}`grimme2010chem` 所做的那样）："
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:104
+msgid ""
+"E^{(2) }= - \\sum_{A < B}  \\sum_{n=6,8} s_{n} \\frac{C_{n}^{AB} "
+"}{r_{AB}^{n} }f_{d,n} (r_{AB} )"
+msgstr ""
+"E^{(2) }= - \\sum_{A < B}  \\sum_{n=6,8} s_{n} \\frac{C_{n}^{AB} "
+"}{r_{AB}^{n} }f_{d,n} (r_{AB} )"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:107
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1642
+msgid "with"
+msgstr "其中"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:109
+msgid ""
+"f_{d,n} =\\frac{1}{1+6(\\frac{r_{AB} }{s_{r,n} R_{0}^{AB} })^{-\\alpha_{n} }"
+" }"
+msgstr ""
+"f_{d,n} =\\frac{1}{1+6(\\frac{r_{AB} }{s_{r,n} R_{0}^{AB} })^{-\\alpha_{n} }"
+" }"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:112
+#, python-brace-format
+msgid ""
+"Note that the $R_{0}^{AB}$ used with this damping are from Ref. "
+"{cite}`grimme2010chem`. For more information on the supported damping "
+"functions, see Ref {cite}`grimme2011comp`."
+msgstr ""
+"注意，此阻尼方案所用的 $R_{0}^{AB}$ 取自文献 {cite}`grimme2010chem`。有关所支持阻尼函数的更多信息，参见文献 "
+"{cite}`grimme2011comp`。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:117
+msgid "Three-Body Term"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:119
+msgid ""
+"It is possible to calculate the three-body dispersion contributions "
+"according to"
+msgstr "可以按照下式计算三体色散贡献："
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:121
+msgid ""
+"E^{(3) }= - \\sum_{A < B < C} \\frac{C_{9}^{ABC} (3\\cos{\\theta_{a} } "
+"\\cos{\\theta_{b} } \\cos{\\theta_{c} } +1) }{(r_{AB} r_{BC} r_{CA} )^{3} } "
+"f_{d,(3) }(\\overline{r}_{ABC})"
+msgstr ""
+"E^{(3) }= - \\sum_{A < B < C} \\frac{C_{9}^{ABC} (3\\cos{\\theta_{a} } "
+"\\cos{\\theta_{b} } \\cos{\\theta_{c} } +1) }{(r_{AB} r_{BC} r_{CA} )^{3} } "
+"f_{d,(3) }(\\overline{r}_{ABC})"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:124
+#, python-brace-format
+msgid ""
+"where $\\theta_{a}$, $\\theta_{b}$ and $\\theta_{c}$ are the internal angles"
+" of the triangle formed by $r_{AB}$, $r_{BC}$ and $r_{CA}$. The $C_{9}$ "
+"coefficient is approximated by"
+msgstr ""
+"其中 $\\theta_{a}$、$\\theta_{b}$ 和 $\\theta_{c}$ 是由 $r_{AB}$、$r_{BC}$ 和 "
+"$r_{CA}$ 构成的三角形的内角。$C_{9}$ 系数由下式近似："
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:128
+msgid "C_{9}^{ABC} \\approx -\\sqrt{ C_{6}^{AB} C_{6}^{AC} C_{6}^{BC} }"
+msgstr "C_{9}^{ABC} \\approx -\\sqrt{ C_{6}^{AB} C_{6}^{AC} C_{6}^{BC} }"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:131
+#, python-brace-format
+msgid ""
+"The three-body contribution has a small effect on medium-sized molecules and"
+" is damped according to equation "
+"{eq}`eqn:modelchemistries.dispersioncorrections.dftd.theory.abc`. The "
+"damping function $f_{d,(3) }(\\overline{r}_{ABC})$ is similar to the one "
+"shown in equation "
+"{eq}`eqn:modelchemistries.dispersioncorrections.dftd.theory.fzero` with "
+"$\\overline{r}_{ABC}$ being the geometric mean of $r_{AB}$, $r_{BC}$ and "
+"$r_{CA}$. It can be used with both variants of the $E^{(2) }$ term, although"
+" the three-body term itself will always be calculated using the zero damping"
+" scheme. Adding the three-body correction has proven to give quite accurate "
+"results for the thermochemistry of supramolecular "
+"systems{cite}`grimme2012chemeurj`. Note that the three-body term is included"
+" in D4 by default."
+msgstr ""
+"三体贡献对中等大小的分子影响很小，并按照方程 "
+"{eq}`eqn:modelchemistries.dispersioncorrections.dftd.theory.abc` 进行阻尼。阻尼函数 "
+"$f_{d,(3) }(\\overline{r}_{ABC})$ 与方程 "
+"{eq}`eqn:modelchemistries.dispersioncorrections.dftd.theory.fzero` "
+"中所示的阻尼函数类似，其中 $\\overline{r}_{ABC}$ 是 $r_{AB}$、$r_{BC}$ 和 $r_{CA}$ "
+"的几何平均值。它可以与 $E^{(2) }$ "
+"项的两种变体一同使用，不过三体项本身始终采用零阻尼方案计算。实践证明，加入三体校正能为超分子体系的热化学给出相当精确的结果 "
+"{cite}`grimme2012chemeurj`。注意，D4 默认包含三体项。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:143
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1678
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:145
+msgid ""
+"The D3 correction can be invoked by the `!D3` keyword that will "
+"automatically make use of the default Becke-Johnson damping and is thus "
+"equivalent to `!D3BJ`. The zero damping scheme can be used with `!D3ZERO`. "
+"Note that the Becke-Johnson scheme is generally recommended."
+msgstr ""
+"D3 校正可以通过 `!D3` 关键字调用，它会自动采用默认的 Becke-Johnson 阻尼，因此等价于 `!D3BJ`。零阻尼方案可通过 "
+"`!D3ZERO` 使用。注意，一般推荐使用 Becke-Johnson 方案。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:154
+msgid "The three-body term can be invoked via the keyword `!ABC`."
+msgstr "三体项可以通过关键字 `!ABC` 调用。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:161
+msgid ""
+"Note that not all methods are parameterized for all damping options. E.g. "
+"Hartree-Fock (HF) is only parametrized with BJ-damping, while M06 is only "
+"parameterized with zero damping."
+msgstr ""
+"注意，并非所有方法都针对所有阻尼选项进行了参数化。例如，Hartree-Fock（HF）仅用 BJ 阻尼进行了参数化，而 M06 "
+"仅用零阻尼进行了参数化。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:165
+msgid ""
+"The more recent and generally recommended D4 correction can be used with the"
+" `!D4` keyword. Note that D4 uses Becke-Johnson damping and the three-body "
+"term by default."
+msgstr "较新的、通常推荐使用的 D4 校正可通过 `!D4` 关键字使用。注意，D4 默认使用 Becke-Johnson 阻尼和三体项。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:172
+msgid ""
+"The D4 correction can also be defined in the `%method` block of the input:"
+msgstr "D4 校正也可以在输入文件的 `%method` 块中定义："
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:183
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1974
+msgid "Custom Parameters"
+msgstr "自定义参数"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:185
+msgid ""
+"If there is a functional for which parameters are known but not yet "
+"implemented into ORCA, they can be specified manually via the `%method` "
+"block."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:189
+msgid ""
+"Usage of custom parameters is at own risk and is generally not recommended. "
+"A list of some available parameters for D3 can be found at the [website of "
+"the Grimme group](https://www.chemie.uni-bonn.de/grimme/de/software/dft-d3)."
+msgstr ""
+"使用自定义参数的风险由使用者自行承担，一般不建议这样做。D3 的部分可用参数列表可在 [Grimme "
+"课题组的网站](https://www.chemie.uni-bonn.de/grimme/de/software/dft-d3)上找到。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:193
+#, python-brace-format
+msgid ""
+"GGA and hybrid functionals should only be used with $s_{6} =1.0$ to ensure "
+"asymptotically correct behavior. Double-hybrid functionals already account "
+"for parts of the dispersion interaction and should therefore be used with "
+"$s_{6} < 1.0$."
+msgstr ""
+"GGA 和杂化泛函只能与 $s_{6} =1.0$ 一起使用，以保证渐近正确的行为。双杂化（DH）泛函已经包含了部分色散相互作用，因此应与 $s_{6}"
+" < 1.0$ 一起使用。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:200
+msgid ""
+"For D3 with Becke-Johnson damping, the $s_6$, $a_1$, $s_8$, and $a_2$ "
+"parameters can be adjusted:"
+msgstr "对于采用 Becke-Johnson 阻尼的 D3，可以调整 $s_6$、$a_1$、$s_8$ 和 $a_2$ 参数："
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:214
+msgid ""
+"For D4, the $s_9$ parameter of the three-body term can be adjusted as well."
+msgstr "对于 D4，还可以调整三体项的 $s_9$ 参数。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:228
+#, python-brace-format
+msgid ""
+"For the D3 variant with zero damping the parameters $s_6$, $rs_6$, $s_8$, "
+"and $\\alpha_{6}$ can be adjusted."
+msgstr "对于采用零阻尼的 D3 变体，可以调整 $s_6$、$rs_6$、$s_8$ 和 $\\alpha_{6}$ 参数。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:242
+#, python-brace-format
+msgid ""
+"For some functionals, there are also special parameters, which were "
+"optimized for use with the def2-TZVPP triple-zeta basis set. This option is "
+"only available with zero damping and can be invoked by the keywords `!D3ZERO"
+" D3TZ`. Preliminary results in the SI of Ref. {cite}`grimme2010chem` "
+"indicate that results are only slightly worse than with quadruple-zeta basis"
+" sets using the default parameters. This option should be carefully tested "
+"for future use in large computations."
+msgstr ""
+"对于某些泛函，还有一些专门针对 def2-TZVPP 三重 ζ 基组优化得到的特殊参数。该选项仅在零阻尼下可用，可通过关键字 `!D3ZERO "
+"D3TZ` 调用。文献 {cite}`grimme2010chem` 支持信息中的初步结果表明，其结果仅比使用默认参数的四重 ζ "
+"基组的结果略差。若将来要在大型计算中使用该选项，应先进行仔细测试。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:250
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1999
+msgid "Example"
+msgstr "示例"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:252
+msgid "In this first example, the DFT-D4 dispersion correction is used."
+msgstr "在第一个示例中，使用了 DFT-D4 色散校正。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:264
+msgid ""
+"The output for the D4 dispersion correction in the ORCA output will look "
+"like this:"
+msgstr "ORCA 输出中有关 D4 色散校正的输出将如下所示："
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:287
+msgid ""
+"The total dispersion energy $E_{\\text{disp} }$ is given as the `Dispersion "
+"correction` and is automatically included in the final single point energy. "
+"As discussed above, the individual parameters may be adjusted manually."
+msgstr ""
+"总色散能 $E_{\\text{disp} }$ 以 `Dispersion correction` "
+"的形式给出，并自动包含在最终的单点能量中。如上所述，各个参数可以手动调整。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:309
+msgid ""
+"This results in the same output as above, but with additional messages that "
+"user inputs were found for the parameters:"
+msgstr "这样得到的输出与上文相同，但会额外显示找到了用户为这些参数所设定的输入的提示信息："
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:321
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:2052
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:326
+msgid "Simple input keywords for the DFT-D corrections."
+msgstr "DFT-D 校正的简单输入关键字。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:330
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:372
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:2061
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:2079
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:331
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:374
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:2062
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:2081
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:333
+msgid "`D2`"
+msgstr "`D2`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:334
+msgid "Activates D2 correction"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:336
+msgid "`D3`"
+msgstr "`D3`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:337
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:340
+msgid "Activates D3 correction with BJ damping (D3(BJ))"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:339
+msgid "`D3BJ`"
+msgstr "`D3BJ`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:342
+msgid "`D3ZERO`"
+msgstr "`D3ZERO`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:343
+msgid "Activates D3 correction with zero damping (D3(0))"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:345
+msgid "`D30`"
+msgstr "`D30`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:346
+msgid ""
+"Activates D3 correction with zero damping (D3(0)), equivalent to `D3ZERO`"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:348
+msgid "`D3TZ`"
+msgstr "`D3TZ`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:349
+msgid ""
+"Activates special triple-$\\zeta$ D3 parameterization (only with `D3ZERO`)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:351
+msgid "`D4`"
+msgstr "`D4`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:352
+msgid "Activates D4 correction (BJ and ATM included)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:354
+msgid "`ABC`"
+msgstr "`ABC`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:355
+msgid "Activates three-body term"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:357
+msgid "`ATM`"
+msgstr "`ATM`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:358
+msgid "Activates three-body term, equivalent to `ABC`"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:360
+msgid "`NoVDW`"
+msgstr "`NoVDW`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:361
+msgid "Deactivates DFT-D dispersion corrections"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:368
+msgid "`%method` block input keywords for the DFT-D corrections."
+msgstr "DFT-D 校正的 `%method` 块输入关键字。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:373
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:2080
+msgid "Options"
+msgstr "选项"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:376
+msgid "`DFTDOpt`"
+msgstr "`DFTDOpt`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:377
+msgid "`1`"
+msgstr "`1`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:378
+#, python-brace-format
+msgid "Activate the original D correction{cite}`GrimmeVDW04` (deprecated)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:381
+msgid "`2`"
+msgstr "`2`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:382
+msgid "Activate the D2 correction (deprecated)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:385
+msgid "`3`"
+msgstr "`3`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:386
+msgid "Activate the D3ZERO correction"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:389
+msgid "`4`"
+msgstr "`4`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:390
+msgid "Activate the D3BJ correction"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:393
+msgid "`5`"
+msgstr "`5`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:394
+msgid "Activate the D4 correction"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:396
+msgid "`D3S6`"
+msgstr "`D3S6`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:397
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:401
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:405
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:409
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:413
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:417
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:421
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:425
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:429
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:433
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:437
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:441
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:2084
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:2088
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:2092
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:2096
+msgid "`<real>`"
+msgstr "`<real>`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:398
+msgid "Controls $s_6$ parameter for D3"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:400
+msgid "`D3S8`"
+msgstr "`D3S8`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:402
+msgid "Controls $s_8$ parameter for D3"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:404
+msgid "`D3A1`"
+msgstr "`D3A1`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:406
+msgid "Controls $a_1$ parameter for D3"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:408
+msgid "`D3A2`"
+msgstr "`D3A2`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:410
+msgid "Controls $a_2$ parameter for D3"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:412
+msgid "`D3RS6`"
+msgstr "`D3RS6`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:414
+msgid "Controls $rs_6$ parameter for zero damping"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:416
+msgid "`D3Alpha6`"
+msgstr "`D3Alpha6`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:418
+#, python-brace-format
+msgid "Controls $\\alpha_{6}$ parameter for zero damping"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:420
+msgid "`D4S6`"
+msgstr "`D4S6`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:422
+msgid "Controls $s_6$ parameter for D4"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:424
+msgid "`D4S8`"
+msgstr "`D4S8`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:426
+msgid "Controls $s_8$ parameter for D4"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:428
+msgid "`D4A1`"
+msgstr "`D4A1`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:430
+msgid "Controls $a_1$ parameter for D4"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:432
+msgid "`D4A2`"
+msgstr "`D4A2`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:434
+msgid "Controls $a_2$ parameter for D4"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:436
+msgid "`D4S9`"
+msgstr "`D4S9`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:438
+msgid "Controls $s_9$ parameter of ABC term for D4"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:440
+msgid "`DFTDScaleC6`"
+msgstr "`DFTDScaleC6`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:442
+msgid "Defines the C6 scaling coefficient"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:447
+msgid "Available Parameters"
+msgstr "可用参数"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:452
+msgid "DFT-D4 (`!D4`) parameters used for various functionals."
+msgstr "各种泛函所用的 DFT-D4（`!D4`）参数。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:456
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:983
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1384
+msgid "Functional"
+msgstr "泛函"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:457
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:984
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1385
+#, python-brace-format
+msgid "$s_{6}$"
+msgstr "$s_{6}$"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:458
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:985
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1387
+#, python-brace-format
+msgid "$s_{8}$"
+msgstr "$s_{8}$"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:459
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:986
+#, python-brace-format
+msgid "$a_{1}$"
+msgstr "$a_{1}$"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:460
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:987
+#, python-brace-format
+msgid "$a_{2}$"
+msgstr "$a_{2}$"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:461
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:988
+#, python-brace-format
+msgid "$s_{9}$"
+msgstr "$s_{9}$"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:463
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:990
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1390
+msgid "HF"
+msgstr "HF"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:464
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:468
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:471
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:475
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:478
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:482
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:485
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:489
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:492
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:496
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:499
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:503
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:506
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:510
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:513
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:517
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:520
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:524
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:527
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:531
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:534
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:538
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:541
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:545
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:548
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:552
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:555
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:559
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:562
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:566
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:569
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:573
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:576
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:580
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:583
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:587
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:590
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:594
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:597
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:601
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:604
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:608
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:611
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:615
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:618
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:622
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:625
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:629
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:632
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:636
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:639
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:643
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:646
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:650
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:653
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:657
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:660
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:664
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:667
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:671
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:674
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:678
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:681
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:685
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:688
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:692
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:695
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:699
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:702
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:706
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:709
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:713
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:716
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:720
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:723
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:727
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:730
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:734
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:737
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:741
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:744
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:748
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:751
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:755
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:758
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:762
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:765
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:769
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:772
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:776
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:779
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:783
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:786
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:790
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:793
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:797
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:800
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:804
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:811
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:818
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:825
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:832
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:835
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:839
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:842
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:846
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:849
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:853
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:856
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:860
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:863
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:867
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:870
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:874
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:877
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:881
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:884
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:888
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:891
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:895
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:902
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:909
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:916
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:923
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:930
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:937
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:944
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:951
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:958
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:965
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:968
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:972
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:991
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:995
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:998
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1002
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1005
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1009
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1012
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1016
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1019
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1023
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1026
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1030
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1033
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1037
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1040
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1044
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1047
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1051
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1054
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1058
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1061
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1065
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1068
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1072
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1075
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1079
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1082
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1086
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1089
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1093
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1100
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1103
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1107
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1110
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1114
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1117
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1121
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1124
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1128
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1131
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1135
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1138
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1142
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1145
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1149
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1152
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1156
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1163
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1170
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1173
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1177
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1180
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1184
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1187
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1191
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1194
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1198
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1201
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1205
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1208
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1212
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1215
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1219
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1226
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1233
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1240
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1247
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1254
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1261
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1268
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1275
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1282
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1289
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1296
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1303
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1310
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1317
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1324
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1327
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1331
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1334
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1338
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1341
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1345
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1352
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1359
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1366
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1373
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1391
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1397
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1403
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1409
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1415
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1421
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1427
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1433
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1439
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1445
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1451
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1457
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1481
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1487
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1493
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1499
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1505
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1511
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1517
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1523
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1529
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1535
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1541
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1547
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1549
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1553
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1559
+msgid "1.0000"
+msgstr "1.0000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:465
+msgid "1.61679827"
+msgstr "1.61679827"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:466
+msgid "0.44959224"
+msgstr "0.44959224"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:467
+msgid "3.35743605"
+msgstr "3.35743605"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:470
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1004
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1396
+msgid "BLYP"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:472
+msgid "2.34076671"
+msgstr "2.34076671"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:473
+msgid "0.44488865"
+msgstr "0.44488865"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:474
+msgid "4.09330090"
+msgstr "4.09330090"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:477
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1116
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1486
+msgid "BPBE"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:479
+msgid "3.64405246"
+msgstr "3.64405246"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:480
+msgid "0.52905620"
+msgstr "0.52905620"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:481
+msgid "4.11311891"
+msgstr "4.11311891"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:484
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:997
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1402
+msgid "BP86"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:486
+msgid "3.35497927"
+msgstr "3.35497927"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:487
+msgid "0.43645861"
+msgstr "0.43645861"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:488
+msgid "4.92406854"
+msgstr "4.92406854"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:491
+msgid "BPW91"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:493
+msgid "3.24571506"
+msgstr "3.24571506"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:494
+msgid "0.50050454"
+msgstr "0.50050454"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:495
+msgid "4.12346483"
+msgstr "4.12346483"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:498
+msgid "GLYP"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:500
+msgid "4.23798924"
+msgstr "4.23798924"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:501
+msgid "0.38426465"
+msgstr "0.38426465"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:502
+msgid "4.38412863"
+msgstr "4.38412863"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:505
+msgid "LB94"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:507
+msgid "2.59538499"
+msgstr "2.59538499"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:508
+msgid "0.42088944"
+msgstr "0.42088944"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:509
+msgid "3.28193223"
+msgstr "3.28193223"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:512
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1102
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1480
+msgid "mPWLYP"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:514
+msgid "1.25842942"
+msgstr "1.25842942"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:515
+msgid "0.25773894"
+msgstr "0.25773894"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:516
+msgid "5.02319542"
+msgstr "5.02319542"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:519
+msgid "mPWPW"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:521
+msgid "1.82596836"
+msgstr "1.82596836"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:522
+msgid "0.34526745"
+msgstr "0.34526745"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:523
+msgid "4.84620734"
+msgstr "4.84620734"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:526
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1109
+msgid "OLYP"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:528
+msgid "2.74836820"
+msgstr "2.74836820"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:529
+msgid "0.60184498"
+msgstr "0.60184498"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:530
+msgid "2.53292167"
+msgstr "2.53292167"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:533
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1123
+msgid "OPBE"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:535
+msgid "3.06917417"
+msgstr "3.06917417"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:536
+msgid "0.68267534"
+msgstr "0.68267534"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:537
+msgid "2.22849018"
+msgstr "2.22849018"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:540
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1025
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1420
+msgid "PBE"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:542
+msgid "0.95948085"
+msgstr "0.95948085"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:543
+msgid "0.38574991"
+msgstr "0.38574991"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:544
+msgid "4.80688534"
+msgstr "4.80688534"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:547
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1032
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1426
+msgid "RPBE"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:549
+msgid "1.31183787"
+msgstr "1.31183787"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:550
+msgid "0.46169493"
+msgstr "0.46169493"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:551
+msgid "3.15711757"
+msgstr "3.15711757"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:554
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1011
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1414
+msgid "REVPBE"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:556
+msgid "1.74676530"
+msgstr "1.74676530"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:557
+msgid "0.53634900"
+msgstr "0.53634900"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:558
+msgid "3.07261485"
+msgstr "3.07261485"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:561
+msgid "PW86PBE"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:563
+msgid "1.21362856"
+msgstr "1.21362856"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:564
+msgid "0.40510366"
+msgstr "0.40510366"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:565
+msgid "4.66737724"
+msgstr "4.66737724"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:568
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1039
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1516
+msgid "RPW86PBE"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:570
+msgid "1.12624034"
+msgstr "1.12624034"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:571
+msgid "0.38151218"
+msgstr "0.38151218"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:572
+msgid "4.75480472"
+msgstr "4.75480472"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:575
+msgid "PW91"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:577
+msgid "0.77283111"
+msgstr "0.77283111"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:578
+msgid "0.39581542"
+msgstr "0.39581542"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:579
+msgid "4.93405761"
+msgstr "4.93405761"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:582
+msgid "PW91P86"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:584
+msgid "0.32801227"
+msgstr "0.32801227"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:585
+msgid "0.35874687"
+msgstr "0.35874687"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:586
+msgid "6.05861168"
+msgstr "6.05861168"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:589
+msgid "XLYP"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:591
+msgid "1.62972054"
+msgstr "1.62972054"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:592
+msgid "0.11268673"
+msgstr "0.11268673"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:593
+msgid "5.40786417"
+msgstr "5.40786417"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:596
+msgid "B97BECKE"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:598
+msgid "0.87854260"
+msgstr "0.87854260"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:599
+msgid "0.29319126"
+msgstr "0.29319126"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:600
+msgid "4.51647719"
+msgstr "4.51647719"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:603
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1060
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1432
+msgid "TPSS"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:605
+msgid "1.76596355"
+msgstr "1.76596355"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:606
+msgid "0.42822303"
+msgstr "0.42822303"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:607
+msgid "4.54257102"
+msgstr "4.54257102"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:610
+msgid "revTPSS"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:612
+msgid "1.53089454"
+msgstr "1.53089454"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:613
+msgid "0.44880597"
+msgstr "0.44880597"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:614
+msgid "4.64042317"
+msgstr "4.64042317"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:617
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1172
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1558
+msgid "SCAN"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:619
+msgid "1.46126056"
+msgstr "1.46126056"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:620
+msgid "0.62930855"
+msgstr "0.62930855"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:621
+msgid "6.31284039"
+msgstr "6.31284039"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:624
+msgid "B1LYP"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:626
+msgid "1.98553711"
+msgstr "1.98553711"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:627
+msgid "0.39309040"
+msgstr "0.39309040"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:628
+msgid "4.55465145"
+msgstr "4.55465145"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:631
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1046
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1438
+msgid "B3LYP"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:633
+msgid "2.02929367"
+msgstr "2.02929367"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:634
+msgid "0.40868035"
+msgstr "0.40868035"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:635
+msgid "4.53807137"
+msgstr "4.53807137"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:638
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1053
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1492
+msgid "BHANDHLYP"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:640
+msgid "1.65281646"
+msgstr "1.65281646"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:641
+msgid "0.27263660"
+msgstr "0.27263660"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:642
+msgid "5.48634586"
+msgstr "5.48634586"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:645
+msgid "B1P"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:647
+msgid "3.36115015"
+msgstr "3.36115015"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:648
+msgid "0.48665293"
+msgstr "0.48665293"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:649
+msgid "5.05219572"
+msgstr "5.05219572"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:652
+msgid "B3P86"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:654
+msgid "3.08822155"
+msgstr "3.08822155"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:655
+msgid "0.47324238"
+msgstr "0.47324238"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:656
+msgid "4.98682134"
+msgstr "4.98682134"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:659
+msgid "B1PW91"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:661
+msgid "3.02227550"
+msgstr "3.02227550"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:662
+msgid "0.47396846"
+msgstr "0.47396846"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:663
+msgid "4.49845309"
+msgstr "4.49845309"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:666
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1130
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1522
+msgid "B3PW91"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:668
+msgid "2.88364295"
+msgstr "2.88364295"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:669
+msgid "0.46990860"
+msgstr "0.46990860"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:670
+msgid "4.51641422"
+msgstr "4.51641422"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:673
+msgid "O3LYP"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:675
+msgid "1.75762508"
+msgstr "1.75762508"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:676
+msgid "0.10348980"
+msgstr "0.10348980"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:677
+msgid "6.16233282"
+msgstr "6.16233282"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:680
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1137
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1504
+msgid "REVPBE0"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:682
+msgid "1.57185414"
+msgstr "1.57185414"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:683
+msgid "0.38705966"
+msgstr "0.38705966"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:684
+msgid "4.11028876"
+msgstr "4.11028876"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:687
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1081
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1510
+msgid "REVPBE38"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:689
+msgid "1.66597472"
+msgstr "1.66597472"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:690
+msgid "0.39476833"
+msgstr "0.39476833"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:691
+msgid "4.39026628"
+msgstr "4.39026628"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:694
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1074
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1444
+msgid "PBE0"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:696
+msgid "1.20065498"
+msgstr "1.20065498"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:697
+msgid "0.40085597"
+msgstr "0.40085597"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:698
+msgid "5.02928789"
+msgstr "5.02928789"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:701
+msgid "PWP1"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:703
+msgid "0.60492565"
+msgstr "0.60492565"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:704
+msgid "0.46855837"
+msgstr "0.46855837"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:705
+msgid "5.76921413"
+msgstr "5.76921413"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:708
+msgid "PW1PW"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:710
+msgid "0.96850170"
+msgstr "0.96850170"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:711
+msgid "0.42427511"
+msgstr "0.42427511"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:712
+msgid "5.02060636"
+msgstr "5.02060636"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:715
+msgid "mPW1PW"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:717
+msgid "1.80841716"
+msgstr "1.80841716"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:718
+msgid "0.42961819"
+msgstr "0.42961819"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:719
+msgid "4.68892341"
+msgstr "4.68892341"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:722
+msgid "mPW1LYP"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:724
+msgid "1.15591153"
+msgstr "1.15591153"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:725
+msgid "0.25603493"
+msgstr "0.25603493"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:726
+msgid "5.32083895"
+msgstr "5.32083895"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:729
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1088
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1450
+msgid "PW6B95"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:731
+msgid "-0.31926054"
+msgstr "-0.31926054"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:732
+msgid "0.04142919"
+msgstr "0.04142919"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:733
+msgid "5.84655608"
+msgstr "5.84655608"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:736
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1144
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1498
+msgid "TPSSh"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:738
+msgid "1.85897750"
+msgstr "1.85897750"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:739
+msgid "0.44286966"
+msgstr "0.44286966"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:740
+msgid "4.60230534"
+msgstr "4.60230534"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:743
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1067
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1456
+msgid "TPSS0"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:745
+msgid "1.62438102"
+msgstr "1.62438102"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:746
+msgid "0.40329022"
+msgstr "0.40329022"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:747
+msgid "4.80537871"
+msgstr "4.80537871"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:750
+msgid "X3LYP"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:752
+msgid "1.54701429"
+msgstr "1.54701429"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:753
+msgid "0.20318443"
+msgstr "0.20318443"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:754
+msgid "5.61852648"
+msgstr "5.61852648"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:757
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1528
+msgid "M06L"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:759
+msgid "0.59493760"
+msgstr "0.59493760"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:760
+msgid "0.71422359"
+msgstr "0.71422359"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:761
+msgid "6.35314182"
+msgstr "6.35314182"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:764
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1534
+msgid "M06"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:766
+msgid "0.16366729"
+msgstr "0.16366729"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:767
+msgid "0.53456413"
+msgstr "0.53456413"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:768
+msgid "6.06192174"
+msgstr "6.06192174"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:771
+msgid "wB97"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:773
+msgid "6.55792598"
+msgstr "6.55792598"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:774
+msgid "0.76666802"
+msgstr "0.76666802"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:775
+msgid "8.36027334"
+msgstr "8.36027334"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:778
+msgid "wB97X"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:780
+msgid "-0.07519516"
+msgstr "-0.07519516"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:781
+msgid "0.45094893"
+msgstr "0.45094893"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:782
+msgid "6.78425255"
+msgstr "6.78425255"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:785
+msgid "B97M-D4"
+msgstr "B97M-D4"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:787
+msgid "0.66330000"
+msgstr "0.66330000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:788
+msgid "0.42880000"
+msgstr "0.42880000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:789
+msgid "3.99350000"
+msgstr "3.99350000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:792
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1151
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1552
+msgid "CAM-B3LYP"
+msgstr "CAM-B3LYP"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:794
+msgid "1.66041301"
+msgstr "1.66041301"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:795
+msgid "0.40267156"
+msgstr "0.40267156"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:796
+msgid "5.17432195"
+msgstr "5.17432195"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:799
+msgid "LC-BLYP"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:801
+msgid "1.60344180"
+msgstr "1.60344180"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:802
+msgid "0.45769839"
+msgstr "0.45769839"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:803
+msgid "7.86924893"
+msgstr "7.86924893"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:806
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1095
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1462
+msgid "B2PLYP"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:807
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1096
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1463
+msgid "0.6400"
+msgstr "0.6400"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:808
+msgid "1.16888646"
+msgstr "1.16888646"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:809
+msgid "0.44154604"
+msgstr "0.44154604"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:810
+msgid "4.73114642"
+msgstr "4.73114642"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:813
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1158
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1468
+msgid "B2GP-PLYP"
+msgstr "B2GP-PLYP"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:814
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1159
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1469
+msgid "0.5600"
+msgstr "0.5600"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:815
+msgid "0.94633372"
+msgstr "0.94633372"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:816
+msgid "0.42907301"
+msgstr "0.42907301"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:817
+msgid "5.18802602"
+msgstr "5.18802602"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:820
+msgid "mPW2PLYP"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:821
+msgid "0.7500"
+msgstr "0.7500"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:822
+msgid "0.45788846"
+msgstr "0.45788846"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:823
+msgid "0.42997704"
+msgstr "0.42997704"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:824
+msgid "5.07650682"
+msgstr "5.07650682"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:827
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1165
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1474
+msgid "PWPB95"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:828
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1166
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1475
+msgid "0.8200"
+msgstr "0.8200"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:829
+msgid "-0.34639127"
+msgstr "-0.34639127"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:830
+msgid "0.41080636"
+msgstr "0.41080636"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:831
+msgid "3.83878274"
+msgstr "3.83878274"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:834
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1018
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1408
+msgid "B97-D"
+msgstr "B97-D"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:836
+msgid "1.69460052"
+msgstr "1.69460052"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:837
+msgid "0.28904684"
+msgstr "0.28904684"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:838
+msgid "4.13407323"
+msgstr "4.13407323"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:841
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1179
+msgid "RSCAN"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:843
+msgid "0.87728975"
+msgstr "0.87728975"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:844
+msgid "0.49116966"
+msgstr "0.49116966"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:845
+msgid "5.75859346"
+msgstr "5.75859346"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:848
+msgid "r2SCAN"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:850
+msgid "0.60187490"
+msgstr "0.60187490"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:851
+msgid "0.51559235"
+msgstr "0.51559235"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:852
+msgid "5.77342911"
+msgstr "5.77342911"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:855
+msgid "r2SCANh"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:857
+msgid "0.83240000"
+msgstr "0.83240000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:858
+msgid "0.49440000"
+msgstr "0.49440000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:859
+msgid "5.90190000"
+msgstr "5.90190000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:862
+msgid "r2SCAN0"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:864
+msgid "0.89920000"
+msgstr "0.89920000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:865
+msgid "0.47780000"
+msgstr "0.47780000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:866
+msgid "5.87790000"
+msgstr "5.87790000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:869
+msgid "r2SCAN50"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:871
+msgid "1.04710000"
+msgstr "1.04710000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:872
+msgid "0.45740000"
+msgstr "0.45740000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:873
+msgid "5.89690000"
+msgstr "5.89690000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:876
+msgid "wB97X-D4rev"
+msgstr "wB97X-D4rev"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:878
+msgid "0.44850000"
+msgstr "0.44850000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:879
+msgid "0.33060000"
+msgstr "0.33060000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:880
+msgid "4.27900000"
+msgstr "4.27900000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:883
+msgid "wB97M-D4rev"
+msgstr "wB97M-D4rev"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:885
+msgid "0.84200000"
+msgstr "0.84200000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:886
+msgid "0.35900000"
+msgstr "0.35900000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:887
+msgid "4.66800000"
+msgstr "4.66800000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:890
+msgid "wR2SCAN"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:892
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1216
+msgid "1.00000000"
+msgstr "1.00000000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:893
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1217
+msgid "0.38340000"
+msgstr "0.38340000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:894
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1218
+msgid "5.78890000"
+msgstr "5.78890000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:897
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1221
+msgid "r2SCAN0-DH"
+msgstr "r2SCAN0-DH"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:898
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1222
+msgid "0.9424"
+msgstr "0.9424"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:899
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1223
+msgid "0.38560000"
+msgstr "0.38560000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:900
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1224
+msgid "0.42710000"
+msgstr "0.42710000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:901
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1225
+msgid "5.85650000"
+msgstr "5.85650000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:904
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1228
+msgid "r2SCAN-CIDH"
+msgstr "r2SCAN-CIDH"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:905
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1229
+msgid "0.8666"
+msgstr "0.8666"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:906
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1230
+msgid "0.53360000"
+msgstr "0.53360000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:907
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1231
+msgid "0.41710000"
+msgstr "0.41710000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:908
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1232
+msgid "5.91250000"
+msgstr "5.91250000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:911
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1235
+msgid "r2SCAN-QIDH"
+msgstr "r2SCAN-QIDH"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:912
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1236
+msgid "0.7867"
+msgstr "0.7867"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:913
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1237
+msgid "0.29550000"
+msgstr "0.29550000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:914
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1238
+msgid "0.40010000"
+msgstr "0.40010000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:915
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1239
+msgid "5.83000000"
+msgstr "5.83000000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:918
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1242
+msgid "r2SCAN0-2"
+msgstr "r2SCAN0-2"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:919
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1243
+msgid "0.7386"
+msgstr "0.7386"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:920
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:948
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:955
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:962
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1161
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1168
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1174
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1244
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1272
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1279
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1286
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1294
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1300
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1301
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1307
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1308
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1314
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1315
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1321
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1322
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1336
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1349
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1357
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1364
+msgid "0.00000000"
+msgstr "0.00000000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:921
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1245
+msgid "0.40300000"
+msgstr "0.40300000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:922
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1246
+msgid "5.51420000"
+msgstr "5.51420000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:925
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1249
+msgid "Pr2SCAN50"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:926
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1250
+msgid "0.7964"
+msgstr "0.7964"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:927
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1251
+msgid "0.34210000"
+msgstr "0.34210000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:928
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1252
+msgid "0.46630000"
+msgstr "0.46630000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:929
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1253
+msgid "5.79160000"
+msgstr "5.79160000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:932
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1256
+msgid "kPr2SCAN50"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:933
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1257
+msgid "0.8402"
+msgstr "0.8402"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:934
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1258
+msgid "0.12120000"
+msgstr "0.12120000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:935
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1259
+msgid "0.43820000"
+msgstr "0.43820000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:936
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1260
+msgid "5.82320000"
+msgstr "5.82320000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:939
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1263
+msgid "wPr2SCAN50"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:940
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1264
+msgid "0.8143"
+msgstr "0.8143"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:941
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1265
+msgid "0.38420000"
+msgstr "0.38420000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:942
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1266
+msgid "0.41350000"
+msgstr "0.41350000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:943
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1267
+msgid "5.87730000"
+msgstr "5.87730000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:946
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1270
+msgid "Pr2SCAN69"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:947
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1271
+msgid "0.7167"
+msgstr "0.7167"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:949
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1273
+msgid "0.46440000"
+msgstr "0.46440000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:950
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1274
+msgid "5.25630000"
+msgstr "5.25630000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:953
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1277
+msgid "revDSD-PBEP86/2021"
+msgstr "revDSD-PBEP86/2021"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:954
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1278
+msgid "0.5917"
+msgstr "0.5917"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:956
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1280
+msgid "0.37100000"
+msgstr "0.37100000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:957
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1281
+msgid "4.20140000"
+msgstr "4.20140000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:960
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1284
+msgid "revDOD-PBEP86/2021"
+msgstr "revDOD-PBEP86/2021"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:961
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1285
+msgid "0.6158"
+msgstr "0.6158"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:963
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1287
+msgid "0.34400000"
+msgstr "0.34400000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:964
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1288
+msgid "4.24270000"
+msgstr "4.24270000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:967
+msgid "LRC-PBE"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:969
+msgid "1.17000000"
+msgstr "1.17000000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:970
+msgid "0.37800000"
+msgstr "0.37800000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:971
+msgid "4.81600000"
+msgstr "4.81600000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:979
+msgid "DFT-D3(BJ) (`!D3BJ`) parameters used for various functionals."
+msgstr "各种泛函所用的 DFT-D3(BJ)（`!D3BJ`）参数。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:992
+msgid "0.91710000"
+msgstr "0.91710000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:993
+msgid "0.33850000"
+msgstr "0.33850000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:994
+msgid "2.88300000"
+msgstr "2.88300000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:999
+msgid "3.28220000"
+msgstr "3.28220000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1000
+msgid "0.39460000"
+msgstr "0.39460000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1001
+msgid "4.85160000"
+msgstr "4.85160000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1006
+msgid "2.69960000"
+msgstr "2.69960000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1007
+msgid "0.42980000"
+msgstr "0.42980000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1008
+msgid "4.23590000"
+msgstr "4.23590000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1013
+msgid "2.35500000"
+msgstr "2.35500000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1014
+msgid "0.52380000"
+msgstr "0.52380000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1015
+msgid "3.50160000"
+msgstr "3.50160000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1020
+msgid "2.26090000"
+msgstr "2.26090000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1021
+msgid "0.55450000"
+msgstr "0.55450000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1022
+msgid "3.22970000"
+msgstr "3.22970000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1027
+msgid "0.78750000"
+msgstr "0.78750000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1028
+msgid "0.42890000"
+msgstr "0.42890000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1029
+msgid "4.44070000"
+msgstr "4.44070000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1034
+msgid "0.83180000"
+msgstr "0.83180000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1035
+msgid "0.18200000"
+msgstr "0.18200000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1036
+msgid "4.00940000"
+msgstr "4.00940000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1041
+msgid "1.38450000"
+msgstr "1.38450000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1042
+msgid "0.46130000"
+msgstr "0.46130000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1043
+msgid "4.50620000"
+msgstr "4.50620000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1048
+msgid "1.98890000"
+msgstr "1.98890000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1049
+msgid "0.39810000"
+msgstr "0.39810000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1050
+msgid "4.42110000"
+msgstr "4.42110000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1055
+msgid "1.03540000"
+msgstr "1.03540000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1056
+msgid "0.27930000"
+msgstr "0.27930000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1057
+msgid "4.96150000"
+msgstr "4.96150000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1062
+msgid "1.94350000"
+msgstr "1.94350000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1063
+msgid "0.45350000"
+msgstr "0.45350000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1064
+msgid "4.47520000"
+msgstr "4.47520000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1069
+msgid "1.25760000"
+msgstr "1.25760000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1070
+msgid "0.37680000"
+msgstr "0.37680000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1071
+msgid "4.58650000"
+msgstr "4.58650000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1076
+msgid "1.21770000"
+msgstr "1.21770000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1077
+msgid "0.41450000"
+msgstr "0.41450000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1078
+msgid "4.85930000"
+msgstr "4.85930000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1083
+msgid "1.47600000"
+msgstr "1.47600000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1084
+msgid "0.43090000"
+msgstr "0.43090000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1085
+msgid "3.94460000"
+msgstr "3.94460000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1090
+msgid "0.72570000"
+msgstr "0.72570000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1091
+msgid "0.20760000"
+msgstr "0.20760000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1092
+msgid "6.37500000"
+msgstr "6.37500000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1097
+msgid "0.91470000"
+msgstr "0.91470000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1098
+msgid "0.30650000"
+msgstr "0.30650000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1099
+msgid "5.05700000"
+msgstr "5.05700000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1104
+msgid "2.00770000"
+msgstr "2.00770000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1105
+msgid "0.48310000"
+msgstr "0.48310000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1106
+msgid "4.53230000"
+msgstr "4.53230000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1111
+msgid "2.62050000"
+msgstr "2.62050000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1112
+msgid "0.52990000"
+msgstr "0.52990000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1113
+msgid "2.80650000"
+msgstr "2.80650000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1118
+msgid "4.07280000"
+msgstr "4.07280000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1119
+msgid "0.45670000"
+msgstr "0.45670000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1120
+msgid "4.39080000"
+msgstr "4.39080000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1125
+msgid "3.38160000"
+msgstr "3.38160000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1126
+msgid "0.55120000"
+msgstr "0.55120000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1127
+msgid "2.94440000"
+msgstr "2.94440000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1132
+msgid "2.85240000"
+msgstr "2.85240000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1133
+msgid "0.43120000"
+msgstr "0.43120000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1134
+msgid "4.46930000"
+msgstr "4.46930000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1139
+msgid "1.75880000"
+msgstr "1.75880000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1140
+msgid "0.46790000"
+msgstr "0.46790000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1141
+msgid "3.76190000"
+msgstr "3.76190000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1146
+msgid "2.23820000"
+msgstr "2.23820000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1147
+msgid "0.45290000"
+msgstr "0.45290000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1148
+msgid "4.65500000"
+msgstr "4.65500000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1153
+msgid "2.06740000"
+msgstr "2.06740000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1154
+msgid "0.37080000"
+msgstr "0.37080000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1155
+msgid "5.47430000"
+msgstr "5.47430000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1160
+msgid "0.25970000"
+msgstr "0.25970000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1162
+msgid "6.33320000"
+msgstr "6.33320000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1167
+msgid "0.29040000"
+msgstr "0.29040000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1169
+msgid "7.31410000"
+msgstr "7.31410000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1175
+msgid "0.53800000"
+msgstr "0.53800000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1176
+msgid "5.42000000"
+msgstr "5.42000000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1181
+msgid "1.08860000"
+msgstr "1.08860000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1182
+msgid "0.47020000"
+msgstr "0.47020000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1183
+msgid "5.73410000"
+msgstr "5.73410000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1186
+msgid "R2SCAN"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1188
+msgid "0.78980000"
+msgstr "0.78980000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1189
+msgid "0.49480000"
+msgstr "0.49480000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1190
+msgid "5.73080000"
+msgstr "5.73080000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1193
+msgid "R2SCANh"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1195
+msgid "1.12360000"
+msgstr "1.12360000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1196
+msgid "0.47090000"
+msgstr "0.47090000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1197
+msgid "5.91570000"
+msgstr "5.91570000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1200
+msgid "R2SCAN0"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1202
+msgid "1.18460000"
+msgstr "1.18460000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1203
+msgid "0.45340000"
+msgstr "0.45340000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1204
+msgid "5.89720000"
+msgstr "5.89720000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1207
+msgid "R2SCAN50"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1209
+msgid "1.32940000"
+msgstr "1.32940000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1210
+msgid "0.43110000"
+msgstr "0.43110000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1211
+msgid "5.92400000"
+msgstr "5.92400000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1214
+msgid "WR2SCAN"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1291
+msgid "DSD-BLYP"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1292
+msgid "0.5000"
+msgstr "0.5000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1293
+msgid "0.21300000"
+msgstr "0.21300000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1295
+msgid "6.05200000"
+msgstr "6.05200000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1298
+msgid "DSD-BLYP/2013"
+msgstr "DSD-BLYP/2013"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1299
+msgid "0.5700"
+msgstr "0.5700"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1302
+msgid "5.40000000"
+msgstr "5.40000000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1305
+msgid "DSD-PBEB95"
+msgstr "DSD-PBEB95"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1306
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1369
+msgid "0.6100"
+msgstr "0.6100"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1309
+msgid "6.20000000"
+msgstr "6.20000000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1312
+msgid "DSD-PBEP86"
+msgstr "DSD-PBEP86"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1313
+msgid "0.4180"
+msgstr "0.4180"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1316
+msgid "5.65000000"
+msgstr "5.65000000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1319
+msgid "DSD-PBEP86/2013"
+msgstr "DSD-PBEP86/2013"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1320
+msgid "0.4800"
+msgstr "0.4800"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1323
+msgid "5.60000000"
+msgstr "5.60000000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1326
+msgid "B97M-D3BJ"
+msgstr "B97M-D3BJ"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1328
+msgid "0.13840000"
+msgstr "0.13840000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1329
+msgid "-0.07800000"
+msgstr "-0.07800000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1330
+msgid "5.59460000"
+msgstr "5.59460000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1333
+msgid "wB97X-D3BJ"
+msgstr "wB97X-D3BJ"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1335
+msgid "0.26410000"
+msgstr "0.26410000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1337
+msgid "5.49590000"
+msgstr "5.49590000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1340
+msgid "wB97M-D3BJ"
+msgstr "wB97M-D3BJ"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1342
+msgid "0.39080000"
+msgstr "0.39080000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1343
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1370
+msgid "0.56600000"
+msgstr "0.56600000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1344
+msgid "3.12800000"
+msgstr "3.12800000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1347
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1564
+msgid "wB97X-2"
+msgstr "wB97X-2"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1348
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1565
+msgid "0.5470"
+msgstr "0.5470"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1350
+msgid "3.52000000"
+msgstr "3.52000000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1351
+msgid "7.79500000"
+msgstr "7.79500000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1354
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1570
+msgid "PBE0DH"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1355
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1571
+msgid "0.8800"
+msgstr "0.8800"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1356
+msgid "1.08900000"
+msgstr "1.08900000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1358
+msgid "6.38500000"
+msgstr "6.38500000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1361
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1576
+msgid "PBE02"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1362
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1577
+msgid "0.5400"
+msgstr "0.5400"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1363
+msgid "0.51500000"
+msgstr "0.51500000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1365
+msgid "8.34500000"
+msgstr "8.34500000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1368
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1582
+msgid "PBE-QIDH"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1371
+msgid "0.11400000"
+msgstr "0.11400000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1372
+msgid "7.53800000"
+msgstr "7.53800000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1380
+msgid "DFT-D3(0) (`!D3ZERO`) parameters used for various functionals."
+msgstr "各种泛函所用的 DFT-D3(0)（`!D3ZERO`）参数。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1386
+#, python-brace-format
+msgid "$rs_{6}$"
+msgstr "$rs_{6}$"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1388
+#, python-brace-format
+msgid "$\\alpha_{6}$"
+msgstr "$\\alpha_{6}$"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1392
+msgid "1.1580"
+msgstr "1.1580"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1393
+msgid "1.7460"
+msgstr "1.7460"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1394
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1400
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1406
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1412
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1418
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1424
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1430
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1436
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1442
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1448
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1454
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1460
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1466
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1472
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1478
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1484
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1490
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1496
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1502
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1508
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1514
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1520
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1526
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1532
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1538
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1544
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1550
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1556
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1562
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1568
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1574
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1580
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1586
+msgid "14"
+msgstr "14"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1398
+msgid "1.0940"
+msgstr "1.0940"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1399
+msgid "1.6820"
+msgstr "1.6820"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1404
+msgid "1.1390"
+msgstr "1.1390"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1405
+msgid "1.6830"
+msgstr "1.6830"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1410
+msgid "0.8920"
+msgstr "0.8920"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1411
+msgid "0.9090"
+msgstr "0.9090"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1416
+msgid "0.9230"
+msgstr "0.9230"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1417
+msgid "1.0100"
+msgstr "1.0100"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1422
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1555
+msgid "1.2170"
+msgstr "1.2170"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1423
+msgid "0.7220"
+msgstr "0.7220"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1428
+msgid "0.8720"
+msgstr "0.8720"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1429
+msgid "0.5140"
+msgstr "0.5140"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1434
+msgid "1.1660"
+msgstr "1.1660"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1435
+msgid "1.1050"
+msgstr "1.1050"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1440
+msgid "1.2610"
+msgstr "1.2610"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1441
+msgid "1.7030"
+msgstr "1.7030"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1446
+msgid "1.2870"
+msgstr "1.2870"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1447
+msgid "0.9280"
+msgstr "0.9280"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1452
+msgid "1.5230"
+msgstr "1.5230"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1453
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1513
+msgid "0.8620"
+msgstr "0.8620"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1458
+msgid "1.2520"
+msgstr "1.2520"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1459
+msgid "1.2420"
+msgstr "1.2420"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1464
+msgid "1.4270"
+msgstr "1.4270"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1465
+msgid "1.0220"
+msgstr "1.0220"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1470
+msgid "1.5860"
+msgstr "1.5860"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1471
+msgid "0.7600"
+msgstr "0.7600"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1476
+msgid "1.5570"
+msgstr "1.5570"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1477
+msgid "0.7050"
+msgstr "0.7050"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1482
+msgid "1.2390"
+msgstr "1.2390"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1483
+msgid "1.0980"
+msgstr "1.0980"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1488
+msgid "1.0870"
+msgstr "1.0870"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1489
+msgid "2.0330"
+msgstr "2.0330"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1494
+msgid "1.3700"
+msgstr "1.3700"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1495
+msgid "1.4420"
+msgstr "1.4420"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1500
+msgid "1.2230"
+msgstr "1.2230"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1501
+msgid "1.2190"
+msgstr "1.2190"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1506
+msgid "0.9490"
+msgstr "0.9490"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1507
+msgid "0.7920"
+msgstr "0.7920"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1512
+msgid "1.0210"
+msgstr "1.0210"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1518
+msgid "1.2240"
+msgstr "1.2240"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1519
+msgid "0.9010"
+msgstr "0.9010"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1524
+msgid "1.1760"
+msgstr "1.1760"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1525
+msgid "1.7750"
+msgstr "1.7750"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1530
+msgid "1.5810"
+msgstr "1.5810"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1531
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1537
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1543
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1561
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1573
+msgid "0.0000"
+msgstr "0.0000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1536
+msgid "1.3250"
+msgstr "1.3250"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1540
+msgid "M062X"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1542
+msgid "1.6190"
+msgstr "1.6190"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1546
+msgid "wB97X-D3"
+msgstr "wB97X-D3"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1548
+msgid "1.2810"
+msgstr "1.2810"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1554
+msgid "1.3780"
+msgstr "1.3780"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1560
+msgid "1.3240"
+msgstr "1.3240"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1566
+msgid "4.7330"
+msgstr "4.7330"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1567
+msgid "-0.1090"
+msgstr "-0.1090"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1572
+msgid "1.1280"
+msgstr "1.1280"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1578
+msgid "1.2430"
+msgstr "1.2430"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1579
+msgid "-0.2280"
+msgstr "-0.2280"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1583
+msgid "0.4000"
+msgstr "0.4000"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1584
+msgid "1.1140"
+msgstr "1.1140"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1585
+msgid "0.0540"
+msgstr "0.0540"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1593
+msgid "Non-Local Dispersion Correction (VV10): DFT-NL"
+msgstr "非局域色散校正（VV10）：DFT-NL"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1595
+#, python-brace-format
+msgid ""
+"A different route to correct for London dispersion is followed by the van "
+"der Waals Density Functional (vdW-DF) as pioneered by Langreth and Lundquist"
+" {cite}`lee2010phys`. These methods use only the electron density to include"
+" such dispersion/correlation effects and can be used in a self-consistent "
+"way also correction the molecular orbitals and not only energies. The vdW "
+"correlation functional VV10 of Vydrov and Van Voorhis {cite}`vydrov2010chem`"
+" currently seems to be the most promising candidate for a general and "
+"accurate electronic structure method."
+msgstr ""
+"由 Langreth 和 Lundquist 开创的 van der Waals 密度泛函（vdW-DF）{cite}`lee2010phys` "
+"走的是一条校正 London "
+"色散的不同路线。这些方法仅使用电子密度来包含此类色散/相关效应，并且可以以自洽的方式使用，从而在校正能量的同时也校正分子轨道。Vydrov 和 Van "
+"Voorhis 的 vdW 相关泛函 VV10 {cite}`vydrov2010chem` "
+"目前看来是兼具通用性与精确性的电子结构方法中最有希望的候选者。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1603
+#, python-brace-format
+msgid ""
+"We use the term DFT-NL for any density functional in combination with the "
+"non-local part of the VV10 functional with an optimized parameter $b$, which"
+" will be defined below. The performance of these methods has been evaluated "
+"in Ref. {cite}`hujo2011chem` using the GMTKN30 "
+"{cite}`goerigk2010chem,goerigk2011chem,goerigk2011phys` database and the S66"
+" set {cite}`resac2011chem`. The performance of weak hydrogen bonds were "
+"evaluated in Ref. {cite}`hujo2011phys`."
+msgstr ""
+"我们把任意密度泛函与 VV10 泛函的非局域部分以及经过优化的参数 $b$（将在下文定义）相结合的方案统称为 DFT-NL。这些方法的表现已在文献 "
+"{cite}`hujo2011chem` 中利用 GMTKN30 "
+"{cite}`goerigk2010chem,goerigk2011chem,goerigk2011phys` 数据库和 S66 集合 "
+"{cite}`resac2011chem` 进行了评估。弱氢键方面的表现则在文献 {cite}`hujo2011phys` 中进行了评估。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1611
+#, python-brace-format
+msgid ""
+"DFT-NL and DFT-D3/D4 perform very similarly, but NL is to be preferred for "
+"metallic systems or when the basic electronic structure changes "
+"significantly (e.g. oxidations or ionizations). As a recent example, Janes "
+"and Iron showed that for functionals such as wB97X-V, including VV10 "
+"correlation results in very high quality reaction barriers when metals are "
+"involved {cite}`iron_evaluating_2019`."
+msgstr ""
+"DFT-NL 与 DFT-D3/D4 的表现非常接近，但对于金属体系，或当基本电子结构发生显著变化（如氧化或电离）时，应优先选用 "
+"NL。作为一个近期的例子，Janes 和 Iron 表明，对于 wB97X-V 之类的泛函，当涉及金属时，加入 VV10 "
+"相关可以得到质量非常高的反应势垒 {cite}`iron_evaluating_2019`。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1618
+#, python-brace-format
+msgid ""
+"The total exchange-correlation (XC) energy of VV10-type functionals is "
+"defined in eq. "
+"{eq}`eqn:modelchemistries.dispersioncorrections.dftnl.theory.exc-dftnl`. It "
+"is composed of standard exchange (X) and correlation (C) parts and the non-"
+"local (NL) term, which covers (mainly) long-range dispersive energy:"
+msgstr ""
+"VV10 型泛函的总交换相关（XC）能量定义于方程 "
+"{eq}`eqn:modelchemistries.dispersioncorrections.dftnl.theory.exc-"
+"dftnl`。它由标准的交换（X）部分、相关（C）部分以及非局域（NL）项组成，其中 NL 项涵盖（主要是）长程色散能："
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1623
+msgid ""
+"E_{\\text{XC} }^{\\text{DFT-NL} } = E_{\\text{X} }^{\\text{(hybrid)GGA} } +E_{\\text{C} }^{\\text{GGA} }\n"
+"+E_{\\text{C-NL} }^{\\text{VV10} }"
+msgstr ""
+"E_{\\text{XC} }^{\\text{DFT-NL} } = E_{\\text{X} }^{\\text{(hybrid)GGA} } +E_{\\text{C} }^{\\text{GGA} }\n"
+"+E_{\\text{C-NL} }^{\\text{VV10} }"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1627
+msgid "The NL term is given by the following double integral:"
+msgstr "NL 项由如下二重积分给出："
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1629
+msgid ""
+"E_{\\text{C-NL} }^{\\text{VV10} }  = \\int dr\\rho (r)\\left[{ \\beta\n"
+"+\\frac{1}{2}\\mathop \\int\\nolimits dr'\\rho ( { r'}\n"
+") \\varphi (r,r') } \\right]"
+msgstr ""
+"E_{\\text{C-NL} }^{\\text{VV10} }  = \\int dr\\rho (r)\\left[{ \\beta\n"
+"+\\frac{1}{2}\\mathop \\int\\nolimits dr'\\rho ( { r'}\n"
+") \\varphi (r,r') } \\right]"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1633
+msgid ""
+"where $\\rho$ is the total electron density, and the definitions of the "
+"kernel $\\varphi (r,r')$ and $\\beta$ are as follows (in a.u.):"
+msgstr "其中 $\\rho$ 为总电子密度，核函数 $\\varphi (r,r')$ 与 $\\beta$ 的定义如下（单位为 a.u.）："
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1636
+msgid "\\varphi \\left({ r,r'} \\right) = -\\frac{3}{2gg'\\left({ g+g'} \\right)}"
+msgstr "\\varphi \\left({ r,r'} \\right) = -\\frac{3}{2gg'\\left({ g+g'} \\right)}"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1639
+msgid "\\beta = \\frac{1}{32}\\left[{ \\frac{3}{b^{2} }} \\right]^{3/4}"
+msgstr "\\beta = \\frac{1}{32}\\left[{ \\frac{3}{b^{2} }} \\right]^{3/4}"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1644
+msgid ""
+"\\begin{aligned}\n"
+"  g\\left( r \\right) &= \\omega_{0} \\left( r \\right)R^{2}+\\kappa (r) \\\\ \n"
+"  R &= \\left|{ r-r'} \\right| \\\\ \n"
+"  \\omega_{0} \\left( r \\right) &= \\sqrt{ C\\left|{ \\frac{\\nabla \\rho (r) }{\\rho (r) }} \\right|^{4}+\\frac{4\\pi }{3}\\rho (r) } \\\\ \n"
+"  \\kappa \\left( r \\right) &= b\\frac{3\\pi }{2}\\left[{ \\frac{\\rho (r) }{9\\pi } } \\right]^{1/6}\n"
+"\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"  g\\left( r \\right) &= \\omega_{0} \\left( r \\right)R^{2}+\\kappa (r) \\\\ \n"
+"  R &= \\left|{ r-r'} \\right| \\\\ \n"
+"  \\omega_{0} \\left( r \\right) &= \\sqrt{ C\\left|{ \\frac{\\nabla \\rho (r) }{\\rho (r) }} \\right|^{4}+\\frac{4\\pi }{3}\\rho (r) } \\\\ \n"
+"  \\kappa \\left( r \\right) &= b\\frac{3\\pi }{2}\\left[{ \\frac{\\rho (r) }{9\\pi } } \\right]^{1/6}\n"
+"\\end{aligned}"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1652
+#, python-brace-format
+msgid ""
+"In the original definition, the short-range attenuation parameter $b$ "
+"appearing in $\\kappa$ and $\\beta$ was fitted to the S22 set "
+"{cite}`jurecka2006phys` of non-covalent interactions ($b = 5.9$ for the "
+"rPW86PBE GGA). The other parameter $C = 0.0093$, appearing in $\\omega_{0}$,"
+" determines the long-range behavior, and was set to its original value. "
+"Other DFT-NL functionals are constructed analogously. For a detailed "
+"discussion of the derivation of the formulas and their physical meaning and "
+"basis, see the references given above."
+msgstr ""
+"在原始定义中，出现在 $\\kappa$ 和 $\\beta$ 中的短程衰减参数 $b$ 是针对非共价相互作用 S22 集合 "
+"{cite}`jurecka2006phys` 拟合的（对于 rPW86PBE GGA，$b = 5.9$）。另一个出现在 $\\omega_{0}$ "
+"中的参数 $C = 0.0093$ 决定长程行为，并保持其原始取值。其他 DFT-NL "
+"泛函的构造方式与此类似。关于这些公式的推导及其物理意义和依据的详细讨论，参见上文给出的文献。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1661
+#, python-brace-format
+msgid ""
+"The defined energy of the non-local DFT-NL exchange-correlation functional "
+"can be computed in two ways: as a post-SCF addition based on a converged SCF"
+" density or in a self-consistent treatment. In our implementation  of the "
+"non-self-consistent DFT-NL functional, a self-consistent DFT computation is "
+"performed as the first step. In the second step, the optimized electron "
+"density from the DFT computation is taken as input for the energy "
+"calculation of the non-local part. In the self-consistent treatment, the "
+"orbitals and density are optimized in the presence of the full DFT + VV10 "
+"exchange-correlation potential. According to many test calculations, a self-"
+"consistent treatment is rarely necessary for normal energy evaluations. The "
+"computation of the double integral given in eq. "
+"{eq}`eqn:modelchemistries.dispersioncorrections.dftnl.theory.ec-vv10`  "
+"requires using an integration grid, just like for normal exchange-"
+"correlation functionals. This grid is built similarly to the regular grids "
+"available in the ORCA, see Sec. {ref}`sec:essentials.numericalintegration`."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1680
+msgid ""
+"The non-self-consistent variant of NL can be invoked by the `!NL` keyword."
+msgstr "NL 的非自洽变体可以通过 `!NL` 关键字调用。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1685
+msgid "The self-consistent variant by `!SCNL`."
+msgstr "自洽变体则通过 `!SCNL` 调用。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1691
+msgid ""
+"In the current version of ORCA, NL parameters are implemented for various "
+"functionals and HF:"
+msgstr "在当前版本的 ORCA 中，已为多种泛函以及 HF 实现了 NL 参数："
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1697
+msgid ""
+"Methods with available NL parameters. If no values are given, the default "
+"parameters are used."
+msgstr "具有可用 NL 参数的方法。若未给出数值，则使用默认参数。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1701
+msgid "Method"
+msgstr "方法"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1702
+msgid "$b$"
+msgstr "$b$"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1703
+msgid "$C$"
+msgstr "$C$"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1704
+msgid "$NLScal$"
+msgstr "$NLScal$"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1706
+msgid "**Hartree-Fock**"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1711
+msgid "`HF`"
+msgstr "`HF`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1712
+msgid "3.9"
+msgstr "3.9"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1716
+msgid "**(meta-)GGA**"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1721
+msgid "`BLYP`"
+msgstr "`BLYP`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1722
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1742
+msgid "4.0"
+msgstr "4.0"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1726
+msgid "`BP86`"
+msgstr "`BP86`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1727
+msgid "4.4"
+msgstr "4.4"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1731
+msgid "`PBE`"
+msgstr "`PBE`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1732
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1752
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1862
+msgid "6.4"
+msgstr "6.4"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1736
+msgid "`REVPBE`"
+msgstr "`REVPBE`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1737
+msgid "3.7"
+msgstr "3.7"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1741
+msgid "`RPBE`"
+msgstr "`RPBE`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1746
+msgid "`RPW86PBE`"
+msgstr "`RPW86PBE`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1747
+msgid "5.9"
+msgstr "5.9"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1751
+msgid "`SCANfunc`"
+msgstr "`SCANfunc`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1756
+msgid "`RSCAN`"
+msgstr "`RSCAN`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1757
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1852
+msgid "10.8"
+msgstr "10.8"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1761
+msgid "`R2SCAN`"
+msgstr "`R2SCAN`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1762
+msgid "12.3"
+msgstr "12.3"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1766
+msgid "`TPSS`"
+msgstr "`TPSS`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1767
+msgid "5.0"
+msgstr "5.0"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1771
+msgid "`B97M-V`"
+msgstr "`B97M-V`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1772
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1872
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1877
+msgid "6.0"
+msgstr "6.0"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1773
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1873
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1878
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1943
+msgid "0.01"
+msgstr "0.01"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1776
+msgid "**Hybrid**"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1781
+msgid "`B3LYP`"
+msgstr "`B3LYP`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1782
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1787
+msgid "4.8"
+msgstr "4.8"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1786
+msgid "`B3LYP/G`"
+msgstr "`B3LYP/G`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1791
+msgid "`B3P86`"
+msgstr "`B3P86`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1792
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1802
+msgid "5.3"
+msgstr "5.3"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1796
+msgid "`B3PW91`"
+msgstr "`B3PW91`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1797
+msgid "4.5"
+msgstr "4.5"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1801
+msgid "`mPW1PW`"
+msgstr "`mPW1PW`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1806
+msgid "`PBE0`"
+msgstr "`PBE0`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1807
+msgid "6.9"
+msgstr "6.9"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1811
+msgid "`PW1PW`"
+msgstr "`PW1PW`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1812
+msgid "7.7"
+msgstr "7.7"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1816
+msgid "`PW6B95`"
+msgstr "`PW6B95`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1817
+msgid "9.0"
+msgstr "9.0"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1821
+msgid "`REVPBE0`"
+msgstr "`REVPBE0`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1822
+msgid "4.3"
+msgstr "4.3"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1826
+msgid "`REVPBE38`"
+msgstr "`REVPBE38`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1827
+msgid "4.7"
+msgstr "4.7"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1831
+msgid "`TPSSh`"
+msgstr "`TPSSh`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1832
+msgid "5.2"
+msgstr "5.2"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1836
+msgid "`TPSS0`"
+msgstr "`TPSS0`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1837
+msgid "5.5"
+msgstr "5.5"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1841
+#, python-brace-format
+msgid "`R2SCANh` (see {cite}`bursch_r2scanhybrids_2022`)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1842
+msgid "11.9"
+msgstr "11.9"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1846
+#, python-brace-format
+msgid "`R2SCAN0` (see {cite}`bursch_r2scanhybrids_2022`)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1847
+msgid "11.4"
+msgstr "11.4"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1851
+#, python-brace-format
+msgid "`R2SCAN50` (see {cite}`bursch_r2scanhybrids_2022`)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1856
+msgid "**Range-separated hybrid**"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1861
+msgid "`LRC-PBE`"
+msgstr "`LRC-PBE`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1866
+#, python-brace-format
+msgid "`WR2SCAN` (see {cite}`Wittmann2023`)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1867
+msgid "9.2612"
+msgstr "9.2612"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1871
+msgid "`WB97X-V`"
+msgstr "`WB97X-V`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1876
+msgid "`WB97M-V`"
+msgstr "`WB97M-V`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1881
+msgid "**Double-hybrid**"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1886
+#, python-brace-format
+msgid "`B2PLYP` (see {cite}`arago_nonlocal_2013`)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1887
+msgid "7.8"
+msgstr "7.8"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1891
+#, python-brace-format
+msgid "`DSD-BLYP` (see {cite}`yu_spin-component-scaled_2014`)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1892
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1902
+msgid "12.0"
+msgstr "12.0"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1896
+#, python-brace-format
+msgid "`DSD-PBEP86` (see {cite}`yu_spin-component-scaled_2014`)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1897
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1907
+msgid "14.2"
+msgstr "14.2"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1901
+msgid "`DSD-BLYP/2013`"
+msgstr "`DSD-BLYP/2013`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1906
+msgid "`DSD-PBEP86/2013`"
+msgstr "`DSD-PBEP86/2013`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1911
+#, python-brace-format
+msgid "`PWPB95` (see {cite}`yu_spin-component-scaled_2014`)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1912
+msgid "11.1"
+msgstr "11.1"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1916
+#, python-brace-format
+msgid "`PR2SCAN50` (see {cite}`Wittmann2023`)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1917
+msgid "10.9207"
+msgstr "10.9207"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1919
+msgid "0.75"
+msgstr "0.75"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1921
+#, python-brace-format
+msgid "`KPR2SCAN50` (see {cite}`Wittmann2023`)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1922
+msgid "10.6723"
+msgstr "10.6723"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1924
+msgid "0.70"
+msgstr "0.70"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1926
+#, python-brace-format
+msgid "`PR2SCAN69` (see {cite}`Wittmann2023`)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1927
+msgid "9.0691"
+msgstr "9.0691"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1929
+msgid "0.5556"
+msgstr "0.5556"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1931
+msgid "**Range-separated double-hybrid**"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1936
+#, python-brace-format
+msgid "`WPR2SCAN50` (see {cite}`Wittmann2023`)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1937
+msgid "9.4149"
+msgstr "9.4149"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1939
+msgid "0.65"
+msgstr "0.65"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1941
+msgid "`WB97M(2)`"
+msgstr "`WB97M(2)`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1942
+msgid "10.0"
+msgstr "10.0"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1944
+msgid "0.65904"
+msgstr "0.65904"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1949
+#, python-brace-format
+msgid ""
+"Head-Gordon's $\\omega$B97X-V{cite}`headgordon2014wB97XV`, B97M-V "
+"{cite}`headgordon2015B97MV`, and $\\omega$B97M-V{cite}`headgordon2016wB97MV`"
+" functionals are specially fitted variants that use the non-local VV10 "
+"kernel to capture London-dispersion effects. They employ the non-self-"
+"consistent NL correction by default and no additional NL keywords have to be"
+" used! A self-consistent treatment can be invoked by the `!SCNL`  keyword."
+msgstr ""
+"Head-Gordon 的 $\\omega$B97X-V{cite}`headgordon2014wB97XV`、B97M-V "
+"{cite}`headgordon2015B97MV` 和 $\\omega$B97M-V{cite}`headgordon2016wB97MV` "
+"泛函是专门拟合的变体，它们使用非局域 VV10 核来捕捉 London 色散效应。它们默认采用非自洽 NL 校正，无需使用额外的 NL "
+"关键字！自洽处理可以通过 `!SCNL` 关键字调用。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1954
+msgid "Some notes on the NL corrections in ORCA"
+msgstr "关于 ORCA 中 NL 校正的几点说明"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1956
+msgid ""
+"Self-consistent calculations are not possible with the Hartree-Fock method."
+msgstr "Hartree-Fock 方法无法进行自洽计算。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1958
+msgid ""
+"Analytic gradients are available, thus geometry optimizations with numerical"
+" frequencies can be computed."
+msgstr "解析梯度可用，因此可以进行几何优化并计算数值振动频率。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1961
+msgid "TD-DFT calculations are not yet available."
+msgstr "TD-DFT 计算尚不可用。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1963
+msgid ""
+"Any calculations that require second derivatives of the NL functional are "
+"not yet possible. These are needed for real type perturbations in the CP-SCF"
+" solutions, e.g. for analytic Hessians, dipole polarizabilities, and double-"
+"hybrid gradients."
+msgstr ""
+"任何需要 NL 泛函二阶导数的计算目前尚不可行。CP-SCF（耦合微扰自洽场）求解中的实型微扰需要这些二阶导数，例如解析 "
+"Hessian、偶极极化率和双杂化梯度。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1968
+msgid ""
+"Strictly imaginary perturbations such as NMR shielding and EPR g-tensors "
+"(both also with GIAOs), and hyperfine couplings are available."
+msgstr "严格虚型微扰则是支持的，例如 NMR 屏蔽和 EPR g 张量（二者也均可结合 GIAO），以及超精细耦合。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1976
+msgid ""
+"For NL, the parameters $b$, $C$, and a global scaling parameter of the NL "
+"correlation energy term can be adjusted via the `%method` block. The global "
+"scaling parameter `NLScal` should be used to scale the NL correction for "
+"methods that already partly cover long-range correlation like double-"
+"hybrids."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:1991
+msgid ""
+"In order to improve the scaling for larger systems, a distance cutoff was "
+"also introduced, controlled by the `VdWDistTCut` flag in the `%method` "
+"block. The default value is 10 Å, so two grid points more than 10 Å away "
+"from each other do not correlate via the VV10 potential. This is already "
+"very conservative and has practically zero effect on the final energy, but "
+"can be altered if needed."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:2001
+msgid ""
+"In the following, we compute the energy of the argon dimer at a distance of "
+"3.76 Å with the def2-TZVP basis set and using the B3LYP hybrid functional as"
+" an example. Here, we choose the non-self-consistent variant of the DFT-NL "
+"dispersion correction."
+msgstr ""
+"在下面的示例中，我们使用 def2-TZVP 基组和 B3LYP 杂化泛函计算相距 3.76 Å 的氩二聚体的能量。此处我们选择 DFT-NL "
+"色散校正的非自洽变体。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:2015
+msgid "The DFT-NL output for this example is shown below:"
+msgstr "该示例的 DFT-NL 输出如下所示："
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:2046
+msgid ""
+"Here, we find the B3LYP total energy (`SCF Energy`), the non-local "
+"contribution (`NL Energy`), and their sum (`SC+NL Energy`),  which is the "
+"final total energy. In the `DFT components` section, the non-local "
+"contribution is listed separately (`NL Energy, E(C,NL)`) in order to be "
+"consistent with the `!SCNL` output."
+msgstr ""
+"在这里，可以看到 B3LYP 总能量（`SCF Energy`）、非局域贡献（`NL Energy`）以及二者之和（`SC+NL "
+"Energy`），后者即最终总能量。在 `DFT components` 部分，非局域贡献被单独列出（`NL Energy, E(C,NL)`），以便与"
+" `!SCNL` 的输出保持一致。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:2057
+msgid "Simple input keywords for the NL correction."
+msgstr "NL 校正的简单输入关键字。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:2064
+msgid "`NL`"
+msgstr "`NL`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:2065
+msgid "Activates non-self-consistent NL correction"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:2067
+msgid "`SCNL`"
+msgstr "`SCNL`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:2068
+msgid "Activates self-consistent NL correction"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:2075
+msgid "`%method` block input keywords for the NL correction."
+msgstr "NL 校正的 `%method` 块输入关键字。"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:2083
+msgid "`NLB`"
+msgstr "`NLB`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:2085
+msgid "Controls $b$ parameter for NL"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:2087
+msgid "`NLC`"
+msgstr "`NLC`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:2089
+msgid "Controls $C$ parameter for NL"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:2091
+msgid "`NLScal`"
+msgstr "`NLScal`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:2093
+msgid "Controls the global scaling parameter for NL"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:2095
+msgid "`VdWDistTCut`"
+msgstr "`VdWDistTCut`"
+
+#: ../../source/contents/modelchemistries/dispersioncorrections.md:2097
+msgid "Controls the correlation distance cutoff for NL"
+msgstr ""

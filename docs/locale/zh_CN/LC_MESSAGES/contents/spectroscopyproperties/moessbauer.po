@@ -1,0 +1,360 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:5
+msgid "Mössbauer Parameters"
+msgstr "Mössbauer 参数"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:7
+#, python-brace-format
+msgid ""
+"$^{57}$Fe Mössbauer spectroscopy probes the transitions of the nucleus "
+"between the $I = \\frac{1}{2}$ ground state and the $I = \\frac{3}{2}$ "
+"excited state at 14.4 keV above the ground state. The important features of "
+"the Mössbauer spectrum are the isomer shift ($\\delta$) and the quadrupole "
+"splitting ($\\Delta E_\\mathrm{Q}$). An idealized spectrum is shown in "
+"{numref}`fig:Moessbauer`."
+msgstr ""
+"$^{57}$Fe Mössbauer 谱探测原子核在 $I = \\frac{1}{2}$ 基态与高出基态 14.4 keV 的 $I = "
+"\\frac{3}{2}$ 激发态之间的跃迁。Mössbauer 谱的重要特征是同质异能位移（$\\delta$）和四极分裂（$\\Delta "
+"E_\\mathrm{Q}$）。理想化的谱图见 {numref}`fig:Moessbauer`。"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:17
+#, python-brace-format
+msgid ""
+"An idealized Mössbauer spectrum showing both the isomer shift, $\\delta$, "
+"and the quadrupole splitting, $\\Delta E_\\mathrm{Q}$."
+msgstr "同时显示同质异能位移 $\\delta$ 和四极分裂 $\\Delta E_\\mathrm{Q}$ 的理想化 Mössbauer 谱。"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:22
+msgid "Isomer Shift"
+msgstr "同质异能位移"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:26
+msgid ""
+"The isomer shift measures the shift in the energy of the $\\gamma$-ray "
+"absorption relative to a standard, usually Fe foil. The isomer shift is "
+"sensitive to the electron density at the nucleus, and indirectly probes "
+"changes in the bonding of the valence orbitals due to variations in "
+"covalency and 3d shielding. Thus, it can be used to probe oxidation and spin"
+" states, and the coordination environment of the iron."
+msgstr ""
+"同质异能位移测量 $\\gamma$ 射线吸收能量相对于标准物（通常为 Fe 箔）的偏移。同质异能位移对核处电子密度敏感，并间接探测共价性和 3d "
+"屏蔽变化引起的价层轨道成键变化。因此，它可用于探测铁的氧化态和自旋态以及配位环境。"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:33
+msgid ""
+"Both the isomer shift and quadrupole splitting can be successfully predicted"
+" using DFT methods. The isomer shift is directly related to the s electron "
+"density at the nucleus and can be calculated using the formula"
+msgstr "同质异能位移和四极分裂都可以用 DFT 方法成功预测。同质异能位移与核处的 s 电子密度直接相关，可用下式计算："
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:38
+msgid "\\delta = \\alpha (\\rho_0 - C) + \\beta"
+msgstr "\\delta = \\alpha (\\rho_0 - C) + \\beta"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:41
+#, python-brace-format
+msgid ""
+"where $\\alpha$ is a constant that depends on the change in the distribution"
+" of the nuclear charge upon absorption, and $\\rho_0$ is the electron "
+"density at the nucleus {cite}`Neese2002Moessbauer`. The constants $\\alpha$ "
+"and $\\beta$ are usually determined via linear regression analysis of the "
+"experimental isomer shifts versus the theoretically calculated electron "
+"density for a series of iron compounds with various oxidation and spin "
+"states. Since the electron density depends on the functional and basis set "
+"employed, fitting must be carried out for each combination used. A "
+"compilation of calibration constants ($\\alpha$, $\\beta$ and $C$) for "
+"various methods was assembled.{cite}`roemelt2009moessbauer` Usually an "
+"accuracy of better than 0.10 mm s$^{-1}$ can be achieved for DFT with "
+"reasonably sized basis sets."
+msgstr ""
+"其中 $\\alpha$ 是一个常数，取决于吸收时核电荷分布的变化；$\\rho_0$ "
+"是核处的电子密度{cite}`Neese2002Moessbauer`。常数 $\\alpha$ 和 $\\beta$ "
+"通常这样确定：对一系列具有不同氧化态和自旋态的铁化合物，将实验同质异能位移对理论计算的电子密度作线性回归分析。由于电子密度依赖于所用的泛函和基组，必须针对所用的每种组合分别进行拟合。文献中已汇编了各种方法的校正常数（$\\alpha$、$\\beta$"
+" 和 $C$）。{cite}`roemelt2009moessbauer` 对于采用适中大小基组的 DFT，通常可以达到优于 0.10 mm "
+"s$^{-1}$ 的精度。"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:55
+msgid "Quadrupole splitting"
+msgstr "四极分裂"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:59
+msgid ""
+"The quadrupole splitting arises from the interaction of the nuclear "
+"quadrupole moment of the excited state with the electric field gradient at "
+"the nucleus. The former is related to the non-spherical charge distribution "
+"in the excited state. As such it is extremely sensitive to the coordination "
+"environment and the geometry of the complex."
+msgstr "四极分裂源于激发态的核四极矩与核处电场梯度之间的相互作用。前者与激发态中非球形的电荷分布有关，因此对配合物的配位环境和几何结构极其敏感。"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:65
+msgid ""
+"The quadrupole splitting is proportional to the largest component of the "
+"**electric field gradient** (EFG) tensor at the nucleus and can be "
+"calculated using the formula:"
+msgstr "四极分裂与核处**电场梯度**（EFG）张量的最大分量成正比，可用下式计算："
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:69
+msgid ""
+"\\Delta E_\\mathrm{Q} = \\frac{1}{2}eQV_{zz} \\left( 1+\\frac{\\eta^2}{3} "
+"\\right)^{\\frac{1}{2} }"
+msgstr ""
+"\\Delta E_\\mathrm{Q} = \\frac{1}{2}eQV_{zz} \\left( 1+\\frac{\\eta^2}{3} "
+"\\right)^{\\frac{1}{2} }"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:72
+#, python-brace-format
+msgid ""
+"where $e$ is the electrical charge of an electron and $Q$ is the nuclear "
+"quadrupole moment of Fe (approximately 0.16 barns). $V_{xx}$, $V_{yy}$ and "
+"$V_{zz}$ are the electric field gradient tensors and $\\eta$, defined as"
+msgstr ""
+"其中 $e$ 是电子的电荷，$Q$ 是 Fe 的核四极矩（约 0.16 barn）。$V_{xx}$、$V_{yy}$ 和 $V_{zz}$ "
+"是电场梯度张量，而 $\\eta$ 定义为"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:77
+msgid "\\eta = \\left| \\frac{V_{xx} - V_{yy} }{V_{zz} } \\right|"
+msgstr "\\eta = \\left| \\frac{V_{xx} - V_{yy} }{V_{zz} } \\right|"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:79
+#, python-brace-format
+msgid ""
+"is the asymmetry parameter in a coordinate system chosen such that $|V_{zz}|"
+" \\geq |V_{yy}| \\geq |V_{xx}|$."
+msgstr "是不对称参数，坐标系的选择使得 $|V_{zz}| \\geq |V_{yy}| \\geq |V_{xx}|$。"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:82
+msgid ""
+"The electric field gradient tensor is closely related to the dipole "
+"contribution to the hyperfine coupling. The main differences are that the "
+"electron instead of the spin density enters its calculation and that it "
+"contains a nuclear contribution due to the surrounding nuclei. It is "
+"calculated from"
+msgstr ""
+"电场梯度张量与超精细耦合中的偶极贡献密切相关。主要区别在于：其计算中使用的是电子密度而非自旋密度，并且它还包含周围原子核产生的核贡献。它由下式计算"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:88
+msgid ""
+"\\begin{array}{l}\n"
+" V_{\\mu \\nu } \\left( N \\right)=-\\sum\\limits_{kl} { P_{kl} } \\left\\langle {\\phi_{k} \\left|{ r_{N}^{-5} \\left({ 3\\vec{{r} }_{N\\mu } \\vec{{r} }_{N\\nu }\n"
+"-\\delta_{\\mu \\nu } r_{N}^{2} } \\right)} \\right|\\phi_{l} } \\right\\rangle\\\\\n"
+"\\hspace{1.5cm}\n"
+"+\\sum\\limits_{A\\ne\n"
+"N} { Z_{A} \\vec{{R} }_{AN}^{-5} \\left({ 3\\vec{{R} }_{AN\\mu } \\vec{{R} }_{AN\\nu }\n"
+"-\\delta_{\\mu \\nu } R_{AN}^{2} } \\right)} \\\\\n"
+" \\end{array}"
+msgstr ""
+"\\begin{array}{l}\n"
+" V_{\\mu \\nu } \\left( N \\right)=-\\sum\\limits_{kl} { P_{kl} } \\left\\langle {\\phi_{k} \\left|{ r_{N}^{-5} \\left({ 3\\vec{{r} }_{N\\mu } \\vec{{r} }_{N\\nu }\n"
+"-\\delta_{\\mu \\nu } r_{N}^{2} } \\right)} \\right|\\phi_{l} } \\right\\rangle\\\\\n"
+"\\hspace{1.5cm}\n"
+"+\\sum\\limits_{A\\ne\n"
+"N} { Z_{A} \\vec{{R} }_{AN}^{-5} \\left({ 3\\vec{{R} }_{AN\\mu } \\vec{{R} }_{AN\\nu }\n"
+"-\\delta_{\\mu \\nu } R_{AN}^{2} } \\right)} \\\\\n"
+" \\end{array}"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:98
+msgid ""
+"with $Z_{A}$ as the nuclear charge of nucleus $A$ and $\\vec{{R} }_{AN}$ as "
+"a vector of magnitude $R_{AN}$ that points from nucleus $A$ to nucleus $N$. "
+"$\\mathrm{\\mathbf{P} }$ is the first order density matrix."
+msgstr ""
+"其中 $Z_{A}$ 为原子核 $A$ 的核电荷，$\\vec{{R} }_{AN}$ 为大小为 $R_{AN}$、从核 $A$ 指向核 $N$ "
+"的矢量。$\\mathrm{\\mathbf{P} }$ 是一阶密度矩阵。"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:102
+msgid "Basic usage"
+msgstr "基本用法"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:104
+msgid ""
+"An example of how to calculate the electron density and quadrupole splitting"
+" of an iron center is as follows:"
+msgstr "下面举例说明如何计算一个铁中心的电子密度和四极分裂："
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:113
+#, python-brace-format
+msgid ""
+"If a basis set with tight functions such as the CP(PPP) is employed, one "
+"might have to increase the radial integration accuracy for the iron atom. "
+"From ORCA 5.0, this is considered during grid construction and the defaults "
+"should work very well. However for very problematic cases it can be "
+"increased by controlling the ```SPECIALGRIDINTACC``` flag under "
+"```%METHOD``` (see Sec. {ref}`sec:essentials.numericalintegration.radgrid` "
+"for details)."
+msgstr ""
+"如果采用含紧致函数的基组（如 CP(PPP)），可能需要提高铁原子的径向积分精度。从 ORCA 5.0 "
+"起，这一点已在网格构建过程中予以考虑，默认设置应当工作得很好。但对于非常棘手的情况，可以通过调整 ```%METHOD``` 中的 "
+"```SPECIALGRIDINTACC``` 标志提高径向积分精度（详见 "
+"{ref}`sec:essentials.numericalintegration.radgrid`）。"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:120
+#, python-brace-format
+msgid ""
+"The output file should contain the following lines, where you obtain the "
+"calculated quadrupole splitting directly and the RHO(0) value (the electron "
+"density at the iron nucleus). To obtain the isomer shift one has to insert "
+"the RHO(0) value into the appropriate linear equation (Eq. "
+"{eq}`eqn:MB_isomer_shift`)."
+msgstr ""
+"输出文件应包含以下几行，从中可以直接得到计算的四极分裂以及 RHO(0) 值（铁核处的电子密度）。要得到同质异能位移，需将 RHO(0) "
+"值代入相应的线性方程（式 {eq}`eqn:MB_isomer_shift`）。"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:135
+msgid ""
+"Following the same procedure, Mössbauer parameters can be computed with the "
+"CASSCF wavefunction. In case of a state-averaged CASSCF calculation, the "
+"averaged density is used in the subsequent Mössbauer calculation."
+msgstr ""
+"按照同样的流程，也可以用 CASSCF 波函数计算 Mössbauer 参数。对于态平均 CASSCF 计算，后续的 Mössbauer "
+"计算将使用平均密度。"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:141
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:145
+#, python-brace-format
+msgid ""
+"All properties tied to a given nucleus in the molecule (NMR shielding, "
+"hyperfine coupling, quadrupolar coupling) share a common input syntax. This "
+"syntax consists of a selection (the nuclei for which you want to do "
+"something) and a list of actions you want the program to take for these "
+"nuclei inside curly brackets. A complete list of possible keywords for the "
+"eprnmr module can be found in "
+"{ref}`sec:spectroscopyproperties.properties.eprnmr`. It's best explained on "
+"an example. The following"
+msgstr ""
+"分子中与给定原子核相关的所有性质（NMR "
+"屏蔽、超精细耦合、四极耦合）都采用相同的输入语法。该语法由一个选择（要对其进行操作的原子核）和一份希望程序对这些核执行的操作列表组成，操作列表写在花括号内。eprnmr"
+" 模块全部可用关键字的完整列表见 "
+"{ref}`sec:spectroscopyproperties.properties.eprnmr`。这一点最好通过示例来说明。下面的输入"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:159
+#, python-brace-format
+msgid ""
+"would select all oxygen atoms in the molecule, pick the $^{17}O$ isotope, "
+"and request isotropic + spin-dipolar hyperfine couplings, the electric field"
+" gradient, and NMR shielding to be calculated for them."
+msgstr "将选择分子中的所有氧原子，指定 $^{17}O$ 同位素，并要求为它们计算各向同性 + 自旋偶极超精细耦合、电场梯度以及 NMR 屏蔽。"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:164
+msgid ""
+"All nuclei specified on one line will be assigned with the same isotopic "
+"mass (and other parameters)!"
+msgstr "在同一行中指定的所有核都将被赋予相同的同位素质量（以及其他参数）！"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:177
+#, python-format
+msgid "`%eprnmr` block input keywords relevant for Mössbauer calculations"
+msgstr "`%eprnmr` 输入块中与 Mössbauer 计算相关的输入关键字"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:182
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:183
+msgid "Selection"
+msgstr "选择"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:184
+msgid "What to do"
+msgstr "操作"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:185
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:186
+msgid "`nuclei`"
+msgstr "`nuclei`"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:187
+msgid "`all <type>`"
+msgstr "`all <type>`"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:189
+msgid "Selects all nuclei of element `<type>`"
+msgstr "选择元素 `<type>` 的所有原子核"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:191
+msgid "`i1,i2,i3...`"
+msgstr "`i1,i2,i3...`"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:193
+msgid "Selects atoms `i1`, `i2`, `i3`... (starts at 1!)"
+msgstr "选择原子 `i1`、`i2`、`i3`……（编号从 1 开始！）"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:196
+#, python-brace-format
+msgid "`{ rho }`"
+msgstr "`{ rho }`"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:197
+msgid "Calculates density at nucleus for selection"
+msgstr "对所选原子核计算核处密度"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:200
+#, python-brace-format
+msgid "`{ fgrad }`"
+msgstr "`{ fgrad }`"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:201
+msgid "Calculates EFG for selection"
+msgstr "对所选原子核计算 EFG"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:204
+#, python-brace-format
+msgid "`{ ist=<N> }`"
+msgstr "`{ ist=<N> }`"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:205
+msgid "Selects isotope `<N>` for selection"
+msgstr "为所选原子核选择同位素 `<N>`"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:208
+#, python-brace-format
+msgid "`{ QQQ=<N> }`"
+msgstr "`{ QQQ=<N> }`"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:209
+msgid "Sets quadrupole moment to `<N>` for selection"
+msgstr "将所选原子核的四极矩设为 `<N>`"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:212
+#, python-brace-format
+msgid "`{ III=<N> }`"
+msgstr "`{ III=<N> }`"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:213
+msgid "Sets nuclear spin to `<N>` for selection"
+msgstr "将所选原子核的核自旋设为 `<N>`"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:216
+#, python-brace-format
+msgid "`{ fgrad, rho, ist=57 }`"
+msgstr "`{ fgrad, rho, ist=57 }`"
+
+#: ../../source/contents/spectroscopyproperties/moessbauer.md:217
+msgid "Example requesting multiple actions for selection"
+msgstr "为所选原子核请求多个操作的示例"

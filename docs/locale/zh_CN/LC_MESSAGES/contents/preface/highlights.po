@@ -1,0 +1,586 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/preface/highlights.md:2
+msgid "ORCA 7.0 Highlights"
+msgstr "ORCA 7.0 亮点"
+
+#: ../../source/contents/preface/highlights.md:5
+msgid "<span data-index=\"remove-from-meili\" hidden></span>"
+msgstr "<span data-index=\"remove-from-meili\" hidden></span>"
+
+#: ../../source/contents/preface/highlights.md:8
+msgid "**[SURFF](sec:modelchemistries.surff)**"
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:9
+msgid ""
+"Simple, Universal and Robust Force Field, fully integrated with GOAT, "
+"DOCKER, SOLVATOR, MD and QM/SURFF."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:11
+msgid "**[SCF](sec:essentials.scf)**"
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:12
+msgid ""
+"New [SCF solvers](sec:essentials.scf.smartscf): SmartSCF, SmartSCF(AH) and "
+"SmartSCF(BFGS)."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:13
+msgid ""
+"New [RIJK](sec:essentials.ri.rijk) machinery with improved performance for "
+"energies, gradients and response properties, including generally contracted "
+"basis sets."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:14
+msgid ""
+"Analytical SCF Hessians using RIJK for RHF/UHF references, including support"
+" for range-separated functionals."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:15
+msgid ""
+"[RI-transformed MO integrals (RITrafo)](sec:essentials.ri.ritrafo): optional"
+" four-index and three-index representations for efficient CIS/TD-DFT, CP-SCF"
+" and stability calculations."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:16
+msgid ""
+"Extended [ROHF stability analysis](sec:essentials.stabilityanalysis), "
+"including RIJK and transformed-integral variants."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:17
+msgid ""
+"New [COS-BUPO/J](sec:essentials.integralhandling.bubblepole) linearly "
+"scaling, semi-numerical chain-of-spheres method for the Coulomb interaction "
+"in Hartree--Fock and DFT."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:19
+msgid "**[GPU Acceleration](sec:essentials.gpu)**"
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:20
+msgid "NVIDIA cuEST acceleration for RIJK."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:22
+msgid "**[DeltaSCF](sec:spectroscopyproperties.deltascf)**"
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:23
+msgid "Transition density matrices between nonorthogonal DeltaSCF states."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:24
+msgid ""
+"Transition dipole moments and corresponding oscillator strengths in the "
+"dipole-length representation."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:25
+msgid "Generalized Mulliken--Hush diabatic couplings."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:26
+msgid "Gradient-expansion and Davidson-update preconditioners."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:27
+msgid ""
+"[AutoDeltaSCF](sec:workflowsautomation.compound_examples.autodeltascf) for "
+"automated excited-state spectra with restricted open-shell and unrestricted "
+"references, including optional spin purification."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:29
+msgid "**[CIS/TD-DFT](sec:spectroscopyproperties.tddft)**"
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:30
+msgid ""
+"[Analytical excited-state "
+"Hessians](sec:spectroscopyproperties.tddft.Hessian) in the Tamm--Dancoff "
+"approximation for HF and DFT, including CPCM."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:31
+msgid ""
+"[General ROHF CIS/TDA and RPA](sec:spectroscopyproperties.tddft.rohf) "
+"implementations."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:33
+msgid "**[RI-RPA](sec:modelchemistries.rpa)**"
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:34
+msgid ""
+"RI-RPA with KS and HF reference orbitals: relaxed densities and analytical "
+"gradients."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:35
+msgid ""
+"RI-RPA with Görling's sigma-functionals: energies, relaxed densities and "
+"analytical gradients."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:36
+msgid ""
+"RI-RPA with implicit solvation (CPCM and SMD): energies, relaxed densities "
+"and analytical gradients."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:37
+msgid ""
+"RI-RPA with [ADFT](sec:modelchemistries.analyticdft) reference orbitals: "
+"energies, relaxed densities and analytical gradients."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:39
+msgid "**[RIJKMP2](sec:modelchemistries.mp2.rijkmp2)**"
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:40
+msgid ""
+"Dedicated RIJK-MP2 and spin-component-scaled MP2 implementation based on RI-"
+"JK reference states, with substantial speedups"
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:41
+msgid ""
+"Energies and analytical gradients, with or without frozen core, for RHF, UHF"
+" and high-spin ROHF references; CPCM support."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:42
+msgid ""
+"Orbital-optimized RIJK-MP2 with several optimization strategies, and "
+"applications in double-hybrid DFT."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:44
+msgid "**[CSF-ROPT2](sec:modelchemistries.ropt2)**"
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:45
+msgid ""
+"Second-order restricted open-shell perturbation theory for arbitrary CSF-"
+"ROHF reference wavefunctions."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:47
+msgid "**[AUTOCI](sec:modelchemistries.autoci)**"
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:48
+msgid ""
+"Renormalized internally contracted multireference coupled-cluster theory "
+"(RIC-MRCC)."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:49
+msgid ""
+"Magnetic properties and quasi-degenerate perturbation theory using energies "
+"from multireference methods (g-tensors, zero-field splitting and related "
+"properties)."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:50
+msgid "NEVPTX: arbitrary-order NEVPT(SD) correction."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:51
+msgid "RHF/UHF-CC2 and CC3 analytical gradients."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:52
+msgid ""
+"RHF/UHF-CC2 and CC3 second-order response (polarizabilities, NMR shieldings,"
+" EPR g-tensors, orbital hyperfine contributions and related properties)."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:53
+msgid ""
+"CC EPR g-tensors based on a common gauge origin and unrelaxed densities."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:54
+msgid ""
+"Exact two-electron contribution to the CC EPR g-tensor PSO term, in addition"
+" to SOMF and effective-nuclear-charge approximations."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:55
+msgid ""
+"Nuclear-orbit contribution to the CC EPR A-tensor (hyperfine coupling)."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:56
+msgid "Spin-spin contribution to the CC EPR D-tensor (zero-field splitting)."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:57
+msgid "CCSD NMR J-coupling (Fermi-contact contribution)."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:58
+msgid "EOM-CCSD:"
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:59
+msgid "RHF and UHF AUTOCI-EOMCCSD energies and gradients."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:60
+msgid "Absorption intensities through the OPS interface."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:61
+msgid "Root tracking for excited-state geometry optimization."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:63
+msgid "**[SHARK Integral Engine](sec:essentials.shark)**"
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:64
+msgid ""
+"New [Obara--Saika/native hybrid integral "
+"engine](sec:essentials.shark.intengine) with automatic selection of the more"
+" efficient algorithm for individual four-center integral batches."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:65
+msgid ""
+"[COSX26](sec:essentials.ri.rijcosx.cosx26): an alternative exchange "
+"implementation integrated into SHARK, offering speedups for suitable "
+"calculations."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:66
+msgid ""
+"Substantially improved [analytical ECP "
+"integrals](sec:essentials.basisset.ecps.integrals), including energies, "
+"gradients, explicit Hessian contributions, geometric CP-SCF right-hand sides"
+" and magnetic-field derivatives."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:68
+msgid "**Properties**"
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:69
+msgid ""
+"[Electronic "
+"magnetizabilities](sec:spectroscopyproperties.nmr.magnetizability) for HF "
+"and DFT, including GGA, hybrid and gauge-invariant meta-GGA functionals, "
+"CPCM, ECPs and point charges."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:70
+msgid ""
+"Unified [SOMF spin-orbit "
+"operator](sec:spectroscopyproperties.soc.intapproxsomf), including RIJK and "
+"RIJCOSX implementations, with the integral approximation selected "
+"consistently with the SCF treatment by default."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:71
+msgid ""
+"The default common gauge origin for EPR g-tensors is now the center of spin "
+"density."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:72
+msgid "[Polar surface area (PSA)](sec:spectroscopyproperties.psa)."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:73
+msgid ""
+"SCF linear response: SOC0 treatment of the second-order hyperfine A-tensor "
+"contribution (default), with the conventional treatment also available."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:74
+msgid ""
+"Analytical gradients of isotropic Fermi-contact and spin-dipole hyperfine "
+"couplings for HF and DFT."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:75
+msgid "QDPT and magnetic properties:"
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:76
+msgid ""
+"Support for FIC-NEVPT2, FIC-NEVPT3, FIC-NEVPT4(SD), FIC-MRCI and related "
+"multireference correlation methods."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:77
+msgid ""
+"[g-tensors, zero-field splitting, magnetization, magnetic susceptibility and"
+" magnetic circular "
+"dichroism](sec:spectroscopyproperties.qdpt_magnetic_properties) within the "
+"unified QDPT framework."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:78
+msgid ""
+"[Dynamic polarizabilities](sec:spectroscopyproperties.elprop.dynamic) with "
+"dipole--quadrupole and quadrupole--quadrupole electric perturbations."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:79
+msgid ""
+"Improved Raman polarizability gradients, including XC-grid point and grid-"
+"weight derivatives."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:81
+msgid "**[Basis Sets](sec:essentials.basisset)**"
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:82
+msgid "SIGMA basis sets."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:83
+msgid "Grimme's non-adaptive qavg-vSZPs minimal basis set."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:84
+msgid ""
+"New [basis-set families developed for "
+"ORCA](sec:essentials.basisset.builtin.garc), available for nonrelativistic "
+"and scalar-relativistic Hamiltonians:"
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:85
+msgid "`GARC-ANO(n)`: large ANO basis sets, `n = 1–5`."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:86
+msgid "`GARC-nZ`: smaller def2-based ANOs (`n = SZ, DZ, TZ, QZ`)."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:87
+msgid ""
+"`PARC-nZVP` (`n = D, T, Q`): ANO essential part with uncontracted, extended "
+"primitive polarization sets."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:88
+msgid ""
+"`adef2-nZVP` (`n = D, T, Q`): recontracted def2 bases, with diffuse and "
+"core-polarization extensions where available."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:89
+msgid ""
+"`EP-VnZ` (`n = D, T, Q`): extended polarization with an adef2 essential "
+"space and PARC polarization; a recommended balanced choice."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:90
+msgid "`ccano-nZ`: ANO basis sets based on correlation-consistent primitives."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:91
+msgid ""
+"`acc-pVnZ`: ANO essential space with cc-pVnZ polarization functions; "
+"augmented and core-valence extensions where available."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:93
+msgid "**[DFT](sec:modelchemistries.dft)**"
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:94
+msgid "Microsoft's [Skala](sec:modelchemistries.dft.skala) functional."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:95
+msgid ""
+"[LibXC](sec:modelchemistries.dft.libxc) 7.1.2 with COACH, LAK, SSB, CF22D, "
+"FX175-WPBE and many more functionals."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:97
+msgid "**[Solvation](sec:essentials.solvationmodels)**"
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:98
+msgid ""
+"openCOSMO-RS [sigma "
+"profiles](sec:essentials.solvationmodels.opencosmors.sigmaprofiles)."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:99
+msgid ""
+"[MOIST](sec:essentials.solvationmodels.moist): Modular and Open-source "
+"Implicit Solvation Toolkit."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:101
+msgid "**[CASSCF](sec:modelchemistries.casscf)**"
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:102
+msgid ""
+"MRPT2: linearized adiabatic connection (AC0) and NEVPTS, including ICE-SCF "
+"references; FCIDUMP export."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:103
+msgid ""
+"Expanded [CASSCF and ICE-SCF linear "
+"response](sec:spectroscopyproperties.casscfresp), including additional CI "
+"solvers and Pople, DIIS, conjugate-gradient and Davidson response solvers."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:105
+msgid "**[CrystalPrep](sec:utilities.crystalprep)**"
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:106
+msgid ""
+"Complete rewrite with improved robustness, performance, automatic region "
+"assignment and other new features."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:108
+msgid "**[DHS](sec:structurereactivity.dhs)**"
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:109
+msgid ""
+"New method to locate first-order saddle points based on Dewar--Healy--"
+"Stewart ideas."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:111
+msgid ""
+"**[DLPNO-CCSD(T)](sec:modelchemistries.mdci.localcorrelation.selectpnos)**"
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:112
+msgid "New higher-accuracy presets: `NormalPNO/2026` and `TightPNO/2026`."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:114
+msgid "**Energy Decomposition**"
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:115
+msgid ""
+"`BSSE` correction for [EDA-NOCV](sec:spectroscopyproperties.nocv.bsse)."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:116
+msgid "Atomic Decomposition of London Dispersion (EDA-ADLD)."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:117
+msgid ""
+"ADLD for nonlocal functionals "
+"([ADLD(NL)](sec:spectroscopyproperties.adldnl.dftnl))."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:118
+msgid "[Open-shell CovaLED](sec:spectroscopyproperties.led.covaled.os)."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:120
+msgid ""
+"**[External Methods](sec:structurereactivity.optimization.externalmethods)**"
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:121
+msgid "`ExtOpt` interface to analytical Hessians."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:122
+msgid "External/QM2 and External/MM gradients with electrostatic embedding."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:124
+msgid "**Geometry Input**"
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:125
+msgid ""
+"Support for [MOL/SDF](sec:essentials.coordinates.readfromexternal) file "
+"formats and improved PDB file storage performance."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:127
+msgid "**Geometry Optimizations and Scans**"
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:128
+msgid ""
+"[Generalized internal/redundant "
+"coordinates](sec:structurereactivity.geomopt.incgic)."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:130
+msgid "**[IRC](sec:structurereactivity.irc)**"
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:131
+msgid ""
+"Improved IRC with mass-weighted coordinates, LQA and Bulirsch--Stoer "
+"corrector steps, and new Hessian update methods."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:133
+msgid "**[MDCI](sec:modelchemistries.mdci)**"
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:134
+msgid "UHF IP-EOM-DLPNO."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:136
+msgid "**Periodic Boundary Conditions for MM**"
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:137
+msgid ""
+"Smooth particle-mesh Ewald algorithm for [periodic boundary "
+"conditions](sec:modelchemistries.nonbondint.pbc)."
+msgstr ""
+
+#: ../../source/contents/preface/highlights.md:139
+msgid ""
+"For a detailed change log of ORCA 7.0, please see the [detailed change "
+"log](sec:appendix.changelog)."
+msgstr ""

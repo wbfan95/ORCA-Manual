@@ -1,0 +1,191 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/essentials/gpu.md:4
+msgid "GPU Acceleration"
+msgstr ""
+
+#: ../../source/contents/essentials/gpu.md:7
+msgid ""
+"GPU acceleration is currently only available on Linux systems with Nvidia "
+"GPUs."
+msgstr ""
+
+#: ../../source/contents/essentials/gpu.md:10
+msgid ""
+"Starting with ORCA 7.0, GPU acceleration has been added to the program. In "
+"the following subsections, some overview on the necessary setup to run these"
+" calculations and the currently supported calculations is given."
+msgstr ""
+
+#: ../../source/contents/essentials/gpu.md:14
+msgid "GPU Setup"
+msgstr ""
+
+#: ../../source/contents/essentials/gpu.md:16
+msgid ""
+"ORCA is not distributed with the libraries to run the GPU calculations, it "
+"is only linked against them."
+msgstr ""
+
+#: ../../source/contents/essentials/gpu.md:18
+msgid ""
+"ORCA binaries for CUDA 12 and CUDA 13 are provided separately.  If the "
+"Nvidia GPU drivers are already installed on your system, use `nvidia-smi` to"
+" get your hardware details and supported CUDA version. Look for `CUDA "
+"VERSION` in the header of the output. In general, if you can influence it "
+"prefer CUDA 13 over 12 for better performance."
+msgstr ""
+
+#: ../../source/contents/essentials/gpu.md:23
+msgid ""
+"Before downloading the corresponding ORCA binaries, make sure you have "
+"installed the necessary Nvidia libraries according to the chosen CUDA "
+"version."
+msgstr ""
+
+#: ../../source/contents/essentials/gpu.md:25
+msgid "Necessary Nvidia libraries (either choose CUDA 12 or 13):"
+msgstr ""
+
+#: ../../source/contents/essentials/gpu.md:26
+msgid "cuEST v 0.3.0 and upwards (compiled against your chosen CUDA version)"
+msgstr ""
+
+#: ../../source/contents/essentials/gpu.md:27
+msgid "CUDA Toolkit with at least the following libraries"
+msgstr ""
+
+#: ../../source/contents/essentials/gpu.md:28
+msgid "CUDA Runtime"
+msgstr ""
+
+#: ../../source/contents/essentials/gpu.md:29
+msgid "cuBLAS"
+msgstr ""
+
+#: ../../source/contents/essentials/gpu.md:30
+msgid "cuSolver"
+msgstr ""
+
+#: ../../source/contents/essentials/gpu.md:31
+msgid "cuSparse"
+msgstr ""
+
+#: ../../source/contents/essentials/gpu.md:32
+msgid "nvrtc"
+msgstr ""
+
+#: ../../source/contents/essentials/gpu.md:33
+msgid "nvJitLink"
+msgstr ""
+
+#: ../../source/contents/essentials/gpu.md:35
+msgid ""
+"Instructions on the download and install of these packages can be found "
+"under the following links:"
+msgstr ""
+
+#: ../../source/contents/essentials/gpu.md:36
+msgid "cuEST https://developer.nvidia.com/cuda/cuda-x-libraries/cuest"
+msgstr ""
+
+#: ../../source/contents/essentials/gpu.md:37
+msgid "CUDA Toolkit https://developer.nvidia.com/cuda/toolkit"
+msgstr ""
+
+#: ../../source/contents/essentials/gpu.md:39
+msgid ""
+"Please make sure to install these packages as described in their "
+"documentation. If these libraries are not in the standard system-wide "
+"directories for shared libraries be sure to add them to `LD_LIBRARY_PATH` "
+"before an ORCA run (for example in your submission script):"
+msgstr ""
+
+#: ../../source/contents/essentials/gpu.md:42
+#, python-brace-format
+msgid ""
+"`export "
+"LD_LIBRARY_PATH=/opt/cuest/lib:/usr/local/cuda/lib64:{LD_LIBRARY_PATH}`"
+msgstr ""
+"`export "
+"LD_LIBRARY_PATH=/opt/cuest/lib:/usr/local/cuda/lib64:{LD_LIBRARY_PATH}`"
+
+#: ../../source/contents/essentials/gpu.md:44
+msgid ""
+"These are example paths, please look where your libraries are installed."
+msgstr ""
+
+#: ../../source/contents/essentials/gpu.md:47
+msgid "Methods with GPU Acceleration"
+msgstr ""
+
+#: ../../source/contents/essentials/gpu.md:50
+msgid "The use of the GPU can be enabled in general in the `%method` block:"
+msgstr ""
+
+#: ../../source/contents/essentials/gpu.md:58
+msgid "ORCA 7.0.0:"
+msgstr ""
+
+#: ../../source/contents/essentials/gpu.md:60
+msgid ""
+"GPU acceleration is supported for SCF methods using RIJK only (not RIJ "
+"methods)."
+msgstr ""
+
+#: ../../source/contents/essentials/gpu.md:61
+msgid "first analytical gradients for JK in the RI-JK approximation"
+msgstr ""
+
+#: ../../source/contents/essentials/gpu.md:63
+msgid "An example for such a calculation using the PBE0 DFT method:"
+msgstr ""
+
+#: ../../source/contents/essentials/gpu.md:77
+msgid ""
+"In addition to the `!PBE0` method key and `def2-SVP` basis, we also need to "
+"enable `RI-JK`. When using the RI-JK approximation, the auxiliary basis set "
+"needs to defined in the `%basis` block."
+msgstr ""
+
+#: ../../source/contents/essentials/gpu.md:80
+msgid ""
+"The use of a GPU can be combined with CPU-based MPI parallelization like in "
+"the example above or the easier `PAL8` keyword. In fact, using multiple CPUs"
+" is recommended as only the RI-approximated J and K contributions to the "
+"Fock matrix are computed on the GPU for the ORCA 7.0.0 release."
+msgstr ""
+
+#: ../../source/contents/essentials/gpu.md:83
+msgid ""
+"The RI-JK method needs quite a lot of GPU memory to save the necessary "
+"intermediates, hence this method is restricted by its memory footprint. "
+"Direct methods with less memory footprint are planned for future releases."
+msgstr ""
+
+#: ../../source/contents/essentials/gpu.md:86
+msgid ""
+"Range-separated hybrid functionals can be configured with `UseGPU   true`, "
+"however the energies are not correct. Please use the CPU-only version for "
+"range-separated hybrid DFT calculations!"
+msgstr ""

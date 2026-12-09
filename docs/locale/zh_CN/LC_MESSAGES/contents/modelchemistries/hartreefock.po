@@ -1,0 +1,124 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/modelchemistries/hartreefock.md:4
+msgid "Hartree-Fock Theory"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hartreefock.md:6
+#, python-brace-format
+msgid ""
+"The Hartree-Fock (HF) method {cite}`hartree1928hf, slater1929spectra, "
+"fock1930hf` is a basic *ab initio* quantum mechanical method that is used to"
+" approximate many-body electronic wavefunctions within mean-field theory. "
+"Many post-Hartree-Fock methods like Coupled-Cluster typically make use of HF"
+" reference wavefunctions."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hartreefock.md:9
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/contents/modelchemistries/hartreefock.md:11
+msgid ""
+"A basic Hartree-Fock calculation can be invoked via the simple input keyword"
+" `!HF`:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hartreefock.md:17
+msgid "or via the `%method` block:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hartreefock.md:25
+msgid ""
+"By default, ORCA will make use of the `def2-SVP` [basis "
+"set](sec:essentials.basisset) if not specified otherwise. Hartree-Fock "
+"calculations can be accelerated drastically by using different [RI "
+"approximations](sec:essentials.ri)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hartreefock.md:28
+#, python-brace-format
+msgid ""
+"ORCA provides several choices of wavefunction types like restricted (RHF), "
+"unrestricted (UHF), or restricted open-shell HF (ROHF). These options are "
+"documented in {numref}`sec:modelchemistries.hftype`. HF is also an integral "
+"part of [hybrid](sec:modelchemistries.dft.hybriddft) and [double-"
+"hybrid](sec:modelchemistries.dft.doublehybriddft) DFT."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hartreefock.md:32
+msgid ""
+"Grimme and co-workers developed a low-cost method based on HF called "
+"[HF-3c](sec:modelchemistries.3cmethods.hf3c) that can be employed for very "
+"large systems. Some HF-based [semiempirical "
+"methods](sec:modelchemistries.semiempirical) like AM1 or PM3 are also "
+"available."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hartreefock.md:36
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/modelchemistries/hartreefock.md:41
+msgid "Simple input keywords for Hartree-Fock calculations."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hartreefock.md:45
+#: ../../source/contents/modelchemistries/hartreefock.md:59
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/modelchemistries/hartreefock.md:46
+#: ../../source/contents/modelchemistries/hartreefock.md:61
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/modelchemistries/hartreefock.md:48
+#: ../../source/contents/modelchemistries/hartreefock.md:64
+msgid "`HF`"
+msgstr "`HF`"
+
+#: ../../source/contents/modelchemistries/hartreefock.md:49
+#: ../../source/contents/modelchemistries/hartreefock.md:65
+msgid "Activates Hartree-Fock theory"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hartreefock.md:55
+msgid "`%method` block input keywords relevant for Hartree-Fock calculations."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/hartreefock.md:60
+msgid "Option"
+msgstr "选项"
+
+#: ../../source/contents/modelchemistries/hartreefock.md:63
+msgid "`Method`"
+msgstr "`Method`"
+
+#: ../../source/contents/modelchemistries/hartreefock.md:68
+msgid "`HFGTO`"
+msgstr "`HFGTO`"
+
+#: ../../source/contents/modelchemistries/hartreefock.md:69
+msgid "Equivalent to `Method HF`"
+msgstr ""

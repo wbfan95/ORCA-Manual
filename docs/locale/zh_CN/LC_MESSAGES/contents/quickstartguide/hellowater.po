@@ -1,0 +1,67 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/quickstartguide/hellowater.md:2
+msgid "Hello Water! Your First ORCA Calculation"
+msgstr ""
+
+#: ../../source/contents/quickstartguide/hellowater.md:4
+msgid ""
+"After [setting up ORCA correctly](sec:quickstartguide.installation), you are"
+" ready to perform your first calculation with ORCA! Here, we will "
+"exemplarily compute the energy of a water molecule using [Hartree-Fock "
+"theory](sec:essentials.hartreefock) and the def2-SVP [basis "
+"set](sec:essentials.basisset). We will use the following `hellowater.inp` "
+"ORCA input file:"
+msgstr ""
+
+#: ../../source/contents/quickstartguide/hellowater.md:17
+msgid "The input usually has the `.inp` extension, but `.txt` is also ok."
+msgstr "输入文件通常使用 `.inp` 扩展名，但 `.txt` 也可以。"
+
+#: ../../source/contents/quickstartguide/hellowater.md:20
+msgid "You can now run ORCA."
+msgstr "现在即可运行 ORCA。"
+
+#: ../../source/contents/quickstartguide/hellowater.md:26
+msgid ""
+"The output is then printed in the file `hellowater.out` in working "
+"directory."
+msgstr "随后，输出将打印到工作目录中的 `hellowater.out` 文件。"
+
+#: ../../source/contents/quickstartguide/hellowater.md:82
+msgid ""
+"You can then open the output file to see the results of your calculation "
+"(make sure not to overwrite it while the calculation is running). If the "
+"calculation ended normally, a respective message is printed to the end of "
+"the output file."
+msgstr "然后即可打开输出文件查看计算结果（注意在计算运行期间不要覆盖该文件）。如果计算正常结束，输出文件末尾会打印相应的提示消息。"
+
+#: ../../source/contents/quickstartguide/hellowater.md:88
+msgid "The energy of the water molecule can now be found in the output file:"
+msgstr "此时，水分子的能量可以在输出文件中找到："
+
+#: ../../source/contents/quickstartguide/hellowater.md:96
+msgid ""
+"Congratulations, you successfully ran your first quantum chemical "
+"calculation with ORCA!"
+msgstr "恭喜！您已成功使用 ORCA 完成了第一次量子化学计算！"

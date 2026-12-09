@@ -1,0 +1,176 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/spectroscopyproperties/psa.md:4
+msgid "Polar Surface Area"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/psa.md:6
+#, python-brace-format
+msgid ""
+"The polar surface area (PSA) is defined as the sum of the surfaces of polar "
+"atoms in a molecule.{cite}`clark2011psa` This quantity is very relevant in "
+"fields such as drug discovery and medicinal chemistry, where it is used as a"
+" chemical descriptor. There are different techniques to calculate the PSA. "
+"In ORCA, we adopt the so-called 3D-PSA. In this approach, a cavity is build "
+"around the molecule, and the surface associated to the polar atoms is added "
+"up. The resulting surface is the polar surface area."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/psa.md:8
+#, python-brace-format
+msgid ""
+"The cavity around the solute is discretized using a gridpoint density of "
+"$\\approx 5.0$Å$^{-2}$, and the radii for each atom are those used for the "
+"Gaussian charge scheme within the C-PCM in ORCA (see section "
+"{ref}`sec:essentials.solvationmodels.gaussian_charge` for more details on "
+"the radii). The calculation of the PSA can be requested via the `psa` "
+"subblock in the `%method` block:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/psa.md:18
+msgid "By default the PSA algorithm considers as polar:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/psa.md:20
+msgid "Oxygen atoms"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/psa.md:21
+msgid "Nitrogen atoms"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/psa.md:22
+msgid "Hydrogen atoms attached to 1. and 2."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/psa.md:24
+msgid ""
+"In addition to the default polar atoms, the user can also define elements or"
+" individual atoms to be considered as polar. For elements, one has to "
+"specify the atomic number. In the following example, all sulphur atoms are "
+"treated as polar:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/psa.md:35
+msgid ""
+"For individual atoms, one has to specify the index of the atom (starting "
+"from 0 for the first atom):"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/psa.md:46
+msgid ""
+"The PSA-related data is printed then in the output file after the population"
+" analysis. For example, for the following input:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/psa.md:71
+msgid "the following block is printed in the ORCA output file:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/psa.md:91
+msgid ""
+"where ORCA prints the PSA associated to the polar atoms in the molecule, as "
+"well as the total PSA."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/psa.md:93
+msgid ""
+"The user can also request the calculation of the non-polar surface area, "
+"that is, the fraction of the molecular surface area corresponding to non-"
+"polar atoms. This feature is requested via the flag `printnonpsa` in the "
+"`psa` subblock (false by default):"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/psa.md:105
+msgid ""
+"The output is also separated into atomic and total contributions. For the "
+"input example from above, ORCA prints:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/psa.md:120
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/spectroscopyproperties/psa.md:125
+msgid ""
+"`%method` `psa` subblock input keywords for the polar surface area "
+"calculation."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/psa.md:129
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/spectroscopyproperties/psa.md:130
+msgid "Option"
+msgstr "选项"
+
+#: ../../source/contents/spectroscopyproperties/psa.md:131
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/spectroscopyproperties/psa.md:133
+msgid "`DoPSA`"
+msgstr "`DoPSA`"
+
+#: ../../source/contents/spectroscopyproperties/psa.md:134
+#: ../../source/contents/spectroscopyproperties/psa.md:146
+msgid "`true`"
+msgstr "`true`"
+
+#: ../../source/contents/spectroscopyproperties/psa.md:135
+msgid "Activate the PSA calculation"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/psa.md:137
+msgid "`Elements`"
+msgstr "`Elements`"
+
+#: ../../source/contents/spectroscopyproperties/psa.md:138
+msgid "`<atomic numbers>`"
+msgstr "`<atomic numbers>`"
+
+#: ../../source/contents/spectroscopyproperties/psa.md:139
+msgid "Additional elements to be treated as polar atoms"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/psa.md:141
+msgid "`Atoms`"
+msgstr "`Atoms`"
+
+#: ../../source/contents/spectroscopyproperties/psa.md:142
+msgid "`<atom indices>`"
+msgstr "`<atom indices>`"
+
+#: ../../source/contents/spectroscopyproperties/psa.md:143
+msgid ""
+"Additional individual atoms to be treated as polar atoms (starting from 0)"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/psa.md:145
+msgid "`PrintnonPSA`"
+msgstr "`PrintnonPSA`"
+
+#: ../../source/contents/spectroscopyproperties/psa.md:147
+msgid "Calculate the non-polar surface area"
+msgstr ""

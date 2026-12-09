@@ -1,0 +1,359 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/spectroscopyproperties/magrelax.md:5
+msgid "Magnetic Relaxation"
+msgstr "磁弛豫"
+
+#: ../../source/contents/spectroscopyproperties/magrelax.md:8
+msgid "General description of the program."
+msgstr "程序的一般描述。"
+
+#: ../../source/contents/spectroscopyproperties/magrelax.md:10
+#, python-brace-format
+msgid ""
+"For magnetic molecules, ORCA now offers the possibility of computing the "
+"magnetic relaxation times. This is done using the Orca_Magrelax module. In "
+"general, for a system with electronic and vibrational degrees of freedom, "
+"the Hamiltonian can be written as {cite}`lunghi2017intra,atanasov2015smm`:"
+msgstr ""
+"对于磁性分子，ORCA 现在提供了计算磁弛豫时间的功能。这通过 Orca_Magrelax "
+"模块完成。一般而言，对于同时具有电子与振动自由度的体系，哈密顿量可写为 {cite}`lunghi2017intra,atanasov2015smm`："
+
+#: ../../source/contents/spectroscopyproperties/magrelax.md:13
+msgid ""
+"\\begin{split}\\hat{H} &= \\hat{H}_{spin} + \\hat{H}_{ph} + \\hat{H}_{sph} \\\\\\hat{H}_{sph} &= \\sum_{\\alpha} \\frac{\\partial \\hat{H}_{spin}}{\\partial Q_{\\alpha}} \\hat{Q}_{\\alpha}+ \\frac{1}{2}\\sum_{\\alpha \\beta} \\left( \\frac{\\partial^2 \\hat{H}_{spin}}{\\partial Q_{\\alpha} \\partial Q_{\\beta}} \\right) \\hat{Q}_{\\alpha} \\hat{Q}_{\\beta} + \\dots \\\\\n"
+"&=\\sum_{\\alpha} \\hat{V}_\\alpha \\hat{Q}_{\\alpha}+ \\frac{1}{2}\\sum_{\\alpha \\beta} \\hat{V}_{\\alpha,\\beta} \\hat{Q}_{\\alpha} \\hat{Q}_{\\beta} + \\dots \\\\\\hat{H}_{ph} &= \\sum_{\\alpha} \\hbar \\omega_{\\alpha} \\left( \\hat{n}_{\\alpha} + \\frac{1}{2} \\right)\n"
+"\\end{split}"
+msgstr ""
+"\\begin{split}\\hat{H} &= \\hat{H}_{spin} + \\hat{H}_{ph} + \\hat{H}_{sph} \\\\\\hat{H}_{sph} &= \\sum_{\\alpha} \\frac{\\partial \\hat{H}_{spin}}{\\partial Q_{\\alpha}} \\hat{Q}_{\\alpha}+ \\frac{1}{2}\\sum_{\\alpha \\beta} \\left( \\frac{\\partial^2 \\hat{H}_{spin}}{\\partial Q_{\\alpha} \\partial Q_{\\beta}} \\right) \\hat{Q}_{\\alpha} \\hat{Q}_{\\beta} + \\dots \\\\\n"
+"&=\\sum_{\\alpha} \\hat{V}_\\alpha \\hat{Q}_{\\alpha}+ \\frac{1}{2}\\sum_{\\alpha \\beta} \\hat{V}_{\\alpha,\\beta} \\hat{Q}_{\\alpha} \\hat{Q}_{\\beta} + \\dots \\\\\\hat{H}_{ph} &= \\sum_{\\alpha} \\hbar \\omega_{\\alpha} \\left( \\hat{n}_{\\alpha} + \\frac{1}{2} \\right)\n"
+"\\end{split}"
+
+#: ../../source/contents/spectroscopyproperties/magrelax.md:18
+#, python-brace-format
+msgid ""
+"Here $\\hat{H}_{spin}$ is the electronic Hamiltonian and $\\hat{H}_{ph}$ is "
+"the phononic (vibrational) Hamiltonian. These first two terms constitute the"
+" Born-Oppenheimer approach and if this all that the hamiltonian contained "
+"then the total wavefunction would just be the product of the electronic and "
+"phononic wavefunctions. The $\\hat{H}_{sph}$ term is the term that "
+"introduces interaction between the electronic and phononic parts and makes "
+"the total wavefunction a linear combination of the aforementioned product "
+"states."
+msgstr ""
+"其中 $\\hat{H}_{spin}$ 是电子哈密顿量，$\\hat{H}_{ph}$ 是声子（振动）哈密顿量。前两项构成 Born-"
+"Oppenheimer 处理；如果哈密顿量仅含这两项，总波函数就只是电子波函数与声子波函数的乘积。$\\hat{H}_{sph}$ "
+"项则引入电子部分与声子部分之间的相互作用，使总波函数成为上述乘积态的线性组合。"
+
+#: ../../source/contents/spectroscopyproperties/magrelax.md:20
+#, python-brace-format
+msgid ""
+"The phononic Hamiltonian can be approximated as a harmonic oscillator. The "
+"coupling $\\hat{H}_{sph}$ is usually expressed as a Herzberg-Teller "
+"expansion of $\\hat{H}_{spin}$. The $\\hat{H}_{spin}$ has been expressed in "
+"literature {cite}`reta2021ab,kragskow2023spin` as a parametric spin "
+"hamiltonian and more recently as a CASSCF Hamiltonian "
+"{cite}`mariano2025role`. In our present methodology, the QDPT Hamiltonian is"
+" used as "
+"$\\hat{H}_{spin}$({ref}`sec:spectroscopyproperties.qdpt_magnetic_properties`)."
+" This allows for a parameter-free first-principles estimation of magnetic "
+"relaxation. The derivatives of the QDPT matrix are numerically computed. We "
+"use the Fermi golden rule to compute the elements of the rate matrix."
+msgstr ""
+"声子哈密顿量可近似为简谐振子。耦合项 $\\hat{H}_{sph}$ 通常表示为 $\\hat{H}_{spin}$ 的 Herzberg-"
+"Teller 展开。文献 {cite}`reta2021ab,kragskow2023spin` 中 $\\hat{H}_{spin}$ "
+"被表示为参数化自旋哈密顿量，近来则被表示为 CASSCF 哈密顿量 {cite}`mariano2025role`。在本文的方法中，QDPT "
+"哈密顿量被用作 "
+"$\\hat{H}_{spin}$（{ref}`sec:spectroscopyproperties.qdpt_magnetic_properties`）。这使得磁弛豫可以在无参数的情况下进行第一性原理估计。QDPT"
+" 矩阵的导数通过数值方法计算。我们使用 Fermi 黄金定则计算速率矩阵的矩阵元。"
+
+#: ../../source/contents/spectroscopyproperties/magrelax.md:24
+#, python-brace-format
+msgid ""
+"\\begin{split}\n"
+"P_{FI}=\\frac{2\\pi}{\\hbar} \\int|\\langle F|\\hat{H}_{pert}^{\\mu}|I\\rangle|^{2} \\delta(E_F-E_I) \\rho (E_F) dE_F\n"
+"\\end{split}"
+msgstr ""
+"\\begin{split}\n"
+"P_{FI}=\\frac{2\\pi}{\\hbar} \\int|\\langle F|\\hat{H}_{pert}^{\\mu}|I\\rangle|^{2} \\delta(E_F-E_I) \\rho (E_F) dE_F\n"
+"\\end{split}"
+
+#: ../../source/contents/spectroscopyproperties/magrelax.md:30
+#, python-brace-format
+msgid ""
+"Where the $\\hat{H}_{pert}^{\\mu}$ is the $\\mu$-order perturbation theory "
+"expansion of the transition operator. It is described by the "
+"expression{cite}`timm2011time`:"
+msgstr ""
+"其中 $\\hat{H}_{pert}^{\\mu}$ 是跃迁算符的 $\\mu$ "
+"阶微扰理论展开，由如下表达式描述{cite}`timm2011time`："
+
+#: ../../source/contents/spectroscopyproperties/magrelax.md:32
+msgid ""
+"\\begin{split}\n"
+"\\hat{H}_{pert}^{\\mu}=\\sum_{\\mu=1}^{\\infty}\\hat{H}_{sph}(\\frac{1}{E_I-H_0+i(0)^{+}}\\hat{H}_{sph})^{(\\mu-1)}\n"
+"\\end{split}"
+msgstr ""
+"\\begin{split}\n"
+"\\hat{H}_{pert}^{\\mu}=\\sum_{\\mu=1}^{\\infty}\\hat{H}_{sph}(\\frac{1}{E_I-H_0+i(0)^{+}}\\hat{H}_{sph})^{(\\mu-1)}\n"
+"\\end{split}"
+
+#: ../../source/contents/spectroscopyproperties/magrelax.md:37
+msgid ""
+"Thus we see that our implementation depends on the two infinite order "
+"expansions that must be truncated in a finite manner for practical "
+"considerations. The first is the Herzberg-Teller expansion and the second is"
+" the perturbation theory expression."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/magrelax.md:42
+msgid ""
+"Mechanism of energy exchange between the electronic and phononic degrees of "
+"freedom."
+msgstr "电子自由度与声子自由度之间的能量交换机制。"
+
+#: ../../source/contents/spectroscopyproperties/magrelax.md:45
+msgid ""
+"If we truncate both of these at the first order, we recover expressions for "
+"the one-phonon process, also known as the Orbach Relaxation. If one of these"
+" expressions is truncated to the second order, we get a component of the "
+"two-phonon processes collectively known as the Raman processes. The second-"
+"order Herzberg-Teller gives the so-called Raman I component, and the second-"
+"order perturbation theory gives the Raman II component."
+msgstr ""
+"若将两者都截断到一阶，就得到单声子过程的表达式，即通常所说的 Orbach 弛豫。若将其中之一截断到二阶，则得到双声子过程的一个分量，这些过程统称为 "
+"Raman 过程。二阶 Herzberg-Teller 展开给出所谓的 Raman I 分量，二阶微扰理论给出 Raman II 分量。"
+
+#: ../../source/contents/spectroscopyproperties/magrelax.md:47
+#, python-brace-format
+msgid ""
+"The Raman I process is rapid and oscillatory and is presently assumed to "
+"average out to zero in our implementation {cite}`lunghi2020limit`. This "
+"leaves the Orbach process, which dominates magnetic relaxation at higher "
+"temperatures, and the Raman Process, which dominates magnetic relaxation at "
+"lower temperatures. The resulting rate equations for Orbach process are as "
+"follows {cite}`lunghi2019phonons`:"
+msgstr ""
+"Raman I 过程快速且呈振荡性，在目前的实现中被假定平均后为零 "
+"{cite}`lunghi2020limit`。这样一来，剩下的是在较高温度下主导磁弛豫的 Orbach 过程，以及在较低温度下主导磁弛豫的 Raman"
+" 过程。由此得到的 Orbach 过程速率方程如下 {cite}`lunghi2019phonons`："
+
+#: ../../source/contents/spectroscopyproperties/magrelax.md:50
+#, python-brace-format
+msgid ""
+"\\begin{split}\n"
+"\\Gamma_{FI}^{-}=\\frac{\\pi}{2\\hbar} \\sum_\\alpha\\int|V_{FI}^\\alpha|^{2} \\bar{n}(\\hbar \\omega)\\delta(\\Delta E_{FI}-\\hbar\\omega) \\rho_{\\alpha} (\\hbar\\omega) d\\hbar\\omega\\\\\n"
+"\\Gamma_{Fi}^{+}=\\frac{\\pi}{2\\hbar} \\sum_\\alpha\\int|V_{FI}^\\alpha|^{2} (\\bar{n}(\\hbar \\omega)+1)\\delta(\\Delta E_{FI}+\\hbar\\omega) \\rho_{\\alpha} (\\hbar\\omega) d\\hbar\\omega\n"
+"\\end{split}"
+msgstr ""
+"\\begin{split}\n"
+"\\Gamma_{FI}^{-}=\\frac{\\pi}{2\\hbar} \\sum_\\alpha\\int|V_{FI}^\\alpha|^{2} \\bar{n}(\\hbar \\omega)\\delta(\\Delta E_{FI}-\\hbar\\omega) \\rho_{\\alpha} (\\hbar\\omega) d\\hbar\\omega\\\\\n"
+"\\Gamma_{Fi}^{+}=\\frac{\\pi}{2\\hbar} \\sum_\\alpha\\int|V_{FI}^\\alpha|^{2} (\\bar{n}(\\hbar \\omega)+1)\\delta(\\Delta E_{FI}+\\hbar\\omega) \\rho_{\\alpha} (\\hbar\\omega) d\\hbar\\omega\n"
+"\\end{split}"
+
+#: ../../source/contents/spectroscopyproperties/magrelax.md:57
+#, python-brace-format
+msgid "and the Raman rate equations become{cite}`lunghi2022toward`:"
+msgstr "而 Raman 速率方程则变为{cite}`lunghi2022toward`："
+
+#: ../../source/contents/spectroscopyproperties/magrelax.md:59
+msgid ""
+"\\begin{split}\n"
+"\\Gamma_{FI}^{--}=\\frac{\\pi}{\\hbar} \\sum_{\\alpha,\\beta}\\int\\int|\\sum_{C}\\frac{V_{FC}^\\alpha}{\\Delta E_{CI}-\\hbar\\omega'}+\\frac{V_{CI}^\\alpha}{\\Delta E_{CI}-\\hbar\\omega}|^{2} \\\\\n"
+"\\bar{n}(\\hbar \\omega)\\bar{n}(\\hbar \\omega')\\delta(\\Delta E_{FI}-\\hbar\\omega-\\hbar\\omega') \\rho_{\\alpha} (\\hbar\\omega)\\rho_{\\beta} (\\hbar\\omega') d\\hbar\\omega d\\hbar\\omega'\\\\\n"
+"\\Gamma_{FI}^{++}=\\frac{\\pi}{\\hbar} \\sum_{\\alpha,\\beta}\\int\\int|\\sum_{C}\\frac{V_{FC}^\\alpha}{\\Delta E_{CI}+\\hbar\\omega'}+\\frac{V_{CI}^\\alpha}{\\Delta E_{CI}+\\hbar\\omega}|^{2} \\\\\n"
+"(\\bar{n}(\\hbar \\omega)+1)(\\bar{n}(\\hbar \\omega')+1)\\delta(\\Delta E_{FI}+\\hbar\\omega+\\hbar\\omega') \\rho_{\\alpha} (\\hbar\\omega)\\rho_{\\beta} (\\hbar\\omega') d\\hbar\\omega d\\hbar\\omega'\\\\\n"
+"\\Gamma_{FI}^{-+}=\\frac{\\pi}{\\hbar} \\sum_{\\alpha,\\beta}\\int\\int|\\sum_{C}\\frac{V_{FC}^\\alpha}{\\Delta E_{CI}-\\hbar\\omega'}+\\frac{V_{CI}^\\alpha}{\\Delta E_{CI}+\\hbar\\omega}|^{2} \\\\\n"
+"(\\bar{n}(\\hbar \\omega)+1)\\bar{n}(\\hbar \\omega')\\delta(\\Delta E_{FI}-\\hbar\\omega+\\hbar\\omega') \\rho_{\\alpha} (\\hbar\\omega)\\rho_{\\beta} (\\hbar\\omega') d\\hbar\\omega d\\hbar\\omega'\\\\\n"
+"\\Gamma_{FI}^{+-}=\\frac{\\pi}{\\hbar} \\sum_{\\alpha,\\beta}\\int\\int|\\sum_{C}\\frac{V_{FC}^\\alpha}{\\Delta E_{CI}+\\hbar\\omega'}+\\frac{V_{CI}^\\alpha}{\\Delta E_{CI}-\\hbar\\omega}|^{2} \\\\\n"
+"\\bar{n}(\\hbar \\omega)(\\bar{n}(\\hbar \\omega')+1)\\delta(\\Delta E_{FI}+\\hbar\\omega-\\hbar\\omega') \\rho_{\\alpha} (\\hbar\\omega)\\rho_{\\beta} (\\hbar\\omega') d\\hbar\\omega d\\hbar\\omega'\n"
+"\\end{split}"
+msgstr ""
+"\\begin{split}\n"
+"\\Gamma_{FI}^{--}=\\frac{\\pi}{\\hbar} \\sum_{\\alpha,\\beta}\\int\\int|\\sum_{C}\\frac{V_{FC}^\\alpha}{\\Delta E_{CI}-\\hbar\\omega'}+\\frac{V_{CI}^\\alpha}{\\Delta E_{CI}-\\hbar\\omega}|^{2} \\\\\n"
+"\\bar{n}(\\hbar \\omega)\\bar{n}(\\hbar \\omega')\\delta(\\Delta E_{FI}-\\hbar\\omega-\\hbar\\omega') \\rho_{\\alpha} (\\hbar\\omega)\\rho_{\\beta} (\\hbar\\omega') d\\hbar\\omega d\\hbar\\omega'\\\\\n"
+"\\Gamma_{FI}^{++}=\\frac{\\pi}{\\hbar} \\sum_{\\alpha,\\beta}\\int\\int|\\sum_{C}\\frac{V_{FC}^\\alpha}{\\Delta E_{CI}+\\hbar\\omega'}+\\frac{V_{CI}^\\alpha}{\\Delta E_{CI}+\\hbar\\omega}|^{2} \\\\\n"
+"(\\bar{n}(\\hbar \\omega)+1)(\\bar{n}(\\hbar \\omega')+1)\\delta(\\Delta E_{FI}+\\hbar\\omega+\\hbar\\omega') \\rho_{\\alpha} (\\hbar\\omega)\\rho_{\\beta} (\\hbar\\omega') d\\hbar\\omega d\\hbar\\omega'\\\\\n"
+"\\Gamma_{FI}^{-+}=\\frac{\\pi}{\\hbar} \\sum_{\\alpha,\\beta}\\int\\int|\\sum_{C}\\frac{V_{FC}^\\alpha}{\\Delta E_{CI}-\\hbar\\omega'}+\\frac{V_{CI}^\\alpha}{\\Delta E_{CI}+\\hbar\\omega}|^{2} \\\\\n"
+"(\\bar{n}(\\hbar \\omega)+1)\\bar{n}(\\hbar \\omega')\\delta(\\Delta E_{FI}-\\hbar\\omega+\\hbar\\omega') \\rho_{\\alpha} (\\hbar\\omega)\\rho_{\\beta} (\\hbar\\omega') d\\hbar\\omega d\\hbar\\omega'\\\\\n"
+"\\Gamma_{FI}^{+-}=\\frac{\\pi}{\\hbar} \\sum_{\\alpha,\\beta}\\int\\int|\\sum_{C}\\frac{V_{FC}^\\alpha}{\\Delta E_{CI}+\\hbar\\omega'}+\\frac{V_{CI}^\\alpha}{\\Delta E_{CI}-\\hbar\\omega}|^{2} \\\\\n"
+"\\bar{n}(\\hbar \\omega)(\\bar{n}(\\hbar \\omega')+1)\\delta(\\Delta E_{FI}+\\hbar\\omega-\\hbar\\omega') \\rho_{\\alpha} (\\hbar\\omega)\\rho_{\\beta} (\\hbar\\omega') d\\hbar\\omega d\\hbar\\omega'\n"
+"\\end{split}"
+
+#: ../../source/contents/spectroscopyproperties/magrelax.md:72
+#, python-brace-format
+msgid ""
+"Here, $V_{FI}^\\alpha=\\langle F|\\hat{V}^\\alpha|I\\rangle$      is a "
+"matrix element of the linear spin-phonon coupling for the mode $\\alpha$ on "
+"the electronic basis. The convention $\\alpha\\ge\\beta$ for the phonon "
+"modes is a convenient choice. This convention introduces a factor of "
+"$(1-(\\delta_{\\alpha\\beta}/2))$ inside the first summation. The diagonal "
+"element of the rate matrix is determined by $\\Gamma_{II}=\\sum_{F\\ne "
+"I}-\\Gamma_{FI}$. This rate matrix can be diagonalised to give eigenvalues "
+"that are $-\\tau^{-1}_k$ for each mode of relaxation $k$. The lowest "
+"eigenvalue corresponds to the system being in equilibrium. The second lowest"
+" value is the magnetic relaxation rate."
+msgstr ""
+"其中 $V_{FI}^\\alpha=\\langle F|\\hat{V}^\\alpha|I\\rangle$ 是模式 $\\alpha$ "
+"的线性自旋-声子耦合在电子态基下的矩阵元。对声子模式采用 $\\alpha\\ge\\beta$ 的约定是一个方便的选择；该约定在第一个求和中引入因子 "
+"$(1-(\\delta_{\\alpha\\beta}/2))$。速率矩阵的对角元由 $\\Gamma_{II}=\\sum_{F\\ne "
+"I}-\\Gamma_{FI}$ 确定。对该速率矩阵进行对角化，可得每个弛豫模式 $k$ 的本征值 "
+"$-\\tau^{-1}_k$。最低本征值对应体系处于平衡态，次低本征值即为磁弛豫速率。"
+
+#: ../../source/contents/spectroscopyproperties/magrelax.md:76
+msgid "Computing magnetic relaxation times using Orca_Magrelax."
+msgstr "使用 Orca_Magrelax 计算磁弛豫时间。"
+
+#: ../../source/contents/spectroscopyproperties/magrelax.md:78
+#, python-brace-format
+msgid ""
+"Orca_Magrelax can be used either from an Orca input or as a standalone "
+"module. The following example shows how such a calculation can be run from "
+"the ORCA main program for a $[DyF_2]^{2+}$ toy system. 'dyf2casoptfreq' is a"
+" separately converged geometry optimisation + hessian calculation in ORCA, "
+"and 'dyf2cas' is a converged CASSCF calculation on the optimised geometry. "
+"The use of magrelax inside orca requires the following additions to a "
+"typical CASSCF calculation. Inside the CASSCF block, 'projectHSOC' must be "
+"set to true, and the keyword 'projectedstates' must be set to the "
+"multiplicity of the lowest multiplet of the magnetic system. In the example,"
+" the lowest multiplet is $^6H_{15/2}$ state, which has a multiplicity of 16."
+" The keyword 'domagrelax' must be set to true in the rel block of CASSCF. "
+"The '%qgprop' block tells the program to compute numerical derivatives for "
+"the QDPT matrix. Then the magrelax block itself provides additional details "
+"on the computation of the magnetic relaxation rates."
+msgstr ""
+"Orca_Magrelax 既可以通过 Orca 输入调用，也可以作为独立模块使用。下面的示例展示了如何在 ORCA 主程序中对 "
+"$[DyF_2]^{2+}$ 演示体系运行此类计算。'dyf2casoptfreq' 是在 ORCA 中单独收敛的几何优化 + Hessian "
+"计算，'dyf2cas' 是在优化后的几何结构上收敛的 CASSCF 计算。在 ORCA 内使用 magrelax，需要在典型 CASSCF "
+"计算的基础上增加以下设置。在 CASSCF 块中，必须将 'projectHSOC' 设为 true，并将关键字 'projectedstates' "
+"设为磁性体系最低多重态的多重度。在本例中，最低多重态是 $^6H_{15/2}$ 态，其多重度为 16。关键字 'domagrelax' 必须在 "
+"CASSCF 的 rel 块中设为 true。'%qgprop' 块指示程序计算 QDPT 矩阵的数值导数。magrelax "
+"块本身则提供关于磁弛豫速率计算的更多细节。"
+
+#: ../../source/contents/spectroscopyproperties/magrelax.md:135
+msgid ""
+"Every time magrelax is run from Orca, it generates a magrelax input file "
+"which can be modified to run for different experimental conditions. It will "
+"read the files generated by the previous run. The file contains all the "
+"keywords that can be called from within ORCA, described with the comments "
+"next to each line. This file can be run from the command line as "
+"'orca_magrelax dyf2.magrelaxinp' as long as the main orca program is in the "
+"path directory."
+msgstr ""
+"每次从 Orca 运行 magrelax，都会生成一个 magrelax "
+"输入文件，可以修改该文件以在不同实验条件下运行。它会读取上一次运行生成的文件。该文件包含所有可从 ORCA "
+"内部调用的关键字，每行旁边附有注释说明。只要主 orca 程序位于 path 目录中，就可以在命令行以 'orca_magrelax "
+"dyf2.magrelaxinp' 的方式运行该文件。"
+
+#: ../../source/contents/spectroscopyproperties/magrelax.md:149
+msgid "Running Orca_Magrelax calculations in various modules"
+msgstr "在各种模块中运行 Orca_Magrelax 计算"
+
+#: ../../source/contents/spectroscopyproperties/magrelax.md:151
+msgid ""
+"It is also possible to compute magnetic relaxation in other modules, which "
+"produce a QDPT matrix in ORCA, such as NEVPT2 or HQD-NEVPT2. These can be "
+"simply enabled in the CASSCF and they will be automatically used for the "
+"magrelax calculations. For calculations that involve the %mrci block the "
+"magrelax keywords must not be put in the CASSCF block and instead included "
+"in the respective mrci input block. If calculation such as MREOM, MRCEPA or "
+"MRACPF that requires an mrci block is run then the magrelax related keywords"
+" would still go into the mrci block."
+msgstr ""
+"也可以在 ORCA 中其他会生成 QDPT 矩阵的模块（如 NEVPT2 或 HQD-NEVPT2）中计算磁弛豫。只需在 CASSCF "
+"中启用它们，它们就会被自动用于 magrelax 计算。对于涉及 %mrci 块的计算，magrelax 关键字不能放在 CASSCF "
+"块中，而应放入相应的 mrci 输入块。如果运行的是需要 mrci 块的计算（如 MREOM、MRCEPA 或 MRACPF），则 magrelax "
+"相关关键字同样应放入 mrci 块。"
+
+#: ../../source/contents/spectroscopyproperties/magrelax.md:182
+msgid "Fixing common issues"
+msgstr "常见问题的解决"
+
+#: ../../source/contents/spectroscopyproperties/magrelax.md:183
+msgid ""
+"Single point crashes: QGPROP will generate 2 geometries per vibrational "
+"mode. This can result in $(3N-6)\\times 2$ geometries which have to be run "
+"in single point. These are named '\\<Basename\\>.geom-\\<geometry index\\>'."
+" A user can rerun any geometry that didn't run with modified settings if "
+"needed."
+msgstr ""
+"单点计算崩溃：QGPROP 会为每个振动模式生成 2 个几何结构，因此可能产生 $(3N-6)\\times 2$ "
+"个需要进行单点计算的几何结构。它们被命名为 '\\<Basename\\>.geom-\\<geometry "
+"index\\>'。如有需要，用户可以用修改后的设置重新运行任何未成功完成的几何结构。"
+
+#: ../../source/contents/spectroscopyproperties/magrelax.md:184
+msgid ""
+"Modified settings don't show up in computation of linear spin phonon "
+"coupling constants: Each time QGPROP is run, it looks if the displaced "
+"geometries have converged from a previous run. If converged files are found,"
+" they are not recomputed to save on compute time. If the data of a previous "
+"run is not need by user 'keepData false' in the magrelax block will delete "
+"magrelax and qgprop related data after each run."
+msgstr ""
+"修改后的设置未体现在线性自旋-声子耦合常数的计算中：每次运行 QGPROP "
+"时，程序会检查位移几何结构是否已在上一次运行中收敛。若找到已收敛的文件，为节省计算时间便不会重新计算。如果用户不再需要上一次运行的数据，可在 "
+"magrelax 块中设置 'keepData false'，这样每次运行后都会删除 magrelax 和 qgprop 相关数据。"
+
+#: ../../source/contents/spectroscopyproperties/magrelax.md:185
+msgid ""
+"Integration Grid: The Raman computation involves a numerical integration "
+"over phonon energies. The upper limit, lower limit and the number of grid "
+"points can be selected using the keywords 'gridMax', 'gridMin' and 'nGrid'."
+msgstr ""
+"积分网格：Raman 计算涉及对声子能量的数值积分。积分上限、下限和网格点数可以用关键字 'gridMax'、'gridMin' 和 'nGrid' "
+"选择。"
+
+#: ../../source/contents/spectroscopyproperties/magrelax.md:186
+msgid ""
+"Differentiation grid: Since linear derivatives are calculated numerically, "
+"the step size given to qgprop can have influence the numerical stability of "
+"the results. Currently, the displacement of each vibrational mode is "
+"weighted by the reciprocal of energy. The 'Stepsize' keyword in qgprop can "
+"be used to scale a base displacement of 1 Angstrom."
+msgstr ""
+"微分网格：由于线性导数采用数值方法计算，赋予 qgprop 的步长可能会影响结果的数值稳定性。目前，每个振动模式的位移按能量的倒数加权。qgprop "
+"中的 'Stepsize' 关键字可用于缩放 1 Angstrom 的基础位移。"
+
+#: ../../source/contents/spectroscopyproperties/magrelax.md:187
+msgid ""
+"Magnetic Field misaligned: Current implementation requires the user to input"
+" the magnetic field to be parallel with the axis of anisotropy. The ground "
+"KD g-tensor in CASSCF provides a rotation matrix that can be used to rotate "
+"from the molecular frame z-axis."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/magrelax.md:192
+msgid "Magrelax Keywords"
+msgstr "Magrelax 关键字"
+
+#: ../../source/contents/spectroscopyproperties/magrelax.md:196
+msgid "`%method` block input keywords relevant for Magrelax calculations"
+msgstr "与 Magrelax 计算相关的 `%method` 块输入关键字"
+
+#: ../../source/contents/spectroscopyproperties/magrelax.md:204
+msgid "`%qgprop` block input keywords relevant for Magrelax calculations"
+msgstr "与 Magrelax 计算相关的 `%qgprop` 块输入关键字"
+
+#: ../../source/contents/spectroscopyproperties/magrelax.md:214
+msgid "`%magrelax` block input keywords relevant for Magrelax calculations"
+msgstr "与 Magrelax 计算相关的 `%magrelax` 块输入关键字"

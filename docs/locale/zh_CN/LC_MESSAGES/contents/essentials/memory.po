@@ -1,0 +1,102 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/essentials/memory.md:4
+msgid "Memory Handling"
+msgstr ""
+
+#: ../../source/contents/essentials/memory.md:6
+msgid ""
+"The available methods in ORCA differ significantly in their memory "
+"requirements, and in particular, wavefunction-based methods typically "
+"require large scratch arrays. Accordingly, each ORCA module has its own "
+"independent variable to control the dominant scratch array. However, "
+"since these modules never run simultaneously, ORCA provides the global "
+"variable `MaxCore`, which allocates a corresponding amount of scratch "
+"memory to all of these modules. `MaxCore` is given in megabyte (MB) **per"
+" processing core.**"
+msgstr ""
+
+#: ../../source/contents/essentials/memory.md:12
+#, python-format
+msgid ""
+"Note that this memory setting always refers to the dominant work area, "
+"thus **ORCA can take more memory** than defined via `%MaxCore`! "
+"Accordingly, only about 75-80% of the physically available memory should "
+"be allocated. The default memory in ORCA is 4096 MB, i.e., `%MaxCore "
+"4096` which will be sufficient for most [DFT](sec:modelchemistries.dft) "
+"calculations. For coupled cluster, at least 8000 MB are recommended. Some"
+" memory-hungry operations will take longer if given less than the "
+"required memory, while others will abort completely if `MaxCore` is "
+"insufficient."
+msgstr ""
+
+#: ../../source/contents/essentials/memory.md:14
+msgid ""
+"For some methods, ORCA tries to estimate the memory needed early on "
+"during the calculation. If this estimation is larger than `MaxCore`, ORCA"
+" will abort. You will then have to increase `MaxCore` in the input file "
+"and run the job again. Note that this estimate applies per processing "
+"core. For parallel runs, the total required memory is the estimated value"
+" multiplied by the number of parallel processes."
+msgstr ""
+
+#: ../../source/contents/essentials/memory.md:16
+msgid ""
+"If `MaxCore` is insufficient for the calculation to proceed, a typical "
+"error message is `Please increase MaxCore`. Note, however, that the exact"
+" error message may vary or may not be printed in the output, depending on"
+" the method used.”"
+msgstr ""
+
+#: ../../source/contents/essentials/memory.md:28
+#, python-format
+msgid ""
+"To check, if a certain job can be run with a given amount of `MaxCore`, "
+"you can ask for the estimation of memory requirements by performing a dry"
+" run of ORCA using `DryRun true` within the `%scf` block."
+msgstr ""
+
+#: ../../source/contents/essentials/memory.md:36
+msgid ""
+"Using this, ORCA will finish execution after having printed the estimated"
+" amount of memory needed. If you want to run the calculation (if doable),"
+" and only are interested in the estimated memory consumption, you can "
+"activate the printing via"
+msgstr ""
+
+#: ../../source/contents/essentials/memory.md:46
+msgid "Stack Size Limit (Operating System Specific)"
+msgstr ""
+
+#: ../../source/contents/essentials/memory.md:47
+msgid ""
+"Some parts of ORCA, especially the more expensive AUTOCI methods (e.g. "
+"FIC-MRCCSD), allocate larger chunks of memory on the stack. Though still "
+"in the order of megabytes, this might exceed the default stack size "
+"limits on some operating systems (~ 8 MB). In such cases, random crashes "
+"are observed and the printed output does not help to identify the root "
+"cause. The stack size limitations are operating system specific and can "
+"be lifted by the user, e.g. under Linux with `ulimit -s unlimited`. "
+"Similar recipes exist for macOS and Windows operating systems."
+msgstr ""
+

@@ -1,0 +1,484 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/essentials/coordinates.md:2
+msgid "Input of Coordinates"
+msgstr "坐标的输入"
+
+#: ../../source/contents/essentials/coordinates.md:6
+msgid ""
+"Coordinates can be either specified directly in the input file or read from "
+"an external file, and they can be in either Cartesian (\"xyz\") or internal "
+"coordinate format (\"Z-matrix\")."
+msgstr "坐标既可以直接在输入文件中指定，也可以从外部文件读取；格式可以是笛卡尔坐标（\"xyz\"）或内坐标（\"Z-matrix\"）。"
+
+#: ../../source/contents/essentials/coordinates.md:9
+msgid "Reading Coordinates from the Input File"
+msgstr ""
+
+#: ../../source/contents/essentials/coordinates.md:11
+msgid ""
+"The easiest way to specify coordinates in the input file is by including a "
+"block like the following, enclosed by star symbols:"
+msgstr "在输入文件中指定坐标的最简单方式，是加入如下一个由星号包围的块："
+
+#: ../../source/contents/essentials/coordinates.md:21
+msgid ""
+"Here `CType` can be one of `xyz`, `int` (or `internal`), or `gzmt`, which "
+"correspond to Cartesian coordinates, internal coordinates, and internal "
+"coordinates in Gaussian Z-matrix format."
+msgstr ""
+"这里 `CType` 可以是 `xyz`、`int`（或 `internal`）或 `gzmt`，分别对应笛卡尔坐标、内坐标以及 Gaussian "
+"Z-matrix 格式的内坐标。"
+
+#: ../../source/contents/essentials/coordinates.md:23
+#, python-format
+msgid ""
+"The input of Cartesian coordinates in the \"`xyz`\" option is "
+"straightforward. Each line consists of the label for a given atom type and "
+"three numbers that specify the coordinates of the atom. The units can be "
+"either Ångström (default) or Bohr. This can be specified via the simple "
+"keywords `!Angs` or `!Bohrs`, respectively, or via the variable `Units` in "
+"the `%coords` block described below."
+msgstr ""
+"采用\"`xyz`\"选项输入笛卡尔坐标非常直接。每一行由给定原子类型的标签和指定该原子坐标的三个数字组成。单位可以是埃（Ångström，默认）或玻尔（Bohr），可分别通过简单关键字"
+" `!Angs` 或 `!Bohrs` 指定，也可通过下文介绍的 `%coords` 块中的 `Units` 变量指定。"
+
+#: ../../source/contents/essentials/coordinates.md:33
+msgid ""
+"For example for CO$^+$ in a $S=1/2$ state (multiplicity = $2\\times1/2+1=2$)"
+msgstr "例如 $S=1/2$ 态（多重度 = $2\\times1/2+1=2$）的 CO$^+$"
+
+#: ../../source/contents/essentials/coordinates.md:42
+msgid ""
+"Internal coordinates are specified in the form of the familiar \"Z-matrix\"."
+" A Z-matrix basically contains information about molecular connectivity, "
+"bond lengths, bond angles and dihedral angles. The program then constructs "
+"Cartesian coordinates from this information. Both sets of coordinates are "
+"printed in the output such that conversion between formats is facilitated. "
+"The input in that case looks like:"
+msgstr ""
+"内坐标以常见的\"Z-matrix\"形式给出。Z-matrix "
+"基本上包含分子连接性、键长、键角和二面角的信息。程序随后由这些信息构建笛卡尔坐标。两组坐标都会打印在输出中，以便于两种格式之间的转换。这种情况下的输入形如："
+
+#: ../../source/contents/essentials/coordinates.md:56
+msgid "The rules for connectivity in the \"`internal`\" mode are as follows:"
+msgstr "\"`internal`\"模式下的连接性规则如下："
+
+#: ../../source/contents/essentials/coordinates.md:58
+msgid "`NA`: The atom that the actual atom has a distance (`RN`) with."
+msgstr "`NA`：当前原子与之形成距离（`RN`）的原子。"
+
+#: ../../source/contents/essentials/coordinates.md:60
+msgid "`NB`: The actual atom has an angle (`AN`) with atoms `NA` and `NB`."
+msgstr "`NB`：当前原子与原子 `NA` 和 `NB` 构成夹角（`AN`）。"
+
+#: ../../source/contents/essentials/coordinates.md:62
+msgid ""
+"`NC`: The actual atom has a dihedral angle (`DN`) with atoms `NA`, `NB` and "
+"`NC`. This is the angle between the actual atom and atom `NC` when looking "
+"down the `NA-NB` axis."
+msgstr ""
+"`NC`：当前原子与原子 `NA`、`NB` 和 `NC` 构成二面角（`DN`）。它是指沿 `NA-NB` 轴方向观察时，当前原子与原子 `NC` "
+"之间的夹角。"
+
+#: ../../source/contents/essentials/coordinates.md:66
+msgid ""
+"Note that - contrary to other parts in ORCA - atoms are counted     starting"
+" from 1."
+msgstr "请注意，与 ORCA 的其他部分不同，这里的原子从 1 开始计数。"
+
+#: ../../source/contents/essentials/coordinates.md:68
+msgid ""
+"Angles are always given in degrees! The rules are compatible with those used"
+" in the well known MOPAC and ADF programs."
+msgstr "角度一律以度为单位！这些规则与著名的 MOPAC 和 ADF 程序所用的规则兼容。"
+
+#: ../../source/contents/essentials/coordinates.md:70
+msgid ""
+"Finally, `gzmt` specifies internal coordinates in the format used by the "
+"Gaussian program. This resembles the following:"
+msgstr "最后，`gzmt` 以 Gaussian 程序所用的格式指定内坐标。其形式大致如下："
+
+#: ../../source/contents/essentials/coordinates.md:83
+#, python-format
+msgid ""
+"An alternative way to specify coordinates in the input file is through the "
+"use of the `%coords` block, which is organized as follows:"
+msgstr "在输入文件中指定坐标的另一种方式是使用 `%coords` 块，其组织形式如下："
+
+#: ../../source/contents/essentials/coordinates.md:111
+msgid ""
+"Since ORCA is a C++ based program its internal counting starts from zero. "
+"Therefore all electrons, atoms, frequencies, orbitals, excitation energies "
+"etc. are counted from zero. User-based counting such as the numeration of "
+"fragments is counted from one."
+msgstr ""
+"由于 ORCA 是基于 C++ 的程序，其内部计数从 0 开始。因此，所有电子、原子、频率、轨道、激发能等均从 0 "
+"开始计数。面向用户的计数（例如片段编号）则从 1 开始。"
+
+#: ../../source/contents/essentials/coordinates.md:115
+msgid "Reading Coordinates from External Files"
+msgstr ""
+
+#: ../../source/contents/essentials/coordinates.md:117
+#, python-brace-format
+msgid ""
+"It is also possible to read the coordinates from external files. The most "
+"common format is a `.xyz` file, which can in principle contain more than one"
+" structure (see section "
+"{ref}`sec:structurereactivity.optimization.multiplexyz` for this multiple "
+"XYZ feature):"
+msgstr ""
+"也可以从外部文件读取坐标。最常见的格式是 `.xyz` 文件，它原则上可以包含不止一个结构（这一多重 XYZ 功能见 "
+"{ref}`sec:structurereactivity.optimization.multiplexyz` 一节）："
+
+#: ../../source/contents/essentials/coordinates.md:124
+msgid "For example:"
+msgstr "例如："
+
+#: ../../source/contents/essentials/coordinates.md:130
+msgid ""
+"A lot of graphical tools like Gabedit, molden or Jmol can write Gaussian "
+"Z-Matrices (`.gzmt`). ORCA can also read them from an external file with the"
+" following"
+msgstr ""
+"许多图形工具（如 Gabedit、molden 或 Jmol）都可以写出 Gaussian Z-Matrix（`.gzmt`）。ORCA "
+"也可以通过以下方式从外部文件读取它们"
+
+#: ../../source/contents/essentials/coordinates.md:136
+msgid ""
+"Note that if multiple jobs are specified in the same input file then new "
+"jobs can read the coordinates from previous jobs. If no filename is given as"
+" fourth argument then the name of the actual job is automatically used."
+msgstr "请注意，如果在同一个输入文件中指定了多个作业，新作业可以从先前的作业中读取坐标。如果第四个参数未给出文件名，则自动使用当前作业的名称。"
+
+#: ../../source/contents/essentials/coordinates.md:146
+msgid ""
+"In this way, optimization and single point jobs can be very conveniently "
+"combined in a single, simple input file. Examples are provided in the "
+"following sections."
+msgstr "这样，优化作业和单点作业就可以非常方便地组合在一个简单的输入文件中。后面几节给出了示例。"
+
+#: ../../source/contents/essentials/coordinates.md:149
+msgid ""
+"Essential information from CT files (`.mol` and `.sdf`) can also be read by "
+"ORCA in the same way, by specifying `ctfile`. For example:"
+msgstr ""
+
+#: ../../source/contents/essentials/coordinates.md:154
+msgid ""
+"In this case, only the coordinates, atom types, and charges are read from "
+"the Atom Block, with the charges used solely for printing purposes, while "
+"connectivity is obtained from the Bond Block."
+msgstr ""
+
+#: ../../source/contents/essentials/coordinates.md:157
+msgid ""
+"The keyword lines in this section must end with an OS-appropriate line-"
+"terminating character sequence after the file name (i.e. `\\n` on "
+"Linux/MacOS or `\\r\\n` on Windows) to avoid parsing errors."
+msgstr ""
+"本节中的关键字行在文件名之后必须以与操作系统相应的行结束字符序列结尾（即 Linux/MacOS 上的 `\\n` 或 Windows 上的 "
+"`\\r\\n`），以避免解析错误。"
+
+#: ../../source/contents/essentials/coordinates.md:160
+msgid "System coordinates can also be read from a `.pdb` file:"
+msgstr ""
+
+#: ../../source/contents/essentials/coordinates.md:166
+msgid "Ensure that your PDB file has a continuous ordering of atoms IDs."
+msgstr ""
+
+#: ../../source/contents/essentials/coordinates.md:169
+msgid ""
+"Different formats for atoms 100,000 and beyond (hexadecimal, hybrid36 and "
+"wrap-around) are supported. While ORCA detects itself the format used in the"
+" PDB file for those atoms, the keyword `pdbformat` can be used in the `geom`"
+" section to force the reading (and the writing) with that format."
+msgstr ""
+
+#: ../../source/contents/essentials/coordinates.md:180
+msgid "Special Definitions"
+msgstr ""
+
+#: ../../source/contents/essentials/coordinates.md:182
+msgid ""
+"**Dummy atoms** are defined in exactly the same way as any other atom, by "
+"using \"DA\", \"X\", or \"Xx\" as the atomic symbol."
+msgstr "**虚拟原子（dummy atoms）**的定义方式与任何其他原子完全相同，只需使用\"DA\"、\"X\"或\"Xx\"作为元素符号。"
+
+#: ../../source/contents/essentials/coordinates.md:184
+#, python-brace-format
+msgid ""
+"**Ghost atoms** are specified by adding \":\" right after the symbol of the "
+"element (see {ref}`sec:essentials.counterpoise`)."
+msgstr ""
+"**幽灵原子（ghost atoms）**通过在元素符号后紧跟\":\"来指定（见 "
+"{ref}`sec:essentials.counterpoise`）。"
+
+#: ../../source/contents/essentials/coordinates.md:186
+#, python-brace-format
+msgid ""
+"**Point charges** are specified with the symbol \"Q\", followed by the "
+"charge (see {ref}`sec:essentials.coordinates.pointcharges`)."
+msgstr ""
+"**点电荷**用符号\"Q\"指定，后跟电荷值（见 {ref}`sec:essentials.coordinates.pointcharges`）。"
+
+#: ../../source/contents/essentials/coordinates.md:188
+#, python-brace-format
+msgid ""
+"**Embedding potentials** are specified by adding a \"\\>\" right after the "
+"symbol of the element (see "
+"{ref}`sec:essentials.basisset.embeddingpotentials`)."
+msgstr ""
+"**嵌入势**通过在元素符号后紧跟\"\\>\"来指定（见 "
+"{ref}`sec:essentials.basisset.embeddingpotentials`）。"
+
+#: ../../source/contents/essentials/coordinates.md:190
+msgid ""
+"**Non-standard** isotopes or nuclear charges are specified with the "
+"statements \"`M = `...\" and \"`Z = `...\", respectively, after the atomic "
+"coordinate definition."
+msgstr "**非标准**同位素或核电荷数分别在原子坐标定义之后用\"`M = `...\"和\"`Z = `...\"语句指定。"
+
+#: ../../source/contents/essentials/coordinates.md:193
+msgid "The nuclear charge can adopt non-integer values"
+msgstr "核电荷数可以取非整数值"
+
+#: ../../source/contents/essentials/coordinates.md:194
+msgid ""
+"When the nuclear charge is modified throughca \"`Z = `...\" statement, the "
+"total charge of the system should still be calculated based on the "
+"unmodified charge. For example, for a calculation of a single hydrogen atom "
+"whose `Z` is set to 1.5, a charge of 0 and a spin multiplicity of 2 should "
+"be entered into the charge and multiplicity sections of the input file, "
+"despite that the actual total charge is 0.5."
+msgstr ""
+"当核电荷通过\"`Z = `...\"语句修改时，体系总电荷仍应按未修改的电荷计算。例如，对 `Z` 设为 1.5 "
+"的单个氢原子进行计算时，尽管实际总电荷为 0.5，仍应在输入文件的电荷和多重度部分填入电荷 0 和自旋多重度 2。"
+
+#: ../../source/contents/essentials/coordinates.md:197
+#, python-brace-format
+msgid ""
+"**Fragments** can be conveniently defined by declaring the fragment number a"
+" given atom belongs to in parentheses \"`(n)`\" following the element symbol"
+" (see {ref}`sec:essentials.fragmentation`)."
+msgstr ""
+"**片段**可以在元素符号后用括号\"`(n)`\"声明该原子所属的片段编号来方便地定义（见 "
+"{ref}`sec:essentials.fragmentation`）。"
+
+#: ../../source/contents/essentials/coordinates.md:200
+msgid "Defining Geometry Parameters and Scanning Potential Energy Surfaces"
+msgstr "定义几何参数与势能面扫描"
+
+#: ../../source/contents/essentials/coordinates.md:202
+msgid ""
+"ORCA lets you define the coordinates of all atoms as functions of user "
+"defined geometry parameters. By giving not only a value but a range of "
+"values (or a list of values) to this parameters potential energy surfaces "
+"can be scanned. In this case the variable `RunTyp` is automatically changed "
+"to `Scan`. The format for the parameter specification is straightforward:"
+msgstr ""
+"ORCA "
+"允许用户把所有原子的坐标定义为自定义几何参数的函数。如果给这些参数指定的不只是一个数值，而是一个数值范围（或数值列表），就可以对势能面进行扫描。这种情况下，变量"
+" `RunTyp` 会自动改为 `Scan`。参数指定的格式非常直观："
+
+#: ../../source/contents/essentials/coordinates.md:223
+#, python-brace-format
+msgid ""
+"In the example above the geometry of formaldehyde is defined in internal "
+"coordinates (the geometry functions work exactly the same way with Cartesian"
+" coordinates). Each geometric parameter can be assigned as a function of by "
+"enclosing an expression within function braces, \"`{} `\". For example, a "
+"function may look like `*cos(Theta)*rML+R`. Note that all trigonometric "
+"functions expect their arguments to be in degrees and not radians. The "
+"geometry parameters are expected to be defined such that the lengths come "
+"out in Ångströms and the angles in degrees. *After* evaluating the "
+"functions, the coordinates will be converted to atomic units. In the example"
+" above, the variable `rCO` was defined as a \"Scan parameter\". Its value "
+"will be changed in 26 steps from 1.3 Å down to 1.1 Å and at each point a "
+"single point calculation will be done. At the end of the run the program "
+"will summarize the total energy at each point. This information can then be "
+"copied into the spreadsheet of a graphics program and the potential energy "
+"surface can be plotted. Up to three parameters can be scan parameters. In "
+"this way grids or cubes of energy (or property) values as a function of "
+"geometry can be constructed."
+msgstr ""
+"在上面的例子中，甲醛的几何结构以内坐标定义（几何函数对笛卡尔坐标的工作方式完全相同）。每个几何参数都可以通过把表达式放进函数花括号\"`{} "
+"`\"中来定义为函数。例如，函数可以形如 "
+"`*cos(Theta)*rML+R`。请注意，所有三角函数的参数都以度而不是弧度为单位。几何参数的定义应使长度以埃（Ångström）为单位、角度以度为单位。在对各函数求值*之后*，坐标将被转换为原子单位。在上面的例子中，变量"
+" `rCO` 被定义为一个\"扫描参数\"。它的值将分 26 步从 1.3 Å 降到 1.1 "
+"Å，并在每个点进行一次单点计算。运行结束时，程序会汇总每个点的总能量。然后可以把这些信息复制到绘图程序的电子表格中，绘制出势能面。最多可有三个参数作为扫描参数。这样就可以构造出能量（或某种性质）随几何结构变化的网格或三维网格。"
+
+#: ../../source/contents/essentials/coordinates.md:225
+msgid ""
+"If you want to define a parameter at a series of values rather than evenly "
+"spaced intervals, the following syntax is to be used:"
+msgstr "如果想以一系列给定值（而非等间距取值）来定义参数，则应使用以下语法："
+
+#: ../../source/contents/essentials/coordinates.md:246
+msgid ""
+"In this example the C-O distance is changed in seven non-equidistant steps. "
+"This can be used in order to provide more points close to a minimum or "
+"maximum and fewer points at less interesting parts of the surface."
+msgstr "在此例中，C-O 距离以 7 个非等距的步长变化。这可用于在极小值或极大值附近提供较多的点，而在势能面上不太令人感兴趣的区域提供较少的点。"
+
+#: ../../source/contents/essentials/coordinates.md:248
+msgid ""
+"A special feature has also been implemented into ORCA - the parameters "
+"themselves can be made functions of the other parameters as in the following"
+" (nonsense) example:"
+msgstr "ORCA 还实现了一个特殊功能——参数本身可以定义为其他参数的函数，如下面这个（无实际意义的）例子所示："
+
+#: ../../source/contents/essentials/coordinates.md:267
+msgid ""
+"In this example the parameter `rCO` is computed from the parameter "
+"`rCOHalf`. In general the geometry is computed (assuming a `Scan` "
+"calculation) by: (a) incrementing the value of the parameter to be scanned "
+"(b) evaluating the functions that assign values to parameters, and (c) "
+"evaluating functions that assign values to geometrical variables."
+msgstr ""
+"在此例中，参数 `rCO` 由参数 `rCOHalf` 计算得到。一般而言（假定是 `Scan` 计算），几何结构按如下方式计算：(a) "
+"增加被扫描参数的值；(b) 对为参数赋值的函数求值；(c) 对为几何变量赋值的函数求值。"
+
+#: ../../source/contents/essentials/coordinates.md:269
+msgid ""
+"Although it is not mandatory, it is good practice to *first* define the "
+"static or scan-parameters and then define the parameters that are functions "
+"of these parameters.  Finally, ORCA has some special features that may help "
+"to reduce the computational effort for surface scans:"
+msgstr ""
+
+#: ../../source/contents/essentials/coordinates.md:297
+#, python-brace-format
+msgid ""
+"You can scan along normal modes of a Hessian using the `NMScan` feature as "
+"described in section "
+"{ref}`sec:spectroscopyproperties.tddft.scan.normalModeScan`."
+msgstr ""
+"可以使用 `NMScan` 功能沿 Hessian 矩阵的简正振动模式进行扫描，如 "
+"{ref}`sec:spectroscopyproperties.tddft.scan.normalModeScan` 一节所述。"
+
+#: ../../source/contents/essentials/coordinates.md:298
+#, python-brace-format
+msgid ""
+"The surface scan options are also supported in conjunction with TD-DFT/CIS "
+"or MR-CI calculations (see section "
+"{ref}`sec:spectroscopyproperties.tddft.scan`)."
+msgstr ""
+"势能面扫描选项也支持与 TD-DFT/CIS 或 MR-CI 计算结合使用（见 "
+"{ref}`sec:spectroscopyproperties.tddft.scan` 一节）。"
+
+#: ../../source/contents/essentials/coordinates.md:302
+msgid "Mixing Internal and Cartesian Coordinates"
+msgstr ""
+
+#: ../../source/contents/essentials/coordinates.md:304
+#, python-brace-format
+msgid ""
+"In some cases it may be practical to define some atomic positions in "
+"Cartesian and some in internal coordinates. This can be achieved by "
+"specifying all coordinates in the `*int` block: using \"0 0 0\" as reference"
+" atoms indicates Cartesian coordinates. Note that for the first atom the "
+"flags are \"1 1 1\", as \"0 0 0\" would be the normal values for internal "
+"coordinates. Consider, for example, the relaxed surface scan from section "
+"{ref}`sec:structurereactivity.optimization.relaxedsurface`, where the methyl"
+" group is given first in an arbitrary Cartesian reference frame and then the"
+" water molecule is specified in internal coordinates:"
+msgstr ""
+"在某些情况下，把一部分原子位置用笛卡尔坐标定义、另一部分用内坐标定义可能更为实用。这可以通过在 `*int` 块中给出所有坐标来实现：使用\"0 0 "
+"0\"作为参考原子表示笛卡尔坐标。注意，第一个原子的标志为\"1 1 1\"，因为\"0 0 0\"是内坐标的常规取值。例如，考虑 "
+"{ref}`sec:structurereactivity.optimization.relaxedsurface` "
+"一节中的弛豫势能面扫描：甲基先在任意的笛卡尔参考系中给出，然后水分子用内坐标指定："
+
+#: ../../source/contents/essentials/coordinates.md:325
+msgid ""
+"Internal and Cartesian coordinates can thus be mixed in any order but it is "
+"recommended that the first 3 atoms are specified in Cartesian coordinates in"
+" order to define a unique reference frame."
+msgstr "因此，内坐标和笛卡尔坐标可以按任意顺序混用，但建议前 3 个原子用笛卡尔坐标给出，以定义唯一的参考系。"
+
+#: ../../source/contents/essentials/coordinates.md:328
+msgid "Inclusion of Point Charges"
+msgstr "点电荷的加入"
+
+#: ../../source/contents/essentials/coordinates.md:330
+msgid ""
+"In some situations it is desirable to add point charges to the system. In "
+"ORCA there are two mechanisms to add point-charges. If you only want to add "
+"a few point charges you can \"mask\" them as atoms as in the following "
+"(nonsense) input:"
+msgstr ""
+"在某些情况下，需要向体系中加入点电荷。ORCA "
+"提供了两种加入点电荷的机制。如果只想加入少数几个点电荷，可以把它们\"伪装\"成原子，如下面这个（无实际意义的）输入所示："
+
+#: ../../source/contents/essentials/coordinates.md:346
+msgid ""
+"Here the \"Q\"'s define the atoms as point charges. The next four numbers "
+"are the magnitude of the point charge and its position. The program will "
+"then treat the point charges as atoms with no basis functions and nuclear "
+"charges equal to the \"Q\" values."
+msgstr "这里的\"Q\"把这些原子定义为点电荷。其后的四个数字是点电荷的大小及其位置。程序随后会把这些点电荷当作没有基函数、核电荷等于\"Q\"值的原子来处理。"
+
+#: ../../source/contents/essentials/coordinates.md:348
+msgid ""
+"If you have thousands of point charges to treat, as in a QM/MM calculation, "
+"it is more convenient, and actually necessary, to read the point charges "
+"from an external file as in the following example:"
+msgstr "如果要处理的点电荷多达数千个（例如在 QM/MM 计算中），从外部文件读取点电荷会更方便，而且实际上是必需的，如下例所示："
+
+#: ../../source/contents/essentials/coordinates.md:363
+msgid ""
+"The program will now read the file \"`pointcharges.pc`\" that contains the "
+"point-charge information and then call the module `orca_pc` which adds the "
+"point charge contribution to the one-electron matrix and the nuclear "
+"repulsion. The file \"`pointcharges.pc`\" is a simple ASCII file in the "
+"following format:"
+msgstr ""
+"程序此时会读取包含点电荷信息的文件\"`pointcharges.pc`\"，然后调用模块 "
+"`orca_pc`，由它把点电荷的贡献加到单电子矩阵和核排斥项中。文件\"`pointcharges.pc`\"是一个格式如下的简单 ASCII 文件："
+
+#: ../../source/contents/essentials/coordinates.md:372
+msgid ""
+"The first line gives the number of point charges. Each consecutive line "
+"gives the magnitude of the point charge (in atomic units) and its position "
+"(in Ångström units!). However, it should be noted that ORCA treats point "
+"charges from an external file differently than \"Q\" atoms. When using an "
+"external point charge file, the interaction between the point charges is not"
+" included in the nuclear energy. This behavior originates from QM/MM, where "
+"the interactions among the point charges is done by the MM program. These "
+"programs typically use an external point charge file when generating the "
+"ORCA input. To add the interaction of the point charges to the nuclear "
+"energy, the `DoEQ` keyword is used either in the simple input or the "
+"`%method` block as shown below."
+msgstr ""
+"第一行给出点电荷的数目。随后的每一行给出点电荷的大小（以原子单位为单位）及其位置（以埃为单位！）。但需要注意，ORCA "
+"对来自外部文件的点电荷的处理方式与\"Q\"原子不同：使用外部点电荷文件时，点电荷之间的相互作用不计入核能量。这一行为源于 QM/MM——在 QM/MM"
+" 中，点电荷之间的相互作用由 MM 程序处理，而这些程序在生成 ORCA 输入时通常使用外部点电荷文件。要把点电荷的相互作用加入核能量，可以使用 "
+"`DoEQ` 关键字，既可用于简单输入，也可用于 `%method` 块，如下所示。"
+
+#: ../../source/contents/essentials/coordinates.md:386
+msgid ""
+"The `DoEQ` keyword has no effect for semi-empirical calculations (e.g., "
+"AM1)!"
+msgstr "对于半经验计算（例如 AM1），`DoEQ` 关键字不起作用！"

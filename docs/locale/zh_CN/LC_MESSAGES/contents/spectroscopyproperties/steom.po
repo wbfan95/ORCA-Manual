@@ -1,0 +1,532 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:5
+msgid "Excited States via STEOM-CCSD"
+msgstr "基于 STEOM-CCSD 的激发态"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:10
+#, python-brace-format
+msgid ""
+"The EOM-CCSD approach for excitation energies becomes prohibitively costly "
+"for large systems because of its O($N^{6}$) scaling. Therefore, one needs a "
+"more compact form of the wave-function ansatz. A second similarity "
+"transformation can compress the final matrix diagonalization step to the CIS"
+" space only. The resulting STEOM-CCSD method of Marcel Nooijen and co-"
+"workers {cite}`Rodney1997JCP` is an efficient way for accurate calculations "
+"of excitation energies."
+msgstr ""
+"由于 O($N^{6}$) 的标度，EOM-CCSD "
+"方法计算激发能对大体系而言成本会高得难以承受。因此，需要一种更紧凑的波函数拟设形式。第二次相似变换可以把最后的矩阵对角化步骤压缩到仅 CIS 空间。由 "
+"Marcel Nooijen 及其合作者提出的 STEOM-CCSD 方法{cite}`Rodney1997JCP` 是精确计算激发能的一种高效途径。"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:19
+msgid "General Description"
+msgstr "总体描述"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:21
+msgid ""
+"In the standard EOM-CC method, the transformed Hamiltonian is diagonalized "
+"over a singles and doubles space to obtain ionized, attached, or excited "
+"states of the reference state. In STEOM-CC, one performs a second similarity"
+" transformation"
+msgstr ""
+"在标准 EOM-CC 方法中，变换后的哈密顿量在单激发和双激发空间上对角化，以获得参考态的电离态、电子附着态或激发态。在 STEOM-CC "
+"中，需要再进行一次相似变换"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:26
+msgid ""
+"\\begin{aligned}\n"
+"\\hat{G}=\\{e^{\\hat{S} }\\}^{-1}\\hat{\\bar{H} }\\{e^{\\hat{S} }\\}\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"\\hat{G}=\\{e^{\\hat{S} }\\}^{-1}\\hat{\\bar{H} }\\{e^{\\hat{S} }\\}\\end{aligned}"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:29
+#, python-brace-format
+msgid ""
+"The transformation operator $\\hat{S}$, including singles and doubles, is "
+"defined as"
+msgstr "包含单激发和双激发的变换算符 $\\hat{S}$ 定义为"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:32
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"\\hat{S}=\\hat{S}^{IP}+\\hat{S}^{EA},\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"\\hat{S}=\\hat{S}^{IP}+\\hat{S}^{EA},\\end{aligned}"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:35
+msgid ""
+"\\begin{aligned}\n"
+"\\hat{S}^{IP}=S_{i^{\\prime} }^{m}\\hat{E}^{m}_{i^{\\prime} }+\\dfrac{1}{2}S^{mb}_{ij}\\hat{E}^{mb}_{ij},\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"\\hat{S}^{IP}=S_{i^{\\prime} }^{m}\\hat{E}^{m}_{i^{\\prime} }+\\dfrac{1}{2}S^{mb}_{ij}\\hat{E}^{mb}_{ij},\\end{aligned}"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:38
+msgid ""
+"\\begin{aligned}\n"
+"\\hat{S}^{EA}=S^{a^{\\prime} }_{e}\\hat{E}_{e}^{a^{\\prime} }+\\dfrac{1}{2}S^{ab}_{ej}\\hat{E}^{ab}_{ej}.\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"\\hat{S}^{EA}=S^{a^{\\prime} }_{e}\\hat{E}_{e}^{a^{\\prime} }+\\dfrac{1}{2}S^{ab}_{ej}\\hat{E}^{ab}_{ej}.\\end{aligned}"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:41
+#, python-brace-format
+msgid ""
+"In the above equations, $m$ and $e$ denote active indices of the hole and "
+"particle type respectively, while a prime denotes a restriction to orbitals "
+"that are not active. The amplitudes of the operator $\\hat{S}$ are defined "
+"in such a way that matrix elements of the transformed Hamiltonian, in second"
+" quantized notation, become equal to zero."
+msgstr ""
+"在上面的方程中，$m$ 和 $e$ 分别表示空穴型和粒子型的活性指标，撇号则表示限制在非活性轨道上。算符 $\\hat{S}$ "
+"的振幅的定义方式是：使变换后的哈密顿量在二次量子化记号下的矩阵元变为零。"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:47
+msgid ""
+"\\begin{aligned}\n"
+"g_{i^{\\prime} }^{m}=g_{ij}^{mb}=g^{a^{\\prime} }_{e}=g^{ab}_{ej}=0\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"g_{i^{\\prime} }^{m}=g_{ij}^{mb}=g^{a^{\\prime} }_{e}=g^{ab}_{ej}=0\\end{aligned}"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:50
+#, python-brace-format
+msgid ""
+"In addition, the zeros which pre-existed in $\\bar{H}$, after solving the "
+"CCSD equations, remain preserved. The above equations are linear in "
+"$\\hat{S}$ and are equivalent to the Fock space multireference coupled "
+"cluster equations for the one valence problem. However, to ensure numerical "
+"stability, the equations are re-casted as matrix diagonalization problem and"
+" solved as IP-EOM-CCSD and EA-EOM-CCSD problems. The $\\hat{S}^{IP}$ and "
+"$\\hat{S}^{EA}$ are then extracted from the converged previous calculations,"
+" respectively, by invoking intermediate normalization on the suitably chosen"
+" eigenvectors corresponding to active holes and active particles. The total "
+"process can be described as following"
+msgstr ""
+"此外，求解 CCSD 方程后 $\\bar{H}$ 中原有的零元仍保持不变。上述方程对 $\\hat{S}$ 是线性的，且等价于单价（one-"
+"valence）问题的 Fock 空间多参考耦合簇方程。不过，为了保证数值稳定性，这些方程被重新表述为矩阵对角化问题，并作为 IP-EOM-CCSD 和"
+" EA-EOM-CCSD 问题求解。随后，通过对与活性空穴和活性粒子相对应的、适当挑选的本征向量施加中间归一化，从先前已收敛的计算中分别提取 "
+"$\\hat{S}^{IP}$ 和 $\\hat{S}^{EA}$。整个过程可描述如下"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:62
+msgid "Solution of the ground state coupled cluster equations"
+msgstr "求解基态耦合簇方程"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:64
+msgid ""
+"Construct the first similarity transformed Hamiltonian as $\\hat{\\bar{H} "
+"}=e^{-\\hat{T} }\\hat{H}e^{\\hat{T} }$"
+msgstr "构造第一个相似变换哈密顿量 $\\hat{\\bar{H} }=e^{-\\hat{T} }\\hat{H}e^{\\hat{T} }$"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:67
+msgid "Solution of the IP-EOM and EA-EOM equations"
+msgstr "求解 IP-EOM 和 EA-EOM 方程"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:69
+#, python-brace-format
+msgid "Extraction of the $\\hat{S}$ amplitudes"
+msgstr "提取 $\\hat{S}$ 振幅"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:71
+msgid ""
+"Construct the second similarity transformed Hamiltonian as $\\hat{\\bar{G} "
+"}=e^{-\\hat{S} }\\hat{\\bar{H} }e^{\\hat{S} }$"
+msgstr "构造第二个相似变换哈密顿量 $\\hat{\\bar{G} }=e^{-\\hat{S} }\\hat{\\bar{H} }e^{\\hat{S} }$"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:74
+msgid "Diagonalization of $\\hat{\\bar{G} }$ in CIS space"
+msgstr "在 CIS 空间中对角化 $\\hat{\\bar{G} }$"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:76
+#, python-brace-format
+msgid ""
+"The advantage of the above method is that, instead of one iterative "
+"O($N^{6}$) scaling diagonalization step, it requires two iterative "
+"O($N^{5}$) scaling steps, one non-iterative O($N^{5}$) scaling step and one "
+"iterative O($N^{4}$) scaling matrix diagonalization step. The presence of "
+"so-called 'implicit triples excitation' term ensures the charge transfer "
+"separability of the excited states, which is absent in EOM-CCSD. In "
+"addition, since the final diagonalization step is performed in a CIS space, "
+"the spin adaption is trivial and excited states of triplet multiplicity can "
+"be obtained without going through the complications of a spin orbital based "
+"implementation."
+msgstr ""
+"上述方法的优点是：它不需要一个迭代的 O($N^{6}$) 标度对角化步骤，而是需要两个迭代的 O($N^{5}$) 标度步骤、一个非迭代的 "
+"O($N^{5}$) 标度步骤和一个迭代的 O($N^{4}$) 标度矩阵对角化步骤。所谓的\"隐式三激发\"项保证了激发态的电荷转移可分离性，这是 "
+"EOM-CCSD 所不具备的。此外，由于最后的对角化步骤在 CIS "
+"空间中进行，自旋适配十分简单，无需经历基于自旋轨道的实现的种种复杂处理即可得到自旋多重度为三重态的激发态。"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:87
+#, python-brace-format
+msgid ""
+"The STEOMCC approach has also recently been extended for applications to "
+"open-shell systems within the UHF formalism {cite}`huntington2017UHFSTEOM` "
+"{cite}`casanova_neese_2024`. In this case, the expressions for the operators"
+" $\\hat{S}^{IP}$ and $\\hat{S}^{EA}$ take the form,"
+msgstr ""
+"近来，STEOMCC 方法还被扩展到 UHF 形式下的开壳层体系{cite}`huntington2017UHFSTEOM` "
+"{cite}`casanova_neese_2024`。此时，算符 $\\hat{S}^{IP}$ 和 $\\hat{S}^{EA}$ 的表达式为"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:92
+msgid ""
+"\\begin{aligned}\n"
+"\\hat{S}^{IP}&=\\frac{1}{2}\\sum_{i,e,a,b}s_{ie}^{ab}\\big\\{\\hat{a}^{\\dagger}\\,\\hat{b}^{\\dagger}\\,\\hat{e}\\,\\hat{i}\\big\\}+\\sum_{\\bar{i},e,\\bar{a},b}s_{\\bar{i}e}^{\\bar{a}b}\\big\\{\\hat{\\bar{a} }^{\\dagger}\\,\\hat{b}^{\\dagger}\\,\\hat{e}\\,\\hat{\\bar{i} }\\big\\}\\nonumber\\\\\n"
+"&+\\frac{1}{2}\\sum_{\\bar{i},\\bar{e},\\bar{a},\\bar{b} }s_{\\bar{i}\\bar{e} }^{\\bar{a}\\bar{b} }\\big\\{\\hat{\\bar{a} }^{\\dagger}\\,\\hat{\\bar{b} }^{\\dagger}\\,\\hat{\\bar{e} }\\,\\hat{\\bar{i} }\\big\\}+\\sum_{i,\\bar{e},a,\\bar{b} }s_{i\\bar{e} }^{a\\bar{b} }\\big\\{\\hat{a}^{\\dagger}\\,\\hat{\\bar{b} }^{\\dagger}\\,\\hat{\\bar{e} }\\,\\hat{i}\\big\\},\\\\\n"
+"\\widehat{S}_{-}&=\\frac{1}{2}\\sum_{i,j,a,m}s_{ij}^{am}\\big\\{\\hat{a}^{\\dagger}\\,\\hat{m}^{\\dagger}\\,\\hat{j}\\,\\hat{i}\\big\\}+\\sum_{\\bar{i},j,\\bar{a},m}s_{\\bar{i}j}^{\\bar{a}m}\\big\\{\\hat{\\bar{a} }^{\\dagger}\\,\\hat{m}^{\\dagger}\\,\\hat{j}\\,\\hat{\\bar{i} }\\big\\}\\nonumber\\\\\n"
+"&+\\frac{1}{2}\\sum_{\\bar{i},\\bar{j},\\bar{a},\\bar{m} }s_{\\bar{i}\\bar{j} }^{\\bar{a}\\bar{m} }\\big\\{\\hat{\\bar{a} }^{\\dagger}\\,\\hat{\\bar{m} }^{\\dagger}\\,\\hat{\\bar{j} }\\,\\hat{\\bar{i} }\\big\\}+\\sum_{i,\\bar{j},a,\\bar{m} }s_{i\\bar{j} }^{a\\bar{m} }\\big\\{\\hat{a}^{\\dagger}\\,\\hat{\\bar{m} }^{\\dagger}\\,\\hat{\\bar{j} }\\,\\hat{i}\\big\\}.\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"\\hat{S}^{IP}&=\\frac{1}{2}\\sum_{i,e,a,b}s_{ie}^{ab}\\big\\{\\hat{a}^{\\dagger}\\,\\hat{b}^{\\dagger}\\,\\hat{e}\\,\\hat{i}\\big\\}+\\sum_{\\bar{i},e,\\bar{a},b}s_{\\bar{i}e}^{\\bar{a}b}\\big\\{\\hat{\\bar{a} }^{\\dagger}\\,\\hat{b}^{\\dagger}\\,\\hat{e}\\,\\hat{\\bar{i} }\\big\\}\\nonumber\\\\\n"
+"&+\\frac{1}{2}\\sum_{\\bar{i},\\bar{e},\\bar{a},\\bar{b} }s_{\\bar{i}\\bar{e} }^{\\bar{a}\\bar{b} }\\big\\{\\hat{\\bar{a} }^{\\dagger}\\,\\hat{\\bar{b} }^{\\dagger}\\,\\hat{\\bar{e} }\\,\\hat{\\bar{i} }\\big\\}+\\sum_{i,\\bar{e},a,\\bar{b} }s_{i\\bar{e} }^{a\\bar{b} }\\big\\{\\hat{a}^{\\dagger}\\,\\hat{\\bar{b} }^{\\dagger}\\,\\hat{\\bar{e} }\\,\\hat{i}\\big\\},\\\\\n"
+"\\widehat{S}_{-}&=\\frac{1}{2}\\sum_{i,j,a,m}s_{ij}^{am}\\big\\{\\hat{a}^{\\dagger}\\,\\hat{m}^{\\dagger}\\,\\hat{j}\\,\\hat{i}\\big\\}+\\sum_{\\bar{i},j,\\bar{a},m}s_{\\bar{i}j}^{\\bar{a}m}\\big\\{\\hat{\\bar{a} }^{\\dagger}\\,\\hat{m}^{\\dagger}\\,\\hat{j}\\,\\hat{\\bar{i} }\\big\\}\\nonumber\\\\\n"
+"&+\\frac{1}{2}\\sum_{\\bar{i},\\bar{j},\\bar{a},\\bar{m} }s_{\\bar{i}\\bar{j} }^{\\bar{a}\\bar{m} }\\big\\{\\hat{\\bar{a} }^{\\dagger}\\,\\hat{\\bar{m} }^{\\dagger}\\,\\hat{\\bar{j} }\\,\\hat{\\bar{i} }\\big\\}+\\sum_{i,\\bar{j},a,\\bar{m} }s_{i\\bar{j} }^{a\\bar{m} }\\big\\{\\hat{a}^{\\dagger}\\,\\hat{\\bar{m} }^{\\dagger}\\,\\hat{\\bar{j} }\\,\\hat{i}\\big\\}.\\end{aligned}"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:98
+msgid ""
+"where we use overbars to distinguish the $\\beta$ orbitals from the "
+"$\\alpha$ orbitals. The amplitudes $\\big\\{s_{ie}^{ab}, "
+"s_{\\bar{i}e}^{\\bar{a}b}\\big\\}$ are determined by solving the UHF EA-EOM-"
+"CCSD equations for the attachment of an $\\alpha$ electron, while the "
+"$\\big\\{s_{\\bar{i}\\bar{e} }^{\\bar{a}\\bar{b} }, s_{i\\bar{e} "
+"}^{a\\bar{b} }\\big\\}$ amplitudes are extracted from a UHF EA-EOM-CCSD "
+"calculation for the attachment of a $\\beta$ electron. Similarly, the sets "
+"of amplitudes $\\big\\{s_{ij}^{am}, s_{\\bar{i}j}^{\\bar{a}m}\\}$ and "
+"$\\big\\{s_{\\bar{i}\\bar{j} }^{\\bar{a}\\bar{b} }, s_{i\\bar{j} "
+"}^{a\\bar{m} }\\big\\}$ are determined by solving the decoupled UHF IP-EOM-"
+"CCSD problems for the ionization of an $\\alpha$ electron and the ionization"
+" of a $\\beta$ electron, respectively. Hence, an UHF STEOMCC calculation "
+"involves two separate IP calculations (O($N^{5}$) scaling) and two separate "
+"EA calculations (O($N^{5}$) scaling steps)."
+msgstr ""
+"式中用上划线区分 $\\beta$ 轨道与 $\\alpha$ 轨道。振幅 $\\big\\{s_{ie}^{ab}, "
+"s_{\\bar{i}e}^{\\bar{a}b}\\big\\}$ 通过求解附着 $\\alpha$ 电子的 UHF EA-EOM-CCSD "
+"方程确定，而振幅 $\\big\\{s_{\\bar{i}\\bar{e} }^{\\bar{a}\\bar{b} }, s_{i\\bar{e} "
+"}^{a\\bar{b} }\\big\\}$ 则取自附着 $\\beta$ 电子的 UHF EA-EOM-CCSD 计算。类似地，振幅组 "
+"$\\big\\{s_{ij}^{am}, s_{\\bar{i}j}^{\\bar{a}m}\\}$ 和 "
+"$\\big\\{s_{\\bar{i}\\bar{j} }^{\\bar{a}\\bar{b} }, s_{i\\bar{j} "
+"}^{a\\bar{m} }\\big\\}$ 分别通过求解电离 $\\alpha$ 电子和电离 $\\beta$ 电子的解耦 UHF IP-EOM-"
+"CCSD 问题确定。因此，一次 UHF STEOMCC 计算包含两个独立的 IP 计算（O($N^{5}$) 标度）和两个独立的 EA "
+"计算（O($N^{5}$) 标度步骤）。"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:114
+#, python-brace-format
+msgid ""
+"All the speed up options, including CCSD(2) (only available in RHF "
+"implementation) and COSX, which are available for EOM-CCSD are also "
+"available for STEOMCC. The most important steps in a STEOMCC calculation are"
+" the IP-EOM and EA-EOM calculations. These steps are performed using the "
+"EOM-CCSD module and the relevant keywords are the same as that described in "
+"{ref}`sec:spectroscopyproperties.eom`. The keywords which are exclusive to "
+"the RHF STEOM module are:"
+msgstr ""
+"EOM-CCSD 可用的所有加速选项（包括 CCSD(2)（仅在 RHF 实现中可用）和 COSX）同样适用于 STEOMCC。STEOMCC "
+"计算中最重要的步骤是 IP-EOM 和 EA-EOM 计算。这些步骤使用 EOM-CCSD 模块完成，相关关键字与 "
+"{ref}`sec:spectroscopyproperties.eom` 中描述的相同。RHF STEOM 模块独有的关键字如下："
+
+#: ../../source/contents/spectroscopyproperties/steom.md:143
+msgid "The keywords pertaining to the UHF STEOM module are:"
+msgstr "UHF STEOM 模块的关键字如下："
+
+#: ../../source/contents/spectroscopyproperties/steom.md:169
+msgid "Selection of Active space"
+msgstr "活性空间的选择"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:171
+#, python-brace-format
+msgid ""
+"The results of a STEOM-CC calculation depend upon the number of roots "
+"selected as active in the EOMIP and EOMEA calculations. In ORCA, they are "
+"chosen automatically, by using state-averaged CIS natural transition "
+"orbitals (NTO). By default, the number of roots included in this initial CIS"
+" computation is equal to the number of roots requested in STEOM (`NRoots`). "
+"However, this can be modified setting `NRootsCISNAT` to higher values. The "
+"orbitals up to a predefined occupation are then chosen to be active in the "
+"EOMIP and EOMEA calculations, and this is controlled by the keywords "
+"`OThresh` and `VThresh` respectively. Now, there are two possible ways to "
+"chose active space. One is to use the criteria of percentage occupation of "
+"NTO's as described in ref {cite}`Dutta2017STEOM`. However, a newer and more "
+"robust approach is to use the criteria of absolute occupation, which is "
+"default in the current implementation. One can switch on the old percentage "
+"occupation based active space selection by setting `DoNewActSch` to false "
+"(not recommended)."
+msgstr ""
+"STEOM-CC 计算的结果取决于在 EOMIP 和 EOMEA 计算中被选为活性的根数。在 ORCA 中，这些根利用态平均 CIS "
+"自然跃迁轨道（NTO）自动挑选。默认情况下，这一初始 CIS 计算中包含的根数等于 STEOM 中请求的根数（`NRoots`），不过可以通过将 "
+"`NRootsCISNAT` 设为更大的值来修改。随后，占据数达到预定值的轨道被选为 EOMIP 和 EOMEA 计算中的活性轨道，这分别由关键字 "
+"`OThresh` 和 `VThresh` 控制。选择活性空间有两种可行方式：一种是使用 NTO 百分比占据数的判据，如文献 "
+"{cite}`Dutta2017STEOM` 所述；另一种是使用绝对占据数判据，它更新、更稳健，也是当前实现的默认方式。将 `DoNewActSch` "
+"设为 false 可启用旧的基于百分比占据数的活性空间选择（不推荐）。"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:187
+msgid ""
+"One can also select the active spaces manually by turning the `DoCISNat` to "
+"false and setting the `NActIP` and `NActEA` (RHF STEOM calculation) or the "
+"`NActIP_a`, `NActIP_b`, `NActEA_a` and `NActEA_b` (UHF STEOM calculation) to"
+" desired values. However, this is not recommended for general uses. The "
+"following snippet shows the output of the active orbital selection procedure"
+" on a closed-shell molecule:"
+msgstr ""
+"也可以手动选择活性空间：将 `DoCISNat` 设为 false，并把 `NActIP` 和 `NActEA`（RHF STEOM 计算）或 "
+"`NActIP_a`、`NActIP_b`、`NActEA_a` 和 `NActEA_b`（UHF STEOM "
+"计算）设为所需的值。不过，一般用途不推荐这样做。下面的代码片段展示了闭壳层分子的活性轨道选择过程的输出："
+
+#: ../../source/contents/spectroscopyproperties/steom.md:253
+msgid "Active space selection using TD-DFT densities"
+msgstr "使用 TD-DFT 密度选择活性空间"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:255
+msgid ""
+"Instead of using a CIS calculation for selected the Active Space roots, a "
+"TD-DFT based one can also be considered. Be aware that using DFT Kohn-Sham "
+"orbitals for computing the CCSD GS energy can lead to some instabilities and"
+" give incorrect results."
+msgstr ""
+"除了用 CIS 计算来挑选活性空间的根之外，也可以考虑基于 TD-DFT 的做法。但要注意，用 DFT Kohn-Sham 轨道计算 CCSD "
+"基态能量可能引起一些不稳定，并给出错误的结果。"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:260
+msgid ""
+"The main interest of this approach is to start the STEOM-CCSD calculation "
+"with TD-DFT electronic densities which are in general better than the CIS "
+"one, especially for some specific compounds (metallic complexes for "
+"example). The computed TD-DFT densities are also often more stable than the "
+"CIS one. It will however slow down the calculation."
+msgstr ""
+"这种方法的主要优点在于：以 TD-DFT 电子密度启动 STEOM-CCSD 计算，而 TD-DFT 电子密度通常优于 CIS "
+"密度，对某些特定化合物（例如金属配合物）尤其如此。计算得到的 TD-DFT 密度通常也比 CIS 密度更稳定。不过这会减慢计算。"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:266
+msgid "The input has to be written like this:"
+msgstr "输入必须写成如下形式："
+
+#: ../../source/contents/spectroscopyproperties/steom.md:283
+msgid ""
+"Any DFT functional can be used but we recommend one with a decent amount of "
+"HF exchange. On top of this, the keyword `TDDFTGuess` has to be set to true "
+"in mdci block and the tddft has to be added together with the `NRoots` "
+"keyword. In both input blocks (`%mdci` and `%tddft`) the same number of "
+"roots has to be given. Starting from ORCA 6, using TD-DFT  guess with an UHF"
+" reference is also possible."
+msgstr ""
+"可以使用任何 DFT 泛函，但我们建议选用含有较多 HF 精确交换的泛函。此外，还必须在 mdci 块中将关键字 `TDDFTGuess` 设为 "
+"true，并把 tddft 与 `NRoots` 关键字一起加入。两个输入块（`%mdci` 和 `%tddft`）中必须给出相同的根数。从 ORCA "
+"6 开始，也可以在 UHF 参考下使用 TD-DFT 猜测。"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:291
+msgid "Reliability of the Calculated Excitation Energy"
+msgstr "计算激发能的可靠性"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:293
+msgid ""
+"The excitation energy for any states calculated in STEOM-CC are only "
+"reliable when the dominant excitation for that states are confined within "
+"the active space. This can be verified from the percentage active character "
+"of the calculated states, an *a posteriori* diagnostic which is defined as"
+msgstr ""
+"STEOM-CC 中计算得到的任何态的激发能，只有在该态的主要激发局限于活性空间之内时才是可靠的。这可以通过所计算态的活性特征百分比来检验，它是一种 "
+"*a posteriori*（事后）诊断量，定义为"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:299
+msgid ""
+"\\begin{aligned}\n"
+"A = \\frac{\\sum\\limits_{m,e} C(m,e) \\cdot C(m,e) }{\\sum\\limits_{i,a} C(i,a) \\cdot C(i,a) }*100\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"A = \\frac{\\sum\\limits_{m,e} C(m,e) \\cdot C(m,e) }{\\sum\\limits_{i,a} C(i,a) \\cdot C(i,a) }*100\\end{aligned}"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:302
+msgid "for closed-shell systems and takes the form,"
+msgstr "对闭壳层体系，有"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:304
+msgid ""
+"\\begin{aligned}\n"
+"A =\\frac{\\sum\\limits_{m,e}C(m,e) \\cdot C(m,e)+\\sum\\limits_{\\bar{m},\\bar{e} }C(\\bar{m},\\bar{ e}) \\cdot C(\\bar{m},\\bar{ e}) }{\\sum\\limits_{i,a}C(i,a) \\cdot C(i,a)+\\sum\\limits_{\\bar{i},\\bar{a} }C(\\bar{i},\\bar{a}) \\cdot C(\\bar{i},\\bar{a}) } \\cdot 100.\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"A =\\frac{\\sum\\limits_{m,e}C(m,e) \\cdot C(m,e)+\\sum\\limits_{\\bar{m},\\bar{e} }C(\\bar{m},\\bar{ e}) \\cdot C(\\bar{m},\\bar{ e}) }{\\sum\\limits_{i,a}C(i,a) \\cdot C(i,a)+\\sum\\limits_{\\bar{i},\\bar{a} }C(\\bar{i},\\bar{a}) \\cdot C(\\bar{i},\\bar{a}) } \\cdot 100.\\end{aligned}"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:307
+#, python-brace-format
+msgid ""
+"within the UHF formalism. The roots which have $A$ higher than 98.0 are "
+"considered to be converged with respect to the active space. "
+"{cite}`Dutta2018eomvert`"
+msgstr "此式为 UHF 形式下的表达式。$A$ 高于 98.0 的根被认为相对于活性空间已收敛。{cite}`Dutta2018eomvert`"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:386
+msgid ""
+"If the $\\% active  character$ for any calculated state is less than 98, "
+"that state may have not converged with respect to active space and the "
+"excitation energy for that particular state is less reliable. The user "
+"should request a larger number of roots under those conditions."
+msgstr ""
+"若任一计算态的 $\\% active  character$ 小于 "
+"98，则该态可能未相对活性空间收敛，该特定态的激发能可靠性较低。在这种情况下，用户应请求更多的根。"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:392
+msgid "Removal of IP and EA states with double excitation character"
+msgstr "去除具有双激发特征的 IP 和 EA 态"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:394
+#, python-brace-format, python-format
+msgid ""
+"To obtain accurate results with STEOM-CCSD, only the $\\hat{S}$ amplitudes "
+"corresponding to the states dominated by single excitations should be "
+"included in the second similarity transformation. This is ensured in ORCA in"
+" two ways. First, the root following (`FollowCIS`) is activated by default "
+"so that it converges to the states dominated by singly excited guess "
+"vectors. This avoids the calculation of so called 'satellite states', which "
+"are of double excitation character with respect to the ground state. "
+"Secondly, among the converged IP and EA roots, the states which have "
+"%singles character below a certain predefined threshold (i.e. controlled by "
+"the keywords `IPThresh` and `EAThresh`) are automatically excluded from the "
+"second similarity transformation."
+msgstr ""
+"为了用 STEOM-CCSD 得到准确的结果，第二次相似变换中只应包含对应于以单激发为主的态的 $\\hat{S}$ 振幅。ORCA "
+"通过两种方式保证这一点：其一，根跟随（`FollowCIS`）默认开启，使计算收敛到以单激发猜测向量为主的态，从而避免计算相对于基态具有双激发特征的所谓\"卫星态\"；其二，在已收敛的"
+" IP 和 EA 根中，单激发特征百分比（%singles）低于某一预设阈值（由关键字 `IPThresh` 和 `EAThresh` "
+"控制）的态会被自动排除在第二次相似变换之外。"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:442
+msgid ""
+"Note that the use of CIS natural transition orbitals can lead to convergence"
+" issues for the IP and EA states which are dominated by double excitation "
+"character. This can be remedied by setting `DoDbFilter` to true."
+msgstr ""
+"注意，使用 CIS 自然跃迁轨道可能导致以双激发特征为主的 IP 和 EA 态出现收敛问题。将 `DoDbFilter` 设为 true "
+"可以解决这一问题。"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:448
+msgid "Transition and difference densities"
+msgstr "跃迁密度和差分密度"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:450
+msgid ""
+"At the end of a STEOM computation, it is possible to store the final "
+"eigenvectors in a file \"*job.cis*\", in analogy with what is done for CIS "
+"and TD-DFT computations. This file can be obtained by setting `DoStoreSTEOM "
+"true` in the input. This file can then be processed by `orca_plot` to obtain"
+" the difference and / or the transition densities."
+msgstr ""
+"在 STEOM 计算结束时，可以把最终本征向量存储到文件 \"*job.cis*\" 中，与 CIS 和 TD-DFT 计算的做法类似。在输入中设置 "
+"`DoStoreSTEOM true` 即可得到该文件。随后可用 `orca_plot` 处理该文件，得到差分密度和/或跃迁密度。"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:456
+#, python-brace-format
+msgid ""
+"An Natural Transition Orbitals analysis can also be performed within the "
+"STEOM-CCSD scheme, as described in "
+"{ref}`sec:spectroscopyproperties.tddft.natTransOrb`. It can be performed by "
+"setting the keyword `DoSTEOMNatTransOrb` to true."
+msgstr ""
+"也可以在 STEOM-CCSD 框架内进行自然跃迁轨道分析，如 "
+"{ref}`sec:spectroscopyproperties.tddft.natTransOrb` 中所述。将关键字 "
+"`DoSTEOMNatTransOrb` 设为 true 即可执行。"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:462
+msgid "Properties"
+msgstr "性质"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:464
+#, python-brace-format
+msgid ""
+"The dipolar and transition moments (as well as the oscillator strength) can "
+"be computed within the STEOM module using different kinds of approximations."
+" Please cite our paper on these corrected STEOM transition densities "
+"{cite}`ghosh_new_2020`! Starting from ORCA 5, new defaults (`DoSimpleDens "
+"false`) are used that are much better than the previous CIS-like "
+"approximation, and the full option is of CC3-like quality."
+msgstr ""
+"在 STEOM 模块中可以用不同类型的近似计算偶极矩和跃迁矩（以及振子强度）。请引用我们关于这些校正 STEOM "
+"跃迁密度的论文{cite}`ghosh_new_2020`！从 ORCA 5 开始，采用的新默认设置（`DoSimpleDens "
+"false`）远优于之前的类 CIS 近似，而完整选项则具有类 CC3 的质量。"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:490
+#, python-brace-format
+msgid ""
+"By default, the STEOM-CCSD densities with `AddL2term true` should be used "
+"for all calculation as discussed in ref. {cite}`ghosh_new_2020`."
+msgstr ""
+"如文献 {cite}`ghosh_new_2020` 所讨论的，默认情况下，所有计算都应使用带 `AddL2term true` 的 STEOM-"
+"CCSD 密度。"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:494
+msgid "Solvation (Experimental)"
+msgstr "溶剂化（实验性）"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:496
+msgid ""
+"In STEOM-CCSD, the excitation energies and densities can be corrected using "
+"the CPCM solvation scheme in ORCA."
+msgstr "在 STEOM-CCSD 中，可以利用 ORCA 的 CPCM 溶剂化方案对激发能和密度进行校正。"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:499
+msgid ""
+"To use it, the keyword `DoSolv` has to be set to true in the `%mdci` block "
+"and the simple keyword `CPCM` (or `SMD`) + name of the solvent has to be "
+"given."
+msgstr ""
+"使用时，必须在 `%mdci` 块中将关键字 `DoSolv` 设为 true，并给出简单关键字 `CPCM`（或 `SMD`）加上溶剂名称。"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:512
+msgid "Spin-Orbit Coupling (Experimental)"
+msgstr "自旋轨道耦合（实验性）"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:514
+msgid ""
+"You can compute the spin-orbit coupling between singlet and triplets states "
+"in STEOM-CCSD using the keyword `STEOMSOC true`. Please note that all SOC "
+"matrix elements and properties are currently computed from the **right "
+"vector only**!"
+msgstr ""
+"在 STEOM-CCSD 中，可以使用关键字 `STEOMSOC true` 计算单重态与三重态之间的自旋轨道耦合。请注意，目前所有 SOC "
+"矩阵元和性质都仅从**右向量**计算！"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:520
+msgid "Core excitation"
+msgstr "芯激发"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:522
+#, python-brace-format
+msgid ""
+"The STEOM-CCSD (and bt-PNO-STEOM-CCSD) method can also be used to compute "
+"the K-edge core-excitation energy of molecules. See "
+"{ref}`sec:spectroscopyproperties.eomcore.core-excitation` for more details."
+msgstr ""
+"STEOM-CCSD（以及 bt-PNO-STEOM-CCSD）方法也可用于计算分子的 K 边芯激发能。更多细节参见 "
+"{ref}`sec:spectroscopyproperties.eomcore.core-excitation`。"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:527
+msgid "Transient absorption"
+msgstr "瞬态吸收"
+
+#: ../../source/contents/spectroscopyproperties/steom.md:529
+msgid ""
+"Transient absorption spectra can be computed using the keyword `DoTrans "
+"true`. The `IRoot` keyword will select the targeted excited state."
+msgstr "可以使用关键字 `DoTrans true` 计算瞬态吸收光谱。`IRoot` 关键字用于选择目标激发态。"

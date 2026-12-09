@@ -1,0 +1,99 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/preface/howtousethismanual.md:2
+msgid "How to Use This Manual"
+msgstr ""
+
+#: ../../source/contents/preface/howtousethismanual.md:4
+msgid ""
+"The ORCA manual has been growing for decades and all developers take great "
+"care to document and describe all features or ORCA as good as they can. From"
+" ORCA 6.0 to ORCA 6.1 this manual has undergone a major restructuring. What "
+"you are looking at has been and is a huge team effort and should meet the "
+"needs of absolute beginners with little theory background as well as the "
+"requirements of experienced developers."
+msgstr ""
+"ORCA 手册历经数十年的不断扩充，所有开发者都尽其所能地记录和描述 ORCA 的各项功能。从 ORCA 6.0 到 ORCA "
+"6.1，本手册经历了一次大规模重构。您所看到的成果过去和现在都是一项巨大的团队努力，既应满足几乎没有理论背景的初学者的需求，也应满足经验丰富的开发者的要求。"
+
+#: ../../source/contents/preface/howtousethismanual.md:6
+msgid "Help us with your feedback"
+msgstr "欢迎提出反馈"
+
+#: ../../source/contents/preface/howtousethismanual.md:9
+msgid ""
+"With the initial restructuring of the manual for ORCA 6.1, we made "
+"substantial changes that hopefully improve the readbility and general "
+"quality of the manual. However, this was only the beginning and we are glad "
+"to hear any constructive feedback from you via the [ORCA "
+"forum](https://orcaforum.kofo.mpg.de/) on how to improve further future."
+msgstr ""
+
+#: ../../source/contents/preface/howtousethismanual.md:12
+msgid ""
+"The new structure starts with a [quickstart "
+"guide](../quickstartguide/index_quickstartguide.md) and a [guideline for "
+"installation](sec:quickstartguide.installation) that should get everyone "
+"started. The overall structure is ordered such that we first summarize the "
+"[essential elements of ORCA](../essentials/index_essentials.md) that a user "
+"needs to know when perfoming standard calcuations like [how to structure the"
+" input](sec:essentials.coordinates), which [basis "
+"sets](sec:essentials.basisset) and algorithms are available etc. Next, we "
+"outline the available [electronic structure "
+"approaches](../modelchemistries/index_modelchemistries.md) that can be used "
+"to compute energies, structures and properties ranging from [Hartree-"
+"Fock](sec:modelchemistries.hftype) and [DFT](sec:modelchemistries.dft) to "
+"high level ab-initio methods. The next chapter focuses on [structure and "
+"reactivity](../structurereactivity/index_structurereactivity.md) and "
+"includes all approaches to optimize "
+"[geometries](sec:structurereactivity.optimization), find [transition "
+"states](sec:structurereactivity.optimization.transitionstate) and compute "
+"relative (free) energies in various settings. [Molecular spectroscopy and "
+"properties](../spectroscopyproperties/index_spectroscopyproperties.md) "
+"includes everything that can be computed once a structure has been "
+"established and ranges from density and wavefunction analysis to ground- and"
+" excited state properties up to complex higher order properties like, for "
+"example, [MCD](sec:spectroscopyproperties.mcd). The last few sections deal "
+"with important features for complex tasks like running [molecular "
+"dynamics](../moleculardynamics/index_moleculardynamics.md), [multiscale "
+"approaches](../multiscalesimulations/index_multiscalesimulations.md) or "
+"orchestrating [automated workflows with "
+"ORCA](../workflowsautomation/index_workflowsautomation.md) using, e.g., the "
+"[compound](sec:workflowsautomation.compound) script language. Last but not "
+"least we have notes on important [utilities] that can be used for post-"
+"processing and some technical notes on the [ORCA "
+"architecture](../orcaarchitecture/index_orcaarchitecture.md)."
+msgstr ""
+
+#: ../../source/contents/preface/howtousethismanual.md:15
+msgid ""
+"Most sections will start with a short outline of the theory with references "
+"and some simple examples to get you started, further details like keyword "
+"lists and advanced examples are typically found later on in the sections."
+msgstr "大多数章节开头都会简要概述相关理论并附参考文献，同时给出一些帮助您入门的简单示例；关键字列表和进阶示例等更多细节通常位于各章节的后半部分。"
+
+#: ../../source/contents/preface/howtousethismanual.md:17
+msgid ""
+"We hope that you will find the manual useful and would be very happy if you "
+"give feedback online in the [ORCA forum](https://orcaforum.kofo.mpg.de/)."
+msgstr ""

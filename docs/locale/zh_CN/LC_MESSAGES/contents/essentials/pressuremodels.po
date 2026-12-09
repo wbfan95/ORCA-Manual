@@ -1,0 +1,558 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/essentials/pressuremodels.md:5
+msgid "Pressure Models"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:7
+msgid ""
+"ORCA provides two models to simulate hydrostatic pressure applied on a "
+"molecular cavity:"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:9
+#, python-brace-format
+msgid ""
+"**{ref}`pressure–volume work <sec:essentials.pressuremodels.pv>`** (pV) of "
+"the cavity, and"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:10
+#, python-brace-format
+msgid ""
+"**{ref}`GOSTSHYP <sec:essentials.pressuremodels.gostshyp>`**, which "
+"compresses the electron density with Gaussian potentials on the cavity "
+"surface."
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:12
+#, python-brace-format
+msgid ""
+"Both are components of MOIST {cite}`wittmann2026moist` (Section "
+"{ref}`sec:essentials.solvationmodels.moist`). Their energies are added to "
+"the gas phase energy $E_0$ of the molecule, together with those of any other"
+" MOIST component, such as a continuum solvation model:"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:15
+#, python-brace-format
+msgid ""
+"E_\\mathrm{tot} = E_0 + E_{pV} + E_\\mathrm{GOSTSHYP} \\; (+\\, "
+"E_\\mathrm{solv}) ."
+msgstr ""
+"E_\\mathrm{tot} = E_0 + E_{pV} + E_\\mathrm{GOSTSHYP} \\; (+\\, "
+"E_\\mathrm{solv}) ."
+
+#: ../../source/contents/essentials/pressuremodels.md:19
+#, python-brace-format
+msgid ""
+"High pressure changes molecular properties such as energies and geometries "
+"(e.g., [14]helicene in {numref}`fig:essentials.pressuremodels.helicene`), "
+"and thus also reactivity and spectra."
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:26
+msgid "1 GPa"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:26
+msgid "10 GPa"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:26
+msgid "25 GPa"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:30
+msgid ""
+"[14]Helicene at pressures of 1, 10 and 25 GPa, computed with NATIVE-GFN2-xTB"
+" and the pV model."
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:33
+#, python-brace-format
+msgid ""
+"High pressure simulations can also be used to study reactions under "
+"pressure, for example a pressure-induced Diels–Alder reaction in "
+"{numref}`fig:essentials.pressuremodels.reaction`. With the Isodensity-DROP "
+"cavity (see {ref}`sec:essentials.pressuremodels.cavity`), such simulations "
+"also give pressure-dependent molecular volumes."
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:41
+msgid "(a) p = 0.4 GPa, V = 42.5 Å³"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:44
+msgid "(b) p = 25.6 GPa, V = 34.3 Å³"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:47
+msgid "(c) p = 51.2 GPa, V = 28.3 Å³"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:51
+msgid ""
+"Pressure-induced Diels–Alder reaction simulated with GOSTSHYP and the "
+"Isodensity-DROP cavity. The figure shows the geometries surrounded by the "
+"Isodensity-DROP cavity along the reaction path for three applied pressures "
+"$p$, with the associated cavity volumes $V$."
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:56
+msgid "Quick Start"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:58
+msgid ""
+"The pressure is given with the keyword, in GPa or in bar; a unit is "
+"required:"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:66
+#, python-brace-format
+msgid ""
+"Each keyword alone describes a molecule under pressure in the gas phase; no "
+"continuum model is needed. pV and GOSTSHYP can be combined with each other "
+"and with any MOIST continuum model, so that solvation and pressure are "
+"described on the same cavity (Section "
+"{ref}`sec:essentials.pressuremodels.combining`). Both work with all MOIST "
+"cavities, although not all are recommended for GOSTSHYP (Section "
+"{ref}`sec:essentials.pressuremodels.cavity`). Analytic gradients for "
+"geometry optimizations under pressure are available for all cavities; the MT"
+" reference surfaces are limited to single points."
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:71
+msgid ""
+"In the `%moist` block, the pressure is given in GPa, either for both models "
+"at once with `Pressure` or for each model with `PV_Pressure` and "
+"`GOSTSHYP_Pressure`. These values override those of the keyword line:"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:85
+#, python-brace-format
+msgid ""
+"As for all MOIST calculations, the default SvdW-DROP cavity is used unless "
+"another one is requested (Section "
+"{ref}`sec:essentials.solvationmodels.moist.cavities`). For pressure models, "
+"especially GOSTSHYP, the cavity is a crucial consideration, see "
+"{ref}`sec:essentials.pressuremodels.cavity`."
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:88
+msgid "pV or GOSTSHYP?"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:91
+msgid ""
+"Choose pV if the main interest is the effect of pressure on the structure, "
+"e.g., geometries, conformer and reaction energies, or molecular volumes. It "
+"is the simpler and faster model, adds almost no cost on a static cavity, and"
+" is therefore well suited for very large systems and semiempirical methods "
+"such as GFN2-xTB; on the Isodensity-DROP cavity, pV also compresses the "
+"electron density at only a small increase in computational cost."
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:94
+#, python-brace-format
+msgid ""
+"Choose GOSTSHYP if the electronic structure itself is of interest, e.g., "
+"orbital energies, gaps or spectra under pressure, since it acts directly on "
+"the electron density. It is more sensitive to the cavity and should be used "
+"with the SvdW-DROP or Isodensity-DROP cavity. It can also be beneficial to "
+"combine both models (Section "
+"{ref}`sec:essentials.pressuremodels.combining`)."
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:100
+msgid "Pressure–Volume Work (pV)"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:112
+msgid "pV pressure applied to an Isodensity-DROP cavity."
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:119
+#, python-brace-format
+msgid ""
+"The pV model {cite}`spooner2014compressed,zeller2025pressure` adds the work "
+"of the applied pressure $p$ on the cavity volume $V$,"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:121
+#, python-brace-format
+msgid "E_{pV} = p\\,V ,"
+msgstr "E_{pV} = p\\,V ,"
+
+#: ../../source/contents/essentials/pressuremodels.md:125
+#, python-brace-format
+msgid ""
+"which makes the total energy an enthalpy-like quantity. From the surface of "
+"the cavity, the volume follows from the divergence theorem, $V = \\tfrac13 "
+"\\sum_i a_i\\,(\\mathbf{r}_i - \\mathbf{c})\\cdot\\mathbf{n}_i$, with the "
+"areas $a_i$, positions $\\mathbf{r}_i$ and normals $\\mathbf{n}_i$ of the "
+"surface points, measured from the nuclear centroid $\\mathbf{c}$."
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:128
+msgid ""
+"On a cavity built from atomic radii (e.g., SvdW-DROP, iSwiG), the volume "
+"depends on the nuclear positions only. pV then acts on the geometry and "
+"generally favors compact structures, but does *not* change the electronic "
+"structure at a fixed geometry. Since it needs only the cavity surface and no"
+" integrals over the density, its cost is negligible compared to the SCF, "
+"which makes pV the method of choice for large systems and for cost-effective"
+" methods such as GFN2-xTB. Using the Isodensity-DROP cavity, the volume "
+"depends on the electron density, and pV also compresses the density; the "
+"energy is fully variational and enters the Fock matrix. This is a "
+"significant advantage and additionally allows for pressure-dependent "
+"molecular volumes. Analytic gradients are available for all cavities; the MT"
+" reference surfaces are limited to single points."
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:139
+msgid ""
+"For a cavity from atomic radii, the cavity volume is printed with the cavity"
+" during the MOIST setup. For the Isodensity-DROP cavity, the final volume is"
+" printed after SCF convergence:"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:155
+msgid "GOSTSHYP"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:167
+msgid "GOSTSHYP pressure applied to an Isodensity-DROP cavity."
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:174
+#, python-brace-format
+msgid ""
+"Gaussians On Surface Tesserae Simulate HYdrostatic Pressure (GOSTSHYP) "
+"{cite}`scheurer2021gostshyp,pausch2025gostshyp` is a more sophisticated "
+"pressure model and applies the pressure directly to the electron density. "
+"Each surface point $i$ of the cavity, with position $\\mathbf{c}_i$, area "
+"$a_i$ and outward normal $\\mathbf{n}_i$, carries a normalized Gaussian "
+"potential"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:177
+msgid ""
+"G_i(\\mathbf{r}) = \\left(\\frac{\\omega_i}{\\pi}\\right)^{3/2} e^{-\\omega_i |\\mathbf{r} - \\mathbf{c}_i|^2},\n"
+"\\quad\n"
+"\\omega_i = \\frac{\\pi \\ln 2}{a_i} ."
+msgstr ""
+"G_i(\\mathbf{r}) = \\left(\\frac{\\omega_i}{\\pi}\\right)^{3/2} e^{-\\omega_i |\\mathbf{r} - \\mathbf{c}_i|^2},\n"
+"\\quad\n"
+"\\omega_i = \\frac{\\pi \\ln 2}{a_i} ."
+
+#: ../../source/contents/essentials/pressuremodels.md:183
+#, python-brace-format
+msgid ""
+"Its amplitude $p_i$ is chosen so that the force on the density along the "
+"normal equals the applied pressure $p$ on the area $a_i$. With the normal-"
+"gradient trace $f_i = \\int \\rho\\,\\mathbf{n}_i\\cdot\\nabla "
+"G_i\\,\\mathrm d\\mathbf{r}$, the amplitude is defined as"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:186
+#, python-brace-format
+msgid "p_i = \\frac{p\\,a_i}{f_i} ."
+msgstr "p_i = \\frac{p\\,a_i}{f_i} ."
+
+#: ../../source/contents/essentials/pressuremodels.md:190
+#, python-brace-format
+msgid ""
+"The energy is then given by the amplitudes and the overlap $g_i = \\int "
+"\\rho\\,G_i\\,\\mathrm d\\mathbf{r}$ as"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:192
+#, python-brace-format
+msgid "E_\\mathrm{GOSTSHYP} = \\sum_i p_i\\,g_i ."
+msgstr "E_\\mathrm{GOSTSHYP} = \\sum_i p_i\\,g_i ."
+
+#: ../../source/contents/essentials/pressuremodels.md:196
+msgid ""
+"Since the amplitudes depend on the density, GOSTSHYP enters the Fock matrix "
+"and the analytic gradients through both moments ($g$ and $f$). GOSTSHYP "
+"compresses the electron density and, through it, the geometry, and thus also"
+" captures the electronic effects of pressure, such as shifts of orbital "
+"energies, gaps and spectra."
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:203
+#, python-brace-format
+msgid ""
+"On the Isodensity-DROP cavity, GOSTSHYP compresses the electron density and "
+"thus the cavity. This directly yields pressure-dependent molecular volumes "
+"({numref}`fig:essentials.pressuremodels.gostshyp.h2plus`). For H$_2^+$, "
+"these volumes agree well with those of the spherical-box model at the same "
+"pressures {cite}`gorecki1988h2plus,wittmann2026isodensitydrop`, although "
+"they depend on the chosen isodensity value $\\rho_\\mathrm{iso}$."
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:230
+msgid ""
+"(a) SCF at 100 GPa: the pressure compresses the electron density and thus "
+"the cavity; surface points colored by their contribution to the GOSTSHYP "
+"energy"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:234
+msgid ""
+"(b) Total energy and cavity volume against the applied pressure, with the "
+"geometry optimized at every pressure, for three isodensity values ρ_iso "
+"(Isodensity-DROP, ρ-DROP) and three reference models"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:239
+#, python-brace-format
+msgid ""
+"H$_2^+$ under pressure with GOSTSHYP on the Isodensity-DROP cavity (HF/cc-"
+"pV5Z). The reference models in (b) are GOSTSHYP on a van der Waals cavity "
+"{cite}`zeller2022gostshyp`, HCFF {cite}`stauch2019hcff` and the spherical-"
+"box model {cite}`gorecki1988h2plus`."
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:243
+#, python-brace-format
+msgid ""
+"The choice of cavity is crucial for GOSTSHYP (see "
+"{ref}`sec:essentials.pressuremodels.cavity`). If a significant part of the "
+"electron density lies outside the cavity, or the cavity has crevices that "
+"cut into the molecule, negative pressure amplitudes ($p_i<0$) can occur. "
+"Such points are kept, and ORCA prints a warning in every SCF iteration with "
+"their number:"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:257
+#, python-brace-format, python-format
+msgid ""
+"Negative amplitudes destabilize the SCF and can lead to crashes or non-"
+"convergence. A smooth cavity (SvdW-DROP, the default) reduces them, and the "
+"Isodensity-DROP cavity eliminates them by construction. If they persist on "
+"static cavities, removing the surface points of small weight can help in "
+"some cases: these points carry narrow Gaussians and often sit in crevices, "
+"so raising the pruning level, e.g. `WLeb_Prune 4` in `%drop` (Section "
+"{ref}`sec:essentials.solvationmodels.moist.cavities.drop`), removes them "
+"smoothly. On the iSwiG cavity, the switching cutoffs `Cut_A` and `Cut_F` in "
+"`%iswig` remove such points, at the price of a discontinuous potential "
+"energy surface (Section "
+"{ref}`sec:essentials.solvationmodels.moist.cavities.iswig`)."
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:273
+#, python-brace-format
+msgid ""
+"**If the SCF oscillates or does not converge with GOSTSHYP**, the following "
+"SCF settings can help: `SlowConv` or `VerySlowConv` for stronger damping "
+"(Section {ref}`sec:essentials.scf.convergence`), and a lower "
+"`DirectResetFreq`, which performs a full Fock matrix build every $n$ "
+"iterations instead of incremental updates, with `1` in every iteration "
+"(Section {ref}`sec:essentials.integralhandling`). Switching off SOSCF with "
+"`NoSOSCF` (Section {ref}`sec:essentials.scf.leanscf.diis.soscf`) can also "
+"help in many cases. With these settings, the SCF can take more iterations, "
+"so the maximum number of SCF cycles may be raised as well:"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:288
+#, python-brace-format
+msgid ""
+"In the ORCA implementation, small traces are smoothly regularized and very "
+"narrow Gaussians are also removed smoothly. The number of points with a "
+"negative amplitude and the number of points switched off because of a too "
+"narrow Gaussian are also given in the header of the `basename.gostshyp` "
+"file, which lists for every surface point its Gaussian, the density moments "
+"$g_i$ and $f_i$, the amplitude and its contributions to the energy and the "
+"volume (Section {ref}`sec:essentials.solvationmodels.moist.start.output`)."
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:291
+msgid ""
+"**Example: `basename.gostshyp` output of GOSTSHYP on the Isodensity-DROP "
+"cavity**; the file is shortened to the first surface point."
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:341
+msgid "Choice of Cavity for Pressure Models"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:343
+#, python-brace-format
+msgid ""
+"Pressure models, especially GOSTSHYP, are generally more sensitive to the "
+"choice of cavity than regular continuum models. This is due to the "
+"construction of GOSTSHYP and the occurrence of negative pressure amplitudes,"
+" but also because of the effect shown in "
+"{numref}`fig:essentials.pressuremodels.cavity.choice`. On a union-of-spheres"
+" cavity such as iSwiG, the crevices cut into the molecule, so that the "
+"pressure pushes the electrons and atoms apart. Such a cavity is therefore a "
+"worse physical foundation for pressure model calculations."
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:353
+msgid "(a) iSwiG van der Waals cavity"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:353
+msgid "(b) Isodensity-DROP cavity"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:356
+msgid "Applied pressure (arrows) of the pressure models on two cavities."
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:360
+msgid ""
+"**Use the SvdW-DROP cavity (the default) or the Isodensity-DROP cavity with "
+"GOSTSHYP.**"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:369
+msgid ""
+"**iSwiG and other unions of spheres** are not recommended.   The partially "
+"buried points between overlapping spheres have small areas, which give "
+"narrow Gaussians, and the crevices place surface points close to the density"
+" of neighboring atoms, where the trace $f_i$ becomes small or negative."
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:371
+#, python-brace-format
+msgid ""
+"**SvdW-DROP** gives a smooth, evenly discretized surface without crevices "
+"(Section {ref}`sec:essentials.solvationmodels.moist.cavities.drop`) and "
+"needs only atomic radii; because of this, it is significantly better than a "
+"vdW-type cavity, but can still suffer from negative pressure amplitudes. Its"
+" volume changes with the geometry only."
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:373
+#, python-brace-format
+msgid ""
+"**Isodensity-DROP** follows the electron density (Section "
+"{ref}`sec:essentials.solvationmodels.moist.cavities.isodensity.applications`)."
+"   On an isodensity surface, the density decreases along the outward normal "
+"at every point, so the traces $f_i$ are positive and no negative amplitudes "
+"can occur.   The cavity is compressed with the density "
+"({numref}`fig:essentials.solvationmodels.moist.isodensity.applications`b)."
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:378
+msgid "Combining pV, GOSTSHYP and Continuum Models"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:380
+msgid ""
+"pV and GOSTSHYP describe different effects of the same pressure, and they "
+"can be used together:"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:382
+msgid ""
+"**pV** acts on the volume of the cavity, and so mainly on the geometry."
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:383
+msgid ""
+"**GOSTSHYP** acts on the electron density at the surface, and so on the "
+"electronic structure."
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:385
+#, python-brace-format
+msgid ""
+"Both can also be combined with any continuum model of MOIST, such as CPCM, "
+"IEF-PCM or LPB, to describe a solute in a solvent under pressure. All terms "
+"share one cavity, and their energies add (Section "
+"{ref}`sec:essentials.solvationmodels.moist`). The MOIST output lists the "
+"energy of each component separately."
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:394
+#, python-brace-format, python-format
+msgid ""
+"The effect of pressure on the permittivity of the solvent is not included: "
+"the solvent descriptors are those at ambient pressure, and can be changed in"
+" the `%solvent` subblock of `%moist` (Section "
+"{ref}`sec:essentials.solvationmodels.moist.solvents`)."
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:397
+msgid "Keyword Summary"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:399
+msgid "Simple input keywords and `%moist` settings of the pressure models."
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:403
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/essentials/pressuremodels.md:404
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/essentials/pressuremodels.md:405
+msgid "`PV(p)`"
+msgstr "`PV(p)`"
+
+#: ../../source/contents/essentials/pressuremodels.md:406
+msgid ""
+"Pressure–volume work at the pressure `p`, e.g. `PV(1GPa)` or `PV(1000bar)`"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:407
+msgid "`GOSTSHYP(p)`"
+msgstr "`GOSTSHYP(p)`"
+
+#: ../../source/contents/essentials/pressuremodels.md:408
+msgid ""
+"GOSTSHYP at the pressure `p`, e.g. `GOSTSHYP(1GPa)` or `GOSTSHYP(1000bar)`"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:409
+msgid "`Do_PV`, `Do_GOSTSHYP` (`%moist`)"
+msgstr "`Do_PV`, `Do_GOSTSHYP` (`%moist`)"
+
+#: ../../source/contents/essentials/pressuremodels.md:410
+msgid "Switch pV or GOSTSHYP on or off (`true`, `false`)"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:411
+msgid "`Pressure` (`%moist`)"
+msgstr "`Pressure` (`%moist`)"
+
+#: ../../source/contents/essentials/pressuremodels.md:412
+msgid "Pressure in GPa for both models"
+msgstr ""
+
+#: ../../source/contents/essentials/pressuremodels.md:413
+msgid "`PV_Pressure`, `GOSTSHYP_Pressure` (`%moist`)"
+msgstr "`PV_Pressure`, `GOSTSHYP_Pressure` (`%moist`)"
+
+#: ../../source/contents/essentials/pressuremodels.md:414
+msgid "Pressure in GPa for one model"
+msgstr ""

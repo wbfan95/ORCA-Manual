@@ -1,0 +1,180 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/spectroscopyproperties/asa.md:5
+msgid "Absorption and Fluorescence Bandshapes using `ORCA_ASA`"
+msgstr "使用 `ORCA_ASA` 计算吸收与荧光谱带形状"
+
+#: ../../source/contents/spectroscopyproperties/asa.md:7
+#, python-brace-format
+msgid ""
+"**Please also consider using the more recent ORCA_ESD, described in Section "
+"{ref}`sec:spectroscopyproperties.esd`, to compute bandshapes.**"
+msgstr ""
+"**另请考虑使用更新的 ORCA_ESD（在 {ref}`sec:spectroscopyproperties.esd` 节中介绍）来计算谱带形状。**"
+
+#: ../../source/contents/spectroscopyproperties/asa.md:10
+#, python-brace-format
+msgid ""
+"Bandshape calculations are nontrivial but can be achieved with ORCA using "
+"the procedures described in section {ref}`sec:spectroscopyproperties.asa`. "
+"Starting from version 2.80, analytical TD-DFT gradients are available, which"
+" make these calculations quite fast and applicable without expert knowledge "
+"to larger molecules."
+msgstr ""
+"谱带形状计算并非易事，但可以按 {ref}`sec:spectroscopyproperties.asa` 节所述的流程用 ORCA 实现。从 2.80"
+" 版本起，解析 TD-DFT 梯度已经可用，这使得这类计算相当快速，无需专业知识即可应用于较大的分子。"
+
+#: ../../source/contents/spectroscopyproperties/asa.md:18
+msgid ""
+"Functionals with somewhat more HF exchange produce better results and are "
+"not as prone to \"ghost states\" as GGA functionals unfortunately are!"
+msgstr "含稍多 HF 精确交换的泛函能给出更好的结果，也不像 GGA 泛函那样容易出现“鬼态”，而遗憾的是 GGA 泛函正是如此！"
+
+#: ../../source/contents/spectroscopyproperties/asa.md:22
+msgid ""
+"Calculations can be greatly sped up by the RI or RIJCOSX approximations!"
+msgstr "使用 RI 或 RIJCOSX 近似可以大幅加速计算！"
+
+#: ../../source/contents/spectroscopyproperties/asa.md:25
+msgid ""
+"Analytic gradients for the (D) correction and hence for double-hybrid "
+"functionals are NOT available."
+msgstr "(D) 校正以及双杂化泛函的解析梯度不可用。"
+
+#: ../../source/contents/spectroscopyproperties/asa.md:30
+#, python-brace-format
+msgid ""
+"In a nutshell, let us look into the H$_{2}$CO molecule. First we generate "
+"some Hessian (e.g. BP86/SV(P)). Then we run the job that makes the input for"
+" the `orca_asa` program. For example, let us calculate the five lowest "
+"excited states:"
+msgstr ""
+"简而言之，让我们考察 H$_{2}$CO 分子。首先生成一个 Hessian 矩阵（例如 BP86/SV(P)）。然后运行生成 `orca_asa` "
+"程序输入文件的任务。例如，我们来计算五个最低激发态："
+
+#: ../../source/contents/spectroscopyproperties/asa.md:54
+msgid ""
+"The ORCA run will produce a file `Test-ASA-H2CO.asa.inp` that is an input "
+"file for the program that generates various spectra. It is an ASCII file "
+"that is very similar in appearance to an ORCA input file:"
+msgstr ""
+"ORCA 运行会产生文件 `Test-ASA-H2CO.asa.inp`，它是生成各种光谱的程序所需的输入文件。这是一个 ASCII 文件，外观与 "
+"ORCA 输入文件非常相似："
+
+#: ../../source/contents/spectroscopyproperties/asa.md:135
+msgid ""
+"After setting `NAbsPoints` variable and spectral ranges in this file to the "
+"desired values, we invoke `orca_asa` as:"
+msgstr "将此文件中的 `NAbsPoints` 变量和光谱范围设置为所需值后，按如下方式调用 `orca_asa`："
+
+#: ../../source/contents/spectroscopyproperties/asa.md:142
+msgid "This produces the following output:"
+msgstr "这将产生以下输出："
+
+#: ../../source/contents/spectroscopyproperties/asa.md:230
+#, python-brace-format
+msgid ""
+"The computed vibrationally resolved absorption spectrum is plotted as shown "
+"in Figure {numref}`fig:633`."
+msgstr "计算得到的振动分辨吸收光谱如图 {numref}`fig:633` 所示。"
+
+#: ../../source/contents/spectroscopyproperties/asa.md:236
+#, python-brace-format
+msgid ""
+"The computed vibrationally resolved absorption spectrum of the H$_{2}$CO "
+"molecule"
+msgstr "H$_{2}$CO 分子的计算振动分辨吸收光谱"
+
+#: ../../source/contents/spectroscopyproperties/asa.md:239
+#, python-brace-format
+msgid ""
+"The computed fluorescence spectrum of the lowest energy peak is  plotted as "
+"shown in Figure {numref}`fig:634`. This peak corresponds to S2. Although it "
+"is not realistic, it is sufficient for illustrative purposes."
+msgstr "最低能量峰的计算荧光光谱如图 {numref}`fig:634` 所示。该峰对应于 S2。虽然它并不符合实际，但足以起到说明作用。"
+
+#: ../../source/contents/spectroscopyproperties/asa.md:246
+#, python-brace-format
+msgid ""
+"The computed fluorescence spectrum of the lowest energy peak of the "
+"H$_{2}$CO molecule"
+msgstr "H$_{2}$CO 分子最低能量峰的计算荧光光谱"
+
+#: ../../source/contents/spectroscopyproperties/asa.md:249
+#, python-brace-format
+msgid ""
+"The computed Resonance Raman (rR) excitation profiles of the three totally "
+"symmetric vibrational modes are plotted as shown in Figure "
+"{numref}`fig:635`."
+msgstr "三个全对称振动模式的计算共振拉曼（rR）激发轮廓如图 {numref}`fig:635` 所示。"
+
+#: ../../source/contents/spectroscopyproperties/asa.md:255
+#, python-brace-format
+msgid ""
+"The computed Resonance Raman excitation profiles of the three totally "
+"symmetric vibrational modes of the H$_{2}$CO molecule"
+msgstr "H$_{2}$CO 分子三个全对称振动模式的计算共振拉曼激发轮廓"
+
+#: ../../source/contents/spectroscopyproperties/asa.md:259
+#, python-brace-format
+msgid ""
+"As might be expected, the dominant enhancement occurs under the main peaks "
+"for the C$=$O stretching vibration. Higher energy excitations particularly "
+"enhance the C-H vibrations. The computed rR spectra at  the vertical "
+"excitation energies are provided in Figure {numref}`fig:636`."
+msgstr ""
+"正如所料，最主要的增强出现在 C$=$O 伸缩振动的主峰下方。更高能量的激发尤其会增强 C-H 振动。垂直激发能处的计算 rR 光谱如图 "
+"{numref}`fig:636` 所示。"
+
+#: ../../source/contents/spectroscopyproperties/asa.md:267
+#, python-brace-format
+msgid ""
+"The computed Resonance Raman spectra at the vertical excitation energies of "
+"the H$_{2}$CO molecule"
+msgstr "H$_{2}$CO 分子在垂直激发能处的计算共振拉曼光谱"
+
+#: ../../source/contents/spectroscopyproperties/asa.md:271
+msgid ""
+"In this toy example, the dominant mode is the C$=$O stretching, and the "
+"spectra look similar for all excitation wavelengths. However,  "
+"electronically excited states are mostly of different natures, yielding "
+"drastically different rR spectra. Thus, rR spectra serve as powerful  "
+"fingerprints of the electronic excitation being studied.  This is also true "
+"even if the vibrational structure of the absorption  band is not resolved, "
+"which is usually the case for large molecules."
+msgstr ""
+"在这个玩具示例中，主导模式是 C$=$O 伸缩，且所有激发波长下的光谱看起来都相似。然而，电子激发态大多性质不同，会产生截然不同的 rR "
+"光谱。因此，rR 光谱是所研究电子激发的有力指纹。即使吸收带的振动结构无法分辨——对大分子而言通常如此——这一点同样成立。"
+
+#: ../../source/contents/spectroscopyproperties/asa.md:279
+#, python-brace-format
+msgid ""
+"The `orca_asa` program is much more powerful than described in this section."
+" Please refer to section {ref}`sec:spectroscopyproperties.asa` for a full "
+"description of its features. The `orca_asa` program can also be interfaced "
+"to other electronic structure codes that deliver excited state gradients and"
+" can be used to fit experimental data. It is thus a tool for "
+"experimentalists and theoreticians at the same time!"
+msgstr ""
+"`orca_asa` 程序的功能远比本节所述的强大。其功能的完整描述请参见 {ref}`sec:spectroscopyproperties.asa` "
+"节。`orca_asa` 程序还可以与提供激发态梯度的其他电子结构程序对接，并可用于拟合实验数据。因此，它同时是实验工作者和理论工作者的工具！"

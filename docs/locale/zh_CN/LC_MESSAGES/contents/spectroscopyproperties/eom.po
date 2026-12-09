@@ -1,0 +1,1141 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:4
+msgid "Excited States via EOM-CCSD"
+msgstr "基于 EOM-CCSD 的激发态"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:6
+msgid ""
+"Many of the previously described methods are based on the single-excitation "
+"framework. For a more accurate treatment, double excitations should also be "
+"considered. The equation of motion (EOM) CCSD method (and the closely "
+"related family of linear response CC methods) provides an accurate way of "
+"describing excited, ionized, and electron-attached states based on singles "
+"and doubles excitations within the coupled-cluster framework."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:11
+msgid "Theory"
+msgstr "理论"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:13
+msgid "The EOM wave function is parametrized in the following manner"
+msgstr "EOM 波函数按如下方式参数化"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:15
+#, python-brace-format
+msgid "\\mathcal{R}|\\Psi_{CC}\\rangle,"
+msgstr "\\mathcal{R}|\\Psi_{CC}\\rangle,"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:19
+#, python-brace-format
+msgid ""
+"i.e. via the action of a linear excitation operator $\\mathcal{R}$ on the "
+"coupled-cluster ground state wave function $\\Psi_{CC}$. Here, "
+"$\\mathcal{R}$ is a particle-conserving operator, in the case of the "
+"excitation energy problem. However, this is not true for the ionization or "
+"electron attachment problems, where $\\mathcal{R}$ is a net annihilation or "
+"net creation operator, respectively. The ground state coupled-cluster "
+"T-amplitudes are obtained from a CCSD calculation, and our task is to obtain"
+" $\\mathcal{R}$. Note that since the CC Hamiltonian is nonsymmetric, a left-"
+"hand solution ($\\mathcal{L}$) would also be needed to evaluate properties. "
+"For the calculation of excitation, ionization or electron attachment "
+"energies, however, it is enough to obtain the right-hand solutions "
+"($\\mathcal{R}$). In principle, this is done by building the Hamiltonian and"
+" diagonalizing it in order to obtain energy expectation values."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:21
+msgid ""
+"In practice, the size of the CCSD Hamiltonian matrix is prohibitively large "
+"and thus, various methods have been devised to obtain its lowest few "
+"eigenvalues and eigenstates. One of the most popular of these approaches is "
+"the Davidson method, which can be summarized as follows:"
+msgstr ""
+"实际上，CCSD 哈密顿量矩阵的规模大得难以承受，因此人们设计了各种方法来求其最低的少数几个本征值和本征态。其中最流行的做法之一是 Davidson "
+"方法，可概括如下："
+
+#: ../../source/contents/spectroscopyproperties/eom.md:23
+msgid "Construct an initial guess of orthogonal trial vectors, $C$."
+msgstr "构造一组正交试探向量 $C$ 作为初始猜测。"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:25
+msgid "Evaluate the sigma vectors $\\sigma=HC$."
+msgstr "计算 σ 向量 $\\sigma=HC$。"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:27
+#, python-brace-format
+msgid "Build the model Hamiltonian $\\mathcal{H}=C^T\\sigma$."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:29
+#, python-brace-format
+msgid "Diagonalize $\\mathcal{H}$: $\\mathcal{E=U}^T\\mathcal{HU}$."
+msgstr "对角化 $\\mathcal{H}$：$\\mathcal{E=U}^T\\mathcal{HU}$。"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:31
+#, python-brace-format
+msgid "Compute the Ritz vectors $X=C\\mathcal{U}$."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:33
+#, python-brace-format
+msgid ""
+"Compute the residuals $R=X\\mathcal{E}-\\sigma\\mathcal{U}$ and check "
+"convergence. If converged, pass $X,\\mathcal{E}$ as the solutions."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:35
+msgid ""
+"Apply preconditioning, $T=MR$, using one of the possible choices for the "
+"preconditioner $M$."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:37
+msgid ""
+"Check whether adding new trial vectors would exceed the maximum number of "
+"trial vectors:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:39
+msgid "If not, add $T$ to $C$ and orthonormalize the combined set."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:41
+msgid ""
+"If so, set $X$ as $C$ and orthonormalize it if $H$ is nonsymmetric; then add"
+" $T$ and orthonormalize."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:43
+msgid ""
+"The advantage of the above method is that, instead of the full Hamiltonian, "
+"only the sigma vectors have to be explicitly evaluated and stored."
+msgstr "上述方法的优点在于：无需显式构造完整的哈密顿量，而只需显式计算并存储 σ 向量。"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:45
+msgid ""
+"It is also possible to use a lower-scaling version of the EOM-CCSD methods, "
+"which relies on the perturbative truncation of the coupled-cluster "
+"similarity-transformed Hamiltonian. Presently, only the second-order "
+"truncated version (CCSD(2) approximation) is available for closed-shell "
+"molecules (RHF). However, it is better to use the PNO-based implementation, "
+"as it has the cost of EOM-CCSD(2), but its accuracy is comparable to "
+"canonical EOM-CCSD."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:48
+msgid "Initial Guess"
+msgstr "初始猜测"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:50
+msgid ""
+"The present initial guess in the RHF EOM implementation is constructed by "
+"building and diagonalizing a CIS Hamiltonian of a certain dimension. The "
+"roots are preselected based on the energetic ordering of the diagonal "
+"elements of the Hamiltonian. In the UHF case, the guess is constructed from "
+"the solutions of a UHF CIS calculation. The number of roots in the initial "
+"guess is determined as 20 times the number of roots desired in EOM "
+"(`NRoots`) if `NDav` is 20 or smaller, otherwise it is set to `NDav` times "
+"the number of EOM roots. If the parameter `NInits` is larger than zero, then"
+" the number of initial guess roots will be set to this parameter times "
+"`NRoots`. The maximum possible number of roots is the full CIS dimension, "
+"$N_O N_V$ for RHF or $N_{O_{\\alpha} }N_{V_{\\alpha} } + N_{O_{\\beta} "
+"}N_{V_{\\beta} }$ for UHF. One should keep in mind, while increasing the "
+"number of initial guess vectors, that this corresponds to diagonalizing a "
+"matrix of increasing dimension. If, for example `NRoots` is 10, then by "
+"default 200 roots are considered in the initial guess (unless it exceeds the"
+" size of the CIS space), or if `NInits` is set to 100, then there will be "
+"1000 roots in the guess. In some cases, the roots calculated using EOM may "
+"not be the lowest ones, but a few of these may be replaced by some higher "
+"roots which are \"easier\" to find. In such cases, it may help to increase "
+"`NRoots` or `NInits` to converge to the proper roots. The program can be "
+"made to follow the initial CIS guess by setting `FollowCIS` to true. This is"
+" necessary when ionizing or exciting from inner-valence or core orbitals. In"
+" the RHF implementation, the core orbital, from which the ionization or "
+"excitation originates, can be specified using the keyword `CoreHole`, in "
+"addition to setting `DoCore` and `FollowCIS` to true. The `CoreHole` keyword"
+" is quite general and in principle, ionization or excitation processes from "
+"any occupied orbital can be specified using this keyword."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:53
+msgid "Hamiltonian Construction"
+msgstr "哈密顿量的构建"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:55
+#, python-brace-format
+msgid ""
+"The Hamiltonian construction begins by calling the sigma routines. In the "
+"case of the closed-shell code, the logical variables `UseEOMOptS` and "
+"`UseEOMOptD` choose the routines to be used in the evaluation of the singles"
+" and doubles sigma vectors, respectively. If true, the optimized sigma "
+"routine, using dressed integrals, will be used. This should not be changed; "
+"the option is present mainly for debugging purposes. If set to false, "
+"automatically generated and much slower serial code will be used instead. In"
+" the case of the open-shell UHF implementation, optimized sigma routines "
+"have been generated using the ORCA Automated Generator Environment (AGE) "
+"{cite}`krupicka2017ORCA_AGE`. In each early iteration, $N_R$ sigma vectors "
+"will be determined, except in the case of a restart, where the number of "
+"sigma vectors is $2N_R$. For further details on convergence, see "
+"{ref}`sec:spectroscopyproperties.eom.theory.conv` below."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:57
+#, python-brace-format
+msgid ""
+"The most time-consuming part of the sigma vector construction is the "
+"formation of the external exchange contribution, which can be influenced via"
+" the CC keyword `KCOpt`. Currently, three options are compatible with the "
+"RHF EOM implementation: `KC_MO`, `KC_AOX`, and `KC_AOBLAS`. `KC_AOX` is the "
+"only option available in the UHF EOM code. The external exchange term can be"
+" treated most efficiently using COSX, which in the closed-shell case, leads "
+"to average speedups of 10x for the external exchange term and an overall "
+"speedup of 3x for the EOM calculation. This is accompanied by a drastic "
+"reduction of the storage cost {cite}`Dutta2016COSX`. The error introduced is"
+" below 1 meV, which is 200-fold less than the error bar of the method "
+"{cite}`Dutta2016COSX` itself. COSX is used by the `KC_AOX` and `KC_AOBLAS` "
+"settings of `KCOpt` and can be controlled by the keyword `DoCOSXEOM`. The "
+"default grid settings for EOM are `GridX 1` and `IntAccX 2.68`."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:59
+#, python-brace-format
+msgid ""
+"Once the sigma vectors are available, they are multiplied with the trial "
+"vectors to yield the reduced space Hamiltonian. The Hamiltonian is built in "
+"a way that, in each iteration, only the new vector products are added to the"
+" \"edge\" of the old Hamiltonian, so that a full build is avoided. It should"
+" be clear that the parameter `NDav` plays an important role here, since it "
+"determines the maximum size of the Hamiltonian ($N_DN_R$), and also controls"
+" how much memory is needed for the trial and sigma vectors, as seen above. "
+"Since the choice of this parameter influences convergence properties, it "
+"will be discussed further in "
+"{ref}`sec:spectroscopyproperties.eom.theory.conv`."
+msgstr ""
+"得到 σ "
+"向量后，将其与试探向量相乘，得到约化空间哈密顿量。该哈密顿量的构建方式是：每次迭代只把新的向量乘积添加到旧哈密顿量的\"边缘\"，从而避免完整重建。显然，参数"
+" `NDav` 在这里扮演重要角色，因为它决定了哈密顿量的最大规模（$N_DN_R$），并且如上所述，还控制试探向量和 σ "
+"向量所需的内存量。由于该参数的选择会影响收敛性质，将在 "
+"{ref}`sec:spectroscopyproperties.eom.theory.conv` 中进一步讨论。"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:62
+msgid "Solution of the (Nonsymmetric) Eigenproblem"
+msgstr "（非对称）本征值问题的求解"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:64
+msgid ""
+"Following the construction of the Hamiltonian, a nonsymmetric eigensolver is"
+" called. In this case, it is possible to have complex eigenvalues. In "
+"practice, this is rarely the case and indicates a problem of some kind. A "
+"warning will be given if this happens; however, it may be harmless if it "
+"occurs only in an isolated iteration."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:66
+msgid ""
+"Once the eigenvectors are available, they are compared with those of the "
+"previous iteration, if root homing is turned on, i.e. if the `RootHoming` "
+"keyword is set to true. This means evaluating the overlap of the old and new"
+" eigenvectors, in order to keep track of the possible movement of the "
+"eigenvectors if root flipping occurs. If converged roots are removed from "
+"further iterations (see next section), it is important to keep track of "
+"changes in ordering, especially if a converged and a non-converged root is "
+"swapped. After diagonalization, the Ritz vectors and residuals can be "
+"evaluated."
+msgstr ""
+"得到本征向量后，若开启了根跟随（root homing）功能（即 `RootHoming` 关键字设为 "
+"true），则将其与上一次迭代的本征向量进行比较。这意味着计算新旧本征向量之间的重叠，以便在发生根翻转时跟踪本征向量可能的移动。如果已收敛的根从后续迭代中被移除（见下一节），那么跟踪次序的变化就很重要，尤其是当一个已收敛的根与一个未收敛的根发生交换时。对角化完成后，即可计算"
+" Ritz 向量和残差。"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:69
+msgid "Convergence, Restart, Preconditioning, and Subspace Expansion"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:71
+msgid ""
+"Convergence is signaled once a residual-square-norm-based criterion is "
+"fulfilled. This criterion is determined by the `CheckEachRoot` keyword. If "
+"it is true (default), the convergence of the residual square norm of each "
+"root is checked separately. This is due to the fact that different roots "
+"converge at different rates. Once a root is converged, no new trial vectors "
+"will be generated for that root. This means that the EOM iterations will "
+"progressively become faster (until restart). Turning off the root-wise "
+"convergence check is possible, but not recommended. In this case, the "
+"maximum of all residual square norms is checked for convergence, and all "
+"iterations will take roughly the same amount of time since no vectors are "
+"removed in any iteration. However, this procedure can be numerically "
+"unstable, since the residuals of some roots might become very close to zero,"
+" and trying to generate new vectors, which are orthogonal to these, may lead"
+" to numerical disaster. In short, the recommended default is having both "
+"`CheckEachRoot` and `RootHoming` set to true. If `CheckEachRoot` is false, "
+"then `RootHoming` should also be set to false, as it may cause problems if "
+"`NDav` is too small. The convergence threshold of the residual in Davidson's"
+" method can be larger than that for the ground state CC residual threshold "
+"in order to obtain converged results. A value of `DTol` of 1e-5 is almost "
+"always sufficient to obtain well-converged energies."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:73
+msgid ""
+"At this point it is worth discussing the role of the keyword `NDav`. This "
+"keyword determines at what point the Davidson algorithm should be restarted."
+" If it is chosen too small, it may cause slow convergence. If this value is "
+"too large, this may result in overwhelming demands on memory/disk space "
+"requirements. The default value (20) is chosen with the hope that no, or "
+"maybe one restart will be required. It should only be changed if "
+"computational resources demand it. However, the treatment of core ionization"
+" or core excitation processes often requires a large value of `NDav`. At "
+"restart, the Ritz vectors are copied as new trial vectors for all roots, "
+"which will then be orthonormalized, while new vectors will only be generated"
+" for the non-converged roots. This means that the step after the rebuilding "
+"of the expansion space will be 1-2 times as expensive as one of the initial "
+"steps."
+msgstr ""
+"这里值得讨论关键字 `NDav` 的作用。该关键字决定 Davidson "
+"算法应在何时重启。若选得太小，可能导致收敛缓慢；若太大，则可能对内存/磁盘空间提出过高的要求。默认值（20）的选择是希望不需要重启，或最多重启一次。只有当计算资源有所要求时才应更改它。不过，处理芯电离或芯激发过程通常需要较大的"
+" `NDav` 值。重启时，Ritz "
+"向量被复制为所有根的新试探向量，随后进行正交归一化，而只为未收敛的根生成新向量。这意味着重建展开子空间之后的那一步的计算成本是初始步骤的 1-2 倍。"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:75
+#, python-brace-format
+msgid ""
+"New directions (trial vectors) are generated from the preconditioned "
+"residual vectors. If no preconditioning is applied (the preconditioner is "
+"taken to be a unit matrix), one falls back to the Lanczos algorithm, which "
+"is inferior to the Davidson algorithm. This happens if the keyword "
+"`DoLanczos` is true. This is not recommended, as the Lanczos algorithm "
+"converges several times slower than Davidson's, and is there for debugging "
+"mainly. The original Davidson preconditioner is the inverse of a diagonal "
+"matrix which contains the difference of the diagonal elements of the "
+"Hamiltonian and the current approximation to the eigenvalue belonging to the"
+" given root. Let us consider the closed-shell RHF implementation for "
+"simplicity. If $R_{ia}$ and $R_{ijab}$ are elements of the singles and "
+"doubles amplitudes, respectively, then the updated vectors ($T_{ia}$, "
+"$T_{ijab}$) have the form"
+msgstr ""
+"新的方向（试探向量）由预条件处理后的残差向量生成。若不施加预条件（预条件子取为单位矩阵），则退化为 Lanczos 算法，它不如 Davidson "
+"算法。当关键字 `DoLanczos` 为 true 时就会发生这种情况。不推荐这样做，因为 Lanczos 算法的收敛速度比 Davidson "
+"慢数倍，它主要用于调试。最初的 Davidson "
+"预条件子是一个对角矩阵的逆，该矩阵的对角元为哈密顿量对角元与属于给定根的本征值的当前近似之差。为简单起见，考虑闭壳层 RHF 实现。若 $R_{ia}$"
+" 和 $R_{ijab}$ 分别是单激发和双激发振幅的元素，则更新后的向量（$T_{ia}$、$T_{ijab}$）具有如下形式"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:77
+msgid "T_{ia}=\\frac{R_{ia} }{D_{ia}+\\mathcal{E}_R}"
+msgstr "T_{ia}=\\frac{R_{ia} }{D_{ia}+\\mathcal{E}_R}"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:81
+msgid "for singles, and"
+msgstr "此为单激发的情形；而"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:83
+msgid "T_{ijab}=\\frac{R_{ia} }{D_{ijab}+\\mathcal{E}_R}"
+msgstr "T_{ijab}=\\frac{R_{ia} }{D_{ijab}+\\mathcal{E}_R}"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:87
+#, python-brace-format
+msgid ""
+"for doubles. Here, $D_{ia}$ and $D_{ijab}$ are related to, and possibly "
+"approximations of, the respective diagonal Hamiltonian elements. The "
+"simplest approximation is just to construct these from diagonal Fock matrix "
+"elements (i.e. orbital energies) as $D_{ia}=\\varepsilon_a-\\varepsilon_i$ "
+"and $D_{ijab}=\\varepsilon_a+\\varepsilon_b-\\varepsilon_i-\\varepsilon_j$. "
+"A slightly better preconditioning can be obtained as follows. For singles, "
+"take the exact CIS diagonal elements, "
+"$D_{ia}=\\varepsilon_a-\\varepsilon_i+\\overline{g}_{iiaa}$, where the last "
+"term is the respective antisymmetrized integral; and construct the doubles "
+"as $D_{ijab}=D_{ia}+D_{jb}$. This is the default, and can be changed back to"
+" the simple Fock matrix guess by setting `UseCISUpdate` to false."
+msgstr ""
+"此为双激发的情形。这里，$D_{ia}$ 和 $D_{ijab}$ 与相应的哈密顿量对角元有关，也可能是它们的近似。最简单的近似就是直接用 Fock "
+"矩阵对角元（即轨道能量）来构造：$D_{ia}=\\varepsilon_a-\\varepsilon_i$，$D_{ijab}=\\varepsilon_a+\\varepsilon_b-\\varepsilon_i-\\varepsilon_j$。稍好一些的预条件可按如下方式得到：对单激发，取精确的"
+" CIS 对角元 "
+"$D_{ia}=\\varepsilon_a-\\varepsilon_i+\\overline{g}_{iiaa}$，其中最后一项为相应的反对称化积分；对双激发，则按"
+" $D_{ijab}=D_{ia}+D_{jb}$ 构造。这是默认设置，将 `UseCISUpdate` 设为 false 可改回简单的 Fock "
+"矩阵猜测。"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:89
+msgid ""
+"Following the preconditioning step, the resulting vectors are orthogonalized"
+" to the previous set of trial vectors, and orthonormalized among themselves."
+" Since the trial vectors do not change once they are generated (unless a "
+"restart occurs), only the new elements of the overlap matrix need to be "
+"generated for the orthonormalization. The numerical threshold for the "
+"inversion (and other division steps) is controlled by the parameter `OTol`. "
+"Finally, the amount of printed information can be controlled via the "
+"`PrintLevel` keyword. If not given or equal to 2, only basic iteration "
+"information will be printed. If set to 3, detailed iteration information "
+"will be printed (recommended if timing results for individual steps are "
+"required), while 4 or higher triggers additional (and very verbose) "
+"information from other subroutines as well."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:91
+msgid ""
+"The default solver is a multi-root Davidson procedure. The single-root "
+"solver can be initiated by setting `DoRootwise` and `FollowCIS` to true. The"
+" latter is more stable when a large number of roots are requested."
+msgstr ""
+"默认求解器是多根 Davidson 过程。将 `DoRootwise` 和 `FollowCIS` 设为 true "
+"可以启用单根求解器。当请求大量根时，后者更加稳定。"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:94
+msgid "Properties in the RHF EOM Implementation"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:96
+msgid ""
+"The only property that can be calculated with the current RHF EOM "
+"implementation is the transition moment. It is calculated as a CI-like "
+"expectation value, as proposed by Stanton and Bartlett. The right and left "
+"transition densities are defined as"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:98
+msgid ""
+"\\rho_{pq}^{Gr\\rightarrow Ex} "
+"=\\langle\\phi_{0}|(1+\\Lambda)[e^{-T}\\{p^{+}q^{-}\\}e^{T},R]|\\phi_{0}\\rangle"
+msgstr ""
+"\\rho_{pq}^{Gr\\rightarrow Ex} "
+"=\\langle\\phi_{0}|(1+\\Lambda)[e^{-T}\\{p^{+}q^{-}\\}e^{T},R]|\\phi_{0}\\rangle"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:102
+msgid ""
+"\\rho_{pq}^{Ex\\rightarrow Gr} "
+"=\\langle\\phi_{0}|Le^{-T}\\{p^{+}q^{-}\\}e^{T}|\\phi_{0}\\rangle"
+msgstr ""
+"\\rho_{pq}^{Ex\\rightarrow Gr} "
+"=\\langle\\phi_{0}|Le^{-T}\\{p^{+}q^{-}\\}e^{T}|\\phi_{0}\\rangle"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:106
+msgid ""
+"In the equations above, $\\Lambda$ corresponds to the ground state left "
+"vector, which needs to be solved once and $L$ is the left vector, which "
+"needs to be solved separately for each root. Once the right and left vectors"
+" have been obtained, the left and right transition densities are constructed"
+" and the oscillator strength is calculated using the following formula"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:108
+#, python-brace-format
+msgid ""
+"f=\\frac{2}{3}\\varepsilon|\\mu_{pq}\\rho_{pq}^{Ex\\rightarrow "
+"Gr}||\\mu_{pq}\\rho_{pq}^{Gr\\rightarrow Ex}|"
+msgstr ""
+"f=\\frac{2}{3}\\varepsilon|\\mu_{pq}\\rho_{pq}^{Ex\\rightarrow "
+"Gr}||\\mu_{pq}\\rho_{pq}^{Gr\\rightarrow Ex}|"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:112
+msgid ""
+"The oscillator strength, calculated by default, employs a linear "
+"approximation for $\\Lambda$. The $L$ vectors are, on the other hand, "
+"calculated as a general inverse of the corresponding $R$ vectors. This "
+"approximation requires no additional effort over the energy calculation and "
+"gives similar accuracy as that of the exact oscillator strength calculation,"
+" which is at least twice the cost of the energy calculation. Exact EOM-CC "
+"transition moments can, however, be calculated by setting `DoLeft` and "
+"`DoTDM` to true. Please note that transition moments have not yet been "
+"implemented for the UHF EOM-CCSD approach."
+msgstr ""
+"默认计算的振子强度对 $\\Lambda$ 采用线性近似。而 $L$ 向量则作为相应 $R$ "
+"向量的广义逆来计算。这种近似在能量计算之外不需要额外的开销，其精度与精确振子强度计算相近，后者的成本至少是能量计算的两倍。不过，将 `DoLeft` 和"
+" `DoTDM` 设为 true 可以计算精确的 EOM-CC 跃迁矩。请注意，跃迁矩尚未在 UHF EOM-CCSD 方法中实现。"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:115
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:117
+msgid ""
+"The EOM-CCSD routine is part of the `orca_mdci` module of the ORCA program "
+"package. It is called after a successful coupled-cluster calculation if the "
+"appropriate flags and number of roots have been set. In this section, the "
+"general program flow and the input parameters of the EOM routine will be "
+"described. For an RHF or UHF reference, the EE-, IP- and EA-EOM-CCSD "
+"approaches are available for the computation of excitation energies, "
+"ionization potentials, and electron affinities, respectively. Currently, the"
+" following simple input keywords are available:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:126
+msgid ""
+"The simplest way to perform an EOM calculation is to use the `EOM-CCSD` "
+"keyword together with the desired number of roots:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:143
+msgid ""
+"The above input will call the EOM routine with default settings. The main "
+"output is a list of excitation energies, augmented with some further state-"
+"specific data. For the above input, the following output is obtained:"
+msgstr "上述输入将以默认设置调用 EOM 程序。主要输出是激发能列表，并附有一些进一步的特定态数据。对于上述输入，得到的输出如下："
+
+#: ../../source/contents/spectroscopyproperties/eom.md:217
+msgid ""
+"The IP and EA versions can be called using the keywords `IP-EOM-CCSD` and "
+"`EA-EOM-CCSD`, respectively. For open-shell systems (UHF reference wave "
+"function), IP/EA-EOM-CCSD calculations require an additional keyword. "
+"Namely, an IP/EA calculation involving the removal/attachment of an "
+"$\\alpha$ electron is requested by setting the `DoAlpha` keyword to true in "
+"the `%mdci` block, while setting the `DoBeta` keyword to true selects an "
+"IP/EA calculation for the removal/attachment of a $\\beta$ electron. Note "
+"that `DoAlpha` and `DoBeta` cannot simultaneously be true and that the "
+"calculation defaults to one in which `DoAlpha` is true if no keyword is "
+"specified on input. A simple example of the input for a UHF IP-EOM-CCSD "
+"calculation for the removal of an $\\alpha$ electron is given below."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:233
+msgid "Capabilities"
+msgstr "功能"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:235
+#, python-brace-format
+msgid ""
+"At present, the EOM routine is able to perform excited-, ionized-, and "
+"electron-attached-state calculations, for both closed- and open-shell "
+"systems, using RHF or UHF reference wave functions, respectively. It can be "
+"used for serial and parallel calculations. The method is available in the "
+"back-transformed PNO and DLPNO framework enabling the calculation of large "
+"molecules; see Section {ref}`sec:spectroscopyproperties.dleom` and Section "
+"{ref}`sec:spectroscopyproperties.excitedstates.dlpnoeom`. In the closed-"
+"shell case (RHF), a lower-scaling version can be invoked by setting the "
+"`CCSD2` keyword to true in the `%mdci` section. The latter is a second-order"
+" approximation to the conventional EOM-CCSD. For the time being, the most "
+"useful information provided is the list of the excitation energies, the "
+"ionization potentials or the electron affinities. The ground-to-excited-"
+"state transition moments are also available for the closed-shell "
+"implementation of EE-EOM-CCSD."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:238
+msgid "Memory Management"
+msgstr "内存管理"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:240
+msgid ""
+"The most important data coming from the coupled-cluster routine are the "
+"ground state energy and wave function, and the molecular integrals. The "
+"integrals are then used to create \"dressed\" integral containers, which "
+"allows for an efficient factorization of the EOM equations, since these "
+"dressed quantities do not change during the calculation. Most of these are "
+"written on disk, with the possible exception of the integral container which"
+" has three external labels. This, and the solver files may remain in core if"
+" enough memory is available. The program sequentially tries to allocate "
+"memory for the files in the order of their importance, and what cannot be "
+"kept in core, goes on disk. The order of allocation is as follows: 1. "
+"residual vectors, 2. Ritz vectors, 3. three-external integrals, 4. sigma "
+"vectors, and 5. state (trial) vectors, as seen in the example below:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:256
+msgid ""
+"Half of the memory specified with the keyword `MaxCore` is distributed among"
+" the five candidates. In the above case, everything fits in memory. Note "
+"that these are only the largest contributors to memory consumption, and "
+"there should ideally be a safety margin when allocating memory."
+msgstr ""
+"用关键字 `MaxCore` "
+"指定的内存有一半会分配给这五类对象。在上例中，所有内容都能装入内存。注意，这些只是内存消耗最大的几项，理想情况下分配内存时应留出安全余量。"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:258
+#, python-brace-format
+msgid ""
+"In order to estimate the amount of necessary memory, it should be kept in "
+"mind that, in the closed-shell case, the memory requirements of the residual"
+" and Ritz vectors are proportional to $N_RN_PN_V^2$, the three external "
+"integrals to $N_RN_ON_V^3$ and the sigma and trial vectors to "
+"$N_DN_RN_PN_V^2$, where $N_O$ and $N_V$ are the number of occupied and "
+"virtual orbitals, $N_P=\\frac{N_O(N_O+1) }{2}$ is the number of occupied "
+"pairs, $N_R$ is the number of roots, and $N_D$ is the maximum size of the "
+"reduced space. The keyword `NRoots` sets $N_R$, while `NDav` determines "
+"$N_D$. Luckily, the contributions that, in our experience, are the most "
+"important to keep in memory, are also the ones that require the smallest "
+"amount of it. It is advisable to use `KCOpt KC_AOBLAS`, as it has the lowest"
+" memory requirements."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:260
+msgid ""
+"Note that in the UHF EE-EOM-CCSD implementation, the memory requirements of "
+"the residual and Ritz vectors are proportional to $N_R(N_{P_{\\alpha} "
+"}N_{V_{\\alpha} }^2 + N_{P_{\\beta} }N_{V_{\\beta} }^2 + N_{O_{\\alpha} "
+"}N_{O_{\\beta} }N_{V_{\\alpha} }N_{V_{\\beta} })$, the three external "
+"integrals to $N_R(N_{O_{\\alpha} }N_{V_{\\alpha} }^2 + N_{O_{\\beta} "
+"}N_{V_{\\beta} }^2 + N_{O_{\\alpha} }N_{V_{\\alpha} }N_{V_{\\beta} }^2 + "
+"N_{O_{\\beta} }N_{V_{\\beta} }N_{V_{\\alpha} }^2)$ and the sigma and trial "
+"vectors memory requirements are proportional to $N_DN_R(N_{P_{\\alpha} "
+"}N_{V_{\\alpha} }^2 + N_{P_{\\beta} }N_{V_{\\beta} }^2 + N_{O_{\\alpha} "
+"}N_{O_{\\beta} }N_{V_{\\alpha} }N_{V_{\\beta} })$, where $N_{O_{\\alpha} }$,"
+" $N_{O_{\\beta} }$, $N_{V_{\\alpha} }$ and $N_{V_{\\beta} }$ are, "
+"respectively, the numbers of occupied alpha, occupied beta, virtual alpha, "
+"and virtual beta orbitals and $N_{P_{\\alpha} }=\\frac{N_{O_{\\alpha} "
+"}(N_{O_{\\alpha} }-1) }{2}$ and $N_{P_{\\beta} }=\\frac{N_{O_{\\beta} "
+"}(N_{O_{\\beta} }-1) }{2}$ are the number of alpha and beta occupied pairs, "
+"respectively."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:263
+msgid "Tips and Tricks for EOM-CC Calculations"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:265
+#, python-brace-format
+msgid ""
+"The COSX approximation gives significant savings in terms of memory use, "
+"disk-space use, and computational timings with almost no loss of accuracy "
+"{cite}`Dutta2016COSX`. Therefore, the preferred setting for large-scale "
+"calculations should include `DoCOSXEOM true`, `DoAOX3e true`, and `KCOpt "
+"KC_AOBLAS` (note that `KC_AOX` is the only option available for `KCOpt` in "
+"the UHF implementation)."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:267
+msgid ""
+"The EOM-CC code in ORCA has three versions of the Davidson solver. The "
+"default one is the multi-root solver which does optimization of all the "
+"roots together. It gives the fastest convergence and is more suitable when "
+"one is interested only in a few roots of a big molecule. However, the multi-"
+"root solver can run into numerical issues, if more than 10 roots are "
+"desired. In that case, one can invoke the root-wise solver by setting "
+"`DoRootwise true`. The single-root solver is very stable and should be used "
+"when a large number of roots are desired. However, the convergence of the "
+"single root solver is slower than the multi-root one. In the RHF "
+"implementation, there is also a batchwise solver, where a subset of the "
+"total number of roots is optimized together. This can be invoked by setting "
+"`NRootsPerBatch true` and is intermediate between the multi-root and single-"
+"root solvers in terms of stability and convergence."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:269
+msgid ""
+"If the EOM iterations do not converge within 50 cycles, one can try to "
+"increase the number of iterations by setting `MaxIter` in the `%mdci` block "
+"to a larger value. One can also try to increase the dimension of the Krylov "
+"space in the Davidson solver by increasing the `NDav` value and this "
+"generally helps to accelerate convergence. However, setting `NDav` to a "
+"value larger than 200 can make the calculation prohibitively costly, "
+"especially in terms of memory."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:271
+msgid ""
+"Convergence thresholds of `DTol 1e-5` (Davidson convergence) and `STol 1e-7`"
+" (ground state CCSD convergence) generally yield sufficiently converged "
+"energies, and are suitable for most purposes."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:273
+msgid ""
+"The normal Davidson solver generally leads to the lowest-energy solutions. "
+"This procedure can also yield roots dominated by double excitations (the so-"
+"called satellite states) for the IP and EA variants of EOM-CC, when one asks"
+" for a large number of roots. If one is interested in the low-lying "
+"Koopmans-type IP and EA states, they can be obtained by setting `FollowCIS` "
+"to true. This will follow the initial guess provided by the Fock operators."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:278
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:280
+#, python-brace-format
+msgid ""
+"The simple input keywords related to EOM-CC are collected in "
+"{numref}`tab:spectroscopyproperties.eom.keywords.simple`. The `%mdci` block "
+"keywords related to RHF and UHF EOM-CC are collected in "
+"{numref}`tab:spectroscopyproperties.eom.keywords.rhfmdciblock` and "
+"{numref}`tab:spectroscopyproperties.eom.keywords.uhfmdciblock`, "
+"respectively."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:285
+msgid "Simple input keywords for EOM-CC."
+msgstr "EOM-CC 的简单输入关键字。"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:289
+#: ../../source/contents/spectroscopyproperties/eom.md:308
+#: ../../source/contents/spectroscopyproperties/eom.md:414
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:290
+#: ../../source/contents/spectroscopyproperties/eom.md:310
+#: ../../source/contents/spectroscopyproperties/eom.md:416
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:291
+msgid "`EOM-CCSD`"
+msgstr "`EOM-CCSD`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:292
+msgid "Same as `EE-EOM-CCSD`."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:293
+msgid "`EE-EOM-CCSD`"
+msgstr "`EE-EOM-CCSD`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:294
+msgid "EOM-CC for electronically excited states."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:295
+msgid "`IP-EOM-CCSD`"
+msgstr "`IP-EOM-CCSD`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:296
+msgid "IP version."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:297
+msgid "`EA-EOM-CCSD`"
+msgstr "`EA-EOM-CCSD`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:298
+msgid "EA version."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:305
+msgid ""
+"`%mdci` block input keywords for RHF EOM-CC with defaults if not mentioned "
+"else."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:309
+#: ../../source/contents/spectroscopyproperties/eom.md:415
+msgid "Options"
+msgstr "选项"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:311
+#: ../../source/contents/spectroscopyproperties/eom.md:417
+msgid "`DoEOM`"
+msgstr "`DoEOM`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:312
+#: ../../source/contents/spectroscopyproperties/eom.md:324
+#: ../../source/contents/spectroscopyproperties/eom.md:333
+#: ../../source/contents/spectroscopyproperties/eom.md:345
+#: ../../source/contents/spectroscopyproperties/eom.md:348
+#: ../../source/contents/spectroscopyproperties/eom.md:351
+#: ../../source/contents/spectroscopyproperties/eom.md:354
+#: ../../source/contents/spectroscopyproperties/eom.md:357
+#: ../../source/contents/spectroscopyproperties/eom.md:360
+#: ../../source/contents/spectroscopyproperties/eom.md:366
+#: ../../source/contents/spectroscopyproperties/eom.md:375
+#: ../../source/contents/spectroscopyproperties/eom.md:418
+#: ../../source/contents/spectroscopyproperties/eom.md:421
+#: ../../source/contents/spectroscopyproperties/eom.md:424
+#: ../../source/contents/spectroscopyproperties/eom.md:439
+#: ../../source/contents/spectroscopyproperties/eom.md:442
+#: ../../source/contents/spectroscopyproperties/eom.md:451
+#: ../../source/contents/spectroscopyproperties/eom.md:454
+#: ../../source/contents/spectroscopyproperties/eom.md:457
+msgid "`false`"
+msgstr "`false`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:313
+#: ../../source/contents/spectroscopyproperties/eom.md:419
+msgid "Perform EOM?"
+msgstr "是否执行 EOM？"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:314
+msgid "`UseEOMOptS`"
+msgstr "`UseEOMOptS`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:315
+#: ../../source/contents/spectroscopyproperties/eom.md:318
+#: ../../source/contents/spectroscopyproperties/eom.md:327
+#: ../../source/contents/spectroscopyproperties/eom.md:330
+#: ../../source/contents/spectroscopyproperties/eom.md:336
+#: ../../source/contents/spectroscopyproperties/eom.md:342
+#: ../../source/contents/spectroscopyproperties/eom.md:369
+#: ../../source/contents/spectroscopyproperties/eom.md:436
+#: ../../source/contents/spectroscopyproperties/eom.md:445
+#: ../../source/contents/spectroscopyproperties/eom.md:463
+msgid "`true`"
+msgstr "`true`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:316
+msgid "Use optimized sigma routines for singles?"
+msgstr "对单激发使用优化的 σ 向量程序？"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:317
+msgid "`UseEOMOptD`"
+msgstr "`UseEOMOptD`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:319
+msgid "Use optimized sigma routines for doubles?"
+msgstr "对双激发使用优化的 σ 向量程序？"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:320
+#: ../../source/contents/spectroscopyproperties/eom.md:426
+msgid "`NDav`"
+msgstr "`NDav`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:321
+#: ../../source/contents/spectroscopyproperties/eom.md:427
+msgid "`20`"
+msgstr "`20`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:322
+#: ../../source/contents/spectroscopyproperties/eom.md:428
+msgid "Max. size of reduced space (i.e. 20×`NRoots`)"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:323
+msgid "`CCSD2`"
+msgstr "`CCSD2`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:325
+msgid "Use the lower scaling CCSD(2) approximation?"
+msgstr "使用标度更低的 CCSD(2) 近似？"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:326
+#: ../../source/contents/spectroscopyproperties/eom.md:432
+msgid "`CheckEachRoot`"
+msgstr "`CheckEachRoot`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:328
+#: ../../source/contents/spectroscopyproperties/eom.md:434
+msgid "Check convergence for each root separately?"
+msgstr "是否分别检查每个根的收敛情况？"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:329
+#: ../../source/contents/spectroscopyproperties/eom.md:435
+msgid "`RootHoming`"
+msgstr "`RootHoming`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:331
+#: ../../source/contents/spectroscopyproperties/eom.md:437
+msgid "Apply root homing?"
+msgstr "是否应用根跟随（root homing）？"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:332
+#: ../../source/contents/spectroscopyproperties/eom.md:438
+msgid "`DoLanczos`"
+msgstr "`DoLanczos`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:334
+#: ../../source/contents/spectroscopyproperties/eom.md:440
+msgid "Use the Lanczos procedure rather than Davidson?"
+msgstr "使用 Lanczos 过程而非 Davidson？"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:335
+#: ../../source/contents/spectroscopyproperties/eom.md:444
+msgid "`UseCISUpdate`"
+msgstr "`UseCISUpdate`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:337
+#: ../../source/contents/spectroscopyproperties/eom.md:446
+msgid "Use diagonal CIS for updating?"
+msgstr "使用 CIS 对角元进行更新？"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:338
+#: ../../source/contents/spectroscopyproperties/eom.md:447
+msgid "`NInits`"
+msgstr "`NInits`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:339
+#: ../../source/contents/spectroscopyproperties/eom.md:372
+#: ../../source/contents/spectroscopyproperties/eom.md:448
+msgid "`0`"
+msgstr "`0`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:340
+#: ../../source/contents/spectroscopyproperties/eom.md:449
+msgid "Number of roots in the initial guess; if 0, use preset value"
+msgstr "初始猜测中的根数；若为 0，则使用预设值"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:341
+msgid "`DRESS3ES`"
+msgstr "`DRESS3ES`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:343
+msgid "Construct the external dressing to singles or calculate on the fly?"
+msgstr "预先构造对单激发的外部缀饰，还是在计算时即时生成？"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:344
+msgid "`DRESS3ED`"
+msgstr "`DRESS3ED`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:346
+msgid "Construct the external dressing to doubles or calculate on the fly?"
+msgstr "预先构造对双激发的外部缀饰，还是在计算时即时生成？"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:347
+#: ../../source/contents/spectroscopyproperties/eom.md:450
+msgid "`DoCOSXEOM`"
+msgstr "`DoCOSXEOM`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:349
+#: ../../source/contents/spectroscopyproperties/eom.md:452
+msgid "Use COSX approximation for external exchange term in EOM?"
+msgstr "在 EOM 中对外交换项使用 COSX 近似？"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:350
+#: ../../source/contents/spectroscopyproperties/eom.md:453
+msgid "`DoAOX3e`"
+msgstr "`DoAOX3e`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:352
+#: ../../source/contents/spectroscopyproperties/eom.md:455
+msgid ""
+"Use COSX approximation for 4 external terms contribution to 3-external "
+"intermediate?"
+msgstr "对 3 外标中间量中 4 外标项的贡献使用 COSX 近似？"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:353
+#: ../../source/contents/spectroscopyproperties/eom.md:456
+msgid "`DoRootwise`"
+msgstr "`DoRootwise`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:355
+msgid "Solve for each root separately? More stable for large number of roots."
+msgstr "是否对每个根分别求解？根数较多时更稳定。"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:356
+msgid "`DoTDM`"
+msgstr "`DoTDM`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:358
+msgid "Option for calculation of default transition moment?"
+msgstr "计算默认跃迁矩的选项？"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:359
+msgid "`DoLeft`"
+msgstr "`DoLeft`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:361
+msgid "Calculation of exact left vector?"
+msgstr "是否计算精确左向量？"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:362
+#: ../../source/contents/spectroscopyproperties/eom.md:459
+msgid "`NRootsPerBatch`"
+msgstr "`NRootsPerBatch`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:363
+#: ../../source/contents/spectroscopyproperties/eom.md:460
+msgid "`1`"
+msgstr "`1`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:364
+#: ../../source/contents/spectroscopyproperties/eom.md:461
+msgid "Number of roots calculated together"
+msgstr "一起计算的根数"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:365
+#: ../../source/contents/spectroscopyproperties/eom.md:462
+msgid "`FollowCIS`"
+msgstr "`FollowCIS`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:367
+msgid "Follows the initial singles guess?"
+msgstr "是否跟随初始单激发猜测？"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:368
+msgid "`DoCore`"
+msgstr "`DoCore`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:370
+msgid "Initiates ionization or excitation from core orbital?"
+msgstr "是否从芯轨道开始电离或激发？"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:371
+msgid "`CoreHole`"
+msgstr "`CoreHole`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:373
+msgid "Core orbital from which ionization or excitation is needed"
+msgstr "发生电离或激发的芯轨道"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:374
+msgid "`CVSEP`"
+msgstr "`CVSEP`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:376
+msgid "Separate core orbitals from valence?"
+msgstr "是否将芯轨道与价轨道分离？"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:377
+#: ../../source/contents/spectroscopyproperties/eom.md:465
+msgid "`DTol`"
+msgstr "`DTol`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:378
+#: ../../source/contents/spectroscopyproperties/eom.md:466
+msgid "`1e-5`"
+msgstr "`1e-5`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:379
+#: ../../source/contents/spectroscopyproperties/eom.md:467
+msgid "Default for EOM residual threshold"
+msgstr "EOM 残差阈值的默认值"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:380
+#: ../../source/contents/spectroscopyproperties/eom.md:468
+msgid "`NRoots`"
+msgstr "`NRoots`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:381
+#: ../../source/contents/spectroscopyproperties/eom.md:469
+msgid "`9`"
+msgstr "`9`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:382
+#: ../../source/contents/spectroscopyproperties/eom.md:470
+msgid "Number of roots"
+msgstr "根数"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:383
+#: ../../source/contents/spectroscopyproperties/eom.md:471
+msgid "`OTol`"
+msgstr "`OTol`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:384
+#: ../../source/contents/spectroscopyproperties/eom.md:472
+msgid "`1e-14`"
+msgstr "`1e-14`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:385
+#: ../../source/contents/spectroscopyproperties/eom.md:473
+msgid "Orthogonalization threshold"
+msgstr "正交化阈值"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:386
+#: ../../source/contents/spectroscopyproperties/eom.md:474
+msgid "`KCOpt`"
+msgstr "`KCOpt`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:388
+msgid "Method for external exchange formation"
+msgstr "外交换项的构建方法"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:389
+msgid "`KC_MO`"
+msgstr "`KC_MO`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:393
+#: ../../source/contents/spectroscopyproperties/eom.md:475
+msgid "`KC_AOX`"
+msgstr "`KC_AOX`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:394
+msgid "When asked for exact TDM calculation"
+msgstr "要求进行精确 TDM 计算时"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:396
+msgid "`KC_AOBLAS`"
+msgstr "`KC_AOBLAS`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:397
+msgid "Most efficient"
+msgstr "效率最高"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:398
+#: ../../source/contents/spectroscopyproperties/eom.md:477
+msgid "`PrintLevel`"
+msgstr "`PrintLevel`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:399
+#: ../../source/contents/spectroscopyproperties/eom.md:478
+msgid "`3`"
+msgstr "`3`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:400
+#: ../../source/contents/spectroscopyproperties/eom.md:479
+msgid "The amount of information to be printed"
+msgstr "打印信息的数量"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:401
+#: ../../source/contents/spectroscopyproperties/eom.md:480
+msgid "`MaxCore`"
+msgstr "`MaxCore`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:402
+#: ../../source/contents/spectroscopyproperties/eom.md:481
+msgid "`500`"
+msgstr "`500`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:403
+#: ../../source/contents/spectroscopyproperties/eom.md:482
+msgid "Total amount of memory"
+msgstr "内存总量"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:410
+msgid ""
+"`%mdci` block input keywords for UHF EOM-CC with defaults if not mentioned "
+"else."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/eom.md:420
+msgid "`DoAlpha`"
+msgstr "`DoAlpha`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:422
+msgid "Removal/attachment of an alpha electron (IP/EA calculations)?"
+msgstr "移除/附着 α 电子（IP/EA 计算）？"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:423
+msgid "`DoBeta`"
+msgstr "`DoBeta`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:425
+msgid "Removal/attachment of a beta electron (IP/EA calculations)?"
+msgstr "移除/附着 β 电子（IP/EA 计算）？"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:429
+msgid "`UseQROs`"
+msgstr "`UseQROs`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:430
+#: ../../source/contents/spectroscopyproperties/eom.md:433
+msgid "`true`/`false`"
+msgstr "`true`/`false`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:431
+msgid "Use QROs?"
+msgstr "是否使用 QRO？"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:441
+msgid "`DoOlsen`"
+msgstr "`DoOlsen`"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:443
+msgid "Use the Olsen procedure rather than Davidson?"
+msgstr "使用 Olsen 过程而非 Davidson？"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:458
+msgid "Solve for each root separately? More stable for large number of roots"
+msgstr "是否对每个根分别求解？根数较多时更稳定"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:464
+msgid "Follow the initial singles guess?"
+msgstr "是否跟随初始单激发猜测？"
+
+#: ../../source/contents/spectroscopyproperties/eom.md:476
+msgid "AO exchange for the four external contributions"
+msgstr "用于四个外标贡献的 AO 交换"

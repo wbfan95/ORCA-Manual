@@ -1,0 +1,220 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/spectroscopyproperties/eomcore.md:4
+msgid "Core-Level Spectroscopy with Coupled Cluster Methods"
+msgstr "基于耦合簇方法的芯层光谱"
+
+#: ../../source/contents/spectroscopyproperties/eomcore.md:6
+msgid ""
+"The equation of motion coupled cluster method and its similarity transformed"
+" version provides an easy way to directly calculate core-ionization and "
+"core-excitation energies. The core-level spectroscopy with EOM-CCSD is only "
+"available for closed shell systems."
+msgstr ""
+"运动方程耦合簇方法及其相似变换版本为直接计算芯电离能和芯激发能提供了一种简便途径。基于 EOM-CCSD 的芯层光谱计算仅适用于闭壳层体系。"
+
+#: ../../source/contents/spectroscopyproperties/eomcore.md:12
+msgid "Core-Ionization"
+msgstr "芯电离"
+
+#: ../../source/contents/spectroscopyproperties/eomcore.md:14
+msgid ""
+"One can obtain core-ionized states if one calculates a large no of roots. "
+"The ORCA implementation of IP-EOM-CCSD, however, allows one to directly "
+"target the ionization from the core-orbitals. A typical IP-EOM-CCSD input "
+"file for the acetic acid will look like"
+msgstr ""
+"若计算大量根，可以得到芯电离态。不过，ORCA 的 IP-EOM-CCSD 实现允许直接以芯轨道的电离为目标。乙酸的一个典型 IP-EOM-CCSD "
+"输入文件如下"
+
+#: ../../source/contents/spectroscopyproperties/eomcore.md:46
+#: ../../source/contents/spectroscopyproperties/eomcore.md:108
+#: ../../source/contents/spectroscopyproperties/eomcore.md:169
+#: ../../source/contents/spectroscopyproperties/eomcore.md:228
+msgid "The output of it will be"
+msgstr "其输出为"
+
+#: ../../source/contents/spectroscopyproperties/eomcore.md:75
+msgid ""
+"The option 'DoCore true' together with 'DoCVS true' and 'CoreOrb[0]=0' is "
+"enough to enable the calculation for core ionizations in IP-EOM-CCSD. The "
+"option 'CoreOrb[0]=0' indicates that we will look for core excitations "
+"arising from the orbital 0 up to the HOMO, which correspond to the oxygen "
+"K-shell. We can also directly access the carbon K-edge by starting from the "
+"orbital 2 instead. For this, we use 'CoreOrb[0]=2'"
+msgstr ""
+"选项 'DoCore true' 连同 'DoCVS true' 和 'CoreOrb[0]=0' 就足以在 IP-EOM-CCSD "
+"中启用芯电离计算。选项 'CoreOrb[0]=0' 表示我们将寻找从 0 号轨道直至 HOMO 产生的芯激发，它们对应于氧的 K 壳层。也可以改从 2"
+" 号轨道出发直接访问碳 K 边，为此使用 'CoreOrb[0]=2'"
+
+#: ../../source/contents/spectroscopyproperties/eomcore.md:127
+msgid ""
+"Now, the core-ionized states remains embedded in the high density of doubly "
+"ionized valence states that form the continuum. This leads to severe "
+"convergence problems. One easy way to overcome this is to use the core-"
+"valence separation approximation which is turned on by setting an upper "
+"limit to the possible core excitations. The orbitals from which the "
+"contributions are not neglected for the core-valence separation are set by "
+"'CoreOrb[0]= initial,final'. It is generally a good idea to include all the "
+"core orbitals corresponding to a particular element if one is interested in "
+"the ionization from any of the core orbitals for the particular element. In "
+"the second example both the carbon core-orbitals are also included, which is"
+" equivalent to set 'CoreOrb[0] = 0,3'. A 'bt-PNO-IP-EOM-CCSD' input file for"
+" the same example will look like"
+msgstr ""
+"此时，芯电离态仍然嵌埋在构成连续谱的高密度双重电离价态之中，这会导致严重的收敛问题。克服这一困难的一个简便方法是采用芯-"
+"价分离近似，它通过为可能的芯激发设置一个上限来开启。芯-价分离中贡献不被忽略的轨道由 'CoreOrb[0]= initial,final' "
+"设定。如果关注的是某一特定元素任意芯轨道的电离，通常最好把该元素的所有芯轨道都包括进来。在第二个例子中，两个碳芯轨道也被包括在内，这等价于设置 "
+"'CoreOrb[0] = 0,3'。同一示例的 'bt-PNO-IP-EOM-CCSD' 输入文件如下"
+
+#: ../../source/contents/spectroscopyproperties/eomcore.md:198
+msgid ""
+"The results are in excellent agreement with the canonical one. A DLPNO "
+"variant for the same example will look like"
+msgstr "结果与正则计算的结果符合得非常好。同一示例的 DLPNO 变体输入如下"
+
+#: ../../source/contents/spectroscopyproperties/eomcore.md:259
+msgid ""
+"Although the error in the absolute IP values are as large as 1 eV, the so-"
+"called 'chemical shift' i.e. the difference between the IP value of two "
+"different atoms of the same elements are reasonably correct."
+msgstr "虽然绝对 IP 值的误差可高达 1 eV，但所谓的\"化学位移\"，即同一元素的两个不同原子的 IP 值之差，仍是相当正确的。"
+
+#: ../../source/contents/spectroscopyproperties/eomcore.md:264
+msgid "Core-Ionization (UHF)"
+msgstr "芯电离（UHF）"
+
+#: ../../source/contents/spectroscopyproperties/eomcore.md:266
+#, python-brace-format
+msgid ""
+"Starting from ORCA 6.0.1 it is also possible to perform core-ionized states"
+"  on open-shell systems.{cite}`casanova_neese_2025` This is a direct "
+"extension of the closed-shell implementation  and the syntax is kept almost "
+"identical to that of closed-shell. Now, we need to define 'CoreOrb' for each"
+" one of the spin channels using 'CoreOrb[0]= min,max' for spin up and "
+"'CoreOrb[1]=min,max' for spin down electrons."
+msgstr ""
+"从 ORCA 6.0.1 开始，也可以对开壳层体系进行芯电离态计算。{cite}`casanova_neese_2025` "
+"这是闭壳层实现的直接推广，语法与闭壳层几乎完全相同。现在需要为每个自旋通道分别定义 'CoreOrb'：自旋向上的电子用 'CoreOrb[0]= "
+"min,max'，自旋向下的电子用 'CoreOrb[1]=min,max'。"
+
+#: ../../source/contents/spectroscopyproperties/eomcore.md:277
+msgid ""
+"In the following example, we perform a core-ionization on the dyoxygen "
+"molecule on its triplet ground-state for 'DoAlpha' and 'DoBeta' using ORCA's"
+" compound."
+msgstr ""
+"在下面的例子中，我们使用 ORCA 的 compound 脚本语言，对处于三重态基态的氧分子分别在 'DoAlpha' 和 'DoBeta' "
+"设置下进行芯电离计算。"
+
+#: ../../source/contents/spectroscopyproperties/eomcore.md:326
+msgid "The output for 'DoAlpha' looks like"
+msgstr "'DoAlpha' 的输出如下"
+
+#: ../../source/contents/spectroscopyproperties/eomcore.md:382
+msgid "and for 'DoBeta'"
+msgstr "而 'DoBeta' 的输出如下"
+
+#: ../../source/contents/spectroscopyproperties/eomcore.md:435
+msgid "Core-Excitation"
+msgstr "芯激发"
+
+#: ../../source/contents/spectroscopyproperties/eomcore.md:437
+msgid ""
+"The STEOM-CCSD approach provides an efficient and accurate way to do the "
+"K-edge core-excitation spectroscopy. A typical input file for the STEOM-CCSD"
+" will look like"
+msgstr "STEOM-CCSD 方法为 K 边芯激发光谱计算提供了一种高效而精确的途径。STEOM-CCSD 的一个典型输入文件如下"
+
+#: ../../source/contents/spectroscopyproperties/eomcore.md:460
+msgid "The output will be"
+msgstr "输出为"
+
+#: ../../source/contents/spectroscopyproperties/eomcore.md:542
+msgid ""
+"MultiCore excitations are also available by setting 'CoreOrb[0]=0,1'. In "
+"following example, we directly access the oxygen 1S and carbon 1S core "
+"excitations"
+msgstr ""
+"通过设置 'CoreOrb[0]=0,1' 还可以进行多芯（MultiCore）激发。在下面的例子中，我们直接计算氧 1S 和碳 1S 的芯激发"
+
+#: ../../source/contents/spectroscopyproperties/eomcore.md:564
+msgid "It will give the oxygen and carbon K-edge spectrum as follows"
+msgstr "它将给出如下所示的氧和碳 K 边光谱"
+
+#: ../../source/contents/spectroscopyproperties/eomcore.md:647
+#, python-brace-format
+msgid ""
+"The core-valence separation should be used similar to that in the core-"
+"ionization. The only difference is that the natural orbital based active "
+"space selection scheme in STEOM-CCSD always rotate the particular core "
+"orbital to the HOMO. Now ORCA will automatically set the core orbitals to be"
+" the HOMO in STEOM-CCSD irrespective of the core-hole. One should use the "
+"exact STEOM-CCSD transition moment by using DoSimpleDens False. "
+"{numref}`fig:steom_core_NTO` presents the STEOM-CCSD oxygen K-edge spectra "
+"in thymine."
+msgstr ""
+"芯-价分离的用法与芯电离中类似。唯一的区别是，STEOM-CCSD 中基于自然轨道的活性空间选择方案总是会把相应的芯轨道旋转到 HOMO。因此在 "
+"STEOM-CCSD 中，无论芯空穴位于何处，ORCA 都会自动将芯轨道设为 HOMO。应通过设置 DoSimpleDens False 来使用精确的 "
+"STEOM-CCSD 跃迁矩。{numref}`fig:steom_core_NTO` 展示了胸腺嘧啶的 STEOM-CCSD 氧 K 边光谱。"
+
+#: ../../source/contents/spectroscopyproperties/eomcore.md:658
+msgid ""
+"Comparison of theoretical and experimental X-ray absorption spectra of "
+"oxygen K-edge in thymine. The simulated spectrum is shifted by -3.7 eV to "
+"align with the experimental spectrum."
+msgstr "胸腺嘧啶中氧 K 边 X 射线吸收光谱的理论与实验比较。模拟光谱移动了 -3.7 eV 以与实验光谱对齐。"
+
+#: ../../source/contents/spectroscopyproperties/eomcore.md:664
+msgid ""
+"One can interpret the results in terms of NTOs caculated from STEOM-CC eigen"
+" vectors"
+msgstr "可以用由 STEOM-CC 本征向量计算得到的 NTO 来解读这些结果"
+
+#: ../../source/contents/spectroscopyproperties/eomcore.md:670
+msgid ""
+"Natural transition orbitals (ntos) for the oxygen K edge spectrum of "
+"thymine. All the core EE values mentioned are in eV and provided in the "
+"format (EE,Oscillator Strength)."
+msgstr "胸腺嘧啶氧 K 边光谱的自然跃迁轨道（NTO）。文中提到的所有芯 EE 值均以 eV 为单位，并按（EE，振子强度）的格式给出。"
+
+#: ../../source/contents/spectroscopyproperties/eomcore.md:677
+msgid "Core-Excitation (UHF)"
+msgstr "芯激发（UHF）"
+
+#: ../../source/contents/spectroscopyproperties/eomcore.md:678
+#, python-brace-format
+msgid ""
+"ORCA is now able to also perform core-excitations using the open-shell "
+"STEOM-CCSD method in a similar way to that of closed-"
+"shell.{cite}`casanova_neese_2025` By setting 'CoreOrb' for each spin channel"
+" we can perform a single core or a multicore calculation. In the following "
+"example, we determine the nitrogen and oxygen K-Shell excitations in the NO "
+"radical."
+msgstr ""
+"ORCA 现在也能以与闭壳层类似的方式，使用开壳层 STEOM-CCSD 方法进行芯激发计算。{cite}`casanova_neese_2025` "
+"通过为每个自旋通道设置 'CoreOrb'，我们可以进行单芯或多芯计算。在下面的例子中，我们计算 NO 自由基中氮和氧的 K 壳层激发。"
+
+#: ../../source/contents/spectroscopyproperties/eomcore.md:700
+msgid "and its corresponding output"
+msgstr "及其相应的输出"

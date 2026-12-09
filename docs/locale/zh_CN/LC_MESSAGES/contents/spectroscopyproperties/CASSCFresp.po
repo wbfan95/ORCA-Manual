@@ -1,0 +1,900 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:5
+msgid "CASSCF Linear Response Properties"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:7
+msgid "Introduction"
+msgstr "简介"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:8
+#, python-brace-format
+msgid ""
+"Similar to the SCF linear response (see {ref}`sec:essentials.cpscf`), "
+"second-derivative properties can be calculated at the CASSCF level by "
+"solving the coupled perturbed (CP-)CASSCF equations for the linear response "
+"of the wavefunction parameters to a perturbation. These linear response "
+"equations are expressed as"
+msgstr ""
+"与 SCF 线性响应类似（参见 {ref}`sec:essentials.cpscf`），在 CASSCF "
+"水平上可以通过求解耦合微扰（CP-）CASSCF 方程——即波函数参数对某一微扰的线性响应——来计算二阶导数性质。这些线性响应方程表示为"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:11
+#, python-brace-format
+msgid ""
+"\\frac{\\partial^2 E}{\\partial\\boldsymbol\\lambda^2} "
+"\\frac{\\partial\\boldsymbol\\lambda}{\\partial\\mathbf R} = "
+"-\\frac{\\partial^2 E}{\\partial\\boldsymbol\\lambda \\partial\\mathbf R}"
+msgstr ""
+"\\frac{\\partial^2 E}{\\partial\\boldsymbol\\lambda^2} "
+"\\frac{\\partial\\boldsymbol\\lambda}{\\partial\\mathbf R} = "
+"-\\frac{\\partial^2 E}{\\partial\\boldsymbol\\lambda \\partial\\mathbf R}"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:13
+#, python-brace-format
+msgid ""
+"where $\\boldsymbol\\lambda$ are the CASSCF wavefunction parameters and "
+"$\\mathbf R$ are the perturbations for which the response equations are "
+"being solved {cite}`Helgaker1986, vahtras1997`. The property gradient on the"
+" right-hand side (RHS) is a known perturbation-dependent quantity, but the "
+"left-hand side (LHS) depends on the solution of the response of the "
+"wavefunction parameters to $\\mathbf R$. Therefore, the response to the "
+"perturbation must be solved for iteratively, which is done using the trial "
+"vectors $\\mathbf X$. This leads to the LHS being computed as a sigma-"
+"vector, which is reassembled at every iteration. The linear response "
+"equation for perturbation $R_i$ can then be written as"
+msgstr ""
+"式中 $\\boldsymbol\\lambda$ 为 CASSCF 波函数参数，$\\mathbf R$ 为正在对其求解响应方程的微扰 "
+"{cite}`Helgaker1986, "
+"vahtras1997`。右端（RHS）的性质梯度是已知的、依赖于微扰的量，而左端（LHS）则取决于波函数参数对 $\\mathbf R$ "
+"的响应的解。因此，对微扰的响应必须迭代求解，这通过试探向量 $\\mathbf X$ 来完成。这使得左端以 σ "
+"向量的形式计算，并在每次迭代时重新组装。于是，微扰 $R_i$ 的线性响应方程可写为"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:19
+#, python-brace-format
+msgid "\\boldsymbol\\sigma = \\mathbf H \\mathbf X^{(R_i)} = -\\mathbf G^{(R_i)}"
+msgstr "\\boldsymbol\\sigma = \\mathbf H \\mathbf X^{(R_i)} = -\\mathbf G^{(R_i)}"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:21
+#, python-brace-format
+msgid ""
+"where $\\mathbf H$ is the perturbation-independent Hessian matrix and "
+"$\\mathbf G$ is the perturbation-specific RHS matrix.  Once the linear "
+"equation converges, the solution vector of the response parameters can then "
+"be contracted with the electron- and spin-density matrices to yield the AO "
+"response density matrices, $\\left[\\mathbf P^{\\alpha \\pm "
+"\\beta}\\right]^{(\\mathbf R)}$. The response densities can then be "
+"contracted with appropriate AO 1-electron property integrals to compute the "
+"second-order contributions to second-derivative properties."
+msgstr ""
+"式中 $\\mathbf H$ 是与微扰无关的 Hessian 矩阵，$\\mathbf G$ 是依赖于微扰的 RHS "
+"矩阵。线性方程一旦收敛，即可将响应参数的解向量与电子和自旋密度矩阵收缩，得到 AO 响应密度矩阵 $\\left[\\mathbf P^{\\alpha"
+" \\pm \\beta}\\right]^{(\\mathbf R)}$。随后可将响应密度与相应的 AO "
+"单电子性质积分收缩，以计算二阶导数性质的二阶贡献。"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:25
+#, python-brace-format
+msgid ""
+"In ORCA these equations are solved by the `orca_casscfresp` module, which "
+"supports multiple linear equation solvers: the Pople algorithm, DIIS "
+"extrapolation, the default Davidson algorithm, and the conjugate gradient "
+"algorithm (see the "
+"{ref}`sec:spectroscopyproperties.casscfresp.solveroptions` section for "
+"details). The RHS is built from the property integrals calculated in the "
+"`orca_propint` module. After the solution converges and the response "
+"densities are made and stored, the `orca_prop` module is called, wherein the"
+" appropriate densities and response densities are contracted with the "
+"necessary property integrals (also from `orca_propint`). This use of "
+"densities keeps the response property calculations in `orca_prop` generally "
+"applicable to all methods as the densities house the method-specific "
+"information."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:31
+msgid "Technical Notes"
+msgstr "技术说明"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:32
+#, python-format
+msgid ""
+"It should be noted that CASSCF linear response uses the optimized CASSCF "
+"wavefunction as a starting point. Thus, a `%casscf` block with the "
+"appropriate inputs (see [CASSCF](sec:modelchemistries.casscf)) must be "
+"provided in the input. State-specific (SS-)CASSCF response is run on SS "
+"(`NRoots 1`) CASSCF wavefunctions. If the CASSCF wavefunction is state-"
+"averaged (SA), the response is run over the averaged manifold of states and "
+"not on a specific root. In this case, one should analyze the output "
+"carefully. It is wise to only average states which are (nearly-)degenerate."
+msgstr ""
+"应当注意，CASSCF 线性响应以优化后的 CASSCF 波函数为起点。因此，输入中必须提供包含相应设置的 `%casscf` 块（参见 "
+"[CASSCF](sec:modelchemistries.casscf)）。特定态（SS-）CASSCF 响应在 SS（`NRoots "
+"1`）CASSCF 波函数上运行。如果 CASSCF "
+"波函数是态平均（SA）的，则响应在平均后的态流形上运行，而不是针对某个特定的根。在这种情况下，应仔细分析输出。明智的做法是只对（近乎）简并的态作平均。"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:39
+#, python-format
+msgid ""
+"By default, a CASSCF calculation will be run from scratch before running the"
+" CASSCF Response. Alternatively, orbitals from a previously converged CASSCF"
+" calculation may be used with `!MOREAD NoIter` and supplying the appropriate"
+" `.gbw` file via `%moinp`. In this case, be sure that the input in the "
+"`%casscf` block matches that from the same input block of the previously "
+"converged calculation and be sure to check the orbitals well!"
+msgstr ""
+"默认情况下，在运行 CASSCF 响应之前会从头运行一次 CASSCF 计算。另一种做法是使用 `!MOREAD NoIter` 并通过 "
+"`%moinp` 提供相应的 `.gbw` 文件，以采用先前已收敛 CASSCF 计算的轨道。在这种情况下，务必确保 `%casscf` "
+"块中的输入与先前收敛计算中同一输入块的内容一致，并务必仔细检查轨道！"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:43
+msgid ""
+"The linear response equations are solved iteratively until the convergence "
+"threshold for the residual norm (`TolR`) is reached. This value can be set "
+"by the user, but ORCA will set it by default to the tightest reasonable "
+"convergence criteria, taking into account the orbital- and CI-gradient "
+"tolerances of the underlying CASSCF calculation. This should be the most "
+"reasonable setting; be careful if trying to tighten this threshold!"
+msgstr ""
+"线性响应方程迭代求解，直至残差范数的收敛阈值（`TolR`）达到为止。该值可由用户设置，但 ORCA 默认会将其设为最紧的合理收敛判据，并会考虑底层 "
+"CASSCF 计算的轨道梯度和 CI 梯度容差。这应当是最合理的设置；如果要进一步收紧该阈值，请务必小心！"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:47
+#, python-format
+msgid ""
+"The appropriate property flags in the `%elprop` and `%eprnmr` blocks must be"
+" set to calculate the properties that are wanted (see "
+"[elprop](sec:spectroscopyproperties.elprop.keywords) and "
+"[eprnmr](sec:spectroscopyproperties.properties.eprnmr) keyword sections). "
+"While all first-derivative properties work with CASSCF, not all second-"
+"derivative properties are currently available with CASSCF. The static "
+"properties currently available (sorted by perturbation taken for the "
+"response) include:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:50
+msgid "Electric ($\\mathbf E$) Field"
+msgstr "电场（$\\mathbf E$）"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:51
+msgid "Dipole/dipole Polarizability"
+msgstr "偶极/偶极极化率"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:52
+msgid "Dipole/quadrupole Polarizability"
+msgstr "偶极/四极极化率"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:53
+msgid "Quadrupole ($\\mathbf Q$) Field"
+msgstr "四极场（$\\mathbf Q$）"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:54
+msgid "Quadrupole/Quadrupole Polarizability"
+msgstr "四极/四极极化率"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:55
+msgid "Velocity ($\\mathbf v$)"
+msgstr "速度（$\\mathbf v$）"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:56
+msgid "Velocity Polarizability"
+msgstr "速度极化率"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:57
+msgid "Magnetic ($\\mathbf B$) Field (**without** GIAOs)"
+msgstr "磁场（$\\mathbf B$）（**不含** GIAO）"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:58
+msgid "EPR g-Tensor"
+msgstr "EPR g 张量"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:59
+msgid "NMR Chemical Shieldings"
+msgstr "NMR 化学屏蔽"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:60
+#, python-brace-format
+msgid "Nuclear Magnetic Moment ($\\mathbf{I}^{(A)}$)"
+msgstr "核磁矩（$\\mathbf{I}^{(A)}$）"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:61
+msgid "EPR A-matrix (Aorb contribution)"
+msgstr "EPR A 矩阵（Aorb 贡献）"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:63
+#, python-format
+msgid ""
+"The magnetic properties are currently implemented without gauge-including "
+"atomic orbitals (GIAOs). Thus, an appropriate gauge-origin must be provided "
+"in the `%eprnmr` block! For the EPR g-tensor, using a large basis set with a"
+" chemically relevant gauge origin is recommended. However, one should in "
+"general be wary of NMR chemical shieldings without GIAOs."
+msgstr ""
+"目前的磁性质实现不含规范包含原子轨道（GIAO）。因此，必须在 `%eprnmr` 块中提供合适的规范原点！对于 EPR g "
+"张量，建议使用大基组并选取与化学相关的规范原点。不过，一般而言，对不含 GIAO 的 NMR 化学屏蔽应保持警惕。"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:69
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:70
+msgid ""
+"The following is an overview of the blocks required for a property "
+"calculation with"
+msgstr "以下是进行性质计算所需的块的概览："
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:96
+msgid "ICE-SCF and Other CI Solvers"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:98
+#, python-brace-format, python-format
+msgid ""
+"In ORCA 7, CASSCF linear response compatibility has been extended to "
+"additional CI solvers. The CFGCI *(default)*, CSFCI, ACCCI, and ICE solvers "
+"are supported and are set in the input file using the `%casscf CIStep` "
+"keyword (see {ref}`sec:modelchemistries.casscf.basic.cascistep` for more "
+"details). Of particular note is the availability of (approximate) properties"
+" using the ICE method!"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:102
+msgid ""
+"The ICE selected-CI algorithm allows for near-FCI energies by approximating "
+"the CASSCF energy with a large active space. This is done by iteratively "
+"searching the CI space for the CSFs most important in computing the energy. "
+"The selected CSFs can then be used to compute second derivative properties "
+"using linear response."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:106
+msgid "There are a few things to consider when performing such calculations:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:108
+#, python-format
+msgid ""
+"Only the CSF-based ICE solver is supported at the moment (`%casscf CI "
+"IceType CSFs end end`)."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:109
+#, python-brace-format, python-format
+msgid "CSF references must be supplied (`%casscf Refs { ... } end end`)."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:110
+#, python-format
+msgid ""
+"Linear response properties are not currently available with the ICE routine "
+"via the `%ice`/`%cipsi` block."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:111
+msgid ""
+"Properties are more sensitive than the energy to errors in the wavefunction."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:112
+msgid ""
+"There may be CSFs that are more important to the property evaluation than to"
+" the energy."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:113
+#, python-format
+msgid ""
+"`TGen` and `TVar` thresholds (in the `%casscf CI` block) may need to be "
+"tightened to include additional CSFs."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:114
+msgid "Additional references may be supplied to explore more of the CI space."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:115
+msgid ""
+"ICE properties have different convergence behavior than the full CAS "
+"response."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:116
+msgid ""
+"The `TolR` convergence threshold can be tightened to better converge the "
+"properties."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:117
+msgid "`MaxIter` may need to be increased."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:118
+msgid ""
+"The ICE method ignores non-redundant active-active orbital rotations and as "
+"a result, so does the response evaluation."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:122
+msgid "Solver Options"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:124
+msgid ""
+"ORCA offers multiple linear equation solvers for response calculations, each"
+" with different strengths and weaknesses with respect to efficiency and "
+"stability. Different solvers or solver settings may be used to aid in "
+"convergence. A brief overview of the available solvers follows."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:127
+msgid "Pople Solver"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:128
+msgid ""
+"Pople's iterative method for solving coupled perturbed equations. This "
+"simple iterative update scheme uses only local solution information  and is "
+"therefore typically robust for difficult convergence cases. It makes no "
+"assumptions on the global structure of the electronic Hessian.  It may, "
+"however, require more iterations than other solvers, especially for well-"
+"behaved systems."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:132
+msgid "DIIS Solver"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:133
+msgid ""
+"Direct Inversion in the Iterative Subspace (DIIS) extrapolation method with "
+"optional level shifting. This solver extrapolates solutions  from a subspace"
+" of previous iterations and can accelerate convergence for many systems. The"
+" key assumption is that the residual vector can  be minimized within the "
+"subspace spanned by previous iterations. This is expected to converge faster"
+" than other solvers for well-conditioned systems."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:137
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:147
+msgid "**Key features:**"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:138
+msgid ""
+"Number of stored vectors controlled by `MaxDIIS` parameter (default: 10)"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:139
+msgid "Level shift parameter `Shift` can be used to improve stability"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:141
+msgid "Davidson-type solver (BHP)"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:142
+msgid ""
+"A Davidson-type linear equation solver that uses a subspace iteration "
+"method. It is robust and generally efficient for most applications.  The "
+"algorithm builds a small subspace of trial vectors and iteratively expands "
+"it using preconditioned residual corrections. Unlike DIIS, this subspace is "
+"guaranteed to converge to the solution as the dimension grows. For well-"
+"conditioned problems, the larger per-iteration computational overhead may be"
+" superfluous."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:148
+msgid "Reduced space size controlled by `MaxRed` parameter"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:149
+msgid ""
+"Solution locking may be toggled (set with `DoLocking true/false`, on by "
+"default)"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:151
+msgid "CG Solver"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:152
+msgid ""
+"Preconditioned Conjugate Gradient method. This is an efficient solver for "
+"well-conditioned response problems.  The assumption here is that the Hessian"
+" is symmetric positive definite. For simple cases, fast convergence is "
+"expected, though it is generally less robust."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:157
+msgid "Troubleshooting"
+msgstr "故障排除"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:158
+#, python-format
+msgid ""
+"If the `%casresp` block is specified and the calculation does not run "
+"through the CASSCF Response section, then the properties requested are not "
+"second-derivatives and therefore do not require linear response equations to"
+" be solved. If, however, the job aborts, watch for these possibilities:"
+msgstr ""
+"如果指定了 `%casresp` 块，而计算没有经过 CASSCF "
+"响应部分，则说明所请求的性质不是二阶导数，因此不需要求解线性响应方程。但如果任务中止，请留意以下几种可能："
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:160
+msgid ""
+"At least one of the second-derivative properties requested is not available "
+"at the CASSCF level (see list above of those currently implemented)"
+msgstr "所请求的二阶导数性质中至少有一种在 CASSCF 水平下不可用（当前已实现者见上文列表）"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:161
+msgid "`MaxIter` may need to be increased or `TolR` loosened"
+msgstr "可能需要增大 `MaxIter` 或放宽 `TolR`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:162
+msgid ""
+"If one or more perturbations meet convergence criteria and then later do "
+"not, try turning off solution locking."
+msgstr "如果一个或多个微扰先满足了收敛判据、随后又不满足了，请尝试关闭解的锁定。"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:163
+msgid "This may point to `TolR` being too tight"
+msgstr "这可能表明 `TolR` 设置得过紧"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:164
+#, python-format
+msgid ""
+"A magnetic field property is requested without setting the gauge-origin in "
+"the `%eprnmr` block"
+msgstr "请求了磁场性质，但未在 `%eprnmr` 块中设置规范原点"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:165
+msgid ""
+"An appropriate auxiliary basis (or the `!AutoAux` keyword) may be required, "
+"especially for:"
+msgstr "可能需要合适的辅助基组（或 `!AutoAux` 关键字），尤其是对于："
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:166
+msgid "The residual preconditioner (which is on by default)"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:167
+#, python-format
+msgid "`TrafoStep RI` in the `%casscf` block"
+msgstr "`%casscf` 块中的 `TrafoStep RI`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:168
+msgid "RIJCOSX, RIJONX, RIJK"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:169
+#, python-brace-format
+msgid ""
+"General convergence difficulties: Try switching to a different solver (see "
+"{ref}`sec:spectroscopyproperties.casscfresp.solveroptions`)"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:170
+msgid ""
+"The `Pople` and `Davidson` solvers are often more robust for difficult cases"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:171
+msgid ""
+"The `DIIS` solver with increased `MaxDIIS` and/or an appropriate level shift"
+" (e.g. 0.1-0.3) can handle challenging systems"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:173
+#, python-format
+msgid ""
+"**NB:** Solver-related options in the `%elprop`, `%eprnmr`, and `%method` "
+"blocks **do not** affect the solution of the CP-CASSCF equations!"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:176
+msgid "Notes on Printing"
+msgstr "打印说明"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:177
+msgid ""
+"The information on the types of property integrals computed can be found in "
+"the `ORCA PROPERTY INTEGRAL CALCULATIONS` section of the output file. The "
+"`orca_casscfresp` output begins with the header `ORCA CASSCF RESPONSE "
+"CALCULATION`. After information about the types and number of perturbations,"
+" the calculation splits into the major types of perturbations: real and "
+"imaginary. All response equations of the same type can be solved "
+"simultaneously."
+msgstr ""
+"所计算的性质积分类型的信息可在输出文件的 `ORCA PROPERTY INTEGRAL CALCULATIONS` "
+"部分找到。`orca_casscfresp` 的输出以标题 `ORCA CASSCF RESPONSE CALCULATION` "
+"开始。在给出微扰类型和数目的信息之后，计算按微扰的主要类型分为实与虚两类。同一类型的所有响应方程可以同时求解。"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:182
+msgid ""
+"Each of these types has its own section in the output file. These sections "
+"begin with information on the orbital ranges and the CI space, then go into "
+"the iterative solution of the equations. The printout here gives an overview"
+" of the iteration number, the residual norm of each response equation, and "
+"if that response equation has met the convergence criteria. The following is"
+" an example of this output (with iterations 3--7 removed for simplicity):"
+msgstr ""
+"每种类型在输出文件中都有各自的部分。这些部分先给出轨道范围和 CI "
+"空间的信息，然后进入方程的迭代求解。这里的打印内容概述了迭代次数、每个响应方程的残差范数，以及该响应方程是否满足收敛判据。下面是这类输出的一个示例（为简洁起见，略去了第"
+" 3--7 次迭代）："
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:213
+msgid ""
+"Before going on to the necessary property modules, the significant "
+"contributions to the RHS and/or response vectors will be outputted if they "
+"were requested (via `PrintRHSVec` and `PrintRspVec`). Here, outputs such as "
+"the following can be seen."
+msgstr ""
+"在进入所需的性质模块之前，如果此前已请求（通过 `PrintRHSVec` 和 `PrintRspVec`），则会输出 RHS "
+"和/或响应向量的显著贡献。在这里可以看到如下输出。"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:234
+msgid ""
+"The majority of the output has been removed for the sake of simplicity. "
+"Here, the significant contributions to the response vector are printed if "
+"the square of the vector element is larger than `1.0e-02` (the default value"
+" for `TolPrintVec`). Each line begins with either a `(+)` or `(-)`, which "
+"denote the Hermiticity of the excitation operator. With static CASSCF linear"
+" response, `(+)` always denotes an imaginary perturbation and `(-)` a real "
+"perturbation. For the first vector (i.e. `IPERT: 0`), four contributions "
+"have been listed here."
+msgstr ""
+"为简洁起见，输出的大部分内容已被略去。此处，当向量元素的平方大于 `1.0e-02`（`TolPrintVec` "
+"的默认值）时，会打印响应向量的显著贡献。每行以 `(+)` 或 `(-)` 开头，二者标示激发算符的厄米性。在静态 CASSCF 线性响应中，`(+)`"
+" 总是表示虚微扰，`(-)` 则表示实微扰。对于第一个向量（即 `IPERT: 0`），此处列出了四个贡献。"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:240
+msgid ""
+"The first three are from particle-hole excitations going from the left size "
+"of the arrow to the right. On each side of the arrow has three things: a "
+"letter designating if it is an inactive (`I`), active (`A`), or virtual "
+"(`V`) orbital; a number designating the index within that orbital subblock, "
+"and a number in parentheses designating the overall orbital number.  Further"
+" to the right, the coefficient (i.e. the vector element) is given in "
+"parentheses and the square of that value is given to the left of it. This is"
+" how the relative contributions of each excitation can be analyzed."
+msgstr ""
+"前三个来自从箭头左侧指向右侧的粒子-"
+"空穴激发。箭头的每一侧有三项内容：一个字母，标明它是非活性（`I`）、活性（`A`）还是虚（`V`）轨道；一个数字，标明该轨道子块内的索引；以及括号中的一个数字，标明整体轨道编号。再往右，系数（即向量元素）在括号中给出，其平方值则标在其左侧。通过这种方式即可分析每个激发的相对贡献。"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:245
+msgid ""
+"The final contribution shown is from a CI excitation. Its weight is listed, "
+"followed by the index in brackets and the corresponding configuration of the"
+" active electrons among the active orbitals."
+msgstr "最后显示的贡献来自一个 CI 激发。先列出其权重，随后是方括号中的索引，以及活性电子在活性轨道中的相应组态。"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:249
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:252
+#, python-format
+msgid "`%casresp` block input keywords."
+msgstr "`%casresp` 块的输入关键字。"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:256
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:257
+msgid "Option"
+msgstr "选项"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:258
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:260
+msgid "`TolR`"
+msgstr "`TolR`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:261
+msgid "`<real>`"
+msgstr "`<real>`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:262
+msgid "Convergence threshold for residual norm of LR equations"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:266
+msgid "(default) Tightest reasonable threshold based on CAS convergence"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:268
+msgid "`NormType`"
+msgstr "`NormType`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:269
+msgid "`Euclidean`"
+msgstr "`Euclidean`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:270
+msgid "(default) Use euclidean norm for convergence check"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:273
+msgid "`Maximum` or `AbsMax`"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:274
+msgid ""
+"Use absolute maximum vector element (infinity norm) for convergence check"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:277
+msgid "`Taxicab`"
+msgstr "`Taxicab`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:278
+msgid "Use taxicab (Manhattan) norm for convergence check"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:280
+msgid "`MaxIter`"
+msgstr "`MaxIter`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:281
+msgid "`64`"
+msgstr "`64`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:282
+msgid "Maximum number of iterations"
+msgstr "最大迭代次数"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:284
+msgid "`NormalizeVecs`"
+msgstr "`NormalizeVecs`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:285
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:337
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:365
+msgid "`true`"
+msgstr "`true`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:286
+msgid "Use normalized RHS vectors for solution of linear response equations"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:288
+msgid "`VectorStorage`"
+msgstr "`VectorStorage`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:289
+msgid "`InCore` or `RAM`"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:290
+msgid "(default) Store RHS and solution vectors in memory"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:293
+msgid "`Disk`"
+msgstr "`Disk`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:294
+msgid "Store RHS and solution vectors on disk"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:296
+msgid "`PrintRHSVec`"
+msgstr "`PrintRHSVec`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:297
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:301
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:369
+msgid "`false`"
+msgstr "`false`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:298
+msgid "Print significant contributions to the RHS vector"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:300
+msgid "`PrintRspVec`"
+msgstr "`PrintRspVec`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:302
+msgid "Print significant contributions to the response vector"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:304
+msgid "`PrintWF`"
+msgstr "`PrintWF`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:305
+msgid "`CFG`"
+msgstr "`CFG`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:306
+msgid "(default) Print CI part of RHS/rsp vector in configuration basis"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:309
+msgid "`CSF`"
+msgstr "`CSF`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:310
+msgid "Print CI part of RHS/rsp vector in CSF basis"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:313
+msgid "`DET`"
+msgstr "`DET`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:314
+msgid "Print CI part of RHS/rsp vector in determinant basis"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:316
+msgid "`TolPrintVec`"
+msgstr "`TolPrintVec`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:317
+msgid "`1.e-2`"
+msgstr "`1.e-2`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:318
+msgid "Threshold to print a contribution to the RHS/response vector"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:320
+msgid "`PreCondType`"
+msgstr "`PreCondType`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:321
+msgid "`full`"
+msgstr "`full`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:322
+msgid "(default) Full preconditioner of residual vector (requires aux basis)"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:325
+msgid "`Diag`"
+msgstr "`Diag`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:326
+msgid "Diagonal preconditioner of residual vector (requires aux basis)"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:329
+msgid "`None`"
+msgstr "`None`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:330
+msgid "No preconditioning of residual vector"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:332
+msgid "`PreCondMaxRed`"
+msgstr "`PreCondMaxRed`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:333
+msgid "`400`"
+msgstr "`400`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:334
+msgid "Subspace Hessian dimension for preconditioner"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:336
+msgid "`DoOrbResp`"
+msgstr "`DoOrbResp`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:338
+msgid "Include orbital response"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:340
+msgid "`Solver`"
+msgstr "`Solver`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:341
+msgid "`Davidson` or `BHP`"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:342
+msgid "(default) Davidson-type algortihm"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:345
+msgid "`Pople`"
+msgstr "`Pople`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:346
+msgid "Pople algorithm"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:349
+msgid "`DIIS`"
+msgstr "`DIIS`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:350
+msgid "DIIS extrapolation algorithm"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:353
+msgid "`CG`"
+msgstr "`CG`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:354
+msgid "Conjugate gradient algorithm"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:356
+msgid "`MaxDIIS`"
+msgstr "`MaxDIIS`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:357
+msgid "`10`"
+msgstr "`10`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:358
+msgid "Maximum DIIS subspace size (for DIIS solver only)"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:360
+msgid "`Shift`"
+msgstr "`Shift`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:361
+msgid "`0.0`"
+msgstr "`0.0`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:362
+msgid "DIIS level shift parameter (for DIIS solver only)"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:364
+msgid "`DoLocking`"
+msgstr "`DoLocking`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:366
+msgid ""
+"Lock solutions to perturbations as they meet convergence criteria (for "
+"Davidson solver only)"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:368
+msgid "`DoOlsen`"
+msgstr "`DoOlsen`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:370
+msgid "Use Olsen preconditioner (for Davidson solver only)"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:372
+msgid "`MaxRed`"
+msgstr "`MaxRed`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:373
+msgid "`200`"
+msgstr "`200`"
+
+#: ../../source/contents/spectroscopyproperties/CASSCFresp.md:374
+msgid "Maximum size of the reduced space per RHS (for Davidson solver only)"
+msgstr ""

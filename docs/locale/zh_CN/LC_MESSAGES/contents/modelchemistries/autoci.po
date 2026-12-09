@@ -1,0 +1,2733 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/modelchemistries/autoci.md:5
+msgid "Correlated Methods using Automatic Code Generation (AUTOCI)"
+msgstr "使用自动代码生成的相关方法（AUTOCI）"
+
+#: ../../source/contents/modelchemistries/autoci.md:7
+msgid ""
+"The AUTOCI module hosts a number of methods, where their manual "
+"implementation would be tedious or practically impossible. The module works "
+"with all types of reference wave function available in ORCA, i.e., RHF, "
+"ROHF, UHF and [CASSCF](sec:modelchemistries.casscf) and offers CI and "
+"related methods."
+msgstr ""
+"AUTOCI 模块收录了许多用手工实现会十分繁琐甚至实际上无法完成的方法。该模块可与 ORCA 中所有可用的参考波函数类型配合使用，即 "
+"RHF、ROHF、UHF 和 [CASSCF](sec:modelchemistries.casscf)，并提供 CI 及相关方法。"
+
+#: ../../source/contents/modelchemistries/autoci.md:13
+msgid ""
+"The methods use canonical orbitals. Disk storage remains part of the "
+"implementation; ORCA 7 improves the parallelization and reduces part of the "
+"I/O in the energy, gradient and response calculations."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:18
+msgid "Introduction"
+msgstr "简介"
+
+#: ../../source/contents/modelchemistries/autoci.md:20
+#, python-brace-format
+msgid ""
+"The implementations are produced with ORCA-AGE (Automated Generator "
+"Environment for ORCA).{cite}`krupicka2017ORCA_AGE,lechner2024code` ORCA-AGE "
+"transforms symbolic many-body equations into numerical routines that are "
+"compiled into ORCA. A molecular calculation uses these compiled routines. "
+"The AUTOCI module reads the reference wavefunction and solves the equations "
+"of the selected correlation method. Its input and output share conventions "
+"with `orca_mdci`."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:28
+msgid ""
+"ORCA-GRAF extends this approach to analytic gradients and response "
+"properties. A method is specified by its energy and the equations defining "
+"its parameters. Differentiation of a stationary Lagrangian gives the "
+"amplitude, multiplier and response equations, together with the density "
+"coefficients required for property evaluation. ORCA-AGE generates the "
+"corresponding numerical routines, which are combined with perturbation "
+"integrals and iterative solvers at runtime."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:38
+msgid "Basis Usage / List of Features"
+msgstr "基组使用 / 功能列表"
+
+#: ../../source/contents/modelchemistries/autoci.md:42
+msgid ""
+"The following single-reference methods are currently implemented in the "
+"AUTOCI."
+msgstr "目前 AUTOCI 中实现了以下单参考方法。"
+
+#: ../../source/contents/modelchemistries/autoci.md:44
+#: ../../source/contents/modelchemistries/autoci.md:105
+#: ../../source/contents/modelchemistries/autoci.md:184
+msgid "Reference"
+msgstr "参考"
+
+#: ../../source/contents/modelchemistries/autoci.md:44
+#: ../../source/contents/modelchemistries/autoci.md:105
+msgid "Correlation"
+msgstr "相关"
+
+#: ../../source/contents/modelchemistries/autoci.md:44
+#: ../../source/contents/modelchemistries/autoci.md:105
+msgid "Energy"
+msgstr "能量"
+
+#: ../../source/contents/modelchemistries/autoci.md:44
+msgid "Gradient"
+msgstr "梯度"
+
+#: ../../source/contents/modelchemistries/autoci.md:44
+msgid "RHF"
+msgstr "RHF"
+
+#: ../../source/contents/modelchemistries/autoci.md:44
+msgid "CID"
+msgstr "CID"
+
+#: ../../source/contents/modelchemistries/autoci.md:44
+#: ../../source/contents/modelchemistries/autoci.md:105
+#: ../../source/contents/modelchemistries/autoci.md:184
+#: ../../source/contents/modelchemistries/autoci.md:190
+#: ../../source/contents/modelchemistries/autoci.md:194
+msgid "&check;"
+msgstr "&check;"
+
+#: ../../source/contents/modelchemistries/autoci.md:44
+msgid "CISD"
+msgstr "CISD"
+
+#: ../../source/contents/modelchemistries/autoci.md:44
+msgid "CISDT"
+msgstr "CISDT"
+
+#: ../../source/contents/modelchemistries/autoci.md:44
+msgid "CCD"
+msgstr "CCD"
+
+#: ../../source/contents/modelchemistries/autoci.md:44
+#: ../../source/contents/modelchemistries/autoci.md:184
+msgid "CCSD"
+msgstr "CCSD"
+
+#: ../../source/contents/modelchemistries/autoci.md:44
+msgid "CCSD[T]"
+msgstr "CCSD[T]"
+
+#: ../../source/contents/modelchemistries/autoci.md:44
+#: ../../source/contents/modelchemistries/autoci.md:184
+msgid "CCSD(T)"
+msgstr "CCSD(T)"
+
+#: ../../source/contents/modelchemistries/autoci.md:44
+#: ../../source/contents/modelchemistries/autoci.md:184
+msgid "CCSDT"
+msgstr "CCSDT"
+
+#: ../../source/contents/modelchemistries/autoci.md:44
+msgid "CEPA(0)"
+msgstr "CEPA(0)"
+
+#: ../../source/contents/modelchemistries/autoci.md:44
+#: ../../source/contents/modelchemistries/autoci.md:184
+msgid "CC2"
+msgstr "CC2"
+
+#: ../../source/contents/modelchemistries/autoci.md:44
+#: ../../source/contents/modelchemistries/autoci.md:184
+msgid "CC3"
+msgstr "CC3"
+
+#: ../../source/contents/modelchemistries/autoci.md:44
+msgid "QCISD"
+msgstr "QCISD"
+
+#: ../../source/contents/modelchemistries/autoci.md:44
+msgid "MP2"
+msgstr "MP2"
+
+#: ../../source/contents/modelchemistries/autoci.md:44
+msgid "MP3"
+msgstr "MP3"
+
+#: ../../source/contents/modelchemistries/autoci.md:44
+msgid "MP4"
+msgstr "MP4"
+
+#: ../../source/contents/modelchemistries/autoci.md:44
+msgid "MP4(SDQ)"
+msgstr "MP4(SDQ)"
+
+#: ../../source/contents/modelchemistries/autoci.md:44
+#: ../../source/contents/modelchemistries/autoci.md:190
+#: ../../source/contents/modelchemistries/autoci.md:194
+msgid "UHF"
+msgstr "UHF"
+
+#: ../../source/contents/modelchemistries/autoci.md:44
+msgid "CCSDTQ"
+msgstr "CCSDTQ"
+
+#: ../../source/contents/modelchemistries/autoci.md:44
+msgid "CCSDT-1"
+msgstr "CCSDT-1"
+
+#: ../../source/contents/modelchemistries/autoci.md:44
+msgid "CCSDT-2"
+msgstr "CCSDT-2"
+
+#: ../../source/contents/modelchemistries/autoci.md:44
+msgid "CCSDT-3"
+msgstr "CCSDT-3"
+
+#: ../../source/contents/modelchemistries/autoci.md:44
+msgid "CCSDT-4"
+msgstr "CCSDT-4"
+
+#: ../../source/contents/modelchemistries/autoci.md:44
+msgid "MP5"
+msgstr "MP5"
+
+#: ../../source/contents/modelchemistries/autoci.md:44
+#: ../../source/contents/modelchemistries/autoci.md:1626
+msgid "ROHF"
+msgstr "ROHF"
+
+#: ../../source/contents/modelchemistries/autoci.md:86
+msgid ""
+"Any AUTOCI single-reference methods can be called from the simple keyword by"
+" prepending `AUTOCI-` to the correlation method, for instance"
+msgstr "任何 AUTOCI 单参考方法都可以作为简单关键字调用，只需在相关方法前加上前缀 `AUTOCI-`，例如"
+
+#: ../../source/contents/modelchemistries/autoci.md:92
+msgid ""
+"The prefix 'AUTOCI' is added to dinstinguish from the handwritten "
+"implementations in `orca_mdci`and `orca_mp2`."
+msgstr "添加前缀 “AUTOCI” 是为了与 `orca_mdci`及 `orca_mp2` 中手工编写的实现相区分。"
+
+#: ../../source/contents/modelchemistries/autoci.md:95
+#, python-brace-format
+msgid ""
+"Higher order CC calculations like CCSDT and CCSDTQ have extreme memory "
+"requirements in the CC Iterations. For UHF CCSDTQ particularly "
+"(computational efford scales as $N^{10}$ !) only systems with few electrons "
+"and basis functions are feasible depending on your achitecture."
+msgstr ""
+"CCSDT 和 CCSDTQ 等高阶 CC 计算在 CC 迭代中对内存的需求极大。特别是 UHF CCSDTQ（计算量按 $N^{10}$ "
+"标度增长！），视用户的硬件体系结构而定，只有电子数和基函数较少的体系才是可行的。"
+
+#: ../../source/contents/modelchemistries/autoci.md:99
+msgid ""
+"Some of the modules, e.g. FIC-MRCCSD, allocate larger chunks of memory on "
+"the stack, which might exceed the default stack size limit on some operating"
+" systems. See the [Stack Size Limit](sec:essentials.stacksize) section for "
+"more details. The limits can be lifted by the user, e.g. under Linux with "
+"`ulimit -s unlimited`. The exact recipe depends on the operating system."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:103
+msgid ""
+"For a CASSCF reference wavefunction, the prefix is omitted. The following "
+"multi-reference methods and their unrelaxed densities are available."
+msgstr "对于 CASSCF 参考波函数，则省略该前缀。以下是可用的多参考方法及其未弛豫密度。"
+
+#: ../../source/contents/modelchemistries/autoci.md:105
+msgid "Unrelaxed Density"
+msgstr "未弛豫密度"
+
+#: ../../source/contents/modelchemistries/autoci.md:105
+msgid "CASSCF"
+msgstr "CASSCF"
+
+#: ../../source/contents/modelchemistries/autoci.md:105
+msgid "FIC-MRCI"
+msgstr "FIC-MRCI"
+
+#: ../../source/contents/modelchemistries/autoci.md:105
+msgid "FIC-CEPA(0)"
+msgstr "FIC-CEPA(0)"
+
+#: ../../source/contents/modelchemistries/autoci.md:105
+msgid "FIC-ACPF"
+msgstr "FIC-ACPF"
+
+#: ../../source/contents/modelchemistries/autoci.md:105
+msgid "FIC-AQCC"
+msgstr "FIC-AQCC"
+
+#: ../../source/contents/modelchemistries/autoci.md:105
+msgid "FIC-MRCC"
+msgstr "FIC-MRCC"
+
+#: ../../source/contents/modelchemistries/autoci.md:105
+msgid "Linearized"
+msgstr "线性化"
+
+#: ../../source/contents/modelchemistries/autoci.md:105
+msgid "RIC-MRCCSD"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:105
+msgid "FIC-DDCI3"
+msgstr "FIC-DDCI3"
+
+#: ../../source/contents/modelchemistries/autoci.md:105
+msgid "FIC-NEVPT2"
+msgstr "FIC-NEVPT2"
+
+#: ../../source/contents/modelchemistries/autoci.md:105
+#: ../../source/contents/modelchemistries/autoci.md:1286
+msgid "FIC-NEVPT3"
+msgstr "FIC-NEVPT3"
+
+#: ../../source/contents/modelchemistries/autoci.md:105
+#: ../../source/contents/modelchemistries/autoci.md:1292
+msgid "FIC-NEVPT4(SD)"
+msgstr "FIC-NEVPT4(SD)"
+
+#: ../../source/contents/modelchemistries/autoci.md:105
+#: ../../source/contents/modelchemistries/autoci.md:1346
+msgid "FIC-NEVPTX(SD)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:120
+msgid ""
+"If a multi-reference method is specified as a simple keyword, all "
+"information about reference spaces, number of roots etc.  is taken from the "
+"CASSCF module that is assumed to be run in advance.  More refined settings "
+"require the `%autoci` block in the input."
+msgstr ""
+"如果将多参考方法指定为简单关键字，则有关参考空间、根数等的所有信息均取自假定已预先运行过的 CASSCF 模块。更精细的设置需要在输入中使用 "
+"`%autoci` 块。"
+
+#: ../../source/contents/modelchemistries/autoci.md:127
+msgid "Analytic Nuclear Gradients with AUTOCI"
+msgstr "AUTOCI 的解析核梯度"
+
+#: ../../source/contents/modelchemistries/autoci.md:129
+#, python-brace-format
+msgid ""
+"Obtaining accurate geometries is crucial to computing molecular properties "
+"accurately. In order to perform geometry optimisations, the nuclear gradient"
+" is necessary and while this can easily be obtained using numerical finite "
+"difference methods, it is also quite costly. More importantly, perhaps, is "
+"the fact that numeric derivatives tend to become unstable. Therefore, being "
+"able to evaluate analytic gradients is of vital importance. Using the AGE, a"
+" general framework has been built that supports arbitrary-order CI, CC and "
+"MPn nuclear gradients (and other derivatives).{cite}`lechner2024code`"
+msgstr ""
+"获得精确的几何结构对于准确计算分子性质至关重要。进行几何优化需要核梯度，虽然利用数值有限差分方法很容易得到核梯度，但代价也相当高。或许更重要的是，数值导数往往容易变得不稳定。因此，能够计算解析梯度至关重要。借助"
+" AGE，已构建了一个支持任意阶 CI、CC 和 MPn 核梯度（以及其他导数）的通用框架。{cite}`lechner2024code`"
+
+#: ../../source/contents/modelchemistries/autoci.md:139
+msgid ""
+"An example is shown below how to optimise a geometry using AUTOCI's "
+"gradients at the CCSD level of theory"
+msgstr "下面示例展示如何在 CCSD 理论水平下使用 AUTOCI 的梯度进行几何优化"
+
+#: ../../source/contents/modelchemistries/autoci.md:152
+msgid ""
+"The analytic gradients can even be used to perform semi-numerical frequency "
+"calculations"
+msgstr "解析梯度甚至还可用于进行半数值的振动频率计算"
+
+#: ../../source/contents/modelchemistries/autoci.md:158
+#, python-brace-format
+msgid ""
+"For RHF- and UHF-based CC2, CCSD, CCSD(T), CC3 and CCSDT, ORCA 7 provides "
+"analytic nuclear gradients and electric dipole and quadrupole moments. For "
+"UHF references, the Fermi-contact and spin-dipolar hyperfine terms are also "
+"available from the spin density. The spin-orbit hyperfine term requires a "
+"response calculation and has the separate method coverage listed below. The "
+"electron spin-spin contribution to zero-field splitting uses the quintet "
+"density, as described in {ref}`sec:spectroscopyproperties.epr.d.autoci`. "
+"Unrelaxed or relaxed one-particle densities can be requested with `Density "
+"Unrelaxed` or `Density Relaxed`, respectively:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:175
+msgid ""
+"For geometry optimisations, both the unrelaxed and relaxed densities are "
+"computed automatically and do not need to be requested explicitly."
+msgstr "对于几何优化，未弛豫密度和弛豫密度都会自动计算，无需显式请求。"
+
+#: ../../source/contents/modelchemistries/autoci.md:178
+msgid "AUTOCI Response Properties via Analytic Derivatives"
+msgstr "基于解析导数的 AUTOCI 响应性质"
+
+#: ../../source/contents/modelchemistries/autoci.md:180
+msgid ""
+"The following coupled-cluster property combinations are available in ORCA 7."
+" First-order properties are included to distinguish density calculations "
+"from second-order response calculations."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:184
+msgid "Property"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:184
+msgid "Order"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:184
+msgid "Nuclear gradient"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:184
+#: ../../source/contents/modelchemistries/autoci.md:190
+#: ../../source/contents/modelchemistries/autoci.md:194
+#: ../../source/contents/modelchemistries/autoci.md:838
+#: ../../source/contents/modelchemistries/autoci.md:858
+#: ../../source/contents/modelchemistries/autoci.md:1794
+#: ../../source/contents/modelchemistries/autoci.md:1797
+msgid "1"
+msgstr "1"
+
+#: ../../source/contents/modelchemistries/autoci.md:184
+msgid "RHF, UHF"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:184
+msgid "Dipole and quadrupole moments"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:184
+msgid "Static dipole polarizability, length and velocity gauges"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:184
+#: ../../source/contents/modelchemistries/autoci.md:190
+#: ../../source/contents/modelchemistries/autoci.md:1782
+msgid "2"
+msgstr "2"
+
+#: ../../source/contents/modelchemistries/autoci.md:184
+msgid "GIAO nuclear shielding"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:184
+msgid "Nuclear spin-spin coupling $J$, FC only"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:190
+msgid "Disabled"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:190
+msgid "Not available"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:190
+msgid "Electronic g-tensor"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:190
+msgid "Hyperfine coupling, FC and SD"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:190
+msgid "Hyperfine coupling, SO"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:190
+msgid "Electron spin-spin zero-field splitting $D^{\\mathrm{SS}}$"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:196
+msgid ""
+"A check mark denotes availability in ORCA 7. Empty cells denote properties "
+"that are not available in this release. Static dipole–quadrupole and "
+"quadrupole–quadrupole polarizabilities are also available for RHF- and UHF-"
+"based CC2, CCSD, CCSD(T) and CC3. FC, SD and SO denote Fermi-contact, spin-"
+"dipolar and spin-orbit contributions, respectively. The FC-only $J$ "
+"implementation uses a UHF reference also for closed-shell molecules. "
+"Currently only CCSD is available for CC $J$ coupling: the CC2/CC3 unrelaxed "
+"formulation is disabled because of the known bug described in "
+"{ref}`sec:spectroscopyproperties.nmr.j.autoci`. The new $D^{\\mathrm{SS}}$ "
+"implementation does not provide the spin-orbit contribution to zero-field "
+"splitting."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:208
+#, python-brace-format
+msgid ""
+"Static electric polarizabilities support orbital-unrelaxed and orbital-"
+"relaxed treatments, subject to the current restriction that the CC2/CC3 "
+"unrelaxed formulation is disabled. The GIAO shielding examples use `Density "
+"Relaxed`. For CC g-tensors, the recommended protocol is orbital-unrelaxed "
+"CCSD with a common gauge origin at the spin-density center and the SOMF "
+"operator (`SOCFlags 1,4,4,0`). The explicit two-electron SOC treatment "
+"selected by `%autoci SOC2 true` is available only with a common gauge "
+"origin. See {ref}`sec:spectroscopyproperties.epr.g.autoci` for the input. "
+"GIAO calculations require fully analytic one- and two-electron GIAO "
+"integrals, which are selected by default for AUTOCI NMR/EPR."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:220
+msgid ""
+"The required equations and densities depend on the property and its "
+"formulation. First-order properties use unperturbed amplitudes, multipliers "
+"and effective densities. The asymmetric second-derivative formulation also "
+"uses amplitude and multiplier responses to one perturbation. Orbital-relaxed"
+" calculations include the relevant orbital-response and Z-vector "
+"contributions. Explicit two-electron property operators require two-particle"
+" densities or their responses even in an orbital-unrelaxed calculation."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:228
+msgid ""
+"ORCA-GRAF uses the conjugate-complete Lagrangian to treat the complex "
+"parameter dependence of magnetic response, including perturbative "
+"corrections such as CCSD(T). Conjugated amplitudes that enter such "
+"corrections are adjoined as independent parameters with their defining "
+"constraints before differentiation."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:235
+msgid "Unperturbed Parameters"
+msgstr "未微扰参数"
+
+#: ../../source/contents/modelchemistries/autoci.md:237
+#, python-brace-format
+msgid ""
+"The following equations illustrate conventional projected CCSD response "
+"theory, with $\\bar{H}=e^{-T}H e^{T}$ and $T=T_1+T_2$. CC2, CC3 and "
+"perturbatively corrected models require their own energy and constraint "
+"expressions; the displayed CCSD expressions are not definitions of those "
+"models. With the orbital constraints included, the conventional CCSD "
+"Lagrangian is written as in the [`MDCI` "
+"section](sec:modelchemistries.mdci.densities):"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:245
+msgid ""
+"L _{\\text{CC}} = \\langle \\Phi_{0}|\\bar{H}|\\Phi_{0}\\rangle\n"
+"                 + \\sum_{\\eta}\\lambda_{\\eta}\\langle \\Phi_{\\eta}|\\bar{H}|\\Phi_{0}\\rangle \n"
+"                 + \\sum_{ai}f _{ai}z _{ai}"
+msgstr ""
+"L _{\\text{CC}} = \\langle \\Phi_{0}|\\bar{H}|\\Phi_{0}\\rangle\n"
+"                 + \\sum_{\\eta}\\lambda_{\\eta}\\langle \\Phi_{\\eta}|\\bar{H}|\\Phi_{0}\\rangle \n"
+"                 + \\sum_{ai}f _{ai}z _{ai}"
+
+#: ../../source/contents/modelchemistries/autoci.md:251
+msgid ""
+"Equivalently, we could also express this Lagrangian in terms of density "
+"matrices:"
+msgstr "等价地，我们也可以用密度矩阵来表示该拉格朗日量："
+
+#: ../../source/contents/modelchemistries/autoci.md:253
+msgid ""
+"L _{\\text{CC}} = \\sum_{pq}h _{pq} \\frac{\\partial L_{\\text{CC}}}{\\partial h_{pq}} \\\\\n"
+"                 + \\sum_{pqrs}(pq|rs)\\frac{\\partial L_{\\text{CC}}}{\\partial (pq|rs)} \\\\ \n"
+"               = \\sum_{pq}h _{pq}D_{pq} + \\sum_{pqrs}(pq|rs)d_{pqrs}"
+msgstr ""
+"L _{\\text{CC}} = \\sum_{pq}h _{pq} \\frac{\\partial L_{\\text{CC}}}{\\partial h_{pq}} \\\\\n"
+"                 + \\sum_{pqrs}(pq|rs)\\frac{\\partial L_{\\text{CC}}}{\\partial (pq|rs)} \\\\ \n"
+"               = \\sum_{pq}h _{pq}D_{pq} + \\sum_{pqrs}(pq|rs)d_{pqrs}"
+
+#: ../../source/contents/modelchemistries/autoci.md:259
+msgid ""
+"in which the one- and two-body reduced density matrices (RDMs) could be "
+"decomposed into the amplitude and orbital contributions:"
+msgstr "其中单体和两体约化密度矩阵（RDM）可分解为振幅贡献和轨道贡献："
+
+#: ../../source/contents/modelchemistries/autoci.md:261
+#, python-brace-format
+msgid ""
+"D_{pq} = \\gamma_{pq} + z _{pq}\\delta_{pa}\\delta_{qi} \\\\\n"
+"d_{pqrs} = \\Gamma^{pr}_{qs} + z_{pq}\\sum_{k}\\left(\\delta_{pa}\\delta_{qi}\\delta_{rk}\\delta_{sk}\n"
+"                                                  -\\delta_{pa}\\delta_{qk}\\delta_{rk}\\delta_{si}\\right)"
+msgstr ""
+"D_{pq} = \\gamma_{pq} + z _{pq}\\delta_{pa}\\delta_{qi} \\\\\n"
+"d_{pqrs} = \\Gamma^{pr}_{qs} + z_{pq}\\sum_{k}\\left(\\delta_{pa}\\delta_{qi}\\delta_{rk}\\delta_{sk}\n"
+"                                                  -\\delta_{pa}\\delta_{qk}\\delta_{rk}\\delta_{si}\\right)"
+
+#: ../../source/contents/modelchemistries/autoci.md:267
+#, python-brace-format
+msgid ""
+"The above are known as the relaxed 1- and 2-RDMs, since the terms involving "
+"the $z_{pq}$ arise due to [orbital "
+"relaxation](sec:modelchemistries.autoci.autociresp.relaxation). The CC "
+"amplitude contributions (a.k.a. the unrelaxed 1- and 2-RDMs) are defined as:"
+msgstr ""
+"以上称为弛豫的 1-RDM 和 2-RDM，因为涉及 $z_{pq}$ "
+"的项源于[轨道弛豫](sec:modelchemistries.autoci.autociresp.relaxation)。CC 振幅贡献（又称未弛豫的"
+" 1-RDM 和 2-RDM）定义为："
+
+#: ../../source/contents/modelchemistries/autoci.md:270
+#, python-brace-format
+msgid ""
+"\\gamma_{pq} = \\langle \\Phi_{0}|(1+\\Lambda)e^{-T}E^{p}_{q}e^{T}|\\Phi_{0} \\rangle \\\\\n"
+"\\Gamma^{pr}_{qs} = \\langle \\Phi_{0}|(1+\\Lambda)e^{-T}\\left(E^{p}_{q}E^{r}_{s}-E^{p}_{s}\\delta_{rq}\\right)e^{T}|\\Phi_{0} \\rangle"
+msgstr ""
+"\\gamma_{pq} = \\langle \\Phi_{0}|(1+\\Lambda)e^{-T}E^{p}_{q}e^{T}|\\Phi_{0} \\rangle \\\\\n"
+"\\Gamma^{pr}_{qs} = \\langle \\Phi_{0}|(1+\\Lambda)e^{-T}\\left(E^{p}_{q}E^{r}_{s}-E^{p}_{s}\\delta_{rq}\\right)e^{T}|\\Phi_{0} \\rangle"
+
+#: ../../source/contents/modelchemistries/autoci.md:275
+#, python-brace-format
+msgid ""
+"These quantities depend on the CC amplitudes $t_{\\eta}$ and Lagrange "
+"multipliers $\\lambda_{\\eta}$, for which we need to solve the amplitude- "
+"and $\\Lambda$-equations:"
+msgstr ""
+"这些量依赖于 CC 振幅 $t_{\\eta}$ 和拉格朗日乘子 $\\lambda_{\\eta}$，为此需要求解振幅方程和 $\\Lambda$ "
+"方程："
+
+#: ../../source/contents/modelchemistries/autoci.md:277
+msgid ""
+"\\langle \\Phi_{\\eta}|\\bar{H}| \\Phi_{0}\\rangle = 0 \\\\\n"
+"\\langle \\Phi_{0}|(1+\\Lambda)(\\bar{H}-E_{\\text{CC}})|\\Phi_{\\eta}\\rangle = 0"
+msgstr ""
+"\\langle \\Phi_{\\eta}|\\bar{H}| \\Phi_{0}\\rangle = 0 \\\\\n"
+"\\langle \\Phi_{0}|(1+\\Lambda)(\\bar{H}-E_{\\text{CC}})|\\Phi_{\\eta}\\rangle = 0"
+
+#: ../../source/contents/modelchemistries/autoci.md:283
+msgid "Perturbed Parameters"
+msgstr "微扰参数"
+
+#: ../../source/contents/modelchemistries/autoci.md:285
+msgid ""
+"For stationary Lagrangian derivatives, Wigner's $2n+1$ rule specifies that "
+"wavefunction parameters through order $n$ suffice for energy derivatives "
+"through order $2n+1$. The corresponding $2n+2$ rule applies to the Lagrange "
+"multipliers. The CC Lagrangian is stationary at the solution of the "
+"amplitude and multiplier equations; this stationarity does not provide a "
+"Rayleigh–Ritz upper bound."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:292
+#, python-brace-format
+msgid ""
+"ORCA-GRAF implements symmetric and asymmetric second-derivative "
+"formulations. Their computational cost depends on the number of components "
+"of each perturbation. For the CCSD illustration, the symmetric expression "
+"for two perturbations $x$ and $y$ is given below. The displayed expressions "
+"describe the correlation contribution at fixed orbitals; orbital-response "
+"contributions are discussed in "
+"{ref}`sec:modelchemistries.autoci.autociresp.relaxation`."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:300
+msgid ""
+"\\frac{\\mathrm{d} ^{2}E}{\\mathrm{d} x \\mathrm{d} y}\n"
+"= \\langle \\Phi_{0}|(1+\\Lambda)e^{-T}\\frac{\\partial ^{2}H}{\\partial x \\partial y}e^{T}|\\Phi_{0}\\rangle \\\\\n"
+"+ \\langle \\Phi_{0}|(1+\\Lambda)\\left[e^{-T}\\frac{\\partial H}{\\partial x}e^{T},\\frac{\\mathrm{d} T}{\\mathrm{d} y}\\right]|\\Phi_{0}\\rangle \\\\\n"
+"+ \\langle \\Phi_{0}|(1+\\Lambda)\\left[e^{-T}\\frac{\\partial H}{\\partial y}e^{T},\\frac{\\mathrm{d} T}{\\mathrm{d} x}\\right]|\\Phi_{0}\\rangle \\\\\n"
+"+ \\langle \\Phi_{0}|(1+\\Lambda)\\left[\\left[e^{-T}H e^{T}, \\frac{\\mathrm{d} T}{\\mathrm{d} x}\\right],\\frac{\\mathrm{d} T}{\\mathrm{d} y}\\right]|\\Phi_{0}\\rangle"
+msgstr ""
+"\\frac{\\mathrm{d} ^{2}E}{\\mathrm{d} x \\mathrm{d} y}\n"
+"= \\langle \\Phi_{0}|(1+\\Lambda)e^{-T}\\frac{\\partial ^{2}H}{\\partial x \\partial y}e^{T}|\\Phi_{0}\\rangle \\\\\n"
+"+ \\langle \\Phi_{0}|(1+\\Lambda)\\left[e^{-T}\\frac{\\partial H}{\\partial x}e^{T},\\frac{\\mathrm{d} T}{\\mathrm{d} y}\\right]|\\Phi_{0}\\rangle \\\\\n"
+"+ \\langle \\Phi_{0}|(1+\\Lambda)\\left[e^{-T}\\frac{\\partial H}{\\partial y}e^{T},\\frac{\\mathrm{d} T}{\\mathrm{d} x}\\right]|\\Phi_{0}\\rangle \\\\\n"
+"+ \\langle \\Phi_{0}|(1+\\Lambda)\\left[\\left[e^{-T}H e^{T}, \\frac{\\mathrm{d} T}{\\mathrm{d} x}\\right],\\frac{\\mathrm{d} T}{\\mathrm{d} y}\\right]|\\Phi_{0}\\rangle"
+
+#: ../../source/contents/modelchemistries/autoci.md:308
+msgid ""
+"which is known as the \"symmetric\" expression, satisfying both the $2n+1$ "
+"and $2n+2$ rules. However, the following \"asymmetric\" expression might be "
+"preferred for mixed derivatives:"
+msgstr "该式称为“对称”表达式，同时满足 $2n+1$ 和 $2n+2$ 规则。但对于混合导数，下面的“非对称”表达式可能更可取："
+
+#: ../../source/contents/modelchemistries/autoci.md:311
+msgid ""
+"\\frac{\\mathrm{d} ^{2}E}{\\mathrm{d} x \\mathrm{d} y} \\\\\n"
+"= \\langle \\Phi_{0}|(1+\\Lambda)e^{-T}\\frac{\\partial ^{2}H}{\\partial x \\partial y}e^{T}|\\Phi_{0}\\rangle \\\\\n"
+"+ \\langle \\Phi_{0}|(1+\\Lambda)\\left[e^{-T}\\frac{\\partial H}{\\partial x}e^{T},\\frac{\\mathrm{d} T}{\\mathrm{d} y}\\right]|\\Phi_{0}\\rangle \\\\\n"
+"+ \\langle \\Phi_{0}|\\frac{\\mathrm{d} \\Lambda}{\\mathrm{d}y}e ^{-T}\\frac{\\partial H}{\\partial x}e ^{T}|\\Phi_{0}\\rangle"
+msgstr ""
+"\\frac{\\mathrm{d} ^{2}E}{\\mathrm{d} x \\mathrm{d} y} \\\\\n"
+"= \\langle \\Phi_{0}|(1+\\Lambda)e^{-T}\\frac{\\partial ^{2}H}{\\partial x \\partial y}e^{T}|\\Phi_{0}\\rangle \\\\\n"
+"+ \\langle \\Phi_{0}|(1+\\Lambda)\\left[e^{-T}\\frac{\\partial H}{\\partial x}e^{T},\\frac{\\mathrm{d} T}{\\mathrm{d} y}\\right]|\\Phi_{0}\\rangle \\\\\n"
+"+ \\langle \\Phi_{0}|\\frac{\\mathrm{d} \\Lambda}{\\mathrm{d}y}e ^{-T}\\frac{\\partial H}{\\partial x}e ^{T}|\\Phi_{0}\\rangle"
+
+#: ../../source/contents/modelchemistries/autoci.md:318
+msgid ""
+"In this way, we solve the perturbed $T$ and $\\Lambda$ equations subject to "
+"only a single perturbation.  For NMR shielding this means we can solve these"
+" equations only for the magnetic-field perturbation and there are $3$ "
+"equations for $\\mathrm{d} T/\\mathrm{d} B_{i}$ and $3$ for $\\mathrm{d} "
+"\\Lambda/\\mathrm{d} B_{i}$. If we were to use the first \"symmetric\" "
+"expression,  although we could save some effort by not having to solve for "
+"any perturbed $\\Lambda$, we still need to solve for perturbed $T$, subject "
+"to both the magnetic-field perturbation ($3$ equations) and the nuclear "
+"magnetic moment perturbation ($3N_{\\text{atoms}}$ equations)."
+msgstr ""
+"这样，我们只需在单一微扰下求解微扰的 $T$ 和 $\\Lambda$ "
+"方程。对于核磁共振屏蔽，这意味着只需针对磁场微扰求解这些方程：$\\mathrm{d} T/\\mathrm{d} B_{i}$ 有 $3$ "
+"个方程，$\\mathrm{d} \\Lambda/\\mathrm{d} B_{i}$ 也有 $3$ "
+"个。如果使用第一个“对称”表达式，虽然可以省去求解任何微扰 $\\Lambda$ 的工作量，但仍需求解微扰 $T$，且要同时涉及磁场微扰（$3$ "
+"个方程）和核磁矩微扰（$3N_{\\text{atoms}}$ 个方程）。"
+
+#: ../../source/contents/modelchemistries/autoci.md:325
+msgid ""
+"To obtain the equations for perturbed $T$ and $\\Lambda$, we differentiate "
+"the unperturbed equations, w.r.t. external perturbation $\\chi$"
+msgstr "为得到微扰 $T$ 和 $\\Lambda$ 的方程，我们将未微扰方程对外部微扰 $\\chi$ 求导"
+
+#: ../../source/contents/modelchemistries/autoci.md:328
+msgid ""
+"  \\frac{\\partial}{\\partial\\chi} \\langle \\Phi_{\\eta}|\\bar{H}|\\Phi_{0}\\rangle = 0 \\\\ \n"
+"  \\frac{\\partial}{\\partial\\chi} \\langle\n"
+"\\Phi_{0}|(1+\\Lambda)(\\bar{H}-E_{\\text{CC}})|\\Phi_{\\eta}\\rangle = 0"
+msgstr ""
+"  \\frac{\\partial}{\\partial\\chi} \\langle \\Phi_{\\eta}|\\bar{H}|\\Phi_{0}\\rangle = 0 \\\\ \n"
+"  \\frac{\\partial}{\\partial\\chi} \\langle\n"
+"\\Phi_{0}|(1+\\Lambda)(\\bar{H}-E_{\\text{CC}})|\\Phi_{\\eta}\\rangle = 0"
+
+#: ../../source/contents/modelchemistries/autoci.md:334
+msgid ""
+"Then we build the perturbed 1- and 2-RDMs, by taking derivative of the "
+"unperturbed expressions:"
+msgstr "然后，通过对未微扰表达式求导来构造微扰的 1-RDM 和 2-RDM："
+
+#: ../../source/contents/modelchemistries/autoci.md:336
+msgid ""
+" \\frac{\\partial\\gamma_{pq}}{\\partial\\chi}      = \\frac{\\partial}{\\partial\\chi}\\langle \\Phi_{0}|(1+\\Lambda)e^{-T}E^{p}_{q}e^{T}|\\Phi_{0} \\rangle \\\\\n"
+" \\frac{\\partial\\Gamma^{pr}_{qs}}{\\partial\\chi} = \\frac{\\partial}{\\partial\\chi}\\langle \\Phi_{0}|(1+\\Lambda)e^{-T}\\left(E^{p}_{q}E^{r}_{s}-E^{p}_{s}\\delta_{rq}\\right)e^{T}|\\Phi_{0} \\rangle"
+msgstr ""
+" \\frac{\\partial\\gamma_{pq}}{\\partial\\chi}      = \\frac{\\partial}{\\partial\\chi}\\langle \\Phi_{0}|(1+\\Lambda)e^{-T}E^{p}_{q}e^{T}|\\Phi_{0} \\rangle \\\\\n"
+" \\frac{\\partial\\Gamma^{pr}_{qs}}{\\partial\\chi} = \\frac{\\partial}{\\partial\\chi}\\langle \\Phi_{0}|(1+\\Lambda)e^{-T}\\left(E^{p}_{q}E^{r}_{s}-E^{p}_{s}\\delta_{rq}\\right)e^{T}|\\Phi_{0} \\rangle"
+
+#: ../../source/contents/modelchemistries/autoci.md:341
+msgid ""
+"The expressions and numerical routines are produced by the code generator. "
+"For a fixed correlation method and reference, the amplitude-response "
+"Jacobian is shared by the electric and magnetic perturbations. The "
+"perturbation integrals and the treatment of orbital relaxation determine the"
+" right-hand side. Sharing this Jacobian does not imply that different "
+"properties have the same right-hand side or response solution."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:348
+msgid ""
+"Two-particle densities enter orbital relaxation and contractions with "
+"explicit two-electron derivative integrals. In particular, the explicit two-"
+"electron SOC contribution to a g-tensor requires the corresponding two-"
+"particle density response. Its use is not restricted to orbital-relaxed "
+"calculations."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:355
+msgid "Orbital Relaxation"
+msgstr "轨道弛豫"
+
+#: ../../source/contents/modelchemistries/autoci.md:356
+msgid ""
+"By including the orbital relaxation effect into property calculations, we "
+"essentially allow the MO to respond to external perturbations. This leads to"
+" the following parameterization of MO coeffcients:"
+msgstr "在性质计算中包含轨道弛豫效应，实质上是让 MO 响应外部微扰。这导致 MO 系数的如下参数化："
+
+#: ../../source/contents/modelchemistries/autoci.md:360
+#, python-brace-format
+msgid "\\mathbf{C}(\\chi) = \\mathbf{C}(0) \\mathbf{U}(\\chi)"
+msgstr "\\mathbf{C}(\\chi) = \\mathbf{C}(0) \\mathbf{U}(\\chi)"
+
+#: ../../source/contents/modelchemistries/autoci.md:364
+msgid "then MO derivatives could be written as:"
+msgstr "则 MO 的导数可写为："
+
+#: ../../source/contents/modelchemistries/autoci.md:366
+msgid ""
+"\\mathbf{C}^{\\chi}\\equiv \\frac{\\partial \\mathbf{C}(\\chi)}{\\partial \\chi}\n"
+"= \\mathbf{C}(0) \\frac{\\partial \\mathbf{U}(\\chi)}{\\partial \\chi} \\equiv \\mathbf{C}\n"
+"\\mathbf{U}^{\\chi}"
+msgstr ""
+"\\mathbf{C}^{\\chi}\\equiv \\frac{\\partial \\mathbf{C}(\\chi)}{\\partial \\chi}\n"
+"= \\mathbf{C}(0) \\frac{\\partial \\mathbf{U}(\\chi)}{\\partial \\chi} \\equiv \\mathbf{C}\n"
+"\\mathbf{U}^{\\chi}"
+
+#: ../../source/contents/modelchemistries/autoci.md:372
+#, python-brace-format
+msgid ""
+"where $\\mathbf{U}^{\\chi}$ are solutions to the "
+"[CPSCF](sec:essentials.cpscf) equations. For unrelaxed calculations the MO "
+"coefficients are always $\\mathbf{C}(0)$. In relaxed calculations, the MO "
+"response enters relevant CC equations in two ways."
+msgstr ""
+"其中 $\\mathbf{U}^{\\chi}$ 是 [CPSCF](sec:essentials.cpscf) 方程的解。对于未弛豫计算，MO "
+"系数始终为 $\\mathbf{C}(0)$。在弛豫计算中，MO 响应以两种方式进入相应的 CC 方程。"
+
+#: ../../source/contents/modelchemistries/autoci.md:376
+msgid ""
+"First, as described "
+"[above](sec:modelchemistries.autoci.autociresp.perturbed), for second-order "
+"response properties (like polarizabilities, NMR shielding, etc.) we need to "
+"solve the first-order $T$ and $\\Lambda$ equations. Within a relaxed scheme,"
+" any derivative integrals (Fock, ERI, etc.) entering the CC equations "
+"contain CPSCF contributions. For example:"
+msgstr ""
+"首先，如[上文](sec:modelchemistries.autoci.autociresp.perturbed)所述，对于二阶响应性质（如极化率、核磁共振屏蔽等），需要求解一阶"
+" $T$ 和 $\\Lambda$ 方程。在弛豫方案中，进入 CC 方程的任何导数积分（Fock、ERI 等）都包含 CPSCF 贡献。例如："
+
+#: ../../source/contents/modelchemistries/autoci.md:382
+#, python-brace-format
+msgid ""
+"\\frac{\\partial (pq|rs)}{\\partial \\chi} = \\\\\n"
+"\\sum_{\\mu\\nu\\kappa\\tau}C_{\\mu p}C_{\\nu q} \\frac{\\partial (\\mu\\nu|\\kappa\\tau)}{\\partial \\chi}C_{\\kappa r}C_{\\tau s} \\\\\n"
+"+ \\sum_{\\mu\\nu\\kappa\\tau}C_{\\mu p}^{\\chi}C_{\\nu q}(\\mu\\nu|\\kappa\\tau)C_{\\kappa r}C_{\\tau s} \\\\\n"
+"+ \\sum_{\\mu\\nu\\kappa\\tau}C_{\\mu p}C_{\\nu q}^{\\chi}(\\mu\\nu|\\kappa\\tau)C_{\\kappa r}C_{\\tau s} \\\\\n"
+"+ \\sum_{\\mu\\nu\\kappa\\tau}C_{\\mu p}C_{\\nu q}(\\mu\\nu|\\kappa\\tau)C_{\\kappa r}^{\\chi}C_{\\tau s} \\\\\n"
+"+ \\sum_{\\mu\\nu\\kappa\\tau}C_{\\mu p}C_{\\nu q}(\\mu\\nu|\\kappa\\tau)C_{\\kappa r}C_{\\tau s}^{\\chi}"
+msgstr ""
+"\\frac{\\partial (pq|rs)}{\\partial \\chi} = \\\\\n"
+"\\sum_{\\mu\\nu\\kappa\\tau}C_{\\mu p}C_{\\nu q} \\frac{\\partial (\\mu\\nu|\\kappa\\tau)}{\\partial \\chi}C_{\\kappa r}C_{\\tau s} \\\\\n"
+"+ \\sum_{\\mu\\nu\\kappa\\tau}C_{\\mu p}^{\\chi}C_{\\nu q}(\\mu\\nu|\\kappa\\tau)C_{\\kappa r}C_{\\tau s} \\\\\n"
+"+ \\sum_{\\mu\\nu\\kappa\\tau}C_{\\mu p}C_{\\nu q}^{\\chi}(\\mu\\nu|\\kappa\\tau)C_{\\kappa r}C_{\\tau s} \\\\\n"
+"+ \\sum_{\\mu\\nu\\kappa\\tau}C_{\\mu p}C_{\\nu q}(\\mu\\nu|\\kappa\\tau)C_{\\kappa r}^{\\chi}C_{\\tau s} \\\\\n"
+"+ \\sum_{\\mu\\nu\\kappa\\tau}C_{\\mu p}C_{\\nu q}(\\mu\\nu|\\kappa\\tau)C_{\\kappa r}C_{\\tau s}^{\\chi}"
+
+#: ../../source/contents/modelchemistries/autoci.md:391
+msgid "For unrelaxed calculations the last 4 terms are zero."
+msgstr "对于未弛豫计算，最后 4 项为零。"
+
+#: ../../source/contents/modelchemistries/autoci.md:393
+msgid ""
+"Second, the relaxed densities include the $z$-vector contribution associated"
+" with the HF orbital constraints. The correlated energy is not stationary "
+"with respect to occupied–virtual rotations of the HF orbitals. A $z$-vector "
+"equation accounts for this dependence in a first derivative without solving "
+"a separate orbital-response equation for each nuclear displacement. It is an"
+" adjoint [CPSCF](sec:essentials.cpscf) equation:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:401
+msgid "\\left(\\mathbf{A}^{\\mathrm{SCF}}\\right)^T\\mathbf{z} = \\mathbf{X}"
+msgstr "\\left(\\mathbf{A}^{\\mathrm{SCF}}\\right)^T\\mathbf{z} = \\mathbf{X}"
+
+#: ../../source/contents/modelchemistries/autoci.md:405
+msgid ""
+"where $\\mathbf{A}^{\\mathrm{SCF}}$ is the CPSCF matrix and $\\mathbf{X}$ is"
+" the negative occupied–virtual orbital gradient of the amplitude and "
+"multiplier part of $L_{\\mathrm{CC}}$. In the asymmetric orbital-relaxed "
+"second-derivative formulation, the response of this equation is also "
+"required."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:410
+#, python-brace-format
+msgid ""
+"The choice between orbital-unrelaxed and orbital-relaxed properties is "
+"property dependent. The NMR shielding examples use the relaxed treatment. "
+"The recommended CC g-tensor protocol uses unrelaxed CCSD, a common gauge "
+"origin at the spin-density center and SOMF, as specified in "
+"{ref}`sec:spectroscopyproperties.epr.g.autoci`."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:416
+#, python-brace-format
+msgid ""
+"Orbital relaxation here refers to the response of the HF reference orbitals "
+"to the perturbation. The orbitals are not optimized with respect to the "
+"correlated energy, as they would be in orbital-optimized coupled-cluster "
+"methods (see {ref}`sec:modelchemistries.mdci.densities`)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:423
+msgid "Input Options"
+msgstr "输入选项"
+
+#: ../../source/contents/modelchemistries/autoci.md:424
+msgid ""
+"The input parameters for the wavefunctions are controlled by the "
+"[`%autoci`](sec:modelchemistries.autoci.keywords) block, while the property-"
+"related parameters are controlled by respective property blocks,  like "
+"[`elprop`](sec:spectroscopyproperties.elprop.keywords) and  "
+"[`eprnmr`](sec:spectroscopyproperties.properties.eprnmr). Some useful "
+"options are gathered below."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:467
+msgid ""
+"The CC multiplier and response equations have separate solver selectors:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:469
+msgid "Keyword in `%autoci`"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:469
+msgid "Available solvers"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:469
+msgid "Equation"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:469
+#: ../../source/contents/modelchemistries/autoci.md:1772
+msgid "`LambdaSolver`"
+msgstr "`LambdaSolver`"
+
+#: ../../source/contents/modelchemistries/autoci.md:471
+#: ../../source/contents/modelchemistries/autoci.md:1773
+msgid "`DIIS`, `POPLE`, `BHP22`"
+msgstr "`DIIS`, `POPLE`, `BHP22`"
+
+#: ../../source/contents/modelchemistries/autoci.md:471
+msgid "Unperturbed CC multipliers"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:471
+#: ../../source/contents/modelchemistries/autoci.md:1775
+msgid "`RespSolver`"
+msgstr "`RespSolver`"
+
+#: ../../source/contents/modelchemistries/autoci.md:472
+#: ../../source/contents/modelchemistries/autoci.md:1776
+msgid "`DIIS`, `POPLE`, `BHP22`, `GMRES`"
+msgstr "`DIIS`, `POPLE`, `BHP22`, `GMRES`"
+
+#: ../../source/contents/modelchemistries/autoci.md:472
+msgid "CC response"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:474
+msgid ""
+"`BHP22` selects the Davidson-type linear solver. Pople is the default "
+"response solver. ORCA 7 improves the control of numerical noise associated "
+"with permutational symmetry in the iterative transformations. This also "
+"improves convergence with the existing Pople solver, particularly for "
+"difficult UHF magnetic-response calculations. GMRES is an alternative for "
+"non-Hermitian response equations when convergence is difficult:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:488
+#, python-brace-format, python-format
+msgid ""
+"These selectors control the CC equations. The `Solver` keywords in `%elprop`"
+" and `%eprnmr` control the CPSCF equations. The quintet-density and explicit"
+" two-electron SOC options are described in "
+"{ref}`sec:spectroscopyproperties.epr.d.autoci` and "
+"{ref}`sec:spectroscopyproperties.epr.g.autoci`, respectively."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:495
+msgid "Input Examples"
+msgstr "输入示例"
+
+#: ../../source/contents/modelchemistries/autoci.md:497
+msgid "Highly accurate NMR shielding for HF:"
+msgstr "HF 分子的高精度核磁共振屏蔽："
+
+#: ../../source/contents/modelchemistries/autoci.md:522
+#, python-brace-format
+msgid ""
+"The recommended unrelaxed CCSD/common-gauge/SOMF input is given in "
+"{ref}`sec:spectroscopyproperties.epr.g.autoci`. The following example "
+"instead illustrates an orbital-relaxed GIAO-CCSD(T) g-tensor for NH with the"
+" effective nuclear-charge SOC operator (see "
+"{ref}`sec:spectroscopyproperties.soc`):"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:554
+#, python-format
+msgid "For the SOMF operator, replace the `%rel` block with:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:564
+msgid "Excited States with EOM-CCSD"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:566
+#, python-brace-format
+msgid ""
+"The EOM-CCSD method is implemented within ORCA-AGE. In this framework, "
+"excited state energy, absorption intensity, analytic nuclear gradient, "
+"excited-state geometry optimization and numerical frequencies from the "
+"analytic gradient can be obtained. Both RHF and UHF references are available"
+" for the mentioned features. The implementation follows the theory described"
+" in Refs. "
+"{cite}`stantonbartlett1993eomcc,stanton1993grad,kallaygauss2004eomprop`."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:568
+msgid ""
+"The method can be requested on the simple input line or through `CIType`:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:580
+msgid ""
+"This module is independent of the EOM-CCSD implementation in `%mdci` (see "
+"[Excited States via EOM-CCSD](sec:spectroscopyproperties.eom)). The two use "
+"different keywords and blocks."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:583
+msgid "Excited State Wavefunction and Energy"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:585
+msgid ""
+"The number of excited states to be solved can be set using `NRoots`. AUTOCI-"
+"EOM-CCSD is triggered after an AUTOCI CCSD ground state calculation. The "
+"CCSD step is controlled by keywords `STol`, `ETol`, `MaxIter`, `MaxDIIS`, "
+"and `DIISStartIter` while the EOMCCSD step uses keywords `EOMCC_RTol`, "
+"`MaxIter` and `EOMCC_MaxDim`. These are explained below in the keyword "
+"section."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:587
+#, python-brace-format
+msgid ""
+"For a closed-shell molecule, an RHF reference gives only singlet excited "
+"states, while a UHF reference gives both singlets and triplets. A simple "
+"example using the water molecule is shown below. With an RHF reference, five"
+" singlet excited states are requested, and if triplet states are desired, "
+"then a UHF reference could be used. For open-shell molecules, a UHF "
+"reference is the only available option (see the NH₂ example with doublet "
+"ground state in {ref}`sec:modelchemistries.autoci.eomcc.absorption`). AUTOCI"
+" EOM-CCSD based features do not support Frozen core approximation and "
+"correlates all electrons, thus input should be limited with the usage of "
+"keyword `NoFrozenCore`."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:732
+msgid "One-photon Absorption Spectrum"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:734
+msgid ""
+"AUTOCI EOMCCSD is connected to the One Photon Spectroscopy (OPS) tool (see "
+"[One Photon Spectroscopy](sec:spectroscopyproperties.ops)).  A spectrum run "
+"solves the ground-state lambda equations and the left-hand eigenvectors "
+"corresponding to the right-hand eigenvector solution (an energy-only run "
+"solves the right-hand eigenvectors). It then builds the right and left "
+"transition densities from the ground state to each excited state root. These"
+" transition density matrices are then fed to the OPS tool to obtain the "
+"moments and the absorption intensities. Also to be mentioned, the transition"
+" moments in the one-photon spectrum are unrelaxed, the response of the "
+"cluster amplitudes are not included."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:737
+msgid ""
+"To compute the UV/Vis absorption spectrum, set `DoUV true` in the `OPS` sub-"
+"block of `%autoci`. Below is an input and output snippet for the absorption "
+"spectrum of the open-shell molecule NH₂."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:782
+msgid "Excited-State Geometry Optimization"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:784
+msgid ""
+"EOMCCSD analytical gradients can be computed here in the AUTOCI module. "
+"Gradients and geometry optimizations are set up the same way as for "
+"[CIS/RPA/TDDFT Excited State Geometry "
+"Optimization](sec:spectroscopyproperties.tddft.geometry). To compute the "
+"gradient for a higher excited state, `NRoots` excited states are computed, "
+"and the state of interest is selected using `IRoot`. Because the target "
+"state must be among the computed roots, `NRoots` must be at least `IRoot`."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:793
+msgid ""
+"For a gradient run, `NRoots` R eigenvectors are computed along with their "
+"corresponding L eigenvectors. Then, for the selected state through `IRoot`, "
+"relaxed 1- and 2-particle densities are computed. Both the ground-state CCSD"
+" T amplitudes and the molecular orbitals are relaxed. T Amplitude relaxation"
+" part is solved using DIIS solver same as CCSD, therefore uses the same "
+"keywords as CCSD (`STol`, `MaxIter`, `MaxDIIS`, and `DIISStartIter`). For "
+"the orbital relaxation part, the convergence tolerance for the CP-SCF "
+"equations can be set as"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:801
+msgid ""
+"The energy order of the excited states can change along the geometry "
+"iterations, so the same root index may not refer to the same state "
+"throughout an optimization. The orbital order can also change, so the R "
+"coefficients and T amplitudes cannot be compared directly between geometries"
+" either. `FollowIRoot` (default `true`) therefore tracks the state based on "
+"similarity of transition densities between geometries. At the first "
+"geometry, the requested `IRoot` is used. At each later geometry, `IRoot` is "
+"set to the root whose right and left transition densities overlap most with "
+"those of the previous geometry. `FIRSThresh` (default 0.5) is the minimum "
+"accepted overlap. If no root reaches it, the previous `IRoot` and the saved "
+"densities are kept. The following is an input example for an excited state "
+"geometry optimization run."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:824
+#: ../../source/contents/modelchemistries/autoci.md:1679
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/modelchemistries/autoci.md:829
+msgid "`%autoci` Block Input Keywords for EOM Excited States."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:833
+#: ../../source/contents/modelchemistries/autoci.md:1717
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/modelchemistries/autoci.md:834
+msgid "Default"
+msgstr "默认值"
+
+#: ../../source/contents/modelchemistries/autoci.md:835
+#: ../../source/contents/modelchemistries/autoci.md:1718
+msgid "Options"
+msgstr "选项"
+
+#: ../../source/contents/modelchemistries/autoci.md:836
+#: ../../source/contents/modelchemistries/autoci.md:1719
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/modelchemistries/autoci.md:837
+#: ../../source/contents/modelchemistries/autoci.md:1796
+msgid "`NRoots`"
+msgstr "`NRoots`"
+
+#: ../../source/contents/modelchemistries/autoci.md:840
+msgid "`NRoots` excited states are computed"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:841
+#: ../../source/contents/modelchemistries/autoci.md:1766
+msgid "`MaxIter`"
+msgstr "`MaxIter`"
+
+#: ../../source/contents/modelchemistries/autoci.md:842
+#: ../../source/contents/modelchemistries/autoci.md:1767
+msgid "50"
+msgstr "50"
+
+#: ../../source/contents/modelchemistries/autoci.md:844
+msgid ""
+"Maximum number of iterations for the Davidson diagonalization algorithm"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:845
+msgid "`EOMCC_Guess`"
+msgstr "`EOMCC_Guess`"
+
+#: ../../source/contents/modelchemistries/autoci.md:846
+msgid "`CIS`"
+msgstr "`CIS`"
+
+#: ../../source/contents/modelchemistries/autoci.md:847
+msgid "`CIS`, `ORBEDIFF`"
+msgstr "`CIS`, `ORBEDIFF`"
+
+#: ../../source/contents/modelchemistries/autoci.md:848
+msgid "Guess vectors"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:849
+msgid "`EOMCC_MaxDim`"
+msgstr "`EOMCC_MaxDim`"
+
+#: ../../source/contents/modelchemistries/autoci.md:850
+msgid "10"
+msgstr "10"
+
+#: ../../source/contents/modelchemistries/autoci.md:852
+msgid "Sets the Davidson expansion space i.e., `EOMCC_MaxDim` * `NRoots`"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:853
+msgid "`EOMCC_RTol`"
+msgstr "`EOMCC_RTol`"
+
+#: ../../source/contents/modelchemistries/autoci.md:854
+msgid "1e-5"
+msgstr "1e-5"
+
+#: ../../source/contents/modelchemistries/autoci.md:856
+msgid "Residual convergence tolerance"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:857
+msgid "`IRoot`"
+msgstr "`IRoot`"
+
+#: ../../source/contents/modelchemistries/autoci.md:859
+msgid "`1` … `NRoots`"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:860
+msgid "The state to be optimized"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:861
+msgid "`FollowIRoot`"
+msgstr "`FollowIRoot`"
+
+#: ../../source/contents/modelchemistries/autoci.md:862
+msgid "true"
+msgstr "true"
+
+#: ../../source/contents/modelchemistries/autoci.md:863
+msgid "true/false"
+msgstr "true/false"
+
+#: ../../source/contents/modelchemistries/autoci.md:864
+msgid "Update `IRoot` from the transition-density overlap"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:865
+msgid "`FIRSThresh`"
+msgstr "`FIRSThresh`"
+
+#: ../../source/contents/modelchemistries/autoci.md:866
+#: ../../source/contents/modelchemistries/autoci.md:1758
+msgid "0.5"
+msgstr "0.5"
+
+#: ../../source/contents/modelchemistries/autoci.md:868
+msgid "Follow IRoot overlap threshold"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:872
+msgid "Fully Internally Contracted MRCI (FIC-MRCI)"
+msgstr "完全内部收缩 MRCI（FIC-MRCI）"
+
+#: ../../source/contents/modelchemistries/autoci.md:876
+msgid ""
+"Starting point for any multireference approach is a reference wavefunction "
+"that consists of multiple determinants or configurations state functions "
+"(CSFs). In many instances this is the complete active space SCF (CASSCF) "
+"wavefunction. In the uncontracted MRCI approach, as implemented in the "
+"`orca_mrci` module, the wavefunction is expanded in terms of excited CSFs "
+"that are generated by considering excitations with respect to all reference "
+"CSFs. The methodology scales with the number of reference CSFs and hence is "
+"restricted to small reference spaces. Moreover, the configuration driven "
+"algorithm used in `orca_mrci` keeps all integrals in memory, which further "
+"limits the overall size of the molecule."
+msgstr ""
+"任何多参考方法的出发点都是一个由多个行列式或组态态函数（CSF）组成的参考波函数。在许多情况下，这就是完全活性空间自洽场（CASSCF）波函数。在未收缩"
+" MRCI 方法（如 `orca_mrci` 模块中的实现）中，波函数用激发 CSF 展开，这些激发 CSF 通过考虑相对于所有参考 CSF "
+"的激发来生成。该方法的计算标度随参考 CSF 数目增长，因此仅限于较小的参考空间。此外，`orca_mrci` "
+"中采用的组态驱动算法将所有积分保存在内存中，这进一步限制了分子体系的总体大小。"
+
+#: ../../source/contents/modelchemistries/autoci.md:888
+#, python-brace-format
+msgid ""
+"Internal contraction as proposed by Meyer and Siegbahn avoids these "
+"bottlenecks {cite}`siegbahn_direct_1980,meyer_configuration_1977`. Here, "
+"excited CSFs are generated by applying the excitation operator to the "
+"reference wavefunction as whole. The fully internally contracted MRCI (FIC-"
+"MRCI) uses the same internal contraction scheme as the FIC-NEVPT2 (aka PC-"
+"NEVPT2). The entire methodology as well as a comparison with the "
+"conventional uncontracted MRCI is reported in our "
+"article {cite}`sivalingam_comparison_2016`. The CEPA0, ACPF and AQCC "
+"variants are straight forward adoptions {cite}`saitowfic`. The residue of "
+"the FIC-MRCI ansatz"
+msgstr ""
+"Meyer 和 Siegbahn 提出的内部收缩避免了这些瓶颈 "
+"{cite}`siegbahn_direct_1980,meyer_configuration_1977`。在这里，激发 CSF "
+"是通过把激发算符作用于作为整体的参考波函数而生成的。完全内部收缩 MRCI（FIC-MRCI）采用与 FIC-NEVPT2（又称 PC-"
+"NEVPT2）相同的内部收缩方案。完整的方法学以及与常规未收缩 MRCI 的比较见我们的论文 "
+"{cite}`sivalingam_comparison_2016`。CEPA0、ACPF 和 AQCC 变体是直接的推广 "
+"{cite}`saitowfic`。FIC-MRCI 拟设的残差"
+
+#: ../../source/contents/modelchemistries/autoci.md:899
+msgid ""
+"R_K=\\braket{\\Phi^{pr}_{qs}| \\hat H - E^\\text{CAS}-\\lambda "
+"E_{c}|\\Psi^\\text{FIC} },"
+msgstr ""
+"R_K=\\braket{\\Phi^{pr}_{qs}| \\hat H - E^\\text{CAS}-\\lambda "
+"E_{c}|\\Psi^\\text{FIC} },"
+
+#: ../../source/contents/modelchemistries/autoci.md:903
+msgid "is modified by the factor"
+msgstr "由如下因子修正"
+
+#: ../../source/contents/modelchemistries/autoci.md:905
+msgid ""
+"\\lambda = \\left\\{\\begin{array}{cc}\n"
+"1  & \\text{MRCI} \\\\\n"
+"0  & \\text{CEPA0} \\\\\n"
+"\\frac{2}{N_{e} }  & \\text{ACPF}\\\\\n"
+"\\frac{1-(N_e-3)(N_e-2) }{N_e\\cdot(N_e-1) } & \\text{AQCC}\n"
+"\\end{array}\n"
+"\\right."
+msgstr ""
+"\\lambda = \\left\\{\\begin{array}{cc}\n"
+"1  & \\text{MRCI} \\\\\n"
+"0  & \\text{CEPA0} \\\\\n"
+"\\frac{2}{N_{e} }  & \\text{ACPF}\\\\\n"
+"\\frac{1-(N_e-3)(N_e-2) }{N_e\\cdot(N_e-1) } & \\text{AQCC}\n"
+"\\end{array}\n"
+"\\right."
+
+#: ../../source/contents/modelchemistries/autoci.md:913
+#, python-brace-format
+msgid ""
+"Here, $E_{c}$ is the correlation energy and $\\Phi^{pr}_{qs}$ denote the "
+"internally contracted CSF that arise from the action of the spin-traced "
+"excitation operators on the CAS-CI reference wave function"
+msgstr ""
+"其中 $E_{c}$ 是相关能，$\\Phi^{pr}_{qs}$ 表示自旋求迹的激发算符作用在 CAS-CI 参考波函数上所产生的内部收缩 CSF"
+
+#: ../../source/contents/modelchemistries/autoci.md:917
+msgid "\\Phi^{pr}_{qs}=E^p_qE^r_s \\ket{\\Psi^\\text{CAS} }."
+msgstr "\\Phi^{pr}_{qs}=E^p_qE^r_s \\ket{\\Psi^\\text{CAS} }."
+
+#: ../../source/contents/modelchemistries/autoci.md:919
+#, python-brace-format
+msgid ""
+"In case of ACPF and AQCC, the $\\lambda$ factor explicitly depends on the "
+"number of correlated electrons ($N_{e}$)."
+msgstr "对于 ACPF 和 AQCC，$\\lambda$ 因子显式依赖于相关电子数（$N_{e}$）。"
+
+#: ../../source/contents/modelchemistries/autoci.md:922
+#, python-brace-format
+msgid ""
+"The general input structure is like that of the CASSCF module, e.g., the "
+"following example input reads an arbitrary set of orbitals and starts the "
+"FIC-MRCI calculation. The internal contracted formalism requires CAS-CI "
+"reduced densities up to fourth-order, which can be expensive to construct. "
+"By default, the density construction is sped up using the prescreening (PS) "
+"approximation reported in Section "
+"{ref}`sec:modelchemistries.nevpt2`.{cite}`guo_nevpt2_approx1_2021`"
+msgstr ""
+"总体输入结构与 CASSCF 模块类似，例如，下面的示例输入读取一组任意轨道并开始 FIC-MRCI 计算。内部收缩形式体系需要最高四阶的 CAS-CI"
+" 约化密度矩阵，其构造可能十分昂贵。默认情况下，密度构造通过 {ref}`sec:modelchemistries.nevpt2` "
+"节报道的预筛选（PS）近似来加速。{cite}`guo_nevpt2_approx1_2021`"
+
+#: ../../source/contents/modelchemistries/autoci.md:957
+msgid ""
+"Currently, the program is capable of computing total energies and vertical "
+"excitation energies."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:960
+#: ../../source/contents/modelchemistries/autoci.md:1064
+#: ../../source/contents/modelchemistries/autoci.md:1220
+#: ../../source/contents/modelchemistries/autoci.md:1306
+msgid "Input Example"
+msgstr "输入示例"
+
+#: ../../source/contents/modelchemistries/autoci.md:991
+msgid "Fully Internally Contracted MRCC (FIC-MRCC)"
+msgstr "完全内部收缩 MRCC（FIC-MRCC）"
+
+#: ../../source/contents/modelchemistries/autoci.md:995
+#, python-brace-format
+msgid ""
+"Several approaches have been taken towards extending CC theory to work with "
+"genuinely multiconfigurational reference wave functions {cite}`Lyakh2012`, "
+"yet none of these approaches has found widespread adoption. As of 2011, the "
+"internally contracted MRCC theory has had a revival, with a rigorous "
+"theoretical investigation of several approximations that also proved its "
+"orbital invariance {cite}`Evangelista2011` and a first report of a "
+"polynomial-scaling code obtained through automatic equation "
+"generation {cite}`Hanauer2011`."
+msgstr ""
+"为使 CC 理论能够处理真正的多组态参考波函数，已有多种尝试 {cite}`Lyakh2012`，但均未获得广泛采用。自 2011 年起，内部收缩 "
+"MRCC 理论迎来复兴：一项严格的理论研究考察了若干近似并证明了其轨道不变性 "
+"{cite}`Evangelista2011`；此外还首次报道了借助自动方程生成得到的多项式标度程序 {cite}`Hanauer2011`。"
+
+#: ../../source/contents/modelchemistries/autoci.md:1004
+#, python-brace-format
+msgid ""
+"Our implementation in ORCA is akin to the previously published formulations "
+"in Refs. {cite}`Evangelista2011,Hanauer2011`, although everything is "
+"formulated rigorously in terms of the spin-free excitation operators $\\hat "
+"E_q^p = \\hat a^{p\\alpha }\\hat a_{q\\alpha } + \\hat a^{p\\beta }\\hat "
+"a_{q\\beta }$, using an improved version of the ORCA-AGE code "
+"generator.{cite}`lechner2024code` To begin with, the *ansatz* for the wave "
+"function is"
+msgstr ""
+"我们在 ORCA 中的实现与文献 {cite}`Evangelista2011,Hanauer2011` "
+"中先前发表的表述类似，但所有公式均严格地用无自旋激发算符 $\\hat E_q^p = \\hat a^{p\\alpha }\\hat "
+"a_{q\\alpha } + \\hat a^{p\\beta }\\hat a_{q\\beta }$ 表述，并使用了改进版的 ORCA-AGE "
+"代码生成器。{cite}`lechner2024code` 首先，波函数的*拟设*为"
+
+#: ../../source/contents/modelchemistries/autoci.md:1012
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"|\\Psi \\rangle  = \\text{e}^{\\hat T}|0\\rangle \\;, \\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"|\\Psi \\rangle  = \\text{e}^{\\hat T}|0\\rangle \\;, \\end{aligned}"
+
+#: ../../source/contents/modelchemistries/autoci.md:1015
+msgid ""
+"where $|0\\rangle$ denotes a zeroth order CASSCF reference wave function and"
+" the cluster operator can be written as (Einstein's summation convention "
+"implied)"
+msgstr "其中 $|0\\rangle$ 表示零阶 CASSCF 参考波函数，而簇算符可写为（隐含爱因斯坦求和约定）"
+
+#: ../../source/contents/modelchemistries/autoci.md:1019
+#, python-brace-format
+msgid ""
+"  \\hat T = \\frac{1}{2}t_{ab}^{ij}\\hat E_i^a\\hat E_j^b + t_{ab}^{it}\\hat E_i^a\\hat E_t^b + \\frac{1}{2}t_{ab}^{tu}\\hat E_t^a\\hat E_u^b + t_{at}^{ij}\\hat E_i^a\\hat E_j^t + t_{au}^{it}\\hat E_i^a\\hat E_t^u \\\\\n"
+"    + t_{ua}^{it}\\hat E_i^u\\hat E_t^a + t_{av}^{tu}\\hat E_t^a\\hat E_u^v + \\frac{1}{2} t_{tu}^{ij}\\hat E_i^t\\hat E_j^u + t_{uv}^{it}\\hat E_i^u\\hat E_t^v\\;."
+msgstr ""
+"  \\hat T = \\frac{1}{2}t_{ab}^{ij}\\hat E_i^a\\hat E_j^b + t_{ab}^{it}\\hat E_i^a\\hat E_t^b + \\frac{1}{2}t_{ab}^{tu}\\hat E_t^a\\hat E_u^b + t_{at}^{ij}\\hat E_i^a\\hat E_j^t + t_{au}^{it}\\hat E_i^a\\hat E_t^u \\\\\n"
+"    + t_{ua}^{it}\\hat E_i^u\\hat E_t^a + t_{av}^{tu}\\hat E_t^a\\hat E_u^v + \\frac{1}{2} t_{tu}^{ij}\\hat E_i^t\\hat E_j^u + t_{uv}^{it}\\hat E_i^u\\hat E_t^v\\;."
+
+#: ../../source/contents/modelchemistries/autoci.md:1024
+msgid "Note that we do not use normal order in the cluster operator."
+msgstr "请注意，我们在簇算符中不使用正规序。"
+
+#: ../../source/contents/modelchemistries/autoci.md:1026
+#, python-brace-format
+msgid ""
+"Inserting the *ansatz* from Eq. {eq}`eq:MRCC-ansatz` into the Schrödinger "
+"equation and pre-multiplying with the inverse exponential, we obtain the "
+"similarity transformed Hamiltonian and the energy expression,"
+msgstr "将 {eq}`eq:MRCC-ansatz` 式中的*拟设*代入薛定谔方程并用指数的逆左乘，我们得到相似变换后的哈密顿量和能量表达式，"
+
+#: ../../source/contents/modelchemistries/autoci.md:1030
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"    \\bar H|0\\rangle  = \\text{e}^{ - \\hat T}\\hat H\\text{e}^{\\hat T}|0\\rangle  = E|0\\rangle \\;.\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"    \\bar H|0\\rangle  = \\text{e}^{ - \\hat T}\\hat H\\text{e}^{\\hat T}|0\\rangle  = E|0\\rangle \\;.\\end{aligned}"
+
+#: ../../source/contents/modelchemistries/autoci.md:1033
+#, python-brace-format
+msgid ""
+"In our code, the similarity-transformed Hamiltonian is truncated after the "
+"quadratic terms since that approximation has been found to only have minor "
+"impact on the accuracy of the method {cite}`Evangelista2011`,"
+msgstr ""
+"在我们的代码中，相似变换后的哈密顿量在二次项之后被截断，因为已发现该近似对方法精度的影响很小 {cite}`Evangelista2011`，"
+
+#: ../../source/contents/modelchemistries/autoci.md:1037
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"    \\bar H \\approx \\hat H + [\\hat H,\\hat T] + \\frac{1}{2}[[\\hat H,\\hat T],\\hat T]\\;.\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"    \\bar H \\approx \\hat H + [\\hat H,\\hat T] + \\frac{1}{2}[[\\hat H,\\hat T],\\hat T]\\;.\\end{aligned}"
+
+#: ../../source/contents/modelchemistries/autoci.md:1040
+msgid ""
+"The residual conditions are subsequently obtained by projecting with "
+"contravariant excited functions $\\langle \\tilde \\Phi _P|$ onto the "
+"Schrödinger equation,"
+msgstr "随后，用逆变激发函数 $\\langle \\tilde \\Phi _P|$ 对薛定谔方程投影，即可得到残差条件，"
+
+#: ../../source/contents/modelchemistries/autoci.md:1044
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"{ r_P} = \\langle \\tilde \\Phi _P|\\bar H|0\\rangle \\;.\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"{ r_P} = \\langle \\tilde \\Phi _P|\\bar H|0\\rangle \\;.\\end{aligned}"
+
+#: ../../source/contents/modelchemistries/autoci.md:1047
+#, python-brace-format
+msgid ""
+"For a definition of the contravariant projection functions, we refer to "
+"Ref. {cite}`sivalingam_comparison_2016` since this FIC-MRCC implementation "
+"uses the same contravariant functions as the published FIC-MRCI "
+"implementation. Despite using contravariant projection functions, this is "
+"not sufficient to remove all linear dependencies from the set of projection "
+"functions $\\{ \\tilde\\Phi_P \\}$, i.e. the metric matrix"
+msgstr ""
+"关于逆变投影函数的定义，我们参考文献 {cite}`sivalingam_comparison_2016`，因为本 FIC-MRCC 实现与已发表的 "
+"FIC-MRCI 实现使用相同的逆变函数。尽管使用了逆变投影函数，这仍不足以消除投影函数集合 $\\{ \\tilde\\Phi_P \\}$ "
+"中的所有线性相关，即度规矩阵"
+
+#: ../../source/contents/modelchemistries/autoci.md:1054
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"    S_{PQ} &= \\braket{\\tilde\\Phi_P | \\tilde\\Phi_Q} \\ne \\delta_{PQ}\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"    S_{PQ} &= \\braket{\\tilde\\Phi_P | \\tilde\\Phi_Q} \\ne \\delta_{PQ}\\end{aligned}"
+
+#: ../../source/contents/modelchemistries/autoci.md:1057
+msgid ""
+"has off-diagonal elements *within* excitation classes and between classes "
+"with the same number of inactive and virtual indices (ITAU and ITUA). Hence,"
+" the set of projection functions needs to be orthonormalized, which is "
+"achieved with Löwdin's canonic orthogonalization in the AUTOCI module.[^1]"
+msgstr ""
+"在激发类*内部*以及在具有相同非活性和虚指标数目的类之间（ITAU 和 ITUA），该矩阵存在非对角元。因此，投影函数集合需要正交归一化，在 "
+"AUTOCI 模块中这是通过 Löwdin 正则正交化实现的。[^1]"
+
+#: ../../source/contents/modelchemistries/autoci.md:1066
+#, python-brace-format
+msgid ""
+"The FIC-MRCC module can be started by specifying the `CIType` keyword in the"
+" `%autoci` block or by adding `FIC-MRCC` to the simple input line of an ORCA"
+" input file. The following example computes the singlet ground state energy "
+"of four hydrogen atoms arranged as a square with a side length of $2 a_0$, "
+"which is commonly known as the H4 model {cite}`Jankowski1980`."
+msgstr ""
+"可以通过在 `%autoci` 块中指定 `CIType` 关键字，或在 ORCA 输入文件的简单输入行中添加 `FIC-MRCC` 来启动 FIC-"
+"MRCC 模块。下面的例子计算四个氢原子排成边长为 $2 a_0$ 的正方形时的单重态基态能量，即通常所说的 H4 模型 "
+"{cite}`Jankowski1980`。"
+
+#: ../../source/contents/modelchemistries/autoci.md:1109
+msgid ""
+"In this example, ORCA will first run a state-specific CASSCF calculation, "
+"and then immediately continue with the fic-MRCC calculation on top of the "
+"CASSCF solution from the first step. It is, however, not required to always "
+"run a CASSCF calculation before the `autoci` module. Any ORCA `gbw/mp2nat/…`"
+" file is accepted through `%moinp`, although that route requires the user to"
+" specify the active space in the `autoci` block. `autoci` will then compute "
+"a CASCI solution with the provided input orbitals and use that information "
+"to drive the correlated calculations."
+msgstr ""
+"在本例中，ORCA 将首先运行特定态（state-specific）CASSCF 计算，然后立即在第一步得到的 CASSCF 解的基础上继续进行 "
+"fic-MRCC 计算。不过，并不要求在 `autoci` 模块之前总是先运行 CASSCF 计算。任何 ORCA `gbw/mp2nat/…` "
+"文件都可以通过 `%moinp` 读入，只是这种方式要求用户在 `autoci` 块中指定活性空间。随后，`autoci` 将用所提供的输入轨道计算 "
+"CASCI 解，并利用该信息驱动相关计算。"
+
+#: ../../source/contents/modelchemistries/autoci.md:1119
+msgid ""
+"Please be aware that FIC-MRCC is a very extensive theory, which leads to "
+"long run times. The computational effort depends mainly on the number of "
+"orbitals, the number of total electrons and the size of the active space. On"
+" modestly modern hardware, calculations of $\\sim 300$ orbitals with a "
+"CAS(2,2) should be readily achievable. For larger active spaces, such as a "
+"CAS(6,6), calculations with a total of $\\sim 200$ orbitals will also "
+"complete within a day."
+msgstr ""
+"请注意，FIC-MRCC 是一种非常庞大的理论，会导致较长的运行时间。计算量主要取决于轨道数、总电子数和活性空间的大小。在性能中等的现代硬件上，使用 "
+"CAS(2,2) 的 $\\sim 300$ 个轨道的计算应当可以轻松实现。对于更大的活性空间，例如 CAS(6,6)，总共 $\\sim 200$ "
+"个轨道的计算也能在一天之内完成。"
+
+#: ../../source/contents/modelchemistries/autoci.md:1128
+msgid ""
+"The module allocates larger chunks of memory on the stack, which might "
+"exceed the default stack size limit on some operating systems. See the "
+"[Stack Size Limit](sec:essentials.stacksize) section for more details. The "
+"limits can be lifted by the user, e.g. under Linux with `ulimit -s "
+"unlimited`. The exact recipe depends on the operating system."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1135
+msgid "Renormalized Internally Contracted MRCC (RIC-MRCCSD)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1137
+#, python-brace-format
+msgid ""
+"The renormalized internally contracted multireference coupled cluster method"
+" with single and double excitations (RIC-MRCCSD) introduced by Feldmann and "
+"Reiher{cite}`feldmann2024ricmrcc` is an efficient **size-consistent** "
+"formulation of multireference coupled cluster theory. Unlike NEVPT2 and FIC-"
+"MRCC that require up to four- and five-body reduced density matrices (RDMs),"
+" respectively, RIC-MRCCSD only needs up to **three-body RDMs** making it "
+"particularly amenable to large active space calculations. The spin-free "
+"implementation in ORCA, described by Szenes et al.{cite}`szenes2026ricmrcc`,"
+" retains the **same** formal computational **scaling** as **RHF-CCSD**, "
+"allowing its application to systems with large numbers of orbitals. As a "
+"demonstration of its computational efficiency, the ground-state energy of a "
+"vitamin B12 model comprising 809 orbitals using a CAS(12, 12) was obtained "
+"in under four days using a single 32-core CPU.{cite}`szenes2026ricmrcc`"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1142
+#, python-brace-format
+msgid ""
+"In terms of accuracy, RIC-MRCC typically performs better than conventional "
+"second-order perturbation theory such as CASPT2 and NEVPT2 as illustrated in"
+" {numref}`fig:autoci.ricmrcc.tm`."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1145
+msgid "Excitation-energy errors for transition-metal ions."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1149
+#, python-brace-format
+msgid ""
+"Excitation-energy errors, alongside aggregate mean absolute differences "
+"(MAD), relative to experiment for 14 transition-metal ions, comparing "
+"multireference methods and RIC-MRCCSD with various values of the flow "
+"parameter $s$ across two active space sizes. *For the CAS(3d + 4d) active "
+"space at $s = 0.5$, RIC-MRCCSD did not converge for Co(III), Ni(III) and "
+"Cu(III). That MAD is therefore computed over the remaining 44 of the 56 "
+"states. Adapted from Szenes et al.{cite}`szenes2026ricmrcc`"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1152
+#, python-brace-format
+msgid ""
+"However, many-body formulations of MRCC, such as the RIC-MRCC, are prone to "
+"convergence problems. In RIC-MRCC, this is mitigated by regularizing the "
+"amplitudes, which in turn introduces a free parameter $s$, set to $s=0.5$ by"
+" default. This parameter allows a smooth transition between the initial "
+"CASSCF ($s=0$) and exact MRCC ($s\\to\\infty$) solutions. Smaller values "
+"improve stability and convergence, whereas larger values increase accuracy "
+"at the cost of slower or potentially failed "
+"convergence.{cite}`szenes2026ricmrcc` This is illustrated in "
+"{numref}`fig:autoci.ricmrcc.tm` where the larger active space, containing "
+"the double-d shell, fails to converge for certain states with $s=0.5$. In "
+"this case, the calculation should be restarted with a smaller flow "
+"parameter."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1160
+msgid "Theory"
+msgstr "理论"
+
+#: ../../source/contents/modelchemistries/autoci.md:1162
+#, python-brace-format
+msgid ""
+"RIC-MRCC is an extension of the Evangelista's driven similarity "
+"renormalization group (DSRG){cite}`li2019multiref` to non-unitary similarity"
+" transforms. It relies on an internally contracted ansatz as in Eq. "
+"{eq}`eq:MRCC-ansatz` with the cluster operator restricted to singles and "
+"doubles excitation and written in generalized normal ordered "
+"form{cite}`kutzelnigg1997wick` with respect to the CAS reference "
+"wavefunction"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1165
+msgid ""
+"\\hat{T} = \\sum_{k}^{\\mathbb{H}} \\sum_{c}^{\\mathbb{P}} "
+"t^{c}_{k}\\{\\hat{a}^{c}_{k}\\}  + \\frac{1}{4} "
+"\\sum_{kl}^{\\mathbb{H}}\\sum_{cd}^{\\mathbb{P}} t_{kl}^{cd} "
+"\\{\\hat{a}^{cd}_{kl}\\}"
+msgstr ""
+"\\hat{T} = \\sum_{k}^{\\mathbb{H}} \\sum_{c}^{\\mathbb{P}} "
+"t^{c}_{k}\\{\\hat{a}^{c}_{k}\\}  + \\frac{1}{4} "
+"\\sum_{kl}^{\\mathbb{H}}\\sum_{cd}^{\\mathbb{P}} t_{kl}^{cd} "
+"\\{\\hat{a}^{cd}_{kl}\\}"
+
+#: ../../source/contents/modelchemistries/autoci.md:1169
+#, python-brace-format
+msgid ""
+"where $\\mathbb{H}$ denote the hole space comprised of all partially "
+"occupied orbitals (internal and active) while $\\mathbb{P}$ refers to the "
+"particle space comprised of all partially unoccupied orbitals (active and "
+"virtual). Excitations involving only active indices are neglected in our "
+"formalism."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1172
+msgid ""
+"The Hamiltonian is similarity transformed by the cluster operator and "
+"expanded by the Baker--Campbell--Hausdorff expansion truncated at the second"
+" commutator"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1174
+msgid ""
+"\\overline{H} = e^{-\\hat{T}} \\hat{H}e^{\\hat{T}} \\approx \\hat{H} + "
+"[\\hat{H}, \\hat{T}] + \\frac{1}{2} [[\\hat{H}, \\hat{T}], \\hat{T}],"
+msgstr ""
+"\\overline{H} = e^{-\\hat{T}} \\hat{H}e^{\\hat{T}} \\approx \\hat{H} + "
+"[\\hat{H}, \\hat{T}] + \\frac{1}{2} [[\\hat{H}, \\hat{T}], \\hat{T}],"
+
+#: ../../source/contents/modelchemistries/autoci.md:1178
+#, python-brace-format
+msgid ""
+"which is an established approximation in "
+"MRCC.{cite}`hanauer2011icmrcc,evangelista2011icmrcc`"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1180
+#, python-brace-format
+msgid ""
+"Conventional CC theories define the residuals by projecting the Schrödinger "
+"equation on to excited configurations which is a major source of "
+"instabilities in the multi-reference case due to the linear dependencies in "
+"the excitation manifold. RIC-MRCC avoids this issue by expanding "
+"$\\overline{H}$ in terms of many-body operators"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1183
+msgid ""
+"\\overline{H} = H_{0} + \\sum_{pq}^{\\mathbb{G}} "
+"\\overline{H}^{p}_{q}\\{\\hat{a}^{p}_{q}\\} + \\frac{1}{4} "
+"\\sum_{pqrs}^{\\mathbb{G}} \\overline{H}^{pq}_{rs} \\{\\hat{a}^{pq}_{rs}\\}"
+msgstr ""
+"\\overline{H} = H_{0} + \\sum_{pq}^{\\mathbb{G}} "
+"\\overline{H}^{p}_{q}\\{\\hat{a}^{p}_{q}\\} + \\frac{1}{4} "
+"\\sum_{pqrs}^{\\mathbb{G}} \\overline{H}^{pq}_{rs} \\{\\hat{a}^{pq}_{rs}\\}"
+
+#: ../../source/contents/modelchemistries/autoci.md:1187
+#, python-brace-format
+msgid ""
+"and setting the individual matrix elements $\\overline{H}^{p}_{q}$ and "
+"$\\overline{H}^{pq}_{rs}$ to vanish, thereby defining the residuals of the "
+"method. Note that the resulting equations only differ in the multireference "
+"case as they reduce to the projected equations for single reference "
+"wavefunctions. Additionally, to mitigate the cost of the method, select "
+"expensive equations have been judiciously discarded such that only up to "
+"three-body reduced density matrices are needed from the active "
+"space.{cite}`feldmann2024ricmrcc` This makes the method particularly "
+"suitable to large active space calculations."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1192
+msgid ""
+"RIC-MRCC expects orbitals in semicanonical form in the occupied, active and "
+"virtual spaces. ORCA automatically performs this canonicalization for each "
+"reference state."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1197
+msgid "Flow Parameter and Convergence"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1199
+msgid ""
+"Small energy denominators are regularized through the flow parameter $s$. "
+"Denoting an amplitude and its many-body residual by $t_\\nu$ and $r_\\nu$, "
+"respectively, the amplitude update is given by"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1203
+msgid ""
+"t_{\\nu} \\leftarrow (t_{\\nu}\\Delta_{\\nu} + r_{\\nu}) \\frac{1 - "
+"e^{-s\\Delta_{\\nu}^{2}}}{\\Delta_{\\nu}}"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1207
+msgid ""
+"where $\\Delta_\\nu = \\epsilon_k + \\epsilon_l + \\ldots - \\epsilon_c - "
+"\\epsilon_d$ refers the generalized Møller--Plesset denominators with $\\nu$"
+" corresponding to compound indices. The factor multiplying the numerator "
+"tends to zero for vanishing denominators, preventing divergent updates. This"
+" equation, however, introduces a free parameter $s$ referred to as the "
+"_flow_, inherited from DSRG theory, which serves to mitigate intruder states"
+" by damping their amplitudes. This comes with a tradeoff: increasing $s$ "
+"recovers more correlation but also raises the chance of instabilities in the"
+" iterative scheme. The regularization admits two important limits:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1212
+msgid ""
+"At $s = 0$ all amplitudes vanish and the reference CAS energy is recovered"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1213
+msgid ""
+"As $s \\rightarrow \\infty$ regularization is entirely eliminated, the full "
+"many-body MRCC equations are recovered"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1215
+#, python-brace-format
+msgid ""
+"The `%autoci` keyword `Flow` in ORCA specifies $s$. Unfortunately, there is "
+"no universally optimal flow parameter. A default value of $s=0.5$ has "
+"empirically been shown to be exhibit a good balance between accuracy and "
+"stability, however for highly degenerate active spaces, smaller values might"
+" be necessary to ensure the convergence of the "
+"scheme.{cite}`szenes2026ricmrcc`"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1222
+#, python-format
+msgid ""
+"RIC-MRCCSD is selected with `CIType RIC-MRCCSD` in the `%autoci` block or "
+"with the simple input keyword `! RIC-MRCCSD`. As for the other "
+"multireference AUTOCI methods, the active space and roots are copied from "
+"the `%casscf` block unless explicitly specified in `%autoci`. The following "
+"example computes the singlet ground-state energy of N$_2$ with a CAS(6,6) "
+"reference:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1248
+msgid "Fully Internally Contracted NEVPT (SD)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1252
+#, python-brace-format
+msgid ""
+"Perturbation theory is a cost-effective alternative to the previously "
+"mentioned FIC-MRCI and FIC-MRCC methods.  Most often, a reasonable "
+"description of electron correlation is already achieved at the second order "
+"of the expansion.  The CASSCF module features an efficient implementation of"
+" the second-order methods, that are able to tackle large molecules  and "
+"active spaces. For more details and references on the second-order variants,"
+" we refer to the dedicated  section {ref}`sec:modelchemistries.nevpt2`.\\ In"
+" the following section, the focus is on higher orders of the n-electron "
+"valence state perturbation theory (NEVPT),  that are available within the "
+"AUTOCI framework. Here, all integrals are computed and kept on disk, which "
+"limits the application to approximately 700 atomic orbitals (AOs). The "
+"appearance of higher-order reduced density matrices is a common feature of  "
+"internally contracted methods.  Like FIC-NEVPT2, the higher order of the "
+"theory restricted to single and double excitations (SD) require at most the "
+"fourth-order reduced density matrix. Its computation  can be accelerated "
+"with the prescreening method discussed in section  "
+"{ref}`sec:modelchemistries.nevpt2`.{cite}`guo_nevpt2_approx1_2021,guo_nevpt2_approx2_2021`"
+" In terms of computation time, the FIC-NEVPT4(SD) is as expensive as FIC-"
+"NEVPT3 or a single iteration of the FIC-MRCI method."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1266
+msgid ""
+"Starting from ORCA 7.0, the AUTOCI framework also supports incomplete "
+"active-space reference wave functions, including restricted active spaces "
+"(RAS), occupation restricted multiple active spaces (ORMAS), and arbitrary "
+"sets of individually selected reference configurations (CFGs)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1271
+msgid ""
+"Furthermore, the AUTOCI module is connected to the common One Photon "
+"Spectroscopy (OPS) and Quasi-Degenerate Perturbation Theory (QDPT) drivers. "
+"This allows the computation of optical spectra, relativistically corrected "
+"electronic states and magnetic properties within the fully internally "
+"contracted multireference framework."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1277
+msgid ""
+"The corresponding properties are requested through the `OPS` and `REL` "
+"subblocks of `%autoci`, respectively."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1280
+#, python-brace-format
+msgid ""
+"For further details on the spectroscopic properties and the relativistic "
+"treatment, we refer to {ref}`sec:spectroscopyproperties.ops` and "
+"{ref}`sec:spectroscopyproperties.qdpt_magnetic_properties.autoci`."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1287
+#, python-brace-format
+msgid ""
+"The FIC-NEVPT3 methodlogy is desribed in detail by Angeli et "
+"al.{cite}`angeli_nevpt3` With the first order wave function $\\Psi^{(1)}$, "
+"the third order energy is given by the expression"
+msgstr ""
+"FIC-NEVPT3 方法由 Angeli 等人详细描述 {cite}`angeli_nevpt3`。采用一阶波函数 "
+"$\\Psi^{(1)}$，三阶能量由如下表达式给出"
+
+#: ../../source/contents/modelchemistries/autoci.md:1289
+#, python-brace-format
+msgid "E^{(3)}=\\langle \\Psi^{(1)}|V|\\Psi^{(1)} \\rangle."
+msgstr "E^{(3)}=\\langle \\Psi^{(1)}|V|\\Psi^{(1)} \\rangle."
+
+#: ../../source/contents/modelchemistries/autoci.md:1293
+#, python-brace-format
+msgid ""
+"The fourth-order perturbation theory requires the second order wave "
+"function, which, in principle, involves triple and quadruple  excitation "
+"defining the second-order interacting space. The inclusion of the latter is "
+"computationally demanding.  In the following we report an approximate "
+"solution, coined FIC-NEVPT4(SD), which is restricted to the first-order  "
+"interacting space - the single and double excitations with respect to the "
+"reference wave function. This method is reported and analyzed in more detail"
+" by Kempfer et al.{cite}`kempfer_nevpt4sd`  Denoting the second order wave "
+"function with $\\Psi^{(2)}$, the fourth order energy is readily expressed as"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1299
+#, python-brace-format
+msgid ""
+"E^{(4)} = \\langle\\Psi^{(1)}|V|\\Psi^{(2)}\\rangle - "
+"E^{(2)}\\langle\\Psi^{(1)}|\\Psi^{(1)}\\rangle."
+msgstr ""
+"E^{(4)} = \\langle\\Psi^{(1)}|V|\\Psi^{(2)}\\rangle - "
+"E^{(2)}\\langle\\Psi^{(1)}|\\Psi^{(1)}\\rangle."
+
+#: ../../source/contents/modelchemistries/autoci.md:1301
+#, python-brace-format
+msgid ""
+"The second contribution in the expression above, "
+"$E^{(2)}\\langle\\Psi^{(1)}|\\Psi^{(1)}\\rangle$, is a renormalization term."
+" As discussed in the paper,{cite}`kempfer_nevpt4sd` the renormalization term"
+" is dropped (default) as it destroys the size consistancy in the absence of "
+"the exact quadruple excitations."
+msgstr ""
+"上式中的第二项 $E^{(2)}\\langle\\Psi^{(1)}|\\Psi^{(1)}\\rangle$ 是重正化项。如论文 "
+"{cite}`kempfer_nevpt4sd` 所讨论，由于在缺少精确四激发的情况下它会破坏尺寸一致性，默认舍弃该重正化项。"
+
+#: ../../source/contents/modelchemistries/autoci.md:1303
+#, python-brace-format
+msgid ""
+"The 4-RDM is constructed and kept in memory by default. Following the recipe"
+" of Kollmar et al.{cite}`kollmar_d4efficient_2021`, the explicit 4-RDM "
+"construction can be avoided with the keyword `D4Step efficient`. At the "
+"expense of speed, the latter allows larger active spaces to be handled with "
+"a smaller memory footprint."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1349
+#, python-brace-format
+msgid ""
+"FIC-NEVPTX(SD) extends the FIC-NEVPT4(SD) to arbitrary orders. The wave "
+"function is expanded in the internally contracted single and double "
+"excitations of the CASSCF reference - the same space as in FIC-NEVPT2. A "
+"detailed account of the  methodology is provided by Sivalingam and "
+"Neese.{cite}`sivalingam2026nevptx` With the wave function corrections "
+"$\\Psi^{(n)}$ at hand, the Wigner $2n+1$ relation yields the even and the "
+"odd energy contributions"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1353
+#, python-brace-format
+msgid "E^{(2n)} = \\langle \\Psi^{(n-1)}|V|\\Psi^{(n)} \\rangle,"
+msgstr "E^{(2n)} = \\langle \\Psi^{(n-1)}|V|\\Psi^{(n)} \\rangle,"
+
+#: ../../source/contents/modelchemistries/autoci.md:1355
+#, python-brace-format
+msgid "E^{(2n+1)} = \\langle \\Psi^{(n)}|V|\\Psi^{(n)} \\rangle."
+msgstr "E^{(2n+1)} = \\langle \\Psi^{(n)}|V|\\Psi^{(n)} \\rangle."
+
+#: ../../source/contents/modelchemistries/autoci.md:1357
+#, python-brace-format
+msgid ""
+"The recursion starts with the first-order wave function of FIC-NEVPT2 and is"
+" continued until the target order is reached. The computationally demanding "
+"step is the sigma-vector,  $\\sigma_K = \\langle K|V|\\Psi^{(n)} \\rangle$, "
+"which involves at most the fourth-order reduced density matrix. Because the "
+"vector is recycled from order  to order, an energy of order $m$ costs only "
+"about $m/2$ sigma-vector evaluations in addition to the initial FIC-NEVPT2 "
+"step."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1361
+#, python-brace-format
+msgid ""
+"As in FIC-NEVPT4(SD), the renormalization terms are neglected, which keeps "
+"the method approximately size-consistent at every order. In the infinite-"
+"order limit the expansion  approaches the [FIC-"
+"CEPA(0)](sec:modelchemistries.autoci.ficmrci) wave function. Orders 5 to 10 "
+"of the  series already provide energies between the MRCCSD and FIC-CEPA(0) "
+"values, and from the 7th order onwards the FIC-CEPA(0) limit is practically "
+"reached.{cite}`sivalingam2026nevptx`  "
+"{numref}`fig:autoci.ficnevpt.nevptx.n2` shows this convergence for the N$_2$"
+" ground state."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1367
+msgid ""
+"Convergence of the FIC-NEVPTX(SD) series for the N2 ground state towards the"
+" FIC-CEPA(0) limit."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1371
+#, python-brace-format
+msgid ""
+"Convergence of the FIC-NEVPTX(SD) correlation energy of the N$_2$ ground "
+"state (CAS(6,6), cc-pVDZ, $r = R_\\mathrm{e}$) with increasing perturbation "
+"order $n$. The approximate full-CI (ICE) and  MRCCSD energies are shown for "
+"reference. The inset magnifies the convergence region."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1375
+msgid ""
+"In contrast to the FIC-NEVPT3 and FIC-NEVPT4(SD) variants, the order of the "
+"theory has to be specified. FIC-NEVPTX(SD) is selected with `CIType FIC-"
+"NEVPTX(SD)` in the `%autoci` block, and the  maximum energy order is "
+"requested with the `NEVPTOrder` keyword:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1413
+msgid ""
+"The output reports the energy contribution of every order together with the "
+"cumulative correlation energy (EC) and the total energy (ETOT):"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1435
+msgid ""
+"Here, the energy of order 2 corresponds to the FIC-NEVPT2 correlation "
+"energy, the one of order 4 to FIC-NEVPT4(SD), and so on."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1437
+msgid "FIC Ansatz: Unrelaxed Densities and Natural Orbitals"
+msgstr "FIC 拟设：未弛豫密度与自然轨道"
+
+#: ../../source/contents/modelchemistries/autoci.md:1438
+msgid ""
+"The FIC-NEVPT4(SD), the FIC-NEVPTX(SD), the FIC-MRCC and the FIC-MRCI "
+"variants have a common set excitation parameters in their wavefunction. For "
+"these methods,  (linearized) unrelaxed densities are available (`density "
+"unrelaxed`). With `!KeepDens` the densities are stored in the density  "
+"container (**.densities** file on disk), which can be read with the "
+"[`orca_plot` program](sec:utilities.plot).  The name of the densities "
+"reflect its multiplicity, root count and the actual method. Below is an "
+"example snippet of the \"orca_plot jobname.densities\" call:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1462
+msgid ""
+"Here, the densities 8-10 are unrelaxed densities of the FIC-NEVPT4(SD) "
+"method for the first three triplet roots. With the unrelaxed densities, "
+"natural orbitals (`natorbs true`) can be generated. The resulting .gbw files"
+" ending with (.nat)  can be used to carry out further analysis, e.g. using "
+"the [MultiWFN "
+"program](https://pubs.aip.org/aip/jcp/article/161/8/082503/3309709/A-comprehensive-"
+"electron-wavefunction-analysis)."
+msgstr ""
+"此处，密度 8-10 是 FIC-NEVPT4(SD) 方法前三个三重态根的未弛豫密度。利用未弛豫密度可以生成自然轨道（`natorbs "
+"true`）。生成的以 (.nat) 结尾的 .gbw 文件可用于开展进一步分析，例如使用 [MultiWFN "
+"程序](https://pubs.aip.org/aip/jcp/article/161/8/082503/3309709/A-comprehensive-"
+"electron-wavefunction-analysis)。"
+
+#: ../../source/contents/modelchemistries/autoci.md:1477
+msgid "Incomplete Active Spaces and Spectroscopic Properties"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1479
+#, python-format
+msgid ""
+"In addition to complete active-space (CAS) reference wave functions, the "
+"AUTOCI framework supports more general reference spaces defined through the "
+"`refs` subblock of `%casscf`."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1483
+msgid "The following reference-space definitions are available:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1485
+msgid "Complete active spaces (CAS)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1486
+msgid "Restricted active spaces (RAS)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1487
+msgid "Occupation restricted multiple active spaces (ORMAS)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1488
+msgid "Arbitrary sets of individual reference configurations (CFGs)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1490
+#, python-format
+msgid ""
+"The reference-space definition is inherited from the `%casscf` block by the "
+"AUTOCI module. This allows for the application of fully internally "
+"contracted multireference correlation methods to selected electronic "
+"configurations and restricted excitation manifolds."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1495
+msgid ""
+"For perturbation theory calculations based on incomplete active-space "
+"references, the full-rank formulation is requested using `CASCI_Approx "
+"true`. This formulation accounts for the additional higher-order reduced "
+"density matrix contributions arising from the incomplete reference space."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1501
+msgid "Restricted Active Space (RAS)"
+msgstr "限制性活性空间（RAS）"
+
+#: ../../source/contents/modelchemistries/autoci.md:1503
+msgid ""
+"For a reference space consisting of 12 electrons distributed among 8 active "
+"orbitals, one may define the following RAS partitioning:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1523
+msgid ""
+"In this example, the first four orbitals constitute RAS1, allowing at most "
+"one hole, while the remaining four orbitals constitute RAS2. No RAS3 "
+"orbitals are defined."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1527
+msgid "Occupation Restricted Multiple Active Spaces (ORMAS)"
+msgstr "占据受限多重活性空间（ORMAS）"
+
+#: ../../source/contents/modelchemistries/autoci.md:1529
+msgid ""
+"Alternatively, the reference space can be defined using the more general "
+"ORMAS partitioning:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1549
+msgid ""
+"Here, the active space is partitioned into two groups of four orbitals. The "
+"first group contains between 7 and 8 electrons, while the second group "
+"contains between 4 and 5 electrons, subject to the constraint of 12 active "
+"electrons in total."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1554
+msgid ""
+"For this particular choice of occupation restrictions, the RAS and ORMAS "
+"definitions generate equivalent reference configuration spaces."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1557
+msgid "Individually Selected Reference Configurations"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1559
+msgid ""
+"For applications requiring more specific restrictions on the reference wave "
+"function, individual configurations can be explicitly defined in the `refs` "
+"subblock."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1563
+msgid ""
+"Each configuration is specified through the occupation numbers of the active"
+" orbitals. All spin-adapted configuration state functions (CSFs) compatible "
+"with the specified configurations and requested spin multiplicities are "
+"included in the reference CI expansion."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1568
+msgid ""
+"This is particularly useful for spectroscopic applications in which specific"
+" classes of electronic excitations, such as ligand-field, charge-transfer or"
+" core-excited configurations, are of interest."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1572
+msgid "Optical Spectroscopy and Magnetic Properties"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1574
+msgid ""
+"The AUTOCI module is connected to both the common One Photon Spectroscopy "
+"(OPS) and Quasi-Degenerate Perturbation Theory (QDPT) drivers."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1578
+msgid ""
+"Optical absorption and circular dichroism spectra can be requested through "
+"the `OPS` subblock:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1592
+msgid ""
+"Spin-orbit coupling and magnetic properties can be requested through the "
+"`REL` subblock:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1608
+msgid ""
+"Both subblocks can be used within the same AUTOCI calculation, allowing for "
+"a combined investigation of optical and magnetic properties."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1612
+#, python-brace-format
+msgid ""
+"For a detailed description of the available spectroscopic options, we refer "
+"to {ref}`sec:spectroscopyproperties.ops`."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1615
+#, python-brace-format
+msgid ""
+"For the computation of relativistically corrected electronic states, "
+"magnetic properties and magnetic circular dichroism, we refer to "
+"{ref}`sec:spectroscopyproperties.qdpt_magnetic_properties.autoci`."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1621
+msgid "Miscellaneous"
+msgstr "杂项"
+
+#: ../../source/contents/modelchemistries/autoci.md:1627
+msgid ""
+"For a [ROHF reference](sec:modelchemistries.hftype.rohf), only CISD "
+"calculations can be performed in the current version. However, it is "
+"possible to run UHF calculations with an ROHF reference by setting the "
+"`RunROHFasUHF` flag to true. Note that this only makes sense when the "
+"reference is indeed ROHF, e.g. (calculating the isotropic part of the HFC at"
+" CCSD level, running AutoCI UHF CCSD module, with orbitals obtained from the"
+" ROHF SCF calculation):"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1643
+msgid ""
+"If one wishes to experiment with the module itself and the reference "
+"wavefunction stays constant, it is possible to store the transformed MO "
+"integrals on disk (`KeepInts`) and reuse them (`UseOldInts`). The program "
+"checks only whether the dimension of the integrals on disk match the problem"
+" actually solved, i.e. the user is responsible for valid data."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1648
+msgid "Import MO Integrals"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1650
+#, python-brace-format
+msgid ""
+"For AUTOCI energy calculations, integrals in the molecular orbital basis can"
+" also be imported from files in FCIDUMP format.{cite}`Knowles1989`"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1658
+msgid ""
+"This bypasses the integral transformation from the AO to the MO basis and is"
+" handy when running AUTOCI calculations for a small number of active "
+"orbitals.  Such an active orbital window is specified by giving the first "
+"active internal and last active virtual orbital:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1666
+#, python-format
+msgid ""
+"AUTOCI employs the same window as the [SCF program](sec:essentials.scf) if "
+"the active orbital window has been provided already in the [`%scf` "
+"block](sec:essentials.scf.leanscf.trah.orbitalwindow)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1668
+msgid ""
+"Note that you can write FCIDUMP files using the CASSCF program together with"
+" the [dry-run option](sec:modelchemistries.casscf.basic.externalci)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1670
+#, python-brace-format
+msgid ""
+"Note that the integrals provided in the FCIDUMP file{cite}`Knowles1989` are "
+"computed only for [restricted wavefunctions](sec:modelchemistries.hftype).  "
+"For an **unrestricted** UHF AUTOCI energy calculation, imported integrals "
+"are transformed on-the-fly from the initial MO basis, e.g. provided by "
+"[MORead](sec:essentials.initialguess.restart), into the final UHF MO basis."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1673
+msgid ""
+"To correctly import MO integrals from FCIDUMP files for UHF calculations, "
+"please ensure the your initial MO basis provided by "
+"[MORead](sec:essentials.initialguess.restart) matches the MO basis of the "
+"integrals in the FCIDUMP file!"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1686
+msgid "Simple input keywords for AUTOCI methods."
+msgstr "AUTOCI 方法的简单输入关键字。"
+
+#: ../../source/contents/modelchemistries/autoci.md:1713
+msgid "`%autoci` block input keywords AUTOCI methods."
+msgstr "`%autoci` 块的 AUTOCI 方法输入关键字。"
+
+#: ../../source/contents/modelchemistries/autoci.md:1720
+#, python-brace-format
+msgid "{rspan}`31` `CIType`"
+msgstr "{rspan}`31` `CIType`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1721
+msgid "`CID`"
+msgstr "`CID`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1722
+#, python-brace-format
+msgid "{rspan}`31` Correlation method"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1723
+msgid "`CISD`"
+msgstr "`CISD`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1724
+msgid "`CISDT`"
+msgstr "`CISDT`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1725
+msgid "`CCD`"
+msgstr "`CCD`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1726
+msgid "`CCSD`"
+msgstr "`CCSD`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1727
+msgid "`CCSDT`"
+msgstr "`CCSDT`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1728
+msgid "`CEPA(0)`"
+msgstr "`CEPA(0)`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1729
+msgid "`QCISD`"
+msgstr "`QCISD`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1730
+msgid "`CC2`"
+msgstr "`CC2`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1731
+msgid "`CC3`"
+msgstr "`CC3`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1732
+msgid "`CCSD[T]`"
+msgstr "`CCSD[T]`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1733
+msgid "`CCSD(T)`"
+msgstr "`CCSD(T)`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1734
+msgid "`CCSDT-1`"
+msgstr "`CCSDT-1`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1735
+msgid "`CCSDT-2`"
+msgstr "`CCSDT-2`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1736
+msgid "`CCSDT-3`"
+msgstr "`CCSDT-3`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1737
+msgid "`CCSDT-4`"
+msgstr "`CCSDT-4`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1738
+msgid "`FIC-MRCI`"
+msgstr "`FIC-MRCI`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1739
+msgid "`FIC-CEPA(0)`"
+msgstr "`FIC-CEPA(0)`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1740
+msgid "`FIC-ACPF`"
+msgstr "`FIC-ACPF`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1741
+msgid "`FIC-AQCC`"
+msgstr "`FIC-AQCC`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1742
+msgid "`FIC-DDCI3`"
+msgstr "`FIC-DDCI3`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1743
+msgid "`FIC-MRCC`"
+msgstr "`FIC-MRCC`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1744
+msgid "`RIC-MRCCSD`"
+msgstr "`RIC-MRCCSD`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1745
+msgid "`FIC-NEVPT2`"
+msgstr "`FIC-NEVPT2`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1746
+msgid "`FIC-NEVPT3`"
+msgstr "`FIC-NEVPT3`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1747
+msgid "`FIC-NEVPT4(SD)`"
+msgstr "`FIC-NEVPT4(SD)`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1748
+msgid "`FIC-NEVPTX(SD)`"
+msgstr "`FIC-NEVPTX(SD)`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1749
+msgid "`MP2`"
+msgstr "`MP2`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1750
+msgid "`MP3`"
+msgstr "`MP3`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1751
+msgid "`MP4(SDQ)`"
+msgstr "`MP4(SDQ)`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1752
+msgid "`MP4`"
+msgstr "`MP4`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1753
+msgid "`MP5`"
+msgstr "`MP5`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1754
+msgid "`STol`"
+msgstr "`STol`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1755
+#: ../../source/contents/modelchemistries/autoci.md:1803
+msgid "1e-6"
+msgstr "1e-6"
+
+#: ../../source/contents/modelchemistries/autoci.md:1756
+msgid "Residue convergence tolerance"
+msgstr "残差收敛容差"
+
+#: ../../source/contents/modelchemistries/autoci.md:1757
+msgid "`Flow`"
+msgstr "`Flow`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1759
+msgid "RIC-MRCCSD flow parameter $s$."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1760
+msgid "`NEVPTOrder`"
+msgstr "`NEVPTOrder`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1761
+msgid "`<integer>`"
+msgstr "`<integer>`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1762
+msgid "Maximum energy order of the FIC-NEVPTX(SD) expansion."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1763
+msgid "`LevelShift`"
+msgstr "`LevelShift`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1764
+msgid "0.2"
+msgstr "0.2"
+
+#: ../../source/contents/modelchemistries/autoci.md:1765
+msgid "LevelShift in the DIIS update / denominators"
+msgstr "DIIS 更新 / 分母中的能级移动"
+
+#: ../../source/contents/modelchemistries/autoci.md:1768
+msgid "Maximum number of iterations"
+msgstr "最大迭代次数"
+
+#: ../../source/contents/modelchemistries/autoci.md:1769
+msgid "`MaxDiis`"
+msgstr "`MaxDiis`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1770
+msgid "5"
+msgstr "5"
+
+#: ../../source/contents/modelchemistries/autoci.md:1771
+msgid "Depth of the DIIS memory"
+msgstr "DIIS 记忆深度"
+
+#: ../../source/contents/modelchemistries/autoci.md:1774
+msgid "Solver for the unperturbed CC multiplier equations"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1777
+msgid "Solver for the CC response equations; Pople is the default"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1778
+msgid "`SOC2`"
+msgstr "`SOC2`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1779
+msgid "`true`"
+msgstr "`true`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1780
+msgid ""
+"Request explicit two-electron SOC for the CC g-tensor; requires a common "
+"gauge origin"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1781
+msgid "`DIISStartIter`"
+msgstr "`DIISStartIter`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1783
+msgid "Apply DIIS starting at iteration 1 (counting starts with 0)."
+msgstr "从第 1 次迭代开始应用 DIIS（计数从 0 开始）。"
+
+#: ../../source/contents/modelchemistries/autoci.md:1784
+msgid "`ExcludeHigherExcDIIS`"
+msgstr "`ExcludeHigherExcDIIS`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1785
+#: ../../source/contents/modelchemistries/autoci.md:1822
+#: ../../source/contents/modelchemistries/autoci.md:1825
+#: ../../source/contents/modelchemistries/autoci.md:1828
+#: ../../source/contents/modelchemistries/autoci.md:1846
+#: ../../source/contents/modelchemistries/autoci.md:1849
+msgid "`false`"
+msgstr "`false`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1786
+msgid "Exclude triples and higher excitations from DIIS procedure"
+msgstr "从 DIIS 过程中排除三激发和更高的激发"
+
+#: ../../source/contents/modelchemistries/autoci.md:1787
+msgid "`NEl`"
+msgstr "`NEl`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1788
+msgid "6"
+msgstr "6"
+
+#: ../../source/contents/modelchemistries/autoci.md:1789
+msgid "Number of active electrons (CAS only)"
+msgstr "活性电子数（仅 CAS）"
+
+#: ../../source/contents/modelchemistries/autoci.md:1790
+msgid "`NOrb`"
+msgstr "`NOrb`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1791
+msgid "7"
+msgstr "7"
+
+#: ../../source/contents/modelchemistries/autoci.md:1792
+msgid "Number of active orbitals (CAS only)"
+msgstr "活性轨道数（仅 CAS）"
+
+#: ../../source/contents/modelchemistries/autoci.md:1793
+msgid "`Mult`"
+msgstr "`Mult`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1795
+msgid "Requested multiplicity block (CAS only)"
+msgstr "所请求的自旋多重度块（仅 CAS）"
+
+#: ../../source/contents/modelchemistries/autoci.md:1798
+msgid "Number of roots for mult block (CAS only)"
+msgstr "多重度块的根数（仅 CAS）"
+
+#: ../../source/contents/modelchemistries/autoci.md:1799
+msgid "`Irrep`"
+msgstr "`Irrep`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1800
+msgid "0"
+msgstr "0"
+
+#: ../../source/contents/modelchemistries/autoci.md:1801
+msgid "Requested irrep for mult block (CAS only)"
+msgstr "多重度块所请求的不可约表示（仅 CAS）"
+
+#: ../../source/contents/modelchemistries/autoci.md:1802
+msgid "`NThresh`"
+msgstr "`NThresh`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1804
+msgid "Threshold for lin. dependencies in the IC-CSFs basis (CAS only)"
+msgstr "IC-CSF 基组中线性相关的阈值（仅 CAS）"
+
+#: ../../source/contents/modelchemistries/autoci.md:1805
+msgid "`D3TPre`"
+msgstr "`D3TPre`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1806
+#: ../../source/contents/modelchemistries/autoci.md:1809
+msgid "1e-14"
+msgstr "1e-14"
+
+#: ../../source/contents/modelchemistries/autoci.md:1807
+msgid "Density truncation in D3 (CAS only)"
+msgstr "D3 中的密度截断（仅 CAS）"
+
+#: ../../source/contents/modelchemistries/autoci.md:1808
+msgid "`D4TPre`"
+msgstr "`D4TPre`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1810
+msgid "Density truncation in D4 (CAS only)"
+msgstr "D4 中的密度截断（仅 CAS）"
+
+#: ../../source/contents/modelchemistries/autoci.md:1811
+msgid "`D4Step`"
+msgstr "`D4Step`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1812
+msgid "`efficient`"
+msgstr "`efficient`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1813
+msgid ""
+"Avoids the explicit construction of the 4-RDM, reducing the memory demand at"
+" the expense of computation time (default: 4-RDM kept in memory). Only "
+"available for FIC-NEVPT4(SD)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1814
+msgid "`PrintLevel`"
+msgstr "`PrintLevel`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1815
+msgid "3"
+msgstr "3"
+
+#: ../../source/contents/modelchemistries/autoci.md:1816
+msgid "Amount of printing (1-7)"
+msgstr "打印量（1-7）"
+
+#: ../../source/contents/modelchemistries/autoci.md:1817
+#, python-brace-format
+msgid "{rspan}`1` `TrafoType`"
+msgstr "{rspan}`1` `TrafoType`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1818
+msgid "`NoRI`"
+msgstr "`NoRI`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1819
+#, python-brace-format
+msgid "{rspan}`1` Type of integral transformation"
+msgstr "{rspan}`1` 积分变换类型"
+
+#: ../../source/contents/modelchemistries/autoci.md:1820
+msgid "`RITrafo`"
+msgstr "`RITrafo`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1821
+msgid "`KeepInts`"
+msgstr "`KeepInts`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1823
+msgid "Keep the transformed integrals on disk"
+msgstr "将变换后的积分保留在磁盘上"
+
+#: ../../source/contents/modelchemistries/autoci.md:1824
+msgid "`UseOldInts`"
+msgstr "`UseOldInts`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1826
+msgid "Use the transformed integrals found on disk"
+msgstr "使用磁盘上已有的变换后积分"
+
+#: ../../source/contents/modelchemistries/autoci.md:1827
+msgid "`RunROHFasUHF`"
+msgstr "`RunROHFasUHF`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1829
+msgid "Invokes AUTOCI UHF modules with orbitals from ROHF calculation"
+msgstr "以来自 ROHF 计算的轨道调用 AUTOCI UHF 模块"
+
+#: ../../source/contents/modelchemistries/autoci.md:1830
+#, python-brace-format
+msgid "{rspan}`3` `Density`"
+msgstr "{rspan}`3` `Density`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1831
+#: ../../source/contents/modelchemistries/autoci.md:1837
+msgid "`none`"
+msgstr "`none`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1832
+#, python-brace-format
+msgid "{rspan}`3` Type of 1-body density requested"
+msgstr "{rspan}`3` 所请求的单体密度类型"
+
+#: ../../source/contents/modelchemistries/autoci.md:1833
+#: ../../source/contents/modelchemistries/autoci.md:1839
+msgid "`linearized`"
+msgstr "`linearized`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1834
+#: ../../source/contents/modelchemistries/autoci.md:1840
+msgid "`unrelaxed`"
+msgstr "`unrelaxed`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1835
+#: ../../source/contents/modelchemistries/autoci.md:1841
+#: ../../source/contents/modelchemistries/autoci.md:1843
+msgid "`relaxed`"
+msgstr "`relaxed`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1836
+#, python-brace-format
+msgid "{rspan}`3` `Density2`"
+msgstr "{rspan}`3` `Density2`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1838
+#, python-brace-format
+msgid "{rspan}`3` Type of 2-body density requested"
+msgstr "{rspan}`3` 所请求的两体密度类型"
+
+#: ../../source/contents/modelchemistries/autoci.md:1842
+msgid "`QuintetDensity`"
+msgstr "`QuintetDensity`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1844
+#, python-format
+msgid ""
+"Request the orbital-relaxed quintet density for `%eprnmr DTensor ss` with "
+"`DSS quintet`"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1845
+msgid "`KeepDens2`"
+msgstr "`KeepDens2`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1847
+msgid "Prevent 2RDM files from being removed from disk after a calculation"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1848
+msgid "`NatOrbs`"
+msgstr "`NatOrbs`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1850
+msgid "Generate natural orbitals (not available for all methods)"
+msgstr "生成自然轨道（并非对所有方法可用）"
+
+#: ../../source/contents/modelchemistries/autoci.md:1851
+msgid "`FC_FirstInternal`"
+msgstr "`FC_FirstInternal`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1852
+#: ../../source/contents/modelchemistries/autoci.md:1855
+msgid "`<int>`"
+msgstr "`<int>`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1853
+msgid ""
+"First internal orbital (default: -1, deactivated). Orbital numbering starts "
+"from 0."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1854
+msgid "`FC_LastVirtual`"
+msgstr "`FC_LastVirtual`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1856
+msgid ""
+"Last virtual orbital (default: -1, deactivated). Orbital numbering starts "
+"from 0."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1857
+msgid "`FCIDumpFile`"
+msgstr "`FCIDumpFile`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1858
+msgid "`<string>`"
+msgstr "`<string>`"
+
+#: ../../source/contents/modelchemistries/autoci.md:1859
+msgid "name of file with MO integrals in FCIDUMP format"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/autoci.md:1864
+#, python-brace-format
+msgid "This is similar to scheme A from Ref. {cite}`Hanauer2011`."
+msgstr "这类似于文献 {cite}`Hanauer2011` 中的方案 A。"

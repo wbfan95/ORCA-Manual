@@ -1,0 +1,240 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/spectroscopyproperties/adld.md:5
+msgid "ADLD(D/NL): Atomic Decomposition of DFT-D/NL London Dispersion Energy"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/adld.md:7
+#, python-brace-format
+msgid ""
+"Starting from version 6.1, ORCA offers a method to quantify London "
+"dispersion (LD) energy with atomic resolution in conjunction with a wide "
+"range of electronic structure techniques, as described in "
+"{cite}`baldinelli2024unraveling` and {cite}`regni2025ADLD`. Special cases of"
+" this decomposition scheme are the atomic decomposition of the "
+"[DFT-D](sec:modelchemistries.dispersioncorrections) LD (e.g. ADLD(D4) for "
+"DFT-D4), available for D2, D3, and D4 and, since version 7, the atomic "
+"decomposition of [DFT-"
+"NL](sec:modelchemistries.dispersioncorrections.nl.theory) non-local LD. The "
+"original scheme for DLPNO-based LED methods is documented in the [ADLD(LED) "
+"section](sec:spectroscopyproperties.led.ad)."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/adld.md:10
+msgid "ADLD(D): Atomic Decomposition of DFT-D London Dispersion Energy"
+msgstr "ADLD(D)：DFT-D London 色散能的原子分解"
+
+#: ../../source/contents/spectroscopyproperties/adld.md:13
+#: ../../source/contents/spectroscopyproperties/adld.md:98
+msgid "Theory"
+msgstr "理论"
+
+#: ../../source/contents/spectroscopyproperties/adld.md:15
+msgid ""
+"The atomic LD energy for DFT-D is assessed by assigning half of the pairwise"
+" contribution to each atom of the pair and iterating over all atoms:"
+msgstr "DFT-D 的原子 LD 能通过如下方式求得：将成对贡献的一半分配给该原子对中的每个原子，并遍历所有原子："
+
+#: ../../source/contents/spectroscopyproperties/adld.md:17
+msgid ""
+" E_{\\text{disp}}^{\\text{DFT-D}} (AB) = \\sum_{A>B} "
+"\\epsilon_{AB}^{\\text{DFT-D}} = \\frac{1}{2} \\sum_{A} \\sum_{B \\neq A} "
+"\\epsilon_{AB}^{\\text{DFT-D}} = \\sum_{A} \\epsilon_{A}^{\\text{DFT-D}} "
+"(AB)"
+msgstr ""
+" E_{\\text{disp}}^{\\text{DFT-D}} (AB) = \\sum_{A>B} "
+"\\epsilon_{AB}^{\\text{DFT-D}} = \\frac{1}{2} \\sum_{A} \\sum_{B \\neq A} "
+"\\epsilon_{AB}^{\\text{DFT-D}} = \\sum_{A} \\epsilon_{A}^{\\text{DFT-D}} "
+"(AB)"
+
+#: ../../source/contents/spectroscopyproperties/adld.md:20
+msgid ""
+"If three-body effects are included in the calculation, the decomposition "
+"includes them as well:"
+msgstr "如果计算中包含三体效应，分解中也会将其包括在内："
+
+#: ../../source/contents/spectroscopyproperties/adld.md:22
+msgid ""
+" E_{\\text{disp}}^{\\text{DFT-D}} (ABC) = \\sum_{A>B>C} "
+"\\epsilon_{ABC}^{\\text{DFT-D}} = \\frac{1}{6} \\sum_{A} \\sum_{B \\neq A "
+"\\neq C} \\sum_{C \\neq A \\neq B}\\epsilon_{ABC}^{\\text{DFT-D}} = "
+"\\sum_{A} \\epsilon_{A}^{\\text{DFT-D}} (ABC)"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/adld.md:26
+#: ../../source/contents/spectroscopyproperties/adld.md:131
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/contents/spectroscopyproperties/adld.md:28
+msgid ""
+"The atomic decomposition of LD energy is invoked using the `!ADLD` keyword "
+"in the simple input line."
+msgstr "LD 能的原子分解通过在简单输入行中使用 `!ADLD` 关键字来调用。"
+
+#: ../../source/contents/spectroscopyproperties/adld.md:35
+#: ../../source/contents/spectroscopyproperties/adld.md:140
+msgid "Example"
+msgstr "示例"
+
+#: ../../source/contents/spectroscopyproperties/adld.md:37
+msgid ""
+"As an example, the atomic dispersion energies at the B3LYP-D4/def2-TZVP "
+"level of a water dimer can be analyzed using the following input file:"
+msgstr "例如，可以使用以下输入文件分析水二聚体在 B3LYP-D4/def2-TZVP 水平下的原子色散能："
+
+#: ../../source/contents/spectroscopyproperties/adld.md:54
+msgid ""
+"The corresponding output file is reported below. The LD energy in atomic "
+"units is printed for each atom, along with the total dispersion. The output "
+"format remains consistent for the other -D corrections."
+msgstr "相应的输出文件如下所示。以原子单位表示的 LD 能针对每个原子打印，同时给出总色散。对其他 -D 校正，输出格式保持一致。"
+
+#: ../../source/contents/spectroscopyproperties/adld.md:74
+#: ../../source/contents/spectroscopyproperties/adld.md:179
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/spectroscopyproperties/adld.md:79
+msgid "Simple input keywords for ADLD(D)."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/adld.md:83
+#: ../../source/contents/spectroscopyproperties/adld.md:188
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/spectroscopyproperties/adld.md:84
+#: ../../source/contents/spectroscopyproperties/adld.md:189
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/spectroscopyproperties/adld.md:86
+#: ../../source/contents/spectroscopyproperties/adld.md:191
+msgid "`ADLD`"
+msgstr "`ADLD`"
+
+#: ../../source/contents/spectroscopyproperties/adld.md:87
+#: ../../source/contents/spectroscopyproperties/adld.md:192
+msgid "Activates atomic decomposition of LD"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/adld.md:95
+msgid "ADLD(NL): Atomic Decomposition of DFT-NL London Dispersion Energy"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/adld.md:100
+msgid ""
+"VV10 correlation energy $E_c^{\\mathrm{VV10}}$ consist of a non-local "
+"contribution $E_c^{\\mathrm{NL}}$ plus a constant term $\\beta N$:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/adld.md:102
+msgid "E_c^{\\mathrm{VV10}} = E_c^{\\mathrm{NL}} + \\beta N"
+msgstr "E_c^{\\mathrm{VV10}} = E_c^{\\mathrm{NL}} + \\beta N"
+
+#: ../../source/contents/spectroscopyproperties/adld.md:106
+msgid ""
+"The non-local term accounts for long-range dispersion interactions, whereas "
+"the constant $\\beta N$ ensures that $E_c^{\\mathrm{VV10}}$ vanishes in the "
+"uniform electron gas limit. This prevents double counting of the correlation"
+" energy already described by the functional to which the correction is "
+"coupled. In ADLD(NL), only the double integral $E_c^{\\mathrm{NL}}$ is "
+"decomposed. Evaluating this term on the Becke-partitioned atomic grid gives:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/adld.md:108
+msgid ""
+"E_c^{\\mathrm{NL}} = \\frac{1}{2} \\sum_{A} \\sum_{i \\in A} \\sum_{B} \\sum_{j \\in B} \\epsilon_{ij}^{AB},\n"
+"\\qquad\n"
+"\\epsilon_{ij}^{AB} = w_{Ai}\\, n(r_{Ai})\\, w_{Bj}\\, n(r_{Bj})\\, \\phi(r_{Ai}, r_{Bj})"
+msgstr ""
+"E_c^{\\mathrm{NL}} = \\frac{1}{2} \\sum_{A} \\sum_{i \\in A} \\sum_{B} \\sum_{j \\in B} \\epsilon_{ij}^{AB},\n"
+"\\qquad\n"
+"\\epsilon_{ij}^{AB} = w_{Ai}\\, n(r_{Ai})\\, w_{Bj}\\, n(r_{Bj})\\, \\phi(r_{Ai}, r_{Bj})"
+
+#: ../../source/contents/spectroscopyproperties/adld.md:114
+#, python-brace-format
+msgid ""
+"where $w_{Ai}$ are the quadrature weights and the grid points $r_{Ai} = R_A "
+"+ r_i$ are generated from the one-center grid $r_i$ centered at nucleus $A$."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/adld.md:116
+#, python-brace-format
+msgid ""
+"In analogy to [ADLD(D)](sec:spectroscopyproperties.adlddnl.dftd), each "
+"pairwise term $\\epsilon_{ij}^{AB}$ is distributed equally between the two "
+"interacting centers, so that the contribution of atom $A$ reads:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/adld.md:118
+msgid ""
+"E_{c,A}^{\\mathrm{NL}} = \\frac{1}{2} \\sum_{i \\in A} \\sum_{B} \\sum_{j \\in B} \\epsilon_{ij}^{AB},\n"
+"\\qquad\n"
+"\\sum_{A} E_{c,A}^{\\mathrm{NL}} = E_c^{\\mathrm{NL}}"
+msgstr ""
+"E_{c,A}^{\\mathrm{NL}} = \\frac{1}{2} \\sum_{i \\in A} \\sum_{B} \\sum_{j \\in B} \\epsilon_{ij}^{AB},\n"
+"\\qquad\n"
+"\\sum_{A} E_{c,A}^{\\mathrm{NL}} = E_c^{\\mathrm{NL}}"
+
+#: ../../source/contents/spectroscopyproperties/adld.md:124
+msgid ""
+"The decomposition is applicable to both the post-SCF (NL) and the self-"
+"consistent (SCNL) evaluation of the non-local term."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/adld.md:126
+msgid "General Advice"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/adld.md:127
+#, python-brace-format
+msgid ""
+"The partitioning is very sensitive to the atomic grid, so if a higher "
+"accuracy is required, the number of radial points can be increased with the "
+"keyword `VdWIntAcc` in `%method` section. You can find more information in "
+"{numref}`sec:essentials.numericalintegration.gridothers.nonlocal`."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/adld.md:133
+msgid ""
+"The atomic decomposition of non-local LD energy is invoked using the `!ADLD`"
+" keyword in the simple input line."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/adld.md:142
+msgid ""
+"As an example, the atomic dispersion energies at the B3LYP-NL/def2-TZVP "
+"level of a water dimer can be analyzed using the following input file:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/adld.md:159
+msgid ""
+"The corresponding output file is reported below. The LD energy in atomic "
+"units is printed for each atom, along with the total sum."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/adld.md:184
+msgid "Simple input keywords for ADLD(NL)."
+msgstr ""

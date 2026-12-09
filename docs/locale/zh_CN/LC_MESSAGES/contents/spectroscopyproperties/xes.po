@@ -1,0 +1,1095 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:5
+msgid "Static Ground State DFT (SGS-DFT)"
+msgstr "静态基态 DFT（SGS-DFT）"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:7
+msgid "Suitability of SGS-DFT for X-ray Spectroscopy"
+msgstr "SGS-DFT 对 X 射线谱学的适用性"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:9
+msgid ""
+"SGS-DFT reduces the complexity of many-electron systems to a one-electron "
+"framework by leveraging the Kohn-Sham equations,  focusing on electron "
+"density that is used to compute ground-state orbitals. In this concept, "
+"excited state problems can be constructed on the basis of orbital energy "
+"differences,  in strict difference to excited state methodologies (e.g., TD-"
+"DFT, ROCIS, RASCI/CASCI/NEVPT2, MRCI/MREOM-CC).  This simplicity makes it "
+"computationally efficient while still providing reliable results in a number"
+" of X-ray spectroscopy experiments,  such as X-ray Absorption Spectroscopy "
+"(XAS), X-ray Emission Spectroscopy (XES), and Resonant Inelastic X-ray "
+"Scattering (RIXS)."
+msgstr ""
+"SGS-DFT 利用 Kohn-Sham "
+"方程把多电子体系的复杂性约化为单电子框架，聚焦于用于计算基态轨道的电子密度。在这一概念下，激发态问题可以基于轨道能量差来构造，这与激发态方法学（如 "
+"TD-DFT、ROCIS、RASCI/CASCI/NEVPT2、MRCI/MREOM-CC）截然不同。这种简单性使其计算高效，同时仍能在多种 X "
+"射线谱学实验中给出可靠结果，例如 X 射线吸收谱（XAS）、X 射线发射谱（XES）和共振非弹性 X 射线散射（RIXS）。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:15
+#, python-brace-format
+msgid ""
+"SGS-DFT has found significant applications in Valence-to-Core X-ray Emission"
+" Spectroscopy (VtC-XES),  which probes valence orbitals via core-hole "
+"transitions, offering insights into ligand-metal interactions.  It "
+"complements other one-electron methods like TD-DFT for XAS, as well as "
+"wavefunction-based approaches (ROCIS, RASCI/CASCI/NEVPT2, MRCI/MREOM-CC)  "
+"and Ligand Field-based CI methods, balancing accuracy and computational "
+"cost. A collective review about all these methodologies their advantages  "
+"and their limitationsisin computing X-ray spectroscopy spectra is provided "
+"in reference {cite}`MatheNatRevChem2025`."
+msgstr ""
+"SGS-DFT 在价层到芯层 X 射线发射谱（VtC-"
+"XES）中已有重要应用，它通过芯空穴跃迁探测价层轨道，从而提供对配体—金属相互作用的认识。它与其他单电子方法（如用于 XAS 的 TD-"
+"DFT）、基于波函数的方法（ROCIS、RASCI/CASCI/NEVPT2、MRCI/MREOM-CC）以及基于配体场的 CI "
+"方法互为补充，在精度与计算成本之间取得平衡。关于所有这些方法在计算 X 射线谱时的优点与局限的汇总综述见文献 "
+"{cite}`MatheNatRevChem2025`。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:21
+msgid "Summary of Cross Section Equations"
+msgstr "截面方程汇总"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:23
+msgid ""
+"In this section we sumarize the general, non-relativistic and releativistic "
+"expressions for cross sections in X-ray spectroscopy, including XAS, XES, "
+"and RIXS."
+msgstr "本节汇总 X 射线谱学中截面的普遍表达式、非相对论表达式和相对论表达式，包括 XAS、XES 和 RIXS。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:25
+msgid "Indices and Notations"
+msgstr "指标与记号"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:28
+#, python-brace-format
+msgid ""
+"$\\rho, \\rho'$: Cartesian components of the dipole moment, summing over $x,"
+" y, z$, i.e., $\\rho, \\rho' \\in {x, y, z}$."
+msgstr "$\\rho, \\rho'$：偶极矩的笛卡尔分量，对 $x, y, z$ 求和，即 $\\rho, \\rho' \\in {x, y, z}$。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:32
+msgid "$I$: Initial state (ground state in general expressions)."
+msgstr "$I$：初态（在一般表达式中为基态）。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:36
+msgid ""
+"$F$: Final state in general cross-section and XAS expressions, with "
+"summation over $F$ including all possible final states."
+msgstr "$F$：一般截面表达式和 XAS 表达式中的末态，对 $F$ 的求和包括所有可能的末态。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:40
+#, python-brace-format
+msgid ""
+"$V, V'$: Intermediate states in RIXS expressions, with energies "
+"$\\epsilon_V, \\epsilon_{V'}$."
+msgstr "$V, V'$：RIXS 表达式中的中间态，能量为 $\\epsilon_V, \\epsilon_{V'}$。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:44
+#, python-brace-format
+msgid ""
+"$i_\\sigma, j_\\sigma$: Occupied 1-electron orbitals in non-relativistic "
+"treatment, where $\\sigma \\in {\\alpha, \\beta}$ denotes spin."
+msgstr "$i_\\sigma, j_\\sigma$：非相对论处理中的占据单电子轨道，其中 $\\sigma \\in {\\alpha, \\beta}$ 表示自旋。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:48
+#, python-brace-format
+msgid ""
+"$a_\\sigma$: Unoccupied 1-electron orbitals in non-relativistic treatment, "
+"with $\\sigma \\in {\\alpha, \\beta}$."
+msgstr "$a_\\sigma$：非相对论处理中的非占据单电子轨道，$\\sigma \\in {\\alpha, \\beta}$。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:52
+#, python-brace-format
+msgid ""
+"$\\nu_\\sigma, \\nu'_\\sigma$: Intermediate states in non-relativistic RIXS "
+"expressions, with $\\sigma \\in {\\alpha, \\beta}$."
+msgstr "$\\nu_\\sigma, \\nu'_\\sigma$：非相对论 RIXS 表达式中的中间态，$\\sigma \\in {\\alpha, \\beta}$。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:56
+#, python-brace-format
+msgid "$\\omega_{ex}$: Excitation energy (incident radiation frequency)."
+msgstr "$\\omega_{ex}$：激发能（入射辐射频率）。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:60
+#, python-brace-format
+msgid "$\\omega_{em}$: Emission energy (scattered radiation frequency in XES)."
+msgstr "$\\omega_{em}$：发射能（XES 中的散射辐射频率）。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:64
+#, python-brace-format
+msgid ""
+"$\\omega_{sc}$: Scattering energy (used in RIXS for scattered radiation "
+"frequency)."
+msgstr "$\\omega_{sc}$：散射能（RIXS 中用于表示散射辐射频率）。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:68
+#, python-brace-format
+msgid ""
+"$\\Delta \\omega$: Energy transfer in RIXS, typically $\\Delta \\omega = "
+"\\omega_{ex} - \\omega_{sc}$."
+msgstr "$\\Delta \\omega$：RIXS 中的能量转移，通常 $\\Delta \\omega = \\omega_{ex} - \\omega_{sc}$。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:72
+#, python-brace-format
+msgid ""
+"$\\omega_{FI}$: Transition energy between initial state $I$ and final state "
+"$F$."
+msgstr "$\\omega_{FI}$：初态 $I$ 与末态 $F$ 之间的跃迁能。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:76
+#, python-brace-format
+msgid ""
+"$\\omega_{VI}$: Transition energy between initial state $I$ and intermediate"
+" state $V$."
+msgstr "$\\omega_{VI}$：初态 $I$ 与中间态 $V$ 之间的跃迁能。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:80
+#, python-brace-format
+msgid ""
+"$\\omega_{a_\\sigma i_\\sigma}$: Transition energy between unoccupied "
+"orbital $a_\\sigma$ and occupied orbital $i_\\sigma$, defined as "
+"$\\epsilon_{a_\\sigma} - \\epsilon_{i_\\sigma}$."
+msgstr ""
+"$\\omega_{a_\\sigma i_\\sigma}$：非占据轨道 $a_\\sigma$ 与占据轨道 $i_\\sigma$ "
+"之间的跃迁能，定义为 $\\epsilon_{a_\\sigma} - \\epsilon_{i_\\sigma}$。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:84
+#, python-brace-format
+msgid ""
+"$\\omega_{j_\\sigma i_\\sigma}$: Transition energy between occupied orbitals"
+" $j_\\sigma$ and $i_\\sigma$, defined as $\\epsilon_{j_\\sigma} - "
+"\\epsilon_{i_\\sigma}$."
+msgstr ""
+"$\\omega_{j_\\sigma i_\\sigma}$：占据轨道 $j_\\sigma$ 与 $i_\\sigma$ 之间的跃迁能，定义为 "
+"$\\epsilon_{j_\\sigma} - \\epsilon_{i_\\sigma}$。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:88
+#, python-brace-format
+msgid ""
+"$\\epsilon_{a_\\sigma}, \\epsilon_{i_\\sigma}, \\epsilon_{\\nu_\\sigma}, "
+"\\epsilon_{\\nu'\\sigma}$: Orbital energies for unoccupied orbital "
+"$a\\sigma$, occupied orbital $i_\\sigma$, and intermediate states "
+"$\\nu_\\sigma, \\nu'_\\sigma$."
+msgstr ""
+"$\\epsilon_{a_\\sigma}, \\epsilon_{i_\\sigma}, \\epsilon_{\\nu_\\sigma}, "
+"\\epsilon_{\\nu'\\sigma}$：非占据轨道 $a\\sigma$、占据轨道 $i_\\sigma$ 以及中间态 "
+"$\\nu_\\sigma, \\nu'_\\sigma$ 的轨道能量。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:92
+#, python-brace-format
+msgid ""
+"$\\Gamma, \\Gamma_{\\nu_\\sigma}, \\Gamma_{\\nu'_\\sigma}$: Linewidth "
+"parameters for lifetime broadening."
+msgstr "$\\Gamma, \\Gamma_{\\nu_\\sigma}, \\Gamma_{\\nu'_\\sigma}$：用于寿命展宽的线宽参数。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:96
+msgid "$\\Gamma_F$: Linewidth parameter for final state $F$."
+msgstr "$\\Gamma_F$：末态 $F$ 的线宽参数。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:100
+msgid "$c$: Speed of light ($\\sim 137$ in atomic units)."
+msgstr "$c$：光速（原子单位下 $\\sim 137$）。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:104
+#, python-brace-format
+msgid ""
+"$m$: Electric dipole transition operator, defined as $m = \\sum_i "
+"\\mathbf{r}_i + \\sum_A \\mathbf{Z}_A \\mathbf{R}_A$, where $\\mathbf{r}_i$ "
+"are electron coordinates and $\\mathbf{Z}_A \\mathbf{R}_A$ are nuclear "
+"contributions."
+msgstr ""
+"$m$：电偶极跃迁算符，定义为 $m = \\sum_i \\mathbf{r}_i + \\sum_A \\mathbf{Z}_A "
+"\\mathbf{R}_A$，其中 $\\mathbf{r}_i$ 是电子坐标，$\\mathbf{Z}_A \\mathbf{R}_A$ 是核的贡献。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:106
+msgid "General Expressions"
+msgstr "一般表达式"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:109
+msgid "**XAS Cross Section**"
+msgstr "**XAS 截面**"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:111
+msgid ""
+"The XAS cross section, describing absorption from initial state $I$ to final"
+" state $F$, is:"
+msgstr "XAS 截面描述从初态 $I$ 到末态 $F$ 的吸收："
+
+#: ../../source/contents/spectroscopyproperties/xes.md:113
+msgid ""
+"\\sigma_{\\text{XAS}}(\\omega_{ex}) = \\frac{4\\pi}{3c} \\omega_{ex} "
+"\\sum_{F} \\sum_{\\rho \\in \\{x, y, z\\}} \\frac{|\\langle F | m_{\\rho} | "
+"I \\rangle|^2}{(\\omega_{FI} - \\omega_{ex})^2 + \\frac{1}{4} \\Gamma^2}"
+msgstr ""
+"\\sigma_{\\text{XAS}}(\\omega_{ex}) = \\frac{4\\pi}{3c} \\omega_{ex} "
+"\\sum_{F} \\sum_{\\rho \\in \\{x, y, z\\}} \\frac{|\\langle F | m_{\\rho} | "
+"I \\rangle|^2}{(\\omega_{FI} - \\omega_{ex})^2 + \\frac{1}{4} \\Gamma^2}"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:117
+#: ../../source/contents/spectroscopyproperties/xes.md:211
+msgid "or equivalently:"
+msgstr "或等价地："
+
+#: ../../source/contents/spectroscopyproperties/xes.md:119
+msgid ""
+"\\sigma_{\\text{XAS}}(\\omega_{ex}) = \\frac{4\\pi}{3c} \\omega_{ex} "
+"\\sum_{F} \\sum_{\\rho \\in \\{x, y, z\\}} |\\langle F | m_{\\rho} | I "
+"\\rangle|^2 f(\\omega_{ex}, \\omega_{ex}, \\Gamma)"
+msgstr ""
+"\\sigma_{\\text{XAS}}(\\omega_{ex}) = \\frac{4\\pi}{3c} \\omega_{ex} "
+"\\sum_{F} \\sum_{\\rho \\in \\{x, y, z\\}} |\\langle F | m_{\\rho} | I "
+"\\rangle|^2 f(\\omega_{ex}, \\omega_{ex}, \\Gamma)"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:123
+msgid "**XES Cross Section**"
+msgstr "**XES 截面**"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:125
+msgid ""
+"The XES cross section, describing emission from an intermediate state to a "
+"final state $F$, is:"
+msgstr "XES 截面描述从中间态到末态 $F$ 的发射："
+
+#: ../../source/contents/spectroscopyproperties/xes.md:127
+msgid ""
+"\\sigma_{\\text{XES}}(\\omega_{em}) = \\frac{4\\pi}{3c} \\omega_{em} "
+"\\sum_{F} \\sum_{\\rho \\in \\{x, y, z\\}} \\frac{|\\langle F | m_{\\rho} | "
+"I \\rangle|^2}{(\\omega_{FI} - \\omega_{em})^2 + \\frac{1}{4} \\Gamma^2}"
+msgstr ""
+"\\sigma_{\\text{XES}}(\\omega_{em}) = \\frac{4\\pi}{3c} \\omega_{em} "
+"\\sum_{F} \\sum_{\\rho \\in \\{x, y, z\\}} \\frac{|\\langle F | m_{\\rho} | "
+"I \\rangle|^2}{(\\omega_{FI} - \\omega_{em})^2 + \\frac{1}{4} \\Gamma^2}"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:131
+msgid "**RIXS Cross Section**"
+msgstr "**RIXS 截面**"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:133
+msgid "The inelastic scattering cross section for RIXS is:"
+msgstr "RIXS 的非弹性散射截面为："
+
+#: ../../source/contents/spectroscopyproperties/xes.md:135
+msgid ""
+"\\sigma(\\omega_{ex}, \\omega_{sc}) = \\frac{8\\pi}{9c^4} \\omega_{ex}^3 "
+"\\omega_{sc} \\sum_{\\rho, \\rho' \\in \\{x, y, z\\}} |\\alpha_{\\rho, "
+"\\rho'}(\\omega_{ex}, \\omega_{sc})|^2"
+msgstr ""
+"\\sigma(\\omega_{ex}, \\omega_{sc}) = \\frac{8\\pi}{9c^4} \\omega_{ex}^3 "
+"\\omega_{sc} \\sum_{\\rho, \\rho' \\in \\{x, y, z\\}} |\\alpha_{\\rho, "
+"\\rho'}(\\omega_{ex}, \\omega_{sc})|^2"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:139
+msgid "**Polarizability Tensor**"
+msgstr "**极化率张量**"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:141
+msgid ""
+"The polarizability tensor from the Kramers-Heisenberg-Dirac expression is:"
+msgstr "由 Kramers-Heisenberg-Dirac 表达式得到的极化率张量为："
+
+#: ../../source/contents/spectroscopyproperties/xes.md:143
+msgid ""
+"\\alpha_{\\rho, \\rho'}(\\omega_{ex}, \\omega_{sc}) = \\sum_{V} \\sum_{F} "
+"\\frac{\\langle F | m_{\\rho'} | V \\rangle \\langle V | m_{\\rho} | I "
+"\\rangle}{(\\omega_{VI} - \\omega_{ex} - \\frac{i}{2} \\Gamma)} + "
+"\\frac{\\langle F | m_{\\rho} | V \\rangle \\langle V | m_{\\rho'} | I "
+"\\rangle}{(\\omega_{VI} + \\omega_{sc} - \\frac{i}{2} \\Gamma)}"
+msgstr ""
+"\\alpha_{\\rho, \\rho'}(\\omega_{ex}, \\omega_{sc}) = \\sum_{V} \\sum_{F} "
+"\\frac{\\langle F | m_{\\rho'} | V \\rangle \\langle V | m_{\\rho} | I "
+"\\rangle}{(\\omega_{VI} - \\omega_{ex} - \\frac{i}{2} \\Gamma)} + "
+"\\frac{\\langle F | m_{\\rho} | V \\rangle \\langle V | m_{\\rho'} | I "
+"\\rangle}{(\\omega_{VI} + \\omega_{sc} - \\frac{i}{2} \\Gamma)}"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:147
+msgid "Orbitals, States, and Energies"
+msgstr "轨道、态与能量"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:149
+msgid ""
+"The present treatment is based on a single one-electron approach. The "
+"orbitals come from a density functional theory (DFT) calculation and satisfy"
+" the Kohn-Sham equations"
+msgstr "这里的处理基于单一的单电子方法。轨道来自密度泛函理论（DFT）计算，并满足 Kohn-Sham 方程："
+
+#: ../../source/contents/spectroscopyproperties/xes.md:151
+msgid ""
+"F^{\\text{KS}} |\\rho_{\\mathbf{k}} \\rangle = \\varepsilon_{\\mathbf{k}} "
+"|\\rho_{\\mathbf{k}} \\rangle"
+msgstr ""
+"F^{\\text{KS}} |\\rho_{\\mathbf{k}} \\rangle = \\varepsilon_{\\mathbf{k}} "
+"|\\rho_{\\mathbf{k}} \\rangle"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:155
+msgid ""
+"where $F^{\\text{KS}}$ is the Kohn-Sham operator, $| \\rho_{\\mathbf{k}} "
+"\\rangle$ is a spin-orbital with spin $\\sigma_{\\mathbf{k}} = 0, \\beta$ "
+"and $\\varepsilon_{\\mathbf{k}}$ is the orbital energy. The Kohn-Sham "
+"operator is:"
+msgstr ""
+"其中 $F^{\\text{KS}}$ 是 Kohn-Sham 算符，$| \\rho_{\\mathbf{k}} \\rangle$ 是自旋为 "
+"$\\sigma_{\\mathbf{k}} = 0, \\beta$ 的自旋轨道，$\\varepsilon_{\\mathbf{k}}$ "
+"是轨道能量。Kohn-Sham 算符为："
+
+#: ../../source/contents/spectroscopyproperties/xes.md:157
+msgid ""
+"F^{\\text{KS}} = h + \\int \\left( \\frac{\\rho(\\mathbf{r}')}{|\\mathbf{r} "
+"- \\mathbf{r}'|} \\right) d\\mathbf{r}' + V^{\\text{xc}} [\\rho "
+"(\\mathbf{r})]"
+msgstr ""
+"F^{\\text{KS}} = h + \\int \\left( \\frac{\\rho(\\mathbf{r}')}{|\\mathbf{r} "
+"- \\mathbf{r}'|} \\right) d\\mathbf{r}' + V^{\\text{xc}} [\\rho "
+"(\\mathbf{r})]"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:161
+msgid ""
+"where $h$ is the one-electron Hamiltonian (kinetic energy plus electron-"
+"nuclear potential together with possibly present other external potentials),"
+" the second term presents the Coulomb repulsion where"
+msgstr "其中 $h$ 是单电子哈密顿量（动能加上电子—核势，以及可能存在的其他外势），第二项表示 Coulomb 排斥，其中"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:163
+msgid ""
+"\\rho(\\mathbf{r}) = \\rho^{\\alpha} (\\mathbf{r}) + \\rho^{\\beta} "
+"(\\mathbf{r}) = \\sum_{\\mathbf{k}} |\\rho^{\\alpha} (\\mathbf{k})|^2 + "
+"\\sum_{\\mathbf{k}} |\\rho^{\\beta} (\\mathbf{k})|^2"
+msgstr ""
+"\\rho(\\mathbf{r}) = \\rho^{\\alpha} (\\mathbf{r}) + \\rho^{\\beta} "
+"(\\mathbf{r}) = \\sum_{\\mathbf{k}} |\\rho^{\\alpha} (\\mathbf{k})|^2 + "
+"\\sum_{\\mathbf{k}} |\\rho^{\\beta} (\\mathbf{k})|^2"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:167
+msgid "is the electron density and the exchange correlation potential is:"
+msgstr "是电子密度，而交换相关势为："
+
+#: ../../source/contents/spectroscopyproperties/xes.md:169
+msgid ""
+"V^{\\text{xc}} [\\rho (\\mathbf{r})] = \\frac{\\delta E_{\\text{xc}} "
+"[\\rho]}{\\delta \\rho (\\mathbf{r})}"
+msgstr ""
+"V^{\\text{xc}} [\\rho (\\mathbf{r})] = \\frac{\\delta E_{\\text{xc}} "
+"[\\rho]}{\\delta \\rho (\\mathbf{r})}"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:173
+msgid ""
+"The quantity $E_{\\text{xc}} [\\rho]$ is the exchange-correlation "
+"functional. Associated with the Kohn-Sham procedure is the Kohn-Sham "
+"determinant:"
+msgstr "$E_{\\text{xc}} [\\rho]$ 是交换相关泛函。与 Kohn-Sham 流程相伴的是 Kohn-Sham 行列式："
+
+#: ../../source/contents/spectroscopyproperties/xes.md:175
+msgid "| I \\rangle = |i \\ldots j \\ldots n|"
+msgstr "| I \\rangle = |i \\ldots j \\ldots n|"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:179
+msgid ""
+"In general, occupied orbitals of the electronic ground state are labeled "
+"with $i,j,k,\\ldots$ and unoccupied ones with $a,b,c,\\ldots$. In the one-"
+"electron approach, the initial, intermediate, and final states are "
+"constructed as:"
+msgstr ""
+"一般地，电子基态的占据轨道用 $i,j,k,\\ldots$ 标记，非占据轨道用 $a,b,c,\\ldots$ "
+"标记。在单电子方法中，初态、中间态和末态按如下方式构造："
+
+#: ../../source/contents/spectroscopyproperties/xes.md:181
+msgid ""
+"| I \\rangle &= |i \\ldots j \\ldots n| \\\\\n"
+"| V \\rangle &= |a \\ldots j \\ldots n| \\\\\n"
+"| F \\rangle &= |a \\ldots i \\ldots n|"
+msgstr ""
+"| I \\rangle &= |i \\ldots j \\ldots n| \\\\\n"
+"| V \\rangle &= |a \\ldots j \\ldots n| \\\\\n"
+"| F \\rangle &= |a \\ldots i \\ldots n|"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:187
+msgid ""
+"In the specific application at hand, orbital $i$ is a core-orbital, e.g., "
+"the metal 1s derived orbital of a given absorber atom, $a$ is an arbitrary "
+"unoccupied orbital (but most importantly an empty metal d-based orbital)  "
+"and $j$ is another core-level orbital of the same atom."
+msgstr ""
+"在当前的具体应用中，轨道 $i$ 是芯轨道，例如给定吸收原子的金属 1s 衍生轨道；$a$ 是任意的非占据轨道（最重要的是空的金属 d 型轨道）；$j$"
+" 是同一原子的另一个芯层轨道。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:190
+msgid ""
+"Rather than trying to obtain accurate total energies for all of these "
+"states, the simple approximations are adopted:"
+msgstr "这里并不试图为所有这些态获得精确的总能量，而是采用如下简单近似："
+
+#: ../../source/contents/spectroscopyproperties/xes.md:192
+msgid "\\omega_{jk} \\approx \\varepsilon_{\\mathbf{k}} - \\varepsilon_{\\mathbf{j}}"
+msgstr "\\omega_{jk} \\approx \\varepsilon_{\\mathbf{k}} - \\varepsilon_{\\mathbf{j}}"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:196
+msgid ""
+"This is of course fairly simplistic. In terms of time-dependent DFT, it can "
+"be shown that the orbital energy difference is a well-defined approximation "
+"to the state energy difference if no Hartree-Fock exchange is present in the"
+" DFT potential.  For a semi-quantitative discussion it should be good enough"
+" since the substantial errors of the presently used DFT potentials prevent "
+"the calculations from predicting accurate transition energies anyways."
+msgstr ""
+"这当然是相当简单的处理。就含时 DFT 而言，可以证明：若 DFT 势中不含 Hartree-Fock "
+"交换，则轨道能量差是态能量差的一个定义良好的近似。对于半定量讨论而言这应当足够，因为现有 DFT 势的较大误差本来就使计算无法预测精确的跃迁能。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:199
+msgid "Non-Relativistic Treatment in 1-Electron Orbital Basis"
+msgstr "单电子轨道基组下的非相对论处理"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:201
+#, python-brace-format
+msgid ""
+"In the non-relativistic treatment, states are expressed using 1-electron "
+"orbitals. The initial state is a Slater determinant of occupied orbitals "
+"$i_\\sigma$, and the final state involves excitations to unoccupied orbitals"
+" $a_\\sigma$, with $\\sigma \\in {\\alpha, \\beta}$ denoting the spin."
+msgstr ""
+"在非相对论处理中，态用单电子轨道表达。初态是由占据轨道 $i_\\sigma$ 构成的 Slater 行列式，末态则涉及向非占据轨道 "
+"$a_\\sigma$ 的激发，其中 $\\sigma \\in {\\alpha, \\beta}$ 表示自旋。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:203
+msgid "**Non-Relativistic XAS**"
+msgstr "**非相对论 XAS**"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:205
+msgid "The non-relativistic XAS cross section is:"
+msgstr "非相对论 XAS 截面为："
+
+#: ../../source/contents/spectroscopyproperties/xes.md:207
+msgid ""
+"\\sigma_{\\text{XAS}}(\\omega_{ex}) = \\frac{4\\pi}{3c} \\omega_{ex} "
+"\\sum_{i_\\sigma, a_\\sigma} \\sum_{\\rho \\in \\{x, y, z\\}} "
+"\\frac{|\\langle a_\\sigma | m_{\\rho} | i_\\sigma "
+"\\rangle|^2}{(\\epsilon_{a_\\sigma} - \\epsilon_{i_\\sigma} - "
+"\\omega_{ex})^2 + \\frac{1}{4} \\Gamma^2}"
+msgstr ""
+"\\sigma_{\\text{XAS}}(\\omega_{ex}) = \\frac{4\\pi}{3c} \\omega_{ex} "
+"\\sum_{i_\\sigma, a_\\sigma} \\sum_{\\rho \\in \\{x, y, z\\}} "
+"\\frac{|\\langle a_\\sigma | m_{\\rho} | i_\\sigma "
+"\\rangle|^2}{(\\epsilon_{a_\\sigma} - \\epsilon_{i_\\sigma} - "
+"\\omega_{ex})^2 + \\frac{1}{4} \\Gamma^2}"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:213
+msgid ""
+"\\sigma_{\\text{XAS}}(\\omega_{ex}) = \\frac{4\\pi}{3c} \\omega_{ex} "
+"\\sum_{i_\\sigma, a_\\sigma} \\sum_{\\rho \\in \\{x, y, z\\}} |\\langle "
+"a_\\sigma | m_{\\rho} | i_\\sigma \\rangle|^2 f(\\omega_{a_\\sigma "
+"i_\\sigma}, \\omega_{ex}, \\Gamma)"
+msgstr ""
+"\\sigma_{\\text{XAS}}(\\omega_{ex}) = \\frac{4\\pi}{3c} \\omega_{ex} "
+"\\sum_{i_\\sigma, a_\\sigma} \\sum_{\\rho \\in \\{x, y, z\\}} |\\langle "
+"a_\\sigma | m_{\\rho} | i_\\sigma \\rangle|^2 f(\\omega_{a_\\sigma "
+"i_\\sigma}, \\omega_{ex}, \\Gamma)"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:217
+msgid "**Non-Relativistic XES**"
+msgstr "**非相对论 XES**"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:219
+msgid "The non-relativistic XES cross section is:"
+msgstr "非相对论 XES 截面为："
+
+#: ../../source/contents/spectroscopyproperties/xes.md:221
+msgid ""
+"\\sigma_{\\text{XES}}(\\omega_{em}) = \\frac{4\\pi}{3c} \\omega_{em} "
+"\\sum_{i_\\sigma, j_\\sigma} \\sum_{\\rho \\in \\{x, y, z\\}} |\\langle "
+"j_\\sigma | m_{\\rho} | i_\\sigma \\rangle|^2 f(\\omega_{j_\\sigma "
+"i_\\sigma}, \\omega_{em}, \\Gamma)"
+msgstr ""
+"\\sigma_{\\text{XES}}(\\omega_{em}) = \\frac{4\\pi}{3c} \\omega_{em} "
+"\\sum_{i_\\sigma, j_\\sigma} \\sum_{\\rho \\in \\{x, y, z\\}} |\\langle "
+"j_\\sigma | m_{\\rho} | i_\\sigma \\rangle|^2 f(\\omega_{j_\\sigma "
+"i_\\sigma}, \\omega_{em}, \\Gamma)"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:225
+msgid "**Non-Relativistic Polarizability Tensor**"
+msgstr "**非相对论极化率张量**"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:227
+msgid "The non-relativistic polarizability tensor is:"
+msgstr "非相对论极化率张量为："
+
+#: ../../source/contents/spectroscopyproperties/xes.md:230
+msgid ""
+"\\alpha_{\\rho, \\rho'}(\\omega_{\\text{ex}}, \\omega_{\\text{sc}}) = "
+"\\sum_{i_\\sigma} \\sum_{j_\\sigma} \\sum_{a_\\sigma} \\langle a_\\sigma | "
+"m_{\\rho} | i_\\sigma \\rangle \\langle i_\\sigma | m_{\\rho'} | j_\\sigma "
+"\\rangle \\left[ \\frac{1}{\\epsilon_{a_\\sigma} - \\epsilon_{i_\\sigma} - "
+"\\omega_{\\text{ex}} - \\frac{i}{2}\\Gamma} + "
+"\\frac{1}{\\epsilon_{a_\\sigma} - \\epsilon_{j_\\sigma} + "
+"\\omega_{\\text{sc}} - \\frac{i}{2}\\Gamma} \\right]"
+msgstr ""
+"\\alpha_{\\rho, \\rho'}(\\omega_{\\text{ex}}, \\omega_{\\text{sc}}) = "
+"\\sum_{i_\\sigma} \\sum_{j_\\sigma} \\sum_{a_\\sigma} \\langle a_\\sigma | "
+"m_{\\rho} | i_\\sigma \\rangle \\langle i_\\sigma | m_{\\rho'} | j_\\sigma "
+"\\rangle \\left[ \\frac{1}{\\epsilon_{a_\\sigma} - \\epsilon_{i_\\sigma} - "
+"\\omega_{\\text{ex}} - \\frac{i}{2}\\Gamma} + "
+"\\frac{1}{\\epsilon_{a_\\sigma} - \\epsilon_{j_\\sigma} + "
+"\\omega_{\\text{sc}} - \\frac{i}{2}\\Gamma} \\right]"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:234
+msgid ""
+"Alternatively, if $\\omega_{\\text{ex}}$ is tuned to resonance with an "
+"intermediate state, the dominant term is:"
+msgstr "另外，若将 $\\omega_{\\text{ex}}$ 调谐到与某个中间态共振，则主要项为："
+
+#: ../../source/contents/spectroscopyproperties/xes.md:236
+msgid ""
+"\\left| \\alpha_{\\rho \\lambda}(\\varepsilon_a^\\sigma - \\varepsilon_i^\\sigma, \\omega_{\\text{sc}}) \\right|^2 \n"
+"= \\sum_{i_\\sigma} \\sum_{j_\\sigma} \\left| \n"
+"\\langle a_\\sigma | m_\\rho | i_\\sigma \\rangle \n"
+"\\langle i_\\sigma | m_\\lambda | j_\\sigma \\rangle \n"
+"\\right|^2 \n"
+"\\left[\n"
+"\\frac{\\Gamma}{\n"
+"\\left( \\varepsilon_a^\\sigma - \\varepsilon_j^\\sigma + \\omega_{\\text{sc}} \\right)^2 + \\tfrac{1}{4} \\Gamma^2\n"
+"}\n"
+"\\right]"
+msgstr ""
+"\\left| \\alpha_{\\rho \\lambda}(\\varepsilon_a^\\sigma - \\varepsilon_i^\\sigma, \\omega_{\\text{sc}}) \\right|^2 \n"
+"= \\sum_{i_\\sigma} \\sum_{j_\\sigma} \\left| \n"
+"\\langle a_\\sigma | m_\\rho | i_\\sigma \\rangle \n"
+"\\langle i_\\sigma | m_\\lambda | j_\\sigma \\rangle \n"
+"\\right|^2 \n"
+"\\left[\n"
+"\\frac{\\Gamma}{\n"
+"\\left( \\varepsilon_a^\\sigma - \\varepsilon_j^\\sigma + \\omega_{\\text{sc}} \\right)^2 + \\tfrac{1}{4} \\Gamma^2\n"
+"}\n"
+"\\right]"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:250
+msgid ""
+"Along the $\\omega_{\\text{sc}}$ axis, this is a resonance centered at "
+"$\\varepsilon_j^\\sigma - \\varepsilon_a^\\sigma$. This suggests providing a"
+" list of $(i_\\sigma, j_\\sigma)$ with transition energies "
+"$E_{\\omega_{\\text{ex}}} = \\varepsilon_a^\\sigma - "
+"\\varepsilon_i^\\sigma$, $E_{\\omega_{\\text{sc}}} = \\varepsilon_a^\\sigma "
+"- \\varepsilon_j^\\sigma$, and values $\\left| \\langle a_\\sigma | m_\\rho "
+"| i_\\sigma \\rangle \\right|^2 \\left| \\langle i_\\sigma | m_\\lambda | "
+"j_\\sigma \\rangle \\right|^2$. Tools like orca_mapspc can read the "
+"linewidth and convolute peaks with a lineshape function, such as:"
+msgstr ""
+"沿 $\\omega_{\\text{sc}}$ 轴看，这是一个中心位于 $\\varepsilon_j^\\sigma - "
+"\\varepsilon_a^\\sigma$ 的共振。这提示我们可以提供一组 $(i_\\sigma, j_\\sigma)$ 及其跃迁能 "
+"$E_{\\omega_{\\text{ex}}} = \\varepsilon_a^\\sigma - "
+"\\varepsilon_i^\\sigma$、$E_{\\omega_{\\text{sc}}} = \\varepsilon_a^\\sigma -"
+" \\varepsilon_j^\\sigma$，以及数值 $\\left| \\langle a_\\sigma | m_\\rho | "
+"i_\\sigma \\rangle \\right|^2 \\left| \\langle i_\\sigma | m_\\lambda | "
+"j_\\sigma \\rangle \\right|^2$。orca_mapspc 等工具可以读取线宽，并用线型函数对峰进行卷积，例如："
+
+#: ../../source/contents/spectroscopyproperties/xes.md:252
+msgid ""
+"f(E_{VI}, E_{VF}, \\omega_{ex}, \\Delta \\omega, \\Gamma_{V}, \\Gamma_{F}) = \\left( \\frac{\\Gamma_V}{(E_{VI} - \\omega_{ex})^2 + \\frac{1}{4} \\Gamma^2} \\right)\n"
+"\\left( \\frac{\\Gamma_F}{(E_{VF} - \\Delta \\omega)^2 + \\frac{1}{4} \\Gamma_F^2} \\right)"
+msgstr ""
+"f(E_{VI}, E_{VF}, \\omega_{ex}, \\Delta \\omega, \\Gamma_{V}, \\Gamma_{F}) = \\left( \\frac{\\Gamma_V}{(E_{VI} - \\omega_{ex})^2 + \\frac{1}{4} \\Gamma^2} \\right)\n"
+"\\left( \\frac{\\Gamma_F}{(E_{VF} - \\Delta \\omega)^2 + \\frac{1}{4} \\Gamma_F^2} \\right)"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:257
+msgid ""
+"This emphasizes that RIXS effectively measures L or M-edges through "
+"excitation at, e.g., the K-edge. Other lineshapes (Lorentzian, Gaussian, "
+"Voigt) are possible, as explained in sections (placeholder mapspc)."
+msgstr ""
+"这表明 RIXS 实际上是借助例如 K 边的激发来测量 L 边或 M 边。也可以使用其他线型（Lorentzian、Gaussian、Voigt），如 "
+"(placeholder mapspc) 各节所述。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:259
+msgid "**Non-Relativistic RIXS**"
+msgstr "**非相对论 RIXS**"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:261
+msgid "Hence the non-relativistic RIXS cross section becomes:"
+msgstr "于是非相对论 RIXS 截面变为："
+
+#: ../../source/contents/spectroscopyproperties/xes.md:263
+msgid ""
+"\\sigma_{\\text{RIXS}}(\\omega_{ex}, \\omega_{sc})=\n"
+"& \\frac {8\\pi}{9c^4} \\omega_{ex}^3 \\omega_{sc} \\\\ \n"
+"&\\quad \\times \\sum_{i_\\sigma} \\sum_{j_\\sigma} \\sum_{a_\\sigma} f(\\Delta\\omega_{a_\\sigma i_\\sigma},\\Delta\\omega_{j_\\sigma i_\\sigma}, \\omega_{ex}, \\Delta \\omega, \\Gamma_V, \\Gamma_F)\\\\\n"
+"&\\quad \\times \\sum_{\\rho, \\rho' \\in \\{x, y, z\\}}\n"
+"|\\langle a_\\sigma | m_{\\rho'} | i_\\sigma \\rangle \\langle i_\\sigma | m_{\\rho} | j_\\sigma \\rangle|^2"
+msgstr ""
+"\\sigma_{\\text{RIXS}}(\\omega_{ex}, \\omega_{sc})=\n"
+"& \\frac {8\\pi}{9c^4} \\omega_{ex}^3 \\omega_{sc} \\\\ \n"
+"&\\quad \\times \\sum_{i_\\sigma} \\sum_{j_\\sigma} \\sum_{a_\\sigma} f(\\Delta\\omega_{a_\\sigma i_\\sigma},\\Delta\\omega_{j_\\sigma i_\\sigma}, \\omega_{ex}, \\Delta \\omega, \\Gamma_V, \\Gamma_F)\\\\\n"
+"&\\quad \\times \\sum_{\\rho, \\rho' \\in \\{x, y, z\\}}\n"
+"|\\langle a_\\sigma | m_{\\rho'} | i_\\sigma \\rangle \\langle i_\\sigma | m_{\\rho} | j_\\sigma \\rangle|^2"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:271
+msgid "Inclusion of Relativistic Effects"
+msgstr "相对论效应的纳入"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:273
+msgid ""
+"There are two leading types of relativistic effects: scalar relativistic "
+"(spin free) relativistic effects and spin-orbit coupling."
+msgstr "相对论效应主要有两类：标量相对论（无自旋）效应和自旋轨道耦合。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:276
+msgid "**Scalar Relativistic Effects**"
+msgstr "**标量相对论效应**"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:278
+#, python-brace-format
+msgid ""
+"Scalar relativistic effects can be included employing various schemes as "
+"described in {ref}`sec:essentials.relativistic`  by modifying the one-"
+"electron part of the HamiltonianThe scalar relativistic effects show up as "
+"an attractive potential close to the nucleus. Hence $s$-, and $p$-orbitals "
+"are stabilized, $d$- and $f$-orbitals are destabilized. Concomitant with "
+"these effects, the radial functions of $s$- and $p$-orbitals will contract "
+"those of $d$-orbitals will expand. Hence, transition dipole moments will "
+"also be modified"
+msgstr ""
+"标量相对论效应可以按 {ref}`sec:essentials.relativistic` "
+"所述，通过修改哈密顿量的单电子部分、采用各种方案加以纳入。标量相对论效应表现为核附近的一个吸引势。因此 $s$ 轨道和 $p$ 轨道被稳定化，$d$ "
+"轨道和 $f$ 轨道被去稳定化。伴随这些效应，$s$ 和 $p$ 轨道的径向函数会收缩，$d$ 轨道的径向函数会扩展。因此，跃迁偶极矩也会被改变。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:283
+msgid "**Spin-Orbit Coupling (SOC)**"
+msgstr "**自旋轨道耦合（SOC）**"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:285
+#, python-brace-format
+msgid ""
+"The spin-orbit coupling is much more problematic since the SOC is a two-"
+"electron operator that couples different spin-manifold and pure-spin "
+"multiplets. A good approximation is the spin-orbit meanfield (SOMF) "
+"treatment {ref}`sec:spectroscopyproperties.soc`  In this case, the SOC shows"
+" up as an effective one-electron operator of the form::"
+msgstr ""
+"自旋轨道耦合的问题要大得多，因为 SOC 是一个两电子算符，它会耦合不同的自旋流形和纯自旋多重态。一个好的近似是自旋轨道平均场（SOMF）处理 "
+"{ref}`sec:spectroscopyproperties.soc`。此时 SOC 表现为如下形式的有效单电子算符："
+
+#: ../../source/contents/spectroscopyproperties/xes.md:289
+msgid "$H_{\\text{SOMF}} = \\sum_{\\mathbf{k}} h^{\\text{SOC}} s_{\\mathbf{k}}$"
+msgstr "$H_{\\text{SOMF}} = \\sum_{\\mathbf{k}} h^{\\text{SOC}} s_{\\mathbf{k}}$"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:291
+msgid "**Inclusion of SOC in 1-electron framework**"
+msgstr "**在单电子框架中纳入 SOC**"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:293
+#, python-brace-format
+msgid ""
+"In \\textit{ab initio} quantum chemistry one can use the Wigner–Eckart "
+"algebra in order to explicitly couple all $M_s$ substates for states of "
+"total spin $S$.  This corresponds roughly to LS coupling in the atomic case."
+" For the SGS-DFT approach that we use here this is not an option and hence "
+"we are tied to $jj$ coupling type treatments.  The more rigorous version of "
+"this approach are two-component DFT approaches. Here we try a simple version"
+" of this more elaborate procedure.  It consists of diagonalizing the "
+"Kohn–Sham and SOC operators in the basis of the converged non- or scalar "
+"relativistic spin-orbitals.  Hence, the eigenvalue equation is:"
+msgstr ""
+"在 \\textit{ab initio} 量子化学中，可以利用 Wigner–Eckart 代数显式地耦合总自旋为 $S$ 的态的所有 $M_s$ "
+"子态。这在原子情形下大致对应于 LS 耦合。对于我们这里使用的 SGS-DFT 方法，这不是一个可行的选择，因此只能采用 $jj$ "
+"耦合类型的处理。这一做法更严格的版本是二分量 DFT "
+"方法。这里我们尝试这一更精细流程的一个简单版本：在收敛的非相对论或标量相对论自旋轨道构成的基组中对角化 Kohn–Sham 算符与 SOC "
+"算符。于是本征值方程为："
+
+#: ../../source/contents/spectroscopyproperties/xes.md:299
+msgid ""
+"\\left[\n"
+"\\begin{array}{cc}\n"
+"\\epsilon^{\\alpha} & 0 \\\\\n"
+"0 & \\epsilon^{\\beta}\n"
+"\\end{array}\n"
+"\\right]\n"
+"+ \\frac{1}{2}\n"
+"\\left[\n"
+"\\begin{array}{cc}\n"
+"h_z^{\\text{SOC}} & h_x^{\\text{SOC}} - i h_y^{\\text{SOC}} \\\\\n"
+"h_x^{\\text{SOC}} + i h_y^{\\text{SOC}} & -h_z^{\\text{SOC}}\n"
+"\\end{array}\n"
+"\\right]\n"
+"\\begin{bmatrix}\n"
+"\\mathbf{p}_{\\alpha} \\\\\n"
+"\\mathbf{p}_{\\beta}\n"
+"\\end{bmatrix}\n"
+"=\n"
+"\\epsilon_n\n"
+"\\begin{bmatrix}\n"
+"\\mathbf{p}_{\\alpha} \\\\\n"
+"\\mathbf{p}_{\\beta}\n"
+"\\end{bmatrix}"
+msgstr ""
+"\\left[\n"
+"\\begin{array}{cc}\n"
+"\\epsilon^{\\alpha} & 0 \\\\\n"
+"0 & \\epsilon^{\\beta}\n"
+"\\end{array}\n"
+"\\right]\n"
+"+ \\frac{1}{2}\n"
+"\\left[\n"
+"\\begin{array}{cc}\n"
+"h_z^{\\text{SOC}} & h_x^{\\text{SOC}} - i h_y^{\\text{SOC}} \\\\\n"
+"h_x^{\\text{SOC}} + i h_y^{\\text{SOC}} & -h_z^{\\text{SOC}}\n"
+"\\end{array}\n"
+"\\right]\n"
+"\\begin{bmatrix}\n"
+"\\mathbf{p}_{\\alpha} \\\\\n"
+"\\mathbf{p}_{\\beta}\n"
+"\\end{bmatrix}\n"
+"=\n"
+"\\epsilon_n\n"
+"\\begin{bmatrix}\n"
+"\\mathbf{p}_{\\alpha} \\\\\n"
+"\\mathbf{p}_{\\beta}\n"
+"\\end{bmatrix}"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:325
+msgid "The matrix elements are in more detail:"
+msgstr "矩阵元的具体形式如下："
+
+#: ../../source/contents/spectroscopyproperties/xes.md:327
+msgid ""
+"\\langle p_{\\alpha} | {F}^{\\alpha} + {s_{z}h_{z}^{\\text{SOC}}} | "
+"q_{\\alpha} \\rangle = \\delta_{pq}\\epsilon_{p}^{\\alpha}+i\\frac{1}{2} "
+"L_{p_{\\alpha}q_{\\alpha}}"
+msgstr ""
+"\\langle p_{\\alpha} | {F}^{\\alpha} + {s_{z}h_{z}^{\\text{SOC}}} | "
+"q_{\\alpha} \\rangle = \\delta_{pq}\\epsilon_{p}^{\\alpha}+i\\frac{1}{2} "
+"L_{p_{\\alpha}q_{\\alpha}}"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:331
+msgid ""
+"\\langle p_{\\beta} | {F}^{\\beta} + {s_{z}h_{z}^{\\text{SOC}}} | q_{\\beta}"
+" \\rangle = \\delta_{pq}\\epsilon_{p}^{\\beta}-i\\frac{1}{2} "
+"L_{p_{\\beta}q_{\\beta}}"
+msgstr ""
+"\\langle p_{\\beta} | {F}^{\\beta} + {s_{z}h_{z}^{\\text{SOC}}} | q_{\\beta}"
+" \\rangle = \\delta_{pq}\\epsilon_{p}^{\\beta}-i\\frac{1}{2} "
+"L_{p_{\\beta}q_{\\beta}}"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:335
+msgid ""
+"\\langle p_{\\alpha} | {F}^{\\beta} + {s_{x}h_{x}^{\\text{SOC}}} | "
+"q_{\\beta} \\rangle = i\\frac{1}{2} L_{p_{\\alpha}q_{\\beta}}"
+msgstr ""
+"\\langle p_{\\alpha} | {F}^{\\beta} + {s_{x}h_{x}^{\\text{SOC}}} | "
+"q_{\\beta} \\rangle = i\\frac{1}{2} L_{p_{\\alpha}q_{\\beta}}"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:339
+msgid ""
+"\\langle p_{\\beta} | {F}^{\\alpha} + {s_{x}h_{x}^{\\text{SOC}}} | "
+"q_{\\alpha} \\rangle = i\\frac{1}{2} L_{p_{\\beta}q_{\\alpha}}"
+msgstr ""
+"\\langle p_{\\beta} | {F}^{\\alpha} + {s_{x}h_{x}^{\\text{SOC}}} | "
+"q_{\\alpha} \\rangle = i\\frac{1}{2} L_{p_{\\beta}q_{\\alpha}}"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:343
+msgid ""
+"\\langle p_{\\alpha} | {F}^{\\beta} + {s_{y}h_{y}^{\\text{SOC}}} | "
+"q_{\\beta} \\rangle = -i\\frac{1}{2} L_{p_{\\alpha}q_{\\beta}}"
+msgstr ""
+"\\langle p_{\\alpha} | {F}^{\\beta} + {s_{y}h_{y}^{\\text{SOC}}} | "
+"q_{\\beta} \\rangle = -i\\frac{1}{2} L_{p_{\\alpha}q_{\\beta}}"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:347
+msgid ""
+"\\langle p_{\\beta} | {F}^{\\alpha} + {s_{y}h_{x}^{\\text{SOC}}} | "
+"q_{\\alpha} \\rangle = i\\frac{1}{2} L_{p_{\\beta}q_{\\alpha}}"
+msgstr ""
+"\\langle p_{\\beta} | {F}^{\\alpha} + {s_{y}h_{x}^{\\text{SOC}}} | "
+"q_{\\alpha} \\rangle = i\\frac{1}{2} L_{p_{\\beta}q_{\\alpha}}"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:351
+#, python-brace-format
+msgid ""
+"The matrix elements $L_{pq}$, are the spatial parts of the SOC operator and "
+"have the property that they are antisymmetric $L_{pq} = -L_{pq}$."
+msgstr "矩阵元 $L_{pq}$ 是 SOC 算符的空间部分，具有反对称性 $L_{pq} = -L_{pq}$。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:353
+msgid ""
+"The diagonalization of this complex Hermitian matrix yields SOC corrected "
+"orbital energies and `two component' orbitals that are linear combinations "
+"of the spin-free spin-orbitals:"
+msgstr ""
+"对该复厄米矩阵进行对角化，得到经 SOC 修正的轨道能量以及 `two component'（二分量）轨道，它们是无自旋自旋轨道的线性组合："
+
+#: ../../source/contents/spectroscopyproperties/xes.md:355
+msgid ""
+"| p \\rangle = \\sum_{r_{\\alpha}} V_{r_{\\alpha}p} | r_{\\alpha} \\rangle +"
+" \\sum_{r_{\\beta}} V_{r_{\\beta}p} | r_{\\beta} \\rangle"
+msgstr ""
+"| p \\rangle = \\sum_{r_{\\alpha}} V_{r_{\\alpha}p} | r_{\\alpha} \\rangle +"
+" \\sum_{r_{\\beta}} V_{r_{\\beta}p} | r_{\\beta} \\rangle"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:359
+msgid "From these orbitals one readily calculates the transition moments:"
+msgstr "由这些轨道可以方便地计算跃迁矩："
+
+#: ../../source/contents/spectroscopyproperties/xes.md:361
+msgid ""
+"\\langle p | \\mathbf{m} | p \\rangle = \\sum_{r_{\\alpha} r_{\\alpha}} "
+"V_{r_{\\alpha}p}^{*}V_{s_{\\alpha}q} \\langle r_{\\alpha} | \\mathbf{m} | "
+"s_{\\alpha} \\rangle + \\sum_{r_{\\beta} r_{\\beta}} "
+"V_{r_{\\beta}p}^{*}V_{s_{\\beta}q} \\langle r_{\\beta} | \\mathbf{m} | "
+"s_{\\beta} \\rangle"
+msgstr ""
+"\\langle p | \\mathbf{m} | p \\rangle = \\sum_{r_{\\alpha} r_{\\alpha}} "
+"V_{r_{\\alpha}p}^{*}V_{s_{\\alpha}q} \\langle r_{\\alpha} | \\mathbf{m} | "
+"s_{\\alpha} \\rangle + \\sum_{r_{\\beta} r_{\\beta}} "
+"V_{r_{\\beta}p}^{*}V_{s_{\\beta}q} \\langle r_{\\beta} | \\mathbf{m} | "
+"s_{\\beta} \\rangle"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:365
+msgid ""
+"where the $V$'s are the eigenfunctions of the $\\mathbf{F} + "
+"\\mathbf{h}^{\\text{SOC}}$ matrix.  With these transition moments and "
+"orbital energies all XAS, XES and RIXS is computed as before; one simply has"
+" the spin-orbit label $p$."
+msgstr ""
+"其中各 $V$ 是 $\\mathbf{F} + \\mathbf{h}^{\\text{SOC}}$ 矩阵的本征函数。有了这些跃迁矩和轨道能量，所有 "
+"XAS、XES 和 RIXS 的计算都与前面相同；只是自旋轨道的标签为 $p$。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:370
+msgid "Computations of X-ray spectroscopic properties"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/xes.md:372
+#, python-brace-format
+msgid ""
+"In the following examples we present a variety of X-ray spectroscopic "
+"employing the conventional BP86 in conjuctuon with the X2C relativstic "
+"hamiltonian and the reseoctive triple-zeta basis set. However in principle  "
+"any relativistic scheme can be used instead "
+"{ref}`sec:essentials.relativistic.basissets`"
+msgstr ""
+"在下面的例子中，我们展示多种 X 射线谱计算，采用常规的 BP86，配合 X2C 相对论哈密顿量和相应的三重 ζ "
+"基组。不过原则上可以改用任何其他相对论方案 {ref}`sec:essentials.relativistic.basissets`。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:375
+msgid ""
+"We choose to describeexplicitely the X-ray computed spectra of the "
+"octagedral $\\mathrm{Fe}^{\\mathrm{III}}$ complex "
+"$[\\mathrm{Fe}^{\\mathrm{III}}\\mathrm{Cl}_6]^{3-}$."
+msgstr ""
+"我们选择显式地描述八面体 $\\mathrm{Fe}^{\\mathrm{III}}$ 配合物 "
+"$[\\mathrm{Fe}^{\\mathrm{III}}\\mathrm{Cl}_6]^{3-}$ 的 X 射线计算谱。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:408
+#, python-brace-format
+msgid ""
+"As the core of the  SCF-XES or SGS-XES method involves the derivation of all"
+" important quantities in orbital and spin-orbital basis for computing the "
+"K-edge Fe XAS as well as the resepctive Mainline XES and the corresponding "
+"(Valence to Core) VtC-XES spectra  one chooses the list of the desired core "
+"orbitals here the $\\mathrm{Fe}_{1s}$ with the resepctive Orbital (0 and 1) "
+"and SOC Orbital operators (here 0 and 1)."
+msgstr ""
+"由于 SCF-XES 或 SGS-XES 方法的核心是在轨道和自旋轨道基组下推导出计算 K 边 Fe XAS、相应主线 XES "
+"以及对应的价层到芯层（VtC）XES 谱所需的所有重要量，因此需要在此给出所想要的芯轨道列表——此处为 "
+"$\\mathrm{Fe}_{1s}$——以及相应的 Orbital（此处为 0 和 1）和 SOC Orbital 算符（此处为 0 和 1）。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:418
+msgid "And we compute both the:"
+msgstr "并且我们同时计算："
+
+#: ../../source/contents/spectroscopyproperties/xes.md:420
+#, python-brace-format
+msgid "$K_{\\alpha}$: $\\mathrm{Fe}\\ 2p \\rightarrow \\mathrm{Fe}\\ 1s$ (Mainline XES)"
+msgstr "$K_{\\alpha}$：$\\mathrm{Fe}\\ 2p \\rightarrow \\mathrm{Fe}\\ 1s$（主线 XES）"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:421
+msgid ""
+"$K_{\\beta_{1,3}}$: $\\mathrm{Fe}\\ 3p \\rightarrow \\mathrm{Fe}\\ 1s$ "
+"(Mainline XES)"
+msgstr "$K_{\\beta_{1,3}}$: $\\mathrm{Fe}\\ 3p \\rightarrow \\mathrm{Fe}\\ 1s$（主线 XES）"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:422
+msgid ""
+"$K_{\\beta_{2,5}}$ / $K_{\\beta'}$: $(\\mathrm{Cl}\\ 2p + \\mathrm{Fe}\\ 3d)"
+" \\rightarrow \\mathrm{Fe}\\ 1s$ (VtC-XES)"
+msgstr ""
+"$K_{\\beta_{2,5}}$ / $K_{\\beta'}$: $(\\mathrm{Cl}\\ 2p + \\mathrm{Fe}\\ 3d)"
+" \\rightarrow \\mathrm{Fe}\\ 1s$（VtC-XES）"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:424
+msgid "besides the K-edge Fe XAS spectra"
+msgstr "此外还有 K 边 Fe XAS 谱。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:426
+msgid ""
+"In the non relativistic section one then obtains the XAS and XES spectra "
+"within the ORCA's One-Photon Spectroscopy framework"
+msgstr "在非相对论部分，随后在 ORCA 的单光子光谱学（One-Photon Spectroscopy）框架内得到 XAS 和 XES 谱。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:566
+msgid "The program the proceeds to generate the SOC corrected orbitals"
+msgstr "程序接着生成经 SOC 修正的轨道。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:600
+msgid ""
+"in following all spectra are recomputed in the OPS framework in the presence"
+" of SOC"
+msgstr "随后在存在 SOC 的情况下，于 OPS 框架内重新计算所有谱。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:665
+msgid ""
+"All Spectra are generated using orca_mapspc with [Options] for XAS, XES, "
+"XASFFMIO and XESSFFMIO, including electric dipole (ED),  with full field "
+"matter interaction operator (FFMIO) with and without SOC:"
+msgstr ""
+"所有谱都用 orca_mapspc 生成，使用 XAS、XES、XASFFMIO 和 XESSFFMIO 的 "
+"[Options]，包括电偶极（ED），以及含 SOC 与不含 SOC 的全场物质相互作用算符（FFMIO）："
+
+#: ../../source/contents/spectroscopyproperties/xes.md:673
+#, python-brace-format
+msgid ""
+"The computed XAS spectra in the electric dipole approximation EDA, and "
+"employing the FFMIO semicalssical operator with and wthout  SOC are shown in"
+" Figure {numref}`fig:FeCl4_SGDFT_K_edge_XAS`."
+msgstr ""
+"在电偶极近似（EDA）下以及采用含 SOC 与不含 SOC 的 FFMIO 半经典算符计算的 XAS 谱见图 "
+"{numref}`fig:FeCl4_SGDFT_K_edge_XAS`。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:679
+#, python-brace-format
+msgid ""
+"Comparison of the calculated SGS-DFT Fe K-edge XAS spectra of "
+"$[FeCl_4]^{1-}$. within the EDA (blue) and FFMIO (red) approximations."
+msgstr "SGS-DFT 计算的 $[FeCl_4]^{1-}$ 的 Fe K 边 XAS 谱在 EDA（蓝）与 FFMIO（红）近似下的比较。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:683
+#, python-brace-format
+msgid ""
+"In following the computed $K_{\\alpha}$: Mainline XES spectra employing the "
+"FFMIO semicalssical operator with and wthout  SOC are shown in Figure "
+"{numref}`fig:FeCl4_SGDFT_K_alpha_XES`. In the case of SOC one observes "
+"explicitely the SOC splitting owning to the 2p core-hole in the 2p "
+"$\\rightarrow \\mathrm{Fe}\\ 1s$ (Mainline XES) electron decay process."
+msgstr ""
+"接着，采用含 SOC 与不含 SOC 的 FFMIO 半经典算符计算的 $K_{\\alpha}$ 主线 XES 谱见图 "
+"{numref}`fig:FeCl4_SGDFT_K_alpha_XES`。在 SOC 情形下，可以清楚地观察到 2p $\\rightarrow "
+"\\mathrm{Fe}\\ 1s$（主线 XES）电子衰减过程中 2p 芯空穴导致的 SOC 分裂。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:690
+#, python-brace-format
+msgid ""
+"Comparison of the calculated SGS-DFT $K_{\\alpha}$: Mainline XES spectra of "
+"$[FeCl_4]^{1-}$. employing the FFMIO semicalssical operator with SOC (red) "
+"and without SOC (blue) corrections."
+msgstr ""
+"SGS-DFT 计算的 $[FeCl_4]^{1-}$ 的 $K_{\\alpha}$ 主线 XES 谱：采用含 SOC（红）与不含 SOC（蓝）修正的"
+" FFMIO 半经典算符的比较。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:693
+msgid ""
+"in this state to orbital approach where in principle every orbital "
+"excitation constitute a state withing the SGS-DFT framework, in the same  "
+"calculation setup, one also obtains in addition all accesible electron decay"
+" processes. This means that in addition to  the   $K_{\\beta_{1,3}}$: "
+"$\\mathrm{Fe}\\ 3p \\rightarrow \\mathrm{Fe}\\ 1s$ (Mainline XES) as well as"
+" the  $K_{\\beta_{2,5}}$ / $K_{\\beta'}$: $(\\mathrm{Cl}\\ 2p + "
+"\\mathrm{Fe}\\ 3d) \\rightarrow \\mathrm{Fe}\\ 1s$ (VtC-XES)  maybe accessed"
+" as is shown in Figure {numref}`fig:FeCl4_SGDFT_K_beta_XES`."
+msgstr ""
+"在这种态到轨道的方法中，原则上 SGS-DFT 框架内的每个轨道激发都构成一个态；在同样的计算设置下，还会额外得到所有可及的电子衰减过程。这意味着，除 "
+"$K_{\\beta_{1,3}}$：$\\mathrm{Fe}\\ 3p \\rightarrow \\mathrm{Fe}\\ 1s$（主线 "
+"XES）之外，$K_{\\beta_{2,5}}$ / $K_{\\beta'}$：$(\\mathrm{Cl}\\ 2p + "
+"\\mathrm{Fe}\\ 3d) \\rightarrow \\mathrm{Fe}\\ 1s$（VtC-XES）也可以得到，如图 "
+"{numref}`fig:FeCl4_SGDFT_K_beta_XES` 所示。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:703
+#, python-brace-format
+msgid ""
+"Calculated SGS-DFT $K_{\\beta}$: Mainline XES (red) and VtC XES (blue) "
+"spectra of $[FeCl_4]^{1-}$. employing the FFMIO semicalssical operator with "
+"SOC corrections"
+msgstr ""
+"SGS-DFT 计算的 $[FeCl_4]^{1-}$ 的 $K_{\\beta}$ 主线 XES（红）与 VtC XES（蓝）谱，采用含 SOC "
+"修正的 FFMIO 半经典算符。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:707
+#, python-brace-format
+msgid ""
+"In the same framework one can also compute Simple RIXS spectra in the Direct"
+" RIXS fashion... To become available in the next minor release. For more "
+"information about the RIXS spectra theory and generation please have a look "
+"in section: {ref}`sec:spectroscopyproperties.rocis.rixs`"
+msgstr ""
+"在同一框架下，还可以按 Direct RIXS 方式计算简单 RIXS 谱……将在下一个次要版本中提供。关于 RIXS 谱的理论与生成的更多信息，请参阅"
+" {ref}`sec:spectroscopyproperties.rocis.rixs` 一节。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:710
+#, python-format
+msgid ""
+"The entire keyword setup in the %xes block of SCF-XES or SSS-DFT method is "
+"given below"
+msgstr "SCF-XES 或 SGS-DFT 方法在 %xes 块中的完整关键字设置如下。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:745
+msgid ""
+"It is in general not recomended to compute X-ray spectra with complex "
+"multiplet structure via the SGS-DFT approach. This involves e.g. metal "
+"L/M-edge XAS spectra,  $K_{\\alpha}$: $\\mathrm{Fe}\\ 2p \\rightarrow "
+"\\mathrm{Fe}\\ 1s$ and  $K_{\\beta_{1,3}}$: $\\mathrm{Fe}\\ 3p \\rightarrow "
+"\\mathrm{Fe}\\ 1s$ (Mainline XES) as well as RIXS spectra.  The computation "
+"of such spectroscopic problem is preferably tackled on the basis of "
+"wavefunction methodologies:"
+msgstr ""
+"一般来说，不建议用 SGS-DFT 方法计算具有复杂多重态结构的 X 射线谱。这包括例如金属 L/M 边 XAS "
+"谱、$K_{\\alpha}$：$\\mathrm{Fe}\\ 2p \\rightarrow \\mathrm{Fe}\\ 1s$ 和 "
+"$K_{\\beta_{1,3}}$：$\\mathrm{Fe}\\ 3p \\rightarrow \\mathrm{Fe}\\ 1s$（主线 "
+"XES），以及 RIXS 谱。这类谱学问题最好基于波函数方法学来处理："
+
+#: ../../source/contents/spectroscopyproperties/xes.md:750
+#, python-brace-format
+msgid ""
+"ROCIS and CASCI/RASCI (in combination with NEVPT2) or multirefernce "
+"approaches (e.g. MREOM-CC) and MCRPA are able to tackle a variety of such "
+"complex spectroscopes, see discussions in  "
+"{ref}`sec:spectroscopyproperties.rocis.transMetal`, "
+"{ref}`sec:spectroscopyproperties.rocis.rixs`, "
+"{ref}`sec:modelchemistries.casscf.XES`, "
+"{ref}`sec:spectroscopyproperties.mcrpa`"
+msgstr ""
+"ROCIS 和 CASCI/RASCI（与 NEVPT2 结合）、多参考方法（如 MREOM-CC）以及 MCRPA "
+"能够处理多种此类复杂光谱，相关讨论见 "
+"{ref}`sec:spectroscopyproperties.rocis.transMetal`、{ref}`sec:spectroscopyproperties.rocis.rixs`、{ref}`sec:modelchemistries.casscf.XES`"
+" 和 {ref}`sec:spectroscopyproperties.mcrpa`"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:753
+#, python-brace-format
+msgid ""
+"In a similar framework TD-DFT has been proven instrumental in computing "
+"metal and ligand K-edge spectra,  see discussions in "
+"{ref}`sec:spectroscopyproperties.tddft`."
+msgstr ""
+"在类似的框架下，TD-DFT 已被证明对计算金属和配体 K 边谱非常有用，相关讨论见 "
+"{ref}`sec:spectroscopyproperties.tddft`。"
+
+#: ../../source/contents/spectroscopyproperties/xes.md:755
+#, python-brace-format
+msgid ""
+"Core level spectroscopy spectra (presently Metal/Ligand K-edge XAS) can also"
+" be computed with couple-cluster (EOM-CC, STEOM-CC) methods see discussions "
+"in {ref}`sec:spectroscopyproperties.eomcore`"
+msgstr ""
+"芯能级谱（目前为金属/配体 K 边 XAS）也可以用耦合簇（EOM-CC、STEOM-CC）方法计算，相关讨论见 "
+"{ref}`sec:spectroscopyproperties.eomcore`。"

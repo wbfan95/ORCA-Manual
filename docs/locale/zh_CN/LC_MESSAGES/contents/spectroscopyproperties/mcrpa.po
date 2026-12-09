@@ -1,0 +1,770 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:5
+msgid "Excited States via MCRPA"
+msgstr "基于 MCRPA 的激发态"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:7
+msgid ""
+"The MCRPA method is a synonym for [CASSCF](sec:modelchemistries.casscf) "
+"linear response theory. Having converged "
+"[CASSCF](sec:modelchemistries.casscf) calculations for the electronic ground"
+" state, you can employ ORCA's MCRPA implementation to compute"
+msgstr ""
+"MCRPA 方法是 [CASSCF](sec:modelchemistries.casscf) 线性响应理论的同义词。在对电子基态完成收敛的 "
+"[CASSCF](sec:modelchemistries.casscf) 计算之后，即可使用 ORCA 的 MCRPA 实现来计算"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:10
+msgid "excitation energies"
+msgstr "激发能"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:11
+msgid "oscillator strengths (intensities of the UV/Vis spectrum)"
+msgstr "振子强度（UV/Vis 光谱的强度）"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:12
+msgid "rotatory strengths (intensities of the ECD spectrum)"
+msgstr "旋光强度（ECD 光谱的强度）"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:13
+msgid ""
+"core excitation energies to simulate XAS spectra primarily for open-shell "
+"and strongly correlated systems."
+msgstr "芯激发能，用于模拟 XAS 光谱，主要面向开壳层和强相关体系。"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:16
+msgid ""
+"Before running these calculations make sure you are familiar with "
+"[CASSCF](sec:modelchemistries.casscf) calculations in general."
+msgstr "在运行这些计算之前，请确保已对 [CASSCF](sec:modelchemistries.casscf) 计算有总体了解。"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:19
+msgid "General Description"
+msgstr "总体描述"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:21
+#, python-brace-format
+msgid ""
+"MCRPA excitation energies and transition moments are computed from the poles"
+" and residues of the linear response function of CASSCF a wave "
+"function.{cite}`Yeager1979,Joergensen1988,Helmich-Paris2019a` Those are "
+"determined from the generalized eigenvalue equations"
+msgstr ""
+"MCRPA 的激发能和跃迁矩由 CASSCF "
+"波函数线性响应函数的极点和留数计算得到。{cite}`Yeager1979,Joergensen1988,Helmich-Paris2019a` "
+"它们由广义本征值方程确定："
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:26
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"\\mathbf{E}^{(2) } \\, \\boldsymbol{\\lambda} =   \\mathbf{S}^{(2) } \\, \\boldsymbol{\\lambda}\\, \\omega \\text{,}\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"\\mathbf{E}^{(2) } \\, \\boldsymbol{\\lambda} =   \\mathbf{S}^{(2) } \\, \\boldsymbol{\\lambda}\\, \\omega \\text{,}\\end{aligned}"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:29
+#, python-brace-format
+msgid ""
+"that involve the second-derivative matrices $\\mathbf{E}^{(2) }$ and "
+"$\\mathbf{S}^{(2) }$.  The eigenvalues $\\omega$ correspond to the "
+"electronic excitation energies. The second-derivative matrices "
+"$\\mathbf{E}^{(2) }$ and $\\mathbf{S}^{(2) }$ have a paired structure as "
+"both kind of operators that express electronic excitation and de-excitations"
+" are involved:"
+msgstr ""
+"其中涉及二阶导数矩阵 $\\mathbf{E}^{(2) }$ 和 $\\mathbf{S}^{(2) }$。本征值 $\\omega$ "
+"对应于电子激发能。二阶导数矩阵 $\\mathbf{E}^{(2) }$ 和 $\\mathbf{S}^{(2) }$ "
+"具有成对结构，因为其中同时涉及表达电子激发和去激发的两类算符："
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:35
+msgid ""
+" \\left[ \\left( \\begin{array}{cc}\n"
+"          \\mathbf{A}   & \\mathbf{B} \\\\\n"
+"          \\mathbf{B}^* & {\\mathbf{A}}^*\n"
+"        \\end{array} \\right)\n"
+"        - \\omega\n"
+"        \\left(\n"
+"        \\begin{array}{cc}\n"
+"          \\boldsymbol{\\Sigma}   &  \\boldsymbol{\\Delta}  \\\\\n"
+"          -\\boldsymbol{\\Delta}^* & -\\boldsymbol{\\Sigma}^*\n"
+"        \\end{array}\n"
+"        \\right)\\right]\n"
+"    \\left(\n"
+"    \\begin{array}{c}\n"
+"      \\mathbf{X} \\\\\n"
+"      \\mathbf{Y}^*\n"
+"    \\end{array} \\right)\n"
+"= \\left(\n"
+"    \\begin{array}{c}\n"
+"      \\mathbf{0} \\\\\n"
+"      \\mathbf{0}\n"
+"    \\end{array}\n"
+"    \\right)"
+msgstr ""
+" \\left[ \\left( \\begin{array}{cc}\n"
+"          \\mathbf{A}   & \\mathbf{B} \\\\\n"
+"          \\mathbf{B}^* & {\\mathbf{A}}^*\n"
+"        \\end{array} \\right)\n"
+"        - \\omega\n"
+"        \\left(\n"
+"        \\begin{array}{cc}\n"
+"          \\boldsymbol{\\Sigma}   &  \\boldsymbol{\\Delta}  \\\\\n"
+"          -\\boldsymbol{\\Delta}^* & -\\boldsymbol{\\Sigma}^*\n"
+"        \\end{array}\n"
+"        \\right)\\right]\n"
+"    \\left(\n"
+"    \\begin{array}{c}\n"
+"      \\mathbf{X} \\\\\n"
+"      \\mathbf{Y}^*\n"
+"    \\end{array} \\right)\n"
+"= \\left(\n"
+"    \\begin{array}{c}\n"
+"      \\mathbf{0} \\\\\n"
+"      \\mathbf{0}\n"
+"    \\end{array}\n"
+"    \\right)"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:59
+msgid ""
+"The eigenvalue equations above are valid for all variational wave functions "
+"methods, e.g. [DFT](sec:modelchemistries.dft), "
+"[HF](sec:essentials.hartreefock), [CASSCF](sec:modelchemistries.casscf) etc."
+" The only difference is the"
+msgstr ""
+"上述本征值方程对所有变分波函数方法都成立，例如 "
+"[DFT](sec:modelchemistries.dft)、[HF](sec:essentials.hartreefock)、[CASSCF](sec:modelchemistries.casscf)"
+" 等。唯一的区别在于"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:62
+#, python-brace-format
+msgid ""
+"operator manifold and the time-independent Hamiltonian $\\hat{H}$ that is "
+"used. For the CASSCF linear response and eigen value equations, the super "
+"matrices $\\mathbf{A}$, $\\mathbf{B}$, $\\boldsymbol{\\Sigma}$, and "
+"$\\boldsymbol{\\Delta}$ have the following structure:"
+msgstr ""
+"所使用的算符流形和不依赖于时间的哈密顿量 $\\hat{H}$。对于 CASSCF 线性响应和本征值方程，超矩阵 "
+"$\\mathbf{A}$、$\\mathbf{B}$、$\\boldsymbol{\\Sigma}$ 和 "
+"$\\boldsymbol{\\Delta}$ 具有如下结构："
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:67
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"&\n"
+"\\begin{array}{cc}\n"
+"\\mathbf{A} = \\left(\\begin{array}{cc}\n"
+"\\bra{0} [ q_i, [\\hat{H}, q_j^{\\dagger} ] ]    \\ket{0} & \\bra{0} [ [ q_i, \\hat{H} ], R_j^{\\dagger} ]  \\ket{0} \\\\\n"
+"\\bra{0} [  R_i , [ \\hat{H}, q_j^{\\dagger} ] ] \\ket{0} & \\bra{0} [ R_i, [ \\hat{H}, R_j^{\\dagger} ] ]  \\ket{0}\n"
+"\\end{array}\n"
+"\\right)%\n"
+"&\n"
+"\\boldsymbol\\Sigma = \\left(\\begin{array}{cc}\n"
+"\\bra{0} [ q_i, q_j^{\\dagger} ] \\ket{0} & \\bra{0} [ q_i, R_j^{\\dagger} ] \\ket{0} \\\\\n"
+"\\bra{0} [ R_i, q_j^{\\dagger} ] \\ket{0} & \\bra{0} [ R_i, R_j^{\\dagger} ] \\ket{0}\n"
+"\\end{array}\n"
+"\\right) \\\\[2.0em]\n"
+"\\mathbf{B} = \\left(\\begin{array}{cc}\n"
+"\\bra{0} [ q_i, [\\hat{H}, q_j ] ]    \\ket{0} & \\bra{0} [ [ q_i, \\hat{H} ], R_j ] \\ket{0} \\\\\n"
+"\\bra{0} [  R_i , [ \\hat{H}, q_j ] ] \\ket{0} & \\bra{0} [ R_i, [ \\hat{H}, R_j ] ] \\ket{0}\n"
+"\\end{array}\n"
+"\\right)%\n"
+"&\n"
+"\\boldsymbol\\Delta = \\left(\\begin{array}{cc}\n"
+"\\bra{0}  [ q_i, q_j ] \\ket{0}  & \\bra{0} [ q_i, R_j ] \\ket{0} \\\\\n"
+"\\bra{0}  [ R_i, q_j ] \\ket{0}  & \\bra{0} [ R_i, R_j ] \\ket{0}\n"
+"\\end{array}\n"
+"\\right)\n"
+"\\end{array}\n"
+"\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"&\n"
+"\\begin{array}{cc}\n"
+"\\mathbf{A} = \\left(\\begin{array}{cc}\n"
+"\\bra{0} [ q_i, [\\hat{H}, q_j^{\\dagger} ] ]    \\ket{0} & \\bra{0} [ [ q_i, \\hat{H} ], R_j^{\\dagger} ]  \\ket{0} \\\\\n"
+"\\bra{0} [  R_i , [ \\hat{H}, q_j^{\\dagger} ] ] \\ket{0} & \\bra{0} [ R_i, [ \\hat{H}, R_j^{\\dagger} ] ]  \\ket{0}\n"
+"\\end{array}\n"
+"\\right)%\n"
+"&\n"
+"\\boldsymbol\\Sigma = \\left(\\begin{array}{cc}\n"
+"\\bra{0} [ q_i, q_j^{\\dagger} ] \\ket{0} & \\bra{0} [ q_i, R_j^{\\dagger} ] \\ket{0} \\\\\n"
+"\\bra{0} [ R_i, q_j^{\\dagger} ] \\ket{0} & \\bra{0} [ R_i, R_j^{\\dagger} ] \\ket{0}\n"
+"\\end{array}\n"
+"\\right) \\\\[2.0em]\n"
+"\\mathbf{B} = \\left(\\begin{array}{cc}\n"
+"\\bra{0} [ q_i, [\\hat{H}, q_j ] ]    \\ket{0} & \\bra{0} [ [ q_i, \\hat{H} ], R_j ] \\ket{0} \\\\\n"
+"\\bra{0} [  R_i , [ \\hat{H}, q_j ] ] \\ket{0} & \\bra{0} [ R_i, [ \\hat{H}, R_j ] ] \\ket{0}\n"
+"\\end{array}\n"
+"\\right)%\n"
+"&\n"
+"\\boldsymbol\\Delta = \\left(\\begin{array}{cc}\n"
+"\\bra{0}  [ q_i, q_j ] \\ket{0}  & \\bra{0} [ q_i, R_j ] \\ket{0} \\\\\n"
+"\\bra{0}  [ R_i, q_j ] \\ket{0}  & \\bra{0} [ R_i, R_j ] \\ket{0}\n"
+"\\end{array}\n"
+"\\right)\n"
+"\\end{array}\n"
+"\\end{aligned}"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:95
+#, python-brace-format
+msgid ""
+"There are two types of operators for describing electronic excitations, i.e."
+" orbital excitation $q_i^{\\dagger}$ and de-excitation operators $q_i$,"
+msgstr "描述电子激发的算符有两类，即轨道激发算符 $q_i^{\\dagger}$ 和去激发算符 $q_i$，"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:98
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+" &\n"
+" \\begin{array}{lcr}\n"
+" q_i^{\\dagger} = E_{pq} = a^{\\dagger}_{p\\alpha} a_{q\\alpha} + a^{\\dagger}_{p\\beta} a_{q\\beta} \\text{,}\n"
+"&\n"
+" q_i        = E_{qp}  \\text{,}\n"
+"&\n"
+"\\text{ with }  \\quad p > q\n"
+" \\end{array}\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+" &\n"
+" \\begin{array}{lcr}\n"
+" q_i^{\\dagger} = E_{pq} = a^{\\dagger}_{p\\alpha} a_{q\\alpha} + a^{\\dagger}_{p\\beta} a_{q\\beta} \\text{,}\n"
+"&\n"
+" q_i        = E_{qp}  \\text{,}\n"
+"&\n"
+"\\text{ with }  \\quad p > q\n"
+" \\end{array}\\end{aligned}"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:108
+msgid "as well as so called state-transfer operators"
+msgstr "以及所谓的态转移算符"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:110
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"&\n"
+"\\begin{array}{lcr}\n"
+" R_i^{\\dagger} = \\ket{i}\\bra{0} \\text{,}\n"
+"&\n"
+" R_i        = \\ket{0}\\bra{i} \\text{,}\n"
+"&\n"
+" \\text{ with }  i \\ne 0\n"
+"\\end{array}\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"&\n"
+"\\begin{array}{lcr}\n"
+" R_i^{\\dagger} = \\ket{i}\\bra{0} \\text{,}\n"
+"&\n"
+" R_i        = \\ket{0}\\bra{i} \\text{,}\n"
+"&\n"
+" \\text{ with }  i \\ne 0\n"
+"\\end{array}\\end{aligned}"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:120
+msgid ""
+"Intensities of the (UV/Vis) absorption and electronic circular  dichroism "
+"(ECD) spectra are obtained from the transition moments. Transition moments "
+"are easily computed as dot product"
+msgstr "（UV/Vis）吸收光谱和电子圆二色性（ECD）光谱的强度由跃迁矩得到。跃迁矩很容易作为点积"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:124
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"\\bra{0} \\hat{V} \\ket{f} = \n"
+"\\left(\\begin{array}{c}\n"
+"\\mathbf{X}^f \\\\\n"
+"(\\mathbf{Y}^f)^*\n"
+"\\end{array}\\right)^{\\dagger}\n"
+"\\left(\\begin{array}{c}\n"
+"\\mathbf{C} \\\\\n"
+"\\mathbf{D}^*\n"
+"\\end{array}\\right)\n"
+"\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"\\bra{0} \\hat{V} \\ket{f} = \n"
+"\\left(\\begin{array}{c}\n"
+"\\mathbf{X}^f \\\\\n"
+"(\\mathbf{Y}^f)^*\n"
+"\\end{array}\\right)^{\\dagger}\n"
+"\\left(\\begin{array}{c}\n"
+"\\mathbf{C} \\\\\n"
+"\\mathbf{D}^*\n"
+"\\end{array}\\right)\n"
+"\\end{aligned}"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:136
+#, python-brace-format
+msgid ""
+"from the eigenvectors $\\mathbf{X}$ and $\\mathbf{Y}$ of root $f$ and the "
+"electronic gradients $\\mathbf{C}$ and $\\mathbf{D}$ of the dipole operators"
+" $\\hat{V}$."
+msgstr ""
+"计算，其中用到根 $f$ 的本征向量 $\\mathbf{X}$ 和 $\\mathbf{Y}$，以及偶极算符 $\\hat{V}$ 的电子梯度 "
+"$\\mathbf{C}$ 和 $\\mathbf{D}$。"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:139
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"\\begin{array}{lr}\n"
+"\\mathbf{C} = \\left(\\begin{array}{c}\n"
+"\\bra{0} [ q_i, \\hat{V} ] \\ket{0} \\\\\n"
+"\\bra{0} [ R_i, \\hat{V} ] \\ket{0}\n"
+"\\end{array}\\right)\n"
+"&\n"
+"\\mathbf{D} = \\left(\\begin{array}{c}\n"
+"\\bra{0} [ q^{\\dagger}_i, \\hat{V} ] \\ket{0} \\\\\n"
+"\\bra{0} [ R^{\\dagger}_i, \\hat{V} ] \\ket{0}\n"
+"\\end{array}\\right)\n"
+"\\end{array}\n"
+"\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"\\begin{array}{lr}\n"
+"\\mathbf{C} = \\left(\\begin{array}{c}\n"
+"\\bra{0} [ q_i, \\hat{V} ] \\ket{0} \\\\\n"
+"\\bra{0} [ R_i, \\hat{V} ] \\ket{0}\n"
+"\\end{array}\\right)\n"
+"&\n"
+"\\mathbf{D} = \\left(\\begin{array}{c}\n"
+"\\bra{0} [ q^{\\dagger}_i, \\hat{V} ] \\ket{0} \\\\\n"
+"\\bra{0} [ R^{\\dagger}_i, \\hat{V} ] \\ket{0}\n"
+"\\end{array}\\right)\n"
+"\\end{array}\n"
+"\\end{aligned}"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:153
+#, python-brace-format
+msgid ""
+"The eigenvalue equations are solved iteratively by a customized version of "
+"the Davidson algorithm that simultaneously determines the N lowest lying "
+"roots.  The most time of the calculation is spent on the transformation of "
+"trial vectors that contain an orbital and CI coefficient part with the "
+"electronic Hessian matrix $\\mathbf{E}^{(2) }$. The working equations are "
+"very similar to those of the CASSCF electronic gradient that is computed "
+"when minimizing the CASSCF ground state energy. Further technical aspects "
+"are described in subsection "
+"{ref}`sec:spectroscopyproperties.mcrpa.computational`."
+msgstr ""
+"本征值方程通过定制版的 Davidson 算法迭代求解，该算法同时确定 N 个最低的根。计算的大部分时间花在用电子 Hessian 矩阵 "
+"$\\mathbf{E}^{(2) }$ 对包含轨道部分和 CI 系数部分的试探向量做变换上。其工作方程与最小化 CASSCF 基态能量时所计算的 "
+"CASSCF 电子梯度的工作方程非常相似。更多技术细节见 "
+"{ref}`sec:spectroscopyproperties.mcrpa.computational` 小节。"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:167
+msgid "Structure and frontier orbitals of Ni(II) hexaquo complex."
+msgstr "Ni(II) 六水配合物的结构与前线轨道。"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:169
+#, python-brace-format
+msgid ""
+"As a show case example, the lowest valence excitation energies of the "
+"octahedrally coordinated Ni(II) hexaquo complex are computed with MCRPA (for"
+" structure and frontier orbitals see Fig. {numref}`fig:MCRPA-ni-II-h2o-6`). "
+"We include the 3d and 4d Ni orbitals in the active space and converge the "
+"CASSCF triplet ground state, first. Then, the MCRPA calculation is launched."
+" It is only necessary to specify the number of desired roots `NRoots`."
+msgstr ""
+"作为演示示例，我们用 MCRPA 计算了八面体配位的 Ni(II) 六水配合物的最低价层激发能（结构和前线轨道见图 "
+"{numref}`fig:MCRPA-ni-II-h2o-6`）。首先将 Ni 的 3d 和 4d 轨道纳入活性空间，并收敛 CASSCF "
+"三重态基态；然后启动 MCRPA 计算，只需指定所需的根数 `NRoots`。"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:187
+msgid ""
+"Note that in contrast to state-averaged CASSCF, the MCRPA excitation "
+"energies do not dependent on `NRoots` as for "
+"[TDDFT](sec:spectroscopyproperties.tddft) or [EOM-"
+"CC](sec:spectroscopyproperties.eom) calculations."
+msgstr ""
+"请注意，与态平均 CASSCF 不同，MCRPA 的激发能不像 [TDDFT](sec:spectroscopyproperties.tddft) 或 "
+"[EOM-CC](sec:spectroscopyproperties.eom) 计算那样依赖于 `NRoots`。"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:190
+msgid ""
+"It is also possible to omit the orbital part of MCTDA or MCRPA calculations "
+"by toggling the `DoOrbResp false` flag. For such calculation, the "
+"[CASCI](sec:modelchemistries.casscf.excitedstates) excitation energies are "
+"obtained. Note that for such MCRPA calculations the orbitals were optimized "
+"for the CASSCF ground state."
+msgstr ""
+"也可以通过设置 `DoOrbResp false` 标志来省略 MCTDA 或 MCRPA 计算中的轨道部分。这类计算得到的是 "
+"[CASCI](sec:modelchemistries.casscf.excitedstates) 激发能。请注意，此类 MCRPA "
+"计算中的轨道是针对 CASSCF 基态优化的。"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:196
+msgid "Analyzing Transitions"
+msgstr "跃迁分析"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:198
+msgid ""
+"After convergence, the most significant contributions of the excitation / "
+"eigen vector is given for each state.  When comparing with the ground state "
+"CI coefficients"
+msgstr "收敛后，程序会对每个态给出激发向量/本征向量的最重要贡献。将其与基态 CI 系数"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:209
+msgid ""
+"we see that the lowest excited state is dominated by a transition from "
+"active orbital 3 (d<sub>yz</sub>) to active orbitals 4 and 5 (mixture of "
+"d<sub>z<sup>2</sup></sub> and d<sub>x<sup>2</sup>-y<sup>2</sup></sub>)."
+msgstr ""
+"比较可以看出，最低激发态主要由从活性轨道 3（d<sub>yz</sub>）到活性轨道 4 和 5（d<sub>z<sup>2</sup></sub> "
+"与 d<sub>x<sup>2</sup>-y<sup>2</sup></sub> 的混合）的跃迁贡献。"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:219
+msgid "The `(+)` denotes the upper component of the eigenvectors."
+msgstr "`(+)` 表示本征向量的上分量。"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:221
+msgid ""
+"By default the largest elements of the CI eigenvector are printed  in the "
+"configuration basis. By changing `PrintWF` to `DET` or `CSF` you can also "
+"print that in the determinant or configuration state function (CSF) basis, "
+"respectively."
+msgstr ""
+"默认情况下，CI 本征向量的最大元按组态基打印。将 `PrintWF` 改为 `DET` 或 "
+"`CSF`，还可以分别按行列式基或组态态函数（CSF）基打印。"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:226
+msgid ""
+"Note that the analysis of CI coefficient depends also on the choice of "
+"active orbitals which are chosen to be natural orbitals (default option)."
+msgstr "请注意，CI 系数的分析还取决于活性轨道的选择，默认选用自然轨道。"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:229
+msgid ""
+"There are also transitions dominated by single-electron excitations "
+"represented by the orbital part of the eigenvector. In case of the Ni(II) "
+"hexaquo complex those are primarily Rydberg states. Below find the most "
+"significant orbital pairs (upper `(+)` and lower `(-)` component) for the "
+"24th excited state."
+msgstr ""
+"也有一些跃迁由本征向量轨道部分所表示的单电子激发主导。对 Ni(II) 六水配合物而言，这些主要是 Rydberg 态。下面给出第 24 "
+"个激发态最重要的轨道对（上分量 `(+)` 和下分量 `(-)`）。"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:250
+msgid "Natural Transition Orbitals"
+msgstr "自然跃迁轨道"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:254
+#, python-brace-format
+msgid ""
+"Rather than analyzing the sections of the excitation vectors directly, "
+"visualizing natural transition orbitals{cite}`Martin2003,Helmich-Paris2019a`"
+" (NTO) can be very insightful. Since NTOs are obtained from a singular value"
+" decomposition of the MCRPA ground-to-excited state (f) transition density "
+"matrices $\\rho_{pq}^{0\\to f}$, they are independent of any unitary "
+"transformation of the molecular orbital (inactive, active, and virtual) "
+"sections and, thus, independent of type of orbitals (canonical, localized, "
+"natural, etc.)."
+msgstr ""
+"与其直接分析激发向量的各个部分，不如将自然跃迁轨道{cite}`Martin2003,Helmich-"
+"Paris2019a`（NTO）可视化，这往往更具启发性。由于 NTO 是对 MCRPA 的基态到激发态（f）跃迁密度矩阵 "
+"$\\rho_{pq}^{0\\to f}$ "
+"进行奇异值分解得到的，它们不依赖于分子轨道（非活性、活性和虚轨道）部分的任何幺正变换，因而不依赖于轨道类型（正则轨道、定域轨道、自然轨道等）。"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:263
+#, python-brace-format
+msgid ""
+"As for [TDDFT](sec:spectroscopyproperties.tddft.natTransOrb) and "
+"[ROCIS](sec:spectroscopyproperties.rocis.natTransOrb) one obtains two sets "
+"of orbitals for each state that describe the donation (occupied and active) "
+"and acceptance (active and virtual) of an electron in the electronic "
+"transition. The orbital structure of $\\rho_{pq}^{0\\to f}$ for CASSCF wave "
+"functions is illustrated in {numref}`fig:MCRPA-nto-tdm`."
+msgstr ""
+"与 [TDDFT](sec:spectroscopyproperties.tddft.natTransOrb) 和 "
+"[ROCIS](sec:spectroscopyproperties.rocis.natTransOrb) "
+"一样，每个态会得到两组轨道，分别描述电子跃迁中电子的给出（占据和活性）与接受（活性和虚）部分。CASSCF 波函数的 "
+"$\\rho_{pq}^{0\\to f}$ 轨道结构如 {numref}`fig:MCRPA-nto-tdm` 所示。"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:272
+#, python-brace-format
+msgid "Structure of MCRPA transition density matrix $\\rho_{pq}^{0\\to f}$"
+msgstr "MCRPA 跃迁密度矩阵 $\\rho_{pq}^{0\\to f}$ 的结构"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:276
+#, python-brace-format
+msgid ""
+"Note that the configuration part of the excitation vector contributes to the"
+" active-active block of $\\rho_{pq}^{0\\to f}$ and is thus respected."
+msgstr "请注意，激发向量的组态部分对 $\\rho_{pq}^{0\\to f}$ 的活性-活性块有贡献，因此被考虑在内。"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:279
+msgid ""
+"To compute NTOs, only the `DoNTO` flag in the input has to switched on "
+"(`DoNTO true`):"
+msgstr "要计算 NTO，只需打开输入中的 `DoNTO` 标志（`DoNTO true`）："
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:290
+msgid ""
+"This will compute all NTOs with a singular value larger then the `NTOThresh`"
+" threshold for ALL roots."
+msgstr "这将为所有根计算奇异值大于 `NTOThresh` 阈值的所有 NTO。"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:311
+#, python-brace-format
+msgid ""
+"For the above example, the most important (controlled by `NTOThresh`) "
+"donating and accepting NTOs of state 1 are written to the `gbw`-type files. "
+"The NTOs can be visualized with the `orca_plot` program (see Sec. "
+"{ref}`sec:utilities.plot`), for the donating NTOs"
+msgstr ""
+"对于上面的示例，态 1 最重要的（由 `NTOThresh` 控制）给体 NTO 和受体 NTO 会写入 `gbw` 类型的文件。可以用 "
+"`orca_plot` 程序将 NTO 可视化（见 {ref}`sec:utilities.plot` 节），对于给体 NTO"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:319
+msgid "and for the accepting NTOs"
+msgstr "而对于受体 NTO 则使用"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:323
+msgid ""
+"The NTOs are ordered according to their singular value in descending order "
+"as given in the output, starting with index 0 for the most significant NTO "
+"pair."
+msgstr "NTO 按输出中给出的奇异值降序排列，最重要的 NTO 对从索引 0 开始。"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:326
+#, python-brace-format
+msgid ""
+"The most dominant NTO pairs (index 0) for the three lowest valence "
+"<sup>3</sup>T<sub>g</sub> transitions of "
+"Ni(H<sub>2</sub>O)<sub>6</sub><sup>2+</sup> are given in Fig. "
+"{numref}`fig:MCRPA_ni-II-h2o-6-ntos`."
+msgstr ""
+"Ni(H<sub>2</sub>O)<sub>6</sub><sup>2+</sup> 的三个最低价层 "
+"<sup>3</sup>T<sub>g</sub> 跃迁的最主要 NTO 对（索引 0）见图 {numref}`fig:MCRPA_ni-"
+"II-h2o-6-ntos`。"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:332
+msgid "Lowest transitions in Ni(H<sub>2</sub>O)<sub>6</sub><sup>2+</sup>."
+msgstr "Ni(H<sub>2</sub>O)<sub>6</sub><sup>2+</sup> 中的最低跃迁。"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:336
+msgid "X-Ray Absorption Spectroscopy"
+msgstr "X 射线吸收谱"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:340
+#, python-brace-format
+msgid ""
+"It is also possible to compute X-ray absorption spectra (XAS) with the MCRPA"
+" module by making use of the core-valence separation (CVS) "
+"approximation.{cite}`Helmich-Paris2021c` For such calculations, the same "
+"active space as for ground state CASSCF  or valence excitation energy  MCRPA"
+" calculations should be chosen. To access MCRPA core excitations, two "
+"restrictions are introduced by the CVS approximation:"
+msgstr ""
+"也可以利用芯-价分离（CVS）近似，用 MCRPA 模块计算 X 射线吸收光谱（XAS）。{cite}`Helmich-Paris2021c` "
+"对于此类计算，应选择与基态 CASSCF 或价层激发能 MCRPA 计算相同的活性空间。为了得到 MCRPA 的芯激发，CVS 近似引入了两条限制："
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:345
+msgid ""
+"The configuration part of the eigenvectors is omitted as it is responsible "
+"for valence excitations within the valence active orbitals."
+msgstr "本征向量的组态部分被省略，因为它负责价层活性轨道内部的价激发。"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:347
+msgid ""
+"The orbital part of the eigenvectors is restricted to core-active and core-"
+"virtual  pairs with a user given list of core orbitals"
+msgstr "本征向量的轨道部分被限制在芯-活性和芯-虚轨道对，芯轨道由用户给定的列表指定"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:350
+msgid ""
+"For computing the lowest MCRPA oxygen K-edge transitions of ozone,  one can "
+"employ the following input for an CVS-MCRPA calculation:"
+msgstr "要计算臭氧最低的 MCRPA 氧 K 边跃迁，可以采用以下 CVS-MCRPA 计算输入："
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:367
+msgid ""
+"Here the first 3 inactive MOs are selected by `OrbWin` that are primarily "
+"expanded in the 3 1s atomic orbitals of the three O atoms. There is no "
+"restriction on the virtual orbitals ( `-1` is chosen for first and last "
+"virtual MO index)."
+msgstr ""
+"这里通过 `OrbWin` 选择前 3 个非活性 MO，它们主要展开在三个 O 原子的 3 个 1s 原子轨道上。虚轨道不受限制（第一个和最后一个虚 "
+"MO 索引均选 `-1`）。"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:372
+msgid ""
+"Note that in contrast to other [multi-reference "
+"protocols](sec:casscf.CoreExitedStates.detailed), the core orbitals must not"
+" get added to the active space for CVS-MCRPA calculations."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:375
+msgid ""
+"The most dominant NTO pairs for the four lowest core excitations are given "
+"below:"
+msgstr "四个最低芯激发的最主要 NTO 对如下所示："
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:379
+msgid "Lowest CVS-MCRPA oxygen K-edge transitions in ozone."
+msgstr "臭氧中最低的 CVS-MCRPA 氧 K 边跃迁。"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:383
+msgid "Computational Aspects"
+msgstr "计算方面"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:385
+msgid "Large Molecules"
+msgstr "大分子"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:387
+msgid ""
+"The code is intended to be used for medium-sized and larger open-shell "
+"molecules. It has the same scaling as ORCA's first-order CASSCF energy "
+"implementation though a larger pre-factor as the computational cost grow "
+"\"in principle\" linearly with the number of roots."
+msgstr ""
+"该程序面向中等规模及更大的开壳层分子。其标度行为与 ORCA 的一阶 CASSCF 能量实现相同，但前因子更大，因为计算成本“原则上”随根数线性增长。"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:392
+msgid ""
+"The implementation is AO-driven meaning that the computational bottleneck is"
+" the Fock matrix construction for the several state-specific pseudo AO "
+"densities. Note that there are up to 6 pseudo AO densities for each state. "
+"The computational costs can be reduced significantly if the "
+"[RIJCOSX](sec:essentials.ri.rijcosx) approximation is employed, which is "
+"highly recommended."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:399
+#, python-brace-format
+msgid ""
+"The second most expensive part of the MCRPA computation are the two-electron"
+" integrals with 3 active indices $g_{ptuv}$. As we aim for running "
+"calculations on larger systems, there is only an implementation of the "
+"integral transformation that uses the resolution-of-the-identity (RI) "
+"approximation."
+msgstr ""
+"MCRPA 计算中第二耗时的部分是含 3 个活性指标的双电子积分 "
+"$g_{ptuv}$。由于我们的目标是在更大的体系上运行计算，积分变换只实现了使用恒等算符分解（RI）近似的版本。"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:405
+#, python-brace-format
+msgid ""
+"The restrictions on the auxiliary basis sets are the same as for the CASSCF "
+"code (Sec. {ref}`sec:spectroscopyproperties.casscfresp`). That is"
+msgstr ""
+"对辅助基组的限制与 CASSCF 程序相同（见 {ref}`sec:spectroscopyproperties.casscfresp` 节）。即："
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:409
+#, python-brace-format
+msgid ""
+"If the Fock matrices are constructed in `Direct` or `Conventional` mode, the"
+" /C bases are used for the RI approximation of the $g_{ptuv}$ integrals."
+msgstr ""
+"如果 Fock 矩阵以 `Direct` 或 `Conventional` 模式构建，则 /C 基组用于 $g_{ptuv}$ 积分的 RI 近似。"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:413
+#, python-brace-format
+msgid ""
+"If the [RIJCOSX](sec:essentials.ri.rijcosx) approximation for the Fock "
+"matrices is employed, the /JK bases are used for both the Fock matrices and "
+"the $g_{ptuv}$ integrals."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:417
+msgid ""
+"Note that the [RIJK](sec:essentials.ri.rijk) approximation is not yet "
+"available."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:419
+msgid "Convergence"
+msgstr "收敛性"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:421
+msgid ""
+"Before starting running MCRPA, it is recommended to converge the state-"
+"specific  CASSCF energy calculation very tightly. The [TRAH-"
+"CASSCF](sec:modelchemistries.casscf.basic.trah) is ideally suited for that "
+"purpose. Note that property calculations in general assume vanishing "
+"electronic gradients otherwise numerical issues in the eigenvalue / response"
+" equations may occur."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:428
+#, python-brace-format
+msgid ""
+"Eigenvalues and eigenvectors are determined by a dedicated variant of the "
+"Davidson algorithm  for solving large-scale TDA or RPA eigenvalue "
+"equations.{cite}`Olsen1988,Helmich-Paris2019a` The accuracy of the "
+"eigenvalues and eigenvectors is solely determined by `TolR` (default 1.e-5)"
+"  that is compared to the Euclidean norm of the residual vector for each "
+"root."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:433
+#, python-brace-format, python-format
+msgid ""
+"Similar to converging CASSCF equations, the MCTDA and MCRPA convergence "
+"rates are also affected by the choice of molecules orbitals. This has to be "
+"setup in the `%casscf` input block. The MCRPA program will not change the "
+"converged orbitals and CI coefficients. For most calculations, the default "
+"settings are most appropriate which are *canonical orbitals* for inactive "
+"and virtual orbitals and *natural orbitals* for active orbitals. as "
+"explained in subsection {ref}`sec:modelchemistries.casscf.basic.actorbs`. "
+"For multi-center systems as bimetallic transition metal complexes, "
+"*localized orbitals* are a better choice. Purified d or f orbitals (`ActOrbs"
+" dorbs` or `ddorbs` and `forbs`) for single-metal complexes are often "
+"helpful for analyzing excitations, though, their choice usually result in "
+"slower convergence of the eigenvalue equations."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:445
+#, python-brace-format
+msgid ""
+"To facilitate quick convergence of the eigenvalue equations, we start the "
+"iterations  from eigenvectors that were obtained from direct diagonalization"
+" of full Hessian and metric matrices that  were compute for a subset of "
+"elements.  This is referred to as P-space or `full` method which is the "
+"default for obtaining initial eigenvectors  but also the preconditioner of "
+"the TDA/RPA Davidson algorithm (`PreCond full`). The P-space method contains"
+" the orbital-orbital and configuration-configuration blocks that are  "
+"diagonalized individually. Orbital-configuration coupling is omitted here. "
+"The size of the P space is controlled by the keyword `PreConMaxRed` which is"
+" set to 400 by default. Faster convergence can be expected with larger "
+"P-space dimensions, though the cost of the full diagonalization  increase "
+"cubically. Alternatively, the approximate diagonal "
+"Hessian{cite}`chaban1997theor` and metric can be used for preconditioning  "
+"(`PreCond diag`), but not for the initial eigenvectors. It is recommended to"
+" employ `Precond full`."
+msgstr ""
+"为促进本征值方程快速收敛，迭代从这样的本征向量出发：它们来自对仅为部分元素计算的完整 Hessian 矩阵和度规矩阵的直接对角化。这称为 P 空间或 "
+"`full` 方法，它既是获取初始本征向量的默认方式，也是 TDA/RPA Davidson 算法的预条件子（`PreCond full`）。P "
+"空间方法包含轨道-轨道块和组态-组态块，二者分别对角化，此处忽略轨道-组态耦合。P 空间的大小由关键字 `PreConMaxRed` 控制，默认为 "
+"400。更大的 P 空间维数可以带来更快的收敛，但完整对角化的成本呈立方增长。另外，近似对角 "
+"Hessian{cite}`chaban1997theor` 和度规可用于预条件（`PreCond diag`），但不能用于初始本征向量。建议采用 "
+"`Precond full`。"
+
+#: ../../source/contents/spectroscopyproperties/mcrpa.md:461
+msgid "Keyword List"
+msgstr "关键字列表"

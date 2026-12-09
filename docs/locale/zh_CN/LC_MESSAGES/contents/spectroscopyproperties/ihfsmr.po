@@ -1,0 +1,396 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:4
+msgid "Excited States via IH-FSMR-CCSD"
+msgstr "基于 IH-FSMR-CCSD 的激发态"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:6
+msgid ""
+"An alternative approach for decoupling the singles excitation space from the"
+" space of double and higher excitations is to use the so-called Fock space "
+"multireference coupled cluster (FSMRCC) method. The method is similar to "
+"STEOM-CCSD, but much more flexible in terms of formulation."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:8
+#, python-brace-format
+msgid ""
+"FSMRCC is originally based on an effective Hamiltonian (EH). The basic idea "
+"of EH theory is to obtain some selective eigenvalues of the Hamiltonian "
+"operator from the total eigenvalue spectrum. For this purpose, the entire "
+"configuration space is divided into a model and an outer space with "
+"projection operators $P_{M}$ and $Q_{M}$, respectively (see "
+"{numref}`fig:spectroscopyproperties.ihfsmrcc.modelspace`). The "
+"diagonalization of the EH takes care of the non-dynamic correlation coming "
+"from the interactions between the model space configurations. On the other "
+"hand, the dynamic correlation arises due to the interactions of the model "
+"space configurations with the outer space configurations. This interaction "
+"is introduced through a universal wave operator $\\Omega$, which is "
+"parametrized such that it generates the exact wave function when acting on "
+"the model space. The valence universal wave operator $\\Omega$ has the form"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:10
+msgid ""
+"\\begin{aligned}\n"
+"\\Omega=e^{\\tilde{S}^{\\left( p,h \\right)} }\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"\\Omega=e^{\\tilde{S}^{\\left( p,h \\right)} }\\end{aligned}"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:15
+#, python-brace-format
+msgid ""
+"where the braces indicate normal ordering of the cluster operators and "
+"$\\tilde{S}^{\\left( p,h \\right)}$ is defined as"
+msgstr "其中花括号表示簇算符的正规排序，$\\tilde{S}^{\\left( p,h \\right)}$ 定义为"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:17
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"\\tilde{S}^{\\left( p,h \\right)}=\\sum_{k=0}^{p}\\sum_{l=0}^{h}\\tilde{S}^{\\left( k,l \\right)}\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"\\tilde{S}^{\\left( p,h \\right)}=\\sum_{k=0}^{p}\\sum_{l=0}^{h}\\tilde{S}^{\\left( k,l \\right)}\\end{aligned}"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:22
+#, python-brace-format
+msgid ""
+"The cluster operator $\\tilde{S}^{\\left( k,l \\right)}$ is capable of "
+"destroying exactly k active particles and l active holes, in addition to "
+"creation of holes and particles. The $\\tilde{S}^{\\left( p,h \\right)}$ "
+"subsumes all lower sector Fock space $\\tilde{S}^{\\left( k,l \\right)}$ "
+"operators. The $\\tilde{S}^{\\left( 0,0 \\right)}$ is equivalent to standard"
+" single-reference coupled cluster $\\hat{T}$ operator. The EH for the "
+"$(p,h)$ valence system can be defined as"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:24
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"\\hat{H}_{eff}=P_{M}^{\\left( p,h \\right)}\\Omega^{-1}\\hat{H}\\Omega P_{M}^{\\left( p,h \\right)}\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"\\hat{H}_{eff}=P_{M}^{\\left( p,h \\right)}\\Omega^{-1}\\hat{H}\\Omega P_{M}^{\\left( p,h \\right)}\\end{aligned}"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:29
+#, python-brace-format
+msgid ""
+"However, $\\Omega^{-1}$ may not be well defined in all cases. Therefore, the"
+" above definition for the EH is seldom used. Instead, the Block-Lindgren "
+"approach is generally used for solving the equations, which is defined by"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:31
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"P_{M}^{\\left( p,h \\right)}\\left[  \\hat{H}\\Omega -\\Omega\\hat{H}_{eff}\\right]P_{M}^{\\left( p,h \\right)}=0\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"P_{M}^{\\left( p,h \\right)}\\left[  \\hat{H}\\Omega -\\Omega\\hat{H}_{eff}\\right]P_{M}^{\\left( p,h \\right)}=0\\end{aligned}"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:36
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"Q_{M}^{\\left( p,h \\right)}\\left[  \\hat{H}\\Omega -\\Omega\\hat{H}_{eff}\\right]P_{M}^{\\left( p,h \\right)}=0\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"Q_{M}^{\\left( p,h \\right)}\\left[  \\hat{H}\\Omega -\\Omega\\hat{H}_{eff}\\right]P_{M}^{\\left( p,h \\right)}=0\\end{aligned}"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:45
+msgid ""
+"Division of the configuration space into model and outer space in effective "
+"Hamiltonian (EH) theory and into model, intermediate, and outer space in "
+"intermediate Hamiltonian (IH) theory. $P$ and $Q$ denote the respective "
+"projection operators."
+msgstr ""
+"有效哈密顿量（EH）理论中组态空间划分为模型空间和外空间、中间哈密顿量（IH）理论中组态空间划分为模型空间、中间空间和外空间的示意图。$P$ 和 $Q$"
+" 为相应的投影算符。"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:48
+#, python-brace-format
+msgid ""
+"When the model space is not energetically well separated from the outer "
+"space, this method faces convergence problems. This is commonly termed as "
+"the intruder state problem. In the intermediate Hamiltonian (IH) "
+"formulation, configuration space is divided into three subspaces, namely, "
+"the main (M), intermediate (I), and outer (O) spaces (see "
+"{numref}`fig:spectroscopyproperties.ihfsmrcc.modelspace`) with projection "
+"operators $P_{M}$, $P_{I}$ and $Q_{O}$, respectively. The intermediate space"
+" acts as a buffer between the model and the outer space. Upon "
+"diagonalization of the IH, a subset of the eigenvalues corresponds to the "
+"main space obtained through EH theory. The IH for the singly excited-state "
+"sector $(1,1)$ is defined as"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:50
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"H_{I}^{\\left( 1,1 \\right)}=P_{O}^{\\left( 1,1 \\right)}\\bar{H}P_{O}^{\\left( 1,1 \\right)}+P_{O}^{\\left( 1,1 \\right)}\\bar{H}Y^{\\left( 1,1 \\right)}P_{M}^{\\left( 1,1 \\right)}\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"H_{I}^{\\left( 1,1 \\right)}=P_{O}^{\\left( 1,1 \\right)}\\bar{H}P_{O}^{\\left( 1,1 \\right)}+P_{O}^{\\left( 1,1 \\right)}\\bar{H}Y^{\\left( 1,1 \\right)}P_{M}^{\\left( 1,1 \\right)}\\end{aligned}"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:55
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:116
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:130
+msgid "where"
+msgstr "其中"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:57
+msgid ""
+"\\begin{aligned}\n"
+"Y^{\\left( 1,1 \\right)}=Q_{O}^{\\left( 1,1 \\right)}\\left\\{S_{2}^{\\left( 0,1 \\right)} +S_{2}^{\\left( 1,0 \\right)}+  S_{2}^{\\left( 0,1 \\right)}S_{1}^{\\left( 1,0 \\right)} +S_{2}^{\\left( 1,0 \\right)}S_{1}^{\\left( 0,1 \\right)}+S_{2}^{\\left( 1,0 \\right)}S_{2}^{\\left( 0,1 \\right)}\\right\\}P_{M}^{\\left( 1,1 \\right)}\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"Y^{\\left( 1,1 \\right)}=Q_{O}^{\\left( 1,1 \\right)}\\left\\{S_{2}^{\\left( 0,1 \\right)} +S_{2}^{\\left( 1,0 \\right)}+  S_{2}^{\\left( 0,1 \\right)}S_{1}^{\\left( 1,0 \\right)} +S_{2}^{\\left( 1,0 \\right)}S_{1}^{\\left( 0,1 \\right)}+S_{2}^{\\left( 1,0 \\right)}S_{2}^{\\left( 0,1 \\right)}\\right\\}P_{M}^{\\left( 1,1 \\right)}\\end{aligned}"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:62
+#, python-brace-format
+msgid ""
+"The $S^{\\left( 1,0 \\right)}$ and $S^{\\left( 0,1 \\right)}$ are extracted "
+"from converged EOMIP-CCSD and EOMEA-CCSD calculations, respectively, by "
+"invoking intermediate normalization on the suitably chosen eigenvectors "
+"corresponding to active holes and active particles. The total procedure can "
+"be described as follows:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:64
+msgid "solve the ground state coupled cluster equations"
+msgstr "求解基态耦合簇方程"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:66
+msgid "construct $\\hat{\\bar{H} }=e^{-\\hat{T} }\\hat{H}e^{\\hat{T} }$"
+msgstr "构造 $\\hat{\\bar{H} }=e^{-\\hat{T} }\\hat{H}e^{\\hat{T} }$"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:68
+msgid "solve the EOMIP and EOMEA equations"
+msgstr "求解 EOMIP 和 EOMEA 方程"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:70
+#, python-brace-format
+msgid "extract the $\\hat{S}$ amplitudes"
+msgstr "提取 $\\hat{S}$ 振幅"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:72
+#, python-brace-format
+msgid ""
+"construct the second similarity transformed Hamiltonian as $H_{I}^{\\left( "
+"1,1 \\right)}$"
+msgstr "构造二次相似变换哈密顿量 $H_{I}^{\\left( 1,1 \\right)}$"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:74
+#, python-brace-format
+msgid "diagonalize the $H_{I}^{\\left( 1,1 \\right)}$ in CIS space"
+msgstr "在 CIS 空间中对角化 $H_{I}^{\\left( 1,1 \\right)}$"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:76
+#, python-brace-format
+msgid ""
+"The automatic active space selection scheme and all the speed-up options "
+"which are available for STEOM-CCSD, including bt-PNO and COSX, are also "
+"available for IH-FSMR-CCSD. All the keywords controlling the IH-FSMR-CCSD "
+"are similar to STEOM-CCSD as described in "
+"{ref}`sec:spectroscopyproperties.steom`."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:79
+msgid "No UHF variant of IH-FSMR-CCSD is currently available."
+msgstr "目前 IH-FSMR-CCSD 尚无 UHF 变体。"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:83
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:85
+msgid ""
+"The IH-FSMR-CCSD method can be invoked via the `!IH-FSMR-CCSD` simple input "
+"keyword."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:90
+msgid "Other options can be accessed via the `%mdci` block."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:102
+msgid "Properties"
+msgstr "性质"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:104
+msgid ""
+"The transition properties can be calculated using a simple CIS-like "
+"formulation, employing the converged IH-FSMR-CC eigenvectors. The transition"
+" moments are computed by default in an IH-FSMR-CCSD calculation."
+msgstr ""
+"可以利用收敛的 IH-FSMR-CC 本征向量，通过简单的类 CIS 公式计算跃迁性质。在 IH-FSMR-CCSD 计算中，默认会计算跃迁矩。"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:107
+msgid "Solvation Correction"
+msgstr "溶剂化校正"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:109
+msgid ""
+"Solvent effects can be approximated by a simple perturbative correction to "
+"the IH-FSMR-CCSD via"
+msgstr "溶剂效应可以通过对 IH-FSMR-CCSD 施加简单的微扰校正来近似，即"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:111
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"\\omega_{k}=\\omega^{0}_{k}+\\frac{1}{2} \\bar{V}^{\\Delta}\\bar{Q}^{\\Delta}\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"\\omega_{k}=\\omega^{0}_{k}+\\frac{1}{2} \\bar{V}^{\\Delta}\\bar{Q}^{\\Delta}\\end{aligned}"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:118
+msgid ""
+"\\begin{aligned}\n"
+"\\omega^{0}_{k}=\\hat{L_{K} }H_{I}^{\\left( 1,1 \\right)} \\hat{R_{K} }\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"\\omega^{0}_{k}=\\hat{L_{K} }H_{I}^{\\left( 1,1 \\right)} \\hat{R_{K} }\\end{aligned}"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:123
+#, python-brace-format
+msgid ""
+"The CPCM correction directly enters $H_{I}^{\\left( 1,1 \\right)}$ through "
+"the modified Hartree--Fock orbitals. In the non-equilibrium regime, one can "
+"simply write the perturbative correction as"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:125
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"\\omega_{k}^{neq}=\\omega^{0,neq}_{k}+\\frac{1}{2} \\bar{V}\\left( P_{\\Delta}^{neq}\\right) \\bar{Q}\\left( P_{\\Delta}^{neq}\\right)\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"\\omega_{k}^{neq}=\\omega^{0,neq}_{k}+\\frac{1}{2} \\bar{V}\\left( P_{\\Delta}^{neq}\\right) \\bar{Q}\\left( P_{\\Delta}^{neq}\\right)\\end{aligned}"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:132
+#, python-brace-format
+msgid ""
+"\\begin{aligned}\n"
+"P_{\\Delta}^{neq}=L_{k}R_{k}\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"P_{\\Delta}^{neq}=L_{k}R_{k}\\end{aligned}"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:137
+msgid "A typical input file looks like"
+msgstr "典型的输入文件如下所示"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:155
+msgid "For the above input, the following output is obtained:"
+msgstr "对上述输入，得到如下输出："
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:177
+msgid ""
+"The perturbative correction only changes the transition energies and neither"
+" the wave function nor the transition moments."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:180
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:185
+msgid "Simple input keyword for the IH-FSMR-CCSD method."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:189
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:206
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:190
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:208
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:192
+msgid "`IH-FSMR-CCSD`"
+msgstr "`IH-FSMR-CCSD`"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:193
+msgid "Request an IH-FSMR-CCSD excited-state calculation."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:195
+msgid "`CPCM(<solvent>)`"
+msgstr "`CPCM(<solvent>)`"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:196
+msgid ""
+"Apply CPCM solvation. Requires setting `DoSolv true` in the `%mdci` block."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:202
+msgid "`%mdci` block input keywords for the IH-FSMR-CCSD method."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:207
+msgid "Options"
+msgstr "选项"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:210
+msgid "`NRoots`"
+msgstr "`NRoots`"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:211
+msgid "`8`"
+msgstr "`8`"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:212
+msgid "Request eight excited-state roots."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:213
+msgid "`DoSolv`"
+msgstr "`DoSolv`"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:214
+msgid "`true`"
+msgstr "`true`"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:215
+msgid "Enable the perturbative solvation correction."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:216
+msgid "`DTol`"
+msgstr "`DTol`"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:217
+msgid "`1e-10`"
+msgstr "`1e-10`"
+
+#: ../../source/contents/spectroscopyproperties/ihfsmr.md:218
+msgid "Set the tolerance used in the example calculation."
+msgstr ""

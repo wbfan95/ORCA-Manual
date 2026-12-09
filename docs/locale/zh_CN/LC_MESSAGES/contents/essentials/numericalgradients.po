@@ -1,0 +1,208 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/essentials/numericalgradients.md:4
+msgid "Numerical Gradients"
+msgstr "数值梯度"
+
+#: ../../source/contents/essentials/numericalgradients.md:6
+msgid ""
+"If the analytic gradient is not available, the numerical gradient can simply"
+" be requested via the `!NumGrad` simple input keyword:"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalgradients.md:12
+msgid "as in the following example:"
+msgstr "如下例所示："
+
+#: ../../source/contents/essentials/numericalgradients.md:27
+msgid ""
+"Be aware that the numerical gradient is quite expensive. The time for one "
+"gradient calculation is equal to 6 $\\times$ (number of atoms) $\\times$ "
+"(time for one single-point calculation)."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalgradients.md:28
+#, python-brace-format
+msgid ""
+"The numerical gradient can be performed in a multi-process run, doing each "
+"displacement as a parallel calculation (see section "
+"{ref}`sec:essentials.parallel.calling`)."
+msgstr ""
+"数值梯度可以在多进程运行中进行，把每个位移作为一个并行计算来执行（见 {ref}`sec:essentials.parallel.calling` "
+"节）。"
+
+#: ../../source/contents/essentials/numericalgradients.md:31
+msgid ""
+"Additionally, the various settings for the numerical differentiation can be "
+"changed via the `%numfreq` block:"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalgradients.md:44
+msgid ""
+"Numerical gradients with higher order of accuracy will be drastically more "
+"expensive than the normal (2-point) numerical gradients, as they do twice "
+"(three or four times) the number of displacement calculations."
+msgstr "更高精度阶数的数值梯度比常规（两点）数值梯度昂贵得多，因为其位移计算次数是后者的两倍（三倍或四倍）。"
+
+#: ../../source/contents/essentials/numericalgradients.md:45
+msgid ""
+"Choosing accuracy higher than `4` normally does not pay off (the increase in"
+" computational time is considerable, the increase in accuracy is only "
+"marginal)."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalgradients.md:46
+msgid ""
+"For DFT, using higher accuracy than `4` can even be counterproductive, "
+"leading to accumulation of numerical noise."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalgradients.md:47
+msgid ""
+"Using RIJCOSX (or other methods that introduce an additional grid) for "
+"gradients of higher order of accuracy is strongly discouraged, as the "
+"numerical noise outweighs the gain in accuracy from the increased number of "
+"points."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalgradients.md:48
+msgid ""
+"Higher order of accuracy for numerical gradients cannot be combined with "
+"`CentralDiff false`."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalgradients.md:52
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/essentials/numericalgradients.md:57
+msgid "Simple input keywords for numerical gradients."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalgradients.md:61
+#: ../../source/contents/essentials/numericalgradients.md:76
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/essentials/numericalgradients.md:62
+#: ../../source/contents/essentials/numericalgradients.md:78
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/essentials/numericalgradients.md:64
+msgid "`NumGrad`"
+msgstr "`NumGrad`"
+
+#: ../../source/contents/essentials/numericalgradients.md:65
+msgid "Activates numerical-gradient evaluation"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalgradients.md:72
+msgid "`%numgrad` block input keywords for numerical gradients."
+msgstr ""
+
+#: ../../source/contents/essentials/numericalgradients.md:77
+msgid "Option"
+msgstr "选项"
+
+#: ../../source/contents/essentials/numericalgradients.md:80
+msgid "`CentralDiff`"
+msgstr "`CentralDiff`"
+
+#: ../../source/contents/essentials/numericalgradients.md:81
+#: ../../source/contents/essentials/numericalgradients.md:93
+msgid "`true`"
+msgstr "`true`"
+
+#: ../../source/contents/essentials/numericalgradients.md:82
+msgid "Use two-sided numerical differentiation"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalgradients.md:85
+#: ../../source/contents/essentials/numericalgradients.md:97
+msgid "`false`"
+msgstr "`false`"
+
+#: ../../source/contents/essentials/numericalgradients.md:86
+msgid "Use one-sided numerical differentiation"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalgradients.md:88
+msgid "`DX`"
+msgstr "`DX`"
+
+#: ../../source/contents/essentials/numericalgradients.md:89
+msgid "`<real>`"
+msgstr "`<real>`"
+
+#: ../../source/contents/essentials/numericalgradients.md:90
+msgid "Increment in bohr for the differentiation"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalgradients.md:92
+msgid "`TransInvar`"
+msgstr "`TransInvar`"
+
+#: ../../source/contents/essentials/numericalgradients.md:94
+msgid "Take advantage of translational invariance"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalgradients.md:98
+msgid "Do not use translational invariance"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalgradients.md:100
+msgid "`Accuracy`"
+msgstr "`Accuracy`"
+
+#: ../../source/contents/essentials/numericalgradients.md:101
+msgid "`2`"
+msgstr "`2`"
+
+#: ../../source/contents/essentials/numericalgradients.md:102
+msgid "Two-point numerical differentiation"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalgradients.md:105
+msgid "`4`"
+msgstr "`4`"
+
+#: ../../source/contents/essentials/numericalgradients.md:106
+msgid "Four-point numerical differentiation"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalgradients.md:109
+msgid "`6`"
+msgstr "`6`"
+
+#: ../../source/contents/essentials/numericalgradients.md:110
+msgid "Six-point numerical differentiation"
+msgstr ""
+
+#: ../../source/contents/essentials/numericalgradients.md:113
+msgid "`8`"
+msgstr "`8`"
+
+#: ../../source/contents/essentials/numericalgradients.md:114
+msgid "Eight-point numerical differentiation"
+msgstr ""

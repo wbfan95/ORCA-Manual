@@ -1,0 +1,443 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/essentials/cpscf.md:2
+msgid "CP-SCF Options"
+msgstr "CP-SCF 选项"
+
+#: ../../source/contents/essentials/cpscf.md:6
+msgid ""
+"The coupled perturbed self-consistent field (CP-SCF) equations have to be "
+"solved in many cases, such as when second derivative properties (e.g. "
+"vibrational frequencies, polarizability, NMR shielding, indirect spin-spin "
+"coupling, hyperfine coupling, g-tensor) or the MP2 relaxed density (in this "
+"case they are referred to as Z-vector equations) are calculated. They are a "
+"set of linear equations generally expressed as"
+msgstr ""
+"在许多情况下都需要求解耦合微扰自洽场（CP-SCF）方程，例如在计算二阶导数性质（如振动频率、极化率、核磁共振屏蔽、间接自旋-自旋耦合、超精细耦合、g "
+"张量）或 MP2 弛豫密度（此时这些方程被称为 Z 向量方程）时。它们是一组线性方程，通常表示为"
+
+#: ../../source/contents/essentials/cpscf.md:8
+msgid "\\mathbf A \\mathbf U^x = \\mathbf B^x"
+msgstr "\\mathbf A \\mathbf U^x = \\mathbf B^x"
+
+#: ../../source/contents/essentials/cpscf.md:12
+msgid ""
+"where $\\mathbf U^x$ is the vector of solutions for perturbation $x$, the "
+"right-hand side (RHS) matrix $\\mathbf B^x$ is perturbation-specific and the"
+" left-hand side (LHS) matrix $\\mathbf A$ is perturbation-independent and "
+"contains, among other terms, the two-electron repulsion integrals "
+"$\\left(ij\\vert ab\\right)$ and $\\left(ia\\vert jb\\right)$. The equations"
+" are solved iteratively by repeatedly applying the LHS response operator to "
+"trial vectors, while the RHS is fixed. The evaluation and reuse of the two-"
+"electron integral contributions to these products can therefore constitute a"
+" large fraction of the computational effort."
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:14
+#, python-brace-format
+msgid ""
+"Integrals on the RHS are evaluated differently for different perturbations; "
+"see {ref}`sec:essentials.ri.rijcosx`, "
+"{ref}`sec:spectroscopyproperties.properties.eprnmr`, "
+"{ref}`sec:modelchemistries.mp2.rijcosxrigrad`, and "
+"{ref}`sec:modelchemistries.mp2.rimp2.response` for SCF integral "
+"approximations, GIAO magnetic response, MP2 gradients, and MP2 response "
+"properties, respectively. For MP2 Z-vector equations, the RIJCOSX Fock-"
+"response terms in the RHS are evaluated with the COSX grid specified by "
+"`Z_GridX_RHS`. Note that it is used differently to `Z_GridX`: instead, it "
+"selects one of the three grids used in the SCF (see "
+"Sections {ref}`sec:essentials.ri.rijcosx`, "
+"{ref}`sec:essentials.ri.rijcosx.grids`, "
+"{ref}`sec:essentials.numericalintegration` for details) and it is not "
+"recommended to change the default value of 2."
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:17
+msgid ""
+"If RIJONX or RIJK is used in the SCF, the corresponding treatment is "
+"normally retained in CP-SCF. The RI-JK response implementation supports "
+"direct, conventional, and transformed-MO integral routes. Their relative "
+"efficiency depends on system size and the number of response right-hand "
+"sides."
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:19
+#, python-brace-format
+msgid ""
+"The keywords `Z_GridX` and `Z_IntAccX` are applicable if the RIJCOSX "
+"approximation is chosen for the treatment of two-electron integrals. They "
+"determine the angular and radial COSX integration grids, as discussed in "
+"section {ref}`sec:essentials.numericalintegration.gridothers`. Analogously, "
+"the keywords `Z_Grid` and `Z_IntAcc` determine the integration grid for DFT "
+"XC functionals."
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:21
+#, python-brace-format
+msgid ""
+"For properties based on correlated methods like CCSD, CCSD(T), the solution "
+"of the CP-SCF equations are needed during the construction of the response "
+"integrals as part of the RHS of the linear response equations, therefore a "
+"consistent `Z_Tol` is needed. For more details, see "
+"{ref}`sec:modelchemistries.autoci.autociresp`."
+msgstr ""
+"对于基于 CCSD、CCSD(T) 等相关方法的性质，在构建作为线性响应方程 RHS 一部分的响应积分时需要 CP-SCF 方程的解，因此需要一致的 "
+"`Z_Tol`。更多细节见 {ref}`sec:modelchemistries.autoci.autociresp`。"
+
+#: ../../source/contents/essentials/cpscf.md:24
+msgid ""
+"The automatic COSX response algorithm is selected by the default `Z_COSX_Alg"
+" 0` setting. For most calculations there is no need to change this selection"
+" manually."
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:34
+msgid "RI-Transformed MO Integrals in CP-SCF"
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:36
+msgid ""
+"In addition to forming the two-electron contributions to the CP-SCF matrix-"
+"vector products with the normal integral algorithms, ORCA can transform RI "
+"integrals into the molecular-orbital (MO) basis once and reuse them for "
+"successive iterations and right-hand sides. This is often an efficient "
+"option for medium-sized systems, particularly when several perturbations "
+"have to be solved. The transformation has an initial cost and requires "
+"additional storage, so its advantage depends on the size of the active "
+"orbital and auxiliary spaces and the number of response vectors."
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:46
+msgid "There are two representations:"
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:48
+msgid ""
+"**Four-index MO:** `RITrafo(CPSCF)` is synonymous with `RI4IndexMO(CPSCF)`. "
+"It selects the RI-approximated four-index MO integral blocks relevant to the"
+" response matrix. Once formed, these can be reused efficiently in the "
+"response iterations."
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:52
+msgid ""
+"**Three-index MO:** `RI3IndexMO` requests transformed three-index RI "
+"intermediates, retaining the RI factorization rather than explicitly storing"
+" the corresponding four-index blocks. This reduces four-index storage but "
+"involves additional contractions during the iterations. The task-specific "
+"`RI3IndexMO(CPSCF)` spelling currently has the parser limitation noted "
+"below; use the unqualified keyword instead if its effect on the other "
+"response tasks is acceptable."
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:60
+#, python-format
+msgid ""
+"The `(CPSCF)` suffix selects the corresponding representation for the CP-SCF"
+" response consumers used for electric properties and magnetic properties "
+"(including the `%elprop` and `%eprnmr` machinery). The unqualified keywords "
+"`RITrafo`/`RI4IndexMO` and `RI3IndexMO` act on all supported tasks, "
+"including CIS/TDA, RPA/TD-DFT, and stability analysis. Each switch can be "
+"disabled with a `NO` prefix, for example `NoRITrafo(CPSCF)`, "
+"`NoRI4IndexMO(CPSCF)`, or `NoRI3IndexMO(CPSCF)`. The four- and three-index "
+"selections are separate switches, and normally only one representation "
+"should be selected for a given task."
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:71
+#, python-brace-format
+msgid ""
+"A suitable RI auxiliary basis is required. With an RI-JK reference, a "
+"corresponding `/JK` basis is a natural choice. The RI integral "
+"representation used in CP-SCF is independent of the chosen solver "
+"(`Z_Solver` or its property-specific counterparts) and does not change the "
+"definition of the response equations. It affects how their integral "
+"contributions are generated and reused. The full set of switches, including "
+"the `(CIS)` and `(STAB)` variants, is documented in "
+"{ref}`sec:essentials.ri.ritrafo`."
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:80
+msgid ""
+"For example, an electric response calculation can request the four-index "
+"route with"
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:97
+msgid ""
+"To request the three-index representation, use the unqualified `RI3IndexMO` "
+"keyword. Note that this also enables three-index MO transformations for "
+"CIS/TDA, RPA/TD-DFT, and stability analysis. The task-specific "
+"`RI3IndexMO(CPSCF)` keyword has a known parser inconsistency: it sets the "
+"four-index flag for one response consumer instead of the three-index flag, "
+"and should not be relied on until the parser is corrected. The four-index "
+"`RITrafo(CPSCF)` setting used above is unaffected. Because transformation "
+"and storage are incurred before the iterative response solutions, the "
+"integral-direct formulation may remain preferable for very large "
+"calculations or only a small number of right-hand sides."
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:111
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/essentials/cpscf.md:114
+msgid "`%method` block input keywords related to CP-SCF."
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:118
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/essentials/cpscf.md:119
+msgid "Option"
+msgstr "选项"
+
+#: ../../source/contents/essentials/cpscf.md:120
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/essentials/cpscf.md:122
+msgid "`Z_Solver`"
+msgstr "`Z_Solver`"
+
+#: ../../source/contents/essentials/cpscf.md:123
+msgid "`Pople`"
+msgstr "`Pople`"
+
+#: ../../source/contents/essentials/cpscf.md:124
+msgid "(default) Use the Pople algorithm to solve the equations"
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:127
+msgid "`DIIS`"
+msgstr "`DIIS`"
+
+#: ../../source/contents/essentials/cpscf.md:128
+msgid "Use the DIIS algorithm"
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:131
+msgid "`CG`"
+msgstr "`CG`"
+
+#: ../../source/contents/essentials/cpscf.md:132
+msgid "Use the conjugate gradient algorithm"
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:135
+msgid "`BHP`"
+msgstr "`BHP`"
+
+#: ../../source/contents/essentials/cpscf.md:136
+msgid "Use the Davidson-type algortihm"
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:138
+msgid "`Z_Tol`"
+msgstr "`Z_Tol`"
+
+#: ../../source/contents/essentials/cpscf.md:139
+msgid "`1e-3`"
+msgstr "`1e-3`"
+
+#: ../../source/contents/essentials/cpscf.md:140
+msgid "Convergence tolerance for the residual norm."
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:144
+msgid ""
+"(default) 1e-5 (VeryTightOpt), varies from 3e-3 (LooseSCF) to 3e-6 "
+"(ExtremeSCF)"
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:146
+msgid "`Z_NormType`"
+msgstr "`Z_NormType`"
+
+#: ../../source/contents/essentials/cpscf.md:147
+msgid "`Euclidean`"
+msgstr "`Euclidean`"
+
+#: ../../source/contents/essentials/cpscf.md:148
+msgid "Use euclidean norm for convergence check (default)"
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:151
+msgid "`Maximum` or `AbsMax`"
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:152
+msgid ""
+"Use absolute maximum vector element (infinity norm) for convergence check"
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:155
+msgid "`Taxicab`"
+msgstr "`Taxicab`"
+
+#: ../../source/contents/essentials/cpscf.md:156
+msgid "Use taxicab (Manhattan) norm for convergence check"
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:158
+msgid "`Z_MaxIter`"
+msgstr "`Z_MaxIter`"
+
+#: ../../source/contents/essentials/cpscf.md:159
+msgid "`128`"
+msgstr "`128`"
+
+#: ../../source/contents/essentials/cpscf.md:160
+msgid "Maximum number of iterations"
+msgstr "最大迭代次数"
+
+#: ../../source/contents/essentials/cpscf.md:162
+msgid "`Z_NormalizeVecs`"
+msgstr "`Z_NormalizeVecs`"
+
+#: ../../source/contents/essentials/cpscf.md:163
+msgid "`true`"
+msgstr "`true`"
+
+#: ../../source/contents/essentials/cpscf.md:164
+msgid "Use normalized RHS vectors for solution of linear response equations"
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:166
+msgid "`Z_MaxDIIS`"
+msgstr "`Z_MaxDIIS`"
+
+#: ../../source/contents/essentials/cpscf.md:167
+msgid "`12`"
+msgstr "`12`"
+
+#: ../../source/contents/essentials/cpscf.md:168
+msgid "Maximum number of DIIS vectors"
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:170
+msgid "`Z_Shift`"
+msgstr "`Z_Shift`"
+
+#: ../../source/contents/essentials/cpscf.md:171
+msgid "`0.3`"
+msgstr "`0.3`"
+
+#: ../../source/contents/essentials/cpscf.md:172
+msgid "Level shift for DIIS"
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:174
+msgid "`Z_GridXC`"
+msgstr "`Z_GridXC`"
+
+#: ../../source/contents/essentials/cpscf.md:175
+#: ../../source/contents/essentials/cpscf.md:183
+#: ../../source/contents/essentials/cpscf.md:199
+msgid "`1`"
+msgstr "`1`"
+
+#: ../../source/contents/essentials/cpscf.md:176
+msgid "XC angular grid used for the LHS"
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:178
+msgid "`Z_IntAccXC`"
+msgstr "`Z_IntAccXC`"
+
+#: ../../source/contents/essentials/cpscf.md:179
+msgid "`3.467`"
+msgstr "`3.467`"
+
+#: ../../source/contents/essentials/cpscf.md:180
+msgid "XC radial grid accuracy used for the LHS"
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:182
+msgid "`Z_GridX`"
+msgstr "`Z_GridX`"
+
+#: ../../source/contents/essentials/cpscf.md:184
+msgid "COSX angular grid used for the LHS"
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:186
+msgid "`Z_IntAccX`"
+msgstr "`Z_IntAccX`"
+
+#: ../../source/contents/essentials/cpscf.md:187
+msgid "`3.067`"
+msgstr "`3.067`"
+
+#: ../../source/contents/essentials/cpscf.md:188
+msgid "COSX radial grid accuracy used for the LHS"
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:190
+msgid "`Z_GridX_RHS`"
+msgstr "`Z_GridX_RHS`"
+
+#: ../../source/contents/essentials/cpscf.md:191
+#: ../../source/contents/essentials/cpscf.md:203
+msgid "`2`"
+msgstr "`2`"
+
+#: ../../source/contents/essentials/cpscf.md:192
+msgid "COSX grid used for the RHS of MP2 Z-vector eqs (see below)"
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:194
+msgid "`Z_COSX_Alg`"
+msgstr "`Z_COSX_Alg`"
+
+#: ../../source/contents/essentials/cpscf.md:195
+msgid "`0`"
+msgstr "`0`"
+
+#: ../../source/contents/essentials/cpscf.md:196
+msgid "(default) choose the best COSX algorithm automatically"
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:200
+msgid "better prescreening, more efficient for few densities"
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:204
+msgid "uses more memory, more efficient for many densities"
+msgstr ""
+
+#: ../../source/contents/essentials/cpscf.md:207
+#, python-format
+msgid ""
+"Since ORCA 6, the same settings are used for all electric response property "
+"calculations as well as for CIS/TD-DFT gradients and relaxed densities. For "
+"convenience, the keywords in the `%elprop` input block are still available "
+"but they modify the same internal variables as those in `%method`. For "
+"magnetic response properties, the solver and convergence tolerance are set "
+"separately in `%eprnmr`, because the convergence behavior of the magnetic "
+"response CP-SCF equations is sometimes different."
+msgstr ""
+"从 ORCA 6 开始，所有电响应性质计算以及 CIS/TD-DFT 梯度和弛豫密度都使用相同的设置。为方便起见，`%elprop` "
+"输入块中的关键字仍然可用，但它们修改的是与 `%method` 中相同的内部变量。对于磁响应性质，求解器和收敛容差在 `%eprnmr` "
+"中单独设置，因为磁响应 CP-SCF 方程的收敛行为有时有所不同。"

@@ -1,0 +1,1772 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/essentials/ri.md:5
+msgid "Resolution-of-the-Identity (RI)"
+msgstr "恒等分解近似（RI）"
+
+#: ../../source/contents/essentials/ri.md:7
+#, python-brace-format
+msgid ""
+"Resolution-of-the-identity (RI), also known as density fitting, provides an "
+"efficient and well-established way to accelerate Coulomb and exchange "
+"calculations.{cite}`whitten1973chem,baerends1973chem,dunlap1979chem,vanalsenoy1988comp,kendall1997theor,eichkorn1995chem,eichkorn1997theor`"
+" Different approximations are available for the Coulomb and Hartree-Fock "
+"exchange contributions (cf. [Hartree-Fock](sec:essentials.hartreefock) and "
+"[Hybrid DFT](sec:modelchemistries.dft.hybriddft)). The available choices "
+"include [RI-J](sec:essentials.ri.rij), [Split-"
+"RI-J](sec:essentials.ri.splitrij), [RIJONX](sec:essentials.ri.rijonx), [RI-"
+"JK](sec:essentials.ri.rijk), and [RIJCOSX](sec:essentials.ri.rijcosx)."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:9
+msgid "Some Notes on RI in ORCA"
+msgstr "ORCA 中 RI 的一些说明"
+
+#: ../../source/contents/essentials/ri.md:11
+msgid ""
+"Any RI approximation requires the choice of a sufficiently large [auxiliary "
+"basis set](sec:essentials.basisset.aux)."
+msgstr "任何 RI 近似都需要选择一个足够大的[辅助基组](sec:essentials.basisset.aux)。"
+
+#: ../../source/contents/essentials/ri.md:12
+msgid ""
+"[Split-RI-J](sec:essentials.ri.splitrij) using the `def2/J` auxiliary basis "
+"is the default for [non-hybrid DFT](sec:modelchemistries.dft.gga)."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:13
+msgid ""
+"[RIJCOSX](sec:essentials.ri.rijcosx) using the `def2/J` auxiliary basis is "
+"the default for [hybrid DFT](sec:modelchemistries.dft.hybriddft)."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:14
+msgid ""
+"When [scalar relativistic Hamiltonians](../essentials/relativistic.md) are "
+"used with all-electron basis sets, then `SARC/J` can be chosen as a general-"
+"purpose [auxiliary basis set](../essentials/basisset.md). Other choices are "
+"documented in the [basis sets section](sec:essentials.basisset)."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:15
+msgid ""
+"The usage of RI is generally recommended as the introduced error is very "
+"small. The speedup further enables the usage of larger [basis "
+"sets](../essentials/basisset.md) for large systems which will improve the "
+"results significantly."
+msgstr ""
+"通常建议使用 "
+"RI，因为其引入的误差非常小。由此获得的加速还使得可以对大体系使用更大的[基组](../essentials/basisset.md)，从而显著改善结果。"
+
+#: ../../source/contents/essentials/ri.md:16
+msgid ""
+"The default usage of RI approximations can be disabled by the `!NoRI` "
+"keyword (not recommended!)."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:17
+msgid ""
+"If you do not want to depend on the RI approximation, a reasonable yet "
+"inconvenient approach is to converge a RI-J calculation and then take the "
+"resulting orbitals as initial guess for a calculation with exact Coulomb "
+"term. This should converge within a few cycles and the total execution time "
+"should still be lower than just converging the calculation directly with "
+"exact Coulomb treatment."
+msgstr ""
+"如果不想依赖 RI 近似，一种合理但不方便的做法是：先收敛一个 RI-J "
+"计算，然后把得到的轨道作为使用精确库仑项的计算的初始猜测。这样应该能在几个循环内收敛，而且总执行时间仍应低于直接用精确库仑处理来收敛计算的做法。"
+
+#: ../../source/contents/essentials/ri.md:23
+msgid "RI-J"
+msgstr "RI-J"
+
+#: ../../source/contents/essentials/ri.md:26
+msgid ""
+"This is the default for non-hybrid DFT! Can be turned off by using `!NoRI`."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:29
+msgid ""
+"A very useful approximation that greatly speeds up DFT calculations unless "
+"the molecule gets very large is the so called \"RI-approximation\""
+msgstr "除非分子变得非常大，否则能大幅加快 DFT 计算的一种非常有用的近似就是所谓的“RI 近似”"
+
+#: ../../source/contents/essentials/ri.md:31
+msgid ""
+"RI stands for \"Resolution of the identity\". In short, charge distributions"
+" arising from *products of basis functions* are approximated by a linear "
+"combination of *auxiliary basis functions*."
+msgstr ""
+"RI 是“Resolution of the "
+"identity”（恒等分解近似）的缩写。简言之，由*基函数乘积*产生的电荷分布用*辅助基函数*的线性组合来近似。"
+
+#: ../../source/contents/essentials/ri.md:33
+msgid ""
+"\\phi_{i} \\left({ \\vec{{r} }} \\right)\\phi_{j} \\left({ \\vec{{r} }}\n"
+"\\right)\\approx \\sum\\limits_k { c_{k}^{ij} \\eta_{k} (\\mathrm{\\mathbf{r} }) }"
+msgstr ""
+"\\phi_{i} \\left({ \\vec{{r} }} \\right)\\phi_{j} \\left({ \\vec{{r} }}\n"
+"\\right)\\approx \\sum\\limits_k { c_{k}^{ij} \\eta_{k} (\\mathrm{\\mathbf{r} }) }"
+
+#: ../../source/contents/essentials/ri.md:38
+#, python-brace-format
+msgid ""
+"There are a variety of different possibilities to determine the expansion "
+"coefficients $c_{k}^{ij}$. A while ago, Almlöf and coworkers "
+"{cite}`vahtras1993chem` have shown that for the approximation of electron "
+"repulsion integrals, the best choice is to minimize the *residual "
+"repulsion*."
+msgstr ""
+"确定展开系数 $c_{k}^{ij}$ 有多种不同的方法。此前，Almlöf 及其同事 {cite}`vahtras1993chem` "
+"已经证明，对于电子排斥积分的近似，最佳选择是使*残余排斥*最小。"
+
+#: ../../source/contents/essentials/ri.md:41
+#, python-brace-format
+msgid ""
+"The basic theory behind the RI method has been known for a long time and "
+"since at least the late sixties, methods similar to the RI approximation "
+"have been used --- mainly in the context of “approximate ab initio methods” "
+"such as LEDO, PDDO, and MADO, but also in density functional theory in the "
+"mid and late seventies by Baerends, Dunlap, and others "
+"{cite}`baerends1973chem, dunlap1979chem, vanalsenoy1988comp, "
+"whitten1973chem`"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:44
+msgid "Define:"
+msgstr "定义："
+
+#: ../../source/contents/essentials/ri.md:46
+msgid ""
+"R_{ij} \\equiv \\phi_{i} \\left({ \\vec{{r} }} \\right)\\phi_{j} \\left({\\vec{{r} }} \\right)-\\sum\\limits_k { c_{k}^{ij} \\eta_{k} \\left({ \\vec{{r} }}\n"
+"\\right)}"
+msgstr ""
+"R_{ij} \\equiv \\phi_{i} \\left({ \\vec{{r} }} \\right)\\phi_{j} \\left({\\vec{{r} }} \\right)-\\sum\\limits_k { c_{k}^{ij} \\eta_{k} \\left({ \\vec{{r} }}\n"
+"\\right)}"
+
+#: ../../source/contents/essentials/ri.md:51
+msgid "and"
+msgstr "以及"
+
+#: ../../source/contents/essentials/ri.md:53
+msgid ""
+"T_{ij} =\\int{ \\int{ R_{ij} \\left({ \\vec{{r} }} \\right)\\frac{1}{\\left|{\\vec{{r} }-{\\vec{{r} }}'} \\right|}R_{ij} \\left({ \\vec{{r} }}\n"
+"\\right)d^{3}rd^{3}{r}'} }"
+msgstr ""
+"T_{ij} =\\int{ \\int{ R_{ij} \\left({ \\vec{{r} }} \\right)\\frac{1}{\\left|{\\vec{{r} }-{\\vec{{r} }}'} \\right|}R_{ij} \\left({ \\vec{{r} }}\n"
+"\\right)d^{3}rd^{3}{r}'} }"
+
+#: ../../source/contents/essentials/ri.md:58
+#, python-brace-format
+msgid "Determining the coefficients that minimize $T_{ij}$ leads to"
+msgstr "确定使 $T_{ij}$ 最小的系数便得到"
+
+#: ../../source/contents/essentials/ri.md:60
+msgid ""
+"\\mathrm{\\mathbf{c} }^{ij} =\\mathrm{\\mathbf{V} }^{-1}\\mathrm{\\mathbf{t}"
+" }^{ij}"
+msgstr ""
+"\\mathrm{\\mathbf{c} }^{ij} =\\mathrm{\\mathbf{V} }^{-1}\\mathrm{\\mathbf{t}"
+" }^{ij}"
+
+#: ../../source/contents/essentials/ri.md:64
+msgid "where:"
+msgstr "其中："
+
+#: ../../source/contents/essentials/ri.md:66
+msgid ""
+"t_{k}^{ij} =\\left\\langle { \\phi_{i} \\phi_{j} \\left|{ r_{12}^{-1} }\n"
+"\\right|\\eta_{k} } \\right\\rangle"
+msgstr ""
+"t_{k}^{ij} =\\left\\langle { \\phi_{i} \\phi_{j} \\left|{ r_{12}^{-1} }\n"
+"\\right|\\eta_{k} } \\right\\rangle"
+
+#: ../../source/contents/essentials/ri.md:71
+msgid ""
+"V_{ij} =\\left\\langle { \\eta_{i} \\left|{ r_{12}^{-1} } \\right|\\eta_{j} "
+"}\\right\\rangle"
+msgstr ""
+"V_{ij} =\\left\\langle { \\eta_{i} \\left|{ r_{12}^{-1} } \\right|\\eta_{j} "
+"}\\right\\rangle"
+
+#: ../../source/contents/essentials/ri.md:75
+msgid "Thus, an ordinary two-electron integral becomes"
+msgstr "于是，一个普通的双电子积分变为"
+
+#: ../../source/contents/essentials/ri.md:77
+msgid ""
+"\\begin{aligned}\n"
+"  \\left\\langle { \\phi_{i} \\phi_{j} \\left|{ r_{12}^{-1} } \\right|\\phi_{k}\n"
+"    \\phi_{l} } \\right\\rangle &\\approx \\sum\\limits_{p,q} { c_{p}^{ij} c_{q}^{kl} V_{pq} } \\\\\n"
+"  &=\\sum\\limits_{p,q} {V_{pq} \\sum\\limits_r { \\left({ \\mathrm{\\mathbf{V} }^{-1} } \\right)_{pr} t_{r}^{ij} }\n"
+"    \\sum\\limits_s { \\left({ \\mathrm{\\mathbf{V} }^{-1} } \\right)_{qs} t_{s}^{kl} } } \\\\\n"
+"  &=\\sum\\limits_{r,s}\n"
+"    {\\left({ \\mathrm{\\mathbf{V} }^{-1} } \\right)_{rs} t_{r}^{ij} t_{s}^{kl} }\n"
+"\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"  \\left\\langle { \\phi_{i} \\phi_{j} \\left|{ r_{12}^{-1} } \\right|\\phi_{k}\n"
+"    \\phi_{l} } \\right\\rangle &\\approx \\sum\\limits_{p,q} { c_{p}^{ij} c_{q}^{kl} V_{pq} } \\\\\n"
+"  &=\\sum\\limits_{p,q} {V_{pq} \\sum\\limits_r { \\left({ \\mathrm{\\mathbf{V} }^{-1} } \\right)_{pr} t_{r}^{ij} }\n"
+"    \\sum\\limits_s { \\left({ \\mathrm{\\mathbf{V} }^{-1} } \\right)_{qs} t_{s}^{kl} } } \\\\\n"
+"  &=\\sum\\limits_{r,s}\n"
+"    {\\left({ \\mathrm{\\mathbf{V} }^{-1} } \\right)_{rs} t_{r}^{ij} t_{s}^{kl} }\n"
+"\\end{aligned}"
+
+#: ../../source/contents/essentials/ri.md:88
+msgid "and the total Coulomb energy becomes"
+msgstr "而总库仑能则变为"
+
+#: ../../source/contents/essentials/ri.md:90
+msgid ""
+"\\begin{aligned}\n"
+"  E_{J} &=\\sum\\limits_{i,j} { \\sum\\limits_{k,l} { P_{ij} P_{kl} \\left\\langle {\\phi_{i} \\phi_{j} \\left|{ r_{12}^{-1} } \\right|\\phi_{k}\n"
+"    \\phi_{l} }\\right\\rangle} } \\\\\n"
+"  &\\approx \\sum\\limits_{i,j} { \\sum\\limits_{k,l} { P_{ij} P_{kl} \\sum\\limits_{r,s} { \n"
+"    \\left({ \\mathrm{\\mathbf{V} }^{-1} } \\right)_{rs} t_{r}^{ij} t_{s}^{kl} } } } \\\\\n"
+"  &=\\sum\\limits_{r,s} { \\left({ \\mathrm{\\mathbf{V} }^{-1} } \\right)_{rs} }\n"
+"    \\underbrace{ \\sum\\limits_{i,j} { P_{ij} t_{r}^{ij} } }_{\\mathrm{\\mathbf{X} }_{r}}\n"
+"    \\underbrace{ \\sum\\limits_{k,l} { P_{kl} t_{s}^{kl} } }_{\\mathrm{\\mathbf{X} }_{s}}\n"
+"\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"  E_{J} &=\\sum\\limits_{i,j} { \\sum\\limits_{k,l} { P_{ij} P_{kl} \\left\\langle {\\phi_{i} \\phi_{j} \\left|{ r_{12}^{-1} } \\right|\\phi_{k}\n"
+"    \\phi_{l} }\\right\\rangle} } \\\\\n"
+"  &\\approx \\sum\\limits_{i,j} { \\sum\\limits_{k,l} { P_{ij} P_{kl} \\sum\\limits_{r,s} { \n"
+"    \\left({ \\mathrm{\\mathbf{V} }^{-1} } \\right)_{rs} t_{r}^{ij} t_{s}^{kl} } } } \\\\\n"
+"  &=\\sum\\limits_{r,s} { \\left({ \\mathrm{\\mathbf{V} }^{-1} } \\right)_{rs} }\n"
+"    \\underbrace{ \\sum\\limits_{i,j} { P_{ij} t_{r}^{ij} } }_{\\mathrm{\\mathbf{X} }_{r}}\n"
+"    \\underbrace{ \\sum\\limits_{k,l} { P_{kl} t_{s}^{kl} } }_{\\mathrm{\\mathbf{X} }_{s}}\n"
+"\\end{aligned}"
+
+#: ../../source/contents/essentials/ri.md:102
+msgid "where $\\mathrm{\\mathbf{P} }$ is the total density matrix."
+msgstr "其中 $\\mathrm{\\mathbf{P} }$ 是总密度矩阵。"
+
+#: ../../source/contents/essentials/ri.md:104
+msgid ""
+"In a similar way, the Coulomb contribution to the Kohn-Sham matrix is "
+"calculated. There are substantial advantages from this approximation: the "
+"quantities to be stored are the matrix $\\mathrm{\\mathbf{V} }^{-1}$ --- "
+"which depends only on two indices --- and the three-index auxiliary "
+"integrals $t_{r}^{ij}$. This leads to a tremendous reduction of storage "
+"requirements compared to a four-index list of repulsion integrals. In "
+"addition, the two- and three-index electron repulsion integrals are easier "
+"to compute than the four-index integrals, leading to further reductions in "
+"processing time. Furthermore, the Coulomb energy and the Kohn-Sham matrix "
+"contributions can be quickly assembled by simple vector/matrix operations, "
+"leading to large time savings. This arises because each auxiliary basis "
+"function $\\eta_{k} \\left({ \\vec{{r} }} \\right)$ appears in the expansion"
+" of many charge distributions $\\phi_{i} \\left({\\vec{{r} }} "
+"\\right)\\phi_{j} \\left({ \\vec{{r} }} \\right)$. Unfortunately, a similar "
+"strategy is less easily applied (or, at least, with less benefit) to the "
+"Hartree-Fock exchange term."
+msgstr ""
+"库仑项对 Kohn-Sham 矩阵的贡献也以类似方式计算。这种近似有许多实质性优点：需要存储的量是矩阵 $\\mathrm{\\mathbf{V} "
+"}^{-1}$——它只依赖两个指标——以及三指标辅助积分 "
+"$t_{r}^{ij}$。与四指标排斥积分列表相比，这极大地降低了存储需求。此外，双指标和三指标电子排斥积分比四指标积分更容易计算，从而进一步缩短处理时间。而且，库仑能和"
+" Kohn-Sham 矩阵的贡献可以通过简单的向量/矩阵运算快速组装，从而节省大量时间。这是因为每个辅助基函数 $\\eta_{k} \\left({ "
+"\\vec{{r} }} \\right)$ 都出现在许多电荷分布 $\\phi_{i} \\left({\\vec{{r} }} "
+"\\right)\\phi_{j} \\left({ \\vec{{r} }} \\right)$ 的展开中。遗憾的是，类似的策略较难应用于 "
+"Hartree-Fock 交换项（或至少收益较小）。"
+
+#: ../../source/contents/essentials/ri.md:106
+#, python-brace-format
+msgid ""
+"If the auxiliary basis set $\\left\\{\\eta \\right\\}$ is large enough, the "
+"approximation is also highly accurate. Since any DFT procedure already has a"
+" certain, sometimes sizable, error from the noise in the numerical "
+"integration of the XC part, it might be argued that a similarly large error "
+"in the Coulomb part is perfectly acceptable without affecting the overall "
+"accuracy of the calculation much. Furthermore, the errors introduced by the "
+"RI method are usually much smaller than the errors in the calculation due to"
+" basis set incompleteness. It is therefore recommended to use the RI "
+"procedure for pure DFs. However, one should probably not directly mix "
+"absolute total energies obtained from RI and non-RI calculations as the "
+"error in the total energy accumulates and will rise with increased molecular"
+" size, while the errors in the relative energies will tend to cancel."
+msgstr ""
+"如果辅助基组 $\\left\\{\\eta \\right\\}$ 足够大，该近似也具有很高的精度。由于任何 DFT 流程都已经带有来自 XC "
+"部分数值积分噪声的一定误差（有时相当可观），因此可以认为库仑部分存在类似大小的误差完全可以接受，而不会对计算的整体精度造成太大影响。此外，RI "
+"方法引入的误差通常远小于因基组不完备而在计算中产生的误差。因此建议对纯密度泛函（pure DFs）使用 RI 流程。不过，或许不应把 RI 与非 RI "
+"计算得到的绝对总能量直接混用，因为总能量误差会累积并随分子尺寸增大而上升，而相对能量中的误差则往往相互抵消。"
+
+#: ../../source/contents/essentials/ri.md:108
+#, python-brace-format
+msgid ""
+"There are several choices for auxiliary basis sets described in the next "
+"section, which depend on the choice of the primary GTO basis set used to "
+"expand the molecular orbitals [^cholesky]. The RI procedure requires the "
+"inversion of the auxiliary basis metric $\\mathbf{V}$, which is often the "
+"most expensive matrix operation in the calculation, due to the O(N$^{3}$) "
+"scaling and the large size of the auxiliary basis. However, in ORCA this is "
+"done via an efficient Cholesky decomposition, which is only performed once "
+"during the startup phase of a single point caclulation. Hence, this step is "
+"usually of no concern in practice."
+msgstr ""
+"下一节描述了辅助基组的若干选择，它们取决于用于展开分子轨道的主 GTO 基组的选择 [^cholesky]。RI 流程需要对辅助基组度量矩阵 "
+"$\\mathbf{V}$ 求逆，由于 O(N$^{3}$) 的标度以及辅助基组的庞大尺寸，这往往是计算中最昂贵的矩阵运算。不过，在 ORCA "
+"中这一步通过高效的 Cholesky 分解完成，而且只在单点计算的启动阶段执行一次。因此，这一步在实践中通常无需担心。"
+
+#: ../../source/contents/essentials/ri.md:110
+msgid "In ORCA, the RI approximation is toggled by the input"
+msgstr "在 ORCA 中，RI 近似由以下输入来开启或关闭"
+
+#: ../../source/contents/essentials/ri.md:120
+msgid ""
+"If you use RI, you *must* specify an auxiliary basis set (in the `%basis` "
+"section or using the appropriate simple keyword) or use the `!AutoAux` "
+"simple keyword."
+msgstr ""
+"如果使用 RI，则*必须*指定一个辅助基组（在 `%basis` 部分中或使用相应的简单关键字），或者使用 `!AutoAux` 简单关键字。"
+
+#: ../../source/contents/essentials/ri.md:128
+msgid "Split-RI-J"
+msgstr "Split-RI-J"
+
+#: ../../source/contents/essentials/ri.md:130
+msgid ""
+"Split-RI-J is an improved implementation of the RI-J algorithm. It yields "
+"the same Coulomb energy as the standard RI-algorithm, but is significantly "
+"faster if the basis set contains many high angular momentum functions (d-, "
+"f-, g-functions). For small basis sets, there is virtually no difference "
+"between the two algorithms, except that Split-RI-J uses more memory than "
+"standard RI. However, calculations with ca. 2000 basis functions only need "
+"about an extra 13 MB for Split-RI-J, which is a trivial requirement on "
+"present-day hardware."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:132
+msgid ""
+"The Split-RI-J algorithm is invoked with the `!Split-RI-J` simple keyword."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:135
+msgid ""
+"The Split-RI-J algorithm is the default if RI is turned on via `!RI`. If you"
+" do not want to use Split-RI-J, please also use the keyword `!NoSplit-RI-J`"
+msgstr ""
+"如果通过 `!RI` 打开 RI，则默认使用 Split-RI-J 算法。如果不想使用 Split-RI-J，请同时使用关键字 `!NoSplit-"
+"RI-J`"
+
+#: ../../source/contents/essentials/ri.md:142
+msgid "RIJONX"
+msgstr "RIJONX"
+
+#: ../../source/contents/essentials/ri.md:144
+msgid ""
+"Alternatively, the RI method can be used for the Coulomb term and the "
+"standard treatment for the exchange term. This method is called RIJONX since"
+" the exchange term should tend towards linear scaling for large molecules. "
+"RIJONX can be invoked via the `!RIJONX` keyword for Hartree-Fock and hybrid "
+"DFT calculations."
+msgstr ""
+"另一种做法是：库仑项使用 RI 方法，交换项采用标准处理。这种方法称为 RIJONX，因为对大分子而言交换项应趋于线性标度。在 Hartree-Fock"
+" 和杂化 DFT 计算中，可以通过 `!RIJONX` 关键字调用 RIJONX。"
+
+#: ../../source/contents/essentials/ri.md:151
+msgid ""
+"The requirements for the auxiliary basis are the same as for the normal RI-J"
+" method."
+msgstr "对辅助基组的要求与普通 RI-J 方法相同。"
+
+#: ../../source/contents/essentials/ri.md:157
+msgid "RIJCOSX"
+msgstr "RIJCOSX"
+
+#: ../../source/contents/essentials/ri.md:159
+#, python-brace-format
+msgid ""
+"Frustrated by the large difference in execution times between pure and "
+"hybrid functionals, we have been motivated to study approximations to the "
+"Hartree-Fock exchange term. The method that we have finally come up with is "
+"called the \"chain of spheres\" COSX approximation and may be thought of as "
+"a variant of the pseudo-spectral philosophy. Essentially, in performing two "
+"electron integrals, the first integration is done numerically on a grid and "
+"the second (involving the Coulomb singularity) is done analytically. For "
+"algorithmic and theoretical details see Refs. {cite}`neese2009chemphys` and "
+"{cite}`Helmich-Paris2021a`. Upon combining this treatment with the [Split-"
+"RI-J](sec:essentials.ri.splitrij) method for the Coulomb term (thus, a "
+"Coulomb fitting basis is needed!), we have designed the RIJCOSX "
+"approximation that can be used to accelerate Hartree-Fock and hybrid DFT "
+"calculations. Note that this introduces another grid on top of the DFT "
+"integration grid which is usually significantly smaller."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:162
+msgid ""
+"RIJCOSX is the default for hybrid DFT (and can be turned off using "
+"`!NoCOSX`), but it is not enabled by default for Hartree-Fock calculations."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:165
+#, python-brace-format
+msgid ""
+"In particular for large and accurate basis sets, the speedups obtained in "
+"this way are very large - we have observed up to a factor of sixty! The "
+"procedure is essentially linear scaling such that large and accurate "
+"calculations become possible with high efficiency. The RIJCOSX approximation"
+" is basically available throughout the program. The default errors are on "
+"the order of 0.05 $\\pm$ 0.1 kcal mol$^{-1}$ or less in the total energies "
+"as well as in energy differences and can be made smaller with larger than "
+"the default grids or by running the final SCF cycle without this "
+"approximation. The impact on bond distances is a fraction of a pm, angles "
+"are better than a few tenth of a degree and soft dihedral angles are good to"
+" about 1 degree. To the limited extent to which it has been tested, "
+"vibrational frequencies are roughly good to 0.1 wavenumbers with the default"
+" settings."
+msgstr ""
+"尤其是对于大而精确的基组，这样获得的加速非常大——我们观察到最高可达 60 倍！该流程基本呈线性标度，因此能够高效地进行大型且精确的计算。RIJCOSX"
+" 近似基本上在整个程序中都可用。在总能量和能量差方面，默认误差约为 0.05 $\\pm$ 0.1 kcal mol$^{-1}$ "
+"或更小，并且可以通过使用比默认更大的网格或在最终 SCF 循环中不使用该近似来进一步减小。它对键长的影响仅为 pm "
+"的几分之一，键角误差优于十分之几度，柔性二面角约精确到 1 度。就已进行的有限测试而言，在默认设置下，振动频率大致精确到 0.1 个波数。"
+
+#: ../../source/contents/essentials/ri.md:167
+#, python-brace-format
+msgid ""
+"The aim of this approximation is to efficiently compute the elements of "
+"exchange-type matrices as described in refs. {cite}`Helmich-Paris2021a, "
+"neese2009chemphys`:"
+msgstr ""
+"该近似的目标是高效地计算交换型矩阵的元素，如文献 {cite}`Helmich-Paris2021a, neese2009chemphys` 中所述："
+
+#: ../../source/contents/essentials/ri.md:169
+msgid ""
+"K_{\\mu \\nu } =\\sum\\limits_{\\kappa \\tau } { P_{\\kappa \\tau } } (\\mu \\kappa\n"
+"\\vert \\nu \\tau )"
+msgstr ""
+"K_{\\mu \\nu } =\\sum\\limits_{\\kappa \\tau } { P_{\\kappa \\tau } } (\\mu \\kappa\n"
+"\\vert \\nu \\tau )"
+
+#: ../../source/contents/essentials/ri.md:174
+msgid ""
+"where $\\mathrm{\\mathbf{P} }$ is some kind of density-type matrix (not "
+"necessarily symmetric) and the two-electron integrals are defined over the "
+"basis set $\\{\\varphi \\}$ by:"
+msgstr "其中 $\\mathrm{\\mathbf{P} }$ 是某种密度型矩阵（不一定对称），双电子积分在基组 $\\{\\varphi \\}$ 上定义为："
+
+#: ../../source/contents/essentials/ri.md:176
+msgid ""
+"(\\mu \\kappa \\vert \\nu \\tau )=\\int{ \\mu (\\mathrm{\\mathbf{r} }_{1} )\\kappa (\\mathrm{\\mathbf{r} }_{1} )\\nu (\\mathrm{\\mathbf{r} }_{2} )\\tau (\\mathrm{\\mathbf{r} }_{2} )r_{12}^{-1} }\n"
+"d\\mathrm{\\mathbf{r} }_{1} d\\mathrm{\\mathbf{r} }_{2}"
+msgstr ""
+"(\\mu \\kappa \\vert \\nu \\tau )=\\int{ \\mu (\\mathrm{\\mathbf{r} }_{1} )\\kappa (\\mathrm{\\mathbf{r} }_{1} )\\nu (\\mathrm{\\mathbf{r} }_{2} )\\tau (\\mathrm{\\mathbf{r} }_{2} )r_{12}^{-1} }\n"
+"d\\mathrm{\\mathbf{r} }_{1} d\\mathrm{\\mathbf{r} }_{2}"
+
+#: ../../source/contents/essentials/ri.md:181
+msgid "The approximation pursued here can be written as follows:"
+msgstr "这里采用的近似可以写成如下形式："
+
+#: ../../source/contents/essentials/ri.md:183
+msgid ""
+"K_{\\mu \\nu } \\approx \\sum\\limits_g { X_{\\mu g} } \\sum\\limits_\\tau{A_{\\upsilon \\tau } (\\mathrm{\\mathbf{r} }_{g} ) } \\sum\\limits_\\kappa{ P_{\\kappa \\tau\n"
+"} X_{\\kappa g} }"
+msgstr ""
+"K_{\\mu \\nu } \\approx \\sum\\limits_g { X_{\\mu g} } \\sum\\limits_\\tau{A_{\\upsilon \\tau } (\\mathrm{\\mathbf{r} }_{g} ) } \\sum\\limits_\\kappa{ P_{\\kappa \\tau\n"
+"} X_{\\kappa g} }"
+
+#: ../../source/contents/essentials/ri.md:187
+msgid ""
+"Here, the index $g$ refers to grid points $\\mathrm{\\mathbf{r} }_{g}$ and:"
+msgstr "这里，指标 $g$ 指网格点 $\\mathrm{\\mathbf{r} }_{g}$，并且："
+
+#: ../../source/contents/essentials/ri.md:189
+msgid "X_{\\kappa g} =w_{g}^{1/2} \\kappa (\\mathrm{\\mathbf{r} }_{g} )"
+msgstr "X_{\\kappa g} =w_{g}^{1/2} \\kappa (\\mathrm{\\mathbf{r} }_{g} )"
+
+#: ../../source/contents/essentials/ri.md:193
+msgid ""
+"A_{\\upsilon \\tau } (\\mathrm{\\mathbf{r} }_{g} )=\\int{ \\frac{\\nu (\\mathrm{\\mathbf{r} })\\tau\n"
+"(\\mathrm{\\mathbf{r} }) }{\\vert \\mathrm{\\mathbf{r} }-\\mathrm{\\mathbf{r} }_{g} \\vert }d\\mathrm{\\mathbf{r} }}"
+msgstr ""
+"A_{\\upsilon \\tau } (\\mathrm{\\mathbf{r} }_{g} )=\\int{ \\frac{\\nu (\\mathrm{\\mathbf{r} })\\tau\n"
+"(\\mathrm{\\mathbf{r} }) }{\\vert \\mathrm{\\mathbf{r} }-\\mathrm{\\mathbf{r} }_{g} \\vert }d\\mathrm{\\mathbf{r} }}"
+
+#: ../../source/contents/essentials/ri.md:198
+#, python-brace-format
+msgid ""
+"where $w_{g}$ denotes the grid weights. Thus, the first integration is "
+"carried out numerically and the second one analytically. Note that this "
+"destroys the Hermitian character of the two-electron integrals."
+msgstr "其中 $w_{g}$ 表示网格权重。因此，第一次积分以数值方式进行，第二次以解析方式进行。注意，这破坏了双电子积分的厄米性质。"
+
+#: ../../source/contents/essentials/ri.md:200
+#, python-brace-format
+msgid ""
+"Equation {eq}`eqn:essentials.ri.rijcosx.kmunuapprox` is perhaps best "
+"evaluated in three steps:"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:202
+msgid "F_{\\tau g} =(\\mathrm{\\mathbf{PX} })_{\\tau g}"
+msgstr "F_{\\tau g} =(\\mathrm{\\mathbf{PX} })_{\\tau g}"
+
+#: ../../source/contents/essentials/ri.md:206
+msgid ""
+"G_{\\nu g} =\\sum\\limits_\\tau{ A_{\\nu \\tau } (\\mathrm{\\mathbf{r} }_{g}"
+" )F_{\\tau g} }"
+msgstr ""
+"G_{\\nu g} =\\sum\\limits_\\tau{ A_{\\nu \\tau } (\\mathrm{\\mathbf{r} }_{g}"
+" )F_{\\tau g} }"
+
+#: ../../source/contents/essentials/ri.md:210
+msgid "K_{\\mu \\nu } =(\\mathrm{\\mathbf{XG} }^{+})_{\\mu \\nu }"
+msgstr "K_{\\mu \\nu } =(\\mathrm{\\mathbf{XG} }^{+})_{\\mu \\nu }"
+
+#: ../../source/contents/essentials/ri.md:214
+#, python-brace-format
+msgid ""
+"As such, the equations are very similar to the pseudo-spectral method "
+"extensively developed and discussed by Friesner and co-workers since the mid"
+" 1980s and commercially available in the Jaguar quantum chemistry package. "
+"The main difference at this point is that instead of $X_{\\kappa g}$ there "
+"appears a least-square fitting operator $Q_{\\kappa g}$ in Friesner's "
+"formulation. Note that an analogue of the fitting procedure has also been "
+"implemented in ORCA and --- in contrast to Friesner's pseudo-spectral method"
+" --- does not need specially optimized grids. The basic idea is to remove "
+"the grid errors within the basis set by \"fitting\" the numerical overlap to"
+" the analytical one. Due to its nature, overlap fitting is supposed to work "
+"better with larger basis sets."
+msgstr ""
+"因此，这些方程与 Friesner 及其同事自 20 世纪 80 年代中期以来广泛发展并讨论、并在 Jaguar "
+"量子化学软件包中商用的伪谱方法非常相似。在这一点上的主要差别是：在 Friesner 的表述中出现的不是 $X_{\\kappa "
+"g}$，而是最小二乘拟合算符 $Q_{\\kappa g}$。请注意，ORCA 中也实现了一个类似的拟合流程，而且——与 Friesner "
+"的伪谱方法不同——它不需要专门优化的网格。其基本思想是通过把数值重叠矩阵“拟合”到解析重叠矩阵来消除基组内的网格误差。由于其特性，重叠拟合在基组较大时效果理应更好。"
+
+#: ../../source/contents/essentials/ri.md:218
+#: ../../source/contents/essentials/ri.md:430
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/contents/essentials/ri.md:220
+msgid "The RIJCOSX approximation can be invoked by the `!RIJCOSX` keyword:"
+msgstr "RIJCOSX 近似可以通过 `!RIJCOSX` 关键字调用："
+
+#: ../../source/contents/essentials/ri.md:226
+msgid ""
+"By default, RIJCOSX will make use of the `def2/J` [auxiliary basis "
+"set](../essentials/basisset.md). Note that as the requirements for the SCF "
+"and correlation fitting bases are quite different an [correlation auxiliary "
+"basis set](../essentials/basisset.md) has to be defined additionally. This "
+"is e.g. the case for [RI-MP2](../modelchemistries/MP2.md) or [double-hybrid "
+"DFT](sec:modelchemistries.dft.doublehybriddft)."
+msgstr ""
+"默认情况下，RIJCOSX 会使用 `def2/J` [辅助基组](../essentials/basisset.md)。请注意，由于 SCF "
+"拟合基组与相关拟合基组的要求差别很大，还必须额外定义一个[相关辅助基组](../essentials/basisset.md)。例如，[RI-"
+"MP2](../modelchemistries/MP2.md) 或[双杂化 "
+"DFT](sec:modelchemistries.dft.doublehybriddft) 就是这种情况。"
+
+#: ../../source/contents/essentials/ri.md:234
+msgid ""
+"This is the default for hybrid DFT! The COSX part can be turned off by using"
+" the `!NoCOSX` keyword."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:240
+msgid "COSX26: An Alternative COSX Implementation"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:242
+msgid ""
+"The COSX exchange contribution can be evaluated with either the standard "
+"implementation or **COSX26**, an optimized implementation that is selected "
+"with the simple keyword `!COSX26`. Both implementations are based on the "
+"same semi-numerical exchange approximation described above: one integration "
+"is performed on the COSX grid, whereas the Coulomb-potential integrals are "
+"evaluated analytically. Combining either implementation with RI-J for the "
+"Coulomb term gives RIJCOSX. Thus, COSX26 does **not** define a different "
+"electronic-structure approximation or require a different auxiliary basis "
+"set."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:244
+msgid ""
+"COSX26 reorganizes the exchange integral generation, screening, and matrix "
+"contractions within the SHARK framework. In particular, the implementation "
+"is designed to exploit efficient, blocked matrix operations and to reduce "
+"unnecessary work in the construction of the exchange matrix. The same choice"
+" of COSX grids, numerical accuracy parameters, overlap fitting (S-fitting), "
+"and relevant integral-symmetry settings applies. A request for COSX26 does "
+"not change the availability of analytical derivatives or properties, which "
+"remains determined by the electronic-structure method and its supported "
+"features."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:246
+msgid ""
+"The implementation is **optional**, and the standard COSX implementation "
+"remains the default. It can be requested for a hybrid DFT calculation, for "
+"example, as follows:"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:253
+msgid ""
+"For Hartree-Fock calculations, where RIJCOSX is not selected by default, "
+"both `RIJCOSX` and `COSX26` should be specified:"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:261
+msgid ""
+"**Automatic use of the standard COSX implementation in selected steps.** "
+"Even when `!COSX26` is specified, the program deliberately bypasses COSX26 "
+"for the **analytical gradient**, **explicit Hessian**, and **geometric-"
+"perturbation right-hand-side (GeoPert RHS)** evaluations. Benchmarks showed "
+"the existing COSX implementation to be more efficient for these particular "
+"tasks. The program therefore uses the standard COSX code for those stages "
+"automatically, while COSX26 may still be used for other exchange evaluations"
+" in the same calculation. This is a performance choice, **not a restriction "
+"on the availability of gradients, Hessians, or response properties**."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:264
+msgid ""
+"In many calculations COSX26 reduces the time required for exchange "
+"evaluation. The gain is not a fixed factor, however, and depends strongly on"
+" the size and contraction of the orbital basis, the molecular system, the "
+"machine architecture, and parallel execution. In particular, a speedup "
+"obtained on a single processor or for a moderate-size system should not be "
+"assumed to carry over unchanged to much larger systems or to many MPI "
+"processes. For demanding production calculations, it is useful to compare "
+"the two implementations for a representative input, using identical grids "
+"and convergence thresholds. Because both are numerical exchange algorithms, "
+"small differences in energies and derivatives associated with numerical "
+"details may occur; numerical accuracy should be assessed with the grid and "
+"fitting controls described in the following sections."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:267
+msgid "RIJCOSX Gradient"
+msgstr "RIJCOSX 梯度"
+
+#: ../../source/contents/essentials/ri.md:269
+msgid ""
+"Given the exchange matrix, the exchange energy is given by (a sum over spin "
+"cases is left out here for simplicity):"
+msgstr "给定交换矩阵后，交换能为（为简单起见，此处略去对自旋情形的求和）："
+
+#: ../../source/contents/essentials/ri.md:271
+msgid ""
+"E_{\\text{X} } =\\frac{1}{2}\\sum\\limits_{\\mu \\nu } { P_{\\mu \\nu } "
+"K_{\\mu \\nu } (\\mathrm{\\mathbf{P} }) }"
+msgstr ""
+"E_{\\text{X} } =\\frac{1}{2}\\sum\\limits_{\\mu \\nu } { P_{\\mu \\nu } "
+"K_{\\mu \\nu } (\\mathrm{\\mathbf{P} }) }"
+
+#: ../../source/contents/essentials/ri.md:275
+msgid ""
+"An earlier approximation to the gradient of the COSX exchange energy "
+"considered only selected derivatives:"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:277
+msgid ""
+"\\frac{\\partial E_{X} }{\\partial \\lambda }\\approx 2\\sum\\limits_g\n"
+"{\\sum\\limits_{\\mu \\nu } { \\frac{\\partial F_{\\mu g} }{\\partial \\lambda } } }\n"
+" G_{\\nu g}"
+msgstr ""
+"\\frac{\\partial E_{X} }{\\partial \\lambda }\\approx 2\\sum\\limits_g\n"
+"{\\sum\\limits_{\\mu \\nu } { \\frac{\\partial F_{\\mu g} }{\\partial \\lambda } } }\n"
+" G_{\\nu g}"
+
+#: ../../source/contents/essentials/ri.md:283
+msgid "with"
+msgstr "其中"
+
+#: ../../source/contents/essentials/ri.md:285
+msgid ""
+"\\frac{\\partial F_{\\mu g} }{\\partial \\lambda }=w_{g}^{1/2} "
+"\\sum\\limits_\\kappa{P_{\\kappa \\mu } \\frac{\\partial X_{\\mu g} "
+"}{\\partial \\lambda } }"
+msgstr ""
+"\\frac{\\partial F_{\\mu g} }{\\partial \\lambda }=w_{g}^{1/2} "
+"\\sum\\limits_\\kappa{P_{\\kappa \\mu } \\frac{\\partial X_{\\mu g} "
+"}{\\partial \\lambda } }"
+
+#: ../../source/contents/essentials/ri.md:289
+#, python-brace-format
+msgid ""
+"as published in the original implementation paper {cite}`neese2009chemphys`."
+msgstr "如最初的实现论文 {cite}`neese2009chemphys` 中所发表的那样。"
+
+#: ../../source/contents/essentials/ri.md:291
+msgid ""
+"The implemented analytical COSX gradient includes the derivatives of all "
+"contributions, including grid weights, the overlap-fitting matrices, and the"
+" $F$ and $G$ intermediates. This substantially improves the consistency and "
+"numerical smoothness of the gradients. The earlier, approximate gradient can"
+" be recovered for comparison (not recommended) using:"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:301
+msgid "COSX Numerical Grids"
+msgstr "COSX 数值网格"
+
+#: ../../source/contents/essentials/ri.md:303
+msgid ""
+"For expert users, the grid parameters for the exchange grids can be even "
+"more finely controlled:"
+msgstr "对于专家用户，交换网格的网格参数还可以更精细地控制："
+
+#: ../../source/contents/essentials/ri.md:312
+#, python-brace-format
+msgid ""
+"There are three grids involved: the smallest grid (Acc1, Ang1) that is used "
+"for the initial SCF iterations, the medium grid (Acc2, Ang2) that is used "
+"until the end of the SCF and the largest grid (Acc3, Ang3) that is used for "
+"the final energy and the gradient evaluations. `UseFinalGridX` can be used "
+"to turn this last grid on or off, though changing this is not generally "
+"recommended. More details about the grid constructions can be found in "
+"{ref}`sec:essentials.numericalintegration`."
+msgstr ""
+"这里涉及三个网格：用于初始 SCF 迭代的最小网格（Acc1, Ang1）、一直用到 SCF 结束的中等网格（Acc2, "
+"Ang2），以及用于最终能量和梯度求值的最大网格（Acc3, Ang3）。`UseFinalGridX` "
+"可用于打开或关闭这最后一个网格，不过一般不建议更改此项。关于网格构建的更多细节见 "
+"{ref}`sec:essentials.numericalintegration`。"
+
+#: ../../source/contents/essentials/ri.md:315
+msgid "SFitting Parameters"
+msgstr "SFitting 参数"
+
+#: ../../source/contents/essentials/ri.md:317
+msgid ""
+"To modify the overlap fitting parameters, the following input can be "
+"specified:"
+msgstr "要修改重叠拟合参数，可以指定如下输入："
+
+#: ../../source/contents/essentials/ri.md:328
+msgid ""
+"Note that overlap fitting also works for HF and MP2 gradients without "
+"specifying any additional keyword. The `UseQGradFit` parameter uses the same"
+" fitting matrix for the gradients as for the energy calculation and is the "
+"default behavior."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:331
+msgid "Partial Contraction Scheme"
+msgstr "部分收缩方案"
+
+#: ../../source/contents/essentials/ri.md:333
+#, python-brace-format
+msgid ""
+"Generally-contracted basis sets can be handled efficiently by using an "
+"intermediate partially contracted (pc) atomic-orbital basis for the "
+"exchange-matrix computation without affecting the results {cite}`Helmich-"
+"Paris2021a`. Depending on the basis set and element type, computational "
+"speedups by many orders of magnitude are possible. For testing or benchmark "
+"purposes, the K matrix computation can be done in the original basis by "
+"using the flag"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:344
+msgid "Restoring Full Symmetry"
+msgstr "恢复完全对称性"
+
+#: ../../source/contents/essentials/ri.md:346
+#, python-brace-format
+msgid ""
+"The semi-numerical integration scheme in the default COSX algorithm breaks "
+"the permutational symmetry of the two-electron integrals. We have observed "
+"that this flaw is often the cause of convergence problems for iterative "
+"algorithms, in particular for multi-reference theories {cite}`Helmich-"
+"Paris2022`. An input option is available to preserve the full eight-fold "
+"permutational symmetry of the two-electron integrals:"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:355
+#, python-brace-format
+msgid ""
+"The full-symmetrization algorithm often improves the numerical stability and"
+" is enabled by default for TRAH-CASSCF and CASSCF linear-response "
+"calculations. However, the full-symmetrization algorithm may come with "
+"additional costs that depend on the number of $\\mathbf{F}$ intermediates. "
+"The number of $\\mathbf{F}$ intermediates depends on the symmetry of the "
+"density matrix (symmetric (S), anti-symmetric (A), and non-symmetric (N)) "
+"and whether overlap fitting is employed, as summarized in the table below."
+msgstr ""
+"完全对称化算法通常能改善数值稳定性，并且在 TRAH-CASSCF 和 CASSCF 线性响应计算中默认启用。不过，完全对称化算法可能带来取决于 "
+"$\\mathbf{F}$ 中间量数目的额外开销。$\\mathbf{F}$ "
+"中间量的数目取决于密度矩阵的对称性（对称（S）、反对称（A）和非对称（N））以及是否采用重叠拟合，如下表所示。"
+
+#: ../../source/contents/essentials/ri.md:360
+#, python-brace-format
+msgid "Number of COSX $\\mathbf{F}$ intermediates per density matrix"
+msgstr "每个密度矩阵的 COSX $\\mathbf{F}$ 中间量数目"
+
+#: ../../source/contents/essentials/ri.md:364
+msgid "S fitting"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:365
+msgid "P symmetry (S, A, N)"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:366
+#, python-brace-format
+msgid "Number of $\\mathbf{F}$ intermediates"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:368
+#: ../../source/contents/essentials/ri.md:371
+msgid "No"
+msgstr "No"
+
+#: ../../source/contents/essentials/ri.md:369
+#: ../../source/contents/essentials/ri.md:375
+msgid "S / A"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:370
+msgid "1"
+msgstr "1"
+
+#: ../../source/contents/essentials/ri.md:372
+#: ../../source/contents/essentials/ri.md:378
+msgid "N"
+msgstr "N"
+
+#: ../../source/contents/essentials/ri.md:373
+#: ../../source/contents/essentials/ri.md:376
+msgid "2"
+msgstr "2"
+
+#: ../../source/contents/essentials/ri.md:374
+#: ../../source/contents/essentials/ri.md:377
+msgid "Yes"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:379
+msgid "4"
+msgstr "4"
+
+#: ../../source/contents/essentials/ri.md:382
+#, python-brace-format
+msgid ""
+"Note that for symmetric (S) and anti-symmetric (A) densities, we symmetrize "
+"and anti-symmetrize, respectively, exchange matrices at the end, which "
+"reduces the number of $\\mathbf{F}$ intermediates by a factor of 2. The "
+"actual computational costs usually do not increase linearly with the number "
+"of $\\mathbf{F}$ intermediates since we compute the costly analytic "
+"integrals ($A_{\\nu\\tau}(\\mathbf{r}_g)$) only once and then contract them "
+"with the additional $\\mathbf{F}$ intermediates. From our experience the "
+"overhead of the full-symmetrization algorithm is roughly between 1.2 and 1.5"
+" times that of the original algorithm."
+msgstr ""
+"请注意，对于对称（S）和反对称（A）的密度，我们最后分别对交换矩阵做对称化和反对称化，这将 $\\mathbf{F}$ 中间量的数目减少为原来的 "
+"1/2。实际计算成本通常不会随 $\\mathbf{F}$ "
+"中间量的数目线性增加，因为昂贵的解析积分（$A_{\\nu\\tau}(\\mathbf{r}_g)$）只计算一次，然后再与额外的 "
+"$\\mathbf{F}$ 中间量收缩。根据我们的经验，完全对称化算法的开销大约是原始算法的 1.2 至 1.5 倍。"
+
+#: ../../source/contents/essentials/ri.md:385
+msgid "COSX Grid and Convergence Issues"
+msgstr "COSX 网格与收敛问题"
+
+#: ../../source/contents/essentials/ri.md:387
+msgid ""
+"**Symptoms of convergence issues:** Erratic convergence behavior, often "
+"starting from the first SCF step or possibly setting in at a later stage, "
+"which produce crazy energy values with \"megahartree\" jumps. If overlap "
+"fitting is on, the following error message may also be encountered: \"`Error"
+" in Cholesky inversion of numerical overlap`\"."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:389
+#, python-brace-format
+msgid ""
+"Convergence issues may arise when the chosen grid has difficulties in "
+"representing the basis set. This is the \"grid equivalent\" of a linear "
+"dependence problem, as discussed in {ref}`sec:essentials.lindep`. It should "
+"also be mentioned that the grid-related problem discussed here often goes "
+"hand in hand with basis set linear dependence, although not necessarily. The"
+" most straightforward way of dealing with this is to increase the size of "
+"the integration grid. This, however, is not always desirable or possible."
+msgstr ""
+"当所选网格难以表示基组时，可能出现收敛问题。这就是线性相关问题在“网格上的对应情形”，如 {ref}`sec:essentials.lindep` "
+"中所讨论。还应当指出，这里讨论的网格相关问题常常与基组线性相关相伴出现，但并非必然。处理这一问题的最直接方法是增大积分网格。然而，这并不总是可取或可行的。"
+
+#: ../../source/contents/essentials/ri.md:391
+msgid ""
+"One way to avoid the Cholesky inversion issue is to turn overlap fitting off"
+" (`!NoSFitting`). However, this means that the numerical problems are still "
+"present, but are ignored. Due to the fact that overlap fitting operates with"
+" the numerical overlap and its inverse, it is more sensitive to linear "
+"dependence issues, so turning off the fitting procedure may lead to "
+"convergence. This may be a pragmatic --- but by no means clean --- solution,"
+" since it relies on the assumption that the numerical errors are small."
+msgstr ""
+"避免 Cholesky "
+"求逆问题的一种方法是关闭重叠拟合（`!NoSFitting`）。然而，这意味着数值问题依然存在，只是被忽略了。由于重叠拟合使用数值重叠矩阵及其逆矩阵，它对线性相关问题更敏感，因此关闭拟合流程可能会使计算收敛。这可能是一个务实的——但绝非干净的——解决方案，因为它依赖于数值误差很小的假设。"
+
+#: ../../source/contents/essentials/ri.md:393
+#, python-brace-format
+msgid ""
+"On the other hand, overlap fitting also gives a similar tool to deal with "
+"linear dependence issues as the one discussed for basis sets. The "
+"eigenvalues of the numerical overlap can be similarly inspected and small "
+"values screened out. There is unfortunately no universal way to determine "
+"this screening parameter, but see {ref}`sec:essentials.lindep` for typical "
+"values."
+msgstr ""
+"另一方面，重叠拟合也提供了一个与基组情形类似的处理线性相关问题的工具。可以类似地检查数值重叠矩阵的本征值，并把过小的值筛除。遗憾的是，目前没有确定这一筛选参数的通用方法，典型数值见"
+" {ref}`sec:essentials.lindep`。"
+
+#: ../../source/contents/essentials/ri.md:395
+msgid ""
+"The parameters influencing the method used for inversion and obtaining the "
+"fitting matrix are:"
+msgstr "影响求逆方法和拟合矩阵获取方式的参数有："
+
+#: ../../source/contents/essentials/ri.md:407
+msgid ""
+"By default, the inversion procedure proceeds through Cholesky decomposition "
+"as it is the fastest option. Ideally, the overlap matrix is non-singular if "
+"the basis set is not linearly dependent. For singular matrices, the Cholesky"
+" procedure will fail. It should be noted at this point that the numerical "
+"overlap can become linearly dependent even if the overlap of basis functions"
+" is not, and so a separate parameter will be needed to take care of grid-"
+"related issues. To achieve this, a diagonalization procedure (`Diag`) can be"
+" used instead of Cholesky with the corresponding parameter to screen out "
+"eigenvectors belonging to eigenvalues below a threshold (`SInvThresh`). For "
+"both Cholesky and diagonalization procedures, a \"full Q\" approach is also "
+"available (`Cholesky_Q` and `Diag_Q`), which corresponds to the use of a "
+"more accurate (untruncated) fitting matrix."
+msgstr ""
+"默认情况下，求逆流程通过 Cholesky "
+"分解进行，因为这是最快的选择。理想情况下，如果基组不是线性相关的，重叠矩阵就是非奇异的。对于奇异矩阵，Cholesky "
+"流程会失败。此处应当指出，即使基函数的重叠矩阵不是线性相关的，数值重叠矩阵也可能变得线性相关，因此需要一个单独的参数来处理网格相关问题。为此，可以用对角化流程（`Diag`）代替"
+" Cholesky，并用相应的参数筛除属于低于阈值（`SInvThresh`）的本征值的本征向量。对于 Cholesky "
+"和对角化两种流程，还可以使用“full Q”方法（`Cholesky_Q` 和 `Diag_Q`），它对应于使用更精确（未截断）的拟合矩阵。"
+
+#: ../../source/contents/essentials/ri.md:413
+msgid "RI-JK"
+msgstr "RI-JK"
+
+#: ../../source/contents/essentials/ri.md:415
+#, python-brace-format
+msgid ""
+"The RI-JK approximation, originally developed by Kendall and Früchtl "
+"{cite}`kendall1997theor`, uses density fitting for both the Coulomb and "
+"Hartree-Fock exchange contributions. In contrast to RIJCOSX, the exchange "
+"matrix is evaluated entirely from analytical integrals, without a numerical "
+"exchange grid. An auxiliary basis designed for fitting both Coulomb and "
+"exchange is needed (see {ref}`sec:essentials.basisset`). For example, "
+"`def2/JK` and `def2/JKsmall` are available for the Karlsruhe basis sets. A "
+"Coulomb-fitting basis such as `def2/J` is not a suitable substitute for the "
+"exchange-fitting basis."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:417
+msgid ""
+"RI-JK is available for Hartree-Fock and hybrid DFT single-point energies, "
+"**analytical gradients and analytical SCF Hessians**, for the supported "
+"reference types and calculation settings. Thus, RI-JK can also be used for "
+"geometry optimizations and analytical vibrational-frequency calculations, as"
+" well as SCF stability analyses. The integral approximation is retained "
+"consistently in the derivatives; an RI-JK calculation does not require "
+"numerical differentiation merely because RI-JK is used."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:419
+msgid ""
+"Both direct and conventional RI-JK integral-handling modes are available. "
+"The conventional implementation can reuse integral intermediates and employs"
+" efficient blocked matrix contractions in the exchange construction. It is "
+"often attractive for compact and moderately sized systems and for generally "
+"contracted orbital bases, provided that sufficient memory is available. The "
+"direct implementation can be preferable when storage or memory constraints "
+"dominate. The most efficient choice is system- and hardware-dependent."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:421
+msgid ""
+"Compared with RIJCOSX, RI-JK avoids numerical exchange-grid error and "
+"generally gives a smooth dependence of the energy on the molecular geometry."
+" Its accuracy still depends on the completeness of the auxiliary basis. "
+"RIJCOSX often has the advantage for large, spatially extended systems, but "
+"there is no universal crossover: basis-set contraction, the density of the "
+"molecule, the integral implementation, and parallel scaling all influence "
+"the relative performance."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:424
+msgid ""
+"RI-JK requires an auxiliary basis set for **both** Coulomb and exchange "
+"fitting (`AuxJK`), for example `def2/JK`. An appropriate auxiliary basis "
+"must be used for each orbital basis and Hamiltonian."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:425
+msgid ""
+"RI-JK can be used in both restricted and unrestricted SCF calculations. In "
+"unrestricted calculations two spin-dependent exchange matrices are required,"
+" so the exchange work may be appreciably higher than in a restricted "
+"calculation."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:426
+msgid ""
+"The availability of analytical SCF Hessians does not imply that every post-"
+"SCF method or every combination of options has an analytical Hessian. The "
+"individual method sections describe any additional restrictions."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:432
+msgid "RI-JK can be selected with either `!RIJK` or `!RI-JK`:"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:438
+msgid ""
+"For geometry optimizations and analytical frequency calculations the same "
+"RI-JK approximation can be retained:"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:451
+msgid "RI-Transformed MO Integrals for Response and Excited States"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:453
+msgid ""
+"In CIS/TDA, RPA/TD-DFT, coupled-perturbed SCF (CP-SCF), and SCF stability "
+"calculations, the integral contributions to the iterative matrix-vector "
+"products can be evaluated in different ways. Besides integral-direct "
+"construction, ORCA can transform RI integrals to the molecular-orbital (MO) "
+"basis **once** and reuse them in successive iterations or for multiple roots"
+" and perturbations. For medium-sized molecules, this is often the fastest "
+"approach, provided sufficient memory is available."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:461
+msgid ""
+"Two related representations are offered. In the **four-index MO** route, "
+"selected MO two-electron integral blocks are reconstructed from the RI "
+"approximation and stored or reused in the ensuing response calculation. In "
+"the **three-index MO** route, the RI three-index integrals are transformed "
+"to the MO basis and retained in this factorized form. Schematically,"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:467
+#, python-brace-format
+msgid "(pq|rs)_\\mathrm{RI}=\\sum_P B^P_{pq}B^P_{rs},"
+msgstr "(pq|rs)_\\mathrm{RI}=\\sum_P B^P_{pq}B^P_{rs},"
+
+#: ../../source/contents/essentials/ri.md:471
+#, python-brace-format
+msgid ""
+"where $B^P_{pq}$ denotes a metric-orthogonalized three-index MO integral. "
+"The four-index route can make repeated response matrix-vector products very "
+"fast, at the expense of storing the relevant four-index MO blocks. Keeping "
+"the three-index representation avoids explicitly forming these four-index "
+"blocks but requires additional contractions during the iterations. Which "
+"route is preferable depends on the number of roots or right-hand sides, "
+"orbital and auxiliary basis dimensions, available memory, and hardware."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:479
+msgid "Simple Input Keywords"
+msgstr "简单输入关键字"
+
+#: ../../source/contents/essentials/ri.md:481
+msgid ""
+"The four-index implementation is selected by `RITrafo` or the synonymous "
+"`RI4IndexMO` keyword. `RI3IndexMO` selects the three-index alternative. "
+"These options can be requested for all supported tasks or restricted to one "
+"task family by the suffix `(CIS)`, `(CPSCF)`, or `(STAB)`."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:486
+msgid "Scope"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:486
+msgid "Four-index MO representation"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:486
+msgid "Three-index MO representation"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:486
+msgid "All supported tasks"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:486
+msgid "`RITrafo` or `RI4IndexMO`"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:488
+#: ../../source/contents/essentials/ri.md:656
+msgid "`RI3IndexMO`"
+msgstr "`RI3IndexMO`"
+
+#: ../../source/contents/essentials/ri.md:488
+msgid "CIS/TDA and RPA/TD-DFT"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:488
+msgid "`RITrafo(CIS)` or `RI4IndexMO(CIS)`"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:489
+msgid "`RI3IndexMO(CIS)`"
+msgstr "`RI3IndexMO(CIS)`"
+
+#: ../../source/contents/essentials/ri.md:489
+msgid "Electric and magnetic CP-SCF/response"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:489
+msgid "`RITrafo(CPSCF)` or `RI4IndexMO(CPSCF)`"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:490
+msgid "`RI3IndexMO` (global workaround; see below)"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:490
+msgid "SCF stability analysis"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:490
+msgid "`RITrafo(STAB)` or `RI4IndexMO(STAB)`"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:491
+msgid "`RI3IndexMO(STAB)`"
+msgstr "`RI3IndexMO(STAB)`"
+
+#: ../../source/contents/essentials/ri.md:493
+msgid ""
+"Each option also has a **`NO`-prefixed form** to disable the corresponding "
+"route, for example `NoRITrafo`, `NoRI4IndexMO(CIS)`, `NoRI3IndexMO(CPSCF)`, "
+"or `NoRITrafo(STAB)`. The unqualified options act on all the task families "
+"listed above, whereas the parenthesized options act only on the indicated "
+"family. Thus, for example, `RITrafo(CIS)` need not change the integral "
+"treatment chosen for CP-SCF or stability analysis."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:501
+msgid ""
+"The task-specific `RI3IndexMO(CPSCF)` switch currently has a parser "
+"inconsistency: for one of the response consumers it selects the four-index "
+"rather than the three-index flag. Until this is corrected, do not rely on "
+"this task-specific switch to select the three-index algorithm consistently "
+"throughout CP-SCF. The unqualified `RI3IndexMO` keyword sets the three-index"
+" flag correctly for all the relevant response consumers, but also changes "
+"CIS/TDA, RPA/TD-DFT, and stability calculations. Use it only when this "
+"broader selection is acceptable. The four-index "
+"`RITrafo(CPSCF)`/`RI4IndexMO(CPSCF)` selection is not affected."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:512
+#, python-brace-format
+msgid ""
+"The transformed-integral choices are separate from the selection of the SCF "
+"Coulomb/exchange approximation. A suitable RI fitting basis must be "
+"available; an appropriate `/JK` basis is a reliable choice when exchange "
+"integrals need to be reconstructed accurately. See "
+"{ref}`sec:essentials.basisset.aux.auxjk`."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:518
+msgid ""
+"For example, to use stored RI-approximated four-index MO integrals in a "
+"CIS/TDA calculation:"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:531
+msgid ""
+"To request the factorized three-index MO route instead, replace "
+"`RITrafo(CIS)` by `RI3IndexMO(CIS)`. The same options can be applied to "
+"ROHF-based TDA and RPA calculations (see the CIS/TD-DFT chapter)."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:536
+msgid ""
+"These options affect the **integral representation and response algorithm**,"
+" not the underlying choice of electronic-structure approximation. Within the"
+" same RI approximation, the different routes should converge to the same "
+"result, apart from numerical effects."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:540
+msgid ""
+"The transformed routes have an up-front integral-generation and "
+"transformation cost; for a single right-hand side or very large systems, "
+"integral-direct evaluation may be preferable. A particularly favorable case "
+"is a calculation with many excited states or CP-SCF right-hand sides."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:547
+msgid "Performance of RIJCOSX and RI-JK"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:549
+#, python-brace-format
+msgid ""
+"The performance of [RIJCOSX](sec:essentials.ri.rijcosx) and [RI-"
+"JK](sec:essentials.ri.rijk) depends strongly on system size, orbital basis, "
+"contraction scheme, hardware, and parallel execution. The historical "
+"comparison in {numref}`tab:essentials.ri.speedcomparison` illustrates the "
+"behavior of implementations and computer architectures used in Ref. "
+"{cite}`Kossmann2009`; its absolute times and crossovers should not be "
+"interpreted as general predictions for current calculations."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:553
+#, python-brace-format
+msgid ""
+"Historical comparison of wall-clock times in seconds for a full SCF for "
+"$\\text{(gly)}_{2}$, $\\text{(gly)}_{4}$, and $\\text{(gly)}_{8}$. Data "
+"taken from Ref. {cite}`Kossmann2009`; timings refer to the hardware and "
+"implementations used in that study."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:559
+msgid "def2-SVP"
+msgstr "def2-SVP"
+
+#: ../../source/contents/essentials/ri.md:560
+msgid "def2-TZVP(-df)"
+msgstr "def2-TZVP(-df)"
+
+#: ../../source/contents/essentials/ri.md:561
+msgid "def2-TZVPP"
+msgstr "def2-TZVPP"
+
+#: ../../source/contents/essentials/ri.md:562
+msgid "def2-QZVPP"
+msgstr "def2-QZVPP"
+
+#: ../../source/contents/essentials/ri.md:564
+#, python-brace-format
+msgid "$\\text{(gly)}_{2}$"
+msgstr "$\\text{(gly)}_{2}$"
+
+#: ../../source/contents/essentials/ri.md:565
+#: ../../source/contents/essentials/ri.md:583
+#: ../../source/contents/essentials/ri.md:601
+msgid "*Default*"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:566
+msgid "105"
+msgstr "105"
+
+#: ../../source/contents/essentials/ri.md:567
+msgid "319"
+msgstr "319"
+
+#: ../../source/contents/essentials/ri.md:568
+msgid "2574"
+msgstr "2574"
+
+#: ../../source/contents/essentials/ri.md:569
+msgid "27856"
+msgstr "27856"
+
+#: ../../source/contents/essentials/ri.md:571
+#: ../../source/contents/essentials/ri.md:589
+#: ../../source/contents/essentials/ri.md:607
+msgid "*RI-JK*"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:572
+msgid "44"
+msgstr "44"
+
+#: ../../source/contents/essentials/ri.md:573
+msgid "71"
+msgstr "71"
+
+#: ../../source/contents/essentials/ri.md:574
+msgid "326"
+msgstr "326"
+
+#: ../../source/contents/essentials/ri.md:575
+msgid "3072"
+msgstr "3072"
+
+#: ../../source/contents/essentials/ri.md:577
+#: ../../source/contents/essentials/ri.md:595
+#: ../../source/contents/essentials/ri.md:613
+msgid "*RIJCOSX*"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:578
+msgid "70"
+msgstr "70"
+
+#: ../../source/contents/essentials/ri.md:579
+msgid "122"
+msgstr "122"
+
+#: ../../source/contents/essentials/ri.md:580
+msgid "527"
+msgstr "527"
+
+#: ../../source/contents/essentials/ri.md:581
+msgid "3659"
+msgstr "3659"
+
+#: ../../source/contents/essentials/ri.md:582
+#, python-brace-format
+msgid "$\\text{(gly)}_{4}$"
+msgstr "$\\text{(gly)}_{4}$"
+
+#: ../../source/contents/essentials/ri.md:584
+msgid "609"
+msgstr "609"
+
+#: ../../source/contents/essentials/ri.md:585
+msgid "1917"
+msgstr "1917"
+
+#: ../../source/contents/essentials/ri.md:586
+msgid "13965"
+msgstr "13965"
+
+#: ../../source/contents/essentials/ri.md:587
+msgid "161047"
+msgstr "161047"
+
+#: ../../source/contents/essentials/ri.md:590
+msgid "333"
+msgstr "333"
+
+#: ../../source/contents/essentials/ri.md:591
+msgid "678"
+msgstr "678"
+
+#: ../../source/contents/essentials/ri.md:592
+msgid "2746"
+msgstr "2746"
+
+#: ../../source/contents/essentials/ri.md:593
+msgid "30398"
+msgstr "30398"
+
+#: ../../source/contents/essentials/ri.md:596
+msgid "281"
+msgstr "281"
+
+#: ../../source/contents/essentials/ri.md:597
+msgid "569"
+msgstr "569"
+
+#: ../../source/contents/essentials/ri.md:598
+msgid "2414"
+msgstr "2414"
+
+#: ../../source/contents/essentials/ri.md:599
+msgid "15383"
+msgstr "15383"
+
+#: ../../source/contents/essentials/ri.md:600
+#, python-brace-format
+msgid "$\\text{(gly)}_{8}$"
+msgstr "$\\text{(gly)}_{8}$"
+
+#: ../../source/contents/essentials/ri.md:602
+msgid "3317"
+msgstr "3317"
+
+#: ../../source/contents/essentials/ri.md:603
+msgid "12505"
+msgstr "12505"
+
+#: ../../source/contents/essentials/ri.md:604
+msgid "82774"
+msgstr "82774"
+
+#: ../../source/contents/essentials/ri.md:608
+msgid "3431"
+msgstr "3431"
+
+#: ../../source/contents/essentials/ri.md:609
+msgid "5452"
+msgstr "5452"
+
+#: ../../source/contents/essentials/ri.md:610
+msgid "16586"
+msgstr "16586"
+
+#: ../../source/contents/essentials/ri.md:611
+msgid "117795"
+msgstr "117795"
+
+#: ../../source/contents/essentials/ri.md:614
+msgid "1156"
+msgstr "1156"
+
+#: ../../source/contents/essentials/ri.md:615
+msgid "2219"
+msgstr "2219"
+
+#: ../../source/contents/essentials/ri.md:616
+msgid "8558"
+msgstr "8558"
+
+#: ../../source/contents/essentials/ri.md:617
+msgid "56505"
+msgstr "56505"
+
+#: ../../source/contents/essentials/ri.md:620
+msgid ""
+"The table shows why both approaches remain useful. RI-JK can be very "
+"competitive for smaller or compact systems, while RIJCOSX benefits from "
+"favorable scaling for large systems. However, the conventional RI-JK "
+"exchange algorithm can perform particularly well for some orbital bases and "
+"on processors with highly optimized dense matrix multiplication. On other "
+"machines, and especially when using several parallel processes, the "
+"performance balance can be quite different. It is therefore sensible to "
+"benchmark both methods on representative calculations rather than rely on a "
+"fixed basis-size or molecular-size cutoff. RIJCOSX also offers incremental "
+"Fock builds in the SCF procedure, whereas conventional RI-JK exchange does "
+"not use this form of incremental exchange construction."
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:624
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/essentials/ri.md:629
+msgid "Simple input keywords for the RI approximations."
+msgstr "RI 近似的简单输入关键字。"
+
+#: ../../source/contents/essentials/ri.md:633
+#: ../../source/contents/essentials/ri.md:679
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/essentials/ri.md:634
+#: ../../source/contents/essentials/ri.md:681
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/essentials/ri.md:636
+#: ../../source/contents/essentials/ri.md:683
+msgid "`RI`"
+msgstr "`RI`"
+
+#: ../../source/contents/essentials/ri.md:637
+msgid ""
+"Activates [RI-J](sec:essentials.ri.rij) (uses [Split-"
+"RI-J](sec:essentials.ri.splitrij) by default)"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:638
+msgid "`NoRI`"
+msgstr "`NoRI`"
+
+#: ../../source/contents/essentials/ri.md:639
+msgid "Deactivates RI treatments"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:640
+msgid "`SplitRIJ`, `Split-RI-J`"
+msgstr "`SplitRIJ`, `Split-RI-J`"
+
+#: ../../source/contents/essentials/ri.md:641
+msgid "Activates [Split-RI-J](sec:essentials.ri.splitrij)"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:642
+msgid "`NoSplitRIJK`, `NoSplit-RI-J`"
+msgstr "`NoSplitRIJK`, `NoSplit-RI-J`"
+
+#: ../../source/contents/essentials/ri.md:643
+msgid "Disables [Split-RI-J](sec:essentials.ri.splitrij)"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:644
+msgid "`RIJONX`, `RIJDX`"
+msgstr "`RIJONX`, `RIJDX`"
+
+#: ../../source/contents/essentials/ri.md:645
+msgid "Activates [RIJONX](sec:essentials.ri.rijonx)"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:646
+msgid "`RIJCOSX`"
+msgstr "`RIJCOSX`"
+
+#: ../../source/contents/essentials/ri.md:647
+msgid "Activates [RIJCOSX](sec:essentials.ri.rijcosx)"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:648
+msgid "`NoRIJCOSX`, `NoCOSX`"
+msgstr "`NoRIJCOSX`, `NoCOSX`"
+
+#: ../../source/contents/essentials/ri.md:649
+msgid "Deactivates RIJCOSX; RIJONX will be activated instead"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:650
+msgid "`RIJK`, `RI-JK`"
+msgstr "`RIJK`, `RI-JK`"
+
+#: ../../source/contents/essentials/ri.md:651
+msgid ""
+"Activates [RI-JK](sec:essentials.ri.rijk) for Coulomb and exchange fitting"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:652
+msgid "`COSX26`"
+msgstr "`COSX26`"
+
+#: ../../source/contents/essentials/ri.md:653
+msgid ""
+"Selects the optional [COSX26 "
+"implementation](sec:essentials.ri.rijcosx.cosx26) for semi-numerical "
+"exchange (standard COSX remains the default)"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:654
+msgid "`RITrafo`, `RI4IndexMO`"
+msgstr "`RITrafo`, `RI4IndexMO`"
+
+#: ../../source/contents/essentials/ri.md:655
+msgid ""
+"Use [RI-transformed four-index MO integral "
+"blocks](sec:essentials.ri.ritrafo) for CIS/TDA, RPA/TD-DFT, CP-SCF/response,"
+" and stability analysis"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:657
+msgid ""
+"Use [transformed three-index MO RI integrals](sec:essentials.ri.ritrafo) for"
+" these tasks"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:658
+msgid "`RITrafo(CIS)`, `RI4IndexMO(CIS)`, `RI3IndexMO(CIS)`"
+msgstr "`RITrafo(CIS)`, `RI4IndexMO(CIS)`, `RI3IndexMO(CIS)`"
+
+#: ../../source/contents/essentials/ri.md:659
+msgid ""
+"Restrict the corresponding integral transformation option to CIS/TDA and "
+"RPA/TD-DFT"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:660
+msgid "`RITrafo(CPSCF)`, `RI4IndexMO(CPSCF)`"
+msgstr "`RITrafo(CPSCF)`, `RI4IndexMO(CPSCF)`"
+
+#: ../../source/contents/essentials/ri.md:661
+msgid ""
+"Select the four-index MO route for electric and magnetic CP-SCF/response "
+"tasks"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:662
+msgid "`RI3IndexMO(CPSCF)`"
+msgstr "`RI3IndexMO(CPSCF)`"
+
+#: ../../source/contents/essentials/ri.md:663
+msgid ""
+"Three-index CP-SCF selection (currently affected by a parser defect; use the"
+" global `RI3IndexMO` if acceptable)"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:664
+msgid "`RITrafo(STAB)`, `RI4IndexMO(STAB)`, `RI3IndexMO(STAB)`"
+msgstr "`RITrafo(STAB)`, `RI4IndexMO(STAB)`, `RI3IndexMO(STAB)`"
+
+#: ../../source/contents/essentials/ri.md:665
+msgid "Restrict the corresponding option to stability analysis"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:666
+msgid "`NoRITrafo`, `NoRI4IndexMO`, `NoRI3IndexMO` (also with task suffixes)"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:667
+msgid ""
+"Deactivate the matching transformed-integral route, globally or for the "
+"chosen task"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:668
+msgid "`NoSFitting`"
+msgstr "`NoSFitting`"
+
+#: ../../source/contents/essentials/ri.md:669
+msgid "Deactivates [SFitting](sec:essentials.ri.rijcosx.sfitting)"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:675
+msgid "`%method` block input keywords for the RI approximations."
+msgstr "用于 RI 近似的 `%method` 块输入关键字。"
+
+#: ../../source/contents/essentials/ri.md:680
+msgid "Options"
+msgstr "选项"
+
+#: ../../source/contents/essentials/ri.md:684
+msgid "`on`/`off`"
+msgstr "`on`/`off`"
+
+#: ../../source/contents/essentials/ri.md:685
+msgid "Activates/deactivates RI (default: Split-RI-J)"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:686
+msgid "`IntAccX`"
+msgstr "`IntAccX`"
+
+#: ../../source/contents/essentials/ri.md:687
+msgid "`<Acc1, Acc2, Acc3>`"
+msgstr "`<Acc1, Acc2, Acc3>`"
+
+#: ../../source/contents/essentials/ri.md:688
+msgid ""
+"Control exchange grid accuracy parameters (cf. [Numerical "
+"Integration](sec:essentials.numericalintegration.keywords))"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:689
+msgid "`GridX`"
+msgstr "`GridX`"
+
+#: ../../source/contents/essentials/ri.md:690
+msgid "`<Ang1, Ang2, Ang3>`"
+msgstr "`<Ang1, Ang2, Ang3>`"
+
+#: ../../source/contents/essentials/ri.md:691
+msgid ""
+"Controls exchange grid parameters (cf. [Numerical "
+"Integration](sec:essentials.numericalintegration.keywords))"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:692
+msgid "`UseSFitting`"
+msgstr "`UseSFitting`"
+
+#: ../../source/contents/essentials/ri.md:693
+#: ../../source/contents/essentials/ri.md:711
+#: ../../source/contents/essentials/ri.md:714
+msgid "`true`/`false`"
+msgstr "`true`/`false`"
+
+#: ../../source/contents/essentials/ri.md:694
+msgid ""
+"Activates [SFitting](sec:essentials.ri.rijcosx.sfitting) (default: true)"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:695
+msgid "`SFitInvertType`"
+msgstr "`SFitInvertType`"
+
+#: ../../source/contents/essentials/ri.md:696
+msgid "`Cholesky`"
+msgstr "`Cholesky`"
+
+#: ../../source/contents/essentials/ri.md:697
+msgid "Uses Cholesky inversion (default)"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:699
+msgid "`Cholesky_Q`"
+msgstr "`Cholesky_Q`"
+
+#: ../../source/contents/essentials/ri.md:700
+msgid "Uses Cholesky + full Q matrix"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:702
+msgid "`Diag`"
+msgstr "`Diag`"
+
+#: ../../source/contents/essentials/ri.md:703
+msgid "Activates inversion via diagonalization"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:705
+msgid "`Diag_Q`"
+msgstr "`Diag_Q`"
+
+#: ../../source/contents/essentials/ri.md:706
+msgid "Activates diagonalization + full Q matrix"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:707
+msgid "`SInvThresh`"
+msgstr "`SInvThresh`"
+
+#: ../../source/contents/essentials/ri.md:708
+msgid "`<real>`"
+msgstr "`<real>`"
+
+#: ../../source/contents/essentials/ri.md:709
+msgid "Inversion threshold for Diag and Diag_Q (default: 1e-8)"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:710
+msgid "`UseQGradFit`"
+msgstr "`UseQGradFit`"
+
+#: ../../source/contents/essentials/ri.md:712
+msgid "Activates SCF fitting matrix for gradient calculations (default: true)"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:713
+msgid "`COSX_PartialContraction`"
+msgstr "`COSX_PartialContraction`"
+
+#: ../../source/contents/essentials/ri.md:715
+msgid ""
+"Activates intermediate basis for generally contracted shells (default: true)"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:716
+msgid "`COSX_IntSymmetry`"
+msgstr "`COSX_IntSymmetry`"
+
+#: ../../source/contents/essentials/ri.md:717
+msgid "`full`"
+msgstr "`full`"
+
+#: ../../source/contents/essentials/ri.md:718
+msgid "Use fully symmetrized integrals"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:720
+msgid "`standard`"
+msgstr "`standard`"
+
+#: ../../source/contents/essentials/ri.md:721
+msgid "Use original COSX algorithm"
+msgstr ""
+
+#: ../../source/contents/essentials/ri.md:123
+msgid ""
+"It probably should be noted that a slightly awkward step in the procedure is"
+" the inversion of the auxiliary integral matrix V, which can easily become "
+"very large. Matrix inversion is an $O(N^3)$ process such that for large "
+"molecules, this step takes some real time. However, in ORCA, this is only "
+"done once during the calculation, whereas other programs that constrain the "
+"fit to also exactly reproduce the number of electrons perform a similar "
+"process each iteration. A Cholesky decomposition is used instead of an "
+"explicit matrix inversion, avoiding an unnecessary bottleneck in the "
+"solution of the linear equation system."
+msgstr ""

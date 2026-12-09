@@ -1,0 +1,851 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/modelchemistries/iceci.md:5
+msgid "Approximate Full CI Calculations in Subspace: ICE-CI"
+msgstr "子空间中的近似全 CI 计算：ICE-CI"
+
+#: ../../source/contents/modelchemistries/iceci.md:8
+msgid "Introduction"
+msgstr "简介"
+
+#: ../../source/contents/modelchemistries/iceci.md:10
+msgid ""
+"In many circumstances, one would like to generate a wavefunction that is as "
+"close as possible to the full-CI result, but Full CI itself is out of the "
+"question for computational reasons. Situations in which that may be "
+"desirable include a) one wants to generate highly accurate energies for "
+"small molecules or b) one wants to sort out a number of low-lying states or "
+"c) one wants to run [CASSCF calculations](sec:modelchemistries.casscf.iceci)"
+" with larger active spaces than the about fourteen orbitals that have been "
+"the state of the art for a long time."
+msgstr ""
+"在许多情况下，人们希望生成尽可能接近全 CI 结果的波函数，但出于计算上的原因，全 CI 本身是不切实际的。可能希望这样做的情形包括：a) "
+"想为小分子生成高精度的能量；b) 想梳理出若干低能态；或 c) 想用比长期以来作为最先进水平的约 14 个轨道更大的活性空间运行 [CASSCF "
+"计算](sec:modelchemistries.casscf.iceci)。"
+
+#: ../../source/contents/modelchemistries/iceci.md:19
+#, python-brace-format
+msgid ""
+"ORCA features a method that has been termed Iterative-Configuration "
+"Expansion Configuration Interaction (ICE-"
+"CI).{cite}`chilkuri_ice1,chilkuri_ice2` It is based on much older ideas "
+"brought forward by Jean-Paul Malrieu and his co-workers in the framework of "
+"the CIPSI (an abbreviation for a method with a rather bulky name "
+"*Configuration Interaction by Perturbation with multiconfigurational zeroth-"
+"order wave functions Selected by Iterative process*) in the early 1970s."
+msgstr ""
+"ORCA 提供了一种被称为迭代组态展开组态相互作用（ICE-CI）的方法。{cite}`chilkuri_ice1,chilkuri_ice2` 它基于"
+" Jean-Paul Malrieu 及其合作者在 20 世纪 70 年代初于 CIPSI 框架下提出的更为久远的思想（CIPSI "
+"是一个名称相当冗长的方法的缩写：*Configuration Interaction by Perturbation with "
+"multiconfigurational zeroth-order wave functions Selected by Iterative "
+"process*）。"
+
+#: ../../source/contents/modelchemistries/iceci.md:28
+msgid ""
+"The goal of the ICE-CI is to provide compact wavefunction(s) (e.g. one or "
+"several states) close to the full-CI limit at a small fraction of the "
+"computational cost. However, ICE-CI itself is not designed to deal with "
+"hundreds of atoms or thousands of basis functions. Thus, unlike, say DLPNO-"
+"CCSD(T) which is a high accuracy method for treating large systems, ICE-CI "
+"is either a highly robust high accuracy method for very small systems or a "
+"\"building block\" for large systems. By itself it can treat a few dozen "
+"electrons and orbitals -- e.g. *much* more than full CI -- but it cannot do "
+"wonders. Its scope is similar to the density matrix renormalization group "
+"(DMRG) or Quantum Monte Carlo Full CI (QMCFCI) procedures."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/iceci.md:40
+msgid ""
+"ICE-CI should be viewed as a multireference approach. It is self-adaptive "
+"and robust, even in the presence of near or perfect degeneracies. It yields "
+"orthogonal states (when applied to several states) and spin eigenfunctions. "
+"It also yields a density and a spin density."
+msgstr ""
+"应将 ICE-CI "
+"视为一种多参考方法。即使存在近简并或完全简并，它也具有自适应性且表现稳健。它给出正交的态（当应用于多个态时）和自旋本征函数。它还给出密度和自旋密度。"
+
+#: ../../source/contents/modelchemistries/iceci.md:47
+msgid "The ICE-CI and CIPSI Algorithms"
+msgstr "ICE-CI 与 CIPSI 算法"
+
+#: ../../source/contents/modelchemistries/iceci.md:49
+msgid ""
+"The general idea of ICE-CI is straightforward: Consider a many-particle "
+"state that has at least a sizable contribution from a given configuration "
+"$\\mathrm{\\mathbf{n} }^{0}$ (this is a set of occupation numbers for the "
+"active orbitals that are $n_{p}^{0} =0,1\\,\\,or\\,\\,2$ ($p \\quad =$ any "
+"active orbital). By nature of the non-relativistic Hamiltonian only "
+"configurations that differ by at most two orbital occupations from "
+"$\\mathrm{\\mathbf{n} }^{0}$ will interact with it. We can use perturbation "
+"theory to select the subset of singles and doubles that interact most "
+"strongly with $\\mathrm{\\mathbf{n} }^{0}$ and then solve the variational "
+"problem. We can then analyze the CI vector for configurations that make a "
+"dominant contribution to the ground state. Say, we single out the "
+"configurations with $C_{I}^{2} >T_{\\text{gen} }$. This defines the "
+"\"generator\" set of configurations. The other configurations are called "
+"\"variational\" configurations. They are treated to infinite order by the "
+"variational principle, but are not important enough to bring in their single"
+" and double excitations. In the next iteration, we perform singles and "
+"doubles relative to these general configurations and select according to "
+"their interaction with the dominant part of the previous CI vector "
+"(truncated to the generators). This procedure can be repeated until no new "
+"important configurations are found and the total energy converges (See "
+"{numref}`icecifig:flowchart`)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/iceci.md:74
+msgid "Flowchart of the ICE-CI procedure."
+msgstr "ICE-CI 过程的流程图。"
+
+#: ../../source/contents/modelchemistries/iceci.md:78
+msgid ""
+"The described procedure is very similar to Malrieu's three level CIPSI "
+"procedure. One major technical difference, is that ICE is centered around "
+"*configurations* and *configuration state functions* rather than "
+"*determinants*. A configuration is a set of occupation numbers 0, 1 or 2 "
+"that describes how the electrons are distributed among the available spatial"
+" orbitals. A *configuration state function* (CSF) is created by coupling the"
+" unpaired spins in a given configuration to a given total spin $S$. In "
+"general there are several, if not many ways to construct a linearly "
+"independent set of CSFs. CSFs on the other hand can be expanded in terms of "
+"Slater determinants, but there are more Slater determinants to a given "
+"configuration than CSFs. For example for a CAS(14,18) calculation one has "
+"about 10$^{\\mathrm{9} }$ determinants, but only about 3x10$^{\\mathrm{8} }$"
+" CSFs and 3x10$^{\\mathrm{7} }$ configurations. In the configuration based "
+"ICE (CFG-ICE) all logic happens at the level of configurations. That is, it "
+"is the relationship between two configurations that determines whether and "
+"if yes, by which integrals the CSFs or determinants of two given "
+"configurations interact. Since the configuration space is so much more "
+"compact than the determinant space substantial computational benefit can be "
+"realized by organizing the calculation around the concept of a "
+"configuration. In general, in CFG-ICE all CSFs that belong to a given "
+"configuration are included and all selection quantities are summed over all "
+"CSFs of a given configuration before it is decided whether this CSFs is "
+"included or not. In the configuration state functions based ICE (CSF-ICE) "
+"the logic of generation and selection occurs at the level of individual CSFs"
+" and therefore we get rid of the requirement to carry around all the CSFs "
+"for a given configuration. This provides substantial gains in the case of "
+"molecules containing a large number of transition metal atoms, where each "
+"atom contains a high-spin center. In such cases only a few CSFs of a the "
+"dominant CFG play a dominant role and other show negligible contribution to "
+"the wavefunction. Finally, in some cases the original determinant based "
+"CIPSI procedure could be preferred. Such cases can be handled by the "
+"determinant based ICE termed DET-ICE. The three variants of ICE therefore "
+"cover all the possible types of multi-reference systems that one encounters "
+"in quantum chemistry."
+msgstr ""
+"所述过程与 Malrieu 的三级 CIPSI 过程非常相似。一个主要的技术差异在于，ICE "
+"以*组态*和*组态态函数*为中心，而不是以*行列式*为中心。组态是一组取值为 0、1 或 2 "
+"的占据数，描述电子在可用空间轨道上的分布方式。*组态态函数*（CSF）通过把给定组态中的未配对自旋耦合到给定的总自旋 $S$ "
+"而构造。一般而言，构造线性无关 CSF 集合的方式即使不算是很多，也至少有好几种。另一方面，CSF 可以用 Slater "
+"行列式展开，但一个给定组态所对应的 Slater 行列式数目多于 CSF。例如，对于 CAS(14,18) 计算，约有 10$^{\\mathrm{9}"
+" }$ 个行列式，但只有约 3x10$^{\\mathrm{8} }$ 个 CSF 和 3x10$^{\\mathrm{7} }$ 个组态。在基于组态的"
+" ICE（CFG-ICE）中，所有逻辑都在组态层面上进行。也就是说，正是两个组态之间的关系决定了两个给定组态的 CSF "
+"或行列式是否相互作用；若是，则由哪些积分引起。由于组态空间比行列式空间紧凑得多，围绕组态概念来组织计算可以实现可观的计算收益。一般而言，在 CFG-"
+"ICE 中，属于给定组态的所有 CSF 都被包括在内，并且在决定是否纳入某个 CSF 之前，所有选择量都先对该给定组态的全部 CSF "
+"求和。在基于组态态函数的 ICE（CSF-ICE）中，生成与选择的逻辑在单个 CSF 层面上进行，因此摆脱了必须携带给定组态全部 CSF "
+"的要求。对于含有大量过渡金属原子的分子——每个原子都包含一个高自旋中心——这带来了实质性的收益。在这类情形中，只有主导 CFG 的少数几个 CSF "
+"起主导作用，其余对波函数的贡献可以忽略。最后，在某些情况下，原始的基于行列式的 CIPSI 过程可能更可取。这类情形可以由基于行列式的 ICE（称为 "
+"DET-ICE）处理。因此，ICE 的这三种变体涵盖了量子化学中会遇到的所有可能类型的多参考体系。"
+
+#: ../../source/contents/modelchemistries/iceci.md:114
+msgid ""
+"It should be noted that although the procedure contains a perturbative "
+"element, the final energy is strongly dominated by the variational energy "
+"and hence, for all intents and purposes, the ICE-CI procedure is variational"
+" (but not rigorously size consistent -- size consistency errors are on the "
+"same order of magnitude as the error in absolute energy)."
+msgstr ""
+"应当指出，尽管该过程包含微扰成分，但最终能量主要由变分能量决定，因此无论如何衡量，ICE-CI "
+"过程都是变分的（但并非严格尺寸一致——尺寸一致性误差与绝对能量的误差处于同一数量级）。"
+
+#: ../../source/contents/modelchemistries/iceci.md:122
+msgid "A Simple Example Calculation"
+msgstr "一个简单的示例计算"
+
+#: ../../source/contents/modelchemistries/iceci.md:124
+msgid "Let us look at a simple calculation on the water molecule:"
+msgstr "让我们看一个关于水分子的简单计算："
+
+#: ../../source/contents/modelchemistries/iceci.md:157
+msgid "Let us look at the output:"
+msgstr "让我们看一下输出："
+
+#: ../../source/contents/modelchemistries/iceci.md:217
+msgid ""
+"From the output the individual steps in the calculation are readily "
+"appreciated. The program keeps cycling between variational solution of the "
+"CI problem, generation of new configurations and perturbative selection "
+"until convergence of the energy is achieved. Normally, this occurs rapidly "
+"and rarely requires more than five iterations. The result will be close to "
+"the Full CI result."
+msgstr ""
+"从输出中可以清楚地了解计算中的各个步骤。程序在 CI "
+"问题的变分求解、新组态的生成和微扰选择之间不断循环，直到能量收敛。通常这一过程很快，很少需要超过五次迭代。结果将接近全 CI 结果。"
+
+#: ../../source/contents/modelchemistries/iceci.md:224
+#, python-format
+msgid ""
+"Let us look at a H$_{\\mathrm{2} }$O/cc-pVDZ calculation in a bit more "
+"detail (See {numref}`icecifig:example-water`). The calculation starts out "
+"with a single Hartree-Fock configuration. The first iteration of ICE-CI "
+"creates the singles and doubles and altogether 544 configurations are "
+"selected. These singles and doubles bring in about half of the correlation "
+"energy. Already the second iteration, which leads to 73000 selected CSFs "
+"provides a result close to the full CI. At this point up to quadruple "
+"excitations from the Hartree-Fock reference have been included. It is well "
+"known that such quadruple excitations are important for the correct behavior"
+" of the CI procedure (near size consistency will come from the part of the "
+"quadruple excitations that are products of doubles). However, only a very "
+"small fraction of quadruples will be necessary for achieving the desired "
+"accuracy. In the first iteration the procedure is already converged and "
+"provides 99.8% of the correlation energy, using 0.5% of the CSFs in the full"
+" CI space and at less than 0.2% the calculation time required for solving "
+"the full CI problem. Hence, it is clear that near exact results can be "
+"obtained while realizing spectacular savings."
+msgstr ""
+"让我们更详细地看一下 H$_{\\mathrm{2} }$O/cc-pVDZ 计算（见 {numref}`icecifig:example-"
+"water`）。计算从一个单独的 Hartree-Fock 组态出发。ICE-CI 的第一次迭代生成单激发和双激发，共选出 544 "
+"个组态。这些单激发和双激发带入了约一半的相关能。第二次迭代选出 73000 个 CSF，此时已给出接近全 CI 的结果。至此，已包含直至相对 "
+"Hartree-Fock 参考的四激发。众所周知，这类四激发对 CI "
+"过程的正确行为十分重要（近尺寸一致性将来自作为双激发乘积的那部分四激发）。然而，要达到所需精度，只需其中很小一部分四激发。在第一次迭代中该过程即已收敛，给出"
+" 99.8% 的相关能，仅使用全 CI 空间中 0.5% 的 CSF，耗时不足求解全 CI 问题所需计算时间的 "
+"0.2%。因此，显然可以在实现惊人的节省的同时获得近乎精确的结果。"
+
+#: ../../source/contents/modelchemistries/iceci.md:246
+msgid ""
+"An ICE-CI calculation on the water molecule in the cc-pVDZ basis (1s frozen)"
+msgstr "在 cc-pVDZ 基组下对水分子的 ICE-CI 计算（1s 冻结）"
+
+#: ../../source/contents/modelchemistries/iceci.md:251
+msgid "Accuracy"
+msgstr "精度"
+
+#: ../../source/contents/modelchemistries/iceci.md:253
+msgid ""
+"The accuracy of the procedure is controlled by two parameters "
+"T$_{\\mathrm{gen} }$ and T$_{\\mathrm{var} }$ Since we have found that "
+"T$_{\\mathrm{var} } \\quad =$ 10$^{\\mathrm{-7} }$ T$_{\\mathrm{gen} }$ "
+"always provides converged results, this choice is the default. However, "
+"T$_{\\mathrm{var} }$ can be set manually. It can be reduced considerably in "
+"order to speed up the calculations at the expense of some accuracy. Our "
+"default values are T$_{\\mathrm{gen} } \\quad =$ 10$^{\\mathrm{-4} }$ and "
+"T$_{\\mathrm{var} } \\quad =$ 10$^{\\mathrm{-11} }$. This provides results "
+"within about 1 mEh of the full CI results (roughly speaking, a bit better "
+"than CCSDT for genuine closed-shell systems)."
+msgstr ""
+"该过程的精度由两个参数 T$_{\\mathrm{gen} }$ 和 T$_{\\mathrm{var} }$ 控制。由于我们发现 "
+"T$_{\\mathrm{var} } \\quad =$ 10$^{\\mathrm{-7} }$ T$_{\\mathrm{gen} }$ "
+"总能给出收敛的结果，这一选择是默认值。不过，T$_{\\mathrm{var} }$ "
+"也可以手动设置。为了加快计算，可以将它大幅减小，但代价是损失一些精度。我们的默认值为 T$_{\\mathrm{gen} } \\quad =$ "
+"10$^{\\mathrm{-4} }$ 和 T$_{\\mathrm{var} } \\quad =$ 10$^{\\mathrm{-11} "
+"}$。这给出的结果与全 CI 结果相差在约 1 mEh 以内（粗略地说，对于真正的闭壳层体系略优于 CCSDT）。"
+
+#: ../../source/contents/modelchemistries/iceci.md:264
+msgid ""
+"During the development of ICE-CI systematic test calculations have been "
+"performed using a reference set of 21 full CI energies on small molecules. "
+"The convergence pattern of the mean absolute error is shown in "
+"{numref}`icecifig:convergence`. It is evident from the figure that the "
+"convergence of ICE-CI towards the FCI result is very smooth and that high "
+"accuracy can be obtained. In fact, the default settings lead to an accuracy "
+"of \\<1 mEh deviation to the full-CI result. $\\mu$Eh accuracy can be "
+"achieved by further tightening. The achieved accuracy relative to accurate "
+"coupled-cluster results shows that the accuracy of even CCSDTQ can be "
+"surpassed by ICE-CI. The achievable accuracy is only limited by the value of"
+" T$_{\\mathrm{gen} }$ and much less so by the value of T$_{\\mathrm{var} }$."
+" Hence, it is advisable to use a value for T$_{\\mathrm{var} }$ that is "
+"essentially converged and control the accuracy of the procedure by "
+"T$_{\\mathrm{gen} }$."
+msgstr ""
+"在 ICE-CI 的开发过程中，利用一组针对小分子的 21 个全 CI 能量参考集进行了系统的测试计算。平均绝对误差的收敛趋势如 "
+"{numref}`icecifig:convergence` 所示。从图中可以明显看出，ICE-CI 向 FCI "
+"结果的收敛非常平滑，并且可以获得高精度。事实上，默认设置即可达到相对全 CI 结果偏差 \\<1 mEh 的精度。通过进一步收紧可以实现 "
+"$\\mu$Eh 量级的精度。相对于精确耦合簇结果所达到的精度表明，ICE-CI 甚至可以超越 CCSDTQ 的精度。可达到的精度仅受 "
+"T$_{\\mathrm{gen} }$ 取值的限制，受 T$_{\\mathrm{var} }$ 取值的影响则小得多。因此，建议将 "
+"T$_{\\mathrm{var} }$ 取为基本收敛的值，而通过 T$_{\\mathrm{gen} }$ 来控制过程的精度。"
+
+#: ../../source/contents/modelchemistries/iceci.md:282
+msgid ""
+"Convergence of the ICE-CI procedure towards the full CI results for a test "
+"set of 21 full CI energy. Shown is the RMS error relative to the Full CI "
+"results. The corresponding errors for various coupled-cluster variants is "
+"shown by broken horizontal lines."
+msgstr ""
+"ICE-CI 过程对一个包含 21 个全 CI 能量的测试集向全 CI 结果的收敛情况。图中显示的是相对全 CI 结果的 RMS "
+"误差。各种耦合簇变体的相应误差用水平虚线表示。"
+
+#: ../../source/contents/modelchemistries/iceci.md:290
+msgid "Scaling behavior"
+msgstr "标度行为"
+
+#: ../../source/contents/modelchemistries/iceci.md:292
+msgid ""
+"ICE-CI will break the factorial scaling of the full CI problem and scale "
+"polynomially. The actual order of the polynomial scaling is system dependent"
+" and accuracy dependent. In order to provide some impression, consider some "
+"calculations on linear polyene chains."
+msgstr ""
+"ICE-CI 将打破全 CI "
+"问题的阶乘标度，而呈多项式标度。多项式标度的实际阶数既依赖于体系也依赖于精度。为了给出一些直观印象，考虑对线性多烯链的一些计算。"
+
+#: ../../source/contents/modelchemistries/iceci.md:300
+msgid "Polyene chains used for scaling calculations."
+msgstr "用于标度计算的多烯链。"
+
+#: ../../source/contents/modelchemistries/iceci.md:304
+msgid ""
+"The results are displayed in the {numref}`icecifig:polyene-scaling`. It is "
+"evident from {numref}`icecifig:polyene-scaling` that ICE-CI breaks the "
+"factorial scaling of the full CI problem. In fact, for a thresholds of "
+"T$_{\\mathrm{gen} }=$10$^{\\mathrm{-4} }$, 10$^{\\mathrm{-3} }$ and "
+"10$^{\\mathrm{-2} }$ the observed scalings are approximately "
+"$O$(N$^{\\mathrm{8} })$, $O$(N$^{\\mathrm{7} })$ and $O$(N$^{\\mathrm{6} })$"
+" respectively. These numbers will obviously be very system dependent but "
+"should serve as a rough guide. The calculations become quickly much more "
+"expensive if T$_{\\mathrm{gen} }$ is tightened. A rule of thumb is that each"
+" order of magnitude tightening of T$_{\\mathrm{gen} }$ increases the "
+"computation time by a factor of 10. The above calculations have been "
+"performed on a simple desktop computer and it was already possible to solve "
+"a CAS(30,30) problem in less than one day of elapsed time using the default "
+"thresholds. Large active spaces will require either loosening of the "
+"thresholds or large, more powerful machines."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/iceci.md:323
+msgid ""
+"Scaling behavior of ICE-CI for linear polyene chains (Full $\\pi$-electron "
+"active space) as a functions of system size for different generator "
+"thresholds."
+msgstr "不同生成阈值下，ICE-CI 对线性多烯链（完整 $\\pi$ 电子活性空间）的标度行为随体系大小的变化。"
+
+#: ../../source/contents/modelchemistries/iceci.md:329
+msgid "Accuracy of the Wavefunction"
+msgstr "波函数的精度"
+
+#: ../../source/contents/modelchemistries/iceci.md:331
+msgid ""
+"The accuracy of the many particle wavefunction is not straightforward to "
+"check. A reasonable measure, however, is how well it converges towards the "
+"exact result for one-electron expectation values. Since every expectation "
+"value can be written in terms of natural orbitals of the one-particle "
+"density as:"
+msgstr ""
+"多粒子波函数的精度并不容易直接检验。不过，一个合理的度量是它对单电子期望值向精确结果的收敛程度。由于每个期望值都可以用单体密度的自然轨道写为："
+
+#: ../../source/contents/modelchemistries/iceci.md:337
+msgid ""
+" \\left\\langle { \\hat{{O} }} \\right\\rangle=\\left\\langle { \\Psi \\left|{\\sum\\nolimits_o { \\hat{{o} }(\\mathrm{\\mathbf{x} }_{i} ) } } \\right|\\Psi } \\right\\rangle = \\sum\\limits_{pq} { D_{pq} \\left\\langle { \\psi_{p} \\vert \\hat{{o} }\\vert \\psi_{q} } \\right\\rangle} =\\sum\\limits_p { n_{p} \\left\\langle { \\tilde{{\\psi } }_{p} \\vert \\hat{{o} }\\vert \\tilde{{\\psi \n"
+"} }_{p} } \\right\\rangle} "
+msgstr ""
+" \\left\\langle { \\hat{{O} }} \\right\\rangle=\\left\\langle { \\Psi \\left|{\\sum\\nolimits_o { \\hat{{o} }(\\mathrm{\\mathbf{x} }_{i} ) } } \\right|\\Psi } \\right\\rangle = \\sum\\limits_{pq} { D_{pq} \\left\\langle { \\psi_{p} \\vert \\hat{{o} }\\vert \\psi_{q} } \\right\\rangle} =\\sum\\limits_p { n_{p} \\left\\langle { \\tilde{{\\psi } }_{p} \\vert \\hat{{o} }\\vert \\tilde{{\\psi \n"
+"} }_{p} } \\right\\rangle} "
+
+#: ../../source/contents/modelchemistries/iceci.md:340
+msgid ""
+"where $\\hat{o}(\\mathrm{\\mathbf{x}}_{i})$ is an arbitrary one-particle "
+"operator, $D_{pq}$ is the density matrix of the ICE-CI wavefunction, "
+"$\\tilde{{\\psi}}_{p}$ are the natural orbitals of the ICE-CI wavefunction "
+"and $n_{p}$ are their occupations numbers. It is reasonable to take the "
+"deviation of the natural orbital occupation numbers as a measure for "
+"wavefunction convergence."
+msgstr ""
+"其中 $\\hat{o}(\\mathrm{\\mathbf{x}}_{i})$ 是一个任意的单体算符，$D_{pq}$ 是 ICE-CI "
+"波函数的密度矩阵，$\\tilde{{\\psi}}_{p}$ 是 ICE-CI 波函数的自然轨道，$n_{p}$ "
+"是它们的占据数。以自然轨道占据数的偏差作为波函数收敛的度量是合理的。"
+
+#: ../../source/contents/modelchemistries/iceci.md:344
+msgid ""
+"For example, we treat the H$_{\\mathrm{2} }$O/cc-pVDZ problem again. From "
+"the results in {numref}`icecifig:occ-convergence` it becomes evident that "
+"the ICE-CI wavefunction is fairly accurate. At the default threshold the "
+"occupation numbers agree to within 10$^{\\mathrm{-3} }$ with the full CI "
+"reference numbers, which means that expectation values will be of similar "
+"accuracy. Interestingly, the largest errors occur in the region of the HOMO-"
+"LUMO gap, where apparently all approximate wavefunction approaches tend to "
+"depopulate the high lying orbitals too much and put too much electron "
+"density in the low lying empty orbitals. From comparison, it is seen, that "
+"the CCSD natural occupation numbers for this problem are significantly less "
+"accurate. Hence, this is evidence that the ICE-CI wavefunction is properly "
+"converging to the right result."
+msgstr ""
+"例如，我们再次处理 H$_{\\mathrm{2} }$O/cc-pVDZ 问题。从 {numref}`icecifig:occ-"
+"convergence` 中的结果可以明显看出，ICE-CI 波函数相当精确。在默认阈值下，占据数与全 CI 参考值在 "
+"10$^{\\mathrm{-3} }$ 范围内一致，这意味着期望值也将具有相近的精度。有趣的是，最大的误差出现在 HOMO-LUMO "
+"能隙区域，显然所有近似波函数方法都倾向于把高能轨道的电子布居减少得太多，而把过多的电子密度放进低能空轨道。通过比较可以看出，CCSD "
+"的自然占据数对这个问题的精度明显较差。因此，这证明 ICE-CI 波函数正在正确地收敛到正确的结果。"
+
+#: ../../source/contents/modelchemistries/iceci.md:360
+msgid ""
+"Convergence of the ICE-CI natural orbital occupation numbers. The upper "
+"panel is showing the Full CI occupation numbers, the lower panel the "
+"deviation of the ICE-CI values from these exact values. For comparison, the "
+"CCSD natural orbital occupation numbers are also provided."
+msgstr ""
+"ICE-CI 自然轨道占据数的收敛情况。上幅图显示全 CI 占据数，下幅图显示 ICE-CI 值相对这些精确值的偏差。为便于比较，图中还给出了 CCSD"
+" 的自然轨道占据数。"
+
+#: ../../source/contents/modelchemistries/iceci.md:368
+msgid "Potential Energy Surfaces"
+msgstr "势能面"
+
+#: ../../source/contents/modelchemistries/iceci.md:370
+msgid ""
+"You can use ICE-CI to scan entire potential energy surfaces. In general, the"
+" non-parallelity error along a potential energy surface is very small. Thus,"
+" ICE-CI yields consistent quality throughout the surface."
+msgstr "可以使用 ICE-CI 扫描整条势能面。一般而言，沿势能面的非平行误差非常小。因此，ICE-CI 在整个势能面上都能给出一致的质量。"
+
+#: ../../source/contents/modelchemistries/iceci.md:374
+msgid ""
+"For example, let us look at the potential energy surface of the "
+"N$_{\\mathrm{2} }$ molecule ({numref}`icecifig:n2-surface`) -- a common test"
+" case for quantum chemical methods. There are not too many methods that "
+"would dissociate the triple bond of N$_{\\mathrm{2} }$ correctly -- ICE-CI "
+"is one of them. The potential energy surface is entirely smooth and also "
+"correctly behaves in the dissociation limit. Near the minimum it is very "
+"close to high-level coupled-cluster methods that, however, all fail badly as"
+" the bond is stretched."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/iceci.md:386
+msgid ""
+"Potential energy surface of the N$_2$ molecule in the SV basis. For "
+"comparison higher level coupled-cluster results are also shown."
+msgstr "SV 基组下 N$_2$ 分子的势能面。为便于比较，图中还给出了更高水平的耦合簇结果。"
+
+#: ../../source/contents/modelchemistries/iceci.md:391
+msgid ""
+"It is interesting to observe the variations of the ICE-CI wavefunction along"
+" the dissociation potential energy surface. As an example, we look at the "
+"dissociation curve of H$_{\\mathrm{2} }$O where both O-H bonds are "
+"simultaneously stretched ({numref}`icecifig:h2o-error`). It is seen that the"
+" ICE-CI method is extremely parallel to the full CI curve at all distances. "
+"Hence, the description of the bond remains consistent, even when Hartree-"
+"Fock becomes a bad approximation. The agreement is particularly good if MP2 "
+"natural orbitals are used in the ICE-CI procedure. With the default value of"
+" T$_{\\mathrm{gen\\thinspace } }=$ 10$^{\\mathrm{-4} }$ and MP2 natural "
+"orbitals the error is consistently below 0.2 mEh. For tighter thresholds, "
+"the error is below 0.05 mEh. By contrast, the CCSD(T) method shows "
+"relatively large deviations from the full CI results and also behaves very "
+"non-parallel as a function of O-H distance."
+msgstr ""
+"观察 ICE-CI 波函数沿解离势能面的变化很有意思。作为一个例子，我们考察 H$_{\\mathrm{2} }$O 的解离曲线，其中两个 O-H "
+"键同时被拉伸（{numref}`icecifig:h2o-error`）。可以看到，在所有距离上 ICE-CI 方法都与全 CI "
+"曲线极为平行。因此，即使 Hartree-Fock 已成为糟糕的近似，对键的描述仍保持一致。如果在 ICE-CI 过程中使用 MP2 "
+"自然轨道，则吻合程度尤其好。采用默认值 T$_{\\mathrm{gen\\thinspace } }=$ 10$^{\\mathrm{-4} }$ 和"
+" MP2 自然轨道时，误差始终低于 0.2 mEh。对于更紧的阈值，误差低于 0.05 mEh。相比之下，CCSD(T) 方法相对全 CI "
+"结果表现出较大偏差，并且作为 O-H 距离的函数，其行为也非常不平行。"
+
+#: ../../source/contents/modelchemistries/iceci.md:408
+msgid ""
+"Non-parallelity error of ICE-CI for the H$_2$O molecule in the SV basis. "
+"Shown is the deviation from the full CI value as a function of O-H distance "
+"(both bonds stretched). For comparison, the CCSD(T) curve is also shown"
+msgstr ""
+"SV 基组下 H$_2$O 分子的 ICE-CI 非平行误差。图中显示的是相对全 CI 值的偏差随 O-H "
+"距离的变化（两键同时拉伸）。为便于比较，图中还给出了 CCSD(T) 曲线"
+
+#: ../../source/contents/modelchemistries/iceci.md:414
+#, python-brace-format
+msgid ""
+"It is instructive to analyze the ICE-CI wavefunction along the dissociation "
+"pathway ({numref}`icecifig:h2o-bond`). It becomes apparent that the "
+"wavefunctions stays compact along the entire surface, even in the "
+"dissociation limit, where the weight of the Hartree-Fock wavefunction drops "
+"to less than 25%. Even in this drastic limit, the ICE-CI wavefunction "
+"consists of only about 60000 CSFs, which is very similar to the size of the "
+"wavefunction at equilibrium geometry. As the wavefunction becomes more "
+"multiconfigurational, the number of generator configurations goes slightly "
+"up from the equilibrium value of 77 to a maximum of 118 and finally 112 at "
+"dissociation. It is also interesting to note that along the entire "
+"dissociation pathway no configuration with more than 8 open shells is "
+"generated, which means that no more than quadruple excitations are contained"
+" in the ICE-CI wavefunction. The number of iterations required in the ICE-CI"
+" procedure also stays constant along the surface at 4 iterations, which "
+"impressively shows that a dominant configuration is not necessary for a "
+"successful ICE-CI calculation."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/iceci.md:435
+msgid ""
+"Analysis of the ICE-CI wavefunction along the O-H dissociation pathway."
+msgstr "沿 O-H 解离路径对 ICE-CI 波函数的分析。"
+
+#: ../../source/contents/modelchemistries/iceci.md:439
+msgid "Excited States"
+msgstr "激发态"
+
+#: ../../source/contents/modelchemistries/iceci.md:441
+msgid ""
+"ICE-CI can be used to obtain some insight into excited states starting from "
+"no knowledge at all. Of course, the best was to start an excited state "
+"calculation is to have some idea which configurations are important for the "
+"low-lying states of the system. If this is not the case, an automated "
+"procedure is used. The program will first generate an \"Aufbau\" "
+"configuration using the orbitals that are provided on input. Starting from "
+"this Aufbau configuration, single excitations at the configuration level are"
+" performed an the Hamiltonian is diagonalized for the required number of "
+"roots. These roots are then analyzed for the leading configurations and the "
+"regular ICE-CI procedure is started from those configurations. For example, "
+"look at a calculation on the CN radical. In this case, we know the relevant "
+"orbitals and leading configurations for the lowest four roots (a doublet "
+"$\\Sigma$ ground state, a doublet $\\Pi$ excited state and a doublet "
+"$\\Sigma$ excited state) and hence can provide them in the input file as "
+"shown below."
+msgstr ""
+"ICE-CI "
+"可以在完全没有任何先验知识的情况下用于获得对激发态的一些认识。当然，开始激发态计算的最佳方式，是对体系中哪些组态对低能态重要先有所了解。如果不了解，则会使用自动化流程。程序将首先利用输入中提供的轨道生成一个“Aufbau”组态。从这个"
+" Aufbau 组态出发，在组态层面进行单激发，并对所需数目的根将哈密顿量对角化。然后分析这些根以找出主要组态，并从这些组态出发启动常规的 ICE-CI"
+" 过程。例如，考察对 CN 自由基的计算。在这个例子中，我们知道最低四个根（一个二重态 $\\Sigma$ 基态、一个二重态 $\\Pi$ "
+"激发态和一个二重态 $\\Sigma$ 激发态）的相关轨道和主要组态，因此可以像下面这样在输入文件中提供它们。"
+
+#: ../../source/contents/modelchemistries/iceci.md:488
+msgid ""
+"The result is shown below. The excitation energies are reasonable but not "
+"highly accurate due to the limitations of the basis set (experimentally the "
+"doublet $\\Pi$ state is at 1.32 eV and the doublet $\\Sigma$ state at 3.22 "
+"eV). There is a very slight symmetry breaking In the doublet $\\Pi$ state "
+"that arises from the selection procedure. It should be noted that the state "
+"averaged CASSCF excitation energies are 0.25 eV and 3.18 eV."
+msgstr ""
+"结果如下所示。由于基组的限制，激发能合理但精度不高（实验上二重态 $\\Pi$ 态位于 1.32 eV，二重态 $\\Sigma$ 态位于 3.22 "
+"eV）。二重态 $\\Pi$ 态中存在由选择过程引起的非常轻微的对称性破缺。应当指出，态平均 CASSCF 激发能为 0.25 eV 和 3.18 "
+"eV。"
+
+#: ../../source/contents/modelchemistries/iceci.md:512
+msgid ""
+"Below, it is described how to do ICE-CI calculations on excited states if "
+"the dominant configurations are not known."
+msgstr "下面介绍在不知道主导组态的情况下如何对激发态进行 ICE-CI 计算。"
+
+#: ../../source/contents/modelchemistries/iceci.md:516
+msgid "Tips and Tricks"
+msgstr "技巧与窍门"
+
+#: ../../source/contents/modelchemistries/iceci.md:519
+msgid "Using the CSF-Based Algorithm"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/iceci.md:521
+msgid ""
+"The CSF-ICE-CI offers substantial gains in the case of molecules containing "
+"a large number of transition metal atoms, where each atom contains a high-"
+"spin center. In such cases only a few CSFs of a the dominant CFG play a "
+"dominant role and other show negligible contribution to the wavefunction. "
+"However, CSF-ICE-CI comes with the caveat that a memory buffer is needed to "
+"store all significant singles and doubles excitation per CSF."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/iceci.md:533
+#, python-format
+msgid ""
+"The default buffer size `CIBufferLength` is usually sufficient for most "
+"frequent calculations. If `CIBufferLength` is too small for a given "
+"calculation, the ICE-CI program will crash. Restarting with a significantly "
+"larger buffer size, e.g. `%ice CIBufferLength 1000000 end`, will often fix "
+"this issue. Keep that workaround in mind when running ICE-CI calculations "
+"for large multi-center transition metal clusters and complexes."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/iceci.md:540
+msgid "Choice of Orbitals"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/iceci.md:542
+#, python-brace-format, python-format
+msgid ""
+"ICE-CI can be used very fruitfully together with, say, MP2 natural orbitals."
+" This usually results in results that are closer to full CI results and at "
+"the same time lead to more compact wavefunctions (it may be called nICE). "
+"The use of MP2 natural orbitals is requested by choosing `UseMP2nat true` "
+"inside the %ice block. Alternatively, improved virtual orbitals can be used "
+"(requested by `UseIVOs true`). A comparison is shown in Scheme "
+"{ref}`icecifig:startorbitals`. It is evident that the calculations based on "
+"the MP2 natural orbitals show an error relative to full CI that is almost a "
+"factor of two smaller than the corresponding result with canonical orbitals "
+"while at the same time the wavefunction is more compact by more than 30%. "
+"Hence, the use of MP2 natural orbitals appears to be a very good idea in "
+"conjunction with the ICE-CI procedure. This also holds when MP2 itself is a "
+"bad approximation (for example in the dissociation limit of the H2O molecule"
+" as shown above). On the other hand, the IVOs behave very similar to "
+"canonical orbitals and hence, seem to offer fewer advantages."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/iceci.md:562
+msgid ""
+"Comparison of MP2 natural orbitals and improved virtual orbitals for the "
+"ICE-CI procedure (H2O molecule, cc-pVDZ basis, equilibrium geometry)"
+msgstr "ICE-CI 过程中 MP2 自然轨道与改进虚轨道的比较（H2O 分子，cc-pVDZ 基组，平衡几何结构）"
+
+#: ../../source/contents/modelchemistries/iceci.md:567
+msgid ""
+"If ICE-CI is used in conjunction with MP2 natural orbitals, there also is "
+"the possibility of letting the program automatically choose the active space"
+" (this is called auto-ICE). The general idea is simple -- we base the active"
+" space on the MP2 natural orbitals and their occupation numbers. All "
+"orbitals between occupation number say 1.98 down to 0.02 will be included in"
+" the active space. A relevant input is shown below."
+msgstr ""
+"如果 ICE-CI 与 MP2 自然轨道结合使用，还可以让程序自动选择活性空间（这称为 auto-ICE）。总体思想很简单——我们以 MP2 "
+"自然轨道及其占据数为基础来构建活性空间。占据数介于例如 1.98 到 0.02 之间的所有轨道都将被纳入活性空间。相关输入如下所示。"
+
+#: ../../source/contents/modelchemistries/iceci.md:587
+msgid ""
+"If we scan along the H$_{\\mathrm{2} }$O dissociation surface one can see "
+"that despite changing active spaces, the dissociation curves are smooth and "
+"remain fairly parallel to the full CI dissociation curve. Depending on the "
+"tightness of the thresholds the active space may change from a small 6 "
+"electrons in 5 orbitals to a larger 8 electrons in 7 or 8 orbitals upon "
+"dissociation. This is the expected behavior as the $\\sigma$-antibonding "
+"orbital becomes more stable along the bond stretching coordinate. Hence, "
+"these results are encouraging in as far as in many situations the program "
+"will be able to select a sensible active space without extended input from "
+"the user."
+msgstr ""
+"如果沿 H$_{\\mathrm{2} }$O 解离面进行扫描，可以看到尽管活性空间在变化，解离曲线仍然平滑，并且与全 CI "
+"解离曲线保持相当平行。根据阈值的松紧程度，活性空间在解离时可能从 5 个轨道 6 个电子的小活性空间变为 7 或 8 个轨道 8 "
+"个电子的较大活性空间。这是预期的行为，因为 $\\sigma$ "
+"反键轨道沿键伸缩坐标变得更稳定。因此，这些结果是令人鼓舞的：在许多情况下，程序无需用户提供大量输入即可选出合理的活性空间。"
+
+#: ../../source/contents/modelchemistries/iceci.md:601
+msgid ""
+"Automatic active space selection along the H$_2$O dissociation surface. The "
+"reference curve (blue triangles) is the ICE-CI method for the full orbital "
+"space with the default parameters."
+msgstr "沿 H$_2$O 解离面的自动活性空间选择。参考曲线（蓝色三角形）是采用默认参数、对完整轨道空间进行的 ICE-CI 计算。"
+
+#: ../../source/contents/modelchemistries/iceci.md:607
+msgid ""
+"Another place, where automatic selection comes in conveniently is in the "
+"calculation of excited states. If there are no user supplied configurations,"
+" what happens is that the program will first choose an Aufbau \"reference\" "
+"configuration and then perform all single excitations relative to this "
+"configuration. The program will then diagonalize the Hamiltonian over the "
+"this set of configurations to create 0$^{\\mathrm{th} }$ order "
+"approximations for the chosen number of roots of interest and then initiate "
+"the ICE-CI procedure starting from the leading configurations of these "
+"states. Here is an example for the benzene molecule:"
+msgstr ""
+"自动选择带来便利的另一个场合是激发态的计算。如果没有用户提供组态，程序将首先选择一个 "
+"Aufbau“参考”组态，然后相对该组态进行所有单激发。随后程序会在这组组态上对角化哈密顿量，为所选数目的目标根构造 0$^{\\mathrm{th} "
+"}$ 阶近似，然后从这些态的主要组态出发启动 ICE-CI 过程。下面是苯分子的一个例子："
+
+#: ../../source/contents/modelchemistries/iceci.md:643
+#, python-format
+msgid ""
+"(The %cclib statement is explained below and is not mandatory here). The "
+"Auto-ICE procedure comes up with as many as 24 electrons in 19 orbitals, "
+"which already is a fairly heavy calculation. The procedure converges in five"
+" iterations and provides indeed the correct states: the ground state, the "
+"$^{\\mathrm{1} }$B$_{\\mathrm{2u} }$ state at 6.4 eV, the $^{\\mathrm{1} "
+"}$B$_{\\mathrm{1u} }$ state at 8.9 eV and a degenerate $^{\\mathrm{1} "
+"}$E$_{\\mathrm{1u} }$ state at 10.0 eV. These excitation energies are still "
+"in error by about 2 eV relative to experiment, which is mainly due to "
+"missing dynamic correlation. However, the correct states and their sequence "
+"has been found."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/iceci.md:655
+msgid "State Detection"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/iceci.md:657
+msgid ""
+"The ICE-CI can be used to find the ground state if the actual ground state "
+"is not known. To this end, one simply has to turn off the selection steps. "
+"This makes the calculations more expensive, but they will converge to the "
+"lowest state. In the example below (again, the H$_{\\mathrm{2} }$O molecule)"
+" we start from a random quintuply excited configuration -- the ICE-CI still "
+"finds the ground state after four iterations:"
+msgstr ""
+"如果实际的基态未知，可以用 ICE-CI 来寻找基态。为此，只需关闭选择步骤。这会使计算更加昂贵，但计算会收敛到最低态。在下面的例子中（仍是 "
+"H$_{\\mathrm{2} }$O 分子），我们从一个随机的五激发组态出发——ICE-CI 仍在四次迭代后找到了基态："
+
+#: ../../source/contents/modelchemistries/iceci.md:692
+msgid ""
+"However, if one wants to converge to an excited state, one should turn on "
+"the selection. In the example below (once more the water molecule) one can "
+"converge to the second excited singlet state by judicious choice of the "
+"start configuration:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/iceci.md:726
+msgid "Large-scale approximate CASSCF: ICE-SCF"
+msgstr "大规模近似 CASSCF：ICE-SCF"
+
+#: ../../source/contents/modelchemistries/iceci.md:728
+msgid ""
+"ICE-CI can be used in place of the default `CIStep` in a "
+"[CASSCF](sec:modelchemistries.casscf) framework. In this way, much [larger "
+"CASSCF calculations](sec:modelchemistries.casscf.iceci) than previously "
+"possible can be envisioned. In using the ICE-CI in this way, the active "
+"orbitals should be chosen as natural orbitals in order to ensure a proper "
+"canonicalization. In general, ICE-CI results will not be invariant with "
+"respect to the choice of orbitals. However, in practice we have not found "
+"this to be problematic. We refer to this as ICE-SCF."
+msgstr ""
+"在 [CASSCF](sec:modelchemistries.casscf) 框架中，可以用 ICE-CI 代替默认的 "
+"`CIStep`。这样，就可以设想进行比以往可能的大得多的 [CASSCF "
+"计算](sec:modelchemistries.casscf.iceci)。以这种方式使用 ICE-CI "
+"时，应将活性轨道选为自然轨道，以确保适当的正则化。一般而言，ICE-CI "
+"结果对轨道的选择并不保持不变。不过，实践中我们尚未发现这会成为问题。我们将其称为 ICE-SCF。"
+
+#: ../../source/contents/modelchemistries/iceci.md:736
+#, python-brace-format, python-format
+msgid ""
+"The use is simple: In the `%casscf` block choose `CIStep ICE`. Optionally, "
+"starting configurations (CFGs) or configuration state functions (CSFs) can "
+"be defined in the `refs` sub-block. All other parameters are accessible "
+"through the 'CI' sub-block in `%casscf`. The program also supports [FIC-"
+"NEVPT2 calculations with the ICE](sec:modelchemistries.nevpt2.ice) as "
+"reference wavefunction.{cite}`guo_icenevpt2_2025`"
+msgstr ""
+"用法很简单：在 `%casscf` 块中选择 `CIStep ICE`。可选地，可以在 `refs` "
+"子块中定义起始组态（CFG）或组态态函数（CSF）。所有其他参数都可通过 `%casscf` 中的 'CI' 子块访问。程序还支持以 [ICE "
+"作为参考波函数的 FIC-NEVPT2 "
+"计算](sec:modelchemistries.nevpt2.ice)。{cite}`guo_icenevpt2_2025`"
+
+#: ../../source/contents/modelchemistries/iceci.md:767
+msgid ""
+"The entire remaining input is the one for standard CASSCF calculations. In "
+"this way one can do CASSCF calculations with very large active space in "
+"reasonable turnaround times. We have not observed convergence problems that "
+"are worse than in the standard CASSCF procedure. The results in "
+"{numref}`icecifig:casdevs-energies` show that the deviations from regular "
+"CASSCF energies are very small. The largest deviation observed for "
+"C$_{\\mathrm{2} }$H$_{\\mathrm{4} }$ is on the order of 0.2 mEh, which "
+"appears acceptable. Note that the [CASSCF "
+"tutorial](https://orcaforum.kofo.mpg.de/filebase/index.php?file/55-casscf-"
+"tutorial/) also covers larger examples and excitations energies computed "
+"with the ICE-CI as CI solver."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/iceci.md:780
+msgid ""
+"Deviations of ICE-SCF from CASSCF energies for a selection of molecules "
+"(standard truncation parameters $T_{\\text{gen} } = 10^{-4}$ and "
+"$T_{\\text{var} } = 10^{-11}$)"
+msgstr ""
+"对所选的一组分子，ICE-SCF 相对 CASSCF 能量的偏差（标准截断参数 $T_{\\text{gen} } = 10^{-4}$ 和 "
+"$T_{\\text{var} } = 10^{-11}$）"
+
+#: ../../source/contents/modelchemistries/iceci.md:786
+#, python-brace-format
+msgid ""
+"Since CASSCF is fully variational, it is possible to optimize geometries "
+"with that procedure. It is our experience so far, that the ICE-SCF "
+"geometries are virtually indistinguishable from CASSCF geometries (an "
+"example is shown in {numref}`icecifig:casdevs-geometries`)."
+msgstr ""
+"由于 CASSCF 是完全变分的，可以用该过程优化几何结构。就我们迄今为止的经验而言，ICE-SCF 几何结构与 CASSCF "
+"几何结构几乎无法区分（示例见 {numref}`icecifig:casdevs-geometries`）。"
+
+#: ../../source/contents/modelchemistries/iceci.md:794
+msgid ""
+"CASSCF and ICE-SCF optimized geometries for methylene and ozone (cc-pVDZ "
+"basis set, default parameters)."
+msgstr "亚甲基和臭氧的 CASSCF 与 ICE-SCF 优化几何结构（cc-pVDZ 基组，默认参数）。"
+
+#: ../../source/contents/modelchemistries/iceci.md:800
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/modelchemistries/iceci.md:802
+msgid ""
+"For completeness, the parameters that can be specified in the input block "
+"are summarized below:"
+msgstr "为完整起见，下面总结了可以在输入块中指定的参数："
+
+#: ../../source/contents/modelchemistries/iceci.md:853
+msgid "A Technical Note: `orcacclib`"
+msgstr "技术说明：`orcacclib`"
+
+#: ../../source/contents/modelchemistries/iceci.md:855
+msgid ""
+"We should finally mention a technical aspect. The CI procedure in ICE-CI is "
+"based around the so-called one particle coupling coefficients"
+msgstr "最后还应提及一个技术细节。ICE-CI 中的 CI 过程围绕所谓的单粒子耦合系数构建"
+
+#: ../../source/contents/modelchemistries/iceci.md:858
+#, python-brace-format
+msgid "A_{pq}^{IJ} = \\left< I | E_p^q | J \\right>"
+msgstr "A_{pq}^{IJ} = \\left< I | E_p^q | J \\right>"
+
+#: ../../source/contents/modelchemistries/iceci.md:860
+#, python-brace-format
+msgid ""
+"where $A_{pq}^{IJ}$ is a coupling coefficient, $I$ and $J$ are configuration"
+" state functions (CSFs) and $E_p^q$ is the spin-free excitation operator "
+"that promotes an electron from orbital $p$ to orbital $q$. The values of "
+"these coupling coefficients only depend on the logical relationship between "
+"the CSFs $I$ and $J$ but not on the absolute values of $I$, $J$, $p$, $q$. "
+"In fact, they only depend on the number of unpaired electrons in $I$ and the"
+" total spin $S$ that both CSFs refer to. Hence, prototype coefficients can "
+"be pre-tabulated. This is normally done in a CI run at the beginning of the "
+"run. However, in ICE-CI it may have to be repeated several dozen times and "
+"for large numbers of open shells (say 14), the process is time and memory "
+"consuming."
+msgstr ""
+"其中 $A_{pq}^{IJ}$ 是耦合系数，$I$ 和 $J$ 是组态态函数（CSF），$E_p^q$ 是把电子从轨道 $p$ 激发到轨道 $q$ "
+"的无自旋激发算符。这些耦合系数的取值只取决于 CSF $I$ 与 $J$ 之间的逻辑关系，而不取决于 $I$、$J$、$p$、$q$ "
+"的绝对取值。实际上，它们只取决于 $I$ 中未配对电子的数目以及两个 CSF 所共同对应的总自旋 $S$。因此，原型系数可以预先制表。这通常在 CI "
+"计算开始时完成。然而，在 ICE-CI 中这一步可能需要重复数十次，而对于大量开壳层（例如 14 个）的情形，该过程既耗时又耗内存。"
+
+#: ../../source/contents/modelchemistries/iceci.md:873
+msgid ""
+"In order to ease the computational burden, we have provided a small utility "
+"program that tabulates the coupling coefficients for a given total spin $S$ "
+"(rather the multiplicity $M = 2S + 1$) and maximum number of open shells. "
+"This program is called `orcacclib`. It is called like:"
+msgstr ""
+"为了减轻计算负担，我们提供了一个小型实用程序，它针对给定的总自旋 $S$（或更准确地说，多重度 $M = 2S + "
+"1$）和最大开壳层数对耦合系数制表。该程序名为 `orcacclib`。调用方式如下："
+
+#: ../../source/contents/modelchemistries/iceci.md:882
+msgid "or - if you want to speed up the generation of the cclib:"
+msgstr "或者——如果想加快 cclib 的生成："
+
+#: ../../source/contents/modelchemistries/iceci.md:888
+msgid ""
+"It will produce a series of files orcacc.el.mult.nopen (electron density "
+"coupling coefficients) and orcacc.sp.mult.nopen (spin-density coupling "
+"coefficients) in the current directory. These files are binary files. They "
+"can be copied to an arbitrary directory. You instruct the program to read "
+"these coefficients (rather than to recalculate them all the time) by setting"
+" the path to this directory:"
+msgstr ""
+"它会在当前目录下生成一系列文件 orcacc.el.mult.nopen（电子密度耦合系数）和 "
+"orcacc.sp.mult.nopen（自旋密度耦合系数）。这些文件是二进制文件，可以复制到任意目录。通过设置该目录的路径，可以指示程序读取这些系数（而不是每次都重新计算）："
+
+#: ../../source/contents/modelchemistries/iceci.md:901
+msgid ""
+"The remaining part of the filename will be automatically added by the "
+"program. This option can save humongous amounts of time. The coupling "
+"coefficient library needs to be made for the desired multiplicities only "
+"once. The practical limit will be 14-16 open shells. If you are running the "
+"calculation on a cluster using some submit script, you have to ensure that "
+"the provided `cclib` path is accessible from the compute node."
+msgstr ""
+"文件名的其余部分会由程序自动添加。此选项可以节省大量的时间。对所需的多重度，耦合系数库只需生成一次。实际的上限约为 14-16 "
+"个开壳层。如果在集群上通过某个提交脚本运行计算，必须确保所提供的 `cclib` 路径可从计算节点访问。"

@@ -1,0 +1,926 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:5
+msgid "Magnetic Properties Through Quasi Degenerate Perturbation Theory"
+msgstr "通过准简并微扰理论计算磁性质"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:8
+msgid "Quasi Degenerate Perturbation Theory (QDPT) in a nutshell"
+msgstr "准简并微扰理论（QDPT）简介"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:10
+msgid ""
+"Quasi Degenerate Perturbation Theory offers a versatile and accurate "
+"approach to  to a number of magnetic properties for basically every "
+"wavefunction-based excited  state method."
+msgstr "准简并微扰理论为几乎所有基于波函数的激发态方法提供了一种通用而精确的处理多种磁性质的途径。"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:14
+#, python-brace-format
+msgid ""
+"In a nutshell, at the non-relativistic limit for every excited state  "
+"single- or multi-reference wavefunction-based method, bearing a CASSCF, "
+"MRCI, or a ROCIS  type of zeroth order wavefunction, one can set up an "
+"excitation problem that is  a combination of the zeroth order wavefunction "
+"and excited spin-adapted  configuration state functions (CSFs) $\\left| "
+"\\Phi_{\\mu}^{SS} \\right \\rangle$."
+msgstr ""
+"简而言之，在非相对论极限下，对于每一种基于波函数的激发态方法——无论单参考还是多参考，只要其零级波函数属于 CASSCF、MRCI 或 ROCIS "
+"类型——都可以建立一个由零级波函数与激发的自旋适配组态态函数（CSFs）$\\left| \\Phi_{\\mu}^{SS} \\right "
+"\\rangle$ 组合而成的激发问题。"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:20
+msgid "That takes the form:"
+msgstr "其形式为："
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:22
+msgid ""
+"\\left| \\Psi_{I}^{SS} \\right\\rangle= \\sum\\nolimits_{\\mu} { C_{\\mu l} "
+"\\left| \\Phi_{\\mu}^{SS} \\right \\rangle }"
+msgstr ""
+"\\left| \\Psi_{I}^{SS} \\right\\rangle= \\sum\\nolimits_{\\mu} { C_{\\mu l} "
+"\\left| \\Phi_{\\mu}^{SS} \\right \\rangle }"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:25
+#, python-brace-format
+msgid ""
+"Here, the upper indices $SS$ stand for a wavefunction of the spin quantum "
+"number $S$ and spin projection $M_{S} = S$. Since the BO Hamiltonian does "
+"not contain any complex-valued operator, the solutions $\\left| "
+"\\Psi_{I}^{SS}\\right\\rangle$ may be chosen to be real-valued."
+msgstr ""
+"这里，上标 $SS$ 表示自旋量子数为 $S$、自旋投影为 $M_{S} = S$ 的波函数。由于 BO 哈密顿量不含任何复值算符，解 $\\left|"
+" \\Psi_{I}^{SS}\\right\\rangle$ 可取为实值。"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:30
+msgid ""
+"Obtaining a solution to the above eigenvalue problem provides the "
+"coefficients with which the CSFs enter into the chosen wavefunction, as well"
+" as the eigenstates  of the spin-free operator. These eigenstates may be "
+"used to expand towards  the respective relativistic eigenstates by setting "
+"up the relevant  quasi-degenerate eigenvalue problem. In fact, the spin-"
+"orbit coupling (SOC) and  spin-spin coupling (SSC) effects along with the "
+"Zeeman interaction can be included by means of the quasi-degenerate "
+"perturbation theory (QDPT). In this approach, the SOC, SSC, and Zeeman "
+"operators are calculated in the basis of pre-selected solutions of the BO "
+"Hamiltonian $\\left\\{{ \\Psi_{I}^{SM} }\\right\\}$."
+msgstr ""
+"求得上述本征值问题的解，即得到 CSFs "
+"进入所选波函数的系数，以及无自旋算符的本征态。通过建立相应的准简并本征值问题，可以用这些本征态向相应的相对论本征态展开。事实上，自旋轨道耦合（SOC）与自旋-"
+"自旋耦合（SSC）效应以及 Zeeman 相互作用都可以通过准简并微扰理论（QDPT）纳入。在该方法中，SOC、SSC 和 Zeeman "
+"算符在预先选定的 BO 哈密顿量解 $\\left\\{{ \\Psi_{I}^{SM} }\\right\\}$ 的基下计算。"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:42
+msgid ""
+"\\left\\langle { \\Psi_{I}^{SM} \\left|{ \\hat{{H} }_{\\text{BO} } +\\hat{{H} }_{\\text{SOC} }\n"
+"+\\hat{{H} }_{\\text{SSC} } +\\hat{{H} }_{\\text{Z} } } \\right|\\Psi_{J}^{{S}'{M}'} }\n"
+"\\right\\rangle=\\delta_{IJ} \\delta_{S{S}'} \\delta_{M{M}'} E_{I}^{\\left( S\n"
+"\\right)} +\\left\\langle { \\Psi_{I}^{SM} \\left|{ \\hat{{H} }_{\\text{SOC} }\n"
+"+\\hat{{H} }_{\\text{SSC} } +\\hat{{H} }_{\\text{Z} } } \\right|\\Psi_{J}^{{S}'{M}'} }\n"
+"\\right\\rangle"
+msgstr ""
+"\\left\\langle { \\Psi_{I}^{SM} \\left|{ \\hat{{H} }_{\\text{BO} } +\\hat{{H} }_{\\text{SOC} }\n"
+"+\\hat{{H} }_{\\text{SSC} } +\\hat{{H} }_{\\text{Z} } } \\right|\\Psi_{J}^{{S}'{M}'} }\n"
+"\\right\\rangle=\\delta_{IJ} \\delta_{S{S}'} \\delta_{M{M}'} E_{I}^{\\left( S\n"
+"\\right)} +\\left\\langle { \\Psi_{I}^{SM} \\left|{ \\hat{{H} }_{\\text{SOC} }\n"
+"+\\hat{{H} }_{\\text{SSC} } +\\hat{{H} }_{\\text{Z} } } \\right|\\Psi_{J}^{{S}'{M}'} }\n"
+"\\right\\rangle"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:49
+msgid ""
+"Diagonalization of this matrix yields the energy levels and eigenvectors of "
+"the coupled states. These eigenvectors in fact represent linear combinations"
+" of the solutions of $\\hat{{H} }_{\\text{BO} }$ with complex coefficients."
+msgstr ""
+"对该矩阵进行对角化，即得到耦合态的能级和本征矢量。这些本征矢量实际上是 $\\hat{{H} }_{\\text{BO} }$ "
+"的解以复系数线性组合而成。"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:54
+#, python-brace-format
+msgid ""
+"The effective one-electron SOC operator in second quantized form can be "
+"written as {cite}`neese2005jchemphys`:"
+msgstr "有效单电子 SOC 算符的二次量子化形式可写为 {cite}`neese2005jchemphys`："
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:57
+msgid ""
+"\\hat{{H} }_{\\text{SOMF} } =\\frac{1}{2}\\sum\\limits_{pq} { z_{pq}^{-}\n"
+"\\hat{{a} }_{p}^{\\uparrow } \\hat{{b} }_{q} +z_{pq}^{+} \\hat{{b} }_{p}^{\\uparrow }\n"
+"\\hat{{a} }_{q} +z_{pq}^{0} \\left[{ \\hat{{a} }_{p}^{\\uparrow } \\hat{{a} }_{q}\n"
+"-\\hat{{b} }_{p}^{\\uparrow } \\hat{{b} }_{q} } \\right]}"
+msgstr ""
+"\\hat{{H} }_{\\text{SOMF} } =\\frac{1}{2}\\sum\\limits_{pq} { z_{pq}^{-}\n"
+"\\hat{{a} }_{p}^{\\uparrow } \\hat{{b} }_{q} +z_{pq}^{+} \\hat{{b} }_{p}^{\\uparrow }\n"
+"\\hat{{a} }_{q} +z_{pq}^{0} \\left[{ \\hat{{a} }_{p}^{\\uparrow } \\hat{{a} }_{q}\n"
+"-\\hat{{b} }_{p}^{\\uparrow } \\hat{{b} }_{q} } \\right]}"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:63
+msgid ""
+"Here, $\\hat{{a} }_{p}^{\\uparrow }$ and $\\hat{{b} }_{p}^{\\uparrow }$ "
+"stand for creation of $\\alpha$ and $\\beta$ electrons, respectively; "
+"$\\hat{{a} }_{p}$ and $\\hat{{b} }_{p}$ represent the corresponding "
+"annihilation operators. The matrix elements $z_{pq}^{-} = z_{pq}^{x} - "
+"iz_{pq}^{y}$, $z_{pq}^{+} = z_{pq}^{x} + iz_{pq}^{y}$, and $z_{pq}^{0} = "
+"z_{pq}^{z}$ (upper $x$, $y$, $z$ indices denote the Cartesian components) "
+"are constructed from the matrix elements described in section "
+"{ref}`sec:spectroscopyproperties.epr.d`."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:72
+msgid "In this concept, the SOC Hamiltonian reads:"
+msgstr "在此框架下，SOC 哈密顿量为："
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:74
+msgid ""
+"\\left\\langle {{\\Psi}_I^{SM}\\left|{ \\hat{{H} }_{\\text{SOC} } } \\right|{\\Psi}_J^{S^\\prime M^\\prime}} \\right\\rangle=\n"
+"\\sum_{m=0,\\pm1}\\left(-1\\right) \\left( \\begin{matrix}S^\\prime&1\\\\M^\\prime&m\\\\\\end{matrix} \\left|{\\begin{matrix}\n"
+"S\\\\\n"
+"M\\\\\n"
+"\\end{matrix} } \\right. \\right)\n"
+"\\underset{Y_{II^\\prime}^{SS^\\prime}(m)}{\\underbrace{\\left\\langle {{\\Psi}_I^{SS}||H_{-m}^{SOC}||{\\Psi}_J^{SS}} \\right\\rangle}}"
+msgstr ""
+"\\left\\langle {{\\Psi}_I^{SM}\\left|{ \\hat{{H} }_{\\text{SOC} } } \\right|{\\Psi}_J^{S^\\prime M^\\prime}} \\right\\rangle=\n"
+"\\sum_{m=0,\\pm1}\\left(-1\\right) \\left( \\begin{matrix}S^\\prime&1\\\\M^\\prime&m\\\\\\end{matrix} \\left|{\\begin{matrix}\n"
+"S\\\\\n"
+"M\\\\\n"
+"\\end{matrix} } \\right. \\right)\n"
+"\\underset{Y_{II^\\prime}^{SS^\\prime}(m)}{\\underbrace{\\left\\langle {{\\Psi}_I^{SS}||H_{-m}^{SOC}||{\\Psi}_J^{SS}} \\right\\rangle}}"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:83
+msgid ""
+"where $m$ represents the standard vector operator components. $\\left( "
+"\\begin{matrix}S^\\prime&1\\\\M^\\prime&m\\\\\\end{matrix} "
+"\\left|{\\begin{matrix} S\\\\ M\\\\ \\end{matrix} } \\right. \\right)$ is a "
+"Clebsch–Gordon coefficient that has a single numerical  value that is "
+"tabulated. It satisfies certain selection rules and contains all of the "
+"M-dependence of the SOC matrix elements. The quantity "
+"$Y_{II^\\prime}^{SS^\\prime}(m)$ is a reduced matrix element. It only "
+"depends on the standard components of the two states involved. There are "
+"only three cases of non-zero  $Y_{II^\\prime}^{SS^\\prime}(m)$, which arise "
+"from state pairs that either have the same  total spin or differ by one "
+"unit.{cite}`neese1998inorgchem`"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:95
+msgid "The SSC Hamiltonian reads:"
+msgstr "SSC 哈密顿量为："
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:97
+msgid ""
+"\\hat{{H} }_{\\text{SSC} } =-\\frac{3g_{e}^{2} \\alpha^{2} }{8}\\sum\\limits_{i\\ne j}\n"
+"{\\sum\\limits_{m=0,\\pm 1,\\pm 2} { \\frac{\\left({ -1} \\right)^{m} }{r_{ij}^{5}\n"
+"} } \\left[{ \\mathrm{\\mathbf{r} }_{ij} \\times \\mathrm{\\mathbf{r} }_{ij} }\n"
+"\\right]_{-m}^{\\left( 2 \\right)} \\left[{ \\mathrm{\\mathbf{S} }\\left( i \\right)\\times\n"
+"\\mathrm{\\mathbf{S} }\\left( j \\right)} \\right]}_{m}^{\\left( 2 \\right)}"
+msgstr ""
+"\\hat{{H} }_{\\text{SSC} } =-\\frac{3g_{e}^{2} \\alpha^{2} }{8}\\sum\\limits_{i\\ne j}\n"
+"{\\sum\\limits_{m=0,\\pm 1,\\pm 2} { \\frac{\\left({ -1} \\right)^{m} }{r_{ij}^{5}\n"
+"} } \\left[{ \\mathrm{\\mathbf{r} }_{ij} \\times \\mathrm{\\mathbf{r} }_{ij} }\n"
+"\\right]_{-m}^{\\left( 2 \\right)} \\left[{ \\mathrm{\\mathbf{S} }\\left( i \\right)\\times\n"
+"\\mathrm{\\mathbf{S} }\\left( j \\right)} \\right]}_{m}^{\\left( 2 \\right)}"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:104
+msgid ""
+"For matrix elements between states of the same multiplicity, it can be "
+"simplified to"
+msgstr "对于相同多重度的态之间的矩阵元，它可以简化为"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:107
+msgid ""
+"\\begin{array}{l}\n"
+" \\left\\langle { aSM\\left|{ \\hat{{H} }_{\\text{SSC} } } \\right|a'SM'} \\right\\rangle=\\frac{\\sqrt{ \\left({ S+1} \\right)\\left({ 2S+3} \\right)} }{\\sqrt{ S\\left({2S-1} \\right)} } \\\\\n"
+"\\hspace{2cm}\n"
+"\\times \\sum\\limits_m { \\left({ -1}\n"
+"\\right)^{m} } \\left(\\begin{matrix}{ S'}  & 2  \\\\\n"
+" { M'}  & m\n"
+"\\end{matrix} \\left|{\\begin{matrix}\n"
+" S  \\\\\n"
+" M  \\\\\n"
+"\\end{matrix} } \\right. \\right) \\sum\\nolimits_{pqrs} { D_{pqrs}^{\\left({ -m}\n"
+"\\right)} \\left\\langle { aSS\\left|{ Q_{pqrs}^{0} } \\right|a'SS} \\right\\rangle}\n"
+" \\end{array}"
+msgstr ""
+"\\begin{array}{l}\n"
+" \\left\\langle { aSM\\left|{ \\hat{{H} }_{\\text{SSC} } } \\right|a'SM'} \\right\\rangle=\\frac{\\sqrt{ \\left({ S+1} \\right)\\left({ 2S+3} \\right)} }{\\sqrt{ S\\left({2S-1} \\right)} } \\\\\n"
+"\\hspace{2cm}\n"
+"\\times \\sum\\limits_m { \\left({ -1}\n"
+"\\right)^{m} } \\left(\\begin{matrix}{ S'}  & 2  \\\\\n"
+" { M'}  & m\n"
+"\\end{matrix} \\left|{\\begin{matrix}\n"
+" S  \\\\\n"
+" M  \\\\\n"
+"\\end{matrix} } \\right. \\right) \\sum\\nolimits_{pqrs} { D_{pqrs}^{\\left({ -m}\n"
+"\\right)} \\left\\langle { aSS\\left|{ Q_{pqrs}^{0} } \\right|a'SS} \\right\\rangle}\n"
+" \\end{array}"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:121
+msgid "Here,"
+msgstr "其中，"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:123
+msgid ""
+"Q_{pqrs}^{\\left( 0 \\right)} =\\frac{1}{4\\sqrt 6 }\\left\\{{ E_{pq} \\delta\n"
+"_{sr} -S_{ps}^{z} S_{rq}^{z} +\\frac{1}{2}\\left({ S_{pq}^{z} S_{rs}^{z}\n"
+"-E_{pq} E_{rs} } \\right)} \\right\\}"
+msgstr ""
+"Q_{pqrs}^{\\left( 0 \\right)} =\\frac{1}{4\\sqrt 6 }\\left\\{{ E_{pq} \\delta\n"
+"_{sr} -S_{ps}^{z} S_{rq}^{z} +\\frac{1}{2}\\left({ S_{pq}^{z} S_{rs}^{z}\n"
+"-E_{pq} E_{rs} } \\right)} \\right\\}"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:127
+msgid ""
+"represents the two-electron quintet density. The operators  "
+"$E_{pq}=\\hat{{a} }_{p}^{\\uparrow } \\hat{{a} }_{q} +\\hat{{b} "
+"}_{p}^{\\uparrow } \\hat{{b} }_{q}$ and $S_{pq}^{z} =\\hat{{a} "
+"}_{p}^{\\uparrow } \\hat{{a} }_{q} -\\hat{{b} }_{p}^{\\uparrow } \\hat{{b} "
+"}_{q}$ symbolize the one-electron density operator and the spin density "
+"operator, respectively. The spatial part"
+msgstr ""
+"表示双电子五重态密度。算符 $E_{pq}=\\hat{{a} }_{p}^{\\uparrow } \\hat{{a} }_{q} "
+"+\\hat{{b} }_{p}^{\\uparrow } \\hat{{b} }_{q}$ 和 $S_{pq}^{z} =\\hat{{a} "
+"}_{p}^{\\uparrow } \\hat{{a} }_{q} -\\hat{{b} }_{p}^{\\uparrow } \\hat{{b} "
+"}_{q}$ 分别代表单电子密度算符和自旋密度算符。空间部分"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:134
+msgid ""
+"D_{pqrs}^{\\left( 0 \\right)} =\\frac{1}{\\sqrt 6 }\\iint{ \\varphi_{p}\n"
+"\\left({ \\mathrm{\\mathbf{r} }_{1} } \\right)\\varphi_{r} \\left({ \\mathrm{\\mathbf{r} }_{2}\n"
+"} \\right)}\\frac{3r_{1z} r_{2z} -\\mathrm{\\mathbf{r} }_{1} \\mathrm{\\mathbf{r} }_{2}\n"
+"}{r_{12}^{5} }\\varphi_{q} \\left({ \\mathrm{\\mathbf{r} }_{1} } \\right)\\varphi\n"
+"_{s} \\left({ \\mathrm{\\mathbf{r} }_{2} } \\right)d\\mathrm{\\mathbf{r} }_{1} d\\mathrm{\\mathbf{r} }_{2}"
+msgstr ""
+"D_{pqrs}^{\\left( 0 \\right)} =\\frac{1}{\\sqrt 6 }\\iint{ \\varphi_{p}\n"
+"\\left({ \\mathrm{\\mathbf{r} }_{1} } \\right)\\varphi_{r} \\left({ \\mathrm{\\mathbf{r} }_{2}\n"
+"} \\right)}\\frac{3r_{1z} r_{2z} -\\mathrm{\\mathbf{r} }_{1} \\mathrm{\\mathbf{r} }_{2}\n"
+"}{r_{12}^{5} }\\varphi_{q} \\left({ \\mathrm{\\mathbf{r} }_{1} } \\right)\\varphi\n"
+"_{s} \\left({ \\mathrm{\\mathbf{r} }_{2} } \\right)d\\mathrm{\\mathbf{r} }_{1} d\\mathrm{\\mathbf{r} }_{2}"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:141
+msgid ""
+"denotes the two-electron field gradient integrals. These two-electron "
+"integrals can be evaluated using the RI approximation."
+msgstr "表示双电子场梯度积分。这些双电子积分可以用 RI 近似求值。"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:144
+msgid "Finally, the Zeeman Hamiltonian is included in the form of:"
+msgstr "最后，Zeeman 哈密顿量以下列形式纳入："
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:146
+msgid ""
+"\\hat{{H} }_{\\text{Z} } =\\mu_{B} \\left({ \\mathrm{\\mathbf{\\hat{{L} }} "
+"}+g_{e} \\mathrm{\\mathbf{\\hat{{S} }} }} \\right)\\mathrm{\\mathbf{B} }"
+msgstr ""
+"\\hat{{H} }_{\\text{Z} } =\\mu_{B} \\left({ \\mathrm{\\mathbf{\\hat{{L} }} "
+"}+g_{e} \\mathrm{\\mathbf{\\hat{{S} }} }} \\right)\\mathrm{\\mathbf{B} }"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:149
+msgid ""
+"with $\\mathrm{\\mathbf{\\hat{L} }}$ representing the total orbital momentum"
+" operator, and $\\mathrm{\\mathbf{\\hat{S} }}$ being the total spin "
+"operator."
+msgstr ""
+"其中 $\\mathrm{\\mathbf{\\hat{L} }}$ 是总轨道角动量算符，$\\mathrm{\\mathbf{\\hat{S} }}$"
+" 是总自旋算符。"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:153
+#, python-brace-format
+msgid ""
+"In this concept, the solution of a selected relativistic Hamiltonian "
+"provides access to  numerous magnetic properties, namely EPR properties "
+"({ref}`sec:spectroscopyproperties.properties.eprnmr`) and magnetization and "
+"susceptibility properties ({ref}`sec:modelchemistries.mrci.soc.magnet`). "
+"Additionally, monitoring the impact of an external magnetic field to the "
+"relativistic eigenstates and eigenvectors "
+"({ref}`sec:modelchemistries.mrci.soc.magField`) becomes straightforward."
+msgstr ""
+"在此框架下，求解所选的相对论哈密顿量即可获得众多磁性质，即 EPR "
+"性质（{ref}`sec:spectroscopyproperties.properties.eprnmr`）以及磁化强度和磁化率性质（{ref}`sec:modelchemistries.mrci.soc.magnet`）。此外，监测外磁场对相对论本征态和本征矢量的影响（{ref}`sec:modelchemistries.mrci.soc.magField`）也变得十分直接。"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:159
+msgid ""
+"Collectively within the QDPT framework, the following magnetic properties "
+"become available:"
+msgstr "总体而言，在 QDPT 框架内可获得以下磁性质："
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:161
+msgid "Common QDPT magnetic properties"
+msgstr "常见的 QDPT 磁性质"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:163
+msgid ""
+"(1) g-Tensor/Matrix  \\ (2) D-Tensor/Matrix (Zero Field Splitting, ZFS) \\ "
+"(3) A-Tensor/Matrix (Hyperfine, HFC) \\ (4) Electric Field Gradient  \\ (5) "
+"Magnetization  \\ (6) Susceptibility  \\ (7) Inclusion of Magnetic Fields"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:177
+msgid "Special treatments also include"
+msgstr "特殊处理还包括"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:179
+#, python-brace-format
+msgid ""
+"(8) g-Tensor/Matrix and A-Tensor/Matrix using the 2nd-order sum-over-states "
+"approximation \\ (9) {ref}`sec:spectroscopyproperties.magrelax` "
+"functionality"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:185
+msgid "Magnetic Properties Through the Effective Hamiltonian"
+msgstr "通过有效哈密顿量计算磁性质"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:187
+msgid ""
+"Since both the energies and the wavefunction of the low-lying spin-orbit "
+"states are available, the effective Hamiltonian theory can be used to "
+"extract EPR parameters such as the full g-,  Zero Field Splitting (ZFS)  and"
+" hyperfine A-tensors."
+msgstr ""
+"由于低能自旋轨道态的能量和波函数都是可得的，可以利用有效哈密顿量理论提取 EPR 参数，例如完整的 g 张量、零场分裂（ZFS）张量和超精细 A 张量。"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:192
+msgid ""
+"Provided that the ground state is non-degenerate. By applying this "
+"Hamiltonian on the basis of the model space, i.e. the $|S, M_S\\rangle$ "
+"components of the ground state, the interaction matrix is constructed."
+msgstr "前提是基态非简并。将该哈密顿量作用于模型空间的基——即基态的 $|S, M_S\\rangle$ 分量——即可构造出相互作用矩阵。"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:196
+#, python-brace-format
+msgid ""
+"The construction of effective Hamiltonian relies on the information "
+"contained in both the energies and the wavefunctions of the low-lying spin-"
+"orbit states. Following des Cloizeaux formalism, the effective Hamiltonian "
+"reproduces the energy levels of the \"exact\" Hamiltonian $E_k$ and the "
+"wavefunctions of the low-lying states projected onto the model space "
+"$\\tilde{\\Psi}$:"
+msgstr ""
+"有效哈密顿量的构造依赖于低能自旋轨道态的能量和波函数所包含的信息。按照 des Cloizeaux 形式体系，有效哈密顿量重现\"精确\"哈密顿量的能级"
+" $E_k$，以及低能态波函数在模型空间上的投影 $\\tilde{\\Psi}$："
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:203
+msgid "\\hat{H}_{\\text{eff} }|\\tilde{\\Psi}_{k}\\rangle = E_{k}|\\tilde{\\Psi}_{k}\\rangle"
+msgstr "\\hat{H}_{\\text{eff} }|\\tilde{\\Psi}_{k}\\rangle = E_{k}|\\tilde{\\Psi}_{k}\\rangle"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:205
+msgid ""
+"These projected vectors are then symmetrically orthonormalized resulting in "
+"an Hermitian effective Hamiltonian, which can be written as:"
+msgstr "这些投影矢量随后进行对称正交归一化，得到厄米的有效哈密顿量，可写为："
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:208
+msgid ""
+"\\hat{H}_{\\text{eff} }|\\tilde{\\Psi}\\rangle = \\sum_{k}|S^{-\\frac{1}{2} }\\tilde{\\Psi}_{k}\\rangle\n"
+"E_{k} \\langle S^{-\\frac{1}{2} }\\tilde{\\Psi}_{k}|"
+msgstr ""
+"\\hat{H}_{\\text{eff} }|\\tilde{\\Psi}\\rangle = \\sum_{k}|S^{-\\frac{1}{2} }\\tilde{\\Psi}_{k}\\rangle\n"
+"E_{k} \\langle S^{-\\frac{1}{2} }\\tilde{\\Psi}_{k}|"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:211
+msgid ""
+"The effective interaction matrix obtained by expanding this Hamiltonian into"
+" the basis of determinants belonging to the model space, is then compared to"
+" the matrix resulted from expanding the model Hamiltonian. Based on a "
+"singular value decomposition procedure, all 9 elements of the g-, A- and/or "
+"ZFS-tensors may be extracted."
+msgstr ""
+"将该哈密顿量展开到属于模型空间的行列式基上，得到有效相互作用矩阵，再将其与展开模型哈密顿量所得的矩阵进行比较。基于奇异值分解过程，可以提取 g 张量、A"
+" 张量和/或 ZFS 张量的全部 9 个元素。"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:219
+msgid "QDPT Keywords"
+msgstr "QDPT 关键字"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:221
+msgid ""
+"Starting from ORCA 6.0, the calculation of the magnetic properties through "
+"the  Quasi Degenerate Perturbation Theory (QDPT) in all available "
+"correlation-type modules is unified  and simplified. Following the general "
+"architecture design of ORCA 6.0, the computation  of all the involved "
+"magnetic properties are centrally performed by a driver data structure "
+"called the QDPT Driver. The Driver takes into account all of the specific "
+"variables that are populated by the involved module and proceeds accordingly"
+" to calculate and represent the requested property in a uniform fashion.  "
+"This presently involves the `casscf`, `mrci`, `rocis`, and `lft` modules"
+msgstr ""
+"从 ORCA 6.0 开始，在所有可用的相关类型模块中，通过准简并微扰理论（QDPT）计算磁性质的方式得到了统一和简化。遵循 ORCA 6.0 "
+"的总体架构设计，所有相关磁性质的计算由一个称为 QDPT Driver 的驱动器数据结构集中执行。该 Driver "
+"会考虑所涉模块填入的所有特定变量，并据此以统一的方式计算和呈现所请求的性质。目前这涉及 `casscf`、`mrci`、`rocis` 和 `lft` "
+"模块"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:229
+msgid "In this way,"
+msgstr "这样一来，"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:230
+msgid "the analysis of results from the user's perspective is simplified"
+msgstr "从用户的角度看，结果的分析得以简化"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:231
+msgid "cross-module correlation and comparisons are easily accessible"
+msgstr "跨模块的关联与比较易于实现"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:233
+msgid ""
+"The general keywords that activate the generation of QDPT properties are:"
+msgstr "激活 QDPT 性质生成的一般关键字为："
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:244
+msgid ""
+"Starting from ORCA 6.1, the relativistic bock has a common structure across "
+"the methods that are connected to the  QDPT driver. Hence, `rel` is the "
+"default block name for all connected methods. In the case of the `%mrci` "
+"block, `soc` is an  alternative name to maintain for this release "
+"consistency with the old input relativistic blocks. The `soc` block name  "
+"will be deprecated in the next release, so one is recommended to use the "
+"`rel` block name for requesting QDPT properties."
+msgstr ""
+"从 ORCA 6.1 开始，与 QDPT driver 相连的各方法中的相对论块具有统一的结构。因此，`rel` 是所有相连方法的默认块名。就 "
+"`%mrci` 块而言，`soc` 是为本版本与旧输入相对论块保持一致而保留的替代名称。`soc` 块名将在下一个版本中弃用，因此建议在请求 QDPT "
+"性质时使用 `rel` 块名。"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:249
+msgid "The QDPT keywords are:"
+msgstr "QDPT 关键字为："
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:354
+msgid ""
+"Magnetic Properties with Fully Internally Contracted Multireference Methods "
+"(AUTOCI)"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:356
+msgid ""
+"Starting from ORCA 7.0, the fully internally contracted (FIC) multireference"
+" correlation methods available within the AUTOCI framework are connected to "
+"the common QDPT driver."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:360
+msgid ""
+"This extension enables the computation of relativistic electronic states and"
+" magnetic properties using higher-order treatments of dynamical electron "
+"correlation, including the following methods:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:364
+msgid "FIC-NEVPT2"
+msgstr "FIC-NEVPT2"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:365
+msgid "FIC-NEVPT3"
+msgstr "FIC-NEVPT3"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:366
+msgid "FIC-NEVPT4(SD)"
+msgstr "FIC-NEVPT4(SD)"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:367
+msgid "FIC-MRCI"
+msgstr "FIC-MRCI"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:370
+msgid ""
+"Within this framework, the correlated spin-free electronic states provide "
+"the basis for the construction of the QDPT Hamiltonian, including spin-orbit"
+" coupling (SOC), spin-spin coupling (SSC), and the interaction with an "
+"external magnetic field (Zeeman interaction):"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:375
+msgid ""
+"H_{IJ}^{\\mathrm{QDPT}} =\n"
+"E_I^{\\mathrm{FIC}}\\delta_{IJ}\n"
+"+\n"
+"\\langle \\Psi_I |\n"
+"\\hat{H}_{\\mathrm{SOC}}\n"
+"+\\hat{H}_{\\mathrm{SSC}}\n"
+"+\\hat{H}_{\\mathrm{Zeeman}}\n"
+"|\\Psi_J \\rangle."
+msgstr ""
+"H_{IJ}^{\\mathrm{QDPT}} =\n"
+"E_I^{\\mathrm{FIC}}\\delta_{IJ}\n"
+"+\n"
+"\\langle \\Psi_I |\n"
+"\\hat{H}_{\\mathrm{SOC}}\n"
+"+\\hat{H}_{\\mathrm{SSC}}\n"
+"+\\hat{H}_{\\mathrm{Zeeman}}\n"
+"|\\Psi_J \\rangle."
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:386
+msgid ""
+"Here, $E_I^{\\mathrm{FIC}}$ denotes the energy of the corresponding spin-"
+"free state obtained with the selected AUTOCI correlation method. The "
+"relativistic interaction matrix elements are constructed using the "
+"electronic state and transition density information supplied to the QDPT "
+"driver."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:392
+msgid ""
+"The diagonalization of the resulting QDPT Hamiltonian provides access to the"
+" relativistic eigenvalues and eigenvectors, from which the requested "
+"magnetic and spectroscopic properties are evaluated."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:396
+msgid ""
+"Of particular interest is the possibility of investigating the effect of "
+"higher-order dynamical correlation on magnetic properties, such as:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:399
+msgid "Electronic g-tensors and g-matrices."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:400
+msgid "Zero-field splitting (ZFS) D-tensors."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:401
+msgid "Magnetization."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:402
+msgid "Magnetic susceptibility."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:403
+msgid "Zeeman splitting in external magnetic fields."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:404
+msgid "Magnetic circular dichroism (MCD)."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:406
+msgid ""
+"Higher-order dynamical correlation can substantially modify the relative "
+"energies of the electronic states involved in spin-orbit coupling. "
+"Consequently, methods such as FIC-NEVPT3 and FIC-NEVPT4(SD) can provide "
+"significant corrections to magnetic properties, even when the underlying "
+"CASSCF active space is already converged."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:412
+msgid ""
+"The magnetic properties are requested through the `rel` block within the "
+"`%autoci` input block, following the same input conventions as the other "
+"electronic structure methods connected to the QDPT driver."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:416
+msgid "Input Example: FIC-NEVPT4(SD) g-Tensor and Zero-Field Splitting"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:418
+msgid ""
+"As a simple example, let us consider the oxygen molecule and compute its "
+"magnetic properties using a state-averaged CASSCF(8,6) reference followed by"
+" FIC-NEVPT4(SD)."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:422
+msgid ""
+"Ten triplet and ten singlet electronic states are included in the "
+"calculation. Both spin-orbit and spin-spin coupling contributions are "
+"requested, together with the electronic g-tensor and the zero-field "
+"splitting D-tensor."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:464
+#, python-format
+msgid ""
+"The active-space definition, spin multiplicities and number of roots are "
+"inherited from the `%casscf` block unless explicitly specified within the "
+"`%autoci` block."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:468
+#, python-format
+msgid ""
+"Note that the magnetic properties are requested within the `rel` subblock of"
+" `%autoci` rather than `%casscf`, since the QDPT analysis is to be performed"
+" using the selected AUTOCI correlation treatment."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:472
+msgid "In this example, the following calculations are performed:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:474
+msgid "State-averaged CASSCF orbital optimization."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:475
+msgid ""
+"FIC-NEVPT4(SD) correlation treatment of the selected electronic states."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:476
+msgid "Construction and diagonalization of the SOC Hamiltonian."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:477
+msgid "Evaluation of the SOC contributions to the magnetic properties."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:478
+msgid "Inclusion of the spin-spin coupling contributions."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:479
+msgid "Evaluation of the combined SOC and SSC magnetic properties."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:481
+msgid ""
+"The same input can be used to investigate the dependence of the magnetic "
+"properties on the level of dynamical correlation by replacing"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:488
+msgid "with, for example,"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:494
+msgid "or"
+msgstr "或"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:500
+msgid ""
+"Alternatively, a fully internally contracted configuration interaction "
+"treatment can be requested using"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:507
+msgid ""
+"This allows for a systematic investigation of the convergence of excitation "
+"energies and magnetic properties with respect to the active space and the "
+"level of dynamical electron correlation."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:511
+msgid "Magnetization and Magnetic Susceptibility with AUTOCI"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:513
+msgid ""
+"As in the other modules connected to the QDPT driver, magnetization and "
+"magnetic susceptibility can be requested by extending the `rel` block of the"
+" AUTOCI input as follows:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:559
+msgid ""
+"The organization of the magnetic properties calculation and the "
+"corresponding output follow the common QDPT conventions described in the "
+"following section."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:563
+msgid ""
+"NOTE: As for all QDPT calculations, particular attention should be paid to "
+"the selection of the active space, the spin multiplicities and the number of"
+" electronic states included in the state-interaction procedure. Convergence "
+"of the spin-free electronic energies alone does not necessarily guarantee "
+"convergence of the magnetic properties."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:569
+msgid ""
+"The AUTOCI interface to the QDPT driver is not restricted to complete "
+"active-space reference wave functions. RAS, ORMAS and individually selected "
+"reference configurations can also be employed, allowing the relativistic "
+"treatment of specifically selected electronic excitation manifolds."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:575
+#, python-brace-format
+msgid ""
+"For further details on the definition of incomplete active spaces and their "
+"combination with optical and magnetic properties, we refer to "
+"{ref}`sec:modelchemistries.autoci.incomplete_active_spaces`."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:581
+msgid "Organization of QDPT Magnetic Properties Computation"
+msgstr "QDPT 磁性质计算的组织"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:584
+msgid ""
+"The organization of the QDPT magnetic properties calculation is common to "
+"all electronic structure methods connected to the QDPT driver, including "
+"CASSCF, NEVPT2, RASCI, MRCI, ROCIS, LFT and the fully internally contracted "
+"multireference correlation methods available within AUTOCI."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:589
+msgid ""
+"In a first step, the spin-orbit coupling contributions are evaluated and the"
+" QDPT Hamiltonian is constructed using the spin-free electronic energies and"
+" the corresponding relativistic interaction matrix elements provided by the "
+"selected electronic structure method."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:594
+msgid ""
+"For the AUTOCI methods, the diagonal energies correspond to the selected "
+"fully internally contracted multireference correlation treatment, such as "
+"FIC-NEVPT2, FIC-NEVPT3, FIC-NEVPT4(SD) or FIC-MRCI."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:598
+msgid ""
+"The subsequent diagonalization, analysis of relativistic eigenstates, and "
+"calculation of magnetic and spectroscopic properties follow the same general"
+" procedure across all connected methods."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:613
+msgid ""
+"Initially, the SOC part to the splitting is calculated. Firstly, the "
+"diagonal (with respect to the spin) matrix element type of"
+msgstr "首先，计算对分裂的 SOC 部分。第一步，先对（就自旋而言）对角型的矩阵元"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:616
+msgid ""
+"$\\left\\langle { \\Psi_{I} } \\right|\\sum\\limits_{pq} { "
+"\\mathrm{\\mathbf{z} }_{pq}^{x} S_{pq}^{z} } \\left| \\Psi_{J} "
+"\\right\\rangle$, $\\left\\langle { \\Psi_{I} } \\right|\\sum\\limits_{pq} {"
+" \\mathrm{\\mathbf{z} }_{pq}^{y} S_{pq}^{z} } \\left| \\Psi_{J} "
+"\\right\\rangle$, $\\left\\langle { \\Psi_{I} } \\right|\\sum\\limits_{pq} {"
+" \\mathrm{\\mathbf{z} }_{pq}^{z} S_{pq}^{z} } \\left| \\Psi_{J} "
+"\\right\\rangle$"
+msgstr ""
+"$\\left\\langle { \\Psi_{I} } \\right|\\sum\\limits_{pq} { "
+"\\mathrm{\\mathbf{z} }_{pq}^{x} S_{pq}^{z} } \\left| \\Psi_{J} "
+"\\right\\rangle$, $\\left\\langle { \\Psi_{I} } \\right|\\sum\\limits_{pq} {"
+" \\mathrm{\\mathbf{z} }_{pq}^{y} S_{pq}^{z} } \\left| \\Psi_{J} "
+"\\right\\rangle$, $\\left\\langle { \\Psi_{I} } \\right|\\sum\\limits_{pq} {"
+" \\mathrm{\\mathbf{z} }_{pq}^{z} S_{pq}^{z} } \\left| \\Psi_{J} "
+"\\right\\rangle$"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:624
+msgid "are evaluated between states of the same multiplicity and"
+msgstr "在相同多重度的态之间求值，而"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:626
+msgid ""
+"$\\left\\langle { \\Psi_{I} } \\right|\\sum\\limits_{pq} { "
+"\\mathrm{\\mathbf{z} }_{pq}^{x} S_{pq}^{+} } \\left| \\Psi_{J} "
+"\\right\\rangle$, $\\left\\langle { \\Psi_{I} } \\right|\\sum\\limits_{pq} {"
+" \\mathrm{\\mathbf{z} }_{pq}^{y} S_{pq}^{+} } \\left| \\Psi_{J} "
+"\\right\\rangle$, $\\left\\langle { \\Psi_{I} } \\right|\\sum\\limits_{pq} {"
+" \\mathrm{\\mathbf{z} }_{pq}^{z} S_{pq}^{+} } \\left| \\Psi_{J} "
+"\\right\\rangle$"
+msgstr ""
+"$\\left\\langle { \\Psi_{I} } \\right|\\sum\\limits_{pq} { "
+"\\mathrm{\\mathbf{z} }_{pq}^{x} S_{pq}^{+} } \\left| \\Psi_{J} "
+"\\right\\rangle$, $\\left\\langle { \\Psi_{I} } \\right|\\sum\\limits_{pq} {"
+" \\mathrm{\\mathbf{z} }_{pq}^{y} S_{pq}^{+} } \\left| \\Psi_{J} "
+"\\right\\rangle$, $\\left\\langle { \\Psi_{I} } \\right|\\sum\\limits_{pq} {"
+" \\mathrm{\\mathbf{z} }_{pq}^{z} S_{pq}^{+} } \\left| \\Psi_{J} "
+"\\right\\rangle$"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:634
+msgid "between states of different multiplicities."
+msgstr "在具有不同多重度的态之间求值。"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:637
+msgid "Requesting `PrintLevel > 3` prints this table:"
+msgstr "请求 `PrintLevel > 3` 将打印此表："
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:668
+msgid "Next, the non-zero SOC Matrix Elements will be printed"
+msgstr "接下来，将打印非零 SOC 矩阵元"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:701
+msgid "followed by the printing of the SOC Hamiltonian"
+msgstr "随后打印 SOC 哈密顿量"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:712
+msgid ""
+"Finally, the relativistically corrected eigenvalues and eigenvectors are "
+"printed"
+msgstr "最后，打印经相对论校正的本征值和本征矢量"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:748
+msgid "Now, all relevant QDPT properties are calculated and printed:"
+msgstr "至此，所有相关的 QDPT 性质都会被计算并打印："
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:756
+msgid "(1) For g-Tensor/Matrix"
+msgstr "(1) 对于 g 张量/矩阵"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:763
+msgid ""
+"(2) For ZFS (D-Tensor/Matrix) on the basis of the 2nd-order and Effective "
+"Hamiltonian approximations"
+msgstr "(2) 对于 ZFS（D 张量/矩阵），基于二阶近似和有效哈密顿量近似"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:775
+msgid "(3) For HFC (A-Tensor/Matrix)"
+msgstr "(3) 对于 HFC（A 张量/矩阵）"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:782
+msgid ""
+"In the CASSCF and LFT modules, one may request the A-Matrix using, for "
+"example:"
+msgstr "在 CASSCF 和 LFT 模块中，例如可以按如下方式请求 A 矩阵："
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:788
+msgid "If requested, one can specify isotopes for the calculations"
+msgstr "如有请求，还可以在计算中指定同位素"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:810
+msgid "(4) For Electric Field Gradient Tensor"
+msgstr "(4) 对于电场梯度张量"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:817
+msgid "(5) & (6) For Magnetization/Susceptibility"
+msgstr "(5) 和 (6) 对于磁化强度/磁化率"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:824
+msgid "(7) For External Magnetic Fields Contributions"
+msgstr "(7) 对于外磁场贡献"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:839
+#, python-brace-format
+msgid ""
+"Following this, all relativistically corrected optical spectra are printed "
+"under the same correction scheme (as Discussed in "
+"{ref}`sec:spectroscopyproperties.ops`)."
+msgstr ""
+"随后，所有经相对论校正的光学光谱都在同一校正方案下打印（如 {ref}`sec:spectroscopyproperties.ops` 中所述）。"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:854
+msgid ""
+"(8) Sum-over-states g- and A-tensors/matrices (for now, available only in "
+"CASSCF and MRCI) get printed in much the same way as those of the Effective "
+"Hamiltonian. The main difference here is the designator:"
+msgstr ""
+"(8) 态求和 g 张量与 A 张量/矩阵（目前仅在 CASSCF 和 MRCI "
+"中可用）的打印方式与有效哈密顿量的结果基本相同。这里的主要区别在于标识符："
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:861
+msgid "The matrix elements that are used in the summation are printed after"
+msgstr "求和中所用的矩阵元在以下内容之后打印："
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:867
+msgid ""
+"The g-tensor additionally prints out the contribution of each state to the "
+"`g(OZ/SOC)` term."
+msgstr "g 张量还会额外打印每个态对 `g(OZ/SOC)` 项的贡献。"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:876
+#, python-brace-format
+msgid ""
+"Note that for CASSCF, {ref}`sec:spectroscopyproperties.casscfresp` without "
+"the orbital response is equivalent  to the sum-over-states when including "
+"all states. As such, the main draw of the sum-over-states is this state-by-"
+"state breakdown."
+msgstr ""
+"请注意，对于 CASSCF，不含轨道响应的 {ref}`sec:spectroscopyproperties.casscfresp` "
+"在包含所有态时与态求和等价。因此，态求和的主要吸引力就在于这种逐态分解。"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:881
+msgid ""
+"If the SSC is requested, Spin-Spin Coupling contributions will be generated "
+"in a second step and will be added to the SOC Hamiltonian to generate "
+"SOC+SSC contributions"
+msgstr "如果请求 SSC，自旋-自旋耦合贡献将在第二步生成，并被加到 SOC 哈密顿量上以产生 SOC+SSC 贡献"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:889
+msgid ""
+"The program will then undergo the exact same analysis as above, printing the"
+" SOC+SSC analysis."
+msgstr "随后程序将进行与上文完全相同的分析，打印 SOC+SSC 分析。"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:920
+msgid "This is done for both the magnetic properties, e.g. the ZFS,"
+msgstr "无论是磁性质（例如 ZFS），"
+
+#: ../../source/contents/spectroscopyproperties/qdpt_magnetic_properties.md:929
+msgid "as well as the optical properties"
+msgstr "还是光学性质，都会执行这一处理。"

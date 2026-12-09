@@ -1,0 +1,84 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/spectroscopyproperties/dftmrci.md:5
+msgid "DFT/MRCI"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/dftmrci.md:8
+msgid ""
+"The DFT/MRCI interface is no longer maintained. You can use it as is, but"
+" we do not offer support for it nor guarantee the correctness of results "
+"produced with the interface."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/dftmrci.md:12
+#, python-brace-format
+msgid ""
+"`DFT/MRCI` (density functional theory/multireference configuration "
+"interaction) is a method originally developed by Waletzke and Grimme "
+"{cite}`Grimme1999jcp`, and later extended by Marian and "
+"coworkers.{cite}`Marian2019wcms` The DFT/MRCI program and a user manual "
+"are distributed by the Marian group on their homepage{cite}`dftmrci` and "
+"are available upon request.  ORCA provides an interface for the DFT/MRCI "
+"program, and writes all files needed for the subsequent DFT/MRCI "
+"calculation to the working directory.    To request this write-out, you "
+"can use the `dftmrci` keyword:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/dftmrci.md:23
+msgid ""
+"This will produce a `*.DFTMRCI.inp` input file and the `*.bkji` file "
+"containing transformed three-index integrals expected by the DFT/MRCI "
+"program."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/dftmrci.md:25
+msgid "Further Notes"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/dftmrci.md:27
+msgid ""
+"It is necessary to declare a RI-C fitting basis (here: `def2-SVP/C`) for "
+"this run, when the `DFTMRCI` keyword is given."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/dftmrci.md:28
+msgid ""
+"The DFT/MRCI interface runs in serial and does not benefit from "
+"increasing the number of MPI cores. For large molecules (and basis sets),"
+" you should expect long runtimes."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/dftmrci.md:29
+#, python-brace-format
+msgid ""
+"The DFT/MRCI Hamiltonians are parametrized for the "
+"BHLYP{cite}`becke1993chem1` functional."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/dftmrci.md:30
+msgid ""
+"Only the intermediates generated from a restricted calculation (`RKS`) "
+"should be used."
+msgstr ""
+

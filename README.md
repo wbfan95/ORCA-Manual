@@ -14,9 +14,11 @@ Reproducible Sphinx source mirror, verification suite, and localization-ready bu
 
 | Path | Purpose |
 | :--- | :--- |
-| `.readthedocs.yaml` | ReadTheDocs v2 build config (`ubuntu-24.04`, Python `3.12`, `requirements-docs.txt`) |
+| `.readthedocs.yaml` | ReadTheDocs v2 build config (`ubuntu-24.04`, Python `3.12`, `pre_build` `.po` -> `.mo` compile) |
+| `.github/workflows/docs-build.yml` | Deterministic GitHub Actions CI: POT extraction, `check_translation.py`, EN + `zh_CN` HTML builds, 0-warning checks |
+| `.env.example` | Placeholder template for `GOOGLE_CLOUD_KEY` (Gemini Developer API) and optional `GEMINI_MODEL` |
 | `requirements-docs.txt` | Pinned Sphinx/MyST/Furo/bibtex/intl runtime dependencies for RTD & local builds |
-| `requirements-tools.txt` | Additional crawler/HTML-parsing dependencies (`beautifulsoup4`, `requests`) |
+| `requirements-tools.txt` | Additional crawler/HTML/PO tooling dependencies (`beautifulsoup4`, `requests`, `polib`) |
 | `docs/source/conf.py` | Sphinx config, MyST extensions, custom lexers, `READTHEDOCS_LANGUAGE` & XeLaTeX hooks |
 | `docs/source/_static/css/custom.css` | Custom Furo theme CSS overrides |
 | `tools/upstream_config.py` | Shared paths, upstream URL, static assets, and `HAND_MAINTAINED_SOURCE_FILES` |
@@ -97,21 +99,50 @@ Offline rebuild from an already populated `upstream/` cache:
 - `2`: upstream changed (trigger `sync_upstream.py --build --verify` and open a PR updating `docs/source/` and `upstream_manifest.json`)
 - `1`: network/check error
 
-### Localization (`sphinx-intl` + Google Translation API)
+### Localization & Translation (`zh_CN`)
 
-`docs/source/conf.py` already configures `gettext_compact = False`, `locale_dirs = ["../locale"]`, and maps `READTHEDOCS_LANGUAGE=zh*` to `language = "zh_CN"` (plus `orca_zh` / `orca_en` Sphinx tags).
+`docs/source/conf.py` configures `gettext_compact = False`, `locale_dirs = ["../locale"]`, and maps `READTHEDOCS_LANGUAGE=zh*` to `language = "zh_CN"` (activating `orca_zh` / `orca_en` Sphinx tags).
 
-1. Extract `.pot` templates:
+#### Terminology & Localization Assets
+
+- **Terminology (`docs/terms/`, `tools/export_glossary.py`)**: `docs/terms/glossary_orca7.csv` (master glossary), `docs/terms/glossary_llm.json`, `docs/terms/glossary_google_v3.csv`, and `docs/terms/property_reference_zh.json`, regenerated via `tools/export_glossary.py`.
+- **Localization layout & guides (`docs/locale/`)**:
+  - `docs/locale/zh_CN/LC_MESSAGES/*.po` (`148` `.po` catalogs; `19,297 / 26,799` entries = `72.0%` migrated from ORCA 6)
+  - `docs/locale/PROGRESS.md` (auto-generated chapter completion summary)
+  - `docs/locale/fuzzy_tm.jsonl` (fuzzy translation memory candidates for review)
+  - `docs/locale/TERMINOLOGY_DECISIONS.md` and `docs/locale/TRANSLATION_GUIDE.md`
+  - Binary `.mo` files (`docs/locale/**/*.mo`) and scratch exports (`docs/locale/_work/`) are gitignored; ReadTheDocs compiles `.po` -> `.mo` automatically via `build.jobs.pre_build` in `.readthedocs.yaml`.
+
+#### Translation & QA CLI Workflow
+
+1. **Migrate ORCA 6 `.po` catalogs into ORCA 7 `.pot`**:
    ```powershell
-   .venv\Scripts\python.exe -m sphinx -b gettext docs/source docs/_build/gettext
+   .venv\Scripts\python.exe tools/migrate_orca6_po.py
    ```
-2. Initialize or update language `.po` catalogs (e.g., `zh_CN`):
+2. **Manage incremental batches (`tools/po_workflow.py`)**:
    ```powershell
-   .venv\Scripts\sphinx-intl.exe update -p docs/_build/gettext -d docs/locale -l zh_CN
+   .venv\Scripts\python.exe tools/po_workflow.py stats
+   .venv\Scripts\python.exe tools/po_workflow.py export_many   # or: export / import / compile
    ```
-3. Translate empty `msgstr` entries in `docs/locale/zh_CN/LC_MESSAGES/**/*.po` via a translation script (e.g., Google Cloud Translation API while preserving MyST roles/directives, math, and inline code), then build localized HTML:
+3. **LLM-assisted translation (`tools/translate_po.py`)**:
+   Copy `.env.example` to `.env` (never commit `.env`) and set your Gemini Developer API key `GOOGLE_CLOUD_KEY` (and optional `GEMINI_MODEL`).
    ```powershell
-   .venv\Scripts\python.exe -m sphinx -b html -D language=zh_CN docs/source docs/_build/html_zh
+   # Preview payload without API calls
+   .venv\Scripts\python.exe tools/translate_po.py --po contents/preface/foreword.po --dry-run
+
+   # Translate using fuzzy TM hints where available
+   .venv\Scripts\python.exe tools/translate_po.py --po contents/preface/foreword.po --use-fuzzy-tm
+   ```
+4. **Validate PO/MO/HTML parity & update progress (`tools/check_translation.py`)**:
+   ```powershell
+   .venv\Scripts\sphinx-intl.exe build -d docs/locale
+   .venv\Scripts\python.exe tools/check_translation.py --allow-untranslated --write-progress
+   ```
+5. **Build English & Chinese HTML locally** (and verify both in GitHub Actions via `.github/workflows/docs-build.yml`):
+   ```powershell
+   .venv\Scripts\python.exe -m sphinx -b html docs/source docs/_build/html -w docs/_build/warnings_en.txt
+   $env:READTHEDOCS_LANGUAGE="zh_CN"; .venv\Scripts\python.exe -m sphinx -b html docs/source docs/_build/html_zh -w docs/_build/warnings_zh.txt
+   .venv\Scripts\python.exe tools/check_translation.py --allow-untranslated --html
    ```
 
 ### XeLaTeX PDF Generation

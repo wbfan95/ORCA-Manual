@@ -1,0 +1,789 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:4
+msgid "Electrical Properties"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:6
+#, python-brace-format, python-format
+msgid ""
+"Electric dipole and quadrupole moments and electric polarizabilities can be "
+"requested through the `%elprop` input block. The response equations depend "
+"on the electronic-structure method: CP-SCF for HF and DFT "
+"({ref}`sec:essentials.cpscf`), CP-CASSCF for CASSCF "
+"({ref}`sec:spectroscopyproperties.casscfresp`), and coupled-cluster response"
+" equations for the AUTOCI methods "
+"({ref}`sec:modelchemistries.autoci.autociresp`)."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:15
+msgid ""
+"For a fixed electronic-structure method, analytic response avoids the "
+"finite-field step-size error of numerical differentiation. Numerical "
+"derivatives require tightly converged electronic equations and a suitable "
+"field increment. A large increment increases truncation error; a very small "
+"increment amplifies numerical noise."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:22
+msgid ""
+"Details on the respective calculations are given in the following chapters."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:28
+msgid "Electric Moments and Polarizabilities"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:30
+#, python-format
+msgid ""
+"A few basic electric properties can be calculated in ORCA although this has "
+"never been a focal point of development. The properties can be accessed "
+"straightforwardly through the `%elprop` block:"
+msgstr "ORCA 可以计算一些基本的电学性质，尽管这从来不是开发的重点。这些性质可以通过 `%elprop` 块直接获取："
+
+#: ../../source/contents/spectroscopyproperties/electric.md:62
+#, python-brace-format
+msgid ""
+"The polarizability (dipole-dipole, dipole-quadrupole, quadrupole-quadrupole)"
+" is calculated analytically through the coupled-perturbed SCF equations for "
+"HF and DFT runs ({ref}`sec:essentials.cpscf`) and through the CP-CASSCF "
+"equations for CASSCF runs ({ref}`sec:spectroscopyproperties.casscfresp`). "
+"Analytic static polarizabilities are also available for AUTOCI CC2, CCSD, "
+"CCSD(T) and CC3, with RHF and UHF references (see "
+"{ref}`sec:spectroscopyproperties.elprop.autoci`), RI-MP2 and DLPNO-MP2, and "
+"double-hybrid DFT methods. For canonical MP2 one can use AUTOCI for analytic"
+" calculations or differentiate the analytical dipole moment calculated with "
+"relaxed densities, subject to the frozen-core restriction described below. "
+"Methods without analytic response require numerical differentiation."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:103
+msgid "As expected the polarizability tensor is isotropic."
+msgstr "如预期的那样，极化率张量是各向同性的。"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:105
+msgid ""
+"Dipole-quadrupole polarizability tensors are printed as a list of 18 "
+"different components, with the first index running over x,y,z and the second"
+" index running over xx,yy,zz,xy,xz,yz. This is known as the \"pure "
+"Cartesian\" version of the tensor, although other conventions may exist in "
+"the literature that differ from the ORCA values by a constant factor."
+msgstr ""
+"偶极-四极极化率张量以 18 个不同分量的列表形式打印，第一个指标遍历 x,y,z，第二个指标遍历 "
+"xx,yy,zz,xy,xz,yz。这称为张量的\"纯笛卡尔\"（pure Cartesian）版本，不过文献中可能存在与 ORCA "
+"值相差一个常数因子的其他约定。"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:141
+#, python-brace-format
+msgid ""
+"After this, the \"traceless\" version of the tensor is printed, which is "
+"usually denoted by $A_{x,xx}, A_{x,xy}$ etc. in the literature "
+"{cite}`McLean1967JCP,Pedersen2011JCC,Yan2020CTP`. This is the preferred "
+"format for reporting dipole-quadrupole polarizability tensors. Certain "
+"references use the opposite sign convention than reported here, but "
+"generally the conventions of traceless polarizability tensors are more "
+"unified than those of pure Cartesian polarizability tensors."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:177
+#, python-brace-format
+msgid ""
+"The quadrupole-quadrupole polarizability tensor is similarly printed in both"
+" the pure Cartesian and traceless forms. Again, the traceless form (usually "
+"denoted as $C_{xx,xx}, C_{xx,xy}$ etc. "
+"{cite}`McLean1967JCP,Pedersen2011JCC,Yan2020CTP`) is the preferred format "
+"for reporting."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:240
+#, python-brace-format, python-format
+msgid ""
+"**Like the quadrupole moments themselves, the dipole-quadrupole and "
+"quadrupole-quadrupole polarizabilities depend on the gauge origin of the "
+"`%elprop` module. The latter can be changed using the `Origin` keyword in "
+"`%elprop`; see section {ref}`sec:spectroscopyproperties.elprop`.**"
+msgstr ""
+"**与四极矩本身一样，偶极-四极和四极-四极极化率依赖于 `%elprop` 模块的规范原点。后者可以用 `%elprop` 中的 `Origin` "
+"关键字更改；参见 {ref}`sec:spectroscopyproperties.elprop` 一节。**"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:245
+msgid "RI-Transformed Integrals for Electric Response"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:247
+msgid ""
+"For HF and DFT polarizabilities, the CP-SCF response equations may be solved"
+" with integral-direct, conventional RI, or RI-transformed MO intermediates. "
+"In particular, `RITrafo(CPSCF)` (synonym `RI4IndexMO(CPSCF)`) selects RI-"
+"approximated four-index MO integrals, which can be reused for several "
+"perturbations or response iterations. This may be especially efficient for "
+"medium-sized systems. The `RI3IndexMO` alternative keeps the metric-"
+"orthogonalized three-index MO integrals rather than constructing the four-"
+"index blocks and can reduce storage at the expense of additional "
+"contractions. The unqualified `RI3IndexMO` flag applies to other response "
+"tasks as well."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:258
+msgid "For example:"
+msgstr "例如："
+
+#: ../../source/contents/spectroscopyproperties/electric.md:273
+#, python-brace-format
+msgid ""
+"The task-specific `RI3IndexMO(CPSCF)` has a known input-parser inconsistency"
+" in one response consumer; use the unqualified `RI3IndexMO` setting instead "
+"if its broader scope is acceptable. The four-index task-specific option is "
+"unaffected. See {ref}`sec:essentials.cpscf.ritrafo` and "
+"{ref}`sec:essentials.ri.ritrafo` for details."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:281
+msgid "Coupled-cluster moments and static polarizabilities"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:283
+#, python-brace-format
+msgid ""
+"AUTOCI provides dipole and quadrupole moments at the CC2, CCSD, CCSD(T), CC3"
+" and CCSDT levels with RHF or UHF references. Static dipole polarizabilities"
+" in the length and velocity gauges, and static dipole–quadrupole and "
+"quadrupole–quadrupole polarizabilities, are available at CC2, CCSD, CCSD(T) "
+"and CC3. The method coverage is summarized in "
+"{ref}`sec:modelchemistries.autoci.autociresp`."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:290
+#, python-brace-format
+msgid ""
+"For a static electric field $\\mathbf{F}$ at fixed nuclear geometry, the "
+"length-gauge dipole polarizability is"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:293
+msgid ""
+"\\alpha_{ij}=-\\left.\\frac{\\mathrm{d}^2E}\n"
+"{\\mathrm{d}F_i\\,\\mathrm{d}F_j}\\right|_{\\mathbf{F}=0}."
+msgstr ""
+"\\alpha_{ij}=-\\left.\\frac{\\mathrm{d}^2E}\n"
+"{\\mathrm{d}F_i\\,\\mathrm{d}F_j}\\right|_{\\mathbf{F}=0}."
+
+#: ../../source/contents/spectroscopyproperties/electric.md:298
+msgid ""
+"The following input requests moments and length-gauge multipole "
+"polarizabilities from an orbital-relaxed CCSD calculation:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:322
+#, python-brace-format, python-format
+msgid ""
+"`PolarVelocity true` in the `%elprop` block requests the static velocity-"
+"gauge dipole polarizability. `Density Unrelaxed` selects an orbital-"
+"unrelaxed calculation, while `Density Relaxed` includes the response of the "
+"HF orbitals. The CC2/CC3 unrelaxed formulation is currently disabled because"
+" of the known bug described in "
+"{ref}`sec:spectroscopyproperties.nmr.j.autoci`. This orbital relaxation does"
+" not optimize the orbitals with respect to the CC energy. CC response "
+"solvers are selected through `%autoci RespSolver`, separately from the CPSCF"
+" `Solver` option in `%elprop`. These additions concern static "
+"polarizabilities; they do not extend the dynamic-polarizability, "
+"hyperpolarizability or atomic decomposition capabilities described below."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:335
+msgid "Numerical polarizabilities"
+msgstr "数值极化率"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:337
+#, python-brace-format
+msgid ""
+"For methods that do not support analytic polarizabilities, one can calculate"
+" numeric dipole-dipole and quadrupole-quadrupole polarizabilities, either by"
+" finite differentiation of dipole/quadrupole moments with respect to a "
+"finite dipole/quadrupole electric field, or by double finite differentiation"
+" of the total energy with respect to a finite dipole/quadrupole electric "
+"field. The latter can be done using compound scripts (see "
+"{ref}`sec:workflowsautomation.compound`, "
+"{ref}`sec:workflowsautomation.compound_examples`)."
+msgstr ""
+"对于不支持解析极化率的方法，可以计算数值的偶极-偶极和四极-"
+"四极极化率：或者将偶极矩/四极矩对有限的偶极/四极电场做有限微分，或者将总能量对有限的偶极/四极电场做双重有限微分。后者可以借助 compound "
+"脚本完成（参见 "
+"{ref}`sec:workflowsautomation.compound`、{ref}`sec:workflowsautomation.compound_examples`）。"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:339
+#, python-brace-format
+msgid ""
+"At the MP2 level, polarizabilities can currently be calculated analytically "
+"using the RI ({ref}`sec:modelchemistries.mp2.rimp2.response`) or DLPNO "
+"({ref}`sec:modelchemistries.mp2.dlpnoresp`) approximations or in all-"
+"electron canonical calculations, but for canonical MP2 with frozen core "
+"orbitals the dipole moment has to be differentiated numerically in order to "
+"obtain the polarizability tensor. In general in such cases, you should keep "
+"in mind that tight SCF convergence is necessary in order to not get too much"
+" numerical noise in the second derivative. Also, you should experiment with "
+"the finite field increment in the numerical differentiation process."
+msgstr ""
+"在 MP2 水平，目前可以使用 RI（{ref}`sec:modelchemistries.mp2.rimp2.response`）或 "
+"DLPNO（{ref}`sec:modelchemistries.mp2.dlpnoresp`）近似解析计算极化率，也可以在全电子正则计算中解析计算；但对于含冻结芯轨道的正则"
+" MP2，必须对偶极矩进行数值微分才能得到极化率张量。一般而言，在这种情况下应记住，必须使 SCF "
+"收敛得很紧，才能避免二阶导数中出现过多数值噪声。此外，还应尝试调整数值微分过程中的有限场增量。"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:341
+msgid ""
+"As an example, the following Compound job can be used to calculate the "
+"seminumeric polarizability at the MP2 level (replacing the now deprecated "
+"usage of `Polar 2`):"
+msgstr "例如，下面的 Compound 计算任务可用于在 MP2 水平计算半数值极化率（取代现已弃用的 `Polar 2` 用法）："
+
+#: ../../source/contents/spectroscopyproperties/electric.md:358
+msgid "with the file `semiNumericalPolarizability.cmp` containing:"
+msgstr "其中文件 `semiNumericalPolarizability.cmp` 的内容如下："
+
+#: ../../source/contents/spectroscopyproperties/electric.md:539
+#, python-brace-format
+msgid ""
+"For more details on Compound jobs in general, see "
+"{ref}`sec:workflowsautomation.compound`."
+msgstr "有关 Compound 计算任务的更多细节，参见 {ref}`sec:workflowsautomation.compound`。"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:541
+msgid ""
+"For other correlation methods, where not even relaxed densities are "
+"available, only a fully numeric approach (using compounds scripts) is "
+"possible and requires obnoxiously tight convergence."
+msgstr "对于连弛豫密度都不具备的其他相关方法，只能采用全数值方法（使用 compound 脚本），并且要求极其严格的收敛。"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:543
+#, python-brace-format
+msgid ""
+"Note that polarizability calculations have higher demands on basis sets. A "
+"rather nice basis set for this property is the Sadlej one (see "
+"{ref}`sec:essentials.basisset.builtin`). In relation to electric properties,"
+" it might be interesting to know that it is possible to carry out finite "
+"electric field calculations in ORCA. See section "
+"{ref}`sec:essentials.finEfield` for more information on such calculations."
+msgstr ""
+"请注意，极化率计算对基组的要求较高。Sadlej 基组是适用于此性质的相当好的基组（参见 "
+"{ref}`sec:essentials.basisset.builtin`）。关于电学性质，或许值得了解的是 ORCA "
+"可以进行有限电场计算。有关此类计算的更多信息参见 {ref}`sec:essentials.finEfield` 一节。"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:545
+msgid ""
+"The static hyperpolarizability tensor is calculated as an analytical third "
+"derivative of the energy with respect to three dipole perturbations. It is "
+"currently available for SCF methods (HF, DFT). For example, consider the "
+"input:"
+msgstr "静态超极化率张量作为能量对三个偶极微扰的解析三阶导数来计算。目前可用于 SCF 方法（HF、DFT）。例如，考虑以下输入："
+
+#: ../../source/contents/spectroscopyproperties/electric.md:562
+msgid "The hyperpolarizability can be found printed in the output as"
+msgstr "超极化率在输出中打印为"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:610
+msgid "Atomic Dipole Moment and Polarizabilities"
+msgstr "原子偶极矩与极化率"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:612
+msgid ""
+"ORCA includes a mechanism by which electric properties can be decomposed "
+"into atomic contributions. In a nutshell, the method relies on the "
+"partitioning of real space into atomic regions. These regions are defined by"
+" a smooth weighting function for atom A"
+msgstr ""
+"ORCA 包含一种可将电学性质分解为原子贡献的机制。简而言之，该方法依赖于把实空间划分为原子区域。这些区域由原子 A 的一个平滑权重函数定义"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:614
+msgid ""
+"f_{A}\\left( \\mathbf{r} \\right) = "
+"\\frac{\\varrho_{A}^{(0)}(\\mathbf{r})}{\\sum_{B}^{}{\\varrho_{B}^{(0)}(\\mathbf{r})}}"
+msgstr ""
+"f_{A}\\left( \\mathbf{r} \\right) = "
+"\\frac{\\varrho_{A}^{(0)}(\\mathbf{r})}{\\sum_{B}^{}{\\varrho_{B}^{(0)}(\\mathbf{r})}}"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:618
+#, python-brace-format
+msgid ""
+"The quantities $\\varrho_{A}^{(0)}(r)$ are spherically symmetric atomic "
+"densities (expanded in a reasonably large set of Gaussian s-functions) for "
+"the neutral atoms that exit pretabulated in the code."
+msgstr ""
+"量 $\\varrho_{A}^{(0)}(r)$ 是中性原子的球对称原子密度（用相当大的一组 Gaussian s "
+"函数展开），已预先列成表存储在程序中。"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:620
+msgid ""
+"Using these partitioning functions, an atomic multipole moment is defined "
+"as:"
+msgstr "利用这些划分函数，原子多极矩定义为："
+
+#: ../../source/contents/spectroscopyproperties/electric.md:622
+msgid ""
+"Q_{l}^{m}(A) = "
+"\\sum_{\\mu\\nu}P_{\\mu\\nu}\\int{\\mu(\\mathbf{r}){\\widehat{q}}_{l}^{m}\\nu(\\mathbf{r})f_{A}\\left("
+" \\mathbf{r} \\right)d\\mathbf{r}}"
+msgstr ""
+"Q_{l}^{m}(A) = "
+"\\sum_{\\mu\\nu}P_{\\mu\\nu}\\int{\\mu(\\mathbf{r}){\\widehat{q}}_{l}^{m}\\nu(\\mathbf{r})f_{A}\\left("
+" \\mathbf{r} \\right)d\\mathbf{r}}"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:626
+msgid ""
+"Here **P** is the density matrix and ${\\hat{q}}_{l}^{m}$ the operator for a"
+" multipole moment of order l with component m. For example, for the dipole "
+"moment l=1 and m=0,+1,-1. Likewise, for a quadrupole moment l=2, "
+"m=2,1,0,-1,-2 and so on. The partitioned integration over space is carried "
+"out by numerical integration. In the limit of exact numerical integration, "
+"the construction guarantees that the atomic moments sum to the overall "
+"multipole moment. Because numerical integration introduces a small error, "
+"the accumulated moments"
+msgstr ""
+"这里 **P** 是密度矩阵，${\\hat{q}}_{l}^{m}$ 是 l 阶多极矩第 m 分量的算符。例如，对偶极矩有 l=1 和 "
+"m=0,+1,-1；类似地，对四极矩有 "
+"l=2，m=2,1,0,-1,-2，依此类推。对空间的划分积分通过数值积分进行。在数值积分精确的极限下，该构造保证原子矩之和等于总多极矩。由于数值积分会引入小的误差，累积的矩"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:628
+msgid "Q_{l}^{m} = \\sum_{A}^{}{Q_{l}^{m}(A)}"
+msgstr "Q_{l}^{m} = \\sum_{A}^{}{Q_{l}^{m}(A)}"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:632
+msgid ""
+"will show small deviation from the analytically integrated moments that the "
+"program also calculates prints."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:634
+msgid ""
+"Clearly, the same strategy can be used for response properties. For example,"
+" for polarizabilities, one decomposes it into the atomic components as "
+"follows:"
+msgstr "显然，同样的策略也可用于响应性质。例如，对于极化率，可以按如下方式将其分解为原子分量："
+
+#: ../../source/contents/spectroscopyproperties/electric.md:636
+msgid ""
+"\\alpha_{KL}(A) = - \\sum_{\\mu\\nu}\\frac{\\partial P_{\\mu\\nu}}{\\partial"
+" F_{K}}\\int{\\mu(\\mathbf{r})\\mathbf{r}_{L}\\nu(\\mathbf{r})f_{A}\\left( "
+"\\mathbf{r} \\right)d\\mathbf{r}}"
+msgstr ""
+"\\alpha_{KL}(A) = - \\sum_{\\mu\\nu}\\frac{\\partial P_{\\mu\\nu}}{\\partial"
+" F_{K}}\\int{\\mu(\\mathbf{r})\\mathbf{r}_{L}\\nu(\\mathbf{r})f_{A}\\left( "
+"\\mathbf{r} \\right)d\\mathbf{r}}"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:640
+msgid ""
+"Here **F** is an external electric field and the derivative of the density "
+"matrix is the response density with respect to this field."
+msgstr "这里 **F** 是外电场，密度矩阵的导数就是相对于该场的响应密度。"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:642
+msgid "In order to trigger this calculation use:"
+msgstr "要触发此计算，请使用："
+
+#: ../../source/contents/spectroscopyproperties/electric.md:656
+msgid ""
+"Atomic electric properties are available presently at the SCF level for "
+"dipole moments, quadrupole moments and polarizabilities."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:657
+msgid ""
+"The dipole moment is well-known to be gauge dependent for charged molecules."
+" Hence, the way the dipole moment is decomposed here, the atomic dipole "
+"moments refer to the global origin and there is a gauge dependence for "
+"charged atoms. Consequently, one needs to proceed with some caution in the "
+"interpretation of these local dipole moments."
+msgstr ""
+"众所周知，对于带电分子，偶极矩依赖于规范。因此，按照这里分解偶极矩的方式，原子偶极矩是相对于全局原点定义的，对带电原子存在规范依赖性。所以，在解释这些局域偶极矩时需要谨慎。"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:660
+msgid "**Relevant Papers:**"
+msgstr "**相关文献：**"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:672
+msgid "Dynamic Electrical Properties"
+msgstr "动态电学性质"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:674
+msgid ""
+"At the SCF level, ORCA can compute dynamic (frequency-dependent) "
+"polarizabilities at purely real or purely imaginary frequencies. The "
+"following electric operator pairs are supported:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:676
+msgid "dipole-dipole"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:677
+msgid "dipole-quadrupole"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:678
+msgid "quadrupole-quadrupole"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:681
+msgid "Input"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:683
+msgid ""
+"The following example computes the dynamic dipole-dipole polarizability "
+"tensor (the default) at a single real frequency of 0.08 a.u.:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:695
+msgid "To use an imaginary frequency instead, replace `Freq_r` with `Freq_i`."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:698
+msgid "Computational Cost"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:700
+msgid ""
+"For each frequency, ORCA solves one set of linear response equations per "
+"component of the perturbing operator: three for the electric dipole (one per"
+" Cartesian component) and six for the electric quadrupole. The cost "
+"therefore scales with the number of frequencies and operator components "
+"requested."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:702
+msgid ""
+"Imaginary-frequency polarizabilities cost the same as real-frequency ones. "
+"They are especially useful because a simple contour integration over "
+"imaginary frequencies yields dispersion coefficients."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:705
+msgid "Limitations"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:708
+msgid ""
+"Dynamic (frequency-dependent) velocity-gauge dipole polarizabilities are not"
+" yet available in ORCA."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:710
+msgid ""
+"Dynamic (frequency-dependent) first hyperpolarizabilities based on analytic "
+"differentiation are not yet available in ORCA."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:714
+#, python-brace-format
+msgid ""
+"Computing dynamic polarizabilities and hyperpolarizabilities by numerical "
+"differentiation is more involved {cite}`Goncharov2012JCP`. A compound-script"
+" workflow for this is not yet available."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:718
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:723
+#, python-format
+msgid "`%elprop` block input keywords for electrical properties."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:727
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:728
+msgid "Option"
+msgstr "选项"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:729
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:731
+msgid "`Dipole`"
+msgstr "`Dipole`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:732
+#: ../../source/contents/spectroscopyproperties/electric.md:736
+#: ../../source/contents/spectroscopyproperties/electric.md:740
+#: ../../source/contents/spectroscopyproperties/electric.md:744
+#: ../../source/contents/spectroscopyproperties/electric.md:752
+#: ../../source/contents/spectroscopyproperties/electric.md:756
+#: ../../source/contents/spectroscopyproperties/electric.md:760
+#: ../../source/contents/spectroscopyproperties/electric.md:764
+msgid "`true`"
+msgstr "`true`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:733
+msgid "Request the electric dipole moment"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:735
+msgid "`DipoleAtom`"
+msgstr "`DipoleAtom`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:737
+msgid "Request atomic decomposition of the dipole moment"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:739
+msgid "`Quadrupole`"
+msgstr "`Quadrupole`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:741
+msgid "Request the electric quadrupole moment"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:743
+msgid "`QuadrupoleAtom`"
+msgstr "`QuadrupoleAtom`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:745
+msgid "Request atomic decomposition of the quadrupole moment"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:747
+msgid "`Polar`"
+msgstr "`Polar`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:748
+#: ../../source/contents/spectroscopyproperties/electric.md:768
+msgid "`true` or `1`"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:749
+msgid "Request the dipole-dipole polarizability"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:751
+msgid "`PolarAtom`"
+msgstr "`PolarAtom`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:753
+msgid "Request atomic decomposition of the dipole-dipole polarizability"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:755
+msgid "`PolarVelocity`"
+msgstr "`PolarVelocity`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:757
+#, python-brace-format
+msgid ""
+"Request the polarizability with respect to velocity perturbations; static "
+"AUTOCI coverage is described in "
+"{ref}`sec:spectroscopyproperties.elprop.autoci`"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:759
+msgid "`PolarDipQuad`"
+msgstr "`PolarDipQuad`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:761
+msgid "Request the dipole-quadrupole polarizability"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:763
+msgid "`PolarQuadQuad`"
+msgstr "`PolarQuadQuad`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:765
+msgid "Request the quadrupole-quadrupole polarizability"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:767
+msgid "`Hyperpol`"
+msgstr "`Hyperpol`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:769
+msgid "Request the static first dip/dip/dip hyperpolarizability"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:771
+msgid "`Freq_r`"
+msgstr "`Freq_r`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:772
+#: ../../source/contents/spectroscopyproperties/electric.md:776
+msgid "`0.00`"
+msgstr "`0.00`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:773
+msgid "Set a purely real frequency for dynamic polarizabilities"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:775
+msgid "`Freq_i`"
+msgstr "`Freq_i`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:777
+msgid "Set a purely imaginary frequency for dynamic polarizabilities"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:779
+msgid "`Solver`"
+msgstr "`Solver`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:780
+msgid "`Pople`"
+msgstr "`Pople`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:781
+msgid "Select Pople linear-response solver (default)"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:784
+msgid "`DIIS`"
+msgstr "`DIIS`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:785
+msgid "Select DIIS linear-response solver"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:788
+msgid "`CG`"
+msgstr "`CG`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:789
+msgid "Select CG linear-response solver"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:791
+msgid "`MaxDIIS`"
+msgstr "`MaxDIIS`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:792
+msgid "`5`"
+msgstr "`5`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:793
+msgid "Maximum DIIS subspace dimension"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:795
+msgid "`Shift`"
+msgstr "`Shift`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:796
+msgid "`0.2`"
+msgstr "`0.2`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:797
+msgid "Level shift used in the DIIS solver"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:799
+msgid "`Tol`"
+msgstr "`Tol`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:800
+msgid "`1e-3`"
+msgstr "`1e-3`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:801
+msgid "Convergence threshold for the CP-SCF equations (norm of the residual)"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:803
+msgid "`MaxIter`"
+msgstr "`MaxIter`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:804
+msgid "`64`"
+msgstr "`64`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:805
+msgid "Maximum number of CP-SCF iterations"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:807
+msgid "`PrintLevel`"
+msgstr "`PrintLevel`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:808
+msgid "`2`"
+msgstr "`2`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:809
+#, python-format
+msgid "Control `%elprop` output verbosity"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:811
+msgid "`Origin`"
+msgstr "`Origin`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:812
+msgid "`CenterOfMass`"
+msgstr "`CenterOfMass`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:813
+msgid "Set gauge origin to center of mass (default)"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:816
+msgid "`CenterOfElCharge`"
+msgstr "`CenterOfElCharge`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:817
+msgid ""
+"Set gauge origin for origin-dependent electric properties to center of "
+"electric charge"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:820
+msgid "`CenterOfNucCharge`"
+msgstr "`CenterOfNucCharge`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:821
+msgid "Set gauge origin to center of nuclear charge"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:824
+msgid "`CenterOfSpinDens`"
+msgstr "`CenterOfSpinDens`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:825
+msgid "Set gauge origin to center of spin density"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:828
+msgid "`N`"
+msgstr "`N`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:829
+msgid "Set gauge origin to position of atom N (starting at 0)"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/electric.md:831
+msgid "`X,Y,Z`"
+msgstr "`X,Y,Z`"
+
+#: ../../source/contents/spectroscopyproperties/electric.md:832
+msgid ""
+"Set gauge origin to explicit position in coordinate input units (Angstrom by"
+" default)"
+msgstr ""

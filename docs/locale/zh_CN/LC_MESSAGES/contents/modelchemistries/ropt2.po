@@ -1,0 +1,448 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/modelchemistries/ropt2.md:5
+msgid "Restricted Open-Shell Perturbation Theory - CSF-ROPT2"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ropt2.md:6
+msgid ""
+"In this section, we discuss the second order Restricted Open-Shell "
+"Perturbation Theory (CSF-ROPT2) and its implementation  in the `orca_mp2` "
+"module."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ropt2.md:10
+msgid "Theory"
+msgstr "理论"
+
+#: ../../source/contents/modelchemistries/ropt2.md:11
+msgid ""
+"The second order Restricted Open-Shell Perturbation Theory (ROPT2) method is"
+" a perturbation theory scheme that can be applied to arbitrary CSF wave "
+"functions obtained with the [CSF-ROHF "
+"method](sec:modelchemistries.hftype.rohf). It consists of a computationally "
+"cheap alternative to recover the dynamic correlation missing in the ROHF "
+"wave function."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ropt2.md:15
+msgid ""
+"The method uses the Dyall Hamiltonian, which is divided into an active and "
+"an inactive part:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ropt2.md:18
+#, python-brace-format
+msgid "\\hat{H}_{Dyall} = \\hat{H}_{inact} + \\hat{H}_{act}"
+msgstr "\\hat{H}_{Dyall} = \\hat{H}_{inact} + \\hat{H}_{act}"
+
+#: ../../source/contents/modelchemistries/ropt2.md:22
+#, python-brace-format
+msgid ""
+"\\hat{H}_{inact} = \\sum_{i}^{DOMOs} F^{C}_{ii}\\hat{E}^{i}_{i} + "
+"\\sum_{a}^{VMOs}F^{C}_{aa}\\hat{E}^{a}_{a} + C"
+msgstr ""
+"\\hat{H}_{inact} = \\sum_{i}^{DOMOs} F^{C}_{ii}\\hat{E}^{i}_{i} + "
+"\\sum_{a}^{VMOs}F^{C}_{aa}\\hat{E}^{a}_{a} + C"
+
+#: ../../source/contents/modelchemistries/ropt2.md:26
+#, python-brace-format
+msgid ""
+"C = 2 \\sum_{i}^{DOMOs}h_{ii} + \\sum_{i,j}^{DOMOs} [2(ii|jj) - (ij|ij)] - "
+"2\\sum_{i}^{DOMOs}F^{C}_{ii}"
+msgstr ""
+"C = 2 \\sum_{i}^{DOMOs}h_{ii} + \\sum_{i,j}^{DOMOs} [2(ii|jj) - (ij|ij)] - "
+"2\\sum_{i}^{DOMOs}F^{C}_{ii}"
+
+#: ../../source/contents/modelchemistries/ropt2.md:30
+#, python-brace-format
+msgid ""
+"\\hat{H}_{act} = \\sum_{t,u}^{SOMOs} h^{eff}_{tu} \\hat{E}^{t}_{u} + "
+"\\frac{1}{2} \\sum_{t,u,v,w}^{SOMOs} (tu|vw) "
+"(\\hat{E}^{t}_{u}\\hat{E}^{v}_{w} - \\delta_{vu}\\hat{E}^{t}_{w})"
+msgstr ""
+"\\hat{H}_{act} = \\sum_{t,u}^{SOMOs} h^{eff}_{tu} \\hat{E}^{t}_{u} + "
+"\\frac{1}{2} \\sum_{t,u,v,w}^{SOMOs} (tu|vw) "
+"(\\hat{E}^{t}_{u}\\hat{E}^{v}_{w} - \\delta_{vu}\\hat{E}^{t}_{w})"
+
+#: ../../source/contents/modelchemistries/ropt2.md:34
+#, python-brace-format
+msgid ""
+"In the above, $h_pq$ is the one-electron integral, $(pq|rs)$ are two-"
+"electron integrals, $\\delta_{pq}$ is a Kronecker delta and "
+"$\\hat{E}^{p}_{q}$ is the singlet excitation operator. The $F^{C}_{pq}$ "
+"operator is given as:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ropt2.md:37
+msgid ""
+"F_{pq}^{C} = h_{pq} + \\sum_{i}^{DOMOs}[2(pq|ii) - (pi|qi)] + "
+"\\sum_{I}^{N_{open}} \\sum_{t \\in I}\\left[(pq|tt) - "
+"\\frac{1}{2}(pt|qt)\\right]"
+msgstr ""
+"F_{pq}^{C} = h_{pq} + \\sum_{i}^{DOMOs}[2(pq|ii) - (pi|qi)] + "
+"\\sum_{I}^{N_{open}} \\sum_{t \\in I}\\left[(pq|tt) - "
+"\\frac{1}{2}(pt|qt)\\right]"
+
+#: ../../source/contents/modelchemistries/ropt2.md:41
+#, python-brace-format
+msgid "And $h_{eff}$ is defined as:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ropt2.md:43
+#, python-brace-format
+msgid "h_{eff} = h_{tu} + \\sum_{i}^{DOMOs} [2(tu|ii) - (ti|ui)]"
+msgstr "h_{eff} = h_{tu} + \\sum_{i}^{DOMOs} [2(tu|ii) - (ti|ui)]"
+
+#: ../../source/contents/modelchemistries/ropt2.md:47
+msgid ""
+"The zeroth-order Hamiltonian is then defined as a partition of the Dyall "
+"Hamiltonian:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ropt2.md:49
+msgid ""
+"\\hat{H}_{0} = \\hat{P}_{ROHF} \\hat{H}_{Dyall} \\hat{P}_{ROHF} + "
+"\\hat{P}_{CAS - 1} \\hat{H}_{Dyall} \\hat{P}_{CAS-1} + "
+"\\sum_{k,l}\\hat{P}_{S_{l}^{(k)}} \\hat{H}_{Dyall} \\hat{P}_{S_{l}^{(k)}}"
+msgstr ""
+"\\hat{H}_{0} = \\hat{P}_{ROHF} \\hat{H}_{Dyall} \\hat{P}_{ROHF} + "
+"\\hat{P}_{CAS - 1} \\hat{H}_{Dyall} \\hat{P}_{CAS-1} + "
+"\\sum_{k,l}\\hat{P}_{S_{l}^{(k)}} \\hat{H}_{Dyall} \\hat{P}_{S_{l}^{(k)}}"
+
+#: ../../source/contents/modelchemistries/ropt2.md:53
+msgid ""
+"where $\\hat{P}_{ROHF}$ is the projector operator onto the CSF-ROHF space, "
+"$\\hat{P}_{CAS-1}$ is the projector onto the complementary CAS space spanned"
+" by the SOMOs of the reference CSF-ROHF and $\\hat{P}_{S_{l}^{(k)}}$ is the "
+"projector onto the perturber space $S_{l}^{(k)}$"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ropt2.md:56
+#, python-brace-format
+msgid ""
+"The first-order corrected wavefunction is expanded in terms of the perturber"
+" functions of the diferent $S_{l}^{(k)}$ spaces. The second-order energy "
+"correction is given by:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ropt2.md:58
+msgid ""
+"E_{ext}^{(2)} = - \\sum_{\\mu} \\frac{\\left\\langle {\\Psi^{(0)} \\left|{ "
+"\\hat{H} } \\right|\\Psi_{\\mu}^{(k)}} \\right\\rangle \\left\\langle "
+"{\\Psi_{\\mu}^{(k)} \\left|{ \\hat{H} } \\right|\\Psi^{(0)}} "
+"\\right\\rangle}{E_{\\mu}^{(0)}-E^{(0)}}"
+msgstr ""
+"E_{ext}^{(2)} = - \\sum_{\\mu} \\frac{\\left\\langle {\\Psi^{(0)} \\left|{ "
+"\\hat{H} } \\right|\\Psi_{\\mu}^{(k)}} \\right\\rangle \\left\\langle "
+"{\\Psi_{\\mu}^{(k)} \\left|{ \\hat{H} } \\right|\\Psi^{(0)}} "
+"\\right\\rangle}{E_{\\mu}^{(0)}-E^{(0)}}"
+
+#: ../../source/contents/modelchemistries/ropt2.md:62
+msgid ""
+"The perturber functions $\\left|\\Psi_{\\mu}^{(k)} \\right\\rangle$ for the "
+"different perturber spaces are obtained by the diagonalization of "
+"$\\hat{H_{0}}$ within a given perturber space. The different spaces are "
+"defined in {numref}`tab:modelchemistries.ropt2.perturbers`."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ropt2.md:66
+msgid ""
+"Definition of the perturber functions for each of the peturbation classes."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ropt2.md:68
+msgid "Subspaces"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ropt2.md:69
+msgid "Perturber Operator"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ropt2.md:70
+#, python-brace-format
+msgid "$S_{ijab}^{(0)}$"
+msgstr "$S_{ijab}^{(0)}$"
+
+#: ../../source/contents/modelchemistries/ropt2.md:71
+#, python-brace-format
+msgid "$\\hat{V}_{ijab}^{(0)} = \\hat{E}^{i}_{a}\\hat{E}^{j}_{b}$"
+msgstr "$\\hat{V}_{ijab}^{(0)} = \\hat{E}^{i}_{a}\\hat{E}^{j}_{b}$"
+
+#: ../../source/contents/modelchemistries/ropt2.md:72
+#, python-brace-format
+msgid "$S_{ija}^{(+1)}$"
+msgstr "$S_{ija}^{(+1)}$"
+
+#: ../../source/contents/modelchemistries/ropt2.md:73
+#, python-brace-format
+msgid "$\\hat{V}_{ija}^{(+1)} = \\hat{E}^{i}_{a}\\hat{E}^{j}_{t}$"
+msgstr "$\\hat{V}_{ija}^{(+1)} = \\hat{E}^{i}_{a}\\hat{E}^{j}_{t}$"
+
+#: ../../source/contents/modelchemistries/ropt2.md:74
+#, python-brace-format
+msgid "$S_{iab}^{(-1)}$"
+msgstr "$S_{iab}^{(-1)}$"
+
+#: ../../source/contents/modelchemistries/ropt2.md:75
+#, python-brace-format
+msgid "$\\hat{V}_{iab}^{(-1)} = \\hat{E}^{i}_{a}\\hat{E}^{t}_{b}$"
+msgstr "$\\hat{V}_{iab}^{(-1)} = \\hat{E}^{i}_{a}\\hat{E}^{t}_{b}$"
+
+#: ../../source/contents/modelchemistries/ropt2.md:76
+#, python-brace-format
+msgid "$S_{ij}^{(+2)}$"
+msgstr "$S_{ij}^{(+2)}$"
+
+#: ../../source/contents/modelchemistries/ropt2.md:77
+#, python-brace-format
+msgid "$\\hat{V}_{ij}^{(+2)} = \\hat{E}^{i}_{t}\\hat{E}^{j}_{u}$"
+msgstr "$\\hat{V}_{ij}^{(+2)} = \\hat{E}^{i}_{t}\\hat{E}^{j}_{u}$"
+
+#: ../../source/contents/modelchemistries/ropt2.md:78
+#, python-brace-format
+msgid "$S_{ab}^{(-2)}$"
+msgstr "$S_{ab}^{(-2)}$"
+
+#: ../../source/contents/modelchemistries/ropt2.md:79
+#, python-brace-format
+msgid "$\\hat{V}_{ab}^{(-2)} = \\hat{E}^{t}_{a}\\hat{E}^{u}_{b}$"
+msgstr "$\\hat{V}_{ab}^{(-2)} = \\hat{E}^{t}_{a}\\hat{E}^{u}_{b}$"
+
+#: ../../source/contents/modelchemistries/ropt2.md:80
+#, python-brace-format
+msgid "$S_{ia}^{(0)}$"
+msgstr "$S_{ia}^{(0)}$"
+
+#: ../../source/contents/modelchemistries/ropt2.md:81
+#, python-brace-format
+msgid ""
+"$\\hat{V}_{ia}^{(0)} = \\hat{E}^{i}_{a}\\hat{E}^{u}_{v}$ <br> "
+"$\\hat{V}_{ia}^{(0)'} = \\hat{E}^{i}_{t}\\hat{E}^{u}_{a}$"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ropt2.md:83
+#, python-brace-format
+msgid "$S_{i}^{(+1)}$"
+msgstr "$S_{i}^{(+1)}$"
+
+#: ../../source/contents/modelchemistries/ropt2.md:84
+#, python-brace-format
+msgid "$\\hat{V}_{i}^{(+1)} = \\hat{E}^{i}_{t}\\hat{E}^{u}_{v}$"
+msgstr "$\\hat{V}_{i}^{(+1)} = \\hat{E}^{i}_{t}\\hat{E}^{u}_{v}$"
+
+#: ../../source/contents/modelchemistries/ropt2.md:85
+#, python-brace-format
+msgid "$S_{a}^{(-1)}$"
+msgstr "$S_{a}^{(-1)}$"
+
+#: ../../source/contents/modelchemistries/ropt2.md:86
+#, python-brace-format
+msgid "$\\hat{V}_{a}^{(-1)} = \\hat{E}^{t}_{a}\\hat{E}^{u}_{v}$"
+msgstr "$\\hat{V}_{a}^{(-1)} = \\hat{E}^{t}_{a}\\hat{E}^{u}_{v}$"
+
+#: ../../source/contents/modelchemistries/ropt2.md:89
+msgid ""
+"The energy correction from the CSFs pertaining to the complementary CAS "
+"space is obtained via a configuration interaction approach, where the CI "
+"matrix in the space of singly a doubly excited CSFs of the CAS space is "
+"diagonalized. The correction is then:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ropt2.md:92
+#, python-brace-format
+msgid "\\Delta E_{CISD} = E_{CISD} - E_{CSF-ROHF}"
+msgstr "\\Delta E_{CISD} = E_{CISD} - E_{CSF-ROHF}"
+
+#: ../../source/contents/modelchemistries/ropt2.md:96
+#, python-brace-format, python-format
+msgid ""
+"$E_{CISD}$ is the energy of the eigenvector with the largest percentage of "
+"$\\left|\\Psi^{(0)} \\right\\rangle$ in its composition. The program has a "
+"default threshold of 90% composition for the selection of the eigenvector, "
+"this value can be changed via the `CISDThresh` keyword."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ropt2.md:99
+msgid ""
+"The user can also request the use of the CISD density in the ROPT2 "
+"procedure. This is achieved by setting the `CISDdens` keyword to `true`."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ropt2.md:101
+msgid "The final CSF-ROPT2 energy expressions are:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ropt2.md:103
+#, python-brace-format
+msgid ""
+"E_{CSF-ROPT2} = E_{CSF-ROHF} + \\Delta E_{CISD} + E_{ext}^{(2)} \\left[ "
+"\\Gamma_{CSF-ROHF} \\right]"
+msgstr ""
+"E_{CSF-ROPT2} = E_{CSF-ROHF} + \\Delta E_{CISD} + E_{ext}^{(2)} \\left[ "
+"\\Gamma_{CSF-ROHF} \\right]"
+
+#: ../../source/contents/modelchemistries/ropt2.md:107
+msgid "and, when requesting the use of the CISD density:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ropt2.md:109
+#, python-brace-format
+msgid ""
+"E_{CSF-ROPT2[CISD]} = E_{CSF-ROHF} + \\Delta E_{CISD} + E_{ext}^{(2)} "
+"\\left[ \\Gamma_{CISD} \\right]"
+msgstr ""
+"E_{CSF-ROPT2[CISD]} = E_{CSF-ROHF} + \\Delta E_{CISD} + E_{ext}^{(2)} "
+"\\left[ \\Gamma_{CISD} \\right]"
+
+#: ../../source/contents/modelchemistries/ropt2.md:116
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/contents/modelchemistries/ropt2.md:117
+#, python-brace-format
+msgid ""
+"Here we present an example calculation on the $S = 5$ and $S = 0$ states of "
+"the Fe dimer "
+"[Fe<sub>2</sub>S<sub>2</sub>(SCH<sub>3</sub>)<sub>4</sub>]<sup>2-</sup>, "
+"which can be represented by the branching diagrams shown in "
+"{numref}`ropt2fig:fedimer`."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ropt2.md:122
+msgid ""
+"a) Molecular structure of the "
+"[Fe<sub>2</sub>S<sub>2</sub>(SCH<sub>3</sub>)<sub>4</sub>]<sup>2-</sup> "
+"dimer. b) Branching diagram representing the CSF of the S = 5 state of the "
+"dimer. c) Branching diagram representing the CSF of the S = 0 state of the "
+"dimer."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ropt2.md:125
+msgid ""
+"The CSF-ROPT2 can be requested via the `!CSF-ROPT2` simple imput keyword:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ropt2.md:139
+msgid ""
+"The final total CSF-ROPT2 energy as well as the contributions of each "
+"perturber subspace are giving in the output as:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ropt2.md:164
+msgid "For the $S = 0$ state:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ropt2.md:178
+msgid "The output also prints the CISD correction:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ropt2.md:206
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/modelchemistries/ropt2.md:210
+msgid "Simple input keyword selecting the CSF-ROPT2."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ropt2.md:212
+#: ../../source/contents/modelchemistries/ropt2.md:222
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/modelchemistries/ropt2.md:213
+#: ../../source/contents/modelchemistries/ropt2.md:224
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/modelchemistries/ropt2.md:214
+msgid "`CSF-ROPT2`"
+msgstr "`CSF-ROPT2`"
+
+#: ../../source/contents/modelchemistries/ropt2.md:215
+msgid ""
+"Activates the CSF-ROPT2 procedure. By default the RI approximation is set to"
+" `true`"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ropt2.md:220
+msgid "`%mp2` block input keywords that affect the CSF-ROPT2 method."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ropt2.md:223
+msgid "Options"
+msgstr "选项"
+
+#: ../../source/contents/modelchemistries/ropt2.md:225
+msgid "`RI`"
+msgstr "`RI`"
+
+#: ../../source/contents/modelchemistries/ropt2.md:226
+#: ../../source/contents/modelchemistries/ropt2.md:229
+msgid "`true`"
+msgstr "`true`"
+
+#: ../../source/contents/modelchemistries/ropt2.md:227
+msgid ""
+"Sets the resolution of the identity approximation [RI](sec:essentials.ri) "
+"for the two-electron integrals transformation step. (default: `true`)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ropt2.md:228
+msgid "`CISDdens`"
+msgstr "`CISDdens`"
+
+#: ../../source/contents/modelchemistries/ropt2.md:230
+msgid ""
+"Sets the use of the CISD density for the perturbation theory procedure. "
+"Triggers the CSF-ROPT2[CISD] method. (default:`false`)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ropt2.md:231
+msgid "`CISDThresh`"
+msgstr "`CISDThresh`"
+
+#: ../../source/contents/modelchemistries/ropt2.md:232
+msgid "`0.95`"
+msgstr "`0.95`"
+
+#: ../../source/contents/modelchemistries/ropt2.md:233
+msgid ""
+"Sets the treshold for the selection of the CISD vector used in the internal "
+"correlation step of the CSF-ROPT2 procedure. (default:`0.90`)."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ropt2.md:234
+msgid "`DoCEPA`"
+msgstr "`DoCEPA`"
+
+#: ../../source/contents/modelchemistries/ropt2.md:235
+msgid "`false`"
+msgstr "`false`"
+
+#: ../../source/contents/modelchemistries/ropt2.md:236
+msgid ""
+"Triggers the use of CEPA(0) for the internal correlation step of the CSF-"
+"ROPT2 procedure. Cannot be used together with `CISDdens` = `true`. (default:"
+" `false`)."
+msgstr ""

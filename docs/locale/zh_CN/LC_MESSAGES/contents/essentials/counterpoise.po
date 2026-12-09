@@ -1,0 +1,800 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/essentials/counterpoise.md:5
+msgid "Counterpoise Corrections"
+msgstr "反校正"
+
+#: ../../source/contents/essentials/counterpoise.md:8
+msgid "Boys-Bernardi Counterpoise Correction (BB-CP)"
+msgstr "Boys-Bernardi 反校正（BB-CP）"
+
+#: ../../source/contents/essentials/counterpoise.md:10
+msgid ""
+"In calculating weak molecular interactions the nasty subject of the basis "
+"set superposition error (BSSE) arises. It consists of the fact that if one "
+"describes a dimer, the basis functions on A help to lower the energy of "
+"fragment B and vice versa. Thus, one obtains an energy that is biased "
+"towards the dimer formation due to basis set effects. Since this is "
+"unwanted, the Boys and Bernardi procedure aims to correct for this "
+"deficiency by estimating what the energies of the monomers would be if they "
+"had been calculated with the dimer basis set. This will stabilize the "
+"monomers relative to the dimers. The effect can be a quite sizable fraction "
+"of the interaction energy and should therefore be taken into account. The "
+"original Boys and Bernardi formula for the interaction energy between "
+"fragments A and B is:"
+msgstr ""
+"在计算弱分子相互作用时会遇到基组重叠误差（BSSE）这一棘手的问题。其实质在于：描述二聚体时，A 上的基函数有助于降低片段 B "
+"的能量，反之亦然。因此，由于基组效应，得到的能量会偏向于二聚体的形成。由于这是不希望出现的，Boys 和 Bernardi "
+"方法旨在通过估计单体若用二聚体基组计算会得到什么能量来校正这一缺陷。这会使单体相对于二聚体更加稳定。该效应可达相互作用能的相当大一部分，因此必须加以考虑。Boys"
+" 和 Bernardi 最初给出的片段 A 与 B 之间相互作用能公式为："
+
+#: ../../source/contents/essentials/counterpoise.md:12
+#, python-brace-format
+msgid ""
+"\\Delta E = E^{AB}_{AB}(AB) - E^{A}_{A}(A) - E^{B}_{B}(B) - "
+"\\left[E^{AB}_{A}(AB) - E^{AB}_{A}(A) + E^{AB}_{B}(AB) - "
+"E^{AB}_{B}(B)\\right]"
+msgstr ""
+"\\Delta E = E^{AB}_{AB}(AB) - E^{A}_{A}(A) - E^{B}_{B}(B) - "
+"\\left[E^{AB}_{A}(AB) - E^{AB}_{A}(A) + E^{AB}_{B}(AB) - "
+"E^{AB}_{B}(B)\\right]"
+
+#: ../../source/contents/essentials/counterpoise.md:16
+#, python-brace-format
+msgid ""
+"Here $E_{X}^{Y} \\left( Z \\right)$ is the energy of fragment X calculated "
+"at the optimized geometry of fragment Y with the basis set of fragment Z. "
+"Thus, you need to do a total the following series of calculations:"
+msgstr ""
+"其中 $E_{X}^{Y} \\left( Z \\right)$ 是片段 X 在片段 Y 的优化几何结构下、用片段 Z "
+"的基组计算得到的能量。因此，总共需要进行以下一系列计算："
+
+#: ../../source/contents/essentials/counterpoise.md:18
+#, python-brace-format
+msgid ""
+"optimize the geometry of the dimer and the monomers with some basis set Z. "
+"This gives you $E_{AB}^{AB} \\left({ AB} \\right)$, $E_{A}^{A} \\left( A "
+"\\right)$ and $E_{B}^{B} \\left( B \\right)$"
+msgstr ""
+"用某个基组 Z 优化二聚体和单体的几何结构。由此得到 $E_{AB}^{AB} \\left({ AB} \\right)$、$E_{A}^{A} "
+"\\left( A \\right)$ 和 $E_{B}^{B} \\left( B \\right)$"
+
+#: ../../source/contents/essentials/counterpoise.md:20
+#, python-brace-format
+msgid ""
+"delete fragment A (B) from the optimized structure of the dimer and re-run "
+"the single point calculation with basis set Z. This gives you $E_{B}^{AB} "
+"\\left( B \\right)$ and $E_{A}^{AB} \\left( A \\right)$."
+msgstr ""
+"从优化好的二聚体结构中删除片段 A（B），并用基组 Z 重新运行单点计算。由此得到 $E_{B}^{AB} \\left( B \\right)$ 和 "
+"$E_{A}^{AB} \\left( A \\right)$。"
+
+#: ../../source/contents/essentials/counterpoise.md:22
+#, python-brace-format
+msgid ""
+"Now, the final calculation consists of calculating the energies of A and B "
+"at the dimer geometry but with the dimer basis set. This gives you "
+"$E_{A}^{AB} \\left({ AB} \\right)$ and $E_{B}^{AB} \\left({ AB} \\right)$."
+msgstr ""
+"最后一步计算是在二聚体几何结构下、用二聚体基组计算 A 和 B 的能量。由此得到 $E_{A}^{AB} \\left({ AB} \\right)$ "
+"和 $E_{B}^{AB} \\left({ AB} \\right)$。"
+
+#: ../../source/contents/essentials/counterpoise.md:25
+msgid ""
+"In order to achieve the last step efficiently, a special notation was put "
+"into ORCA which allows you to delete the electrons and nuclear charges that "
+"come with certain atoms but retain the assigned basis set. This trick "
+"consists of putting a \":\" after the symbol of the atom. Here is an example"
+" of how to run such a calculation of the water dimer at the MP2 level (with "
+"frozen core):"
+msgstr ""
+"为了高效地完成最后一步，ORCA "
+"中引入了一种特殊记号，允许删除某些原子所携带的电子和核电荷，同时保留其已指定的基组。这一技巧就是在原子符号后面加一个\":\"。下面是如何在 MP2 "
+"水平（含冻芯）下对水二聚体运行此类计算的示例："
+
+#: ../../source/contents/essentials/counterpoise.md:119
+msgid ""
+"From these calculations, you obtain the respective energies to compute the "
+"BB-CP correction:"
+msgstr "从这些计算可以得到计算 BB-CP 校正所需的各个能量："
+
+#: ../../source/contents/essentials/counterpoise.md:124
+msgid ""
+"Energies calculated for the Boys-Bernardi counter-poise correction and final"
+" dimerization energies."
+msgstr "为 Boys-Bernardi 反校正计算的各能量，以及最终的二聚化能量。"
+
+#: ../../source/contents/essentials/counterpoise.md:128
+msgid "Component"
+msgstr ""
+
+#: ../../source/contents/essentials/counterpoise.md:129
+msgid "E [a.u.]"
+msgstr ""
+
+#: ../../source/contents/essentials/counterpoise.md:130
+msgid "E [kcal/mol]"
+msgstr ""
+
+#: ../../source/contents/essentials/counterpoise.md:132
+#, python-brace-format
+msgid "$E^{AB}_{AB}(AB)$"
+msgstr "$E^{AB}_{AB}(AB)$"
+
+#: ../../source/contents/essentials/counterpoise.md:133
+msgid "-152.646980"
+msgstr "-152.646980"
+
+#: ../../source/contents/essentials/counterpoise.md:136
+#, python-brace-format
+msgid "$E^{A}_{A}(A)$"
+msgstr "$E^{A}_{A}(A)$"
+
+#: ../../source/contents/essentials/counterpoise.md:137
+#: ../../source/contents/essentials/counterpoise.md:141
+msgid "-76.318651"
+msgstr "-76.318651"
+
+#: ../../source/contents/essentials/counterpoise.md:140
+#, python-brace-format
+msgid "$E^{B}_{B}(B)$"
+msgstr "$E^{B}_{B}(B)$"
+
+#: ../../source/contents/essentials/counterpoise.md:144
+#, python-brace-format
+msgid "$E^{AB}_{A}(AB)$"
+msgstr "$E^{AB}_{A}(AB)$"
+
+#: ../../source/contents/essentials/counterpoise.md:145
+msgid "-76.320799"
+msgstr "-76.320799"
+
+#: ../../source/contents/essentials/counterpoise.md:148
+#, python-brace-format
+msgid "$E^{AB}_{A}(A)$"
+msgstr "$E^{AB}_{A}(A)$"
+
+#: ../../source/contents/essentials/counterpoise.md:149
+msgid "-76.318635"
+msgstr "-76.318635"
+
+#: ../../source/contents/essentials/counterpoise.md:152
+#, python-brace-format
+msgid "$E^{AB}_{B}(AB)$"
+msgstr "$E^{AB}_{B}(AB)$"
+
+#: ../../source/contents/essentials/counterpoise.md:153
+msgid "-76.319100"
+msgstr "-76.319100"
+
+#: ../../source/contents/essentials/counterpoise.md:156
+#, python-brace-format
+msgid "$E^{AB}_{B}(B)$"
+msgstr "$E^{AB}_{B}(B)$"
+
+#: ../../source/contents/essentials/counterpoise.md:157
+msgid "-76.318605"
+msgstr "-76.318605"
+
+#: ../../source/contents/essentials/counterpoise.md:160
+#, python-brace-format
+msgid "$\\Delta E_{dim.}$"
+msgstr "$\\Delta E_{dim.}$"
+
+#: ../../source/contents/essentials/counterpoise.md:161
+msgid "-0.009677"
+msgstr "-0.009677"
+
+#: ../../source/contents/essentials/counterpoise.md:162
+msgid "-6.07"
+msgstr "-6.07"
+
+#: ../../source/contents/essentials/counterpoise.md:164
+#, python-brace-format
+msgid "$\\Delta E_{BB-CP}$"
+msgstr "$\\Delta E_{BB-CP}$"
+
+#: ../../source/contents/essentials/counterpoise.md:165
+msgid "0.002659"
+msgstr "0.002659"
+
+#: ../../source/contents/essentials/counterpoise.md:166
+msgid "1.67"
+msgstr "1.67"
+
+#: ../../source/contents/essentials/counterpoise.md:168
+#, python-brace-format
+msgid "$\\Delta E_{dim., corr.}$"
+msgstr "$\\Delta E_{dim., corr.}$"
+
+#: ../../source/contents/essentials/counterpoise.md:169
+msgid "-0.007018"
+msgstr "-0.007018"
+
+#: ../../source/contents/essentials/counterpoise.md:170
+msgid "-4.40"
+msgstr "-4.40"
+
+#: ../../source/contents/essentials/counterpoise.md:174
+msgid "In this example, we calculated a BSSE correction of 1.67 kcal/mol."
+msgstr "在本例中，我们算得的 BSSE 校正为 1.67 kcal/mol。"
+
+#: ../../source/contents/essentials/counterpoise.md:177
+#, python-brace-format
+msgid ""
+"It is also possible to set entire fragments as ghost atoms using the "
+"`GhostFrags` keyword as shown below. See "
+"section {ref}`sec:essentials.fragmentation` for different ways of defining "
+"fragments."
+msgstr ""
+
+#: ../../source/contents/essentials/counterpoise.md:200
+msgid ""
+"Starting from ORCA 6.0, we support geometry optimizations with the "
+"counterpoise correction, using analytic gradients. This opens up the way of "
+"obtaining accurate non-covalent complex geometries (instead of just "
+"interaction energies) using modest basis sets. To use this functionality, "
+"one should NOT simply add `!Opt` to the above input files, but should "
+"instead use the dedicated compound script `BSSEOptimization.cmp` available "
+"in the ORCA [Compound Script "
+"repository](https://github.com/ORCAQuantumChemistry/CompoundScripts/blob/main/GeometryOptimization/BSSEOptimization.cmp)."
+" Detailed usage are described in the comments of the compound script."
+msgstr ""
+"从 ORCA 6.0 "
+"开始，我们支持使用解析梯度、带反校正的几何优化。这为用中等大小基组获得精确的非共价复合物几何结构（而不仅仅是相互作用能）开辟了道路。要使用此功能，不应简单地在上述输入文件中加上"
+" `!Opt`，而应使用 ORCA [Compound Script "
+"仓库](https://github.com/ORCAQuantumChemistry/CompoundScripts/blob/main/GeometryOptimization/BSSEOptimization.cmp)中提供的专用"
+" compound 脚本 `BSSEOptimization.cmp`。详细用法见该 compound 脚本中的注释。"
+
+#: ../../source/contents/essentials/counterpoise.md:204
+msgid "Geometrical Counterpoise Correction (gCP)"
+msgstr "基于几何的基组反校正（gCP）"
+
+#: ../../source/contents/essentials/counterpoise.md:206
+msgid ""
+"The central idea of the gCP correction {cite}`KrusegCP` is to add a semi-"
+"empirical correction $\\Delta E_{\\text{gCP} }$ to the energies of molecular"
+" systems that removes artificial overbinding effects from BSSE. gCP uses "
+"atomic corrections and therefore also has the ability to correct for "
+"intramolecular BSSE. The parametrization is constructed such that it "
+"approximates the Boys and Bernadi counterpoise (CP) correction $\\Delta "
+"E_{CP}$ in the intermolecular case. That is,"
+msgstr ""
+"gCP 校正 {cite}`KrusegCP` 的核心思想是在分子体系的能量上加入一个半经验校正 $\\Delta E_{\\text{gCP} "
+"}$，以消除 BSSE 造成的虚假过强结合效应。gCP 采用原子级校正，因此也能够校正分子内 BSSE。其参数化的构造方式使得在分子间情形下它近似于 "
+"Boys 和 Bernadi 的重叠误差（CP）校正 $\\Delta E_{CP}$，即"
+
+#: ../../source/contents/essentials/counterpoise.md:209
+msgid "\\Delta E_{CP}\\approx \\Delta E_{\\text{gCP} }"
+msgstr "\\Delta E_{CP}\\approx \\Delta E_{\\text{gCP} }"
+
+#: ../../source/contents/essentials/counterpoise.md:211
+msgid ""
+"where e.g. for a complexation reaction $A+B\\to C$, our correction is given "
+"by"
+msgstr "例如对于生成复合物的反应 $A+B\\to C$，我们的校正由下式给出"
+
+#: ../../source/contents/essentials/counterpoise.md:213
+msgid ""
+"\\Delta E_{\\text{gCP} }=E_{\\text{gCP} }(C)-E_{\\text{gCP} "
+"}(A)-E_{\\text{gCP} }(B)"
+msgstr ""
+"\\Delta E_{\\text{gCP} }=E_{\\text{gCP} }(C)-E_{\\text{gCP} "
+"}(A)-E_{\\text{gCP} }(B)"
+
+#: ../../source/contents/essentials/counterpoise.md:215
+msgid "In practice, $E_{\\text{gCP} }$ can be simply added to the HF/DFT energy"
+msgstr "在实际应用中，$E_{\\text{gCP} }$ 可以直接加到 HF/DFT 能量上"
+
+#: ../../source/contents/essentials/counterpoise.md:217
+msgid "E_{\\text{total}}  =  E_{\\text{HF/DFT}} + E_{\\text{gCP} }"
+msgstr "E_{\\text{total}}  =  E_{\\text{HF/DFT}} + E_{\\text{gCP} }"
+
+#: ../../source/contents/essentials/counterpoise.md:219
+msgid ""
+"which is done automatically in ORCA (the `FINAL SINGLE POINT ENERGY` "
+"includes the gCP correction)."
+msgstr "ORCA 中会自动完成这一步（`FINAL SINGLE POINT ENERGY` 已包含 gCP 校正）。"
+
+#: ../../source/contents/essentials/counterpoise.md:221
+msgid "The central equation of the gCP correction over all atoms $N$ reads:"
+msgstr "gCP 校正对所有 $N$ 个原子的核心方程为："
+
+#: ../../source/contents/essentials/counterpoise.md:223
+msgid ""
+"E_{\\text{gCP} }  =  \\sigma \\cdot \\sum_{a}^{N} \\sum_{b \\neq a}^{N}  "
+"e_a^{\\text{miss} }  \\cdot f_{\\text{dec} }(R_{ab})"
+msgstr ""
+"E_{\\text{gCP} }  =  \\sigma \\cdot \\sum_{a}^{N} \\sum_{b \\neq a}^{N}  "
+"e_a^{\\text{miss} }  \\cdot f_{\\text{dec} }(R_{ab})"
+
+#: ../../source/contents/essentials/counterpoise.md:225
+msgid ""
+"where the energy $e_a^{\\text{miss} }$ is a measure of the incompleteness of"
+" the chosen target basis set (which is typically small) and $f_{\\text{dec} "
+"}(R_{ab})$ is a decay function that depends on the interatomic distance "
+"$R_{ab}$. The scaling factor $\\sigma$ is one of 4 parameters needed for "
+"every `method/basis set` combination. More details on this can be found in "
+"the original gCP paper {cite}`KrusegCP`."
+msgstr ""
+"其中能量 $e_a^{\\text{miss} }$ 用于衡量所选目标基组的不完备程度（通常很小），$f_{\\text{dec} }(R_{ab})$"
+" 是依赖于原子间距离 $R_{ab}$ 的衰减函数。标度因子 $\\sigma$ 是每个 `method/basis set` 组合所需的 4 "
+"个参数之一。更多细节见 gCP 原始论文 {cite}`KrusegCP`。"
+
+#: ../../source/contents/essentials/counterpoise.md:227
+msgid ""
+"Analytical gradients with gCP are available for geometry optimization. Due "
+"to its semi-empirical nature, the correction is calculated within seconds, "
+"even for very large systems."
+msgstr "gCP 的解析梯度可用于几何优化。由于其半经验的性质，即使对于非常大的体系，该校正也能在几秒内完成计算。"
+
+#: ../../source/contents/essentials/counterpoise.md:230
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/contents/essentials/counterpoise.md:231
+#, python-brace-format
+msgid ""
+"The gCP correction can be invoked by the `!GCP(level)` keyword, where "
+"`level` is a combination of the method (Hartree-Fock, `HF` or density "
+"functional theory, `DFT`) and a basis set definition. See "
+"{numref}`tab:essentials.counterpoise.gcp` for the available basis sets and "
+"the corresponding keywords. For example, gCP can be invoked in a B3LYP "
+"calculation with the def2-SV(P) basis set using the input:"
+msgstr ""
+"gCP 校正可以通过 `!GCP(level)` 关键字调用，其中 `level` 是方法（Hartree-"
+"Fock，`HF`；或密度泛函理论，`DFT`）与基组定义的组合。可用基组及对应关键字见 "
+"{numref}`tab:essentials.counterpoise.gcp`。例如，在采用 def2-SV(P) 基组的 B3LYP "
+"计算中，可以使用如下输入调用 gCP："
+
+#: ../../source/contents/essentials/counterpoise.md:236
+msgid "The gCP input can also be defined in the `%method` block of the input:"
+msgstr "gCP 输入也可以在输入文件的 `%method` 块中定义："
+
+#: ../../source/contents/essentials/counterpoise.md:250
+msgid ""
+"Overview of parametrized basis sets. The `level` keyword in `!GCP(level)` is"
+" a combination of `HF` or `DFT` and the `basis set` keyword. Valid inputs "
+"are, for example: `!GCP(HF/MINIS)`, `!GCP(DFT/LANL)`, `!GCP(HF/TZ)`, "
+"`!GCP(DFT/631GD)`, $\\ldots$"
+msgstr ""
+"已参数化基组一览。`!GCP(level)` 中的 `level` 关键字是 `HF` 或 `DFT` 与 `basis set` "
+"关键字的组合。有效输入例如：`!GCP(HF/MINIS)`、`!GCP(DFT/LANL)`、`!GCP(HF/TZ)`、`!GCP(DFT/631GD)`、$\\ldots$"
+
+#: ../../source/contents/essentials/counterpoise.md:254
+msgid "Parametrized basis set"
+msgstr ""
+
+#: ../../source/contents/essentials/counterpoise.md:255
+msgid "Definition"
+msgstr ""
+
+#: ../../source/contents/essentials/counterpoise.md:256
+msgid "HF"
+msgstr "HF"
+
+#: ../../source/contents/essentials/counterpoise.md:257
+msgid "DFT"
+msgstr "DFT"
+
+#: ../../source/contents/essentials/counterpoise.md:259
+#: ../../source/contents/essentials/counterpoise.md:260
+msgid "MINIS"
+msgstr ""
+
+#: ../../source/contents/essentials/counterpoise.md:261
+#: ../../source/contents/essentials/counterpoise.md:262
+#: ../../source/contents/essentials/counterpoise.md:266
+#: ../../source/contents/essentials/counterpoise.md:267
+#: ../../source/contents/essentials/counterpoise.md:271
+#: ../../source/contents/essentials/counterpoise.md:272
+#: ../../source/contents/essentials/counterpoise.md:277
+#: ../../source/contents/essentials/counterpoise.md:282
+#: ../../source/contents/essentials/counterpoise.md:286
+#: ../../source/contents/essentials/counterpoise.md:287
+#: ../../source/contents/essentials/counterpoise.md:291
+#: ../../source/contents/essentials/counterpoise.md:292
+msgid "yes"
+msgstr "是"
+
+#: ../../source/contents/essentials/counterpoise.md:264
+#: ../../source/contents/essentials/counterpoise.md:265
+msgid "SV"
+msgstr ""
+
+#: ../../source/contents/essentials/counterpoise.md:269
+msgid "6-31G(d)"
+msgstr "6-31G(d)"
+
+#: ../../source/contents/essentials/counterpoise.md:270
+msgid "631GD"
+msgstr ""
+
+#: ../../source/contents/essentials/counterpoise.md:274
+msgid "6-31G(d) + LANL2DZ (Sc-Zn)"
+msgstr ""
+
+#: ../../source/contents/essentials/counterpoise.md:275
+msgid "LANL"
+msgstr ""
+
+#: ../../source/contents/essentials/counterpoise.md:276
+#: ../../source/contents/essentials/counterpoise.md:281
+msgid "no"
+msgstr "否"
+
+#: ../../source/contents/essentials/counterpoise.md:279
+msgid "def2-SV(P)"
+msgstr "def2-SV(P)"
+
+#: ../../source/contents/essentials/counterpoise.md:280
+msgid "SV(P)"
+msgstr ""
+
+#: ../../source/contents/essentials/counterpoise.md:284
+msgid "def2-SVP"
+msgstr "def2-SVP"
+
+#: ../../source/contents/essentials/counterpoise.md:285
+msgid "SVP"
+msgstr "SVP"
+
+#: ../../source/contents/essentials/counterpoise.md:289
+msgid "def2-TZVP"
+msgstr "def2-TZVP"
+
+#: ../../source/contents/essentials/counterpoise.md:290
+msgid "TZ"
+msgstr ""
+
+#: ../../source/contents/essentials/counterpoise.md:296
+#, python-format
+msgid ""
+"At all print levels, warnings from the gCP program are printed. Using the "
+"default print level, the only additional output is the final gCP correction "
+"before `FINAL SINGLE POINT ENERGY`. Using `!LargePrint` or `%output "
+"Print[P_gCP] 2 end` states the gCP `level`, the 4 parameters mentioned "
+"above, and the computed correction. A larger print level can be specified to"
+" get more details (more information on this below)."
+msgstr ""
+"在所有打印级别下都会打印 gCP 程序的警告。使用默认打印级别时，唯一的额外输出是 `FINAL SINGLE POINT ENERGY` 之前的最终 "
+"gCP 校正。使用 `!LargePrint` 或 `%output Print[P_gCP] 2 end` 会给出 gCP 的 `level`、上述 "
+"4 个参数以及计算得到的校正。可以指定更大的打印级别以获得更多细节（详见下文）。"
+
+#: ../../source/contents/essentials/counterpoise.md:298
+msgid ""
+"Several warnings and notices may be issued. Elements of the 5th and higher "
+"periods are treated as their 4th period analogs --- e.g. Sn is treated with "
+"the same parameters as Ge. If this is the case, a note is printed. Another "
+"note is printed if there is a mismatch between the basis used for the SCF "
+"calculation and that of the requested gCP calculation. For example, the "
+"following input with tetramethyltin"
+msgstr ""
+"程序可能会发出若干警告和提示。第 5 周期及更高周期的元素按其第 4 周期的同类元素处理——例如 Sn 采用与 Ge "
+"相同的参数处理。若出现这种情况，会打印一条提示。若 SCF 计算所用的基组与所请求的 gCP "
+"计算的基组不匹配，也会打印一条提示。例如，下面这个使用四甲基锡的输入"
+
+#: ../../source/contents/essentials/counterpoise.md:306
+msgid ""
+"should use the parameters of Ge in place of Sn and there should be a "
+"mismatch between the basis set in ORCA (def2-SVP) and gCP (MINIS). Sure "
+"enough, the output is as follows:"
+msgstr ""
+"应使用 Ge 的参数代替 Sn 的参数，并且 ORCA 中的基组（def2-SVP）与 gCP 的基组（MINIS）之间应存在不匹配。输出确实如下："
+
+#: ../../source/contents/essentials/counterpoise.md:318
+msgid ""
+"A mismatch between the basis sets used is allowed since a minor mismatch may"
+" only result in a small error. One should still be careful with such "
+"results; use your own judgment! This also allows gCP in calculations that "
+"use an unparametrized basis set. However, in this case, the number of basis "
+"functions and exponents should be very similar!"
+msgstr ""
+"允许所用基组之间存在不匹配，因为轻微的不匹配可能只会带来很小的误差。但对待这类结果仍应谨慎，请自行判断！这也使得在未参数化基组的计算中使用 gCP "
+"成为可能。不过在这种情况下，基函数数目和指数应非常接近！"
+
+#: ../../source/contents/essentials/counterpoise.md:320
+#, python-format
+msgid ""
+"It should be noted that some elements are not parametrized, depending on the"
+" gCP `level` used. If only a few atoms in a large molecule are treated "
+"inaccurately or not at all, the error is expected to be small. To check all "
+"parameters used and the individual atomic contributions, specify the print "
+"level `%output Print[P_gCP] 3 end`. For example, the above  tetramethyltin "
+"input with this print level has the following output:"
+msgstr ""
+"需要注意的是，取决于所用的 gCP "
+"`level`，有些元素并未参数化。如果大分子中只有少数几个原子被不准确地处理或完全未被处理，预计误差会很小。要查看所有使用的参数以及各个原子的贡献，可指定打印级别"
+" `%output Print[P_gCP] 3 end`。例如，上述四甲基锡输入在该打印级别下的输出如下："
+
+#: ../../source/contents/essentials/counterpoise.md:378
+msgid ""
+"From this, it can be seen that the Sn atom (atom 2 in the list of atomic "
+"contributions) gives no contribution because its `Emiss` is zero "
+"(unparametrized for the given gCP `level`). This is confirmed by looking at "
+"the `gCP element parameters` section, which lists the `emiss` of Sn as zero "
+"for `!GCP(HF/MINIS)`. Rerunning this example with `!GCP(HF/SVP)` now gives a"
+" contribution for Sn, as seen by the following output. Note that this "
+"calculation also has a much smaller basis set mismatch, and so should be the"
+" more accurate gCP correction of the two."
+msgstr ""
+"由此可以看出，Sn 原子（原子贡献列表中的第 2 个原子）没有贡献，因为它的 `Emiss` 为零（对给定的 gCP `level` 未参数化）。查看 "
+"`gCP element parameters` 部分可以证实这一点：对于 `!GCP(HF/MINIS)`，Sn 的 `emiss` 列为零。改用 "
+"`!GCP(HF/SVP)` 重新运行该示例后，Sn 有了贡献，如下面的输出所示。注意，该计算的基组不匹配也小得多，因此在这两者中其 gCP "
+"校正应更准确。"
+
+#: ../../source/contents/essentials/counterpoise.md:437
+msgid "General Advice"
+msgstr ""
+
+#: ../../source/contents/essentials/counterpoise.md:439
+msgid ""
+"Small basis sets show not only a large BSSE, but general shortcomings. These"
+" effects are not always clearly distinguishable."
+msgstr "小基组不仅表现出较大的 BSSE，还存在一般性的缺点。这些效应并不总是能够明确区分。"
+
+#: ../../source/contents/essentials/counterpoise.md:441
+msgid ""
+"If computationally affordable, large basis sets (triple-$\\zeta$ and higher)"
+" are always preferable."
+msgstr "在计算成本可以承受的情况下，大基组（三重 $\\zeta$ 及更高）总是更可取。"
+
+#: ../../source/contents/essentials/counterpoise.md:443
+msgid "gCP only makes sense for somewhat large molecules"
+msgstr "gCP 只对较大的分子才有意义"
+
+#: ../../source/contents/essentials/counterpoise.md:445
+#, python-brace-format
+msgid ""
+"gCP should always be applied together with a dispersion correction. gCP in "
+"combination with D3 or D4 is well tested, but gCP with NL also works well "
+"(see chapter {ref}`sec:modelchemistries.dispersioncorrections`)."
+msgstr ""
+"gCP 应始终与色散校正一起使用。gCP 与 D3 或 D4 的组合已得到充分检验，gCP 与 NL 的组合同样效果良好（见 "
+"{ref}`sec:modelchemistries.dispersioncorrections` 一章）。"
+
+#: ../../source/contents/essentials/counterpoise.md:447
+#, python-brace-format
+msgid ""
+"It has been demonstrated that the popular combination of B3LYP with 6-31G(d)"
+" can be strongly improved using DFT-D3 and gCP {cite}`KruseB3LYPgCPD3`. For "
+"convenience, the keyword `!B3LYP-gCP-D3/6-31G*` has been defined. This is "
+"equivalent to `!B3LYP 6-31G* D3BJ GCP(DFT/631GD)`."
+msgstr ""
+"已有研究表明，流行的 B3LYP 与 6-31G(d) 组合可以通过 DFT-D3 和 gCP 得到显著改进 "
+"{cite}`KruseB3LYPgCPD3`。为方便起见，已定义关键字 `!B3LYP-gCP-D3/6-31G*`。它等价于 `!B3LYP "
+"6-31G* D3BJ GCP(DFT/631GD)`。"
+
+#: ../../source/contents/essentials/counterpoise.md:451
+msgid "Technical Notes"
+msgstr "技术说明"
+
+#: ../../source/contents/essentials/counterpoise.md:452
+msgid ""
+"`!GCP(HF/MINIS)` automatically sets the refitted D3 parameter, as proposed "
+"in the original gCP paper."
+msgstr "`!GCP(HF/MINIS)` 会按照 gCP 原始论文的建议自动设置重新拟合的 D3 参数。"
+
+#: ../../source/contents/essentials/counterpoise.md:454
+msgid ""
+"The gCP method is implemented via an external tool called **otool_gcp**, "
+"which is based on the original Fortran program used in the publication. "
+"Thus, the `otool_gcp` binary can also be called directly via the command "
+"line (`otool_gcp -h` gives an overview of the options)."
+msgstr ""
+"gCP 方法通过一个名为 **otool_gcp** 的外部工具实现，该工具基于论文中使用的原始 Fortran 程序。因此，`otool_gcp` "
+"可执行文件也可以通过命令行直接调用（`otool_gcp -h` 可给出选项概览）。"
+
+#: ../../source/contents/essentials/counterpoise.md:456
+msgid ""
+"It is also possible to read an external parameter file (`$HOME/.gcppar`) "
+"using the `!GCP(FILE)` keyword. For further information, please look at the "
+"manual for the gcp program as provided by the Grimme group ([gCP "
+"manual](https://www.chemie.uni-bonn.de/grimme/de/software/gcp/mangcp.pdf))."
+msgstr ""
+"也可以使用 `!GCP(FILE)` 关键字读取外部参数文件（`$HOME/.gcppar`）。更多信息请参阅 Grimme 课题组提供的 gcp "
+"程序手册（[gCP 手册](https://www.chemie.uni-"
+"bonn.de/grimme/de/software/gcp/mangcp.pdf)）。"
+
+#: ../../source/contents/essentials/counterpoise.md:458
+msgid ""
+"During the calculation, some temporary output files are written by ORCA: "
+"`BASENAME.gcp.in.tmp` and `BASENAME.gcp.out.tmp` will contain the input for "
+"`otool_gcp` and its output, respectively."
+msgstr ""
+"计算过程中，ORCA 会写出一些临时输出文件：`BASENAME.gcp.in.tmp` 和 `BASENAME.gcp.out.tmp` 分别包含 "
+"`otool_gcp` 的输入及其输出。"
+
+#: ../../source/contents/essentials/counterpoise.md:462
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/essentials/counterpoise.md:469
+msgid "Simple input keywords for the gCP correction."
+msgstr "gCP 校正的简单输入关键字。"
+
+#: ../../source/contents/essentials/counterpoise.md:473
+#: ../../source/contents/essentials/counterpoise.md:487
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/essentials/counterpoise.md:474
+#: ../../source/contents/essentials/counterpoise.md:489
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/essentials/counterpoise.md:476
+msgid "`GCP(<level>)`"
+msgstr "`GCP(<level>)`"
+
+#: ../../source/contents/essentials/counterpoise.md:477
+msgid ""
+"Activates the gCP correction for a specified level of theory defined as "
+"`<level>`"
+msgstr ""
+
+#: ../../source/contents/essentials/counterpoise.md:483
+msgid "`%method` block input keywords and options for the gCP correction."
+msgstr "gCP 校正的 `%method` 块输入关键字与选项。"
+
+#: ../../source/contents/essentials/counterpoise.md:488
+msgid "Option"
+msgstr "选项"
+
+#: ../../source/contents/essentials/counterpoise.md:491
+msgid "`DoGCP`"
+msgstr "`DoGCP`"
+
+#: ../../source/contents/essentials/counterpoise.md:492
+#: ../../source/contents/essentials/counterpoise.md:552
+msgid "`true`/`false`"
+msgstr "`true`/`false`"
+
+#: ../../source/contents/essentials/counterpoise.md:493
+msgid "Activate/deactivate the gCP correction"
+msgstr ""
+
+#: ../../source/contents/essentials/counterpoise.md:495
+msgid "`GCPMETHOD`"
+msgstr "`GCPMETHOD`"
+
+#: ../../source/contents/essentials/counterpoise.md:496
+msgid "`<level>`"
+msgstr "`<level>`"
+
+#: ../../source/contents/essentials/counterpoise.md:497
+msgid "Define the gCP level string, e.g. `dft/svp`"
+msgstr ""
+
+#: ../../source/contents/essentials/counterpoise.md:500
+msgid "`hf/minis`"
+msgstr "`hf/minis`"
+
+#: ../../source/contents/essentials/counterpoise.md:501
+msgid "Parameterization for HF with MINIS basis set"
+msgstr ""
+
+#: ../../source/contents/essentials/counterpoise.md:504
+msgid "`hf/sv`"
+msgstr "`hf/sv`"
+
+#: ../../source/contents/essentials/counterpoise.md:505
+msgid "Parameterization for HF with SV basis set"
+msgstr ""
+
+#: ../../source/contents/essentials/counterpoise.md:508
+msgid "`hf/631gd`"
+msgstr "`hf/631gd`"
+
+#: ../../source/contents/essentials/counterpoise.md:509
+msgid "Parameterization for HF with 6-31G(d) basis set"
+msgstr ""
+
+#: ../../source/contents/essentials/counterpoise.md:512
+msgid "`hf/svp`"
+msgstr "`hf/svp`"
+
+#: ../../source/contents/essentials/counterpoise.md:513
+msgid "Parameterization for HF with def2-SVP basis set"
+msgstr ""
+
+#: ../../source/contents/essentials/counterpoise.md:516
+msgid "`hf/tz`"
+msgstr "`hf/tz`"
+
+#: ../../source/contents/essentials/counterpoise.md:517
+msgid "Parameterization for HF with def2-TZVP basis set"
+msgstr ""
+
+#: ../../source/contents/essentials/counterpoise.md:520
+msgid "`dft/minis`"
+msgstr "`dft/minis`"
+
+#: ../../source/contents/essentials/counterpoise.md:521
+msgid "Parameterization for DFT with MINIS basis set"
+msgstr ""
+
+#: ../../source/contents/essentials/counterpoise.md:524
+msgid "`dft/sv`"
+msgstr "`dft/sv`"
+
+#: ../../source/contents/essentials/counterpoise.md:525
+msgid "Parameterization for DFT with SV basis set"
+msgstr ""
+
+#: ../../source/contents/essentials/counterpoise.md:528
+msgid "`dft/631gd`"
+msgstr "`dft/631gd`"
+
+#: ../../source/contents/essentials/counterpoise.md:529
+msgid "Parameterization for DFT with 6-31G(d) basis set"
+msgstr ""
+
+#: ../../source/contents/essentials/counterpoise.md:532
+msgid "`dft/lanl`"
+msgstr "`dft/lanl`"
+
+#: ../../source/contents/essentials/counterpoise.md:533
+msgid ""
+"Parameterization for DFT with mixed 6-31G(d) + LANL2DZ (Sc-Zn) basis set"
+msgstr ""
+
+#: ../../source/contents/essentials/counterpoise.md:536
+msgid "`dft/sv(p)`"
+msgstr "`dft/sv(p)`"
+
+#: ../../source/contents/essentials/counterpoise.md:537
+msgid "Parameterization for DFT with def2-SV(P) basis set"
+msgstr ""
+
+#: ../../source/contents/essentials/counterpoise.md:540
+msgid "`dft/svp`"
+msgstr "`dft/svp`"
+
+#: ../../source/contents/essentials/counterpoise.md:541
+msgid "Parameterization for DFT with def2-SVP basis set"
+msgstr ""
+
+#: ../../source/contents/essentials/counterpoise.md:544
+msgid "`dft/tz`"
+msgstr "`dft/tz`"
+
+#: ../../source/contents/essentials/counterpoise.md:545
+msgid "Parameterization for DFT with def2-TZVP basis set"
+msgstr ""
+
+#: ../../source/contents/essentials/counterpoise.md:548
+msgid "`file`"
+msgstr "`file`"
+
+#: ../../source/contents/essentials/counterpoise.md:549
+msgid "Read parameters from external parameterfile `$HOME/.gcppar`"
+msgstr ""
+
+#: ../../source/contents/essentials/counterpoise.md:551
+msgid "`GCP.D3MINIS`"
+msgstr "`GCP.D3MINIS`"
+
+#: ../../source/contents/essentials/counterpoise.md:553
+msgid "Use special DFT-D3 refit for HF/MINIS (default=true)"
+msgstr ""

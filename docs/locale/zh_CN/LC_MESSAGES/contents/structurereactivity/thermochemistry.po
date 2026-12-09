@@ -1,0 +1,701 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:2
+msgid "Thermochemistry"
+msgstr "热化学"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:6
+#, python-brace-format
+msgid ""
+"The second thing that you get automatically as the result of a frequency "
+"calculation is a thermochemical analysis based on ideal gas statistical "
+"mechanics. This can be used to study heats of formation, dissociation "
+"energies and similar thermochemical properties. To correct for the breakdown"
+" of the harmonic oscillator approximation for low frequencies, entropic "
+"contributions to the free energies are computed, by default, using the "
+"Quasi-RRHO approach of Grimme.{cite}`grimme2012chemeurj` To switch off the "
+"Quasi-RRHO method and use the RRHO method, use:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:15
+#, python-brace-format
+msgid ""
+"where the `CutOffFreq` parameter controls the cut-off for the low-frequency "
+"modes excluded from the calculation of the thermochemical properties. Note "
+"that the default `CutOffFreq` is 1 cm$^{-1}$ when Quasi-RRHO is on, since "
+"Quasi-RRHO behaves much more reasonably for low frequencies than RRHO does. "
+"In particular, the entropy contribution calculated by Quasi-RRHO approaches "
+"a constant value when the vibrational frequency approaches zero, while the "
+"RRHO contribution diverges."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:17
+#, python-format
+msgid ""
+"The Quasi-RRHO method smoothly interpolates between the entropy formulas of "
+"a harmonic oscillator and a rigid rotor, such that high-frequency vibrations"
+" behave like harmonic vibrations, and low-frequency vibrations behave like "
+"rotations with the same frequency. The frequency at which the entropy "
+"contribution is a half-half mixture of rotation and vibration is called the "
+"reference frequency $\\omega_0$ of the Quasi-RRHO method, accessible via the"
+" `QRRHORefFreq` keyword in `%freq` (see "
+"{ref}`sec:structurereactivity.frequencies`). The default value (100 "
+"cm$^{-1}$) is consistent with the original Quasi-RRHO paper "
+"{cite}`grimme2012chemeurj`, but other papers may choose different values, "
+"such as 50 cm$^{-1}$. Meanwhile, ORCA's Quasi-RRHO implementation deviates "
+"from the original paper in the choice of average molecular moment of inertia"
+" $B_{\\rm{av}}$; while in the original paper it is chosen as a fixed value "
+"$10^{-44} \\rm{kg}\\cdot\\rm{m}^2$, in ORCA it is given as the isotropically"
+" averaged moment of inertia of the actual molecule at hand. This is "
+"theoretically more justified than using the same moment of inertia for "
+"molecules of different sizes, although the resulting difference in the Gibbs"
+" free energies is rather small, usually within 0.1 kcal/mol."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:19
+#, python-brace-format
+msgid ""
+"Note that the rotational contribution to the entropy is calculated using the"
+" expressions given by Herzberg {cite}`Herzberg1945` including the symmetry "
+"number obtained from the order of the point group.[^1] While this is a good "
+"approximation, one might want to modify the symmetry number or use a "
+"different expression {cite}`Gilson2010`. For this purpose, the rotational "
+"constants (in cm$^{-1}$) of the molecule are also given in the "
+"thermochemistry output."
+msgstr ""
+"请注意，熵的转动贡献采用 Herzberg 给出的表达式计算{cite}`Herzberg1945`，其中包括由点群的阶得到的对称数。[^1] "
+"虽然这是一个很好的近似，但用户可能希望修改对称数或使用其他表达式{cite}`Gilson2010`。为此，热化学输出中也给出了分子的转动常数（单位为 "
+"cm$^{-1}$）。"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:22
+msgid "Example: H$_2$O$_2$ Dissociation"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:24
+#, python-brace-format
+msgid ""
+"For example let us calculate a number for the oxygen-oxygen dissociation "
+"energy in the H$_{2}$O$_{2}$ molecule. First run the following jobs:"
+msgstr "例如，我们来计算 H$_{2}$O$_{2}$ 分子中氧-氧解离能的数值。首先运行以下计算任务："
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:48
+msgid ""
+"The first job gives you the following output following the frequency "
+"calculation:"
+msgstr "第一个计算任务在频率计算之后给出如下输出："
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:181
+msgid "And similarly for the OH-radical job."
+msgstr "OH 自由基计算任务的情况类似。"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:293
+msgid ""
+"Let us calculate the free energy change for the reaction: $H_2O_2 "
+"\\rightarrow 2 OH$."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:295
+msgid "The individual energy terms are:"
+msgstr "各能量项为："
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:297
+msgid ""
+"Electronic Energy: -151.46985 a.u. -(-151.55084) a.u. = 0.08099 a.u. (50.82 "
+"kcal/mol)"
+msgstr ""
+"电子能量：-151.46985 a.u. -(-151.55084) a.u. = 0.08099 a.u. (50.82 kcal/mol)"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:299
+msgid ""
+"Zero-point Energy: 0.01675 a.u. - 0.02631 a.u. = -0.00956 a.u. (-6.00 "
+"kcal/mol)"
+msgstr "零点能：0.01675 a.u. - 0.02631 a.u. = -0.00956 a.u. (-6.00 kcal/mol)"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:301
+msgid ""
+"Thermal Correction (translation/rotation): 0.00472 a.u. - 0.00283 a.u. = "
+"0.00189 a.u. (1.19 kcal/mol)"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:303
+msgid ""
+"Thermal Enthalpy Correction: 0.00189 a.u. - 0.00094 a.u. = 0.00095 a.u. "
+"(0.60 kcal/mol)"
+msgstr "热焓校正：0.00189 a.u. - 0.00094 a.u. = 0.00095 a.u. (0.60 kcal/mol)"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:305
+msgid ""
+"Entropy: -0.04047 a.u. -(-0.02584) a.u. = -0.01463 a.u. (-9.18 kcal/mol)"
+msgstr "熵：-0.04047 a.u. -(-0.02584) a.u. = -0.01463 a.u. (-9.18 kcal/mol)"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:307
+msgid "Final $\\Delta G$: 37.43 kcal/mol"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:309
+msgid ""
+"Thus, both the zero-point energy and the entropy terms contribute "
+"significantly to the total free energy change of the reaction. The entropy "
+"term is favoring the reaction due to the emergence of new translational and "
+"rotational degrees of freedom. The zero-point correction is also favoring "
+"the reaction since the zero-point vibrational energy of the O-O bond is "
+"lost. The thermal correction and the enthalpy correction are both small."
+msgstr ""
+"因此，零点能和熵两项都对反应的总自由能变化有显著贡献。由于出现了新的平动和转动自由度，熵项有利于反应。零点校正同样有利于反应，因为 O-O "
+"键的零点振动能损失了。热校正和焓校正都很小。"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:312
+msgid ""
+"You can run the thermochemistry calculations at several user-defined "
+"temperatures and pressures by providing the program with a list of "
+"temperatures and pressures:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:321
+msgid ""
+"Once a Hessian is available you can rerun the thermochemistry analysis at "
+"several user-defined temperatures and pressures by providing the keyword "
+"`PrintThermoChem` and the name of the Hessian file:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:339
+msgid "Diagonal Born-Oppenheimer Correction"
+msgstr "对角 Born-Oppenheimer 校正"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:343
+msgid ""
+"For high-accuracy thermochemistry, one of the higher-order corrections to "
+"the energy that is required is the diagonal Born-Oppenheimer correction "
+"(DBOC). The expression for the DBOC correction is derived by first-order "
+"perturbation theory and reads:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:345
+msgid ""
+"E_{DBOC} = \\left\\langle \\Psi_{e}\\left( \\mathbf{r},\\mathbf{R} "
+"\\right)|{\\widehat{T}}_{N}|\\Psi_{e}\\left( \\mathbf{r},\\mathbf{R} "
+"\\right) \\right\\rangle"
+msgstr ""
+"E_{DBOC} = \\left\\langle \\Psi_{e}\\left( \\mathbf{r},\\mathbf{R} "
+"\\right)|{\\widehat{T}}_{N}|\\Psi_{e}\\left( \\mathbf{r},\\mathbf{R} "
+"\\right) \\right\\rangle"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:349
+msgid ""
+"In order to evaluate the DBOC correction it is required to calculate the "
+"response of the orbitals (and the density) with respect to nuclear "
+"perturbations, which is the most expensive step of an analytic Hessian "
+"calculation. The correction is therefore best evaluated in parallel with the"
+" usual thermochemical corrections. The implementation in ORCA covers the SCF"
+" level (e.g. closed-shell and spin-unrestricted Hartree-Fock and DFT)."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:356
+#: ../../source/contents/structurereactivity/thermochemistry.md:432
+#: ../../source/contents/structurereactivity/thermochemistry.md:503
+msgid "**Relevant Papers:**"
+msgstr "**相关文献：**"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:366
+msgid "Spin-Orbit Coupling Correction To The Total Energy"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:371
+msgid ""
+"Another correction that is required for high-accuracy thermochemistry is the"
+" estimation of the energetic effect of spin-orbit coupling (SOC) on the "
+"total energy. While most of ORCA treats the SOC as a perturbation and "
+"estimates its effect on molecular properties and spectra, the total energy "
+"contribution would require relativistic two-component theory. This is not "
+"yet implemented in ORCA. Thus, for the time being, there is a first-order "
+"perturbation correction for the SOC that proceeds as follows."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:373
+msgid "The SCF energy is:"
+msgstr "SCF 能量为："
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:375
+#, python-brace-format
+msgid "E_{SCF} = E_{Nuc} + \\frac{1}{2}Tr\\left( \\mathbf{P},\\mathbf{H + F} \\right)"
+msgstr "E_{SCF} = E_{Nuc} + \\frac{1}{2}Tr\\left( \\mathbf{P},\\mathbf{H + F} \\right)"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:379
+msgid "In two-component theory, the Fock operator is:"
+msgstr "在二分量理论中，Fock 算符为："
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:381
+msgid ""
+"\\overline{\\mathbf{F}}\\mathbf{=}\\begin{pmatrix}\n"
+"\\mathbf{F}^{\\alpha} & \\mathbf{0} \\\\\n"
+"\\mathbf{0} & \\mathbf{F}^{\\beta}\n"
+"\\end{pmatrix}\\mathbf{+}\\begin{pmatrix}\n"
+"{\\frac{1}{2}\\mathbf{T}}^{z} & {\\frac{1}{2}\\mathbf{T}}^{x}\\mathbf{+}{\\frac{i}{2}\\mathbf{T}}^{y} \\\\\n"
+"{\\frac{1}{2}\\mathbf{T}}^{x}\\mathbf{-}{\\frac{i}{2}\\mathbf{T}}^{y} & \\mathbf{-}{\\frac{1}{2}\\mathbf{T}}^{z}\n"
+"\\end{pmatrix}"
+msgstr ""
+"\\overline{\\mathbf{F}}\\mathbf{=}\\begin{pmatrix}\n"
+"\\mathbf{F}^{\\alpha} & \\mathbf{0} \\\\\n"
+"\\mathbf{0} & \\mathbf{F}^{\\beta}\n"
+"\\end{pmatrix}\\mathbf{+}\\begin{pmatrix}\n"
+"{\\frac{1}{2}\\mathbf{T}}^{z} & {\\frac{1}{2}\\mathbf{T}}^{x}\\mathbf{+}{\\frac{i}{2}\\mathbf{T}}^{y} \\\\\n"
+"{\\frac{1}{2}\\mathbf{T}}^{x}\\mathbf{-}{\\frac{i}{2}\\mathbf{T}}^{y} & \\mathbf{-}{\\frac{1}{2}\\mathbf{T}}^{z}\n"
+"\\end{pmatrix}"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:391
+#, python-brace-format
+msgid "where $T^{x,y,z}$ are the 3 components of the SOC matrix."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:393
+msgid "We then solve the eigenvalue problem:"
+msgstr "然后我们求解本征值问题："
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:395
+msgid ""
+"\\overline{\\mathbf{F}}\\overline{\\mathbf{C}}\\mathbf{=}\\overline{\\bm{\\varepsilon}}\\overline{\\mathbf{SC}}"
+msgstr ""
+"\\overline{\\mathbf{F}}\\overline{\\mathbf{C}}\\mathbf{=}\\overline{\\bm{\\varepsilon}}\\overline{\\mathbf{SC}}"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:399
+msgid "With the two-component overlap matrix"
+msgstr "其中的二分量重叠矩阵为"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:401
+msgid ""
+"\\overline{\\mathbf{S}}\\mathbf{=}\\begin{pmatrix}\n"
+"\\mathbf{S} & \\mathbf{0} \\\\\n"
+"\\mathbf{0} & \\mathbf{S}\n"
+"\\end{pmatrix}"
+msgstr ""
+"\\overline{\\mathbf{S}}\\mathbf{=}\\begin{pmatrix}\n"
+"\\mathbf{S} & \\mathbf{0} \\\\\n"
+"\\mathbf{0} & \\mathbf{S}\n"
+"\\end{pmatrix}"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:408
+msgid "Now we calculate the 2C density matrix from the eigenvectors"
+msgstr "现在我们由本征向量计算 2C 密度矩阵"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:410
+msgid ""
+"\\overline{\\mathbf{P}} = "
+"{\\breve{\\mathbf{C}}}^{\\mathbf{*}}{\\breve{\\mathbf{C}}}^{T}"
+msgstr ""
+"\\overline{\\mathbf{P}} = "
+"{\\breve{\\mathbf{C}}}^{\\mathbf{*}}{\\breve{\\mathbf{C}}}^{T}"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:414
+#, python-brace-format
+msgid ""
+"where $\\breve{C}$ is the occupied part of $\\overline{C}$. This then leads "
+"to the approximate 2-component energy:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:416
+msgid ""
+"E_{2C} = E_{Nuc} + \\frac{1}{2}Tr\\left( "
+"\\overline{\\mathbf{P}},\\overline{\\mathbf{H}}\\mathbf{+}\\overline{\\mathbf{F}}"
+" \\right)"
+msgstr ""
+"E_{2C} = E_{Nuc} + \\frac{1}{2}Tr\\left( "
+"\\overline{\\mathbf{P}},\\overline{\\mathbf{H}}\\mathbf{+}\\overline{\\mathbf{F}}"
+" \\right)"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:420
+msgid "And the SOC correction is then simply:"
+msgstr "而 SOC 校正即为："
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:422
+#, python-brace-format
+msgid "{\\Delta}_{SOC} = E_{2C} - E_{SCF}"
+msgstr "{\\Delta}_{SOC} = E_{2C} - E_{SCF}"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:426
+msgid ""
+"= \\frac{1}{2}Tr\\left( "
+"\\overline{\\mathbf{P}},\\overline{\\mathbf{H}}\\mathbf{+}\\overline{\\mathbf{F}}"
+" \\right) - \\frac{1}{2}Tr\\left( \\mathbf{P},\\mathbf{H + F} \\right)"
+msgstr ""
+"= \\frac{1}{2}Tr\\left( "
+"\\overline{\\mathbf{P}},\\overline{\\mathbf{H}}\\mathbf{+}\\overline{\\mathbf{F}}"
+" \\right) - \\frac{1}{2}Tr\\left( \\mathbf{P},\\mathbf{H + F} \\right)"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:430
+msgid ""
+"This is obviously neglecting the relaxation of the orbitals due to the SOC. "
+"The approximation is necessarily rather crude and consequently, this term "
+"does require a bit of empirical scaling in actual applications to reach high"
+" accuracy."
+msgstr "这显然忽略了轨道因 SOC 而产生的弛豫。该近似必然相当粗糙，因此为了达到高精度，这一项在实际应用中确实需要一定的经验缩放。"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:434
+#: ../../source/contents/structurereactivity/thermochemistry.md:512
+msgid "Kayal, R.; Neese, F. **2025**, in preparation"
+msgstr "Kayal, R.; Neese, F. **2025**，撰写中"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:437
+msgid "High Accuracy Thermochemistry: The HEAT Protocol"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:442
+msgid ""
+"The HEAT (High accuracy Extrapolated Ab initio Thermochemistry) protocol was"
+" established by Gauss, Stanton, Kallay and co-workers and aims at high-"
+"accuracy total energies that are systematically within 1 kJ/mol of the most "
+"accurate experimental energies."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:444
+msgid "The original HEAT formula contains eight terms:"
+msgstr "原始的 HEAT 公式包含八项："
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:446
+#, python-brace-format
+msgid ""
+"E_{HEAT} = E_{HF}^{\\infty} + {\\Delta}E_{CCSD(T)}^{\\infty} "
+"+{\\Delta}E_{CCSDT} + {\\Delta}E_{CCSDTQ} + {\\Delta}E_{rel} + "
+"{\\Delta}E_{ZPE} + {\\Delta}E_{DBOC} + {\\Delta}E_{SOC}"
+msgstr ""
+"E_{HEAT} = E_{HF}^{\\infty} + {\\Delta}E_{CCSD(T)}^{\\infty} "
+"+{\\Delta}E_{CCSDT} + {\\Delta}E_{CCSDTQ} + {\\Delta}E_{rel} + "
+"{\\Delta}E_{ZPE} + {\\Delta}E_{DBOC} + {\\Delta}E_{SOC}"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:450
+msgid "where the individual contributions are:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:455
+msgid "Original HEAT terms and their implementation in ORCA."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:459
+msgid "Term"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:460
+msgid "Original Definition"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:461
+msgid "ORCA Implementation"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:463
+msgid "Geometry"
+msgstr "几何结构"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:464
+msgid "Optimized using CCSD(T)/cc-pVQZ"
+msgstr "使用 CCSD(T)/cc-pVQZ 优化"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:465
+#: ../../source/contents/structurereactivity/thermochemistry.md:469
+#: ../../source/contents/structurereactivity/thermochemistry.md:473
+#: ../../source/contents/structurereactivity/thermochemistry.md:477
+#: ../../source/contents/structurereactivity/thermochemistry.md:481
+#: ../../source/contents/structurereactivity/thermochemistry.md:493
+msgid "Same"
+msgstr "相同"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:467
+#, python-brace-format
+msgid "$E_{HF}^{\\infty}$"
+msgstr "$E_{HF}^{\\infty}$"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:468
+#, python-brace-format
+msgid ""
+"Complete basis set limit extrapolated Hartree-Fock energy using aug-cc-pCVXZ"
+" (X=T,Q,5) and the formula $E_{HF}^{X} = E_{HF}^{\\infty} + a\\exp( - bX)$. "
+"$E_{HF}^{\\infty}$, $a$, and $b$ are determined from the three energies."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:471
+#, python-brace-format
+msgid "${\\Delta}E_{CCSD(T)}^{\\infty}$"
+msgstr "${\\Delta}E_{CCSD(T)}^{\\infty}$"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:472
+#, python-brace-format
+msgid ""
+"Complete basis set limit extrapolated CCSD(T) energy using aug-cc-pCVXZ "
+"(X=Q,5) and the formula $E_{CCSD(T)}^{X} = E_{CCSD(T)}^{\\infty} + aX^{- "
+"3}$."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:475
+#, python-brace-format
+msgid "${\\Delta}E_{CCSDT}$"
+msgstr "${\\Delta}E_{CCSDT}$"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:476
+#, python-brace-format
+msgid ""
+"Compensation of the difference between CCSD(T) and CCSDT. Difference between"
+" two-point extrapolated frozen-core CCSDT and CCSD(T) using "
+"${\\Delta}E_{CCSDT} = E_{CCSDT}^{TQ}(FC) - E_{CCSD(T)}^{TQ}(FC)$."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:479
+#, python-brace-format
+msgid "${\\Delta}E_{CCSDTQ}$"
+msgstr "${\\Delta}E_{CCSDTQ}$"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:480
+#, python-brace-format
+msgid ""
+"Compensation of the difference between CCSDT and CCSDTQ using the cc-pVDZ "
+"basis set. ${\\Delta}E_{CCSDTQ} = E_{CCSDTQ}^{DZ}(FC) - E_{CCSDT}^{DZ}(FC)$."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:483
+#, python-brace-format
+msgid "${\\Delta}E_{rel}$"
+msgstr "${\\Delta}E_{rel}$"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:484
+msgid ""
+"Effects of scalar relativity. Expectation value of the CCSD(T)/aug-cc-pCVTZ-"
+"DK density with the Darwin and mass-velocity Hamiltonians."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:485
+msgid ""
+"Estimated using the difference in CCSD(T) energies between aug-cc-pCVTZ and "
+"aug-cc-pCVTZ-DK basis sets (with the DKH Hamiltonian)."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:487
+#, python-brace-format
+msgid "${\\Delta}E_{ZPE}$"
+msgstr "${\\Delta}E_{ZPE}$"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:488
+#, python-brace-format
+msgid ""
+"Zero-point energy using an anharmonic force field calculated at CCSD(T)/cc-"
+"pVQZ. ${\\Delta}E_{ZPE} = \\frac{1}{2}\\sum_{i}^{}\\omega_{i} + "
+"\\frac{1}{4}\\sum_{i \\leq j}^{}x_{ij}$, where $\\omega$ and $x$ are "
+"harmonic and cubic force constants."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:489
+msgid ""
+"With the harmonic approximation at the CCSD(T)/cc-pVQZ level with a scaling "
+"factor for linear and symmetric-top molecules, with the VPT2 module for the "
+"rest of the molecules."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:491
+#, python-brace-format
+msgid "${\\Delta}E_{DBOC}$"
+msgstr "${\\Delta}E_{DBOC}$"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:492
+msgid "Diagonal Born-Oppenheimer correction calculated at the SCF level."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:495
+#, python-brace-format
+msgid "${\\Delta}E_{SOC}$"
+msgstr "${\\Delta}E_{SOC}$"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:496
+msgid ""
+"Spin-orbit-coupling correction. Full-valence CASSCF with singles- and "
+"doubles-CI together with spin-orbit effective core potentials."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:497
+#, python-brace-format
+msgid ""
+"SCF-level first-order correction as described in "
+"{ref}`sec:structurereactivity.thermochemistry.socc` and empirically scaled."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:501
+msgid ""
+"Thus, for the most part, the ORCA implementation follows the original "
+"prescription with some limited changes that arise from the unavailability of"
+" all energy components in ORCA. The HEAT protocol is computed by a "
+"[Compound](sec:workflowsautomation.compound) script `HEAT.cmp` that is "
+"delivered with ORCA."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:515
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:520
+msgid ""
+"Simple input keywords for thermochemistry-related options in this chapter."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:524
+#: ../../source/contents/structurereactivity/thermochemistry.md:545
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:525
+#: ../../source/contents/structurereactivity/thermochemistry.md:547
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:527
+msgid "`DBOC`"
+msgstr "`DBOC`"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:528
+msgid "Activates calculation of the diagonal Born-Oppenheimer correction"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:530
+msgid "`NoDBOC`"
+msgstr "`NoDBOC`"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:531
+msgid "Deactivates the diagonal Born-Oppenheimer correction"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:533
+msgid "`PrintThermoChem`"
+msgstr "`PrintThermoChem`"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:534
+msgid "Prints thermochemistry information from an existing Hessian"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:541
+msgid ""
+"Block input keywords for thermochemistry-related options in this chapter."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:546
+msgid "Option"
+msgstr "选项"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:549
+msgid "`QuasiRRHO`"
+msgstr "`QuasiRRHO`"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:550
+#: ../../source/contents/structurereactivity/thermochemistry.md:574
+msgid "`true`/`false`"
+msgstr "`true`/`false`"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:551
+#, python-format
+msgid "Activates or deactivates the Quasi-RRHO treatment in `%freq`"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:553
+msgid "`CutOffFreq`"
+msgstr "`CutOffFreq`"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:554
+#: ../../source/contents/structurereactivity/thermochemistry.md:558
+msgid "`<real>`"
+msgstr "`<real>`"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:555
+#, python-brace-format
+msgid ""
+"Cutoff frequency in cm$^{-1}$ for excluding low-frequency modes from the "
+"thermochemical analysis"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:557
+msgid "`QRRHORefFreq`"
+msgstr "`QRRHORefFreq`"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:559
+#, python-format
+msgid "Reference frequency of the Quasi-RRHO interpolation in `%freq`"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:561
+msgid "`Temp`"
+msgstr "`Temp`"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:562
+msgid "`<T1, T2, ...>`"
+msgstr "`<T1, T2, ...>`"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:563
+msgid "List of temperatures in Kelvin for thermochemistry calculations"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:565
+msgid "`Pressure`"
+msgstr "`Pressure`"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:566
+msgid "`<P1, P2, ...>`"
+msgstr "`<P1, P2, ...>`"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:567
+msgid "List of pressures in atm for thermochemistry calculations"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:569
+msgid "`InHessName`"
+msgstr "`InHessName`"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:570
+msgid "`\"filename.hess\"`"
+msgstr "`\"filename.hess\"`"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:571
+#, python-format
+msgid "Name of the Hessian file used for a thermochemistry rerun in `%geom`"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:573
+msgid "`PrintHerzbergTable`"
+msgstr "`PrintHerzbergTable`"
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:575
+msgid ""
+"Prints a table with the rotational entropy corrections for all symmetry "
+"numbers as defined by Herzberg in case the user wants to correct the "
+"rotational entropy contributions for symmetries which are not detected by "
+"ORCA properly"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/thermochemistry.md:335
+msgid ""
+"The corresponding equation for the partition function (assuming sufficiently"
+" high temperatures) of a linear molecule is $Q_{int} = \\frac{kT}{\\sigma h "
+"c B}$ and for non-linear molecules $Q_{int} = \\frac{1}{\\sigma} "
+"\\sqrt{\\frac{\\pi}{ABC}(\\frac{kT}{hc})^3}$. A, B and C are the "
+"corresponding rotational constants, $\\sigma$ is the symmetry number. If you"
+" want to choose a different symmetry number, ORCA also provides a table with"
+" the values for this entropy contribution for other symmetry numbers. "
+"Herzberg reports the following symmetry numbers for the point groups C$_1$, "
+"C$_i$, C$_s$: 1; C$_2$, C$_{2v}$, C$_{2h}$: 2; C$_3$, C$_{3v}$, C$_{3h}$: 3;"
+" C$_4$, C$_{4v}$, C$_{4h}$: 4; C$_6$, C$_{6v}$, C$_{6h}$: 6; D$_2$, "
+"D$_{2d}$, D$_{2h}=$V$_h$: 4; D$_3$, D$_{3d}$, D$_{3h}$: 6; D$_4$, D$_{4d}$, "
+"D$_{4h}$: 8; D$_6$, D$_{6d}$, D$_{6h}$: 12; S$_6$: 3; C$_{\\infty v}$: 1; "
+"D$_{\\infty h}$: 2; T, T$_d$: 12; O$_h$: 24."
+msgstr ""

@@ -1,0 +1,606 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/structurereactivity/frequencies.md:2
+msgid "Vibrational Frequencies"
+msgstr "振动频率"
+
+#: ../../source/contents/structurereactivity/frequencies.md:7
+msgid ""
+"In the ORCA program package, the calculation of frequencies through the "
+"numerical or analytical Hessian is done via the `orca_numfreq` module and "
+"the combination of the `orca_propint`, `orca_scfresp`, and `orca_prop` "
+"modules, respectively."
+msgstr ""
+"在 ORCA 程序包中，基于数值 Hessian 和解析 Hessian 的频率计算分别通过 `orca_numfreq` 模块以及 "
+"`orca_propint`、`orca_scfresp` 和 `orca_prop` 模块的组合来完成。"
+
+#: ../../source/contents/structurereactivity/frequencies.md:9
+msgid ""
+"Vibrational frequency calculations are available through analytical "
+"differentiation of the energy as well as one- or two-sided numerical "
+"differentiation of analytical gradients, i.e. for Hartree-Fock and DFT "
+"models. For methods without analytical gradient, a numerically calculated "
+"gradient can be used (keyword `NumGrad`) for numerical frequencies. Please "
+"note that this will be a very time-consuming calculation."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:11
+msgid ""
+"Analytical Hessians are available for supported HF and DFT SCF methods, "
+"including calculations that use the RI-JK approximation for Coulomb and "
+"exchange. Analytical Hessians are also available for certain excited-state "
+"methods, subject to their own restrictions. Analytical Hessians are not "
+"available for double-hybrid functionals. The availability of an analytical "
+"SCF Hessian does not imply that the corresponding correlated or excited-"
+"state Hessian is implemented."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:19
+#, python-brace-format
+msgid ""
+"Note that there is a separate section of the manual dedicated to vibrational"
+" spectroscopy (see section {ref}`sec:spectroscopyproperties.vib`) that "
+"contains further examples and describes the calculation of anharmonic "
+"effects, Raman spectra, NRVS and things like isotope shifts or visualizing "
+"normal modes."
+msgstr ""
+"请注意，手册中有单独的一节专门介绍振动光谱（见 {ref}`sec:spectroscopyproperties.vib` "
+"节），其中包含更多示例，并介绍了非谐效应、拉曼光谱、NRVS 的计算，以及同位素位移、简正振动模式可视化等内容。"
+
+#: ../../source/contents/structurereactivity/frequencies.md:22
+msgid "Basic Usage"
+msgstr "基本用法"
+
+#: ../../source/contents/structurereactivity/frequencies.md:24
+msgid ""
+"The use of vibrational frequency calculations is fairly simple as they can "
+"be requested via simple input keywords `!Freq` for analytical and `!NumFreq`"
+" for numerical frequencies."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:30
+#, python-format
+msgid ""
+"Frequency calculations can further be controlled via the `%freq` block."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:41
+#, python-brace-format, python-format
+msgid ""
+"If `ActiveAtoms` is defined in the `%geom` block and a frequency calculation"
+" is requested in the same job, e.g. with `!Opt Freq` or `!Freq`, the "
+"frequency calculation is performed as a Partial Hessian Vibrational Analysis"
+" (PHVA). See {ref}`sec:structurereactivity.geomopt.partialhess` "
+"{cite}`li2002theor` for details. This applies to pure QM calculations as "
+"well, not only to multiscale calculations. Remove `ActiveAtoms` from `%geom`"
+" if frequencies of the full system are required."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:50
+msgid ""
+"All relevant simple input keywords and block options are documented in the "
+"[keywords section](sec:structurereactivity.frequencies.keywords)."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:53
+msgid "Example and Output"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:55
+msgid ""
+"The following input example, performs a [geometry "
+"optimization](sec:structurereactivity.optimization) followed by an "
+"analytical frequency calculation."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:86
+msgid "At the end of the frequency job you get an output like this:"
+msgstr "频率计算任务结束时，会得到如下输出："
+
+#: ../../source/contents/structurereactivity/frequencies.md:107
+#, python-brace-format, python-format
+msgid ""
+"This output consists of the calculated vibrational frequencies, the "
+"vibrational modes and the thermochemical properties at 298.15 K. In the "
+"example above there are six frequencies which are identically zero. These "
+"frequencies correspond to the rotations and translations of the molecule. "
+"They have been projected out of the Hessian before the calculation of the "
+"frequencies and thus, the zero values do not tell you anything about the "
+"quality of the Hessian that has been diagonalized. The projection can be "
+"turned off by `ProjectTR False` under `%freq`, so that the frequencies of "
+"the translations and rotations can deviate from zero and the deviations "
+"represent a metric of the numerical error of the Hessian calculation. This "
+"is done automatically when there is e.g. an external electric field that "
+"makes the exact translational and/or rotational modes have non-zero "
+"frequencies (see section {ref}`sec:essentials.finEfield`). However, in "
+"normal cases where the molecule is expected to obey both translational and "
+"rotational invariance, it is **strongly discouraged** to turn off "
+"`ProjectTR` when calculating thermochemical quantities (especially entropies"
+" and Gibbs free energies). This is because when the frequencies of "
+"translational and rotational modes exceed `CutOffFreq` (which is 1 cm$^{-1}$"
+" by default), their contributions to the partition function will be "
+"calculated using the formulas for vibrations. As a result, the calculated "
+"entropy is inaccurate (due to treating translations and rotations as "
+"vibrations), is sensitive to numerical noise, and in particular exhibits a "
+"finite jump when the (theoretically zero) frequencies of the translational "
+"and rotational modes cross `CutOffFreq`. Therefore, the only case where the "
+"user needs to turn off `ProjectTR` manually is when the exact Hessian is "
+"expected to have zero translational and rotational frequencies, and one "
+"wants to check how much the translational and rotational eigenvalues of the "
+"actually computed Hessian deviate from zero. The thermochemical quantities "
+"from such a calculation are less reliable and should not be used; even if "
+"they differ considerably from the results with `ProjectTR True`, this does "
+"not necessarily mean that the latter are unreliable."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:109
+#, python-brace-format
+msgid ""
+"Without `ProjectTR False`, the reliability of the calculated frequencies has"
+" to be judged by comparison of calculations with different convergence "
+"criteria, increments, integration grids etc. The numerical error in the "
+"frequencies may reach 50 cm$^{-1}$ but should be considerably smaller in "
+"most cases. Significant negative frequencies indicate saddle points of the "
+"energy hypersurface and prove that the optimization has not resulted in an "
+"energy minimum."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:112
+#, python-brace-format, python-format
+msgid ""
+"By default, the Hessian is made translation invariant by applying the "
+"\"acoustic sum rule\"{cite}`shang_moving-grid_2020`, which reduces the "
+"effect of noise from numerical integration coming from DFT or COSX, except "
+"for the Partial and Hybrid Hessians where it does not make sense. It can be "
+"set to false by using `TransInvar False` under `%freq`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:116
+msgid "Mass Dependencies"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:118
+#, python-brace-format
+msgid ""
+"Of course the calculated frequencies depend on the masses used for each "
+"atom. While this can be influenced later through the `orca_vib` routine (see"
+" Section {ref}`sec:spectroscopyproperties.vib.isotopeshifts` for more "
+"detail) and individually for each atom in the geometry input, one might "
+"prefer using a set of precise atomic masses rather than the set of atomic "
+"weights (which are set as default). This can be achieved through the "
+"`!Mass2016` keyword, which triggers ORCA to use those atomic masses "
+"representing either the most abundant isotope or the most stable isotope (if"
+" all isotopes are unstable) of a certain element (e.g. the mass of $^{35}Cl$"
+" for chlorine or the mass of $^{98}Tc$)."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:121
+msgid ""
+"The calculation of numerical frequencies puts rather high demands on both "
+"computer time and accuracy. In order to get reliable frequencies make sure "
+"that:"
+msgstr "数值振动频率的计算对计算时间和精度都有相当高的要求。为了得到可靠的频率，请确保："
+
+#: ../../source/contents/structurereactivity/frequencies.md:123
+#, python-brace-format
+msgid ""
+"Your SCF is tightly converged. A convergence accuracy of at least 10$^{-7}$ "
+"Eh in the total energy and 10$^{-6}$ in the density is desirable."
+msgstr "SCF 已严格收敛。总能量至少达到 10$^{-7}$ Eh、密度至少达到 10$^{-6}$ 的收敛精度是理想的。"
+
+#: ../../source/contents/structurereactivity/frequencies.md:124
+msgid "Grids of at least `DefGrid2` (default) are used."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:125
+msgid ""
+"The use of two-sided (i.e. central) differences increases the computation "
+"time by a factor of two but gives more accurate and reliable results."
+msgstr "使用双侧（即中心）差分会使计算时间增加一倍，但结果更准确、更可靠。"
+
+#: ../../source/contents/structurereactivity/frequencies.md:126
+#, python-brace-format
+msgid ""
+"Small auxiliary basis sets like DGauss/J or DeMon/J may not result in fully "
+"converged frequencies (up to 40 cm$^{-1}$ difference compared to frequencies"
+" calculated without RI). The def2/J universal auxiliary basis sets of "
+"Weigend that are now the default in ORCA (or the SARC/J for scalar "
+"relativistic calculations) are thought to give sufficiently reliable "
+"results."
+msgstr ""
+"像 DGauss/J 或 DeMon/J 这样的小辅助基组可能无法给出完全收敛的频率（与不用 RI 计算的频率相比差别可达 40 "
+"cm$^{-1}$）。现在 ORCA 默认使用 Weigend 的 def2/J 通用辅助基组（标量相对论计算则用 "
+"SARC/J），它们被认为能给出足够可靠的结果。"
+
+#: ../../source/contents/structurereactivity/frequencies.md:127
+msgid ""
+"Possibly, the convergence criteria of the geometry optimization need to be "
+"tightened in order to get fully converged results."
+msgstr "为了得到完全收敛的结果，可能还需要收紧几何优化的收敛判据。"
+
+#: ../../source/contents/structurereactivity/frequencies.md:128
+msgid ""
+"If you can afford it, decrease the numerical increment to 0.001 Bohr or so. "
+"This puts even higher demands on the convergence characteristics of the SCF "
+"calculation but should also give more accurate numerical second derivatives."
+" If the increment is too small or too high inaccurate results are expected."
+msgstr ""
+"如果计算条件允许，可将数值增量减小到 0.001 Bohr 左右。这对 SCF "
+"计算的收敛特性提出了更高的要求，但也应能给出更准确的数值二阶导数。增量过小或过大都会导致不准确的结果。"
+
+#: ../../source/contents/structurereactivity/frequencies.md:131
+msgid ""
+"The calculation of analytical frequencies is memory-consuming. To control "
+"memory consumption the `%maxcore` parameter must be set. For example, "
+"`%maxcore 8192` means 8 GB of memory per processor for the calculation. The "
+"user should provide the value according to the computer available memory. "
+"The batching based on `%maxcore` parameter will be introduced automatically "
+"to overcome probable memory shortage."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:133
+msgid ""
+"Numerical frequency calculations are restartable (but analytical frequency "
+"calculations are not). If the numerical frequencies job died for one reason "
+"or another you can simply continue from where it stopped as in the following"
+" example:"
+msgstr "数值振动频率计算可以重启（但解析频率计算不可以）。如果数值振动频率任务因某种原因中断，可以按下面的示例从中断处继续："
+
+#: ../../source/contents/structurereactivity/frequencies.md:149
+msgid ""
+"You must not change the level of theory, basis set or any other detail of "
+"the calculation. Any change will produce an inconsistent, essentially "
+"meaningless Hessian."
+msgstr "不得改变理论水平、基组或计算的任何其他细节。任何改动都会产生不一致、基本上没有意义的 Hessian。"
+
+#: ../../source/contents/structurereactivity/frequencies.md:150
+msgid ""
+"The geometry at which the Hessian is calculated must be identical. If you "
+"followed a geometry optimization by a frequency run then you must restart "
+"the numerical frequency calculation from the optimized geometry."
+msgstr "计算 Hessian 所用的几何结构必须完全相同。如果在几何优化之后进行频率计算，则必须从优化后的几何结构重启数值频率计算。"
+
+#: ../../source/contents/structurereactivity/frequencies.md:151
+#, python-brace-format
+msgid ""
+"Numerical frequencies can be performed in multi-process mode. Please see "
+"section {ref}`sec:essentials.parallel.calling` (\"Hints on the use of "
+"parallel ORCA\") for more information."
+msgstr ""
+"数值振动频率可以以多进程模式运行。更多信息请参见 {ref}`sec:essentials.parallel.calling` 节（“并行 ORCA "
+"的使用提示”）。"
+
+#: ../../source/contents/structurereactivity/frequencies.md:152
+#, python-format
+msgid ""
+"The restart of numerical frequencies will take off from the result files "
+"produced during the preceding run (`BaseName.res.%5d.Type`, with `Type` "
+"being `Dipoles`, `Gradients` - and if requested `Ramans` or `NACMEs`). "
+"Please make sure that all these local result files get copied to your "
+"compute directory. If restart is set and no local files are found, ORCA will"
+" restart from scratch. If ORCA finds a Hessian file on disk, it will only "
+"repeat the subsequent analysis."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:153
+#, python-brace-format
+msgid ""
+"The Hessian can be transformed to redundant internal coordinates. More "
+"information can be found in section "
+"{ref}`sec:structurereactivity.optimization.internalcoords`."
+msgstr ""
+"Hessian 可以变换到冗余内坐标。更多信息见 "
+"{ref}`sec:structurereactivity.optimization.internalcoords` 节。"
+
+#: ../../source/contents/structurereactivity/frequencies.md:157
+msgid "Frequencies Scaling Factors"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:161
+msgid ""
+"When comparing computed vibrational frequencies to experiment, effects that "
+"are not regarded in the harmonic approximation are often corrected for by "
+"scaling the computed harmonic frequencies."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:163
+msgid ""
+"First of all, a standard frequency calculation has to be carried out. After "
+"that, a `.hess` file can be found on disk. This file contains a line with "
+"the frequency scaling factor, that can be changed manually:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:170
+msgid "Then, running `orca_vib` is required:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:176
+msgid ""
+"The program reads the Hessian, diagonalizes it and applies the scaling "
+"factor. Whatever scaling factor was used in the actual input that generated "
+"the Hessian is irrelevant since the Hessian is re-diagonalized. To avoid "
+"confusion, we recommend that if the goal is to play with the scaling factor,"
+" leave the scaling factor in the input at 1.0. Nothing bad happens if you do"
+" not though."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:179
+msgid "Restarting Numerical Frequency Calculations"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:181
+msgid "To restart a numerical frequencies calculation, use:"
+msgstr "要重启数值振动频率计算，请使用："
+
+#: ../../source/contents/structurereactivity/frequencies.md:189
+#, python-brace-format
+msgid ""
+"and ORCA will look for `basename.res.{}` files in the same folder where the "
+"calculation is being run, check for what has already been done and restart "
+"where it is needed."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:192
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/structurereactivity/frequencies.md:257
+msgid "Simple input keywords for vibrational frequency calculation."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:261
+#: ../../source/contents/structurereactivity/frequencies.md:282
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/structurereactivity/frequencies.md:262
+#: ../../source/contents/structurereactivity/frequencies.md:284
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/structurereactivity/frequencies.md:264
+msgid "`Freq`"
+msgstr "`Freq`"
+
+#: ../../source/contents/structurereactivity/frequencies.md:265
+msgid "Perform an analytic frequency calculation (alias: `AnFreq`)"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:267
+#: ../../source/contents/structurereactivity/frequencies.md:286
+msgid "`NumFreq`"
+msgstr "`NumFreq`"
+
+#: ../../source/contents/structurereactivity/frequencies.md:268
+msgid "Perform a numerical frequency calculation"
+msgstr "进行数值频率计算"
+
+#: ../../source/contents/structurereactivity/frequencies.md:270
+msgid "`Mass2016`"
+msgstr "`Mass2016`"
+
+#: ../../source/contents/structurereactivity/frequencies.md:271
+msgid ""
+"Use the latest (2016) atomic masses of the most abundant or most stable "
+"isotopes instead of atomic weights"
+msgstr "使用最丰或最稳定同位素的最新（2016 年）原子质量，而不是原子量"
+
+#: ../../source/contents/structurereactivity/frequencies.md:278
+#, python-format
+msgid "`%freq` block input keywords for vibrational frequency calculations."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:283
+msgid "Option"
+msgstr "选项"
+
+#: ../../source/contents/structurereactivity/frequencies.md:287
+#: ../../source/contents/structurereactivity/frequencies.md:291
+#: ../../source/contents/structurereactivity/frequencies.md:299
+#: ../../source/contents/structurereactivity/frequencies.md:303
+#: ../../source/contents/structurereactivity/frequencies.md:323
+#: ../../source/contents/structurereactivity/frequencies.md:343
+#: ../../source/contents/structurereactivity/frequencies.md:351
+#: ../../source/contents/structurereactivity/frequencies.md:355
+#: ../../source/contents/structurereactivity/frequencies.md:359
+msgid "`true`/`false`"
+msgstr "`true`/`false`"
+
+#: ../../source/contents/structurereactivity/frequencies.md:288
+msgid "Request numerical frequencies"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:290
+msgid "`AnFreq`"
+msgstr "`AnFreq`"
+
+#: ../../source/contents/structurereactivity/frequencies.md:292
+msgid "Request analytical frequencies"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:294
+msgid "`ScalFreq`"
+msgstr "`ScalFreq`"
+
+#: ../../source/contents/structurereactivity/frequencies.md:295
+#: ../../source/contents/structurereactivity/frequencies.md:307
+#: ../../source/contents/structurereactivity/frequencies.md:311
+#: ../../source/contents/structurereactivity/frequencies.md:327
+#: ../../source/contents/structurereactivity/frequencies.md:331
+#: ../../source/contents/structurereactivity/frequencies.md:347
+msgid "`<real>`"
+msgstr "`<real>`"
+
+#: ../../source/contents/structurereactivity/frequencies.md:296
+msgid ""
+"Frequency scaling factor applied after the frequencies are calculated. "
+"(default: `1`)"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:298
+msgid "`CentralDiff`"
+msgstr "`CentralDiff`"
+
+#: ../../source/contents/structurereactivity/frequencies.md:300
+msgid "Use central differences instead of one-sided differences"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:302
+msgid "`Restart`"
+msgstr "`Restart`"
+
+#: ../../source/contents/structurereactivity/frequencies.md:304
+msgid "Restart a numerical frequency calculation"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:306
+msgid "`DX`"
+msgstr "`DX`"
+
+#: ../../source/contents/structurereactivity/frequencies.md:308
+msgid "Numerical increment $h$"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:310
+msgid "`Increment`"
+msgstr "`Increment`"
+
+#: ../../source/contents/structurereactivity/frequencies.md:312
+msgid "Alias for `DX`"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:314
+msgid "`Hybrid_Hess`"
+msgstr "`Hybrid_Hess`"
+
+#: ../../source/contents/structurereactivity/frequencies.md:315
+#, python-brace-format
+msgid "`{...} end`"
+msgstr "`{...} end`"
+
+#: ../../source/contents/structurereactivity/frequencies.md:316
+msgid "Calculate a numerical hybrid Hessian"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:318
+msgid "`Partial_Hess`"
+msgstr "`Partial_Hess`"
+
+#: ../../source/contents/structurereactivity/frequencies.md:319
+msgid "`[...] end`"
+msgstr "`[...] end`"
+
+#: ../../source/contents/structurereactivity/frequencies.md:320
+msgid "Calculate a numerical partial Hessian"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:322
+msgid "`QuasiRRHO`"
+msgstr "`QuasiRRHO`"
+
+#: ../../source/contents/structurereactivity/frequencies.md:324
+msgid "Evaluate vibrational entropy with the Quasi-RRHO model"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:326
+msgid "`QRRHORefFreq`"
+msgstr "`QRRHORefFreq`"
+
+#: ../../source/contents/structurereactivity/frequencies.md:328
+#, python-brace-format
+msgid "Reference frequency used in QuasiRRHO, in cm$^{-1}$. (default: `100`)"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:330
+msgid "`CutOffFreq`"
+msgstr "`CutOffFreq`"
+
+#: ../../source/contents/structurereactivity/frequencies.md:332
+#, python-brace-format
+msgid ""
+"Threshold frequency used in spectra, thermochemistry and printout, in "
+"cm$^{-1}$"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:334
+msgid "`Temp`"
+msgstr "`Temp`"
+
+#: ../../source/contents/structurereactivity/frequencies.md:335
+#: ../../source/contents/structurereactivity/frequencies.md:339
+msgid "`<T1, T2, ...>`"
+msgstr "`<T1, T2, ...>`"
+
+#: ../../source/contents/structurereactivity/frequencies.md:336
+msgid "User-defined temperatures for thermochemistry calculations"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:338
+msgid "`T`"
+msgstr "`T`"
+
+#: ../../source/contents/structurereactivity/frequencies.md:340
+msgid "Alias for `Temp`"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:342
+msgid "`XTBVPT2`"
+msgstr "`XTBVPT2`"
+
+#: ../../source/contents/structurereactivity/frequencies.md:344
+msgid "Use XTB for the VPT2 correction of the near-IR"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:346
+msgid "`Delq`"
+msgstr "`Delq`"
+
+#: ../../source/contents/structurereactivity/frequencies.md:348
+msgid "Displacement in dimensionless coordinates used during VPT2"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:350
+msgid "`TransInvar`"
+msgstr "`TransInvar`"
+
+#: ../../source/contents/structurereactivity/frequencies.md:352
+msgid "Enforce translation invariance after calculating the Hessian"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:354
+msgid "`NumHessTransInvar`"
+msgstr "`NumHessTransInvar`"
+
+#: ../../source/contents/structurereactivity/frequencies.md:356
+msgid "Enforce translation invariance while calculating the Hessian"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/frequencies.md:358
+msgid "`ProjectTR`"
+msgstr "`ProjectTR`"
+
+#: ../../source/contents/structurereactivity/frequencies.md:360
+msgid ""
+"Project out translation and rotation degrees of freedom in the frequency "
+"calculation and thermochemistry analysis"
+msgstr ""

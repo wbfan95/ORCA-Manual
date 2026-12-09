@@ -1,0 +1,118 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/modelchemistries/ac0nevs.md:4
+msgid ""
+"Linearized Adiabatic Connection (AC0) and NEVPT within Singles (NEVPTS)"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ac0nevs.md:6
+#, python-brace-format
+msgid ""
+"The Linearized Adiabatic Connection (AC0) method developed by "
+"Pernal,{cite}`pernal2018acprl,pernal2018ac0cas` and the N-Electron Valence "
+"Perturbation Theory within Singles (NEVPTS) developed by "
+"Guo,{cite}`guo2025nevpts` are two multireference perturbation theories "
+"(MRPT) available in ORCA for computing dynamic correlation on top of a "
+"CASSCF or CASCI reference."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ac0nevs.md:8
+#, python-brace-format
+msgid ""
+"In conventional second-order MRPT, e.g. NEVPT2 and CASPT2, the wave "
+"functions incorporate double excitations. However, in both AC0 and NEVPTS, "
+"the wave function can be considered as constructed using single excitations "
+"from CAS-RPA or CAS-CIS. It is demonstrated that the equations governing the"
+" $S_{ijab}$, $S_{iab}$, and $S_{ija}$ subspaces in AC0 and NEVPTS are "
+"identical to those in FIC-NEVPT2.{cite}`guo2024ac0nev`"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ac0nevs.md:10
+#, python-brace-format
+msgid ""
+"In conventional NEVPT2 and CASPT2 calculations, the construction of fourth-"
+"order reduced density matrices (RDMs) is required. In contrast, AC0 or "
+"NEVPTS necessitate only second-order or third-order RDMs, respectively. "
+"Consequently, the computational costs of these methods follow the order: "
+"FIC-NEVPT2 > NEVPTS > AC0. Correspondingly, the accuracy of these methods is"
+" generally expected to follow the same trend: FIC-NEVPT2 > NEVPTS > "
+"AC0.{cite}`guo2025nevpts`"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ac0nevs.md:12
+#, python-format
+msgid "The methods are requested in the `%casscf` block as follows:"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ac0nevs.md:28
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/modelchemistries/ac0nevs.md:33
+#, python-format
+msgid "`%casscf` keywords relevant to AC0 and NEVPTS calculations."
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ac0nevs.md:37
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/modelchemistries/ac0nevs.md:38
+msgid "Option"
+msgstr "选项"
+
+#: ../../source/contents/modelchemistries/ac0nevs.md:39
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/modelchemistries/ac0nevs.md:41
+msgid "`PTMethod`"
+msgstr "`PTMethod`"
+
+#: ../../source/contents/modelchemistries/ac0nevs.md:42
+msgid "`AC0`"
+msgstr "`AC0`"
+
+#: ../../source/contents/modelchemistries/ac0nevs.md:43
+msgid "Use the Linearized Adiabatic Connection method"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ac0nevs.md:46
+msgid "`NEVPTS`"
+msgstr "`NEVPTS`"
+
+#: ../../source/contents/modelchemistries/ac0nevs.md:47
+msgid "Use N-Electron Valence Perturbation Theory within Singles"
+msgstr ""
+
+#: ../../source/contents/modelchemistries/ac0nevs.md:49
+msgid "`TrafoStep`"
+msgstr "`TrafoStep`"
+
+#: ../../source/contents/modelchemistries/ac0nevs.md:50
+msgid "`RI`"
+msgstr "`RI`"
+
+#: ../../source/contents/modelchemistries/ac0nevs.md:51
+msgid "Use the RI approximation for CASSCF and AC0/NEVPTS"
+msgstr ""

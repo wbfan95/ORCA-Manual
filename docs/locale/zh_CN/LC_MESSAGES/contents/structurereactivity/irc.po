@@ -1,0 +1,1239 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/structurereactivity/irc.md:5
+msgid "Intrinsic Reaction Coordinate"
+msgstr "内禀反应坐标"
+
+#: ../../source/contents/structurereactivity/irc.md:7
+msgid ""
+"The Intrinsic Reaction Coordinate (IRC) represents a particular form of the"
+"  minimum energy path (MEP) that connects a transition state (TS) to its "
+"nearest  downhill intermediates. Determining the IRC is therefore useful to "
+"confirm  whether a given transition state connects directly to specific "
+"reactants or  products, ensuring that the proposed TS corresponds to the "
+"intended chemical  transformation."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:14
+msgid ""
+"Mathematically, the reaction path is obtained as the solution of a set of  "
+"first-order ordinary differential equations that describe how the system  "
+"evolves along the energy gradient starting from the TS:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:18
+msgid "-\\frac{d \\overline{x}}{d s} = \\frac{g}{c}"
+msgstr "-\\frac{d \\overline{x}}{d s} = \\frac{g}{c}"
+
+#: ../../source/contents/structurereactivity/irc.md:21
+#, python-brace-format
+msgid ""
+"Where $\\overline{x}$ represents the set of atomic coordinates describing "
+"the  system, $s$ is the arc length, $g$ is the energy gradient ($\\nabla_x "
+"E$),   and $c$ is its norm."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:25
+msgid "Basic Usage: MEP calculation"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:27
+msgid ""
+"The minimal input required to perform a MEP calculation in ORCA consists of "
+"the  `!IRC` keyword and a starting geometry, which must correspond to the "
+"optimized transition state structure (obtainable using any of the methods "
+"described  previous sections [Transition State "
+"Searches](#sec:structurereactivity.optimization.transitionstate),  "
+"[NEB](#sec:structurereactivity.neb), or [DHS](#sec:structurereactivity.dhs) "
+")."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:47
+msgid ""
+"The calculation then begins with an evaluation of the energy, gradient, and "
+"Hessian for the provided TS geometry, after which the IRC banner and its "
+"settings are displayed."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:97
+#, python-brace-format
+msgid ""
+"The calculation then proceeds by reporting the results for each step along "
+"both  reaction directions from the TS. These directions, labeled as "
+"`FORWARD` and   `BACKWARD`, are defined along the lowest-frequency normal "
+"mode, with $\\overline{x}$ in Eq. {eq}`eqn:IRCdeff` representing the atomic "
+"cartesian coordinates.  The displacement vector is normalized, and the "
+"assignment of `FORWARD` or `BACKWARD`  is based on the sign of its dominant "
+"component, with positive values corresponding  to `FORWARD` and negative "
+"values to `BACKWARD`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:134
+msgid ""
+"Here, the energy at each step (`E`) is reported, together with the energy "
+"change relative to the TS energy (`dE`), as well as the current maximum and "
+"RMS values  of the gradient and step size (`max(|G|)`, `RMS(G)`, `max(|S|)`,"
+" `RMS(S)`). `Displ.` corresponds to the step size applied."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:139
+msgid ""
+"A summary of the complete path is presented in the final table, with "
+"`SDispl.`  representing the cumulative displacement measured from the "
+"initial TS geometry."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:164
+msgid ""
+"Additionally, the calculation stores the full trajectory in the "
+"`_IRC_Full_trj.xyz`  file for further visualization."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:167
+msgid "IRC and Isotopic Effects"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:169
+#, python-brace-format, python-format
+msgid ""
+"Although ORCA allows the MEP to be obtained by solving {eq}`eqn:IRCdeff` in"
+"  nuclear Cartesian coordinates, the calculation of the IRC requires the use"
+"  of mass-weighted Cartesian coordinates. This can be requested by including"
+"  `Follow_CoordType MassWeighted` in the `%irc` block."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:174
+msgid ""
+"When using mass-weighted coordinates, isotopic effects can be modeled "
+"explicitly  by specifying atomic masses directly in the input file. This is "
+"done using   the syntax `M=value` next to the atomic coordinates. For "
+"example:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:196
+#, python-brace-format
+msgid ""
+"The produced output follows the same format as a standard MEP calculation; "
+"however,  mass-weighted units ($Bohr * Dalton^{0.5}$) are used in the step "
+"size definition,   as indicated in the IRC settings."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:214
+msgid ""
+"The mass-weighted cumulative displacement, measured from the initial TS "
+"geometry,  is reported in the `FORWARD`, `BACKWARD`, and summary tables, as "
+"illustrated below."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:257
+msgid "Direction"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:259
+msgid ""
+"In the previous examples, both `forward` and `backward` directions, defined"
+"  in terms of the lowest-frequency mode of the provided geometry, were "
+"computed. However, ORCA allows other options to be specified in the input "
+"file. The  Hessian eigenvector used to select the displacement direction can"
+" be modified  using the keyword `HessMode`, which, as mentioned above, "
+"defaults to the   lowest-frequency mode (`HessMode 0`)."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:266
+#, python-format
+msgid ""
+"The displacement direction can also be controlled using the `Direction` "
+"keyword  in the `%irc` block. If only one direction is desired, it can be "
+"computed by  including either `Direction forward` or `Direction backward` in"
+" the `%irc` block."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:270
+msgid ""
+"Additionally, `Direction down` can be selected to continue a downhill "
+"calculation  on an unconverged IRC calculation, starting from a geometry "
+"where the gradient  is not negligible."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:274
+msgid "Method"
+msgstr "方法"
+
+#: ../../source/contents/structurereactivity/irc.md:276
+#, python-brace-format, python-format
+msgid ""
+"The IRC implementation in ORCA allows the numerical integration of Eq.  "
+"{eq}`eqn:IRCdeff` to be carried out either by following the nuclear  (mass-"
+"weighted) gradient using a steepest-descent (SD) algorithm, or by  "
+"incorporating Hessian information through a Local Quadratic Approximation "
+"(LQA)  method {cite}`Page:JCP1988`, which is the default option. This choice"
+" is   controlled by the keyword `Method` (`Morokuma` or `LQA`) in the `%irc`"
+" block."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:283
+msgid "Initial Step"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:285
+msgid ""
+"In both the `forward` and `backward` directions, the displacement obtained "
+"from  the normalized selected eigenvector is scaled by a constant factor. By"
+" default,  this scaling factor is controlled by the keyword "
+"`Scale_Init_Displ`. Alternatively, the displacement can be estimated based "
+"on the expected energy change associated  with the selected vibrational "
+"mode, assuming a zero gradient. This option is enabled  by including "
+"`Init_Displ DE` and specifying the expected energy change with "
+"`DE_Init_Displ`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:293
+msgid ""
+"The quality of the TS geometry is crucial for an accurate IRC calculation.  "
+"If the TS is not sufficiently well-converged, resulting in a non-negligible "
+"gradient, the initial step in each direction may be inaccurate. "
+"Additionally, a non-negligible  gradient may cause both directions to "
+"converge to the same final geometry."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:299
+msgid "IRC Iteration Step"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:301
+#, python-brace-format
+msgid ""
+"After the initial displacement, when using `Direction forward`, `Direction "
+"backward`, `Direction both`, or during the first step if `Direction down` is"
+" selected, the  IRC iterations proceed according to the chosen method, "
+"either SD or LQA. Additional  correction steps can be applied depending on "
+"the selected method. For the SD approach,  a corrector step may be "
+"introduced, as suggested by Morokuma and coworkers  "
+"{cite}`Morokuma:JCP1977`. In the LQA approach, a Bulirsch-Stoer (BS) "
+"correction can be  used to refine the step size {cite}`SchlegelJCTC2005`. "
+"The relevant keywords to enable  these corrections are listed in "
+"{numref}`tab:structurereactivity.irc.keywordlist`. Further details on the SD"
+" and LQA methods are provided in the following subsections."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:311
+msgid "LQA/LQA-BS"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:313
+msgid ""
+"Under the LQA scheme (`Method LQA`), each iteration proceeds through the "
+"following steps."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:315
+msgid ""
+"First, an optimal step size is determined to perform the LQA step. For a "
+"given step size  $\\Delta s$, an auxiliary step size $\\Delta t$ is obtained"
+" by numerically integrating"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:318
+msgid ""
+"\\frac{d s}{d t} = \\Big(\\sum_i |g_{0i}'|^2 "
+"e^{-2\\lambda_{ii}t}\\Big)^{\\frac{1}{2}}"
+msgstr ""
+"\\frac{d s}{d t} = \\Big(\\sum_i |g_{0i}'|^2 "
+"e^{-2\\lambda_{ii}t}\\Big)^{\\frac{1}{2}}"
+
+#: ../../source/contents/structurereactivity/irc.md:321
+msgid ""
+"This integration may reduce the selected step size $\\Delta s$, particularly"
+" for geometries  close to convergence."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:324
+msgid "The LQA step is then carried out as"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:326
+msgid " x(t) = x_0 + A(t)g_0"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:329
+msgid ""
+"where the matrix $A(t)$ is constructed from the eigenvalues and eigenvectors"
+" of the Hessian as"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:331
+msgid " A(t) = U\\alpha(t)U^\\dagger     "
+msgstr " A(t) = U\\alpha(t)U^\\dagger     "
+
+#: ../../source/contents/structurereactivity/irc.md:334
+msgid " \\alpha_{ii}(t) = \\frac{e^{-\\lambda_{ii} t}-1}{\\lambda_{ii}}"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:337
+#, python-format
+msgid ""
+"If adaptive scaling is requested using `Adapt_Scale_Displ true` in the "
+"`%irc` block,  the energy change resulting from the LQA step is compared "
+"with the predicted energy change. If it falls outside a predefined trust "
+"region, $\\Delta s$ is readjusted and the procedure  returns to the $\\Delta"
+" t$ determination. This adjustment can be repeated up to ten times  "
+"according to the following criteria:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:343
+msgid ""
+"If $\\frac{\\Delta E}{\\Delta E_{LQA}}$ is less than `Rout` or greater than "
+"2 -  `Rout` => $\\Delta s$ is decreased `AlphaDec` times."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:345
+msgid ""
+"If $\\frac{\\Delta E}{\\Delta E_{LQA}}$ is greater than `Rwith` and less "
+"than 2 -  `Rwith` => $\\Delta s$ is increased by the factor `AlphaInc`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:347
+msgid "Otherwise the LQA step is accepted."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:350
+msgid ""
+"The value of $\\Delta s$ is restricted to the range $1/64$ - $16$ times its "
+"initial   value.   $\\Delta s$ also has a secondary maximum limit and cannot"
+" exceed the value specified   by `SZMax`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:356
+msgid ""
+"After the LQA step is accepted, the Hessian is either computed or updated "
+"according to  the method specified by `LQAHess` in the input file. The "
+"Hessian can be recomputed  numerically at each step using `LQAHess "
+"LQACalc_NumFreq`, or analytically, if available  in ORCA, using `LQAHess "
+"LQACalc_AnFreq`. Alternatively, it can be updated based on the  gradient "
+"change from the previous displacement using one of several update schemes:  "
+"`LQACalc_RuedenbergUpdate`, `LQACalc_MSUpdate`, `LQACalc_PSBUpdate`, or  "
+"`LQACalc_BofillUpdate` (default). These options allow balancing "
+"computational cost  and accuracy during the IRC iterations."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:365
+#, python-brace-format
+msgid ""
+"Finally, a Bulirsch-Stoer (BS) correction can be applied following the LQA "
+"step.  This correction constructs a fitted, distance-weighted interpolant of"
+" the PES based  on the energy, gradient, and Hessian of both the initial and"
+" final geometries.  An Euler integration of Eq. {eq}`eqn:IRCdeff` is then "
+"performed using the number  of steps specified by `BSNEuler`, followed by "
+"Richardson extrapolation until either  the threshold `BSRichThresh` is "
+"reached or the maximum number of iterations `BSRichMaxIter`  is exceeded."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:374
+msgid ""
+"When a Bulirsch-Stoer correction is requested, part of the initial "
+"displacement may be  further adjusted by includeing `InitBSCorrector true` "
+"in he input file."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:378
+msgid "SD/Morokuma"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:380
+msgid ""
+"Under the SD/Morokuma scheme (`Method Morokuma`), each iteration consists of"
+" two main steps,  each of which involves multiple single-point (SP) and "
+"gradient calculations:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:383
+msgid "Initial steepest descent (SD) step:"
+msgstr "初始最陡下降（SD）步："
+
+#: ../../source/contents/structurereactivity/irc.md:385
+msgid ""
+"The gradient (grad0) of the starting geometry (G0) is normalized, scaled by "
+"`Scale_Displ_SD`, and the resulting displacement vector (SD1) is applied to "
+"G0."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:389
+msgid ""
+"Optional (if `SD_ParabolicFit` is `true`): If SD1 increases the energy, a "
+"linear search is performed along the direction of the displacement vector:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:393
+msgid ""
+"The displacement vector SD1 is scaled by 0.5 (SD2 = 0.5 x SD1) and again "
+"added to G0."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:396
+msgid ""
+"A parabolic fit for finding the displacement vector (SD3) which leads to "
+"minimal energy is carried out using the three SP energies (G0, geometry "
+"after SD1 and after SD2 step). SD3 has the same direction as SD1 and SD2, "
+"but can have a different length."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:402
+msgid ""
+"The keyword Interpolate_only controls whether the length of SD3 has to be in"
+" between 0 and the length of SD1. If that is the case, the maximum length is"
+" determined by SD1, the minimum length is zero."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:407
+msgid ""
+"At the resulting geometry G1 (G0+SD1 or G0+SD3) the gradient is calculated "
+"(grad1)."
+msgstr "在所得几何结构 G1（G0+SD1 或 G0+SD3）处计算梯度（grad1）。"
+
+#: ../../source/contents/structurereactivity/irc.md:410
+msgid ""
+"Optional (if `Do_SD_Corr` is `true`): Correction to the steepest descent "
+"step:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:413
+msgid ""
+"Based on grad0 and grad1 a vector is computed which represents a correction "
+"to the first SD (SD1 or SD3) step. This correction brings the geometry "
+"closer to the IRC."
+msgstr "基于 grad0 和 grad1 计算一个向量，作为对第一个 SD（SD1 或 SD3）步的校正。该校正使几何结构更接近 IRC。"
+
+#: ../../source/contents/structurereactivity/irc.md:417
+msgid ""
+"This vector is normalized, scaled by `Scale_Displ_SD_Corr` times the length "
+"of SD1 or SD3, and the resulting displacement vector (SDC1) is applied to "
+"G1."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:421
+msgid "Optional (if `SD_Corr_ParabolicFit` is `true`):"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:423
+msgid ""
+"If the energy increases after applying step SDC1, SDC1 is scaled by 0.5 "
+"(SDC2 = 0.5 x SD1), if the energy decreases, SDC1 is scaled by 2 (SDC2 = 2 x"
+" SD1). SDC2 is then added to G1."
+msgstr ""
+"如果在施加 SDC1 步之后能量升高，则将 SDC1 缩放为 0.5 倍（SDC2 = 0.5 x SD1）；如果能量降低，则将 SDC1 缩放为 2 "
+"倍（SDC2 = 2 x SD1）。然后将 SDC2 加到 G1 上。"
+
+#: ../../source/contents/structurereactivity/irc.md:428
+msgid ""
+"A parabolic fit for finding the displacement vector (SDC3) which leads to "
+"minimal energy is carried out using the three SP energies (G1, geometry "
+"after SDC1 and after SDC2 step). SDC3 has the same direction as SDC1 and "
+"SDC2, but can have a different length."
+msgstr ""
+"利用三个单点能（G1、施加 SDC1 步之后的几何结构和施加 SDC2 "
+"步之后的几何结构）进行抛物线拟合，以求得使能量最小的位移向量（SDC3）。SDC3 与 SDC1、SDC2 方向相同，但长度可以不同。"
+
+#: ../../source/contents/structurereactivity/irc.md:434
+msgid ""
+"The keyword Interpolate_only controls whether the length of SDC3 has to be "
+"in between 0 and the length of SDC1. If that is the case, the maximum length"
+" is determined by SDC1, the minimum length is zero."
+msgstr ""
+"关键字 Interpolate_only 控制 SDC3 的长度是否必须介于 0 与 SDC1 的长度之间。如果是，则最大长度由 SDC1 "
+"决定，最小长度为零。"
+
+#: ../../source/contents/structurereactivity/irc.md:439
+msgid ""
+"At the resulting geometry G2 (G1+SDC1 or G1+SDC3) the gradient is calculated"
+" (grad2)."
+msgstr "在所得几何结构 G2（G1+SDC1 或 G1+SDC3）处计算梯度（grad2）。"
+
+#: ../../source/contents/structurereactivity/irc.md:442
+msgid "The gradient at the new geometry is checked for convergence."
+msgstr "检查新几何结构处的梯度是否收敛。"
+
+#: ../../source/contents/structurereactivity/irc.md:444
+msgid "Optional (if `Adapt_Scale_Displ` is true):"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:446
+msgid ""
+"If the resulting overall step size is smaller than 0.5 times "
+"`Scale_Displ_SD`, `Scale_Displ_SD` is multiplied by 0.5."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:449
+msgid ""
+"If the resulting overall step size is larger than 2 times `Scale_Displ_SD`, "
+"`Scale_Displ_SD` is multiplied by 2."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:452
+msgid ""
+"`Scale_Displ_SD` may not become smaller than $1/16$ times the initial "
+"`Scale_Displ_SD` and not larger than $4$ times the initial `Scale_Displ_SD`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:456
+msgid "Convergency"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:458
+#, python-format
+msgid ""
+"Once an IRC calculation is requested, each direction can perform a maximum "
+"of   `MaxIter` steps until a geometry satisfying the selected convergence "
+"thresholds  `TOLMAXG`, `TOLRMSG`, `TOLMAXD`, `TOLRMSD`, and `TOLE` is "
+"obtained. These values   are defined analogously to those used in [geometry "
+"optimization](#tab:structurereactivity.optimization.thresholds),  but IRC "
+"values are independent from the geometry optimization ones and should be   "
+"specified in the `%irc` block."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:466
+msgid ""
+"Convergence criteria are computed using nuclear Cartesian coordinates, even "
+"when mass-weighted coordinates are requested."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:470
+#, python-brace-format
+msgid ""
+"As in geometry optimization, IRC calculations include predefined sets of "
+"convergence  defaults, summarized in  "
+"{numref}`tab:structurereactivity.irc.keywords.simple`,  which follow the "
+"same criteria as {numref}`tab:structurereactivity.optimization.thresholds`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:479
+msgid "Simple input keywords for IRC calculations."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:481
+#: ../../source/contents/structurereactivity/irc.md:513
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/structurereactivity/irc.md:482
+#: ../../source/contents/structurereactivity/irc.md:515
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/structurereactivity/irc.md:483
+msgid "`IRC`"
+msgstr "`IRC`"
+
+#: ../../source/contents/structurereactivity/irc.md:484
+msgid "Optimization with default convergence tolerance (Alias: `NormalIRC`)"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:485
+msgid "`LooseIRC`"
+msgstr "`LooseIRC`"
+
+#: ../../source/contents/structurereactivity/irc.md:486
+msgid "Optimization with looser convergence tolerance"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:487
+msgid "`NormalIRC`"
+msgstr "`NormalIRC`"
+
+#: ../../source/contents/structurereactivity/irc.md:488
+msgid "Optimization with normal convergence tolerance"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:489
+msgid "`TightIRC`"
+msgstr "`TightIRC`"
+
+#: ../../source/contents/structurereactivity/irc.md:490
+msgid "Optimization with tight convergence tolerance"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:491
+msgid "`VeryTightIRC`"
+msgstr "`VeryTightIRC`"
+
+#: ../../source/contents/structurereactivity/irc.md:492
+msgid "Optimization with very tight convergence tolerance"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:499
+#, python-format
+msgid "Options available in the `%irc` input block"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:501
+#, python-brace-format, python-format
+msgid ""
+"Table {numref}`tab:structurereactivity.irc.keywordlist` provides the "
+"complete set  of options available within the `%irc` input block, which "
+"allow fine-tuning of the  algorithm, Hessian handling, step-size control, "
+"and convergence thresholds."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:508
+#, python-format
+msgid "`%irc` block input keywords."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:514
+msgid "Option / Value"
+msgstr "选项 / 值"
+
+#: ../../source/contents/structurereactivity/irc.md:517
+msgid "`Printlevel`"
+msgstr "`Printlevel`"
+
+#: ../../source/contents/structurereactivity/irc.md:518
+#: ../../source/contents/structurereactivity/irc.md:535
+#: ../../source/contents/structurereactivity/irc.md:563
+#: ../../source/contents/structurereactivity/irc.md:637
+#: ../../source/contents/structurereactivity/irc.md:673
+#: ../../source/contents/structurereactivity/irc.md:677
+msgid "Integer"
+msgstr "整数"
+
+#: ../../source/contents/structurereactivity/irc.md:519
+msgid "Controls verbosity of IRC output."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:521
+msgid "`Direction`"
+msgstr "`Direction`"
+
+#: ../../source/contents/structurereactivity/irc.md:522
+msgid "`both`"
+msgstr "`both`"
+
+#: ../../source/contents/structurereactivity/irc.md:523
+msgid "Compute `forward` and `backward` directions. (default)"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:525
+msgid "`forward`"
+msgstr "`forward`"
+
+#: ../../source/contents/structurereactivity/irc.md:526
+msgid ""
+"Compute the “positive” direction, following the initial eigenmode of the "
+"Hessian."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:528
+msgid "`backward`"
+msgstr "`backward`"
+
+#: ../../source/contents/structurereactivity/irc.md:529
+msgid ""
+"Compute the “negative” direction, opposite to the initial eigenmode of the "
+"Hessian."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:531
+msgid "`down`"
+msgstr "`down`"
+
+#: ../../source/contents/structurereactivity/irc.md:532
+msgid "Proceed in the downhill direction."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:534
+msgid "`MaxIter`"
+msgstr "`MaxIter`"
+
+#: ../../source/contents/structurereactivity/irc.md:536
+msgid "Maximum number of IRC steps per direction (default: `20`)"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:538
+msgid "`Method`"
+msgstr "`Method`"
+
+#: ../../source/contents/structurereactivity/irc.md:539
+msgid "`Morokuma`"
+msgstr "`Morokuma`"
+
+#: ../../source/contents/structurereactivity/irc.md:540
+#, python-brace-format
+msgid "Use a steepest-descent algorithm to integrate Eq. {eq}`eqn:IRCdeff`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:542
+msgid "`LQA`"
+msgstr "`LQA`"
+
+#: ../../source/contents/structurereactivity/irc.md:543
+#, python-brace-format
+msgid ""
+"Use a local-quadratic-approximation algorithm to integrate Eq. "
+"{eq}`eqn:IRCdeff`. (default)"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:545
+msgid "`Follow_CoordType`"
+msgstr "`Follow_CoordType`"
+
+#: ../../source/contents/structurereactivity/irc.md:546
+msgid "`Cartesian`"
+msgstr "`Cartesian`"
+
+#: ../../source/contents/structurereactivity/irc.md:547
+#, python-brace-format
+msgid "Use cartesian coordinates in Eq. {eq}`eqn:IRCdeff`. (default)"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:549
+msgid "`MassWeighted`"
+msgstr "`MassWeighted`"
+
+#: ../../source/contents/structurereactivity/irc.md:550
+#, python-brace-format
+msgid "Use mass-weighted coordinates in Eq. {eq}`eqn:IRCdeff`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:552
+msgid "`InitHess`"
+msgstr "`InitHess`"
+
+#: ../../source/contents/structurereactivity/irc.md:553
+msgid "`read`"
+msgstr "`read`"
+
+#: ../../source/contents/structurereactivity/irc.md:554
+msgid "Read the initial Hessian from file."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:556
+msgid "`Calc_anfreq`"
+msgstr "`Calc_anfreq`"
+
+#: ../../source/contents/structurereactivity/irc.md:557
+msgid ""
+"Compute the initial Hessian analytically (may conflict with other input "
+"options)."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:559
+msgid "`Calc_numfreq`"
+msgstr "`Calc_numfreq`"
+
+#: ../../source/contents/structurereactivity/irc.md:560
+msgid "Compute the initial Hessian numerically."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:562
+msgid "`HessMode`"
+msgstr "`HessMode`"
+
+#: ../../source/contents/structurereactivity/irc.md:564
+msgid "Mode of the Hessian used for the initial displacement (default: 0)."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:566
+msgid "`Hess_Filename`"
+msgstr "`Hess_Filename`"
+
+#: ../../source/contents/structurereactivity/irc.md:567
+msgid "String"
+msgstr "字符串"
+
+#: ../../source/contents/structurereactivity/irc.md:568
+msgid "File containing the input Hessian (must be used with `InitHess read`)."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:570
+msgid "`Init_Displ`"
+msgstr "`Init_Displ`"
+
+#: ../../source/contents/structurereactivity/irc.md:571
+msgid "`length`"
+msgstr "`length`"
+
+#: ../../source/contents/structurereactivity/irc.md:572
+msgid "Use a fixed step size for the initial displacement."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:574
+msgid "`DE`"
+msgstr "`DE`"
+
+#: ../../source/contents/structurereactivity/irc.md:575
+msgid "Estimate the step size from a predicted energy change."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:577
+msgid "`Scale_Init_Displ`"
+msgstr "`Scale_Init_Displ`"
+
+#: ../../source/contents/structurereactivity/irc.md:578
+#: ../../source/contents/structurereactivity/irc.md:582
+#: ../../source/contents/structurereactivity/irc.md:605
+#: ../../source/contents/structurereactivity/irc.md:613
+#: ../../source/contents/structurereactivity/irc.md:633
+#: ../../source/contents/structurereactivity/irc.md:641
+#: ../../source/contents/structurereactivity/irc.md:645
+#: ../../source/contents/structurereactivity/irc.md:649
+#: ../../source/contents/structurereactivity/irc.md:657
+#: ../../source/contents/structurereactivity/irc.md:669
+#: ../../source/contents/structurereactivity/irc.md:681
+#: ../../source/contents/structurereactivity/irc.md:689
+#: ../../source/contents/structurereactivity/irc.md:693
+#: ../../source/contents/structurereactivity/irc.md:697
+#: ../../source/contents/structurereactivity/irc.md:701
+#: ../../source/contents/structurereactivity/irc.md:705
+msgid "Float"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:579
+#, python-brace-format
+msgid ""
+"Step size for initial displacement from TS. (default option 0.1 $Bohr$ or "
+"$Bohr * Dalton^{0.5}$ )"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:581
+msgid "`DE_Init_Displ`"
+msgstr "`DE_Init_Displ`"
+
+#: ../../source/contents/structurereactivity/irc.md:583
+msgid ""
+"Target energy difference for initial displacement based on provided Hessian "
+"(Default: 2 mEh)"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:585
+msgid "`LQAHess`"
+msgstr "`LQAHess`"
+
+#: ../../source/contents/structurereactivity/irc.md:586
+msgid "`LQACalc_AnFreq`"
+msgstr "`LQACalc_AnFreq`"
+
+#: ../../source/contents/structurereactivity/irc.md:587
+msgid "Recompute the Hessian analytically after each LQA step."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:589
+msgid "`LQACalc_NumFreq`"
+msgstr "`LQACalc_NumFreq`"
+
+#: ../../source/contents/structurereactivity/irc.md:590
+msgid "Recompute the Hessian numerically after each LQA step."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:592
+msgid "`LQACalc_RuedenbergUpdate`"
+msgstr "`LQACalc_RuedenbergUpdate`"
+
+#: ../../source/contents/structurereactivity/irc.md:593
+msgid "Update the Hessian using the Ruedenberg scheme after each LQA step."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:595
+msgid "`LQACalc_MSUpdate`"
+msgstr "`LQACalc_MSUpdate`"
+
+#: ../../source/contents/structurereactivity/irc.md:596
+msgid ""
+"Update the Hessian using the Murtagh-Sargent (SR1) scheme after each LQA "
+"step."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:598
+msgid "`LQACalc_PSBUpdate`"
+msgstr "`LQACalc_PSBUpdate`"
+
+#: ../../source/contents/structurereactivity/irc.md:599
+msgid ""
+"Update the Hessian using the Powell-Symmetric-Broyden (PSB) scheme after "
+"each LQA step."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:601
+msgid "`LQACalc_BofillUpdate`"
+msgstr "`LQACalc_BofillUpdate`"
+
+#: ../../source/contents/structurereactivity/irc.md:602
+msgid ""
+"Update the Hessian using the Bofill scheme after each LQA step. (default)"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:604
+msgid "`Scale_Displ_SD`"
+msgstr "`Scale_Displ_SD`"
+
+#: ../../source/contents/structurereactivity/irc.md:606
+#, python-brace-format
+msgid ""
+"Initial step size for normal IRC steps (default: 0.15 $Bohr$ or $Bohr * "
+"Dalton^{0.5}$ )"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:608
+msgid "`Adapt_Scale_Displ`"
+msgstr "`Adapt_Scale_Displ`"
+
+#: ../../source/contents/structurereactivity/irc.md:609
+#: ../../source/contents/structurereactivity/irc.md:617
+#: ../../source/contents/structurereactivity/irc.md:621
+#: ../../source/contents/structurereactivity/irc.md:625
+#: ../../source/contents/structurereactivity/irc.md:629
+#: ../../source/contents/structurereactivity/irc.md:661
+#: ../../source/contents/structurereactivity/irc.md:665
+#: ../../source/contents/structurereactivity/irc.md:685
+#: ../../source/contents/structurereactivity/irc.md:709
+msgid "Boolean"
+msgstr "布尔值"
+
+#: ../../source/contents/structurereactivity/irc.md:610
+msgid "Allow automatic adjustment of Scale_Displ_SD (default: true)."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:612
+msgid "`Scale_Displ_SD_Corr`"
+msgstr "`Scale_Displ_SD_Corr`"
+
+#: ../../source/contents/structurereactivity/irc.md:614
+msgid ""
+"Scaling factor for scaling the correction step to the SD step. It is "
+"multiplied by the length of the final 1st SD step (default: 0.333)"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:616
+msgid "`Do_SD_Corr`"
+msgstr "`Do_SD_Corr`"
+
+#: ../../source/contents/structurereactivity/irc.md:618
+msgid ""
+"Apply a correction to the 1st SD step on `Method Morokuma`. (default: true)"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:620
+msgid "`SD_ParabolicFit`"
+msgstr "`SD_ParabolicFit`"
+
+#: ../../source/contents/structurereactivity/irc.md:622
+msgid ""
+"Do a parabolic fit for finding an optimal SD step length on `Method "
+"Morokuma`. (default: true)"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:624
+msgid "`SD_Corr_ParabolicFit`"
+msgstr "`SD_Corr_ParabolicFit`"
+
+#: ../../source/contents/structurereactivity/irc.md:626
+msgid ""
+"Do a parabolic fit for finding an optimal correction step length on `Method "
+"Morokuma`. (default: true)"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:628
+msgid "`Interpolate_only`"
+msgstr "`Interpolate_only`"
+
+#: ../../source/contents/structurereactivity/irc.md:630
+msgid ""
+"Only allow interpolation for parabolic fit, not extrapolation on `Method "
+"Morokuma`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:632
+msgid "`TStepSize`"
+msgstr "`TStepSize`"
+
+#: ../../source/contents/structurereactivity/irc.md:634
+#, python-brace-format
+msgid ""
+"Stepsize for integration of equation {eq}`eqn:tintegration`. (default: "
+"Gradient-based adaptive)."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:636
+msgid "`NTSteps`"
+msgstr "`NTSteps`"
+
+#: ../../source/contents/structurereactivity/irc.md:638
+#, python-brace-format
+msgid ""
+"Maximum number of integration steps for Eq. {eq}`eqn:tintegration`. (default"
+" $10^6$)"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:640
+msgid "`Rout`"
+msgstr "`Rout`"
+
+#: ../../source/contents/structurereactivity/irc.md:642
+msgid ""
+"Trust radius beyond which LQA prediction is considered unreliable in `LQA`. "
+"(default 0.6)"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:644
+msgid "`Rwith`"
+msgstr "`Rwith`"
+
+#: ../../source/contents/structurereactivity/irc.md:646
+msgid ""
+"Trust radius within which LQA prediction is considered really accurate in "
+"`LQA`. (default 0.8)"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:648
+msgid "`AlphaInc`"
+msgstr "`AlphaInc`"
+
+#: ../../source/contents/structurereactivity/irc.md:650
+msgid "Factor to increase trust radius ion `LQA`. (default 1.30)"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:652
+msgid "`AlphaDec`"
+msgstr "`AlphaDec`"
+
+#: ../../source/contents/structurereactivity/irc.md:653
+msgid "float"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:654
+msgid "Factor to decrease trust radius in `LQA`. (default 1.50)"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:656
+msgid "`SZMax`"
+msgstr "`SZMax`"
+
+#: ../../source/contents/structurereactivity/irc.md:658
+#, python-brace-format
+msgid ""
+"Maximum allowed step size in `LQA`. (default 0.3 $Bohr$ or $Bohr * "
+"Dalton^{0.5}$)"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:660
+msgid "`BSCorrector`"
+msgstr "`BSCorrector`"
+
+#: ../../source/contents/structurereactivity/irc.md:662
+msgid ""
+"Enables the Bulirsch-Stoer (BS) corrector step after each accepted `LQA` "
+"step (default: `false`)."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:664
+msgid "`InitBSCorrector`"
+msgstr "`InitBSCorrector`"
+
+#: ../../source/contents/structurereactivity/irc.md:666
+msgid ""
+"Applies a BS corrector step to the very first displacement from the TS. "
+"Requires `Method LQA` and `BSCorrector true` (default: `false`)."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:668
+msgid "`BSLQADirThresh`"
+msgstr "`BSLQADirThresh`"
+
+#: ../../source/contents/structurereactivity/irc.md:670
+msgid ""
+"Threshold value that triggers BS correction when `InitBSCorrector true`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:672
+msgid "`BSNEuler`"
+msgstr "`BSNEuler`"
+
+#: ../../source/contents/structurereactivity/irc.md:674
+msgid ""
+"Number of Euler integration steps performed during the BS corrector step "
+"(default: 100)"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:676
+msgid "`BSRichMaxIter`"
+msgstr "`BSRichMaxIter`"
+
+#: ../../source/contents/structurereactivity/irc.md:678
+msgid ""
+"Maximum number of Richardson extrapolation iterations allowed (default: 20)"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:680
+msgid "`BSRichThresh`"
+msgstr "`BSRichThresh`"
+
+#: ../../source/contents/structurereactivity/irc.md:682
+#, python-brace-format
+msgid ""
+"Convergence threshold for Richardson extrapolation (default: $10^{-6}$)"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:684
+msgid "`BSUpdateHG`"
+msgstr "`BSUpdateHG`"
+
+#: ../../source/contents/structurereactivity/irc.md:686
+msgid ""
+"If `true`, the Hessian is updated after completing a BS corrector step."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:688
+msgid "`TolE`"
+msgstr "`TolE`"
+
+#: ../../source/contents/structurereactivity/irc.md:690
+msgid "Convergence threshold for energy change (a.u.)."
+msgstr "能量变化的收敛阈值（a.u.）。"
+
+#: ../../source/contents/structurereactivity/irc.md:692
+msgid "`TolRMSG`"
+msgstr "`TolRMSG`"
+
+#: ../../source/contents/structurereactivity/irc.md:694
+msgid "Convergence threshold for RMS gradient (a.u.)."
+msgstr "RMS 梯度的收敛阈值（a.u.）。"
+
+#: ../../source/contents/structurereactivity/irc.md:696
+msgid "`TolMaxG`"
+msgstr "`TolMaxG`"
+
+#: ../../source/contents/structurereactivity/irc.md:698
+msgid "Convergence threshold for maximum gradient component (a.u.)."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:700
+msgid "`TolRMSD`"
+msgstr "`TolRMSD`"
+
+#: ../../source/contents/structurereactivity/irc.md:702
+msgid "Convergence threshold for RMS displacement (a.u.)."
+msgstr "RMS 位移的收敛阈值（a.u.）。"
+
+#: ../../source/contents/structurereactivity/irc.md:704
+msgid "`TolMaxD`"
+msgstr "`TolMaxD`"
+
+#: ../../source/contents/structurereactivity/irc.md:706
+msgid "Convergence threshold for maximum displacement (a.u.)."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:708
+msgid "`ReportProfile`"
+msgstr "`ReportProfile`"
+
+#: ../../source/contents/structurereactivity/irc.md:710
+msgid "Store Energy (and its derivatives) vs s in a .IRC.out file."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:712
+msgid "`Monitor_Internals`"
+msgstr "`Monitor_Internals`"
+
+#: ../../source/contents/structurereactivity/irc.md:714
+msgid "Print up to three user-defined internal coordinates."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:716
+#, python-brace-format
+msgid "`{B 0 1}`"
+msgstr "`{B 0 1}`"
+
+#: ../../source/contents/structurereactivity/irc.md:717
+msgid "(B)onds definition."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:719
+#, python-brace-format
+msgid "`{A 0 1 2}`"
+msgstr "`{A 0 1 2}`"
+
+#: ../../source/contents/structurereactivity/irc.md:720
+msgid "(A)ngles definition."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:722
+#, python-brace-format
+msgid "`{D 0 1 2 3}`"
+msgstr "`{D 0 1 2 3}`"
+
+#: ../../source/contents/structurereactivity/irc.md:723
+msgid "(D)ihedrals definition."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:725
+#, python-brace-format
+msgid "`{I 0 1 2 3}`"
+msgstr "`{I 0 1 2 3}`"
+
+#: ../../source/contents/structurereactivity/irc.md:726
+msgid "(I)mpropers definition."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:727
+msgid "`end`"
+msgstr "`end`"
+
+#: ../../source/contents/structurereactivity/irc.md:729
+msgid "`Monitor_Internals` should be closed with an `end`"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:734
+msgid ""
+"If an initial Hessian is provided, the same method and basis set used for  "
+"optimization and frequency calculations should also be used for the IRC run."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:737
+msgid ""
+"The IRC keyword can be requested without, but also together with `OptTS`, "
+"`ScanTS`, `NEB-TS`, `AnFreq` and `NumFreq` keywords."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:740
+#, python-format
+msgid ""
+"By default, ORCA checks whether a Hessian is available before starting the "
+"IRC.  If no Hessian is specified in the `%irc` block and none was computed "
+"previously,  a new Hessian will be calculated at the beginning of the IRC "
+"run. Analytical  frequencies are requested by default; however, these may be"
+" incompatible with  other keywords in the input file. In such cases, ORCA "
+"may switch to numerical  frequencies automatically or abort the calculation."
+" If the latter occurs,  numerical frequencies should be explicitly requested"
+" in the input file."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/irc.md:748
+msgid ""
+"A final trajectory (\\_IRC_Full_trj.xyz) is generated which contains both "
+"directions, forward and backward, by starting from one endpoint and going to"
+" the other endpoint, visualizing the entire IRC. Forward (\\_IRC_F\\_trj.xyz"
+" and \\_IRC_F.xyz) and backward (\\_IRC_B\\_trj.xyz and \\_IRC_B.xyz) "
+"trajectories and xyz files contain the IRC and the last geometry of that "
+"respective run."
+msgstr ""
+"最终会生成一条完整轨迹（\\_IRC_Full_trj.xyz），它从一端出发走到另一端，同时包含向前和向后两个方向，将整条 IRC "
+"可视化。向前（\\_IRC_F\\_trj.xyz 和 \\_IRC_F.xyz）与向后（\\_IRC_B\\_trj.xyz 和 "
+"\\_IRC_B.xyz）的轨迹文件和 xyz 文件包含 IRC 以及相应运行的最后一个几何结构。"

@@ -1,0 +1,2140 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:5
+msgid "Electron Paramagnetic Resonance (EPR) Parameters"
+msgstr "电子顺磁共振（EPR）参数"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:7
+#, python-format
+msgid ""
+"Electron paramagnetic resonance probes the magnetic sublevels of the "
+"electronic ground state. In the `%eprnmr` input block, calculations of the "
+"parameters of a spin Hamiltonian of the form"
+msgstr "电子顺磁共振探测的是电子基态的磁亚能级。在 `%eprnmr` 输入块中，可以请求计算如下形式的自旋哈密顿"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:11
+#, python-brace-format
+msgid ""
+"H_S = \\beta_e \\mathbf{B}\\mathbf{g}\\mathbf{S} + \\sum_N\\mathbf{S}\\mathbf{A}_N\\mathbf{I}_N\n"
+"      + \\mathbf{S}\\mathbf{D}\\mathbf{S}"
+msgstr ""
+"H_S = \\beta_e \\mathbf{B}\\mathbf{g}\\mathbf{S} + \\sum_N\\mathbf{S}\\mathbf{A}_N\\mathbf{I}_N\n"
+"      + \\mathbf{S}\\mathbf{D}\\mathbf{S}"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:15
+#, python-brace-format
+msgid ""
+"can be requested. The properties are evaluated *via* analytical "
+"derivative/response theory methods. For the analytic response approach based"
+" on CC, please see {ref}`sec:modelchemistries.autoci.autociresp`. For "
+"evaluation of spin Hamiltonian parameters using quasi-degenerate "
+"perturbation theory, you may be interested in "
+"{ref}`sec:spectroscopyproperties.qdpt_magnetic_properties` A complete list "
+"of possible keywords for the eprnmr module can be found in "
+"{ref}`sec:spectroscopyproperties.properties.eprnmr`. The Cartesian index "
+"convention for EPR can be found in "
+"{ref}`sec:spectroscopyproperties.properties.eprnmrconv`."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:24
+msgid "The g-Tensor"
+msgstr "g 张量"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:28
+msgid ""
+"The g-tensor determines the position of the signal in an EPR spectrum. It "
+"can be calculated as a second derivative of the energy and it is implemented"
+" as such in ORCA for the SCF methods (HF and DFT), CASSCF, as well as all-"
+"electron MP2 (or RI-MP2) and double-hybrid DFT, and AUTOCI coupled-cluster "
+"methods (CC2, CCSD, CCSD(T) and CC3)."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:34
+#: ../../source/contents/spectroscopyproperties/epr.md:375
+#: ../../source/contents/spectroscopyproperties/epr.md:809
+msgid "Theory"
+msgstr "理论"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:36
+msgid "The g-tensor has four contributions which may be evaluated in ORCA,"
+msgstr "g 张量有四个可在 ORCA 中求值的贡献项："
+
+#: ../../source/contents/spectroscopyproperties/epr.md:38
+msgid ""
+"\\mathbf{g} = g_e\\mathbf{1} + \\mathbf{g}^{\\text{RMC} }\n"
+"              +\\mathbf{g}^{\\text{DSO} } + \\mathbf{g}^{\\text{PSO}}."
+msgstr ""
+"\\mathbf{g} = g_e\\mathbf{1} + \\mathbf{g}^{\\text{RMC} }\n"
+"              +\\mathbf{g}^{\\text{DSO} } + \\mathbf{g}^{\\text{PSO}}."
+
+#: ../../source/contents/spectroscopyproperties/epr.md:43
+#: ../../source/contents/spectroscopyproperties/epr.md:383
+msgid "These contributions are:"
+msgstr "这些贡献项分别为："
+
+#: ../../source/contents/spectroscopyproperties/epr.md:45
+#, python-brace-format
+msgid ""
+"The **spin Zeeman** contribution, which is isotropic and characterized by a "
+"simple constant, the free-electron g-value $g_{e} = 2.002319\\dots$"
+msgstr ""
+"**自旋 Zeeman** 贡献，它是各向同性的，由一个简单的常数——自由电子 g 值 $g_{e} = 2.002319\\dots$——表征"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:48
+msgid "  g_{\\mu \\nu }^{{ \\text{SZ} } } =\\delta_{\\mu \\nu } g_{e}"
+msgstr "  g_{\\mu \\nu }^{{ \\text{SZ} } } =\\delta_{\\mu \\nu } g_{e}"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:52
+msgid ""
+"meaning that it doesn't require any computation. The remaining terms "
+"contribute to the deviation from the free-electron value, which is sometimes"
+" called the g-shift."
+msgstr "这意味着它不需要任何计算。其余各项则贡献了对自由电子值的偏离，该偏离有时称为 g 位移。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:56
+msgid ""
+"The first-order **relativistic mass correction**, which is a usually rather "
+"small scalar-relativistic correction and can be evaluated as an expectation "
+"value over the spin density"
+msgstr "一阶**相对论质量校正**，它通常是相当小的标量相对论校正，可以作为对自旋密度的期望值来求值"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:60
+msgid ""
+"\\mathbf{g}^{ \\text{RMC} } =-\\frac{\\alpha^{2} g_e}{2S}\\sum\\limits_{k,l}\n"
+"  {P_{kl}^{\\alpha -\\beta } \\left\\langle { \\phi_{k} \\left|{ \\hat{{T} }}\n"
+"  \\right|\\phi_{l} } \\right\\rangle}."
+msgstr ""
+"\\mathbf{g}^{ \\text{RMC} } =-\\frac{\\alpha^{2} g_e}{2S}\\sum\\limits_{k,l}\n"
+"  {P_{kl}^{\\alpha -\\beta } \\left\\langle { \\phi_{k} \\left|{ \\hat{{T} }}\n"
+"  \\right|\\phi_{l} } \\right\\rangle}."
+
+#: ../../source/contents/spectroscopyproperties/epr.md:65
+msgid ""
+"The **diamagnetic spin-orbit** (also called gauge correction) term, another "
+"first-order correction which is often small"
+msgstr "**抗磁自旋轨道**（也称为规范校正）项，它是另一个通常较小的一阶校正"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:68
+msgid ""
+"g_{\\mu \\nu }^{ \\text{DSO} } =\\frac{\\alpha^2 g_e}{4S}\\sum\\limits_{k,l}\n"
+"  {P_{kl}^{\\alpha -\\beta } \\left\\langle { \\phi_{k} \\left|{ \\sum\\limits_A { \\xi\n"
+"  \\left({ r_{A} } \\right)\\left[{ \\mathrm{\\mathbf{r} }_{A} \\mathrm{\\mathbf{r} }_{O} -\\mathrm{\\mathbf{r} }_{A,\\mu } \\mathrm{\\mathbf{r} }_{O,\\nu } } \\right]} } \\right|\\phi_{l} }\n"
+"  \\right\\rangle}."
+msgstr ""
+"g_{\\mu \\nu }^{ \\text{DSO} } =\\frac{\\alpha^2 g_e}{4S}\\sum\\limits_{k,l}\n"
+"  {P_{kl}^{\\alpha -\\beta } \\left\\langle { \\phi_{k} \\left|{ \\sum\\limits_A { \\xi\n"
+"  \\left({ r_{A} } \\right)\\left[{ \\mathrm{\\mathbf{r} }_{A} \\mathrm{\\mathbf{r} }_{O} -\\mathrm{\\mathbf{r} }_{A,\\mu } \\mathrm{\\mathbf{r} }_{O,\\nu } } \\right]} } \\right|\\phi_{l} }\n"
+"  \\right\\rangle}."
+
+#: ../../source/contents/spectroscopyproperties/epr.md:74
+msgid ""
+"The second-order **orbital Zeeman/SOC** contribution, usually the main "
+"source of deviation from the free-electron g-value in a molecule,"
+msgstr "二阶**轨道 Zeeman/SOC** 贡献，它通常是分子中对自由电子 g 值产生偏离的主要来源，"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:77
+msgid ""
+"g_{\\mu \\nu }^{ \\text{PSO} } = - \\frac{g_e}{2S}\\sum\\limits_{k,l} { \\frac{\\partial\n"
+"  P_{kl}^{\\alpha -\\beta } }{\\partial B_{\\mu } }\\left\\langle { \\phi_{k} \\left|{h_{\\nu }^{\\text{SOC} } } \\right|\\phi_{l} } \\right\\rangle}."
+msgstr ""
+"g_{\\mu \\nu }^{ \\text{PSO} } = - \\frac{g_e}{2S}\\sum\\limits_{k,l} { \\frac{\\partial\n"
+"  P_{kl}^{\\alpha -\\beta } }{\\partial B_{\\mu } }\\left\\langle { \\phi_{k} \\left|{h_{\\nu }^{\\text{SOC} } } \\right|\\phi_{l} } \\right\\rangle}."
+
+#: ../../source/contents/spectroscopyproperties/epr.md:81
+#, python-brace-format
+msgid ""
+"Its calculation requires the solution of response equations to obtain the "
+"perturbed  spin density, this is done for the magnetic field perturbation in"
+" ORCA. Precise details depend on the level of theory. At the SCF level, it "
+"is achieved by solving coupled-perturbed SCF equations (see "
+"{ref}`sec:essentials.cpscf`). At the CASSCF level, the CP-CASSCF equations "
+"are solved ({ref}`sec:spectroscopyproperties.casscfresp`)."
+msgstr ""
+"其计算需要求解响应方程以获得微扰自旋密度，ORCA 中对磁场微扰执行了这一求解。具体细节取决于理论水平。在 SCF 水平上，这通过求解耦合微扰 SCF "
+"方程实现（参见 {ref}`sec:essentials.cpscf`）。在 CASSCF 水平上，则求解 CP-CASSCF "
+"方程（{ref}`sec:spectroscopyproperties.casscfresp`）。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:87
+#, python-brace-format
+msgid ""
+"At the coupled-cluster level, the perturbed densities are obtained from the "
+"corresponding CC response equations. Equation {eq}`eqn:252` describes the "
+"contraction with an effective one-electron SOC operator. The explicit two-"
+"electron SOC treatment additionally contracts two-electron SOC integrals "
+"with a two-particle density response; this contribution cannot be "
+"represented by the one-particle expression alone."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:94
+msgid ""
+"In these equations, $S$ is the total spin, $\\alpha$ the fine structure "
+"constant, $P^{\\alpha -\\beta }$ is the spin density matrix, $\\phi$ is the "
+"basis set, $\\hat{T}$ is the kinetic energy operator, $\\xi \\left({ r_{A} }"
+" \\right)$ an approximate radial operator, $h^{\\text{SOC} }$ the spatial "
+"part of an effective one-electron spin-orbit operator and $B_{\\mu }$ is a "
+"component of the magnetic field."
+msgstr ""
+"在这些方程中，$S$ 是总自旋，$\\alpha$ 是精细结构常数，$P^{\\alpha -\\beta }$ 是自旋密度矩阵，$\\phi$ "
+"是基组，$\\hat{T}$ 是动能算符，$\\xi \\left({ r_{A} } \\right)$ "
+"是一个近似的径向算符，$h^{\\text{SOC} }$ 是有效单电子自旋轨道算符的空间部分，$B_{\\mu }$ 是磁场的分量。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:101
+#: ../../source/contents/spectroscopyproperties/epr.md:500
+#: ../../source/contents/spectroscopyproperties/epr.md:878
+msgid "Basic usage"
+msgstr "基本用法"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:103
+msgid "As an example, consider the following simple g-tensor job:"
+msgstr "作为示例，考虑下面这个简单的 g 张量计算作业："
+
+#: ../../source/contents/spectroscopyproperties/epr.md:114
+#, python-format
+msgid ""
+"The simplest way is to call the g-tensor property in the simple input line "
+"as shown above. It can also be specified in the `%eprnmr` block with "
+"`gtensor true`. The explicit `SOMF(1X)` keyword selects the one-center "
+"exchange approximation for the spin-orbit mean-field (SOMF) operator. It is "
+"retained here to specify the operator used for the example output; it is "
+"**not** necessary for an ordinary g-tensor calculation."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:121
+#, python-brace-format, python-format
+msgid ""
+"When no SOC operator is specified, the SOMF integral approximation follows "
+"the one used in the SCF Fock matrix construction. Thus, `RIJK`, `RIJCOSX`, "
+"and `RIJONX` select `RIJK-SOMF`, `RIJCOSX-SOMF`, and `RIJONX-SOMF`, "
+"respectively. These approximations treat both the Coulomb-like and exchange-"
+"like SOMF terms, whereas `SOMF(1X)` restricts the exchange-like part to one-"
+"center integrals. The automatic choice can be overridden with an explicit "
+"SOC keyword or with `SOCFlags` in `%rel`; see "
+"{ref}`sec:spectroscopyproperties.soc`."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:130
+msgid ""
+"The output looks like the following. It contains information on the "
+"contributions to the g-tensor (relativistic mass correction, diamagnetic "
+"spin-orbit term (= gauge-correction), paramagnetic spin-orbit term (= "
+"OZ/SOC)), the isotropic g-value and the orientation of the total tensor."
+msgstr ""
+"输出如下所示。其中包含 g 张量各贡献项的信息（相对论质量校正、抗磁自旋轨道项（= 规范校正）、顺磁自旋轨道项（= OZ/SOC））、各向同性 g "
+"值以及总张量的取向。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:160
+msgid ""
+"g-tensor calculations at the SCF level are not highly demanding in terms of "
+"basis set size. Basis sets that give reliable SCF results (at least valence "
+"double-zeta plus polarization) usually also give reliable g-tensor results. "
+"For many molecules the Hartree-Fock approximation will give reasonable "
+"predictions. In a number of cases, however, it breaks down completely. DFT "
+"is more robust and the number of molecules where it fails is much smaller. "
+"Among the density functionals, the hybrid functionals seem to be the most "
+"accurate."
+msgstr ""
+"SCF 水平的 g 张量计算对基组大小的要求并不苛刻。能给出可靠 SCF 结果的基组（至少为价层双 ζ 加极化）通常也能给出可靠的 g "
+"张量结果。对许多分子，Hartree-Fock 近似会给出合理的预测。然而在不少情况下它会完全失效。DFT "
+"更加稳健，失效的分子要少得多。在各类密度泛函中，杂化泛函似乎最为准确。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:171
+#, python-brace-format
+msgid ""
+"The selection of the SOMF integral approximation follows the SCF integral "
+"approximation by default. In particular, `RIJK-SOMF`, `RIJCOSX-SOMF`, and "
+"`RIJONX-SOMF` are available, and the choice can be overridden explicitly. "
+"For the available SOMF operators and the corresponding auxiliary-basis "
+"requirements, see {ref}`sec:spectroscopyproperties.soc`."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:179
+msgid "Gauge origin treatment"
+msgstr "规范原点的处理"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:181
+msgid ""
+"The exact g-tensor is independent of the magnetic gauge origin. In "
+"approximate common-gauge-origin calculations, the result can show an "
+"artificial dependence on its position, particularly with small orbital basis"
+" sets. Gauge-including atomic orbitals (GIAOs) remove this arbitrary origin "
+"dependence from the magnetic response."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:187
+msgid ""
+"**The default gauge origin for g-tensor calculations is the center of spin "
+"density** (`Ori CenterOfSpinDens`). This common-origin choice is often "
+"sensible for localized spin density but is not strictly gauge independent. "
+"GIAOs can instead be selected explicitly with `Ori GIAO`. The default choice"
+" described here concerns the g-tensor, not NMR shieldings."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:193
+msgid ""
+"GIAOs are available at the SCF and RI-MP2 levels, and for AUTOCI CC2, CCSD, "
+"CCSD(T), and CC3, subject to the SOC-operator restrictions discussed below. "
+"CASSCF linear response does not presently support GIAOs; it requires a "
+"common gauge origin."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:199
+msgid "Method for EPR g-Tensor"
+msgstr "EPR g 张量的方法"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:199
+msgid "GIAO"
+msgstr "GIAO"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:199
+msgid "CGO"
+msgstr "CGO"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:199
+msgid "[SCF](sec:essentials.cpscf)"
+msgstr "[SCF](sec:essentials.cpscf)"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:201
+#: ../../source/contents/spectroscopyproperties/epr.md:202
+#: ../../source/contents/spectroscopyproperties/epr.md:203
+#: ../../source/contents/spectroscopyproperties/epr.md:204
+msgid "&check;"
+msgstr "&check;"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:201
+msgid "[RI-MP2](sec:modelchemistries.mp2.rimp2.response)"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:202
+msgid "[CASSCF](sec:spectroscopyproperties.casscfresp)"
+msgstr "[CASSCF](sec:spectroscopyproperties.casscfresp)"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:203
+msgid "[CC2, CCSD, CCSD(T), CC3](sec:modelchemistries.autoci.autociresp)"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:206
+msgid ""
+"For AUTOCI, the GIAO entries refer to the effective one-electron SOC "
+"treatments. Explicit two-electron SOC (`%autoci SOC2 true`) supports only a "
+"common gauge origin. The recommended CC g-tensor protocol below also uses a "
+"common gauge origin, with SOMF."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:211
+#, python-brace-format, python-format
+msgid ""
+"When the GIAO formulation is selected, the GIAO one-electron integrals are "
+"evaluated analytically by default, while the treatment of the two-electron "
+"GIAO integrals normally follows the SCF approximation. The available "
+"`giao_1el` and `giao_2el` options in `%eprnmr` are listed in "
+"{ref}`sec:spectroscopyproperties.properties.eprnmr`. For SCF-level "
+"g-tensors, the CP-SCF response equations can also use RI-transformed MO "
+"integrals selected with `RITrafo(CPSCF)` or `RI4IndexMO(CPSCF)`, as "
+"described in {ref}`sec:essentials.cpscf.ritrafo`. These switches control the"
+" response integral representation and are separate from the GIAO integral "
+"approximation. Concerning the computational time, for small systems, e.g. "
+"phenyl radical (41 electrons), the `rijk`-approximation is good to use for "
+"the SCF-procedures as well as the GIAO two-electron integrals. Going to "
+"larger systems, e.g. chlorophyll radical (473 electrons), the "
+"`rijcosx`-approximation reduces the computational time enormously. The "
+"standard grid settings (`DefGrid2`) are sufficient in many cases, but "
+"particularly demanding calculations may require `DefGrid3`. Note that for "
+"the current implementation of CC-NMR/EPR, both `giao_1el` and `giao_2el` "
+"need to be evaluated fully analytically, which is also the default when CC-"
+"NMR/EPR is requested."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:231
+#, python-format
+msgid ""
+"A common gauge origin often provides reasonable g-tensors when chosen in a "
+"physically appropriate region of the molecule. The center of spin density is"
+" the default choice, but other common origins can be requested with `Ori` in"
+" `%eprnmr`. For small g-shifts, on the order of a few hundred ppm, or when "
+"the spin density is spatially extended, it is advisable to check the "
+"dependence on the common origin or compare against a GIAO calculation. For "
+"example:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:249
+msgid ""
+"In this example, the RIJK SCF approximation also selects `RIJK-SOMF` "
+"automatically, unless a different SOC operator is explicitly requested."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:253
+msgid "Coupled-cluster g-tensors"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:255
+msgid ""
+"The recommended protocol is orbital-unrelaxed CCSD with a UHF reference, a "
+"common gauge origin at the spin-density center, and the SOMF operator. The "
+"following input specifies these choices explicitly:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:280
+msgid ""
+"`Density Unrelaxed` keeps the reference orbitals fixed in the correlated "
+"response calculation. The amplitude and multiplier response equations are "
+"still solved. `Ori CenterOfSpinDens` selects a common gauge origin; it does "
+"not invoke GIAOs."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:285
+msgid ""
+"In addition to the effective nuclear-charge, SOMF(1X) and SOMF "
+"approximations, AUTOCI can evaluate the explicit one- and two-electron "
+"Breit–Pauli SOC contributions. The explicit two-electron treatment is "
+"requested with"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:296
+#, python-format
+msgid ""
+"This option requires a common gauge origin and is not available with `Ori "
+"GIAO`. It is distinct from `%eprnmr do_giao_soc2el`, which controls two-"
+"electron contributions to the GIAO terms for the SOMF operator. The "
+"recommended SOMF calculation above does not request `SOC2 true`."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:302
+#, python-format
+msgid ""
+"The g-tensor includes the relativistic mass correction, gauge correction and"
+" orbital-Zeeman/SOC response. For difficult UHF response calculations, "
+"`RespSolver GMRES` in `%autoci` provides an alternative to the default Pople"
+" solver. This setting controls the CC response equations, separately from "
+"the CPSCF solver selected in `%eprnmr`."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:308
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:320
+#, python-brace-format, python-format
+msgid ""
+"`%eprnmr` block input keywords relevant for g-tensor calculations. For more "
+"GIAO-related options, see "
+"{ref}`sec:spectroscopyproperties.properties.eprnmr`"
+msgstr ""
+"`%eprnmr` 块中与 g 张量计算相关的输入关键字。更多与 GIAO 相关的选项见 "
+"{ref}`sec:spectroscopyproperties.properties.eprnmr`"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:325
+#: ../../source/contents/spectroscopyproperties/epr.md:767
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:326
+#: ../../source/contents/spectroscopyproperties/epr.md:768
+msgid "Options"
+msgstr "选项"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:327
+#: ../../source/contents/spectroscopyproperties/epr.md:769
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:328
+msgid "`gtensor`"
+msgstr "`gtensor`"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:329
+#: ../../source/contents/spectroscopyproperties/epr.md:332
+#: ../../source/contents/spectroscopyproperties/epr.md:356
+#: ../../source/contents/spectroscopyproperties/epr.md:771
+#: ../../source/contents/spectroscopyproperties/epr.md:774
+msgid "`true/false`"
+msgstr "`true/false`"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:330
+msgid "Calculate the g-tensor"
+msgstr "计算 g 张量"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:331
+msgid "`gtensor_1el2el`"
+msgstr "`gtensor_1el2el`"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:333
+msgid "Print the 1- and 2-electron contributions to the g-tensor"
+msgstr "打印 g 张量的单电子和双电子贡献"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:334
+msgid "`ori`"
+msgstr "`ori`"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:335
+msgid "`GIAO`"
+msgstr "`GIAO`"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:336
+msgid "Use the GIAO formalism (must be requested explicitly for g-tensors)"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:338
+msgid "`CenterOfElCharge`"
+msgstr "`CenterOfElCharge`"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:339
+msgid "Common gauge origin at center of electronic charge"
+msgstr "公共规范原点置于电子电荷中心"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:341
+msgid "`CenterOfNucCharge`"
+msgstr "`CenterOfNucCharge`"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:342
+msgid "Common gauge origin at center of nuclear charge"
+msgstr "公共规范原点置于核电荷中心"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:344
+msgid "`CenterOfSpinDens`"
+msgstr "`CenterOfSpinDens`"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:345
+msgid ""
+"Common gauge origin at center of spin density (**default for g-tensors**)"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:347
+msgid "`CenterOfMass`"
+msgstr "`CenterOfMass`"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:348
+msgid "Common gauge origin at center of mass"
+msgstr "公共规范原点置于质心"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:350
+msgid "`N`"
+msgstr "`N`"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:351
+msgid "Common gauge origin at atom `N`"
+msgstr "公共规范原点置于原子 `N` 处"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:353
+msgid "`x, y, z`"
+msgstr "`x, y, z`"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:354
+msgid ""
+"Common gauge origin at position `x, y, z` (in coordinate input units, "
+"default Angstrom)"
+msgstr "公共规范原点置于位置 `x, y, z` 处（以坐标输入单位给出，默认为 Å）"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:355
+msgid "`do_giao_soc2el`"
+msgstr "`do_giao_soc2el`"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:357
+msgid ""
+"Whether to include the 2-electron contribution to the GIAO term from the "
+"SOMF operator (usually small but expensive, disabled by default)"
+msgstr "是否包含来自 SOMF 算符的 GIAO 项双电子贡献（通常较小但计算开销大，默认禁用）"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:365
+msgid "Hyperfine Coupling"
+msgstr "超精细耦合"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:370
+msgid ""
+"Hyperfine couplings characterize the interaction between the electronic spin"
+" and the spin of a nucleus in the molecule. In typical EPR spectra, they "
+"lead to a splitting of the signal."
+msgstr "超精细耦合表征分子中电子自旋与核自旋之间的相互作用。在典型的 EPR 光谱中，它们会导致信号分裂。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:376
+msgid ""
+"The hyperfine coupling has four contributions which may be evaluated in "
+"ORCA,"
+msgstr "超精细耦合有四个可在 ORCA 中求值的贡献项："
+
+#: ../../source/contents/spectroscopyproperties/epr.md:378
+msgid ""
+"\\mathbf{A}_N = a_{iso}\\mathbf{1} + \\mathbf{A}^{\\text{dip} }\n"
+"              +\\mathbf{A}^{\\text{orb} } + \\mathbf{A}^{\\text{GC}}."
+msgstr ""
+"\\mathbf{A}_N = a_{iso}\\mathbf{1} + \\mathbf{A}^{\\text{dip} }\n"
+"              +\\mathbf{A}^{\\text{orb} } + \\mathbf{A}^{\\text{GC}}."
+
+#: ../../source/contents/spectroscopyproperties/epr.md:385
+msgid ""
+"The isotropic **Fermi contact** term that arises from finite spin density on"
+" the nucleus under investigation. It is calculated for nucleus $N$ from:"
+msgstr "各向同性的 **Fermi 接触**项，它源于所研究原子核处有限的自旋密度。对于核 $N$，由下式计算："
+
+#: ../../source/contents/spectroscopyproperties/epr.md:389
+msgid ""
+"a_{\\text{iso} } \\left( N \\right)=\\left( \\frac{4}{3}\\pi\n"
+"  \\left\\langle { S_{z} } \\right\\rangle^{-1} \\right)g_{e} g_{N} \\beta_{e}\n"
+"  \\beta_{N} \\rho \\left({ \\vec{{R} }_{N} } \\right)"
+msgstr ""
+"a_{\\text{iso} } \\left( N \\right)=\\left( \\frac{4}{3}\\pi\n"
+"  \\left\\langle { S_{z} } \\right\\rangle^{-1} \\right)g_{e} g_{N} \\beta_{e}\n"
+"  \\beta_{N} \\rho \\left({ \\vec{{R} }_{N} } \\right)"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:393
+msgid ""
+"Here, $\\left\\langle { S_{z} } \\right\\rangle$ is the expectation value of"
+" the z-component of the total spin, $g_{e}$ and $g_{N}$ are the electron and"
+" nuclear g-factors and $\\beta_{e}$ and $\\beta_{N}$ are the electron and "
+"nuclear magnetons respectively. $\\rho \\left({ \\vec{{R} }_{N} } \\right)$ "
+"is the spin density at the nucleus. The proportionality factor $P_{N} = "
+"\\alpha^2 g_{e} g_{N} \\beta_{e} \\beta_{N}$ is commonly used and has the "
+"dimensions MHz bohr$^{3}$ in ORCA."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:402
+msgid ""
+"The **spin dipole** term that arises from the through-space dipole-dipole "
+"interaction of the magnetic nucleus with the magnetic moment of the "
+"electron. It is also calculated as an expectation value over the spin "
+"density as:"
+msgstr "**自旋偶极**项，它源于磁性核与电子磁矩之间通过空间的偶极-偶极相互作用。它同样作为对自旋密度的期望值按下式计算："
+
+#: ../../source/contents/spectroscopyproperties/epr.md:407
+msgid ""
+"A_{\\mu \\nu}^{\\text{dip} } \\left( N \\right) =\n"
+"  P_N \\sum\\limits_{kl} \\rho_{kl}\n"
+"  \\left\\langle\\phi_k \\left| r_N^{-5} \\left(3\\vec{r}_{N \\mu}\\vec{r}_{N \\nu}\n"
+"  -\\delta_{\\mu \\nu}r_N^2 \\right)\\right|\\phi_l \\right\\rangle"
+msgstr ""
+"A_{\\mu \\nu}^{\\text{dip} } \\left( N \\right) =\n"
+"  P_N \\sum\\limits_{kl} \\rho_{kl}\n"
+"  \\left\\langle\\phi_k \\left| r_N^{-5} \\left(3\\vec{r}_{N \\mu}\\vec{r}_{N \\nu}\n"
+"  -\\delta_{\\mu \\nu}r_N^2 \\right)\\right|\\phi_l \\right\\rangle"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:413
+msgid ""
+"where $\\mathrm{\\mathbf{\\rho } }$ is the spin-density matrix and "
+"$\\vec{{r} }_{N}$ is a vector of magnitude $r_{N}$ that points from the "
+"nucleus in question to the electron ($\\left\\{\\phi \\right\\}$ is the set "
+"of basis functions)."
+msgstr ""
+"其中 $\\mathrm{\\mathbf{\\rho } }$ 是自旋密度矩阵，$\\vec{{r} }_{N}$ 是大小为 "
+"$r_{N}$、由所讨论的原子核指向电子的矢量（$\\left\\{\\phi \\right\\}$ 是基函数集合）。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:418
+msgid ""
+"The second-order **spin-orbit** contribution, which arises as a cross-term "
+"between the spin-orbit and nucleus-orbit coupling operators. It requires the"
+" solution of  coupled-perturbed equations and is consequently more "
+"computationally demanding. This is done using SCF, CASSCF, MP2, or CC "
+"response methods. For an effective one-electron SOC operator, the "
+"contribution can be written as:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:424
+msgid ""
+"A_{\\mu \\nu }^{\\text{orb} } \\left( N \\right)=-\\frac{1}{2S}P_{N} \\sum\\limits_{kl}\n"
+"  {\\frac{\\partial \\rho_{kl} }{\\partial I_{\\nu } }\\left\\langle { \\phi_{k}\n"
+"  \\left|{ h_{\\mu }^{\\text{SOC} } } \\right|\\phi_{l} } \\right\\rangle}"
+msgstr ""
+"A_{\\mu \\nu }^{\\text{orb} } \\left( N \\right)=-\\frac{1}{2S}P_{N} \\sum\\limits_{kl}\n"
+"  {\\frac{\\partial \\rho_{kl} }{\\partial I_{\\nu } }\\left\\langle { \\phi_{k}\n"
+"  \\left|{ h_{\\mu }^{\\text{SOC} } } \\right|\\phi_{l} } \\right\\rangle}"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:429
+msgid ""
+"At the (CAS)SCF level, the derivative of the spin density is computed by "
+"solving the coupled-perturbed SCF equations with respect to the nucleus-"
+"orbit coupling (NOC) perturbation, which is represented by the operator"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:433
+msgid ""
+"h_{\\nu }^{\\text{NOC} } \\left( N \\right)=\\sum\\limits_i { r_{iA}^{-3} l_{i,\\nu\n"
+"  }^{\\left( N \\right)} }"
+msgstr ""
+"h_{\\nu }^{\\text{NOC} } \\left( N \\right)=\\sum\\limits_i { r_{iA}^{-3} l_{i,\\nu\n"
+"  }^{\\left( N \\right)} }"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:437
+msgid "where the sum is over electrons and $N$ is the nucleus in question."
+msgstr "其中求和遍历电子，$N$ 是所讨论的原子核。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:439
+#, python-brace-format
+msgid ""
+"Starting in ORCA 7, this term is also available (for SCF methods) using the "
+"so-called \"$S^{(0)}$\" perturbation (written in the output as `SOC0`). This"
+" efficiently computes  the spin-orbit contribution for all requested nuclei "
+"using the wavefunction response  to only three global perturbations "
+"(compared to $3N$ perturbations with the conventional  `NucOrb` treatment "
+"above). This is formulated as the response to the triplet SOC operator,  "
+"whose $m_l = 0$ component contracts with the NOC operator:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:446
+msgid ""
+"A_{\\mu \\nu }^{\\text{orb} } \\left( N \\right)=-\\frac{1}{2S}P_{N} \\sum\\limits_{kl}\n"
+"  {\\frac{\\partial \\rho_{kl} }{\\partial S^{(0)}_{\\nu } }\\left\\langle { \\phi_{k}\n"
+"  \\left|{ h_{\\mu }^{\\text{NOC} } } \\right|\\phi_{l} } \\right\\rangle}"
+msgstr ""
+"A_{\\mu \\nu }^{\\text{orb} } \\left( N \\right)=-\\frac{1}{2S}P_{N} \\sum\\limits_{kl}\n"
+"  {\\frac{\\partial \\rho_{kl} }{\\partial S^{(0)}_{\\nu } }\\left\\langle { \\phi_{k}\n"
+"  \\left|{ h_{\\mu }^{\\text{NOC} } } \\right|\\phi_{l} } \\right\\rangle}"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:451
+msgid ""
+"This is on by default for SCF, though the conventional approach can be "
+"requested."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:454
+#, python-brace-format
+msgid ""
+"The **gauge-correction** contribution (sometimes also called diamagnetic). "
+"This term is often small. However, it is needed in order to get exactly "
+"gauge-invariant results. We recently showed that the gauge correction can "
+"become crucial in the long-distance limit between the nuclear spin and the "
+"electron spin. This is relevant for pseudocontact NMR chemical shifts "
+"(PCS).{cite}`LangPCS`"
+msgstr ""
+"**规范校正**贡献（有时也称为抗磁项）。这一项通常较小。然而，要得到严格规范不变的结果就需要它。我们最近证明，在核自旋与电子自旋相距较远的极限下，规范校正可能变得至关重要。这与赝接触"
+" NMR 化学位移（PCS）相关。{cite}`LangPCS`"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:461
+#, python-brace-format
+msgid ""
+"Second-order HFCs can be quite significant for heavier nuclei and are "
+"certainly good to include for transition metal complexes. Available "
+"treatments of the spin-orbit coupling operator are described under "
+"{ref}`sec:spectroscopyproperties.soc`."
+msgstr ""
+"二阶 HFC 对较重的核可能相当显著，对过渡金属配合物而言自然值得纳入。自旋轨道耦合算符的可用处理方式在 "
+"{ref}`sec:spectroscopyproperties.soc` 下有描述。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:467
+msgid "Coupled-cluster hyperfine couplings"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:469
+msgid ""
+"For UHF-based CC2, CCSD, CCSD(T), CC3 and CCSDT, AUTOCI provides the Fermi-"
+"contact and spin-dipolar contributions from the spin density. The spin-orbit"
+" contribution is available at CC2, CCSD, CCSD(T) and CC3. These "
+"contributions are selected by `aiso`, `adip` and `aorb`, respectively. The "
+"first two are first-order properties, whereas `aorb` requires a response "
+"calculation."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:476
+msgid ""
+"The following example requests these three contributions with an orbital-"
+"relaxed CCSD treatment:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:501
+#, python-format
+msgid ""
+"Hyperfine and quadrupole couplings can be requested in the `%eprnmr` input "
+"block. Since there may be several nuclei that you are interested in, the "
+"input is relatively sophisticated."
+msgstr "可以在 `%eprnmr` 输入块中请求计算超精细耦合和四极耦合。由于您可能对多个原子核感兴趣，输入相对复杂。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:505
+msgid ""
+"An example how to calculate the hyperfine and field gradient tensors for the"
+" CN radical is given below:"
+msgstr "下面给出一个计算 CN 自由基的超精细张量和场梯度张量的示例："
+
+#: ../../source/contents/spectroscopyproperties/epr.md:519
+msgid ""
+"In this example, the hyperfine tensor is calculated for all carbon atoms and"
+" atom 2, which is nitrogen in this case. (Additionally, the electric field "
+"gradient is calculated for nitrogen.)"
+msgstr "在此示例中，超精细张量对所有碳原子以及原子 2（此处即氮）进行计算。（此外还对氮计算了电场梯度。）"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:524
+msgid "Counting of atom numbers starts from 1."
+msgstr "原子编号从 1 开始。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:526
+msgid ""
+"Beware - all nuclei mentioned in one line will be assigned the same isotopic"
+" mass! If several different nuclei are desired (such as C and H), there has "
+"to be a new line for each of them."
+msgstr "请注意——同一行中提到的所有核都将被赋予相同的同位素质量！如果需要多个不同的核（例如 C 和 H），必须为它们各自另起一行。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:530
+msgid ""
+"You have to specify the `Nuclei` statement *after* the definition of the "
+"atomic coordinates or the program will not figure out what is meant by "
+"\"`all`\"."
+msgstr "必须在原子坐标定义*之后*指定 `Nuclei` 语句，否则程序将无法理解“`all`”的含义。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:535
+msgid ""
+"The output looks like the following. It contains detailed information about "
+"the individual contributions to the hyperfine couplings, its orientation, "
+"its eigenvalues, the isotropic part and (if requested) also the quadrupole "
+"coupling tensor."
+msgstr "输出如下所示。其中包含超精细耦合各贡献项的详细信息、其取向、其本征值、各向同性部分以及（如有请求）四极耦合张量。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:615
+#, python-brace-format
+msgid ""
+"If also EPR g-tensor or D-tensor calculations (see next section) are carried"
+" out in the same job, ORCA automatically prints the orientation between the "
+"hyperfine/quadrupole couplings and the molecular g- or D-tensor. For more "
+"information on this see section {ref}`sec:utilities.euler`."
+msgstr ""
+"如果在同一作业中还进行了 EPR g 张量或 D 张量计算（见下一节），ORCA 会自动打印超精细/四极耦合与分子 g 张量或 D "
+"张量之间的取向。有关更多信息，请参见 {ref}`sec:utilities.euler` 一节。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:622
+#, python-brace-format
+msgid ""
+"For heavy nuclei you may want to consider the possibility of relativistic "
+"effects.  Scalar relativistic effects can be handled with several quasi-"
+"relativistic Hamiltonians in ORCA. An overview of the possibilities and some"
+" recommendations can be found in {ref}`sec:essentials.relativistic`. Note "
+"that relativistic calculations may have special requirements on basis sets. "
+"In relativistic property calculations, you should be aware of the importance"
+" of picture change corrections (see "
+"{ref}`sec:essentials.relativistic.picturechange`). In quasi-relativistic "
+"calculations with DFT, one should also be very cautious about accuracy of "
+"the numerical integration, especially for heavier (transition metal) nuclei."
+msgstr ""
+"对于重原子核，您可能需要考虑相对论效应的可能性。标量相对论效应可以在 ORCA 中用几种准相对论哈密顿量来处理。可选方案的概览和一些推荐见 "
+"{ref}`sec:essentials.relativistic`。请注意，相对论计算对基组可能有特殊要求。在相对论性质计算中，应注意表象变换（picture"
+" change）校正的重要性（参见 {ref}`sec:essentials.relativistic.picturechange`）。在使用 DFT "
+"的准相对论计算中，还应对数值积分的精度格外小心，尤其是对较重的（过渡金属）原子核。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:634
+#, python-brace-format
+msgid ""
+"For the calculation of HFCCs using DLPNO-CCSD, it is recommended to use the "
+"tailored truncation settings `!DLPNO-HFC1` or `!DLPNO-HFC2` in the simple "
+"keyword line which correspond to the \"Default1\" and \"Default2\" setting "
+"in Ref. {cite}`saitow2018dlpnohfc`."
+msgstr ""
+"对于使用 DLPNO-CCSD 计算 HFCC，建议在简单关键字行中使用专门定制的截断设置 `!DLPNO-HFC1` 或 `!DLPNO-"
+"HFC2`，它们对应文献 {cite}`saitow2018dlpnohfc` 中的“Default1”和“Default2”设置。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:640
+#, python-brace-format
+msgid ""
+"If you wish to extract the *A* tensor for an oligonuclear transition metal "
+"complex, the `A(iso)` value in the output can be processed according to the "
+"method described in ref. {cite}`Pantazis2009ChemEurJ`."
+msgstr ""
+"如果希望提取多核过渡金属配合物的 *A* 张量，可按照文献 {cite}`Pantazis2009ChemEurJ` 所述的方法处理输出中的 "
+"`A(iso)` 值。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:644
+msgid "A note on basis sets"
+msgstr "关于基组的说明"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:646
+msgid ""
+"For hyperfine (and quadrupole) couplings, standard basis sets designed for "
+"energies and geometry optimizations and are often not satisfactory "
+"(especially for atoms heavier than Ne). You should look into a basis set "
+"capable of describing the electronic structure near the nucleus. One option "
+"is to use a basis set tailored towards \"core-property\" calculations. The "
+"following are good options:"
+msgstr ""
+"对于超精细（和四极）耦合，为能量和几何优化设计的标准基组往往不能令人满意（尤其是对比 Ne "
+"重的原子）。您应当寻找能够描述原子核附近电子结构的基组。一种选择是使用专为“core-property”计算设计的基组。以下是一些好的选择："
+
+#: ../../source/contents/spectroscopyproperties/epr.md:653
+msgid ""
+"`EPR-II` basis of Barone and co-workers: It is only available for a few "
+"light atoms (H, B, C, N, O, F) and is essentially of double-zeta plus "
+"polarization quality with added flexibility in the core region, which should"
+" give reasonable results."
+msgstr ""
+"Barone 等人的 `EPR-II` 基组：它仅适用于少数轻原子（H、B、C、N、O、F），本质上为双 ζ "
+"加极化的品质，并在芯区增加了灵活性，应能给出合理的结果。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:658
+msgid ""
+"`IGLO-II` and `IGLO-III` bases of Kutzelnigg and co-workers: They are fairly"
+" accurate but also only available for some first and second row elements."
+msgstr "Kutzelnigg 等人的 `IGLO-II` 和 `IGLO-III` 基组：它们相当准确，但同样只适用于部分第一、第二行元素。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:662
+msgid "CP basis: They are accurate for first row transition metals as well."
+msgstr "CP 基组：它们对第一行过渡金属也相当准确。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:664
+msgid ""
+"uncontracted Partridge basis: They are general purpose HF-limit basis sets "
+"and will probably be too expensive for routine use, but are very useful for "
+"calibration purposes."
+msgstr "去收缩的 Partridge 基组：它们是通用的 HF 极限基组，用于常规计算可能开销过大，但对校准工作非常有用。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:668
+#, python-brace-format
+msgid ""
+"the `pcH` basis sets by Jensen tailored towards hyperfine coupling "
+"calculations, also with limited availability (see "
+"{ref}`sec:essentials.basisset.builtin.jensen`)."
+msgstr ""
+"Jensen 提出的专为超精细耦合计算设计的 `pcH` 基组，可用范围同样有限（见 "
+"{ref}`sec:essentials.basisset.builtin.jensen`）。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:672
+#, python-brace-format, python-format
+msgid ""
+"If ORCA does not yet have a dedicated basis set for your element, you will "
+"likely have to tailor the basis set to your needs. You can do this by "
+"manually adding s-type primitives with large exponents, or by decontracting "
+"core parts of the basis set (see {ref}`sec:essentials.basisset` for "
+"description of the decontraction feature). You can start by examining the "
+"basis set you already have - if you add the statement `Print[p_basis] 2` in "
+"the `%output` block (or `PrintBasis` in the simple input line) the program "
+"will print the basis set in input format (for the basis block). You can then"
+" add or remove primitives, uncontract core functions, etc. For example, here"
+" is a printout of the carbon basis DZP in input format:"
+msgstr ""
+"如果 ORCA 尚未提供针对您的元素的专用基组，您可能需要根据自己的需要定制基组。为此，可以手动添加具有大指数的 s "
+"型原始函数，或对基组的芯区部分去收缩（去收缩功能的描述见 {ref}`sec:essentials.basisset`）。可以先考察已有的基组——如果在"
+" `%output` 块中加入语句 `Print[p_basis] 2`（或在简单输入行中加入 "
+"`PrintBasis`），程序将以输入格式打印基组（供基组块使用）。随后即可增删原始函数、去收缩芯函数等。例如，下面是以输入格式打印出的碳基组 "
+"DZP："
+
+#: ../../source/contents/spectroscopyproperties/epr.md:710
+msgid ""
+"Reading this information is relatively straightforward. For example: the "
+"\"`s 5`\" stands for the angular momentum and the number of primitives in "
+"the first basis function. The following five lines then contain the number "
+"of the primitive, the exponent and the contraction coefficient "
+"(unnormalized) for each primitive in the function."
+msgstr ""
+"读懂这些信息相对简单。例如：“`s "
+"5`”代表第一个基函数的角动量及其原始函数数目。接下来的五行则给出该函数中每个原始函数的编号、指数和收缩系数（未归一化）。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:716
+#, python-brace-format
+msgid ""
+"**Remember that if you add very steep functions, you *must* increase the "
+"size of the integration grid if your calculation uses DFT! Otherwise, your "
+"results will be inaccurate.** To some extent, the program now automatically "
+"adapts the grids when it detects steep functions. If you further need to "
+"increase integration accuracy, you could globally increase the radial grid "
+"size by increasing `IntAcc` in the `Method` block, or increase integration "
+"accuracy for individual atoms only, with the latter option being less "
+"expensive. More detail can be found in section "
+"{ref}`sec:essentials.numericalintegration`. In the present example the "
+"changes caused by larger basis sets in the core region and more accurate "
+"integration are relatively modest -- on the order of 3%. This is, however, "
+"still significant if you are a little puristic."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:729
+msgid "Hyperfine Coupling Keywords"
+msgstr "超精细耦合关键字"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:734
+msgid ""
+"All nuclei specified on one line will be assigned with the same isotopic "
+"mass (and other parameters)!"
+msgstr "在同一行中指定的所有核都将被赋予相同的同位素质量（以及其他参数）！"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:740
+#, python-format
+msgid "`%eprnmr` block input keywords relevant for HFC calculations"
+msgstr "`%eprnmr` 块中与 HFC 计算相关的输入关键字"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:763
+#, python-format
+msgid ""
+"`%eprnmr` block: possible tweaks for the diamagnetic gauge correction. "
+"Unless you have a special reason, it is unlikely that you need to use these "
+"settings."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:770
+msgid "`hfcgaugecorrection_zeff`"
+msgstr "`hfcgaugecorrection_zeff`"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:772
+msgid "Use effective nuclear charges for the gauge correction"
+msgstr "对规范校正使用有效核电荷"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:773
+msgid "`hfcgaugecorrection_numeric`"
+msgstr "`hfcgaugecorrection_numeric`"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:775
+msgid "Calculate DSO integrals numerically (faster)"
+msgstr "数值计算 DSO 积分（更快）"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:776
+msgid "`hfcgaugecorrection_angulargrid`"
+msgstr "`hfcgaugecorrection_angulargrid`"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:777
+#: ../../source/contents/spectroscopyproperties/epr.md:780
+#: ../../source/contents/spectroscopyproperties/epr.md:783
+#: ../../source/contents/spectroscopyproperties/epr.md:786
+#: ../../source/contents/spectroscopyproperties/epr.md:789
+msgid "`-1`"
+msgstr "`-1`"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:778
+#: ../../source/contents/spectroscopyproperties/epr.md:781
+#: ../../source/contents/spectroscopyproperties/epr.md:784
+#: ../../source/contents/spectroscopyproperties/epr.md:787
+#: ../../source/contents/spectroscopyproperties/epr.md:790
+msgid "< 0 means to use the DFT grid setting"
+msgstr "< 0 表示使用 DFT 网格设置"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:779
+msgid "`hfcgaugecorrection_intacc`"
+msgstr "`hfcgaugecorrection_intacc`"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:782
+msgid "`hfcgaugecorrection_prunegrid`"
+msgstr "`hfcgaugecorrection_prunegrid`"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:785
+msgid "`hfcgaugecorrection_bfcutoff`"
+msgstr "`hfcgaugecorrection_bfcutoff`"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:788
+msgid "`hfcgaugecorrection_wcutoff`"
+msgstr "`hfcgaugecorrection_wcutoff`"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:797
+msgid "Zero-Field Splitting"
+msgstr "零场分裂"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:801
+#, python-brace-format
+msgid ""
+"The zero-field splitting (ZFS) is typically the leading term in the Spin-"
+"Hamiltonian (SH) for transition metal complexes with a total ground state "
+"spin $S$\\>1/2 (for reviews and references see chapter "
+"{ref}`sec:appendix.publications`). Its effect is to introduce a splitting of"
+" the $2S+1$ $M_{S}$ sublevels, which are exactly degenerate at the level of "
+"the Born-Oppenheimer Hamiltonian, even in the absence of an external "
+"magnetic field."
+msgstr ""
+"对于总基态自旋 $S$\\>1/2 的过渡金属配合物，零场分裂（ZFS）通常是自旋哈密顿（SH）中的主导项（综述与文献见 "
+"{ref}`sec:appendix.publications` 一章）。其作用是：即使在没有外加磁场的情形下，也会使在 Born-"
+"Oppenheimer 哈密顿水平上严格简并的 $2S+1$ 个 $M_{S}$ 亚能级发生分裂。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:811
+#, python-brace-format
+msgid ""
+"There are two important contributions to zero-field splitting "
+"{cite}`harriman1978ESR`:"
+msgstr "零场分裂有两个重要贡献 {cite}`harriman1978ESR`："
+
+#: ../../source/contents/spectroscopyproperties/epr.md:813
+msgid "A first order term arising from the direct **spin-spin** interaction"
+msgstr "由直接**自旋-自旋**相互作用产生的一阶项"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:815
+msgid ""
+"D_{KL}^{ \\text{SS} } =\\frac{1}{2}\\frac{\\alpha^{2} }{S\\left({ 2S-1}\n"
+"  \\right)}\\left\\langle { 0SS\\left|{ \\sum\\limits_i { \\sum\\limits_{j\\ne i}\n"
+"  {\\frac{r_{ij}^{2} \\delta_{KL} -3\\left({ \\mathrm{\\mathbf{r} }_{ij} } \\right)_{K}\n"
+"  \\left({ \\mathrm{\\mathbf{r} }_{ij} } \\right)_{L} }{r_{ij}^{5} }\\left\\{{2\\hat{{s} }_{zi} \\hat{{s} }_{zj} -\\hat{{s} }_{xi} \\hat{{s} }_{xj}\n"
+"  -\\hat{{s} }_{yi} \\hat{{s} }_{yj} } \\right\\}} } } \\right|0SS} \\right\\rangle"
+msgstr ""
+"D_{KL}^{ \\text{SS} } =\\frac{1}{2}\\frac{\\alpha^{2} }{S\\left({ 2S-1}\n"
+"  \\right)}\\left\\langle { 0SS\\left|{ \\sum\\limits_i { \\sum\\limits_{j\\ne i}\n"
+"  {\\frac{r_{ij}^{2} \\delta_{KL} -3\\left({ \\mathrm{\\mathbf{r} }_{ij} } \\right)_{K}\n"
+"  \\left({ \\mathrm{\\mathbf{r} }_{ij} } \\right)_{L} }{r_{ij}^{5} }\\left\\{{2\\hat{{s} }_{zi} \\hat{{s} }_{zj} -\\hat{{s} }_{xi} \\hat{{s} }_{xj}\n"
+"  -\\hat{{s} }_{yi} \\hat{{s} }_{yj} } \\right\\}} } } \\right|0SS} \\right\\rangle"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:821
+msgid ""
+"where $K$,$L=$x,y,z, $\\alpha$ is the fine structure constant ($\\approx$ "
+"1/137 in atomic units), $\\mathrm{\\mathbf{r} }_{ij}$ is the electronic "
+"distance vector with magnitude $r_{ij}$ and $\\hat{{s} }_{i}$ is the spin-"
+"vector operator for the $i$'th electron. $\\left|0SS \\right\\rangle$ is the"
+" exact ground state eigenfunction of the Born-Oppenheimer Hamiltonian with "
+"total spin $S$ and projection quantum number $M_{S} = S$. Since the spin-"
+"spin interaction is of first order, its evaluation presents no particular "
+"difficulties."
+msgstr ""
+"其中 $K$,$L=$x,y,z，$\\alpha$ 是精细结构常数（在原子单位下 $\\approx$ "
+"1/137），$\\mathrm{\\mathbf{r} }_{ij}$ 是大小为 $r_{ij}$ 的电子间距离矢量，$\\hat{{s} "
+"}_{i}$ 是第 $i$ 个电子的自旋矢量算符。$\\left|0SS \\right\\rangle$ 是总自旋为 $S$、投影量子数 $M_{S}"
+" = S$ 的 Born-Oppenheimer 哈密顿的精确基态本征函数。由于自旋-自旋相互作用是一阶的，其求值并无特别的困难。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:830
+msgid ""
+"A second-order **spin-orbit** contribution, which is substantially more "
+"complicated. Under the assumption that the spin-orbit coupling (SOC) "
+"operator can to a good approximation be represented by an effective one-"
+"electron operator ($\\hat{{H} }_{\\text{SOC} } =\\sum\\nolimits_i { "
+"\\mathrm{\\mathbf{\\hat{{h} }} }_{i}^{\\text{SOC} } { "
+"\\mathrm{\\mathbf{\\hat{s} }} }_{i} } )$, ref {cite}`neese1998inorgchem` has"
+" derived the following sum-over-states (SOS) equations for the SOC "
+"contribution to the ZFS tensor:"
+msgstr ""
+"二阶**自旋轨道**贡献，它要复杂得多。在自旋轨道耦合（SOC）算符可以在很好的近似下用有效单电子算符（$\\hat{{H} "
+"}_{\\text{SOC} } =\\sum\\nolimits_i { \\mathrm{\\mathbf{\\hat{{h} }} "
+"}_{i}^{\\text{SOC} } { \\mathrm{\\mathbf{\\hat{s} }} }_{i} } )$ 表示的假设下，文献 "
+"{cite}`neese1998inorgchem` 推导了如下关于 ZFS 张量 SOC 贡献的态求和（SOS）方程："
+
+#: ../../source/contents/spectroscopyproperties/epr.md:836
+msgid ""
+"D_{KL}^{\\text{SOC}-\\left( 0 \\right)} =-\\frac{1}{S^{2} }\\sum\\limits_{b\\left({ S_{b}\n"
+"  =S} \\right)} { \\Delta_{b}^{-1} \\left\\langle { 0^{SS}\\left|{ \\sum\\limits_i\n"
+"  {\\hat{{h} }_{i}^{K;\\text{SOC} } \\hat{{s} }_{i,0} } } \\right|b^{SS} } \\right\\rangle\\left\\langle { b^{SS}\\left|{ \\sum\\limits_i { \\hat{{h} }_{i}^{L;\\text{SOC} }\n"
+"  \\hat{{s} }_{i,0} } } \\right|0^{SS} } \\right\\rangle}"
+msgstr ""
+"D_{KL}^{\\text{SOC}-\\left( 0 \\right)} =-\\frac{1}{S^{2} }\\sum\\limits_{b\\left({ S_{b}\n"
+"  =S} \\right)} { \\Delta_{b}^{-1} \\left\\langle { 0^{SS}\\left|{ \\sum\\limits_i\n"
+"  {\\hat{{h} }_{i}^{K;\\text{SOC} } \\hat{{s} }_{i,0} } } \\right|b^{SS} } \\right\\rangle\\left\\langle { b^{SS}\\left|{ \\sum\\limits_i { \\hat{{h} }_{i}^{L;\\text{SOC} }\n"
+"  \\hat{{s} }_{i,0} } } \\right|0^{SS} } \\right\\rangle}"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:842
+msgid ""
+"D_{KL}^{\\text{SOC}-\\left({ -1} \\right)} =-\\frac{1}{S\\left({ 2S-1}\n"
+"  \\right)}\\sum\\limits_{b\\left({ S_{b} =S-1} \\right)} { \\Delta_{b}^{-1}\n"
+"  \\left\\langle { 0^{SS}\\left|{ \\sum\\limits_i { \\hat{{h} }_{i}^{K;\\text{SOC} }\n"
+"  \\hat{{s} }_{i,+1} } } \\right|b^{S-1S-1} } \\right\\rangle\\left\\langle {b^{S-1S-1}\\left|{ \\sum\\limits_i { \\hat{{h} }_{i}^{L;\\text{SOC} } \\hat{{s} }_{i,-1} } }\n"
+"  \\right|0^{SS} } \\right\\rangle}"
+msgstr ""
+"D_{KL}^{\\text{SOC}-\\left({ -1} \\right)} =-\\frac{1}{S\\left({ 2S-1}\n"
+"  \\right)}\\sum\\limits_{b\\left({ S_{b} =S-1} \\right)} { \\Delta_{b}^{-1}\n"
+"  \\left\\langle { 0^{SS}\\left|{ \\sum\\limits_i { \\hat{{h} }_{i}^{K;\\text{SOC} }\n"
+"  \\hat{{s} }_{i,+1} } } \\right|b^{S-1S-1} } \\right\\rangle\\left\\langle {b^{S-1S-1}\\left|{ \\sum\\limits_i { \\hat{{h} }_{i}^{L;\\text{SOC} } \\hat{{s} }_{i,-1} } }\n"
+"  \\right|0^{SS} } \\right\\rangle}"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:849
+msgid ""
+"\\begin{array}{l}\n"
+"  D_{KL}^{\\text{SOC}-\\left({ +1} \\right)} =-\\frac{1}{\\left({ S+1} \\right)\\left({2S+1} \\right)} \\cdot \\\\\n"
+"  \\hspace{2cm}\n"
+"  \\sum\\limits_{b\\left({ S_{b} =S+1} \\right)} { \\Delta_{b}^{-1}\n"
+"  \\left\\langle { 0^{SS}\\left|{ \\sum\\limits_i { \\hat{{h} }_{i}^{K;\\text{SOC} }\n"
+"  \\hat{{s} }_{i,-1} } } \\right|b^{S+1S+1} } \\right\\rangle\\left\\langle {b^{S+1S+1}\\left|{ \\sum\\limits_i { \\hat{{h} }_{i}^{L;\\text{SOC} } \\hat{{s} }_{i,+1} } }\n"
+"  \\right|0^{SS} } \\right\\rangle}\n"
+"  \\end{array}"
+msgstr ""
+"\\begin{array}{l}\n"
+"  D_{KL}^{\\text{SOC}-\\left({ +1} \\right)} =-\\frac{1}{\\left({ S+1} \\right)\\left({2S+1} \\right)} \\cdot \\\\\n"
+"  \\hspace{2cm}\n"
+"  \\sum\\limits_{b\\left({ S_{b} =S+1} \\right)} { \\Delta_{b}^{-1}\n"
+"  \\left\\langle { 0^{SS}\\left|{ \\sum\\limits_i { \\hat{{h} }_{i}^{K;\\text{SOC} }\n"
+"  \\hat{{s} }_{i,-1} } } \\right|b^{S+1S+1} } \\right\\rangle\\left\\langle {b^{S+1S+1}\\left|{ \\sum\\limits_i { \\hat{{h} }_{i}^{L;\\text{SOC} } \\hat{{s} }_{i,+1} } }\n"
+"  \\right|0^{SS} } \\right\\rangle}\n"
+"  \\end{array}"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:859
+#, python-brace-format
+msgid ""
+"Here the one-electron spin-operator for electron $i$ has been written in "
+"terms of spherical vector operator components $s_{i,m}$ with $m=0,\\pm 1$ "
+"and $\\Delta_{b} =E_{b} -E_{0}$ is the excitation energy to the excited "
+"state multiplet $\\left| b^{SS} \\right\\rangle$ (all $M_{S}$ components are"
+" degenerate at the level of the BO Hamiltonian)."
+msgstr ""
+"这里，电子 $i$ 的单电子自旋算符已用球矢量算符分量 $s_{i,m}$（$m=0,\\pm 1$）表示，$\\Delta_{b} =E_{b} "
+"-E_{0}$ 是到激发态多重态 $\\left| b^{SS} \\right\\rangle$ 的激发能（在 BO 哈密顿水平上所有 $M_{S}$"
+" 分量均简并）。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:866
+msgid ""
+"The second-order spin-orbit term may be evaluated using the above sum-over-"
+"states formulation in the context of wavefunction theory methods. The "
+"following section focuses on a formulation based on SCF analytical "
+"derivative/response theory. You may also be interested in QDPT, which is "
+"more reliable particularly in systems where zero-field splitting is large."
+msgstr ""
+"二阶自旋轨道项可以在波函数理论方法的框架下用上述态求和表述求值。下一节重点介绍基于 SCF 解析导数/响应理论的表述。您可能还会对 QDPT "
+"感兴趣，它在零场分裂较大的体系中尤为可靠。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:874
+#, python-brace-format
+msgid ""
+"Available treatments of the spin-orbit coupling operator are described under"
+" {ref}`sec:spectroscopyproperties.soc`."
+msgstr "自旋轨道耦合算符的可用处理方式在 {ref}`sec:spectroscopyproperties.soc` 下有描述。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:880
+msgid ""
+"For example, consider the following job on a hypothetical Mn(III)-complex."
+msgstr "例如，考虑以下针对假想 Mn(III) 配合物的作业。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:909
+msgid ""
+"The output documents the individual contributions to the D-tensor, which "
+"also contains (unlike the g-tensor) contributions from spin-flip terms."
+msgstr "输出记录了 D 张量的各贡献项，与 g 张量不同，D 张量还包含来自自旋翻转项的贡献。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:913
+msgid ""
+"There are four different variants of the SOC-contribution, which alone "
+"should demonstrate that this is a difficult property. The options are:"
+msgstr "SOC 贡献有四种不同的变体，仅这一点就足以表明这是一个难以处理的性质。可选方案有："
+
+#: ../../source/contents/spectroscopyproperties/epr.md:916
+#, python-brace-format
+msgid ""
+"The QRO method is fully documented{cite}`neese2006am` and is based on a "
+"theory developed earlier.{cite}`neese1998inorgchem` The QRO method is "
+"reasonable but somewhat simplistic and is superseded by the CP method "
+"described below."
+msgstr ""
+"QRO 方法有完整的文献记载 {cite}`neese2006am`，它建立在更早发展的理论之上。{cite}`neese1998inorgchem` "
+"QRO 方法合理但略显简单，已被下文描述的 CP 方法所取代。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:921
+#, python-brace-format
+msgid ""
+"The Pederson-Khanna model was brought forward in 1999 from qualitative "
+"reasoning.{cite}`pedersonkhanna1999gtensor-zfs` It also contains incorrect "
+"prefactors for the spin-flip terms. We have nevertheless implemented the "
+"method for comparison. In the original form it is only valid for local "
+"functionals. In ORCA it is extended to hybrid functionals and HF."
+msgstr ""
+"Pederson-Khanna 模型于 1999 年基于定性推理提出。{cite}`pedersonkhanna1999gtensor-zfs` "
+"它对自旋翻转项也包含不正确的前因子。尽管如此，我们仍实现了该方法以供比较。在其原始形式中，它仅对局域泛函有效。在 ORCA 中它被扩展到杂化泛函和 "
+"HF。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:928
+#, python-brace-format
+msgid ""
+"The default coupled-perturbed method is a generalization of the DFT method "
+"for ZFSs; it uses revised prefactors for the spin-flip terms and solves a "
+"set of coupled-perturbed equations for the SOC perturbation. Therefore it is"
+" valid for hybrid functionals. It has been described in "
+"detail.{cite}`Neese2007zfs`"
+msgstr ""
+"默认的耦合微扰方法是 ZFS 的 DFT 方法的推广；它对自旋翻转项使用了修正的前因子，并针对 SOC "
+"微扰求解一组耦合微扰方程。因此它对杂化泛函有效。该方法已有详细描述。{cite}`Neese2007zfs`"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:935
+msgid ""
+"The SOC approaches discussed above apply to HF, DFT and hybrid DFT. The "
+"AUTOCI spin-spin contribution is described below."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:938
+#, python-brace-format
+msgid ""
+"At the SCF level, the DSS part is an expectation value that involves the "
+"spin density of the system. In detailed calibration "
+"work{cite}`sinnecker2006` it was found that the spin-unrestricted DFT "
+"methods behave somewhat erratically and that much more accurate values were "
+"obtained from open-shell spin-restricted DFT. Therefore the \"UNO\" option "
+"allows the calculation of the SS term with a restricted spin density "
+"obtained from the singly occupied unrestricted natural orbitals."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:946
+#, python-brace-format
+msgid ""
+"The DSS part contains an erratic self-interaction term for UKS/UHF "
+"wavefunction and canonical orbitals. Thus, `UNO` is recommended for these "
+"types of calculations.{cite}`riplinger2009epr` If the option `DIRECT` is "
+"used nevertheless, ORCA will print a warning in the respective part of the "
+"output."
+msgstr ""
+"对于 UKS/UHF 波函数和正则轨道，DSS 部分包含一个行为异常的自相互作用项。因此，这类计算推荐使用 "
+"`UNO`。{cite}`riplinger2009epr` 如果仍使用 `DIRECT` 选项，ORCA 将在输出的相应部分打印警告。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:953
+msgid ""
+"In case that D-tensor is calculated using the correlated wave function "
+"methods such as (DLPNO-/LPNO-)CCSD, one should not use `DSS=UNO` option."
+msgstr "在使用 (DLPNO-/LPNO-)CCSD 等相关波函数方法计算 D 张量时，不应使用 `DSS=UNO` 选项。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:959
+msgid "Coupled-cluster spin-spin zero-field splitting"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:961
+msgid ""
+"ORCA 7 provides the electron spin-spin contribution $D^{\\mathrm{SS}}$ for "
+"UHF-based CC2, CCSD, CCSD(T), CC3 and CCSDT. This is a first-order property "
+"obtained from a two-particle density. The spin-orbit contribution "
+"$D^{\\mathrm{SOC}}$ is not provided by this AUTOCI implementation."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:967
+msgid ""
+"For a reference with $M_S=S$ and $S\\geq1$, the tensor is evaluated by "
+"contracting spin-dipolar integrals with the AO quintet density:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:970
+msgid ""
+"D^{\\mathrm{SS}}_{KL}\n"
+"=\\frac{g_e^2\\alpha^2}{8S(2S-1)}\n"
+"\\sum_{\\mu\\nu\\kappa\\lambda}\n"
+"d^{\\mathrm{SS},KL}_{\\mu\\nu\\kappa\\lambda}\n"
+"q^{\\mu\\kappa}_{\\nu\\lambda}."
+msgstr ""
+"D^{\\mathrm{SS}}_{KL}\n"
+"=\\frac{g_e^2\\alpha^2}{8S(2S-1)}\n"
+"\\sum_{\\mu\\nu\\kappa\\lambda}\n"
+"d^{\\mathrm{SS},KL}_{\\mu\\nu\\kappa\\lambda}\n"
+"q^{\\mu\\kappa}_{\\nu\\lambda}."
+
+#: ../../source/contents/spectroscopyproperties/epr.md:978
+msgid ""
+"Here $K,L=x,y,z$, $g_e$ is the free-electron g-value and $\\alpha$ is the "
+"fine-structure constant. The spatial integral "
+"$d^{\\mathrm{SS},KL}_{\\mu\\nu\\kappa\\lambda}$ uses chemists' $(11|22)$ "
+"index order and the kernel "
+"$(r_{12}^2\\delta_{KL}-3r_{12,K}r_{12,L})/r_{12}^5$. The quintet density $q$"
+" is the rank-two spin contraction $2s_{1z}s_{2z}-s_{1x}s_{2x}-s_{1y}s_{2y}$ "
+"of the two-particle density, transformed to the AO basis. The prefactor "
+"above uses the normalization of the bare four-operator matrix element "
+"$\\langle a^\\dagger a^\\dagger a a\\rangle$, without a factor of $1/2$. The"
+" name refers to the five components of a rank-two spin tensor; it does not "
+"require a quintet electronic state."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:991
+msgid "An orbital-relaxed CCSD example for triplet O$_2$ is:"
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1011
+msgid ""
+"`QuintetDensity Relaxed` requests the orbital-relaxed quintet density, and "
+"`DSS quintet` selects its contraction with the spin-spin integrals. The SCF "
+"`DSS direct` and `DSS uno` options do not evaluate this correlated two-"
+"particle density."
+msgstr ""
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1017
+msgid "Detailed theory of the coupled-perturbed formulation"
+msgstr "耦合微扰表述的详细理论"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1019
+msgid ""
+"In 2007, we have developed a procedure that makes the ZFS calculation "
+"compatible with the language of analytic derivatives.{cite}`Neese2007zfs` "
+"Perhaps the most transparent route is to start from the exact solutions of "
+"the Born-Oppenheimer Hamiltonian. To this end, we look at the second "
+"derivative of the ground state energy ($E=\\left\\langle { "
+"0^{SS}\\left|{\\hat{{H} }} \\right|0^{SS} } \\right\\rangle)$ with respect "
+"to a spin-dependent one-electron operator of the general form:"
+msgstr ""
+"2007 年，我们发展了一套使 ZFS 计算与解析导数的语言相兼容的流程。{cite}`Neese2007zfs` 或许最清晰的途径是从 Born-"
+"Oppenheimer 哈密顿的精确解出发。为此，我们考察基态能量($E=\\left\\langle { "
+"0^{SS}\\left|{\\hat{{H} }} \\right|0^{SS} } "
+"\\right\\rangle)$对具有如下一般形式的自旋相关单电子算符的二阶导数："
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1028
+msgid ""
+"\\hat{{h} }^{K;\\left( m \\right)}=x_{K}^{\\left( m \\right)} \\sum\\limits_{pq}\n"
+"{h_{pq}^{K} \\hat{{S} }_{pq}^{\\left( m \\right)} }"
+msgstr ""
+"\\hat{{h} }^{K;\\left( m \\right)}=x_{K}^{\\left( m \\right)} \\sum\\limits_{pq}\n"
+"{h_{pq}^{K} \\hat{{S} }_{pq}^{\\left( m \\right)} }"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1032
+msgid ""
+"Where $h_{pq}^{K}$ is the matrix of the $K$'th component of the spatial part"
+" of the operator (assumed to be imaginary Hermitian as is the case for the "
+"spatial components of the SOC operator) and $\\hat{{S} }_{pq}^{\\left( m "
+"\\right)}$ is the second quantized form of the spin vector operator "
+"($m=0,\\pm 1$). The quantity $x_{K}^{\\left( m \\right)}$ is a formal "
+"perturbation parameter. Using the exact eigenfunctions of the BO operator, "
+"the first derivative is:"
+msgstr ""
+"其中 $h_{pq}^{K}$ 是算符空间部分第 $K$ 个分量的矩阵（假定其为虚厄米的，SOC 算符的空间分量正是这种情况），$\\hat{{S} "
+"}_{pq}^{\\left( m \\right)}$ 是自旋矢量算符的二次量子化形式（$m=0,\\pm 1$）。$x_{K}^{\\left( m"
+" \\right)}$ 是形式上的微扰参量。利用 BO 算符的精确本征函数，一阶导数为："
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1041
+msgid ""
+"\\left.{ \\frac{\\partial E}{\\partial x_{K}^{\\left( m \\right)} } }\n"
+"\\right|_{x_{K}^{\\left( m \\right)} =0} =\\sum\\limits_{pq} { h_{pq}^{K}\n"
+"P_{pq}^{\\left( m \\right)} }"
+msgstr ""
+"\\left.{ \\frac{\\partial E}{\\partial x_{K}^{\\left( m \\right)} } }\n"
+"\\right|_{x_{K}^{\\left( m \\right)} =0} =\\sum\\limits_{pq} { h_{pq}^{K}\n"
+"P_{pq}^{\\left( m \\right)} }"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1046
+msgid "With the components of the spin density:"
+msgstr "其中的自旋密度分量为："
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1048
+msgid ""
+"P_{pq}^{\\left( m \\right)} =\\left\\langle { 0^{SS}\\vert \\hat{{S} "
+"}_{pq}^{\\left(m \\right)} \\vert 0^{SS} } \\right\\rangle"
+msgstr ""
+"P_{pq}^{\\left( m \\right)} =\\left\\langle { 0^{SS}\\vert \\hat{{S} "
+"}_{pq}^{\\left(m \\right)} \\vert 0^{SS} } \\right\\rangle"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1050
+msgid ""
+"The second derivative with respect to a second component for $m'=-m$ is:"
+msgstr "对第二个分量（$m'=-m$）的二阶导数为："
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1052
+msgid ""
+"\\left.{ \\frac{\\partial^{2}E}{\\partial x_{K}^{\\left( m \\right)} \\partial\n"
+"x_{L}^{\\left({ -m} \\right)} } } \\right|_{x_{K}^{\\left( m \\right)}\n"
+"=x_{L}^{\\left({ -m} \\right)} =0} =\\sum\\limits_{pq} { h_{pq}^{K}\n"
+"\\frac{\\partial P_{pq}^{\\left( m \\right)} }{x_{L}^{\\left({ -m} \\right)} } }"
+msgstr ""
+"\\left.{ \\frac{\\partial^{2}E}{\\partial x_{K}^{\\left( m \\right)} \\partial\n"
+"x_{L}^{\\left({ -m} \\right)} } } \\right|_{x_{K}^{\\left( m \\right)}\n"
+"=x_{L}^{\\left({ -m} \\right)} =0} =\\sum\\limits_{pq} { h_{pq}^{K}\n"
+"\\frac{\\partial P_{pq}^{\\left( m \\right)} }{x_{L}^{\\left({ -m} \\right)} } }"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1058
+msgid "The derivative of the spin density may be written as:"
+msgstr "自旋密度的导数可以写为："
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1060
+msgid ""
+"\\frac{\\partial P_{pq}^{\\left( m \\right)} }{x_{L}^{\\left({ -m} \\right)}\n"
+"}=\\left\\langle { 0_{L}^{SS\\left({ -m} \\right)} \\vert \\hat{{S} }_{pq}^{\\left( m\n"
+"\\right)} \\vert 0^{SS} } \\right\\rangle+\\left\\langle { 0^{SS}\\vert\n"
+"\\hat{{S} }_{pq}^{\\left( m \\right)} \\vert 0_{L}^{SS\\left({ -m} \\right)} }\n"
+"\\right\\rangle"
+msgstr ""
+"\\frac{\\partial P_{pq}^{\\left( m \\right)} }{x_{L}^{\\left({ -m} \\right)}\n"
+"}=\\left\\langle { 0_{L}^{SS\\left({ -m} \\right)} \\vert \\hat{{S} }_{pq}^{\\left( m\n"
+"\\right)} \\vert 0^{SS} } \\right\\rangle+\\left\\langle { 0^{SS}\\vert\n"
+"\\hat{{S} }_{pq}^{\\left( m \\right)} \\vert 0_{L}^{SS\\left({ -m} \\right)} }\n"
+"\\right\\rangle"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1066
+msgid ""
+"Expanding the perturbed wavefunction in terms of the unperturbed states "
+"gives to first order:"
+msgstr "将微扰波函数用未微扰态展开，精确到一阶可得："
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1069
+#, python-brace-format
+msgid ""
+"\\left| 0_L^{SS\\left(-m\\right)}\\right\\rangle=\n"
+"-\\sum\\limits{n \\ne 0} \\Delta_n^{-1} \\left| n \\right \\rangle \\left\\langle n \\left| \\hat{h}^\n"
+"{L;\\left(-m\\right)} \\right| 0^{SS} \\right \\rangle"
+msgstr ""
+"\\left| 0_L^{SS\\left(-m\\right)}\\right\\rangle=\n"
+"-\\sum\\limits{n \\ne 0} \\Delta_n^{-1} \\left| n \\right \\rangle \\left\\langle n \\left| \\hat{h}^\n"
+"{L;\\left(-m\\right)} \\right| 0^{SS} \\right \\rangle"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1074
+#, python-brace-format
+msgid ""
+"Where $\\left| n \\right\\rangle$ is any of the $\\left| b^{S'M'} "
+"\\right\\rangle$. Thus, one gets:"
+msgstr "其中 $\\left| n \\right\\rangle$ 是 $\\left| b^{S'M'} \\right\\rangle$ 中的任意一个。于是得到："
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1077
+msgid ""
+"\\frac{\\partial^{2}E}{\\partial x_{K}^{\\left( m \\right)} \\partial\n"
+"x_{L}^{\\left({ -m} \\right)} }=\\sum\\limits_{pq} { h_{pq}^{K} \\frac{\\partial\n"
+"P_{pq}^{\\left( m \\right)} }{x_{L}^{\\left({ -m} \\right)} } }"
+msgstr ""
+"\\frac{\\partial^{2}E}{\\partial x_{K}^{\\left( m \\right)} \\partial\n"
+"x_{L}^{\\left({ -m} \\right)} }=\\sum\\limits_{pq} { h_{pq}^{K} \\frac{\\partial\n"
+"P_{pq}^{\\left( m \\right)} }{x_{L}^{\\left({ -m} \\right)} } }"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1082
+msgid ""
+"\\hspace{2cm}\n"
+"=-\\sum\\limits_{n\\ne 0} { \\Delta\n"
+"_{n}^{-1} \\left[{ \\left\\langle { 0^{SS}\\vert \\hat{{h} }^{L;\\left({ -m}\n"
+"\\right)}\\vert n} \\right\\rangle\\left\\langle { n\\vert \\hat{{h} }^{K;\\left( m\n"
+"\\right)}\\vert 0^{SS} } \\right\\rangle+\\left\\langle { 0^{SS}\\vert\n"
+"\\hat{{h} }^{K;\\left( m \\right)}\\vert n} \\right\\rangle\\left\\langle { n\\vert\n"
+"\\hat{{h} }^{L;\\left({ -m} \\right)}\\vert 0^{SS} } \\right\\rangle} \\right]}"
+msgstr ""
+"\\hspace{2cm}\n"
+"=-\\sum\\limits_{n\\ne 0} { \\Delta\n"
+"_{n}^{-1} \\left[{ \\left\\langle { 0^{SS}\\vert \\hat{{h} }^{L;\\left({ -m}\n"
+"\\right)}\\vert n} \\right\\rangle\\left\\langle { n\\vert \\hat{{h} }^{K;\\left( m\n"
+"\\right)}\\vert 0^{SS} } \\right\\rangle+\\left\\langle { 0^{SS}\\vert\n"
+"\\hat{{h} }^{K;\\left( m \\right)}\\vert n} \\right\\rangle\\left\\langle { n\\vert\n"
+"\\hat{{h} }^{L;\\left({ -m} \\right)}\\vert 0^{SS} } \\right\\rangle} \\right]}"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1091
+msgid ""
+"The equality holds for exact states. For approximate electronic structure "
+"treatments, the analytic derivative approach is more attractive since an "
+"infinite sum over states can never be performed in practice and the "
+"calculation of analytic derivative is computationally less demanding than "
+"the calculation of excited many electron states."
+msgstr ""
+"该等式对精确态成立。对于近似的电子结构处理，解析导数方法更具吸引力，因为无穷的态求和在实际中永远无法完成，而且解析导数的计算比激发多电子态的计算所需代价更低。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1097
+#, python-brace-format
+msgid ""
+"Using eq. {eq}`eqn:266`, the components of the SOC-contribution to the "
+"**D**-tensor are reformulated as"
+msgstr "利用方程 {eq}`eqn:266`，**D** 张量的 SOC 贡献分量被重新表述为"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1100
+msgid ""
+"D_{KL}^{\\text{SOC}-\\left( 0 \\right)} =\\frac{1}{2S^{2} }\\sum\\limits_{pq}\n"
+"{h_{pq}^{K;\\text{SOC} } \\frac{\\partial P_{pq}^{\\left( 0 \\right)} }{\\partial\n"
+"x_{L}^{\\left( 0 \\right)} } }"
+msgstr ""
+"D_{KL}^{\\text{SOC}-\\left( 0 \\right)} =\\frac{1}{2S^{2} }\\sum\\limits_{pq}\n"
+"{h_{pq}^{K;\\text{SOC} } \\frac{\\partial P_{pq}^{\\left( 0 \\right)} }{\\partial\n"
+"x_{L}^{\\left( 0 \\right)} } }"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1105
+msgid ""
+"D_{KL}^{\\text{SOC}-\\left({ -1} \\right)} =\\frac{1}{S\\left({ 2S-1}\n"
+"\\right)}\\sum\\limits_{pq} { h_{pq}^{K;\\text{SOC} } \\frac{\\partial P_{pq}^{\\left({ +1}\n"
+"\\right)} }{\\partial x_{L}^{\\left({ -1} \\right)} } }"
+msgstr ""
+"D_{KL}^{\\text{SOC}-\\left({ -1} \\right)} =\\frac{1}{S\\left({ 2S-1}\n"
+"\\right)}\\sum\\limits_{pq} { h_{pq}^{K;\\text{SOC} } \\frac{\\partial P_{pq}^{\\left({ +1}\n"
+"\\right)} }{\\partial x_{L}^{\\left({ -1} \\right)} } }"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1110
+msgid ""
+"D_{KL}^{\\text{SOC}-\\left({ +1} \\right)} =\\frac{1}{\\left({ S+1} \\right)\\left({ 2S+1}\n"
+"\\right)}\\sum\\limits_{pq} { h_{pq}^{K;\\text{SOC} } \\frac{\\partial P_{pq}^{\\left({ -1}\n"
+"\\right)} }{\\partial x_{L}^{\\left({ +1} \\right)} } }"
+msgstr ""
+"D_{KL}^{\\text{SOC}-\\left({ +1} \\right)} =\\frac{1}{\\left({ S+1} \\right)\\left({ 2S+1}\n"
+"\\right)}\\sum\\limits_{pq} { h_{pq}^{K;\\text{SOC} } \\frac{\\partial P_{pq}^{\\left({ -1}\n"
+"\\right)} }{\\partial x_{L}^{\\left({ +1} \\right)} } }"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1115
+msgid ""
+"These are general equations that can be applied together with any non-"
+"relativistic or scalar relativistic electronic structure method that can be "
+"cast in second quantized form. Below, the formalism is applied to the case "
+"of a self-consistent field (HF, DFT) reference state."
+msgstr ""
+"这些是一般性的方程，可以与任何能写成二次量子化形式的非相对论或标量相对论电子结构方法结合使用。下文将该形式体系应用于自洽场（HF、DFT）参考态的情形。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1120
+msgid ""
+"For DFT or HF ground states, the equations are further developed as follows:"
+msgstr "对于 DFT 或 HF 基态，方程进一步发展如下："
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1123
+msgid "The SCF energy is:"
+msgstr "SCF 能量为："
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1125
+msgid ""
+"E_{\\text{SCF} } =V_{\\text{NN} } +\\left\\langle { \\mathrm{\\mathbf{Ph} }^{+} } \\right\\rangle+\\frac{1}{2}\\int{ \\int{ \\frac{\\rho \\left({ \\mathrm{\\mathbf{r} }_{1} } \\right)\\rho\n"
+"\\left({ \\mathrm{\\mathbf{r} }_{2} } \\right)}{\\left|{ \\mathrm{\\mathbf{r} }_{1} -\\mathrm{\\mathbf{r} }_{2} } \\right|}d\\mathrm{\\mathbf{r} }_{1} d\\mathrm{\\mathbf{r} }_{2} } }\n"
+"-\\frac{1}{2}a_{\\text{X} } \\sum\\limits_{\\mu \\nu \\kappa \\tau \\sigma } { P_{\\mu \\kappa\n"
+"}^{\\sigma } P_{\\nu \\tau }^{\\sigma } \\left({ \\mu \\nu \\vert \\kappa \\tau }\n"
+"\\right)} +c_{\\text{DF} } E_{\\text{XC} } \\left[{ \\rho_{\\alpha } ,\\rho_{\\beta } } \\right]"
+msgstr ""
+"E_{\\text{SCF} } =V_{\\text{NN} } +\\left\\langle { \\mathrm{\\mathbf{Ph} }^{+} } \\right\\rangle+\\frac{1}{2}\\int{ \\int{ \\frac{\\rho \\left({ \\mathrm{\\mathbf{r} }_{1} } \\right)\\rho\n"
+"\\left({ \\mathrm{\\mathbf{r} }_{2} } \\right)}{\\left|{ \\mathrm{\\mathbf{r} }_{1} -\\mathrm{\\mathbf{r} }_{2} } \\right|}d\\mathrm{\\mathbf{r} }_{1} d\\mathrm{\\mathbf{r} }_{2} } }\n"
+"-\\frac{1}{2}a_{\\text{X} } \\sum\\limits_{\\mu \\nu \\kappa \\tau \\sigma } { P_{\\mu \\kappa\n"
+"}^{\\sigma } P_{\\nu \\tau }^{\\sigma } \\left({ \\mu \\nu \\vert \\kappa \\tau }\n"
+"\\right)} +c_{\\text{DF} } E_{\\text{XC} } \\left[{ \\rho_{\\alpha } ,\\rho_{\\beta } } \\right]"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1131
+msgid ""
+"Here $V_{\\text{NN} }$ is the nuclear repulsion energy and $h_{\\mu \\nu }$ "
+"is a matrix element of the one-electron operator which contains the kinetic "
+"energy and electron-nuclear attraction terms ($\\left\\langle { "
+"\\mathrm{\\mathbf{ab} }} \\right\\rangle$ denotes the trace of the matrix "
+"product $\\mathrm{\\mathbf{ab} }$). As usual, the molecular spin-orbitals "
+"$\\psi_{p}^{\\sigma }$ are expanded in atom centered basis functions "
+"($\\sigma =\\alpha ,\\beta )$:"
+msgstr ""
+"这里 $V_{\\text{NN} }$ 是核排斥能，$h_{\\mu \\nu }$ 是单电子算符的矩阵元，该算符包含动能和电子-"
+"核吸引项（$\\left\\langle { \\mathrm{\\mathbf{ab} }} \\right\\rangle$ 表示矩阵乘积 "
+"$\\mathrm{\\mathbf{ab} }$ 的迹）。照例，分子自旋轨道 $\\psi_{p}^{\\sigma }$ "
+"以原子中心的基函数展开($\\sigma =\\alpha ,\\beta )$："
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1140
+msgid ""
+"\\psi_{p}^{\\sigma } \\left({ \\mathrm{\\mathbf{r} }} \\right)=\\sum\\limits_\\mu{ c_{\\mu\n"
+"p}^{\\sigma } \\phi_{\\mu } \\left({ \\mathrm{\\mathbf{r} }} \\right)}"
+msgstr ""
+"\\psi_{p}^{\\sigma } \\left({ \\mathrm{\\mathbf{r} }} \\right)=\\sum\\limits_\\mu{ c_{\\mu\n"
+"p}^{\\sigma } \\phi_{\\mu } \\left({ \\mathrm{\\mathbf{r} }} \\right)}"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1144
+#, python-brace-format
+msgid ""
+"with MO coefficients $c_{\\mu p}^{\\sigma }$. The two-electron integrals are"
+" defined as:"
+msgstr "其中 $c_{\\mu p}^{\\sigma }$ 为 MO 系数。双电子积分定义为："
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1147
+msgid ""
+"\\left({ \\mu \\nu \\vert \\kappa \\tau } \\right)=\\int{ \\int{ \\phi_{\\mu } \\left({\\mathrm{\\mathbf{r} }_{1} } \\right)\\phi_{\\nu } \\left({ \\mathrm{\\mathbf{r} }_{1} }\n"
+"\\right)r_{12}^{-1} \\phi_{\\kappa } \\left({ \\mathrm{\\mathbf{r} }_{2} } \\right)\\phi\n"
+"_{\\tau } \\left({ \\mathrm{\\mathbf{r} }_{2} } \\right)d\\mathrm{\\mathbf{r} }_{1} d\\mathrm{\\mathbf{r} }_{2} } }"
+msgstr ""
+"\\left({ \\mu \\nu \\vert \\kappa \\tau } \\right)=\\int{ \\int{ \\phi_{\\mu } \\left({\\mathrm{\\mathbf{r} }_{1} } \\right)\\phi_{\\nu } \\left({ \\mathrm{\\mathbf{r} }_{1} }\n"
+"\\right)r_{12}^{-1} \\phi_{\\kappa } \\left({ \\mathrm{\\mathbf{r} }_{2} } \\right)\\phi\n"
+"_{\\tau } \\left({ \\mathrm{\\mathbf{r} }_{2} } \\right)d\\mathrm{\\mathbf{r} }_{1} d\\mathrm{\\mathbf{r} }_{2} } }"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1152
+msgid ""
+"The mixing parameter $a_{\\text{X} }$ controls the fraction of Hartree-Fock "
+"exchange and is of a semi-empirical nature. $E_{\\text{XC} } \\left[{ "
+"\\rho_{\\alpha } ,\\rho _{\\beta } } \\right]$ represent the exchange-"
+"correlation energy. The parameter $c_{\\text{DF} }$ is an overall scaling "
+"factor that allows one to proceed from Hartree-Fock theory ($a_{\\text{X} } "
+"=1, c_{\\text{DF} } =0)$ to pure DFT ($a_{\\text{X} } =0, c_{\\text{DF} } "
+"=1)$ to hybrid DFT ($0<a_{\\text{X} } <1, c_{\\text{DF} } =1$). The orbitals"
+" satisfy the spin-unrestricted SCF equations:"
+msgstr ""
+"混合参数 $a_{\\text{X} }$ 控制 Hartree-Fock 交换所占的比例，具有半经验的性质。$E_{\\text{XC} } "
+"\\left[{ \\rho_{\\alpha } ,\\rho _{\\beta } } \\right]$ 表示交换相关能。参数 "
+"$c_{\\text{DF} }$ 是一个整体标度因子，使我们得以从 Hartree-Fock 理论($a_{\\text{X} } =1, "
+"c_{\\text{DF} } =0)$过渡到纯 DFT($a_{\\text{X} } =0, c_{\\text{DF} } =1)$，再到杂化 "
+"DFT（$0<a_{\\text{X} } <1, c_{\\text{DF} } =1$）。轨道满足非限制自旋 SCF 方程："
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1163
+msgid ""
+"F_{\\mu \\nu }^{\\sigma } =h_{\\mu \\nu } +\\sum\\limits_{\\kappa \\tau } { P_{\\kappa\n"
+"\\tau } \\left({ \\mu \\nu \\vert \\kappa \\tau } \\right)-a_{\\text{X} } P_{\\kappa \\tau\n"
+"}^{\\sigma } \\left({ \\mu \\kappa \\vert \\nu \\tau } \\right)} +c_{\\text{DF} } \\left({ \\mu\n"
+"\\vert V_{XC}^{\\alpha } \\vert \\nu } \\right)"
+msgstr ""
+"F_{\\mu \\nu }^{\\sigma } =h_{\\mu \\nu } +\\sum\\limits_{\\kappa \\tau } { P_{\\kappa\n"
+"\\tau } \\left({ \\mu \\nu \\vert \\kappa \\tau } \\right)-a_{\\text{X} } P_{\\kappa \\tau\n"
+"}^{\\sigma } \\left({ \\mu \\kappa \\vert \\nu \\tau } \\right)} +c_{\\text{DF} } \\left({ \\mu\n"
+"\\vert V_{XC}^{\\alpha } \\vert \\nu } \\right)"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1168
+msgid ""
+"With $V_{XC}^{\\sigma } =\\frac{\\delta E_{XC} }{\\delta \\rho_{\\sigma } "
+"\\left({\\mathrm{\\mathbf{r} }} \\right)}$ and $P_{\\mu \\nu } =P_{\\mu \\nu"
+" }^{\\alpha } +P_{\\mu \\nu }^{\\beta }$ being the total electron density. "
+"For the SOC perturbation it is customary to regard the basis set as "
+"perturbation independent. In a spin-unrestricted treatment, the first "
+"derivative is:"
+msgstr ""
+"其中 $V_{XC}^{\\sigma } =\\frac{\\delta E_{XC} }{\\delta \\rho_{\\sigma } "
+"\\left({\\mathrm{\\mathbf{r} }} \\right)}$，而 $P_{\\mu \\nu } =P_{\\mu \\nu "
+"}^{\\alpha } +P_{\\mu \\nu }^{\\beta }$ 为总电子密度。对于 SOC "
+"微扰，通常将基组视为与微扰无关。在非限制自旋处理中，一阶导数为："
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1175
+msgid ""
+"\\frac{\\partial E_{\\text{SCF} } }{\\partial x_{K}^{\\left( m \\right)}\n"
+"}=\\sum\\limits_{i_{\\alpha } } { \\left({ i_{\\alpha } \\vert h^{K}s_{m} \\vert\n"
+"i_{\\alpha } } \\right)} +\\sum\\limits_{i_{\\beta } } { \\left({ i_{\\beta } \\vert\n"
+"h^{K}s_{m} \\vert i_{\\beta } } \\right)} =0"
+msgstr ""
+"\\frac{\\partial E_{\\text{SCF} } }{\\partial x_{K}^{\\left( m \\right)}\n"
+"}=\\sum\\limits_{i_{\\alpha } } { \\left({ i_{\\alpha } \\vert h^{K}s_{m} \\vert\n"
+"i_{\\alpha } } \\right)} +\\sum\\limits_{i_{\\beta } } { \\left({ i_{\\beta } \\vert\n"
+"h^{K}s_{m} \\vert i_{\\beta } } \\right)} =0"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1181
+msgid ""
+"For the second derivative, the perturbed orbitals are required. However, in "
+"the presence of a spin-dependent perturbation they can no longer be taken as"
+" pure spin-up or spin-down orbitals. With respect to the $L$'th component of"
+" the perturbation for spin-component $m$, the orbitals are expanded as:"
+msgstr ""
+"对于二阶导数，需要微扰轨道。然而，在存在自旋相关微扰时，它们不能再被视为纯自旋向上或自旋向下的轨道。对于自旋分量 $m$、微扰的第 $L$ "
+"个分量，轨道展开为："
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1187
+msgid ""
+"\\psi_{i}^{\\alpha ;\\left( m \\right)L} \\left({ \\mathrm{\\mathbf{r} }}\n"
+"\\right)=\\sum\\limits_{a_{\\alpha } } { U_{a_{\\alpha } i_{\\alpha } }^{\\left( m\n"
+"\\right);L} \\psi_{a}^{\\alpha } \\left({ \\mathrm{\\mathbf{r} }} \\right)}\n"
+"+\\sum\\limits_{a_{\\beta } } { U_{a_{\\beta } i_{\\alpha } }^{\\left( m \\right);L}\n"
+"\\psi_{a}^{\\beta } \\left({ \\mathrm{\\mathbf{r} }} \\right)}"
+msgstr ""
+"\\psi_{i}^{\\alpha ;\\left( m \\right)L} \\left({ \\mathrm{\\mathbf{r} }}\n"
+"\\right)=\\sum\\limits_{a_{\\alpha } } { U_{a_{\\alpha } i_{\\alpha } }^{\\left( m\n"
+"\\right);L} \\psi_{a}^{\\alpha } \\left({ \\mathrm{\\mathbf{r} }} \\right)}\n"
+"+\\sum\\limits_{a_{\\beta } } { U_{a_{\\beta } i_{\\alpha } }^{\\left( m \\right);L}\n"
+"\\psi_{a}^{\\beta } \\left({ \\mathrm{\\mathbf{r} }} \\right)}"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1194
+msgid ""
+"\\psi_{i}^{\\beta ;\\left( m \\right)L} \\left({ \\mathrm{\\mathbf{r} }}\n"
+"\\right)=\\sum\\limits_{a_{\\alpha } } { U_{a_{\\alpha } i_{\\beta } }^{\\left( m\n"
+"\\right);L} \\psi_{a}^{\\alpha } \\left({ \\mathrm{\\mathbf{r} }} \\right)}\n"
+"+\\sum\\limits_{a_{\\beta } } { U_{a_{\\beta } i_{\\beta } }^{\\left( m \\right);L}\n"
+"\\psi_{a}^{\\beta } \\left({ \\mathrm{\\mathbf{r} }} \\right)}"
+msgstr ""
+"\\psi_{i}^{\\beta ;\\left( m \\right)L} \\left({ \\mathrm{\\mathbf{r} }}\n"
+"\\right)=\\sum\\limits_{a_{\\alpha } } { U_{a_{\\alpha } i_{\\beta } }^{\\left( m\n"
+"\\right);L} \\psi_{a}^{\\alpha } \\left({ \\mathrm{\\mathbf{r} }} \\right)}\n"
+"+\\sum\\limits_{a_{\\beta } } { U_{a_{\\beta } i_{\\beta } }^{\\left( m \\right);L}\n"
+"\\psi_{a}^{\\beta } \\left({ \\mathrm{\\mathbf{r} }} \\right)}"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1201
+msgid ""
+"Since the matrix elements of the spin-vector operator components are purely "
+"real and the spatial part of the SOC operator has purely imaginary matrix "
+"elements, it follows that the first order coefficients are purely imaginary."
+" The second derivative of the total SCF energy becomes:"
+msgstr "由于自旋矢量算符各分量的矩阵元是纯实数，而 SOC 算符的空间部分具有纯虚的矩阵元，因此一阶系数是纯虚数。总 SCF 能量的二阶导数变为："
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1207
+msgid ""
+"\\begin{split}\n"
+" \\frac{\\partial^{2}E_{\\text{SCF} } }{\\partial x_{K}^{\\left( m \\right)} \\partial x_{L}^{\\left({ -m} \\right)} }=\\sum\\limits_{i_{\\alpha } a_{\\alpha } }\n"
+"{\\left\\{{ U_{a_{\\alpha } i_{\\alpha } }^{\\left({ -m} \\right);L\\ast } \\left({a_{\\alpha } \\vert h^{K}s_{m} \\vert i_{\\alpha } } \\right)+U_{a_{\\alpha }\n"
+"i_{\\alpha } }^{\\left({ -m} \\right);L} \\left({ i_{\\alpha } \\vert h^{K}s_{m}\n"
+"\\vert a_{\\alpha } } \\right)} \\right\\}} \\\\\n"
+" +\\sum\\limits_{i_{\\alpha } a_{\\beta } } { \\left\\{{ U_{a_{\\beta } i_{\\alpha }\n"
+"}^{\\left({ -m} \\right);L\\ast } \\left({ a_{\\beta } \\vert h^{K}s_{m} \\vert\n"
+"i_{\\alpha } } \\right)+U_{a_{\\beta } i_{\\alpha } }^{\\left({ -m} \\right);L}\n"
+"\\left({ i_{\\alpha } \\vert h^{K}s_{m} \\vert a_{\\beta } } \\right)} \\right\\}}\n"
+"\\\\\n"
+" +\\sum\\limits_{i_{\\beta } a_{\\alpha } } { \\left\\{{ U_{a_{\\alpha } i_{\\beta }\n"
+"}^{\\left({ -m} \\right);L\\ast } \\left({ a_{\\alpha } \\vert h^{K}s_{m} \\vert\n"
+"i_{\\beta } } \\right)+U_{a_{\\alpha } i_{\\beta } }^{\\left({ -m} \\right);L}\n"
+"\\left({ i_{\\beta } \\vert h^{K}s_{m} \\vert a_{\\alpha } } \\right)} \\right\\}}\n"
+"\\\\\n"
+" +\\sum\\limits_{i_{\\beta } a_{\\beta } } { \\left\\{{ U_{a_{\\beta } i_{\\beta }\n"
+"}^{\\left({ -m} \\right);L\\ast } \\left({ a_{\\beta } \\vert h^{K}s_{m} \\vert\n"
+"i_{\\beta } } \\right)+U_{a_{\\beta } i_{\\beta } }^{\\left({ -m} \\right);L}\n"
+"\\left({ i_{\\beta } \\vert h^{K}s_{m} \\vert a_{\\beta } } \\right)} \\right\\}}\n"
+"\\end{split}"
+msgstr ""
+"\\begin{split}\n"
+" \\frac{\\partial^{2}E_{\\text{SCF} } }{\\partial x_{K}^{\\left( m \\right)} \\partial x_{L}^{\\left({ -m} \\right)} }=\\sum\\limits_{i_{\\alpha } a_{\\alpha } }\n"
+"{\\left\\{{ U_{a_{\\alpha } i_{\\alpha } }^{\\left({ -m} \\right);L\\ast } \\left({a_{\\alpha } \\vert h^{K}s_{m} \\vert i_{\\alpha } } \\right)+U_{a_{\\alpha }\n"
+"i_{\\alpha } }^{\\left({ -m} \\right);L} \\left({ i_{\\alpha } \\vert h^{K}s_{m}\n"
+"\\vert a_{\\alpha } } \\right)} \\right\\}} \\\\\n"
+" +\\sum\\limits_{i_{\\alpha } a_{\\beta } } { \\left\\{{ U_{a_{\\beta } i_{\\alpha }\n"
+"}^{\\left({ -m} \\right);L\\ast } \\left({ a_{\\beta } \\vert h^{K}s_{m} \\vert\n"
+"i_{\\alpha } } \\right)+U_{a_{\\beta } i_{\\alpha } }^{\\left({ -m} \\right);L}\n"
+"\\left({ i_{\\alpha } \\vert h^{K}s_{m} \\vert a_{\\beta } } \\right)} \\right\\}}\n"
+"\\\\\n"
+" +\\sum\\limits_{i_{\\beta } a_{\\alpha } } { \\left\\{{ U_{a_{\\alpha } i_{\\beta }\n"
+"}^{\\left({ -m} \\right);L\\ast } \\left({ a_{\\alpha } \\vert h^{K}s_{m} \\vert\n"
+"i_{\\beta } } \\right)+U_{a_{\\alpha } i_{\\beta } }^{\\left({ -m} \\right);L}\n"
+"\\left({ i_{\\beta } \\vert h^{K}s_{m} \\vert a_{\\alpha } } \\right)} \\right\\}}\n"
+"\\\\\n"
+" +\\sum\\limits_{i_{\\beta } a_{\\beta } } { \\left\\{{ U_{a_{\\beta } i_{\\beta }\n"
+"}^{\\left({ -m} \\right);L\\ast } \\left({ a_{\\beta } \\vert h^{K}s_{m} \\vert\n"
+"i_{\\beta } } \\right)+U_{a_{\\beta } i_{\\beta } }^{\\left({ -m} \\right);L}\n"
+"\\left({ i_{\\beta } \\vert h^{K}s_{m} \\vert a_{\\beta } } \\right)} \\right\\}}\n"
+"\\end{split}"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1230
+msgid ""
+"Examination of the three cases $m=0, \\pm 1$ leads to the following "
+"equations for the **D**-tensor components:"
+msgstr "考察 $m=0, \\pm 1$ 三种情形，便得到 **D** 张量分量的如下方程："
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1233
+msgid ""
+"D_{KL}^{\\left( 0 \\right)} =-\\frac{1}{4S^{2} }\\sum\\limits_{\\mu \\nu }\n"
+"{\\frac{\\partial P_{\\mu \\nu }^{\\left( 0 \\right)} }{\\partial x_{L}^{\\left( 0\n"
+"\\right)} }\\left({ \\mu \\vert h^{K;\\text{SOC} }\\vert \\nu } \\right)}"
+msgstr ""
+"D_{KL}^{\\left( 0 \\right)} =-\\frac{1}{4S^{2} }\\sum\\limits_{\\mu \\nu }\n"
+"{\\frac{\\partial P_{\\mu \\nu }^{\\left( 0 \\right)} }{\\partial x_{L}^{\\left( 0\n"
+"\\right)} }\\left({ \\mu \\vert h^{K;\\text{SOC} }\\vert \\nu } \\right)}"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1238
+msgid ""
+"D_{KL}^{\\left({ +1} \\right)} =\\frac{1}{2\\left({ S+1} \\right)\\left({ 2S+1}\n"
+"\\right)}\\sum\\limits_{\\mu \\nu } { \\left({ \\mu \\vert h^{K;\\text{SOC} }\\vert \\nu }\n"
+"\\right)\\frac{\\partial P_{\\mu \\nu }^{\\left({ -1} \\right)} }{\\partial\n"
+"x_{L}^{\\left({ +1} \\right)} } }"
+msgstr ""
+"D_{KL}^{\\left({ +1} \\right)} =\\frac{1}{2\\left({ S+1} \\right)\\left({ 2S+1}\n"
+"\\right)}\\sum\\limits_{\\mu \\nu } { \\left({ \\mu \\vert h^{K;\\text{SOC} }\\vert \\nu }\n"
+"\\right)\\frac{\\partial P_{\\mu \\nu }^{\\left({ -1} \\right)} }{\\partial\n"
+"x_{L}^{\\left({ +1} \\right)} } }"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1244
+msgid ""
+"D_{KL}^{\\left({ -1} \\right)} =\\frac{1}{2S\\left({ 2S-1}\n"
+"\\right)}\\sum\\limits_{\\mu \\nu } { \\left({ \\mu \\vert h^{K;\\text{SOC} }\\vert \\nu }\n"
+"\\right)} \\frac{\\partial P_{\\mu \\nu }^{\\left({ +1} \\right)} }{\\partial\n"
+"x_{L}^{\\left({ -1} \\right)} }"
+msgstr ""
+"D_{KL}^{\\left({ -1} \\right)} =\\frac{1}{2S\\left({ 2S-1}\n"
+"\\right)}\\sum\\limits_{\\mu \\nu } { \\left({ \\mu \\vert h^{K;\\text{SOC} }\\vert \\nu }\n"
+"\\right)} \\frac{\\partial P_{\\mu \\nu }^{\\left({ +1} \\right)} }{\\partial\n"
+"x_{L}^{\\left({ -1} \\right)} }"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1250
+msgid ""
+"Where a special form of the perturbed densities has been chosen. They are "
+"given in the atomic orbital basis as:"
+msgstr "这里选用了一种特殊形式的微扰密度。它们在原子轨道基组下由下式给出："
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1253
+msgid ""
+"\\frac{\\partial P_{\\mu \\nu }^{\\left( 0 \\right)} }{\\partial x_{L}^{\\left( 0\n"
+"\\right)} }=\\sum\\limits_{i_{\\alpha } a_{\\alpha } } { U_{a_{\\alpha } i_{\\alpha\n"
+"} }^{\\left( 0 \\right);L} c_{\\mu i}^{\\alpha } c_{\\nu a}^{\\alpha } }\n"
+"+\\sum\\limits_{i_{\\beta } a_{\\beta } } { U_{a_{\\beta } i_{\\beta } }^{\\left( 0\n"
+"\\right);L} c_{\\mu i}^{\\beta } c_{\\nu a}^{\\beta } }"
+msgstr ""
+"\\frac{\\partial P_{\\mu \\nu }^{\\left( 0 \\right)} }{\\partial x_{L}^{\\left( 0\n"
+"\\right)} }=\\sum\\limits_{i_{\\alpha } a_{\\alpha } } { U_{a_{\\alpha } i_{\\alpha\n"
+"} }^{\\left( 0 \\right);L} c_{\\mu i}^{\\alpha } c_{\\nu a}^{\\alpha } }\n"
+"+\\sum\\limits_{i_{\\beta } a_{\\beta } } { U_{a_{\\beta } i_{\\beta } }^{\\left( 0\n"
+"\\right);L} c_{\\mu i}^{\\beta } c_{\\nu a}^{\\beta } }"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1260
+msgid ""
+"\\frac{\\partial P_{\\mu \\nu }^{\\left({ +1} \\right)} }{\\partial x_{L}^{\\left({-1} \\right)} }=\\sum\\limits_{i_{\\alpha } a_{\\beta } } { U_{a_{\\beta }\n"
+"i_{\\alpha } }^{\\left({ -1} \\right);L} c_{\\mu i}^{\\alpha } c_{\\nu a}^{\\beta }\n"
+"} -\\sum\\limits_{i_{\\beta } a_{\\alpha } } { U_{a_{\\alpha } i_{\\beta }\n"
+"}^{\\left({ -1} \\right);L} c_{\\mu a}^{\\alpha } c_{\\nu i}^{\\beta } }"
+msgstr ""
+"\\frac{\\partial P_{\\mu \\nu }^{\\left({ +1} \\right)} }{\\partial x_{L}^{\\left({-1} \\right)} }=\\sum\\limits_{i_{\\alpha } a_{\\beta } } { U_{a_{\\beta }\n"
+"i_{\\alpha } }^{\\left({ -1} \\right);L} c_{\\mu i}^{\\alpha } c_{\\nu a}^{\\beta }\n"
+"} -\\sum\\limits_{i_{\\beta } a_{\\alpha } } { U_{a_{\\alpha } i_{\\beta }\n"
+"}^{\\left({ -1} \\right);L} c_{\\mu a}^{\\alpha } c_{\\nu i}^{\\beta } }"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1266
+msgid ""
+"\\frac{\\partial P_{\\mu \\nu }^{\\left({ -1} \\right)} }{\\partial x_{L}^{\\left({+1} \\right)} }=-\\sum\\limits_{i_{\\alpha } a_{\\beta } } { U_{a_{\\beta }\n"
+"i_{\\alpha } }^{\\left({ +1} \\right);L} c_{\\mu a}^{\\beta } c_{\\nu i}^{\\alpha }\n"
+"} +\\sum\\limits_{i_{\\beta } a_{\\alpha } } { U_{a_{\\alpha } i_{\\beta }\n"
+"}^{\\left({ +1} \\right);L} c_{\\mu i}^{\\beta } c_{\\nu a}^{\\alpha } }"
+msgstr ""
+"\\frac{\\partial P_{\\mu \\nu }^{\\left({ -1} \\right)} }{\\partial x_{L}^{\\left({+1} \\right)} }=-\\sum\\limits_{i_{\\alpha } a_{\\beta } } { U_{a_{\\beta }\n"
+"i_{\\alpha } }^{\\left({ +1} \\right);L} c_{\\mu a}^{\\beta } c_{\\nu i}^{\\alpha }\n"
+"} +\\sum\\limits_{i_{\\beta } a_{\\alpha } } { U_{a_{\\alpha } i_{\\beta }\n"
+"}^{\\left({ +1} \\right);L} c_{\\mu i}^{\\beta } c_{\\nu a}^{\\alpha } }"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1272
+msgid ""
+"The special form of the coupled perturbed equations are implemented in "
+"ORCArun as follows: The perturbation is of the general form $h^{K}\\hat{{s} "
+"}_{m}$. The equations {eq}`eqn:279`-{eq}`eqn:284` and "
+"{eq}`eqn:285`-{eq}`eqn:290` below have been written in such a way that the "
+"spin integration has been performed but that the spin-dependent factors have"
+" been dropped from the right-hand sides and included in the prefactors of "
+"eqs. {eq}`eqn:279`-{eq}`eqn:281`. The explicit forms of the linear equations"
+" to be solved are:"
+msgstr ""
+"耦合微扰方程的这种特殊形式在 ORCA 中实现如下：微扰具有 $h^{K}\\hat{{s} }_{m}$ 的一般形式。下文的方程 "
+"{eq}`eqn:279`-{eq}`eqn:284` 和 {eq}`eqn:285`-{eq}`eqn:290` "
+"的写法是：自旋积分已经完成，但自旋相关因子已从右端略去，并归入方程 {eq}`eqn:279`-{eq}`eqn:281` "
+"的前因子之中。待求解线性方程的显式形式为："
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1281
+msgid "$m=0$:"
+msgstr "$m=0$:"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1283
+msgid ""
+"\\left({ \\varepsilon_{a_{\\alpha } }^{\\left( 0 \\right)} -\\varepsilon\n"
+"_{i_{\\alpha } }^{\\left( 0 \\right)} } \\right)U_{a_{\\alpha } i_{\\alpha }\n"
+"}^{K\\left( 0 \\right)} +a_{\\text{X} } \\sum\\limits_{j_{\\alpha } b_{\\alpha } }\n"
+"{U_{b_{\\alpha } j_{\\alpha } }^{K\\left( m \\right)} \\left\\{{ \\left({ b_{\\alpha\n"
+"} i_{\\alpha } \\vert a_{\\alpha } j_{\\alpha } } \\right)-\\left({ j_{\\alpha }\n"
+"i_{\\alpha } \\vert a_{\\alpha } b_{\\alpha } } \\right)} \\right\\}} =-\\left({a_{\\alpha } \\vert h^{K}\\vert i_{\\alpha } } \\right)"
+msgstr ""
+"\\left({ \\varepsilon_{a_{\\alpha } }^{\\left( 0 \\right)} -\\varepsilon\n"
+"_{i_{\\alpha } }^{\\left( 0 \\right)} } \\right)U_{a_{\\alpha } i_{\\alpha }\n"
+"}^{K\\left( 0 \\right)} +a_{\\text{X} } \\sum\\limits_{j_{\\alpha } b_{\\alpha } }\n"
+"{U_{b_{\\alpha } j_{\\alpha } }^{K\\left( m \\right)} \\left\\{{ \\left({ b_{\\alpha\n"
+"} i_{\\alpha } \\vert a_{\\alpha } j_{\\alpha } } \\right)-\\left({ j_{\\alpha }\n"
+"i_{\\alpha } \\vert a_{\\alpha } b_{\\alpha } } \\right)} \\right\\}} =-\\left({a_{\\alpha } \\vert h^{K}\\vert i_{\\alpha } } \\right)"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1290
+msgid ""
+"\\left({ \\varepsilon_{a_{\\beta } }^{\\left( 0 \\right)} -\\varepsilon\n"
+"_{i_{\\beta } }^{\\left( 0 \\right)} } \\right)U_{a_{\\beta } i_{\\beta }\n"
+"}^{K\\left( 0 \\right)} +a_{\\text{X} } \\sum\\limits_{j_{\\beta } b_{\\beta } }\n"
+"{U_{b_{\\beta } j_{\\beta } }^{K\\left( m \\right)} \\left\\{{ \\left({ b_{\\beta }\n"
+"i_{\\beta } \\vert a_{\\beta } j_{\\beta } } \\right)-\\left({ j_{\\beta } i_{\\beta\n"
+"} \\vert a_{\\beta } b_{\\beta } } \\right)} \\right\\}} =-\\left({ a_{\\beta }\n"
+"\\vert h^{K}\\vert i_{\\beta } } \\right)"
+msgstr ""
+"\\left({ \\varepsilon_{a_{\\beta } }^{\\left( 0 \\right)} -\\varepsilon\n"
+"_{i_{\\beta } }^{\\left( 0 \\right)} } \\right)U_{a_{\\beta } i_{\\beta }\n"
+"}^{K\\left( 0 \\right)} +a_{\\text{X} } \\sum\\limits_{j_{\\beta } b_{\\beta } }\n"
+"{U_{b_{\\beta } j_{\\beta } }^{K\\left( m \\right)} \\left\\{{ \\left({ b_{\\beta }\n"
+"i_{\\beta } \\vert a_{\\beta } j_{\\beta } } \\right)-\\left({ j_{\\beta } i_{\\beta\n"
+"} \\vert a_{\\beta } b_{\\beta } } \\right)} \\right\\}} =-\\left({ a_{\\beta }\n"
+"\\vert h^{K}\\vert i_{\\beta } } \\right)"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1298
+msgid "$m=+1$:"
+msgstr "$m=+1$:"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1300
+msgid ""
+"\\left({ \\varepsilon_{a_{\\alpha } }^{\\left( 0 \\right)} -\\varepsilon\n"
+"_{i_{\\beta } }^{\\left( 0 \\right)} } \\right)U_{a_{\\alpha } i_{\\beta }\n"
+"}^{K\\left({ +1} \\right)} +a_{\\text{X} } \\sum\\limits_{j_{\\alpha } b_{\\alpha } }\n"
+"{U_{b_{\\beta } j_{\\alpha } }^{K\\left({ +1} \\right)} \\left({ b_{\\beta }\n"
+"i_{\\beta } \\vert a_{\\alpha } j_{\\alpha } } \\right)} -a_{\\text{X} }\n"
+"\\sum\\limits_{b_{\\alpha } j_{\\beta } } { U_{b_{\\beta } j_{\\alpha } }^{K\\left({+1} \\right)} \\left({ j_{\\beta } i_{\\beta } \\vert a_{\\alpha } b_{\\alpha } }\n"
+"\\right)} =-\\left({ a_{\\alpha } \\vert h^{K}\\vert i_{\\beta } } \\right)"
+msgstr ""
+"\\left({ \\varepsilon_{a_{\\alpha } }^{\\left( 0 \\right)} -\\varepsilon\n"
+"_{i_{\\beta } }^{\\left( 0 \\right)} } \\right)U_{a_{\\alpha } i_{\\beta }\n"
+"}^{K\\left({ +1} \\right)} +a_{\\text{X} } \\sum\\limits_{j_{\\alpha } b_{\\alpha } }\n"
+"{U_{b_{\\beta } j_{\\alpha } }^{K\\left({ +1} \\right)} \\left({ b_{\\beta }\n"
+"i_{\\beta } \\vert a_{\\alpha } j_{\\alpha } } \\right)} -a_{\\text{X} }\n"
+"\\sum\\limits_{b_{\\alpha } j_{\\beta } } { U_{b_{\\beta } j_{\\alpha } }^{K\\left({+1} \\right)} \\left({ j_{\\beta } i_{\\beta } \\vert a_{\\alpha } b_{\\alpha } }\n"
+"\\right)} =-\\left({ a_{\\alpha } \\vert h^{K}\\vert i_{\\beta } } \\right)"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1308
+msgid ""
+"\\left({ \\varepsilon_{a_{\\beta } }^{\\left( 0 \\right)} -\\varepsilon\n"
+"_{i_{\\alpha } }^{\\left( 0 \\right)} } \\right)U_{a_{\\beta } i_{\\alpha }\n"
+"}^{K\\left({ +1} \\right)} +a_{\\text{X} } \\sum\\limits_{j_{\\beta } b_{\\alpha } }\n"
+"{U_{b_{\\alpha } j_{\\beta } }^{K\\left({ +1} \\right)} \\left({ b_{\\alpha }\n"
+"i_{\\alpha } \\vert a_{b} j_{\\beta } } \\right)} -a_{\\text{X} } \\sum\\limits_{b_{\\beta }\n"
+"j_{\\alpha } } { U_{b_{\\beta } j_{\\alpha } }^{K\\left({ +1} \\right)} \\left({j_{\\alpha } i_{\\alpha } \\vert a_{\\beta } b_{\\beta } } \\right)} =0"
+msgstr ""
+"\\left({ \\varepsilon_{a_{\\beta } }^{\\left( 0 \\right)} -\\varepsilon\n"
+"_{i_{\\alpha } }^{\\left( 0 \\right)} } \\right)U_{a_{\\beta } i_{\\alpha }\n"
+"}^{K\\left({ +1} \\right)} +a_{\\text{X} } \\sum\\limits_{j_{\\beta } b_{\\alpha } }\n"
+"{U_{b_{\\alpha } j_{\\beta } }^{K\\left({ +1} \\right)} \\left({ b_{\\alpha }\n"
+"i_{\\alpha } \\vert a_{b} j_{\\beta } } \\right)} -a_{\\text{X} } \\sum\\limits_{b_{\\beta }\n"
+"j_{\\alpha } } { U_{b_{\\beta } j_{\\alpha } }^{K\\left({ +1} \\right)} \\left({j_{\\alpha } i_{\\alpha } \\vert a_{\\beta } b_{\\beta } } \\right)} =0"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1316
+msgid "$m=-1$:"
+msgstr "$m=-1$:"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1318
+msgid ""
+"\\left({ \\varepsilon_{a_{\\beta } }^{\\left( 0 \\right)} -\\varepsilon\n"
+"_{i_{\\alpha } }^{\\left( 0 \\right)} } \\right)U_{a_{\\beta } i_{\\alpha }\n"
+"}^{K\\left({ -1} \\right)} +a_{\\text{X} } \\sum\\limits_{j_{\\beta } b_{\\alpha } }\n"
+"{U_{b_{\\alpha } j_{\\beta } }^{K\\left({ -1} \\right)} \\left({ b_{\\alpha }\n"
+"i_{\\alpha } \\vert a_{b} j_{\\beta } } \\right)} -a_{\\text{X} } \\sum\\limits_{b_{\\beta }\n"
+"j_{\\alpha } } { U_{b_{\\beta } j_{\\alpha } }^{K\\left({ -1} \\right)} \\left({j_{\\alpha } i_{\\alpha } \\vert a_{\\beta } b_{\\beta } } \\right)} =-\\left({a_{\\beta } \\vert h^{K}\\vert i_{\\alpha } } \\right)"
+msgstr ""
+"\\left({ \\varepsilon_{a_{\\beta } }^{\\left( 0 \\right)} -\\varepsilon\n"
+"_{i_{\\alpha } }^{\\left( 0 \\right)} } \\right)U_{a_{\\beta } i_{\\alpha }\n"
+"}^{K\\left({ -1} \\right)} +a_{\\text{X} } \\sum\\limits_{j_{\\beta } b_{\\alpha } }\n"
+"{U_{b_{\\alpha } j_{\\beta } }^{K\\left({ -1} \\right)} \\left({ b_{\\alpha }\n"
+"i_{\\alpha } \\vert a_{b} j_{\\beta } } \\right)} -a_{\\text{X} } \\sum\\limits_{b_{\\beta }\n"
+"j_{\\alpha } } { U_{b_{\\beta } j_{\\alpha } }^{K\\left({ -1} \\right)} \\left({j_{\\alpha } i_{\\alpha } \\vert a_{\\beta } b_{\\beta } } \\right)} =-\\left({a_{\\beta } \\vert h^{K}\\vert i_{\\alpha } } \\right)"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1325
+msgid ""
+"\\left({ \\varepsilon_{a_{\\alpha } }^{\\left( 0 \\right)} -\\varepsilon\n"
+"_{i_{\\beta } }^{\\left( 0 \\right)} } \\right)U_{a_{\\alpha } i_{\\beta }\n"
+"}^{K\\left({ -1} \\right)} +a_{\\text{X} } \\sum\\limits_{j_{\\alpha } b_{\\alpha } }\n"
+"{U_{b_{\\beta } j_{\\alpha } }^{K\\left({ -1} \\right)} \\left({ b_{\\beta }\n"
+"i_{\\beta } \\vert a_{\\alpha } j_{\\alpha } } \\right)} -a_{\\text{X} }\n"
+"\\sum\\limits_{b_{\\alpha } j_{\\beta } } { U_{b_{\\beta } j_{\\alpha } }^{K\\left({-1} \\right)} \\left({ j_{\\beta } i_{\\beta } \\vert a_{\\alpha } b_{\\alpha } }\n"
+"\\right)} =0"
+msgstr ""
+"\\left({ \\varepsilon_{a_{\\alpha } }^{\\left( 0 \\right)} -\\varepsilon\n"
+"_{i_{\\beta } }^{\\left( 0 \\right)} } \\right)U_{a_{\\alpha } i_{\\beta }\n"
+"}^{K\\left({ -1} \\right)} +a_{\\text{X} } \\sum\\limits_{j_{\\alpha } b_{\\alpha } }\n"
+"{U_{b_{\\beta } j_{\\alpha } }^{K\\left({ -1} \\right)} \\left({ b_{\\beta }\n"
+"i_{\\beta } \\vert a_{\\alpha } j_{\\alpha } } \\right)} -a_{\\text{X} }\n"
+"\\sum\\limits_{b_{\\alpha } j_{\\beta } } { U_{b_{\\beta } j_{\\alpha } }^{K\\left({-1} \\right)} \\left({ j_{\\beta } i_{\\beta } \\vert a_{\\alpha } b_{\\alpha } }\n"
+"\\right)} =0"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1334
+msgid ""
+"Note that these coupled-perturbed (CP) equations contain no contribution "
+"from the Coulomb potential or any other local potential such as the "
+"exchange-correlation potential in DFT. Hence, in the absence of HF exchange,"
+" the equations are trivially solved:"
+msgstr ""
+"请注意，这些耦合微扰（CP）方程不包含来自库仑势或任何其他局域势（如 DFT 中的交换相关势）的贡献。因此，在没有 HF 交换时，方程可以平凡地解出："
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1339
+msgid ""
+"U_{a_{\\alpha } i_{\\alpha } }^{K\\left( 0 \\right)} =-\\frac{\\left({ a_{\\alpha }\n"
+"\\vert h^{K}\\vert i_{\\alpha } } \\right)}{\\varepsilon_{a_{\\alpha } }^{\\left(0 \\right)} -\\varepsilon_{i_{\\alpha } }^{\\left( 0 \\right)} }"
+msgstr ""
+"U_{a_{\\alpha } i_{\\alpha } }^{K\\left( 0 \\right)} =-\\frac{\\left({ a_{\\alpha }\n"
+"\\vert h^{K}\\vert i_{\\alpha } } \\right)}{\\varepsilon_{a_{\\alpha } }^{\\left(0 \\right)} -\\varepsilon_{i_{\\alpha } }^{\\left( 0 \\right)} }"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1343
+msgid ""
+"U_{a_{\\beta } i_{\\beta } }^{K\\left( 0 \\right)} =-\\frac{\\left({ a_{\\beta }\n"
+"\\vert h^{K}\\vert i_{\\beta } } \\right)}{\\varepsilon_{a_{\\beta } }^{\\left( 0\n"
+"\\right)} -\\varepsilon_{i_{\\beta } }^{\\left( 0 \\right)} }"
+msgstr ""
+"U_{a_{\\beta } i_{\\beta } }^{K\\left( 0 \\right)} =-\\frac{\\left({ a_{\\beta }\n"
+"\\vert h^{K}\\vert i_{\\beta } } \\right)}{\\varepsilon_{a_{\\beta } }^{\\left( 0\n"
+"\\right)} -\\varepsilon_{i_{\\beta } }^{\\left( 0 \\right)} }"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1348
+msgid ""
+"U_{a_{\\alpha } i_{\\beta } }^{K\\left({ +1} \\right)} =-\\frac{\\left({ a_{\\alpha\n"
+"} \\vert h^{K}\\vert i_{\\beta } } \\right)}{\\varepsilon_{a_{\\alpha } }^{\\left(0 \\right)} -\\varepsilon_{i_{\\beta } }^{\\left( 0 \\right)} }"
+msgstr ""
+"U_{a_{\\alpha } i_{\\beta } }^{K\\left({ +1} \\right)} =-\\frac{\\left({ a_{\\alpha\n"
+"} \\vert h^{K}\\vert i_{\\beta } } \\right)}{\\varepsilon_{a_{\\alpha } }^{\\left(0 \\right)} -\\varepsilon_{i_{\\beta } }^{\\left( 0 \\right)} }"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1352
+msgid "U_{a_{\\beta } i_{\\alpha } }^{K\\left({ +1} \\right)} =0"
+msgstr "U_{a_{\\beta } i_{\\alpha } }^{K\\left({ +1} \\right)} =0"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1355
+msgid ""
+"U_{a_{\\beta } i_{\\alpha } }^{K\\left({ -1} \\right)} =-\\frac{\\left({ a_{\\beta\n"
+"} \\vert h^{K}\\vert i_{\\alpha } } \\right)}{\\varepsilon_{a_{\\beta } }^{\\left(0 \\right)} -\\varepsilon_{i_{\\alpha } }^{\\left( 0 \\right)} }"
+msgstr ""
+"U_{a_{\\beta } i_{\\alpha } }^{K\\left({ -1} \\right)} =-\\frac{\\left({ a_{\\beta\n"
+"} \\vert h^{K}\\vert i_{\\alpha } } \\right)}{\\varepsilon_{a_{\\beta } }^{\\left(0 \\right)} -\\varepsilon_{i_{\\alpha } }^{\\left( 0 \\right)} }"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1359
+msgid "U_{a_{\\alpha } i_{\\beta } }^{K\\left({ -1} \\right)} =0"
+msgstr "U_{a_{\\alpha } i_{\\beta } }^{K\\left({ -1} \\right)} =0"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1362
+msgid ""
+"It is interesting that the \"reverse spin flip coefficients\" $U_{a_{\\beta "
+"} i_{\\alpha } }^{K\\left({ +1} \\right)}$ and $U_{a_{\\alpha } i_{\\beta } "
+"}^{K\\left({ -1} \\right)}$ are only nonzero in the presence of HF exchange."
+" In a perturbation expansion of the CP equations they arise at second order "
+"(V$^{2}$/$\\Delta \\varepsilon^{2})$ while the other coefficients are of "
+"first order (V/$\\Delta \\varepsilon$; V represents the matrix elements of "
+"the perturbation). Hence, these contributions are of the order of "
+"$\\alpha^{4}$ and one could conceive dropping them from the treatment in "
+"order to stay consistently at the level of $\\alpha^{2}$. These terms were "
+"nevertheless kept in the present treatment."
+msgstr ""
+"有趣的是，“反向自旋翻转系数”$U_{a_{\\beta } i_{\\alpha } }^{K\\left({ +1} \\right)}$ 和 "
+"$U_{a_{\\alpha } i_{\\beta } }^{K\\left({ -1} \\right)}$ 只在存在 HF 交换时才非零。在 CP"
+" 方程的微扰展开中，它们出现在二阶(V$^{2}$/$\\Delta \\varepsilon^{2})$，而其他系数为一阶（V/$\\Delta "
+"\\varepsilon$；V 表示微扰的矩阵元）。因此，这些贡献是 $\\alpha^{4}$ 量级的，为了始终保持在 $\\alpha^{2}$ "
+"的水平，可以设想在处理中将其略去。尽管如此，在目前的处理中这些项仍被保留。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1375
+#, python-brace-format
+msgid ""
+"Equations {eq}`eqn:285`-{eq}`eqn:290` are referred to as CP-SOC (coupled-"
+"perturbed spin-orbit coupling) equations. They can be solved by standard "
+"techniques and represent the desired analogue of the CP-SCF magnetic "
+"response equations solved for the determination of the g-tensor and "
+"discussed in detail earlier {cite}`perdew1992physa`. It is readily confirmed"
+" that in the absence of HF exchange, eqs. {eq}`eqn:291`-{eq}`eqn:296` "
+"inserted into eqs. {eq}`eqn:279`-{eq}`eqn:284` lead back to a modified "
+"Pederson-Khanna type treatment of the SOC contributions to the **D**-tensor "
+"{cite}`perdew1996phys`. In the framework of the formalism developed above, "
+"the Pederson-Khanna formula can be re-written in the form:"
+msgstr ""
+"方程 {eq}`eqn:285`-{eq}`eqn:290` 被称为 CP-"
+"SOC（耦合微扰自旋轨道耦合）方程。它们可以用标准技术求解，并且正是前面为确定 g 张量而求解并已详细讨论过的 CP-SCF 磁响应方程所期望的对应形式"
+" {cite}`perdew1992physa`。容易验证，在没有 HF 交换时，将方程 {eq}`eqn:291`-{eq}`eqn:296` "
+"代入方程 {eq}`eqn:279`-{eq}`eqn:284` 便会回到对 **D** 张量 SOC 贡献的修正 Pederson-Khanna "
+"型处理 {cite}`perdew1996phys`。在上面发展的形式体系的框架下，Pederson-Khanna 公式可以改写为如下形式："
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1387
+msgid ""
+"\\begin{split}\n"
+" D_{KL}^{\\left({ \\text{SOC};\\text{PK} } \\right)} =\\frac{1}{4S^{2} }\\sum\\limits_{i_{\\beta }\n"
+",a_{\\beta } } { \\left({ \\psi_{i}^{\\beta } \\left|{ h^{K;\\text{SOC} } } \\right|\\psi\n"
+"_{a}^{\\beta } } \\right)U_{a_{\\beta } i_{\\beta } }^{L;\\left( 0 \\right)} }\n"
+"+\\frac{1}{4S^{2} }\\sum\\limits_{i_{\\alpha } ,a_{\\alpha } } { \\left({ \\psi\n"
+"_{i}^{\\alpha } \\left|{ h^{K;\\text{SOC} } } \\right|\\psi_{a}^{\\alpha } }\n"
+"\\right)U_{a_{\\alpha } i_{\\alpha } }^{L;\\left( 0 \\right)} } \\\\\n"
+"\\hspace{3cm}\n"
+"-\\frac{1}{4S^{2} }\\sum\\limits_{i_{\\alpha\n"
+"} ,a_{\\beta } } { \\left({ \\psi_{i}^{\\alpha } \\left|{ h^{K;\\text{SOC} } }\n"
+"\\right|\\psi_{a}^{\\beta } } \\right)U_{a_{\\beta } i_{\\alpha } }^{L;\\left({-1} \\right)} } -\\frac{1}{4S^{2} }\\sum\\limits_{i_{\\beta } ,a_{\\alpha } }\n"
+"{\\left({ \\psi_{i}^{\\alpha } \\left|{ h^{K;\\text{SOC} } } \\right|\\psi_{a}^{\\alpha\n"
+"} } \\right)U_{a_{\\alpha } i_{\\beta } }^{L;\\left({ +1} \\right)} }\n"
+"\\end{split}"
+msgstr ""
+"\\begin{split}\n"
+" D_{KL}^{\\left({ \\text{SOC};\\text{PK} } \\right)} =\\frac{1}{4S^{2} }\\sum\\limits_{i_{\\beta }\n"
+",a_{\\beta } } { \\left({ \\psi_{i}^{\\beta } \\left|{ h^{K;\\text{SOC} } } \\right|\\psi\n"
+"_{a}^{\\beta } } \\right)U_{a_{\\beta } i_{\\beta } }^{L;\\left( 0 \\right)} }\n"
+"+\\frac{1}{4S^{2} }\\sum\\limits_{i_{\\alpha } ,a_{\\alpha } } { \\left({ \\psi\n"
+"_{i}^{\\alpha } \\left|{ h^{K;\\text{SOC} } } \\right|\\psi_{a}^{\\alpha } }\n"
+"\\right)U_{a_{\\alpha } i_{\\alpha } }^{L;\\left( 0 \\right)} } \\\\\n"
+"\\hspace{3cm}\n"
+"-\\frac{1}{4S^{2} }\\sum\\limits_{i_{\\alpha\n"
+"} ,a_{\\beta } } { \\left({ \\psi_{i}^{\\alpha } \\left|{ h^{K;\\text{SOC} } }\n"
+"\\right|\\psi_{a}^{\\beta } } \\right)U_{a_{\\beta } i_{\\alpha } }^{L;\\left({-1} \\right)} } -\\frac{1}{4S^{2} }\\sum\\limits_{i_{\\beta } ,a_{\\alpha } }\n"
+"{\\left({ \\psi_{i}^{\\alpha } \\left|{ h^{K;\\text{SOC} } } \\right|\\psi_{a}^{\\alpha\n"
+"} } \\right)U_{a_{\\alpha } i_{\\beta } }^{L;\\left({ +1} \\right)} }\n"
+"\\end{split}"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1403
+#, python-brace-format
+msgid ""
+"This equation was derived from second-order non-self-consistent perturbation"
+" theory without recourse to spin-coupling. For the special case of no "
+"Hartree-Fock exchange, the main difference to the treatment presented here "
+"is that the correct prefactors from eqs. {eq}`eqn:268`-{eq}`eqn:270` occur "
+"in front of the spin-flip contributions rather than $\\pm$ 1/(4$S^{2})$ in "
+"eq. {eq}`eqn:297`. In the presence of HF exchange it is suggested that the "
+"consistent generalization of the PK method are eqs. "
+"{eq}`eqn:279`-{eq}`eqn:281` with the $\\pm$ 1/(4$S^{2})$ prefactors and this"
+" way the method has been implemented as an option into the ORCA program."
+msgstr ""
+"该方程由二阶非自洽微扰理论导出，未借助自旋耦合。在没有 Hartree-Fock "
+"交换的特殊情形下，它与本文处理的主要区别在于：自旋翻转贡献前面出现的是方程 {eq}`eqn:268`-{eq}`eqn:270` "
+"的正确前因子，而不是方程 {eq}`eqn:297` 中的 $\\pm$ 1/(4$S^{2})$。在存在 HF 交换时，PK 方法的一致推广被认为是带"
+" $\\pm$ 1/(4$S^{2})$ 前因子的方程 {eq}`eqn:279`-{eq}`eqn:281`，该方法已按此方式作为一个选项实现于 "
+"ORCA 程序中。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1415
+msgid ""
+"For completeness, the evaluation of the spin-spin term in the SCF case "
+"proceeds conveniently through:"
+msgstr "为完整起见，SCF 情形下自旋-自旋项的求值可以方便地通过下式进行："
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1418
+msgid ""
+"D_{KL}^{\\left( \\text{SS} \\right)} =\\frac{g_{e}^{2} }{4}\\frac{\\alpha^{2} }{S\\left({2S-1} \\right)}\\sum\\limits_{\\mu \\nu } { \\sum\\limits_{\\kappa \\tau } { \\left\\{{P_{\\mu \\nu }^{\\alpha -\\beta } P_{\\kappa \\tau }^{\\alpha -\\beta } -P_{\\mu\n"
+"\\kappa }^{\\alpha -\\beta } P_{\\nu \\tau }^{\\alpha -\\beta } } \\right\\}} }\n"
+"\\left\\langle { \\mu \\nu \\left|{ r_{12}^{-5} \\left\\{{ 3r_{12,K} r_{12,L}\n"
+"-\\delta_{KL} r_{12}^{2} } \\right\\}} \\right|\\kappa \\tau } \\right\\rangle"
+msgstr ""
+"D_{KL}^{\\left( \\text{SS} \\right)} =\\frac{g_{e}^{2} }{4}\\frac{\\alpha^{2} }{S\\left({2S-1} \\right)}\\sum\\limits_{\\mu \\nu } { \\sum\\limits_{\\kappa \\tau } { \\left\\{{P_{\\mu \\nu }^{\\alpha -\\beta } P_{\\kappa \\tau }^{\\alpha -\\beta } -P_{\\mu\n"
+"\\kappa }^{\\alpha -\\beta } P_{\\nu \\tau }^{\\alpha -\\beta } } \\right\\}} }\n"
+"\\left\\langle { \\mu \\nu \\left|{ r_{12}^{-5} \\left\\{{ 3r_{12,K} r_{12,L}\n"
+"-\\delta_{KL} r_{12}^{2} } \\right\\}} \\right|\\kappa \\tau } \\right\\rangle"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1423
+#, python-brace-format
+msgid ""
+"as derived by McWeeny and Mizuno and discussed in some detail by Sinnecker "
+"and Neese.{cite}`sinnecker2006` In this reference it was found that DFT "
+"methods tend to overestimate the spin-spin contribution if the calculations "
+"are based on a spin-unrestricted SCF treatment. A much better correlation "
+"with experiment was found for open-shell spin restricted calculations. The "
+"origin of this effect proved to be difficult to understand but it was shown "
+"in ref {cite}`hammer1999phys` that in the case of small spin-contamination, "
+"the results of ROKS calculations and of those that are obtained on the basis"
+" of the spin-unrestricted natural orbital (UNO) determinant are virtually "
+"indistinguishable. It is therefore optionally possible in the ORCA program "
+"to calculate the spin-spin term on the basis of the UNO determinant."
+msgstr ""
+"该式由 McWeeny 和 Mizuno 导出，Sinnecker 和 Neese 对其作了较为详细的讨论。{cite}`sinnecker2006` "
+"在该文献中发现，如果计算基于非限制自旋 SCF 处理，DFT 方法往往高估自旋-"
+"自旋贡献。开壳层自旋限制计算与实验的相关性要好得多。这一效应的根源被证明难以理解，但文献 {cite}`hammer1999phys` "
+"表明，在自旋污染较小的情况下，ROKS 计算的结果与基于非限制性自然轨道（UNO）行列式得到的结果实际上无法区分。因此，在 ORCA "
+"程序中可以选择性地基于 UNO 行列式计算自旋-自旋项。"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1437
+msgid "ZFS Keywords"
+msgstr "ZFS 关键字"
+
+#: ../../source/contents/spectroscopyproperties/epr.md:1442
+#, python-format
+msgid "`%eprnmr` block input keywords relevant for ZFS calculations"
+msgstr "`%eprnmr` 块中与 ZFS 计算相关的输入关键字"

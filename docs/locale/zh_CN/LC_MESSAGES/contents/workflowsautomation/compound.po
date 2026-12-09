@@ -1,0 +1,427 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/workflowsautomation/compound.md:5
+msgid "Compound"
+msgstr "Compound"
+
+#: ../../source/contents/workflowsautomation/compound.md:7
+#, python-brace-format
+msgid ""
+"Compound is a form of sophisticated scripting language that can be used "
+"directly in the input of ORCA. Using '*Compound*' the user can combine "
+"various parts of a normal ORCA calculation to evaluate custom functions of "
+"his own. In order to explain its usage, we will use an example. For a more "
+"detailed description of this module the user is referred to section "
+"{ref}`sec:workflowsautomation.compound_detailed`."
+msgstr ""
+"Compound 是一种功能完善的脚本语言，可直接用于 ORCA 的输入。通过“*Compound*”，用户可以将普通 ORCA "
+"计算的各个部分组合起来，以计算自己的自定义函数。为了说明其用法，我们将使用一个示例。关于该模块的更详细描述，请参阅 "
+"{ref}`sec:workflowsautomation.compound_detailed` 一节。"
+
+#: ../../source/contents/workflowsautomation/compound.md:16
+msgid "example"
+msgstr "示例"
+
+#: ../../source/contents/workflowsautomation/compound.md:18
+msgid ""
+"As a typical example we will use the constrained optimization describing the"
+" \\\"umbrella effect\\\" of $NH_3$. The script will perform a series of "
+"calculations and in the end it will print the potential of the movement plus"
+" it will identify the minima and the maximum. The corresponding compound "
+"script is the one shown below."
+msgstr ""
+"作为典型示例，我们将使用描述 $NH_3$ "
+"“伞效应”的约束优化。该脚本将执行一系列计算，最后打印出该运动对应的势能曲线，并找出其中的极小值和极大值。相应的 compound 脚本如下所示。"
+
+#: ../../source/contents/workflowsautomation/compound.md:128
+msgid ""
+"Let's start with how somebody can execute this input. In order to run it, "
+"the easiest way is to save it in a normal text file, using the name "
+"\\\"umbrella.cmp\\\" and then use the following ORCA input file:"
+msgstr ""
+"我们先来看如何执行这个输入。要运行它，最简单的方法是把它保存为一个普通文本文件，命名为“umbrella.cmp”，然后使用下面的 ORCA 输入文件："
+
+#: ../../source/contents/workflowsautomation/compound.md:136
+msgid ""
+"nothing more is needed. ORCA will read the compound file and act "
+"appropriately."
+msgstr "无需其他任何内容。ORCA 会读取 compound 文件并作出相应处理。"
+
+#: ../../source/contents/workflowsautomation/compound.md:139
+msgid ""
+"A few notes about this ORCA input. First, there is no simple input line, "
+"(starting with *\\\"!\\\"*). A simple input is not required when one uses "
+"the *Compound* feature, but In case the user adds a simple input, all the "
+"information from the simple input will be passed to the actual compound "
+"jobs."
+msgstr ""
+"关于这个 ORCA 输入有几点说明。首先，这里没有简单输入行（即以 *“!”* 开头的行）。使用 *Compound* "
+"功能时不要求简单输入；但如果用户添加了简单输入，其中的所有信息都会传递给实际的 compound 作业。"
+
+#: ../../source/contents/workflowsautomation/compound.md:145
+msgid ""
+"In addition, if one does not want to create a separate compound text file, "
+"it is perfecly possible in ORCA to use the compound feature as any other "
+"ORCA block. This means that after the *%Compound* directive, instead of "
+"giving the filename one can append the contents of the Compound file."
+msgstr ""
+"此外，如果不想单独创建一个 compound 文本文件，在 ORCA 中完全可以像使用其他 ORCA 块那样使用 compound 功能。也就是说，在 "
+"*%Compound* 指令之后，可以不给出文件名，而是直接附上 Compound 文件的内容。"
+
+#: ../../source/contents/workflowsautomation/compound.md:151
+msgid ""
+"As we will see, inside the compound script file each compound job can "
+"contain all information of a normal ORCA input file. There are two very "
+"important exceptions here: The number of processors and the *MaxCore*. These"
+" information should be set in the initial ORCA input file and not in the "
+"actual compound files."
+msgstr ""
+"正如我们将看到的，在 compound 脚本文件内，每个 compound 作业都可以包含普通 ORCA "
+"输入文件的全部信息。但这里有两个非常重要的例外：处理器数目和 *MaxCore*。这些信息应在初始的 ORCA 输入文件中设置，而不是在实际的 "
+"compound 文件中。"
+
+#: ../../source/contents/workflowsautomation/compound.md:157
+msgid ""
+"The Compound block has the same structure like all ORCA blocks. It starts "
+"with a *\\\"%\\\"* and ends with *\\\"End\\\"*, if the input is not read "
+"from a file. In case the compound directives are in a file, as in the "
+"example above, then simply the filename inside brackets is needed and no "
+"final *END*."
+msgstr ""
+"Compound 块与所有 ORCA 块具有相同的结构。如果输入不是从文件读取的，它以 *“%”* 开始、以 *“End”* "
+"结束。如果像上面的示例那样把 compound 指令放在文件中，则只需在方括号内给出文件名，而不需要末尾的 *END*。"
+
+#: ../../source/contents/workflowsautomation/compound.md:164
+msgid "Defining variables"
+msgstr "定义变量"
+
+#: ../../source/contents/workflowsautomation/compound.md:166
+msgid ""
+"As we pointed out already, it is possible to either give all the information"
+" for the calculations and the manipulation of the data inside the Compound "
+"block or create a normal text file with all the details and let ORCA read "
+"it. The latter option has the advantage that one can use the same file with "
+"more than one geometries. In the previous example we refer ORCA to an "
+"external file. The file *\\\"umbrella.cmp\\\"*, that contains all necessary "
+"information."
+msgstr ""
+"如前所述，既可以在 Compound 块内给出计算和数据处理所需的全部信息，也可以创建一个包含全部细节的普通文本文件并让 ORCA "
+"读取。后一种方式的优点是可以将同一个文件用于多个几何结构。在前面的示例中，我们让 ORCA 引用一个外部文件，即包含全部必要信息的 "
+"*“umbrella.cmp”* 文件。"
+
+#: ../../source/contents/workflowsautomation/compound.md:174
+msgid "Let's try to analyse now the Compound *\\\"umbrella.cmp\\\"* file."
+msgstr "下面我们来分析 Compound *“umbrella.cmp”* 文件。"
+
+#: ../../source/contents/workflowsautomation/compound.md:198
+msgid ""
+"The first part contains some general comments and variable definitions. For "
+"the comments we use the same syntax as in the normal ORCA input, through the"
+" *\\\"#\\\"* symbol. Plase not that more than one *\\\"#\\\"* symbols in the"
+" same line cause an error."
+msgstr ""
+"第一部分包含一些一般性注释和变量定义。注释使用与普通 ORCA 输入相同的语法，即通过 *“#”* 符号。请注意，同一行中出现多于一个 *“#”* "
+"符号会导致错误。"
+
+#: ../../source/contents/workflowsautomation/compound.md:202
+#, python-brace-format
+msgid ""
+"After the initial comments we see some declarations and definitions. There "
+"are many different ways to declare variables described in detail in section "
+"{ref}`sec:workflowsautomation.compound_detailed.commands.variables.general`."
+msgstr ""
+"初始注释之后是一些声明和定义。声明变量有多种不同方式，{ref}`sec:workflowsautomation.compound_detailed.commands.variables.general`"
+" 一节中有详细说明。"
+
+#: ../../source/contents/workflowsautomation/compound.md:207
+msgid ""
+"All variable declarations begin with the directive *Variable* which is a "
+"sign for the program to expect the declaration of one or more new variables."
+" Then there are many options, including defining more than one variable, "
+"assigning also a value to the variable or using a list of values. "
+"Nevertheless all declarations **MUST** finish with the *;* symbol. This "
+"symbol is a message to the program that this is the end of the current "
+"command. The need of the *;* symbol in the end of each command is a general "
+"requirement in *Compound* and there are only very few exceptions to it."
+msgstr ""
+"所有变量声明都以 *Variable* "
+"指令开始，它提示程序将声明一个或多个新变量。随后有多种选项，包括一次定义多个变量、为变量赋值，或使用一列值。但所有声明都**必须**以 *;* "
+"符号结束。该符号告诉程序当前命令到此结束。每条命令末尾必须有 *;* 符号是 *Compound* 的一般要求，只有极少数例外。"
+
+#: ../../source/contents/workflowsautomation/compound.md:218
+msgid "Running calculations"
+msgstr "运行计算"
+
+#: ../../source/contents/workflowsautomation/compound.md:265
+msgid ""
+"Then we have the most information dense part. We start with the definition "
+"of a *for* loop. The syntax in compound for *for* loops is:"
+msgstr "接下来是信息最密集的部分。我们从 *for* 循环的定义开始。compound 中 *for* 循环的语法为："
+
+#: ../../source/contents/workflowsautomation/compound.md:268
+msgid ""
+"**For** *variable* **From** *startValue* **To** *endValue* **Do**\\ &nbsp; "
+"*directives*\\ **EndFor**"
+msgstr ""
+
+#: ../../source/contents/workflowsautomation/compound.md:272
+#, python-brace-format
+msgid ""
+"As we can see in the example above, the *startValue* and *endValue* can be "
+"constant numbers or previously defined variables, or even functions of these"
+" variables. Keep in mind that they have to be integers. The signal that the "
+"loop has reached it's end is the *EndFor* directive. For more details with "
+"regard to the *for* loops please refer to section "
+"{ref}`sec:workflowsautomation.compound_detailed.commands.for`."
+msgstr ""
+"从上面的示例可以看到，*起始值* 和 *结束值* 可以是常数，也可以是先前定义的变量，甚至是这些变量的函数。请记住它们必须是整数。*EndFor* "
+"指令表示循环到此结束。关于 *for* 循环的更多细节，请参阅 "
+"{ref}`sec:workflowsautomation.compound_detailed.commands.for` 一节。"
+
+#: ../../source/contents/workflowsautomation/compound.md:279
+msgid "Then we proceed to assign some variables."
+msgstr "接下来我们为一些变量赋值。"
+
+#: ../../source/contents/workflowsautomation/compound.md:288
+msgid ""
+"The syntax of the variable assignement is like in every programming language"
+" with a variable, followed with the *=* symbol and then the value or an "
+"equation. Please keep in mind, that the assignement **must** always finish "
+"with the *;* symbol."
+msgstr "变量赋值的语法与所有编程语言一样：先写变量，后跟 *=* 符号，然后是值或表达式。请记住，赋值**必须**始终以 *;* 符号结束。"
+
+#: ../../source/contents/workflowsautomation/compound.md:292
+msgid ""
+"The next step is another significant part of every programming language, "
+"namely the *if* block. The syntax of the *if* block is the following:"
+msgstr "下一步是每种编程语言的另一个重要组成部分，即 *if* 块。*if* 块的语法如下："
+
+#: ../../source/contents/workflowsautomation/compound.md:295
+msgid ""
+"**if** (*expression to evaluate* **) Then**\\ &nbsp; *directives*\\ **else "
+"if (** *expression to evaluate* **) Then**\\ &nbsp; *directives*\\ "
+"**else**\\ &nbsp; *directives*\\ **EndIf**"
+msgstr ""
+
+#: ../../source/contents/workflowsautomation/compound.md:303
+#, python-brace-format
+msgid ""
+"The *else if* and *else* parts of the block are optional but the final "
+"*EndIf* must always signal the end of the *if* block. For more details "
+"concerning the usage of the *if* block please refer to section "
+"{ref}`sec:workflowsautomation.compound_detailed.commands.if` of the manual."
+msgstr ""
+"块中的 *else if* 和 *else* 部分是可选的，但最后的 *EndIf* 必须始终用来标志 *if* 块的结束。关于 *if* "
+"块用法的更多细节，请参阅手册的 {ref}`sec:workflowsautomation.compound_detailed.commands.if`"
+" 一节。"
+
+#: ../../source/contents/workflowsautomation/compound.md:308
+msgid ""
+"Next we have a command which is specific for compound and not a part of a "
+"normal programming language. This is the *Read_Geom* command. It's syntax "
+"is:"
+msgstr ""
+
+#: ../../source/contents/workflowsautomation/compound.md:312
+msgid "**Read_Geom**(*integer value*);"
+msgstr "**Read_Geom**(*整数值*);"
+
+#: ../../source/contents/workflowsautomation/compound.md:314
+msgid ""
+"Before explaining this command we will proceed with the next one in the "
+"compound script and return for this one."
+msgstr "在解释这条命令之前，我们先继续看 compound 脚本中的下一条命令，稍后再回过头来讲它。"
+
+#: ../../source/contents/workflowsautomation/compound.md:317
+msgid ""
+"The next command is the basis of all compound scripts. This is the "
+"*New_Step* Command. This command signals compound that a normal ORCA "
+"calculation follows. It's syntax is:"
+msgstr ""
+"下一条命令是所有 compound 脚本的基础，即 *New_Step* 命令。该命令告知 compound：接下来是一个普通的 ORCA "
+"计算。其语法为："
+
+#: ../../source/contents/workflowsautomation/compound.md:321
+msgid "**New_Step** &nbsp; *Normal ORCA input* **Step_End**"
+msgstr ""
+
+#: ../../source/contents/workflowsautomation/compound.md:325
+msgid ""
+"Some comments about the *New_Step* command. Firstly, inside the *New_Step* -"
+" *Step_End* commands one can add all possilbe commands that a normal ORCA "
+"input accepts. We should remember here that the commands that define the "
+"number of processors and the *MaxCore* command will be ignored."
+msgstr ""
+"关于 *New_Step* 命令的几点说明。首先，在 *New_Step* - *Step_End* 命令之间，可以加入普通 ORCA "
+"输入所能接受的所有命令。这里应当记住，定义处理器数目的命令和 *MaxCore* 命令将被忽略。"
+
+#: ../../source/contents/workflowsautomation/compound.md:331
+msgid ""
+"A second point to keep in mind is the idea of the *step*. Every *New_Step - "
+"Step_End* structure corresponds to a step, starting counting from 1 (The "
+"first ORCA calculation). This helps us define the property file that this "
+"calculation will create, so that we can use it to retrieve information from "
+"it."
+msgstr ""
+"要记住的第二点是 *step* 的概念。每个 *New_Step - Step_End* 结构都对应一个 step，从 1 开始计数（即第一次 ORCA"
+" 计算）。这有助于我们确定该计算将创建的性质文件，以便从中检索信息。"
+
+#: ../../source/contents/workflowsautomation/compound.md:337
+#, python-brace-format
+msgid ""
+"A singificant feature in the *New_Step - Step_End* block. is the usage of "
+"the structure **&{***variable***}** . This structure allows the user to use "
+"variables that are defined outside the *New_Step - Step_End* block inside "
+"it, making the ORCA input more generic. For example, in the script given "
+"above, we build the *basename* of the calculations"
+msgstr ""
+"*New_Step - Step_End* 块的一个重要特性是使用 **&{***变量***}** 结构。该结构允许用户在 *New_Step - "
+"Step_End* 块内部使用在其外部定义的变量，使 ORCA 输入更具通用性。例如，在上面给出的脚本中，我们构造计算的文件基名（*basename*）"
+
+#: ../../source/contents/workflowsautomation/compound.md:347
+#, python-brace-format
+msgid ""
+"using the defined variables *JobName* and *JobStep*. For more details "
+"regarding the usage of the **&{}** structure please refer to section "
+"{ref}`sec:workflowsautomation.compound_detailed.commands.ampersand` while "
+"for the *New_Step - Step_End* structure please refer to the section "
+"{ref}`sec:workflowsautomation.compound_detailed.commands.newstep`."
+msgstr ""
+"所用的是已定义的变量 *JobName* 和 *JobStep*。关于 **&{}** 结构用法的更多细节，请参阅 "
+"{ref}`sec:workflowsautomation.compound_detailed.commands.ampersand` 一节；而关于 "
+"*New_Step - Step_End* 结构，请参阅 "
+"{ref}`sec:workflowsautomation.compound_detailed.commands.newstep` 一节。"
+
+#: ../../source/contents/workflowsautomation/compound.md:353
+#, python-brace-format
+msgid ""
+"Finally, a few comments about the geometries of the calculation. There are 3"
+" ways to provide a geometry to a *New_Step - Step_End* calculation. The "
+"first one is the traditional ORCA input way, where we can give the "
+"coordinates or the name of a file with coordinates, like we do in all ORCA "
+"inputs. In *Compound* though, if we do not pass any information concerning "
+"the geometry of the calculation, then *Compound* will automatically try to "
+"read the geometry of the previous calculation. This is the second (implicit)"
+" way to give a geometry to a compound Step. Then there is a third way and "
+"this is the one we used in the example above. This is the **Read_Geom** "
+"command. The syntat of this command is:\\ **Read_Geom** (*Step number*);\\ "
+"We can use this command when we want to pass a specific geometry to a "
+"calculation that is not explicitly given inside the *New_Step - Step_End* "
+"structure and it is also not the one from the previous step. Then we just "
+"pass the number of the step of the calculation we are interesting in just "
+"before we run our new calculation. For more details regarding the "
+"*Read_Geom* command please refer to section "
+"{ref}`sec:workflowsautomation.compound_detailed.commands.read_geom`."
+msgstr ""
+
+#: ../../source/contents/workflowsautomation/compound.md:373
+msgid "Data manipulation"
+msgstr "数据处理"
+
+#: ../../source/contents/workflowsautomation/compound.md:375
+msgid ""
+"One of the most powerfull features of *Compound* is it's direct access to "
+"properties of the calculation. In order to use these properties we defined "
+"the *Read* command. In the previous example we use it to read the SCF energy"
+" of the calculation:"
+msgstr ""
+"*Compound* 最强大的特性之一是可直接访问计算的性质。为了使用这些性质，我们定义了 *Read* 命令。在前面的示例中，我们用它读取计算的 "
+"SCF 能量："
+
+#: ../../source/contents/workflowsautomation/compound.md:384
+msgid "The syntax of the command is:"
+msgstr "该命令的语法为："
+
+#: ../../source/contents/workflowsautomation/compound.md:386
+msgid "**Read** *variable name* **=** *property*"
+msgstr "**Read** *变量名* **=** *性质*"
+
+#: ../../source/contents/workflowsautomation/compound.md:388
+#, python-brace-format
+msgid ""
+"where *variable name* is the name of a variable that is already defined, "
+"*property* is the property from the known properties found in table "
+"{ref}`sec:workflowsautomation.compound_detailed.knownProperties` and *step* "
+"is the step of the calculation we are interested in. For more details in the"
+" *Read* command please refer to section "
+"{ref}`sec:workflowsautomation.compound_detailed.commands.propertyFile.readProperty`."
+msgstr ""
+
+#: ../../source/contents/workflowsautomation/compound.md:430
+msgid ""
+"Once all data are available we can use them in equations like in any "
+"programming language."
+msgstr "所有数据齐备后，就可以像在任何编程语言中那样在算式中使用它们。"
+
+#: ../../source/contents/workflowsautomation/compound.md:433
+msgid "The syntax of the print statement is:"
+msgstr "print 语句的语法为："
+
+#: ../../source/contents/workflowsautomation/compound.md:435
+msgid "**print(** *format string, \\[variables\\]***);**"
+msgstr "**print(** *格式字符串, \\[变量\\]**);**"
+
+#: ../../source/contents/workflowsautomation/compound.md:437
+msgid "For example in the previous script we use it like:"
+msgstr "例如，在前面的脚本中我们如下使用它："
+
+#: ../../source/contents/workflowsautomation/compound.md:443
+#, python-brace-format, python-format
+msgid ""
+"where *%3d, %6.2lf* and *%16.2lf* are format identifiers and *JobStep, "
+"angle* and *E0* are previously defined variables. The syntax follows closely"
+" the widely accepted syntax of the *printf* command in the programming "
+"language C. For more details regarding the *print* statememnt please refer "
+"to section: "
+"{ref}`sec:workflowsautomation.compound_detailed.commands.stringrelated.print`."
+msgstr ""
+"其中 *%3d, %6.2lf* 和 *%16.2lf* 是格式标识符，*JobStep, angle* 和 *E0* 是先前定义的变量。该语法与 C "
+"语言中广为接受的 *printf* 命令语法非常接近。关于 *print* "
+"语句的更多细节，请参阅：{ref}`sec:workflowsautomation.compound_detailed.commands.stringrelated.print`"
+" 一节。"
+
+#: ../../source/contents/workflowsautomation/compound.md:450
+msgid ""
+"Similar to the *print* command are the *write2file* and *write2string* "
+"commands that are used to write instead of the output file, either to a file"
+" we choose or to produce a new string."
+msgstr ""
+"与 *print* 命令类似的是 *write2file* 和 *write2string* "
+"命令，它们不是写入输出文件，而是写入我们指定的文件，或者生成一个新字符串。"
+
+#: ../../source/contents/workflowsautomation/compound.md:454
+msgid ""
+"Finally it is really importnat not to forget that every compound file should"
+" finish with a final **End**."
+msgstr "最后，务必记得：每个 compound 文件都应以 **End** 结束。"
+
+#: ../../source/contents/workflowsautomation/compound.md:457
+msgid "Once we run the previous example we get the following output:"
+msgstr "运行前面的示例后，我们会得到如下输出："
+
+#: ../../source/contents/workflowsautomation/compound.md:487
+msgid ""
+"with the step, the angle for the corresponding step, the energy of the "
+"constrained optimized energy plus the symbols for the two minima and the "
+"maximum in the potential."
+msgstr "其中包含 step 编号、对应 step 的角度、约束优化后的能量，以及势能曲线中两个极小值和一个极大值的符号标记。"

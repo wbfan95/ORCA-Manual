@@ -1,0 +1,586 @@
+SCF,自洽场
+HF,哈特里-福克
+RHF,限制性哈特里-福克
+UHF,非限制性哈特里-福克
+ROHF,限制性开壳层哈特里-福克
+UKS,非限制性Kohn-Sham
+DFT,密度泛函理论
+ADFT,ADFT
+LDA,局域密度近似
+GGA,广义梯度近似
+mgga,meta-GGA
+HFX,Hartree-Fock精确交换
+MP2,二阶Møller-Plesset微扰理论
+CI,组态相互作用
+FCI,完全组态相互作用
+CIS,单激发组态相互作用
+CC,耦合簇
+CCSD,单双激发耦合簇
+CCSD(T),含单、双激发及微扰三激发校正的耦合簇方法
+CASSCF,完全活性空间自洽场
+CAS,完全活性空间
+CASPT2,完全活性空间二阶微扰理论
+NEVPT2,二阶N电子价态微扰理论
+QDPT,准简并微扰理论
+MRCI,多参考组态相互作用
+MCPDFT,多组态对密度泛函理论
+MCRPA,多组态无规相位近似
+DMRG,密度矩阵重正化群
+ICE,迭代组态展开
+RPA,无规相位近似
+TDA,Tamm-Dancoff近似
+STEOM,相似变换运动方程
+ROCIS,限制性开壳层单激发组态相互作用
+HFLD,HFLD
+srDFT,短程密度泛函理论
+CSF,组态态函数
+DIIS,迭代子空间直接求逆
+KDIIS,Kollmar 型 DIIS
+TRAH,信任域增广 Hessian
+SOSCF,二阶自洽场
+CP-SCF,耦合微扰自洽场
+RI,恒等算符分解
+RIJCOSX,库仑积分RI近似与球链交换积分近似
+DLPNO,基于域的局域对自然轨道
+PNO,对自然轨道
+UNO,非限制性自然轨道
+QRO,准限制性轨道
+NBO,自然键轨道
+NOCV,化学价自然轨道
+NCS,自然化学屏蔽分析
+GIAO,规范包含原子轨道
+CABS,互补辅助基组
+F12,F12显式相关方法
+VPT2,振动二阶微扰理论
+ZORA,零阶正则近似
+X2C,精确二分量
+SOC,自旋轨道耦合
+MECP,最低能量交叉点
+IRC,内禀反应坐标
+NEB,轻推弹性带
+BSSE,基组重叠误差
+gCP,基于几何的基组重叠误差校正
+PCM,可极化连续介质模型
+CPCM,导体型可极化连续介质模型
+SMD,基于密度的溶剂化模型
+ALPB,解析线性化Poisson-Boltzmann模型
+ADEX,交换能原子分解
+ADLD,London色散能原子分解
+LED,局域能量分解
+NMR,核磁共振
+EPR,电子顺磁共振
+XAS,X射线吸收谱
+XES,X射线发射谱
+RIXS,共振非弹性X射线散射
+VCD,振动圆二色性
+MCD,磁圆二色性
+ECP,有效芯势
+MM,分子力学
+QM/MM,量子力学/分子力学
+MBIS,极小基迭代 Stockholder 布居分析
+CHELPG,网格静电势拟合电荷
+RESP,限制性静电势拟合电荷
+MO,分子轨道
+LUMO,最低未占据分子轨道
+HOMO,最高占据分子轨道
+NDDO,忽略双原子微分重叠
+NDO,忽略微分重叠
+CNDO,完全忽略微分重叠
+INDO,中间忽略微分重叠近似
+BB,Boys–Bernardi 反校正法
+BUPO,BUPO
+DRACO,DRACO
+OPI,OPI
+ORCA,ORCA
+AutoCI,AutoCI
+MDCI,MDCI
+GOAT,GOAT
+SOLVATOR,SOLVATOR
+SHARK,SHARK
+LibXC,LibXC
+xtb,xtb
+orca_mapspc,orca_mapspc
+PBE,PBE 泛函
+HSE,HSE 泛函
+TZVP,TZVP 基组
+NRoots,NRoots
+IROOT,IROOT
+MOREAD,MOREAD
+DOCKER,DOCKER
+JSON,JSON
+Colvar,集体变量
+quantum chemistry,量子化学
+ab initio,从头算
+semiempirical methods,半经验方法
+perturbation theory,微扰理论
+coupled cluster,耦合簇
+electron correlation,电子相关
+dynamic correlation,动态相关
+static correlation,静态相关
+correlation energy,相关能
+correlation methods,相关方法
+multireference methods,多参考方法
+single reference,单参考
+reference wavefunction,参考波函数
+reference space,参考空间
+expansion space,展开子空间
+intruder states,侵入态
+single excitations,单激发
+double excitations,双激发
+perturbative triples correction,微扰三激发校正
+triples correction,三激发校正
+F12 correction,F12校正
+integral transformation,积分变换
+electron integrals,电子积分
+sigma vectors,σ 向量
+trial vectors,试探向量
+diagonalization,对角化
+linear dependence,线性相关
+negative eigenvalues,负本征值
+Hamiltonian,哈密顿量
+level of theory,理论水平
+model hessian,模型Hessian
+stability analysis,稳定性分析
+wave function,波函数
+wave functions,波函数
+electronic structure,电子结构
+molecular orbital,分子轨道
+molecular orbitals,分子轨道
+atomic orbitals,原子轨道
+natural orbitals,自然轨道
+localized orbitals,定域轨道
+natural transition orbitals,自然跃迁轨道
+active orbitals,活性轨道
+virtual orbitals,虚轨道
+core orbitals,芯轨道
+orbital energies,轨道能量
+orbital relaxation,轨道弛豫
+orbital optimization,轨道优化
+orbital rotations,轨道旋转
+orbital selection,轨道选择
+orbital gradient,轨道梯度
+active space,活性空间
+active spaces,活性空间
+larger active spaces,更大的活性空间
+active electrons,活性电子
+occupation number,占据数
+occupation numbers,占据数
+fractional occupation,分数占据
+fractional occupation numbers,分数占据数
+electron density,电子密度
+spin density,自旋密度
+spin densities,自旋密度
+density matrix,密度矩阵
+density matrices,密度矩阵
+relaxed densities,弛豫密度
+unrelaxed densities,未弛豫密度
+transition densities,跃迁密度
+open shell,开壳层
+closed shell,闭壳层
+multiplicity,自旋多重度
+total spin,总自旋
+spin states,自旋态
+spin coupling,自旋耦合
+triplet state,三重态
+unpaired electrons,未配对电子
+electron pairs,电子对
+electronic states,电子态
+configuration state function,组态态函数
+configuration state functions,组态态函数
+basis set,基组
+basis sets,基组
+basis functions,基函数
+basis function,基函数
+auxiliary basis,辅助基组
+auxiliary basis sets,辅助基组
+fitting basis,拟合基组
+orbital basis,轨道基组
+minimal basis,极小基组
+diffuse functions,弥散函数
+general contraction,广义收缩
+basis set extrapolation,基组外推
+basis set limit,基组极限
+ANO basis sets,ANO 基组
+Ahlrichs basis sets,Ahlrichs基组
+SARC basis sets,SARC 基组
+hybrid functionals,杂化泛函
+global hybrid functionals,全局杂化泛函
+hybrid functional,杂化泛函
+density functionals,密度泛函
+HF exchange,HF精确交换
+Fock matrix,Fock矩阵
+geometry optimization,几何优化
+geometry optimizations,几何优化
+Cartesian coordinates,笛卡尔坐标
+internal coordinates,内坐标
+redundant internal coordinates,冗余内坐标
+coordinate system,坐标系
+degrees of freedom,自由度
+Hessian,Hessian 矩阵
+Hessian matrix,Hessian矩阵
+initial hessian,初始Hessian
+second derivatives,二阶导数
+analytic gradients,解析梯度
+numerical gradients,数值梯度
+numerical differentiation,数值微分
+transition state,过渡态
+transition states,过渡态
+TS optimization,过渡态优化
+saddle point,鞍点
+stationary point,驻点
+local minimum,局部极小值
+step size,步长
+optimization thresholds,优化收敛阈值
+potential energy surface,势能面
+potential energy surfaces,势能面
+energy surface,能量面
+energy surfaces,能量面
+relaxed surface,弛豫势能面
+initial path,初始路径
+climbing image,爬山像点
+linear interpolation,线性插值
+covalent bonds,共价键
+bond orders,键级
+ghost atoms,幽灵原子
+atomic number,原子序数
+atomic units,原子单位
+heavy elements,重元素
+transition metal,过渡金属
+transition metals,过渡金属
+transition metal complexes,过渡金属配合物
+metal complexes,金属配合物
+ligand field,配体场
+water molecule,水分子
+water molecules,水分子
+solvent molecules,溶剂分子
+unit cell,晶胞
+absorption spectrum,吸收光谱
+absorption spectra,吸收光谱
+emission spectra,发射光谱
+fluorescence spectra,荧光光谱
+optical spectra,光学光谱
+circular dichroism,圆二色性
+CD spectra,圆二色谱
+magnetic circular dichroism,磁圆二色性
+vibrational circular dichroism,振动圆二色性
+Raman spectra,拉曼光谱
+resonance Raman,共振拉曼
+resonance Raman spectra,共振拉曼光谱
+RR spectra,共振拉曼光谱
+RR intensities,共振拉曼强度
+vibrational frequencies,振动频率
+vibrational modes,振动模式
+vibrational transitions,振动跃迁
+vibrational spectroscopy,振动光谱
+vibrational structure,振动结构
+frequency calculation,振动频率计算
+frequency calculations,振动频率计算
+numerical frequencies,基于数值 Hessian 的振动频率计算
+normal mode,简正振动模式
+normal modes,简正振动模式
+normal coordinates,简正坐标
+combination bands,合频带
+overtones,泛频
+linewidth parameters,线宽参数
+excited state,激发态
+excited states,激发态
+ground state,基态
+excitation energy,激发能
+excitation energies,激发能
+transition energy,跃迁能
+transition energies,跃迁能
+transition moments,跃迁矩
+transition dipole,跃迁偶极矩
+transition electric dipole,跃迁电偶极矩
+dipole approximation,偶极近似
+dipole moment,偶极矩
+dipole moments,偶极矩
+electric dipole,电偶极矩
+magnetic dipole,磁偶极矩
+electric moments,电多极矩
+quadrupole moment,四极矩
+polarizabilities,极化率
+polarizability tensor,极化率张量
+electric field,电场
+electric fields,电场
+magnetic field,磁场
+magnetic properties,磁性质
+magnetic relaxation,磁弛豫
+magnetic centers,磁性中心
+magnetic susceptibility,磁化率
+hyperfine coupling,超精细耦合
+gauge origin,规范原点
+NMR shielding,核磁共振屏蔽
+shielding tensors,屏蔽张量
+coupling constants,耦合常数
+isomer shift,同质异能位移
+quadrupole splitting,四极分裂
+matrix elements,矩阵元
+diagonal elements,对角元
+expectation value,期望值
+tensor,张量
+tensors,张量
+response properties,响应性质
+molecular properties,分子性质
+electric properties,电学性质
+population analysis,布居分析
+Mulliken population analysis,Mulliken布居分析
+Mayer population analysis,Mayer布居分析
+natural population analysis,自然布居分析
+Hirshfeld population analysis,Hirshfeld布居分析
+MBIS population analysis,MBIS布居分析
+atomic charges,原子电荷
+point charge,点电荷
+point charges,点电荷
+charge distribution,电荷分布
+orbital population,轨道布居
+fragment population,片段布居
+NBO analysis,NBO分析
+total energy,总能量
+total energies,总能量
+energy differences,能量差
+energy difference,能量差
+relative energies,相对能量
+interaction energy,相互作用能
+interaction energies,相互作用能
+dispersion energy,色散能
+dispersion correction,色散校正
+dispersion corrections,色散校正
+London dispersion,London色散
+atomic decomposition,原子分解
+energy decomposition,能量分解
+free energy,自由能
+kinetic energy,动能
+potential energy,势能
+SCF energy,SCF能量
+MP2 energy,MP2能量
+reference energy,参考能量
+highest energy,最高能量
+lowest energy,最低能量
+energy change,能量变化
+single point calculation,单点计算
+single point calculations,单点计算
+thermochemistry,热化学
+SCF convergence,SCF收敛
+convergence criteria,收敛判据
+convergence tolerance,收敛容差
+convergence problems,收敛问题
+level shift,能级移动
+initial guess,初猜
+number of iterations,迭代次数
+numerical integration,数值积分
+grid points,网格点
+numerical noise,数值噪声
+numerical stability,数值稳定性
+implicit solvation,隐式溶剂化
+solvation model,溶剂化模型
+polarizable continuum model,可极化连续介质模型
+resolution of the identity,恒等算符分解
+two fragments,两个片段
+molecular fragment,分子片段
+automatic fragmentation,自动片段化
+force field,力场
+molecular mechanics,分子力学
+molecular dynamics,分子动力学
+time step,时间步长
+center of mass,质心
+QM region,QM区域
+QM atoms,QM原子
+MM atoms,MM原子
+QM core region,QM核心区域
+active region,活性区域
+active regions,活性区域
+core region,核心区域
+relativistic calculations,相对论计算
+relativistic effects,相对论效应
+spin-orbit coupling,自旋轨道耦合
+input file,输入文件
+input files,输入文件
+output file,输出文件
+restart file,重启文件
+property file,性质文件
+JSON file,JSON文件
+ORCA input,ORCA输入
+ORCA output,ORCA输出
+ORCA input file,ORCA输入文件
+input block,输入块
+input blocks,输入块
+input line,输入行
+input keyword,输入关键字
+input keywords,输入关键字
+simple input keyword,简单输入关键字
+simple input keywords,简单输入关键字
+command line,命令行
+error message,错误信息
+file names,文件名
+basename,文件基名
+disk space,磁盘空间
+computational cost,计算成本
+computation time,计算时间
+computational time,计算时间
+number of roots,根数
+number of electrons,电子数
+number of atoms,原子数
+queuing system,排队系统
+rotamers,旋转异构体
+dianion,双阴离子
+low-lying excited states,低能激发态
+picture change,表象变换
+state-specific,特定态
+state-averaged,态平均
+sum-over-states,态求和
+symmetry-perfected geometry,经对称性完善的几何结构
+vibronic spectra,电子振动光谱
+master/slave concept,主/从概念
+compound scripting language,compound 脚本语言
+double-hybrid functionals,双杂化泛函
+conical intersection,锥形交叉点
+transition metal complex,过渡金属配合物
+scaling behavior,标度行为
+prefactor,前因子
+counterpoise correction,反校正
+BB-CP,Boys–Bernardi 反校正
+NICS,核独立化学屏蔽
+dummy atoms,虚拟原子
+occupation number smearing,占据数展宽
+broken-symmetry solution,对称破缺解
+spin contamination,自旋污染
+unrestricted corresponding orbitals,非限制性对应轨道
+wall clock time,墙钟时间
+cavitation energy,空腔化能
+switching function,切换函数
+outlying charge correction,外溢电荷校正
+Fockian,Fock 算符
+correlation consistent,相关一致
+decontracted,去收缩
+recontracted,重新收缩
+minimally augmented,最小增广
+tight functions,紧致函数
+polarization functions,极化函数
+primitive functions,原始函数
+even-tempered,等比
+pivoted Cholesky decomposition,带主元的 Cholesky 分解
+Coulomb metric,库仑度规
+ansatz,拟设
+Composite Methods (3c methods),组合方法
+formula tape,公式带
+on-top pair density,on-top 对密度
+spin-adaptation,自旋适配
+range-separated hybrid functionals,范围分离杂化泛函
+opposite-spin,反自旋
+same-spin,同自旋
+size extensive,尺寸广延
+cardinal number,基数
+size consistency,尺寸一致性
+internally contracted,内收缩
+Cluster in molecules,分子内簇
+regularized MP2,正则化 MP2
+spin-opposite-scaled,自旋相反分量标度
+frozen core,冻结芯近似
+link atoms,连接原子
+improper dihedral,非正常二面角
+crossing hyperline,交叉超线
+branching plane,分支平面
+trust radius,信任半径
+anharmonic,非谐
+harmonic,简谐
+mechanochemistry,力化学
+bias potential,偏势
+wall potential,壁势
+host-guest,主客体
+swarm intelligence,群体智能
+reactomer,反应异构体
+string method,弦方法
+image-dependent pair potential,像点依赖对势
+oscillator strength,振子强度
+length representation,长度表示
+velocity representation,速度表示
+pro-atomic density,前原子密度
+free valence,自由价
+root homing,根跟随
+left-hand/right-hand solutions,左解/右解
+single-molecule magnet,单分子磁体
+blocking barrier,阻塞势垒
+rotatory strength,旋光强度
+avoided crossing,避免交叉
+deformation density,形变密度
+metadynamics,元动力学
+MNDO,修正的忽略双原子重叠
+supercell,超胞
+solution locking,解的锁定
+nuclear pairs,原子核对
+functional translation,泛函转译
+complex functional translation,复数泛函转译
+diabatic state,透热态
+diabatic coupling,透热态耦合
+conformational ensemble,构象系综
+real solid harmonic orbitals,实球谐轨道
+ACCCI,加速组态相互作用
+AO,原子轨道
+AVAS,原子价活性空间
+CAS-srDFT,完全活性空间短程密度泛函理论
+cc-pVXZ,cc-pVXZ 基组
+CFC,COSMO 精细空腔
+CFGCI,基于组态的组态相互作用
+CISD,单双激发组态相互作用
+COSMO,类导体屏蔽模型
+COSX,球链交换积分近似
+CSF-ROHF,任意组态态函数限制性开壳层 Hartree-Fock
+CSF-ROPT2,CSF-ROPT2
+CSFCI,基于组态态函数的组态相互作用
+DKH,Douglas–Kroll–Hess 相对论方法
+DPCM,介电极化连续介质模型
+DROP,基于参考表面投影的离散化空腔方法
+FMM,快速多极子方法
+GMRES,广义最小残差法
+GOSTSHYP,GOSTSHYP
+GS-ROCIS,广义自旋限制性开壳层单激发组态相互作用
+GVPT2,广义振动二阶微扰理论
+IAO,本征原子轨道
+IBO,本征键轨道
+IEF-PCM,积分方程形式极化连续介质模型
+iSwiG,改进的切换高斯离散化空腔
+LMO,定域分子轨道
+LPB,线性化 Poisson–Boltzmann
+MOIST,MOIST
+NLE,非局域静电模型
+PBC,周期性边界条件
+RAS,限制活性空间
+SAS,溶剂可及表面
+SES,溶剂排阻表面
+SLIC,SLIC
+SS(V)PE,表面与体积极化静电模拟
+SSC,自旋–自旋耦合
+SvdW,光滑 van der Waals 表面
+UCO,非限制性对应轨道
+vdW,范德华
+WBO,Wiberg 键级
+WFT,波函数理论
+XMCD,X 射线磁圆二色性
+XPS,X 射线光电子能谱
+ZPE,零点能
+SURFF,SURFF
+LEDAW,LEDAW
+PSA,极性表面积
+DHS,Dewar–Healy–Stewart 方法
+ROPT2,ROPT2
+DFT/MRCI,密度泛函理论/多参考组态相互作用
+AC0,线性化绝热连接
+NEVPTS,单激发 N 电子价态微扰理论
+NEVPTX,任意阶 N 电子价态微扰理论
+XHCFF,扩展静水压压缩力场
+CrystalPrep,CrystalPrep
+AutoDeltaSCF,AutoDeltaSCF
+DeltaSCF,DeltaSCF
+Bubblepole,Bubblepole 近似
+COS-BUPO/J,COS-BUPO/J
+GARC,GARC
+RIC-MRCC,重整化内收缩多参考耦合簇
+r2SCAN,r2SCAN
+GPU,图形处理器
+ORCA Python Interface,ORCA Python 接口
+SmartSCF,SmartSCF
+RIJK,库仑与交换积分恒等算符分解近似
+RITrafo,RITrafo
+Skala,Skala
+cuEST,cuEST

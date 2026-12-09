@@ -1,0 +1,675 @@
+kind,en,zh,clean_zh,notes,source
+abbr,SCF,自洽场,自洽场,,orca6_glossary_en_zh
+abbr,HF,哈特里-福克（Hartree-Fock）,哈特里-福克,Hartree-Fock,orca6_glossary_en_zh
+abbr,RHF,限制性哈特里-福克,限制性哈特里-福克,,orca6_glossary_en_zh
+abbr,UHF,非限制性哈特里-福克,非限制性哈特里-福克,,orca6_glossary_en_zh
+abbr,ROHF,限制性开壳层哈特里-福克,限制性开壳层哈特里-福克,,orca6_glossary_en_zh
+abbr,UKS,非限制性Kohn-Sham,非限制性Kohn-Sham,,orca6_glossary_en_zh
+abbr,DFT,密度泛函理论,密度泛函理论,,orca6_glossary_en_zh
+abbr,ADFT,解析密度泛函理论,解析密度泛函理论,,orca6_glossary_en_zh
+abbr,LDA,局域密度近似,局域密度近似,,orca6_glossary_en_zh
+abbr,GGA,广义梯度近似,广义梯度近似,,orca6_glossary_en_zh
+abbr,mgga,meta-GGA（元广义梯度近似；mgga 为手册中的泛函类别标记）,meta-GGA,元广义梯度近似；mgga 为手册中的泛函类别标记,orca6_glossary_en_zh
+abbr,HFX,Hartree-Fock精确交换,Hartree-Fock精确交换,,orca6_glossary_en_zh
+abbr,MP2,二阶Møller-Plesset微扰理论,二阶Møller-Plesset微扰理论,,orca6_glossary_en_zh
+abbr,CI,组态相互作用,组态相互作用,,orca6_glossary_en_zh
+abbr,FCI,完全组态相互作用,完全组态相互作用,,orca6_glossary_en_zh
+abbr,CIS,单激发组态相互作用,单激发组态相互作用,,orca6_glossary_en_zh
+abbr,CC,耦合簇,耦合簇,,orca6_glossary_en_zh
+abbr,CCSD,耦合簇（含单、双激发）,单双激发耦合簇,含单、双激发,orca6_glossary_en_zh
+abbr,CCSD(T),含单、双激发及微扰三激发校正的耦合簇方法,含单、双激发及微扰三激发校正的耦合簇方法,,orca6_glossary_en_zh
+abbr,CASSCF,完全活性空间自洽场,完全活性空间自洽场,,orca6_glossary_en_zh
+abbr,CAS,完全活性空间,完全活性空间,,orca6_glossary_en_zh
+abbr,CASPT2,完全活性空间二阶微扰理论,完全活性空间二阶微扰理论,,orca6_glossary_en_zh
+abbr,NEVPT2,二阶N电子价态微扰理论,二阶N电子价态微扰理论,,orca6_glossary_en_zh
+abbr,QDPT,准简并微扰理论,准简并微扰理论,,orca6_glossary_en_zh
+abbr,MRCI,多参考组态相互作用,多参考组态相互作用,,orca6_glossary_en_zh
+abbr,MCPDFT,多组态对密度泛函理论,多组态对密度泛函理论,,orca6_glossary_en_zh
+abbr,MCRPA,多组态无规相位近似,多组态无规相位近似,,orca6_glossary_en_zh
+abbr,DMRG,密度矩阵重正化群,密度矩阵重正化群,,orca6_glossary_en_zh
+abbr,ICE,迭代组态展开,迭代组态展开,,orca6_glossary_en_zh
+abbr,RPA,无规相位近似,无规相位近似,,orca6_glossary_en_zh
+abbr,TDA,Tamm-Dancoff近似,Tamm-Dancoff近似,,orca6_glossary_en_zh
+abbr,STEOM,相似变换运动方程,相似变换运动方程,,orca6_glossary_en_zh
+abbr,ROCIS,限制性开壳层组态相互作用（单激发）,限制性开壳层单激发组态相互作用,单激发,orca6_glossary_en_zh
+abbr,HFLD,Hartree-Fock加London色散校正,Hartree-Fock加London色散校正,,orca6_glossary_en_zh
+abbr,srDFT,短程密度泛函理论（本手册中与长程 CASSCF 结合）,短程密度泛函理论,本手册中与长程 CASSCF 结合,orca6_glossary_en_zh
+abbr,CSF,组态态函数,组态态函数,,orca6_glossary_en_zh
+abbr,DIIS,迭代子空间直接求逆,迭代子空间直接求逆,,orca6_glossary_en_zh
+abbr,KDIIS,Kollmar 型 DIIS（用于 HF/CASSCF 轨道优化）,Kollmar 型 DIIS,用于 HF/CASSCF 轨道优化,orca6_glossary_en_zh
+abbr,TRAH,信任域增广 Hessian（SCF/轨道优化算法）,信任域增广 Hessian,SCF/轨道优化算法,orca6_glossary_en_zh
+abbr,SOSCF,二阶自洽场（SOSCF 轨道优化）,二阶自洽场,SOSCF 轨道优化,orca6_glossary_en_zh
+abbr,CP-SCF,耦合微扰自洽场,耦合微扰自洽场,,orca6_glossary_en_zh
+abbr,RI,恒等算符分解（此处指 RI 积分近似）,恒等算符分解,此处指 RI 积分近似,orca6_glossary_en_zh
+abbr,RIJCOSX,库仑积分RI近似与球链交换积分近似,库仑积分RI近似与球链交换积分近似,,orca6_glossary_en_zh
+abbr,DLPNO,基于域的局域对自然轨道,基于域的局域对自然轨道,,orca6_glossary_en_zh
+abbr,PNO,对自然轨道,对自然轨道,,orca6_glossary_en_zh
+abbr,UNO,非限制性自然轨道,非限制性自然轨道,,orca6_glossary_en_zh
+abbr,QRO,准限制性轨道,准限制性轨道,,orca6_glossary_en_zh
+abbr,NBO,自然键轨道,自然键轨道,,orca6_glossary_en_zh
+abbr,NOCV,化学价自然轨道（用于描述成键中的电子密度重排）,化学价自然轨道,用于描述成键中的电子密度重排,orca6_glossary_en_zh
+abbr,NCS,自然化学屏蔽分析,自然化学屏蔽分析,,orca6_glossary_en_zh
+abbr,GIAO,规范包含原子轨道（亦称规范不变原子轨道、London 原子轨道）,规范包含原子轨道,亦称规范不变原子轨道、London 原子轨道,orca6_glossary_en_zh
+abbr,CABS,互补辅助基组（F12 显式相关）,互补辅助基组,F12 显式相关,orca6_glossary_en_zh
+abbr,F12,F12显式相关方法,F12显式相关方法,,orca6_glossary_en_zh
+abbr,VPT2,振动二阶微扰理论,振动二阶微扰理论,,orca6_glossary_en_zh
+abbr,ZORA,零阶正则近似（相对论方法）,零阶正则近似,相对论方法,orca6_glossary_en_zh
+abbr,X2C,精确二分量（相对论方法）,精确二分量,相对论方法,orca6_glossary_en_zh
+abbr,SOC,自旋轨道耦合,自旋轨道耦合,,orca6_glossary_en_zh
+abbr,MECP,最低能量交叉点,最低能量交叉点,,orca6_glossary_en_zh
+abbr,IRC,内禀反应坐标,内禀反应坐标,,orca6_glossary_en_zh
+abbr,NEB,轻推弹性带（NEB）,轻推弹性带,NEB,orca6_glossary_en_zh
+abbr,BSSE,基组重叠误差,基组重叠误差,,orca6_glossary_en_zh
+abbr,gCP,基于几何的基组重叠误差校正（gCP）,基于几何的基组重叠误差校正,gCP,orca6_glossary_en_zh
+abbr,PCM,可极化连续介质模型,可极化连续介质模型,,orca6_glossary_en_zh
+abbr,CPCM,导体型可极化连续介质模型,导体型可极化连续介质模型,,orca6_glossary_en_zh
+abbr,SMD,基于密度的溶剂化模型（SMD）,基于密度的溶剂化模型,SMD,orca6_glossary_en_zh
+abbr,ALPB,解析线性化Poisson-Boltzmann模型,解析线性化Poisson-Boltzmann模型,,orca6_glossary_en_zh
+abbr,ADEX,交换能原子分解,交换能原子分解,,orca6_glossary_en_zh
+abbr,ADLD,London色散能原子分解,London色散能原子分解,,orca6_glossary_en_zh
+abbr,LED,局域能量分解,局域能量分解,,orca6_glossary_en_zh
+abbr,NMR,核磁共振,核磁共振,,orca6_glossary_en_zh
+abbr,EPR,电子顺磁共振,电子顺磁共振,,orca6_glossary_en_zh
+abbr,XAS,X射线吸收谱,X射线吸收谱,,orca6_glossary_en_zh
+abbr,XES,X射线发射谱,X射线发射谱,,orca6_glossary_en_zh
+abbr,RIXS,共振非弹性X射线散射,共振非弹性X射线散射,,orca6_glossary_en_zh
+abbr,CD,圆二色性,圆二色性,,orca6_glossary_en_zh
+abbr,VCD,振动圆二色性,振动圆二色性,,orca6_glossary_en_zh
+abbr,MCD,磁圆二色性,磁圆二色性,,orca6_glossary_en_zh
+abbr,ECP,有效芯势（赝势）,有效芯势,亦称赝势,orca6_glossary_en_zh
+abbr,MM,分子力学,分子力学,,orca6_glossary_en_zh
+abbr,QM/MM,量子力学/分子力学（QM/MM）,量子力学/分子力学,QM/MM,orca6_glossary_en_zh
+abbr,MBIS,极小基迭代 Stockholder 布居分析,极小基迭代 Stockholder 布居分析,,orca6_glossary_en_zh
+abbr,CHELPG,网格静电势拟合电荷（CHELPG）,网格静电势拟合电荷,CHELPG,orca6_glossary_en_zh
+abbr,RESP,限制性静电势拟合电荷（通过惩罚函数抑制过拟合）,限制性静电势拟合电荷,通过惩罚函数抑制过拟合,orca6_glossary_en_zh
+abbr,MO,分子轨道,分子轨道,,orca6_glossary_en_zh
+abbr,LUMO,最低未占据分子轨道,最低未占据分子轨道,,orca6_glossary_en_zh
+abbr,HOMO,最高占据分子轨道,最高占据分子轨道,,orca6_glossary_en_zh
+abbr,NDDO,忽略双原子微分重叠,忽略双原子微分重叠,,orca6_glossary_en_zh
+abbr,NDO,忽略微分重叠,忽略微分重叠,,orca6_glossary_en_zh
+abbr,CNDO,完全忽略微分重叠,完全忽略微分重叠,,orca6_glossary_en_zh
+abbr,INDO,中间忽略微分重叠近似,中间忽略微分重叠近似,,orca6_glossary_en_zh
+abbr,BB,Boys–Bernardi 反校正法（用于校正基组重叠误差）,Boys–Bernardi 反校正法,用于校正基组重叠误差,orca6_glossary_en_zh
+abbr,BUPO,Bubblepole 方法（基于球形分区和层次多极展开的库仑矩阵构建算法）,Bubblepole 方法,基于球形分区和层次多极展开的库仑矩阵构建算法,orca6_glossary_en_zh
+abbr,DRACO,连续介质溶剂化动态半径调整方法,连续介质溶剂化动态半径调整方法,,orca6_glossary_en_zh
+abbr,OPI,ORCA Python 接口（保留英文名）,ORCA Python 接口,保留英文名；缩写 OPI,orca6_glossary_en_zh
+orcaname,ORCA,ORCA（量子化学程序，不译）,ORCA,量子化学程序，不译,orca6_glossary_en_zh
+orcaname,AutoCI,AutoCI（基于自动代码生成环境的组态相互作用模块）,AutoCI,基于自动代码生成环境的组态相互作用模块，不译,orca6_glossary_en_zh
+orcaname,MDCI,MDCI（矩阵驱动的电子相关模块，包含正则及 DLPNO 方法）,MDCI,矩阵驱动的电子相关模块，包含正则及 DLPNO 方法，不译,orca6_glossary_en_zh
+abbr,GOAT,GOAT（全局几何优化算法及构象系综生成器）,GOAT,全局几何优化算法及构象系综生成器（Global Optimizer Algorithm），不译,orca6_glossary_en_zh
+orcaname,SOLVATOR,SOLVATOR（ORCA 显式溶剂化模块，不译）,SOLVATOR,ORCA 显式溶剂化模块，不译,orca6_glossary_en_zh
+orcaname,SHARK,SHARK（ORCA 积分程序包与任务驱动框架）,SHARK,ORCA 积分程序包与任务驱动框架，不译,orca6_glossary_en_zh
+orcaname,LibXC,LibXC（交换相关泛函库，不译）,LibXC,交换相关泛函库，不译,orca6_glossary_en_zh
+orcaname,xtb,xtb（程序名）；xTB（扩展紧束缚方法，含 GFN-xTB 系列）,xtb,xtb 为程序名；xTB 为扩展紧束缚方法（含 GFN-xTB 系列）,orca6_glossary_en_zh
+orcaname,orca_mapspc,orca_mapspc（ORCA 光谱处理命令行工具，不译）,orca_mapspc,ORCA 光谱处理命令行工具，不译,orca6_glossary_en_zh
+orcaname,PBE,PBE 泛函（泛函名，不译）,PBE 泛函,泛函名，不译,orca6_glossary_en_zh
+orcaname,HSE,HSE 泛函（泛函名，不译）,HSE 泛函,泛函名，不译,orca6_glossary_en_zh
+orcaname,TZVP,TZVP 基组（三重 ζ 价层加极化基组）,TZVP 基组,三重 ζ 价层加极化基组,orca6_glossary_en_zh
+orcaname,NRoots,NRoots（ORCA 关键字：计算的根数；具体态范围由所用方法决定）,NRoots,ORCA 关键字：计算的根数；具体态范围由所用方法决定，不译,orca6_glossary_en_zh
+orcaname,IROOT,IROOT（ORCA 关键字：目标根的索引；编号规则依模块而定）,IROOT,ORCA 关键字：目标根的索引；编号规则依模块而定，不译,orca6_glossary_en_zh
+orcaname,MOREAD,MOREAD（ORCA 关键字：读取已有分子轨道作为初猜）,MOREAD,ORCA 关键字：读取已有分子轨道作为初猜，不译,orca6_glossary_en_zh
+orcaname,DOCKER,DOCKER（ORCA 自动分子对接算法）,DOCKER,ORCA 自动分子对接算法，不译,orca6_glossary_en_zh
+orcaname,JSON,JSON（数据格式，不译）,JSON,数据格式，不译,orca6_glossary_en_zh
+orcaname,Colvar,集体变量（Colvar；MD 中的反应坐标等）,集体变量,Colvar；MD 中的反应坐标等,orca6_glossary_en_zh
+concept,quantum chemistry,量子化学,量子化学,,orca6_glossary_en_zh
+concept,ab initio,从头算,从头算,,orca6_glossary_en_zh
+concept,semiempirical methods,半经验方法,半经验方法,,orca6_glossary_en_zh
+concept,perturbation theory,微扰理论,微扰理论,,orca6_glossary_en_zh
+concept,coupled cluster,耦合簇,耦合簇,,orca6_glossary_en_zh
+concept,electron correlation,电子相关,电子相关,,orca6_glossary_en_zh
+concept,dynamic correlation,动态相关,动态相关,,orca6_glossary_en_zh
+concept,static correlation,静态相关,静态相关,,orca6_glossary_en_zh
+concept,correlation energy,相关能,相关能,,orca6_glossary_en_zh
+concept,correlation methods,相关方法,相关方法,,orca6_glossary_en_zh
+concept,multireference methods,多参考方法,多参考方法,,orca6_glossary_en_zh
+concept,single reference,单参考,单参考,,orca6_glossary_en_zh
+concept,reference wavefunction,参考波函数,参考波函数,,orca6_glossary_en_zh
+concept,reference space,参考空间,参考空间,,orca6_glossary_en_zh
+concept,expansion space,展开子空间（如 Davidson/DIIS 迭代中的子空间）,展开子空间,如 Davidson/DIIS 迭代中的子空间,orca6_glossary_en_zh
+concept,intruder states,侵入态,侵入态,,orca6_glossary_en_zh
+concept,amplitudes,振幅（如激发振幅、簇振幅）,振幅,如激发振幅、簇振幅,orca6_glossary_en_zh
+concept,singles,单激发,单激发,,orca6_glossary_en_zh
+concept,single excitations,单激发,单激发,,orca6_glossary_en_zh
+concept,double excitations,双激发,双激发,,orca6_glossary_en_zh
+concept,perturbative triples correction,微扰三激发校正（(T) 校正）,微扰三激发校正,(T) 校正,orca6_glossary_en_zh
+concept,triples correction,三激发校正,三激发校正,,orca6_glossary_en_zh
+concept,F12 correction,F12校正,F12校正,,orca6_glossary_en_zh
+concept,integral transformation,积分变换,积分变换,,orca6_glossary_en_zh
+concept,electron integrals,电子积分（须结合完整词组区分单电子或双电子积分）,电子积分,须结合完整词组区分单电子或双电子积分,orca6_glossary_en_zh
+concept,integrals,积分,积分,,orca6_glossary_en_zh
+concept,sigma vectors,σ 向量（CI 等迭代求解中的矩阵与试探向量的乘积）,σ 向量,CI 等迭代求解中的矩阵与试探向量的乘积,orca6_glossary_en_zh
+concept,trial vectors,试探向量,试探向量,,orca6_glossary_en_zh
+concept,diagonalization,对角化,对角化,,orca6_glossary_en_zh
+concept,linear dependence,线性相关,线性相关,,orca6_glossary_en_zh
+concept,negative eigenvalues,负本征值,负本征值,,orca6_glossary_en_zh
+concept,Hamiltonian,哈密顿量（算符）,哈密顿量,亦称哈密顿算符,orca6_glossary_en_zh
+concept,operator,算符（量子力学语境）；运算符（编程/输入语法语境）,算符,Rule R1：量子力学语境（哈密顿算符、拟合算符等）译“算符”；编程/输入语法语境（算术运算、命令参数）译“运算符”,orca6_glossary_en_zh
+concept,equations,方程,方程,,orca6_glossary_en_zh
+concept,approximation,近似,近似,,orca6_glossary_en_zh
+concept,theory,理论,理论,,orca6_glossary_en_zh
+concept,level of theory,理论水平（计算等级）,理论水平,亦称计算等级,orca6_glossary_en_zh
+concept,model hessian,模型Hessian,模型Hessian,,orca6_glossary_en_zh
+concept,stability analysis,稳定性分析,稳定性分析,,orca6_glossary_en_zh
+concept,wave function,波函数,波函数,,orca6_glossary_en_zh
+concept,wave functions,波函数,波函数,,orca6_glossary_en_zh
+concept,electronic structure,电子结构,电子结构,,orca6_glossary_en_zh
+concept,orbital,轨道,轨道,,orca6_glossary_en_zh
+concept,orbitals,轨道,轨道,,orca6_glossary_en_zh
+concept,molecular orbital,分子轨道,分子轨道,,orca6_glossary_en_zh
+concept,molecular orbitals,分子轨道,分子轨道,,orca6_glossary_en_zh
+concept,atomic orbitals,原子轨道,原子轨道,,orca6_glossary_en_zh
+concept,natural orbitals,自然轨道,自然轨道,,orca6_glossary_en_zh
+concept,localized orbitals,定域轨道,定域轨道,,orca6_glossary_en_zh
+concept,natural transition orbitals,自然跃迁轨道,自然跃迁轨道,,orca6_glossary_en_zh
+concept,active orbitals,活性轨道,活性轨道,,orca6_glossary_en_zh
+concept,virtual orbitals,虚轨道,虚轨道,,orca6_glossary_en_zh
+concept,core orbitals,芯轨道（内层轨道）,芯轨道,内层轨道,orca6_glossary_en_zh
+concept,orbital energies,轨道能量（轨道能级）,轨道能量,亦称轨道能级,orca6_glossary_en_zh
+concept,orbital relaxation,轨道弛豫,轨道弛豫,,orca6_glossary_en_zh
+concept,orbital optimization,轨道优化,轨道优化,,orca6_glossary_en_zh
+concept,orbital rotations,轨道旋转,轨道旋转,,orca6_glossary_en_zh
+concept,orbital selection,轨道选择,轨道选择,,orca6_glossary_en_zh
+concept,orbital gradient,轨道梯度,轨道梯度,,orca6_glossary_en_zh
+concept,active space,活性空间,活性空间,,orca6_glossary_en_zh
+concept,active spaces,活性空间,活性空间,,orca6_glossary_en_zh
+concept,larger active spaces,更大的活性空间,更大的活性空间,,orca6_glossary_en_zh
+concept,active electrons,活性电子,活性电子,,orca6_glossary_en_zh
+concept,occupation number,占据数,占据数,,orca6_glossary_en_zh
+concept,occupation numbers,占据数,占据数,,orca6_glossary_en_zh
+concept,fractional occupation,分数占据,分数占据,,orca6_glossary_en_zh
+concept,fractional occupation numbers,分数占据数,分数占据数,,orca6_glossary_en_zh
+concept,electron density,电子密度,电子密度,,orca6_glossary_en_zh
+concept,spin density,自旋密度,自旋密度,,orca6_glossary_en_zh
+concept,spin densities,自旋密度,自旋密度,,orca6_glossary_en_zh
+concept,density matrix,密度矩阵,密度矩阵,,orca6_glossary_en_zh
+concept,density matrices,密度矩阵,密度矩阵,,orca6_glossary_en_zh
+concept,relaxed densities,弛豫密度,弛豫密度,,orca6_glossary_en_zh
+concept,unrelaxed densities,未弛豫密度,未弛豫密度,,orca6_glossary_en_zh
+concept,transition densities,跃迁密度,跃迁密度,,orca6_glossary_en_zh
+concept,density,密度,密度,,orca6_glossary_en_zh
+concept,open shell,开壳层,开壳层,,orca6_glossary_en_zh
+concept,closed shell,闭壳层,闭壳层,,orca6_glossary_en_zh
+concept,shell,壳层,壳层,,orca6_glossary_en_zh
+concept,multiplicity,自旋多重度（2S+1）,自旋多重度,2S+1；Rule R4,orca6_glossary_en_zh
+concept,total spin,总自旋,总自旋,,orca6_glossary_en_zh
+concept,spin states,自旋态,自旋态,,orca6_glossary_en_zh
+concept,spin coupling,自旋耦合,自旋耦合,,orca6_glossary_en_zh
+concept,spin,自旋,自旋,,orca6_glossary_en_zh
+concept,triplet state,三重态,三重态,,orca6_glossary_en_zh
+concept,unpaired electrons,未配对电子,未配对电子,,orca6_glossary_en_zh
+concept,electron pairs,电子对,电子对,,orca6_glossary_en_zh
+concept,electronic states,电子态,电子态,,orca6_glossary_en_zh
+concept,configurations,组态,组态,,orca6_glossary_en_zh
+concept,configuration state function,组态态函数,组态态函数,,orca6_glossary_en_zh
+concept,configuration state functions,组态态函数,组态态函数,,orca6_glossary_en_zh
+concept,basis set,基组,基组,,orca6_glossary_en_zh
+concept,basis sets,基组,基组,,orca6_glossary_en_zh
+concept,basis functions,基函数,基函数,,orca6_glossary_en_zh
+concept,basis function,基函数,基函数,,orca6_glossary_en_zh
+concept,auxiliary basis,辅助基组,辅助基组,,orca6_glossary_en_zh
+concept,auxiliary basis sets,辅助基组,辅助基组,,orca6_glossary_en_zh
+concept,fitting basis,拟合基组,拟合基组,,orca6_glossary_en_zh
+concept,orbital basis,轨道基组,轨道基组,,orca6_glossary_en_zh
+concept,minimal basis,极小基组,极小基组,,orca6_glossary_en_zh
+concept,diffuse functions,弥散函数,弥散函数,,orca6_glossary_en_zh
+concept,general contraction,广义收缩（基组收缩方式）,广义收缩,基组收缩方式,orca6_glossary_en_zh
+concept,basis set extrapolation,基组外推,基组外推,,orca6_glossary_en_zh
+concept,basis set limit,基组极限,基组极限,,orca6_glossary_en_zh
+concept,ANO basis sets,ANO 基组（原子自然轨道基组）,ANO 基组,原子自然轨道基组,orca6_glossary_en_zh
+concept,Ahlrichs basis sets,Ahlrichs基组,Ahlrichs基组,,orca6_glossary_en_zh
+concept,SARC basis sets,SARC 基组（分段收缩的全电子相对论收缩基组）,SARC 基组,分段收缩的全电子相对论收缩基组,orca6_glossary_en_zh
+concept,hybrid functionals,杂化泛函,杂化泛函,,orca6_glossary_en_zh
+concept,global hybrid functionals,全局杂化泛函,全局杂化泛函,,orca6_glossary_en_zh
+concept,hybrid functional,杂化泛函,杂化泛函,,orca6_glossary_en_zh
+concept,functionals,泛函,泛函,,orca6_glossary_en_zh
+concept,functional,泛函,泛函,,orca6_glossary_en_zh
+concept,density functionals,密度泛函,密度泛函,,orca6_glossary_en_zh
+concept,HF exchange,HF精确交换,HF精确交换,,orca6_glossary_en_zh
+concept,Fock matrix,Fock矩阵,Fock矩阵,,orca6_glossary_en_zh
+concept,exchange,交换（作用/能）,交换,视语境指交换作用或交换能,orca6_glossary_en_zh
+concept,correlation,相关,相关,,orca6_glossary_en_zh
+concept,geometry,几何结构,几何结构,,orca6_glossary_en_zh
+concept,geometry optimization,几何优化,几何优化,,orca6_glossary_en_zh
+concept,geometry optimizations,几何优化,几何优化,,orca6_glossary_en_zh
+concept,Cartesian coordinates,笛卡尔坐标,笛卡尔坐标,,orca6_glossary_en_zh
+concept,internal coordinates,内坐标,内坐标,,orca6_glossary_en_zh
+concept,redundant internal coordinates,冗余内坐标,冗余内坐标,,orca6_glossary_en_zh
+concept,coordinates,坐标,坐标,,orca6_glossary_en_zh
+concept,coordinate system,坐标系,坐标系,,orca6_glossary_en_zh
+concept,degrees of freedom,自由度,自由度,,orca6_glossary_en_zh
+concept,constraints,约束,约束,,orca6_glossary_en_zh
+concept,Hessian,Hessian 矩阵（二阶导数矩阵）,Hessian 矩阵,二阶导数矩阵,orca6_glossary_en_zh
+concept,Hessian matrix,Hessian矩阵,Hessian矩阵,,orca6_glossary_en_zh
+concept,initial hessian,初始Hessian,初始Hessian,,orca6_glossary_en_zh
+concept,second derivatives,二阶导数,二阶导数,,orca6_glossary_en_zh
+concept,gradient,梯度,梯度,,orca6_glossary_en_zh
+concept,gradients,梯度,梯度,,orca6_glossary_en_zh
+concept,analytic gradients,解析梯度,解析梯度,,orca6_glossary_en_zh
+concept,numerical gradients,数值梯度,数值梯度,,orca6_glossary_en_zh
+concept,numerical differentiation,数值微分,数值微分,,orca6_glossary_en_zh
+concept,transition state,过渡态,过渡态,,orca6_glossary_en_zh
+concept,transition states,过渡态,过渡态,,orca6_glossary_en_zh
+concept,TS optimization,过渡态优化,过渡态优化,,orca6_glossary_en_zh
+concept,saddle point,鞍点,鞍点,,orca6_glossary_en_zh
+concept,stationary point,驻点,驻点,,orca6_glossary_en_zh
+concept,minimum,极小值（点）,极小值,视语境指极小值点,orca6_glossary_en_zh
+concept,local minimum,局部极小值（点）,局部极小值,视语境指局部极小值点,orca6_glossary_en_zh
+concept,step size,步长,步长,,orca6_glossary_en_zh
+concept,optimization thresholds,优化收敛阈值,优化收敛阈值,,orca6_glossary_en_zh
+concept,potential energy surface,势能面,势能面,,orca6_glossary_en_zh
+concept,potential energy surfaces,势能面,势能面,,orca6_glossary_en_zh
+concept,energy surface,能量面,能量面,,orca6_glossary_en_zh
+concept,energy surfaces,能量面,能量面,,orca6_glossary_en_zh
+concept,relaxed surface,弛豫势能面（在 relaxed surface scan 中译为弛豫势能面扫描）,弛豫势能面,在 relaxed surface scan 中译为弛豫势能面扫描,orca6_glossary_en_zh
+concept,initial path,初始路径,初始路径,,orca6_glossary_en_zh
+concept,climbing image,爬山像点（CI-NEB 中沿路径上攀、向鞍点收敛的构型）,爬山像点,CI-NEB 中沿路径上攀、向鞍点收敛的构型,orca6_glossary_en_zh
+concept,linear interpolation,线性插值,线性插值,,orca6_glossary_en_zh
+concept,scan,扫描（势能面/参数扫描）,扫描,势能面/参数扫描,orca6_glossary_en_zh
+concept,bond,键,键,,orca6_glossary_en_zh
+concept,covalent bonds,共价键,共价键,,orca6_glossary_en_zh
+concept,bond orders,键级,键级,,orca6_glossary_en_zh
+concept,molecule,分子,分子,,orca6_glossary_en_zh
+concept,molecules,分子,分子,,orca6_glossary_en_zh
+concept,atom,原子,原子,,orca6_glossary_en_zh
+concept,atoms,原子,原子,,orca6_glossary_en_zh
+concept,electron,电子,电子,,orca6_glossary_en_zh
+concept,electrons,电子,电子,,orca6_glossary_en_zh
+concept,center,中心,中心,,orca6_glossary_en_zh
+concept,ghost atoms,幽灵原子（提供基函数的原子中心，区别于 dummy atoms 虚拟原子）,幽灵原子,提供基函数的原子中心，区别于 dummy atoms 虚拟原子,orca6_glossary_en_zh
+concept,atomic number,原子序数,原子序数,,orca6_glossary_en_zh
+concept,atomic units,原子单位,原子单位,,orca6_glossary_en_zh
+concept,heavy elements,重元素,重元素,,orca6_glossary_en_zh
+concept,transition metal,过渡金属,过渡金属,,orca6_glossary_en_zh
+concept,transition metals,过渡金属,过渡金属,,orca6_glossary_en_zh
+concept,transition metal complexes,过渡金属配合物,过渡金属配合物,,orca6_glossary_en_zh
+concept,metal complexes,金属配合物,金属配合物,,orca6_glossary_en_zh
+concept,ligand field,配体场,配体场,,orca6_glossary_en_zh
+concept,water molecule,水分子,水分子,,orca6_glossary_en_zh
+concept,water molecules,水分子,水分子,,orca6_glossary_en_zh
+concept,solvent molecules,溶剂分子,溶剂分子,,orca6_glossary_en_zh
+concept,unit cell,晶胞,晶胞,,orca6_glossary_en_zh
+concept,spectrum,光谱,光谱,,orca6_glossary_en_zh
+concept,spectra,光谱,光谱,,orca6_glossary_en_zh
+concept,absorption,吸收,吸收,,orca6_glossary_en_zh
+concept,absorption spectrum,吸收光谱,吸收光谱,,orca6_glossary_en_zh
+concept,absorption spectra,吸收光谱,吸收光谱,,orca6_glossary_en_zh
+concept,emission spectra,发射光谱,发射光谱,,orca6_glossary_en_zh
+concept,fluorescence spectra,荧光光谱,荧光光谱,,orca6_glossary_en_zh
+concept,optical spectra,光学光谱,光学光谱,,orca6_glossary_en_zh
+concept,circular dichroism,圆二色性,圆二色性,,orca6_glossary_en_zh
+concept,CD spectra,圆二色谱,圆二色谱,,orca6_glossary_en_zh
+concept,magnetic circular dichroism,磁圆二色性,磁圆二色性,,orca6_glossary_en_zh
+concept,vibrational circular dichroism,振动圆二色性,振动圆二色性,,orca6_glossary_en_zh
+concept,Raman spectra,拉曼光谱,拉曼光谱,,orca6_glossary_en_zh
+concept,resonance Raman,共振拉曼,共振拉曼,,orca6_glossary_en_zh
+concept,resonance Raman spectra,共振拉曼光谱,共振拉曼光谱,,orca6_glossary_en_zh
+concept,RR spectra,共振拉曼光谱,共振拉曼光谱,,orca6_glossary_en_zh
+concept,RR intensities,共振拉曼强度,共振拉曼强度,,orca6_glossary_en_zh
+concept,vibrational frequencies,振动频率,振动频率,,orca6_glossary_en_zh
+concept,vibrational modes,振动模式,振动模式,,orca6_glossary_en_zh
+concept,vibrational transitions,振动跃迁,振动跃迁,,orca6_glossary_en_zh
+concept,vibrational spectroscopy,振动光谱,振动光谱,,orca6_glossary_en_zh
+concept,vibrational structure,振动结构（光谱中的振动精细结构）,振动结构,光谱中的振动精细结构,orca6_glossary_en_zh
+concept,frequency calculation,振动频率计算（振动分析）,振动频率计算,亦称振动分析,orca6_glossary_en_zh
+concept,frequency calculations,振动频率计算（振动分析）,振动频率计算,亦称振动分析,orca6_glossary_en_zh
+concept,numerical frequencies,基于数值 Hessian 的振动频率计算,基于数值 Hessian 的振动频率计算,,orca6_glossary_en_zh
+concept,normal mode,简正振动模式,简正振动模式,,orca6_glossary_en_zh
+concept,normal modes,简正振动模式,简正振动模式,,orca6_glossary_en_zh
+concept,normal coordinates,简正坐标,简正坐标,,orca6_glossary_en_zh
+concept,combination bands,合频带,合频带,,orca6_glossary_en_zh
+concept,overtones,泛频（如倍频）,泛频,如倍频,orca6_glossary_en_zh
+concept,linewidth parameters,线宽参数,线宽参数,,orca6_glossary_en_zh
+concept,excited state,激发态,激发态,,orca6_glossary_en_zh
+concept,excited states,激发态,激发态,,orca6_glossary_en_zh
+concept,ground state,基态,基态,,orca6_glossary_en_zh
+concept,excitation energy,激发能,激发能,,orca6_glossary_en_zh
+concept,excitation energies,激发能,激发能,,orca6_glossary_en_zh
+concept,excitations,激发,激发,,orca6_glossary_en_zh
+concept,transition energy,跃迁能,跃迁能,,orca6_glossary_en_zh
+concept,transition energies,跃迁能,跃迁能,,orca6_glossary_en_zh
+concept,transition moments,跃迁矩,跃迁矩,,orca6_glossary_en_zh
+concept,transition dipole,跃迁偶极（矩）,跃迁偶极矩,亦作跃迁偶极,orca6_glossary_en_zh
+concept,transition electric dipole,跃迁电偶极矩,跃迁电偶极矩,,orca6_glossary_en_zh
+concept,dipole approximation,偶极近似,偶极近似,,orca6_glossary_en_zh
+concept,dipole moment,偶极矩,偶极矩,,orca6_glossary_en_zh
+concept,dipole moments,偶极矩,偶极矩,,orca6_glossary_en_zh
+concept,electric dipole,电偶极（矩）,电偶极矩,亦作电偶极,orca6_glossary_en_zh
+concept,magnetic dipole,磁偶极（矩）,磁偶极矩,亦作磁偶极,orca6_glossary_en_zh
+concept,electric moments,电多极矩,电多极矩,,orca6_glossary_en_zh
+concept,quadrupole moment,四极矩,四极矩,,orca6_glossary_en_zh
+concept,polarizabilities,极化率,极化率,,orca6_glossary_en_zh
+concept,polarizability tensor,极化率张量,极化率张量,,orca6_glossary_en_zh
+concept,electric field,电场,电场,,orca6_glossary_en_zh
+concept,electric fields,电场,电场,,orca6_glossary_en_zh
+concept,magnetic field,磁场,磁场,,orca6_glossary_en_zh
+concept,magnetic properties,磁性质,磁性质,,orca6_glossary_en_zh
+concept,magnetic relaxation,磁弛豫,磁弛豫,,orca6_glossary_en_zh
+concept,magnetic centers,磁性中心,磁性中心,,orca6_glossary_en_zh
+concept,magnetic susceptibility,磁化率,磁化率,,orca6_glossary_en_zh
+concept,hyperfine coupling,超精细耦合,超精细耦合,,orca6_glossary_en_zh
+concept,gauge origin,规范原点,规范原点,,orca6_glossary_en_zh
+concept,NMR shielding,核磁共振屏蔽（屏蔽常数或张量，依上下文而定）,核磁共振屏蔽,屏蔽常数或张量，依上下文而定,orca6_glossary_en_zh
+concept,shielding tensors,屏蔽张量,屏蔽张量,,orca6_glossary_en_zh
+concept,coupling constants,耦合常数,耦合常数,,orca6_glossary_en_zh
+concept,isomer shift,同质异能位移（穆斯堡尔谱；亦称异构位移）,同质异能位移,穆斯堡尔谱；亦称异构位移,orca6_glossary_en_zh
+concept,quadrupole splitting,四极分裂,四极分裂,,orca6_glossary_en_zh
+concept,matrix elements,矩阵元,矩阵元,,orca6_glossary_en_zh
+concept,diagonal elements,对角元,对角元,,orca6_glossary_en_zh
+concept,expectation value,期望值,期望值,,orca6_glossary_en_zh
+concept,tensor,张量,张量,,orca6_glossary_en_zh
+concept,tensors,张量,张量,,orca6_glossary_en_zh
+concept,moment,矩,矩,,orca6_glossary_en_zh
+concept,response properties,响应性质,响应性质,,orca6_glossary_en_zh
+concept,molecular properties,分子性质,分子性质,,orca6_glossary_en_zh
+concept,electric properties,电学性质,电学性质,,orca6_glossary_en_zh
+concept,population analysis,布居分析,布居分析,,orca6_glossary_en_zh
+concept,Mulliken population analysis,Mulliken布居分析,Mulliken布居分析,,orca6_glossary_en_zh
+concept,Mayer population analysis,Mayer布居分析,Mayer布居分析,,orca6_glossary_en_zh
+concept,natural population analysis,自然布居分析,自然布居分析,,orca6_glossary_en_zh
+concept,Hirshfeld population analysis,Hirshfeld布居分析,Hirshfeld布居分析,,orca6_glossary_en_zh
+concept,MBIS population analysis,MBIS布居分析,MBIS布居分析,,orca6_glossary_en_zh
+concept,atomic charges,原子电荷,原子电荷,,orca6_glossary_en_zh
+concept,point charge,点电荷,点电荷,,orca6_glossary_en_zh
+concept,point charges,点电荷,点电荷,,orca6_glossary_en_zh
+concept,charge,电荷,电荷,,orca6_glossary_en_zh
+concept,charges,电荷,电荷,,orca6_glossary_en_zh
+concept,charge distribution,电荷分布,电荷分布,,orca6_glossary_en_zh
+concept,orbital population,轨道布居,轨道布居,,orca6_glossary_en_zh
+concept,fragment population,片段布居,片段布居,,orca6_glossary_en_zh
+concept,NBO analysis,NBO分析,NBO分析,,orca6_glossary_en_zh
+concept,energy,能量,能量,,orca6_glossary_en_zh
+concept,energies,能量,能量,,orca6_glossary_en_zh
+concept,total energy,总能量,总能量,,orca6_glossary_en_zh
+concept,total energies,总能量,总能量,,orca6_glossary_en_zh
+concept,energy differences,能量差,能量差,,orca6_glossary_en_zh
+concept,energy difference,能量差,能量差,,orca6_glossary_en_zh
+concept,relative energies,相对能量,相对能量,,orca6_glossary_en_zh
+concept,interaction energy,相互作用能,相互作用能,,orca6_glossary_en_zh
+concept,interaction energies,相互作用能,相互作用能,,orca6_glossary_en_zh
+concept,dispersion energy,色散能,色散能,,orca6_glossary_en_zh
+concept,dispersion correction,色散校正,色散校正,,orca6_glossary_en_zh
+concept,dispersion corrections,色散校正,色散校正,,orca6_glossary_en_zh
+concept,London dispersion,London色散,London色散,,orca6_glossary_en_zh
+concept,atomic decomposition,原子分解,原子分解,,orca6_glossary_en_zh
+concept,energy decomposition,能量分解,能量分解,,orca6_glossary_en_zh
+concept,free energy,自由能,自由能,,orca6_glossary_en_zh
+concept,kinetic energy,动能,动能,,orca6_glossary_en_zh
+concept,potential energy,势能,势能,,orca6_glossary_en_zh
+concept,SCF energy,SCF能量,SCF能量,,orca6_glossary_en_zh
+concept,MP2 energy,MP2能量,MP2能量,,orca6_glossary_en_zh
+concept,reference energy,参考能量,参考能量,,orca6_glossary_en_zh
+concept,highest energy,最高能量,最高能量,,orca6_glossary_en_zh
+concept,lowest energy,最低能量,最低能量,,orca6_glossary_en_zh
+concept,energy change,能量变化,能量变化,,orca6_glossary_en_zh
+concept,single point calculation,单点计算,单点计算,,orca6_glossary_en_zh
+concept,single point calculations,单点计算,单点计算,,orca6_glossary_en_zh
+concept,thermochemistry,热化学,热化学,,orca6_glossary_en_zh
+concept,convergence,收敛,收敛,,orca6_glossary_en_zh
+concept,SCF convergence,SCF收敛,SCF收敛,,orca6_glossary_en_zh
+concept,convergence criteria,收敛判据,收敛判据,,orca6_glossary_en_zh
+concept,convergence tolerance,收敛容差,收敛容差,,orca6_glossary_en_zh
+concept,convergence problems,收敛问题,收敛问题,,orca6_glossary_en_zh
+concept,level shift,能级移动（能级移位）,能级移动,亦称能级移位,orca6_glossary_en_zh
+concept,initial guess,初始猜测（初猜）,初猜,初始猜测,orca6_glossary_en_zh
+concept,iterations,迭代,迭代,,orca6_glossary_en_zh
+concept,number of iterations,迭代次数,迭代次数,,orca6_glossary_en_zh
+concept,numerical integration,数值积分,数值积分,,orca6_glossary_en_zh
+concept,grid points,网格点,网格点,,orca6_glossary_en_zh
+concept,numerical noise,数值噪声,数值噪声,,orca6_glossary_en_zh
+concept,numerical stability,数值稳定性,数值稳定性,,orca6_glossary_en_zh
+concept,threshold,阈值,阈值,,orca6_glossary_en_zh
+concept,implicit solvation,隐式溶剂化,隐式溶剂化,,orca6_glossary_en_zh
+concept,solvation model,溶剂化模型,溶剂化模型,,orca6_glossary_en_zh
+concept,polarizable continuum model,可极化连续介质模型,可极化连续介质模型,,orca6_glossary_en_zh
+concept,resolution of the identity,恒等算符分解（此处指 RI 积分近似）,恒等算符分解,此处指 RI 积分近似,orca6_glossary_en_zh
+concept,fragment,片段,片段,,orca6_glossary_en_zh
+concept,fragments,片段,片段,,orca6_glossary_en_zh
+concept,two fragments,两个片段,两个片段,,orca6_glossary_en_zh
+concept,molecular fragment,分子片段,分子片段,,orca6_glossary_en_zh
+concept,automatic fragmentation,自动片段化,自动片段化,,orca6_glossary_en_zh
+concept,force field,力场,力场,,orca6_glossary_en_zh
+concept,molecular mechanics,分子力学,分子力学,,orca6_glossary_en_zh
+concept,molecular dynamics,分子动力学,分子动力学,,orca6_glossary_en_zh
+concept,simulation,模拟,模拟,,orca6_glossary_en_zh
+concept,simulations,模拟,模拟,,orca6_glossary_en_zh
+concept,time step,时间步长,时间步长,,orca6_glossary_en_zh
+concept,temperature,温度,温度,,orca6_glossary_en_zh
+concept,center of mass,质心,质心,,orca6_glossary_en_zh
+concept,region,区域,区域,,orca6_glossary_en_zh
+concept,regions,区域,区域,,orca6_glossary_en_zh
+concept,QM region,QM区域,QM区域,,orca6_glossary_en_zh
+concept,QM atoms,QM原子,QM原子,,orca6_glossary_en_zh
+concept,MM atoms,MM原子,MM原子,,orca6_glossary_en_zh
+concept,QM core region,QM核心区域,QM核心区域,,orca6_glossary_en_zh
+concept,active region,活性区域,活性区域,,orca6_glossary_en_zh
+concept,active regions,活性区域,活性区域,,orca6_glossary_en_zh
+concept,core region,核心区域,核心区域,,orca6_glossary_en_zh
+concept,layer,层,层,,orca6_glossary_en_zh
+concept,layers,层,层,,orca6_glossary_en_zh
+concept,workers,工作进程（worker）,工作进程,worker；Rule R6：co-workers/coworkers 译“及其同事”,orca6_glossary_en_zh
+concept,relativistic calculations,相对论计算,相对论计算,,orca6_glossary_en_zh
+concept,relativistic effects,相对论效应,相对论效应,,orca6_glossary_en_zh
+concept,spin-orbit coupling,自旋轨道耦合,自旋轨道耦合,,orca6_glossary_en_zh
+concept,input file,输入文件,输入文件,,orca6_glossary_en_zh
+concept,input files,输入文件,输入文件,,orca6_glossary_en_zh
+concept,output file,输出文件,输出文件,,orca6_glossary_en_zh
+concept,restart file,重启（续算）文件,重启文件,亦称续算文件,orca6_glossary_en_zh
+concept,property file,性质文件（basename.property.txt）,性质文件,basename.property.txt,orca6_glossary_en_zh
+concept,JSON file,JSON文件,JSON文件,,orca6_glossary_en_zh
+concept,ORCA input,ORCA输入,ORCA输入,,orca6_glossary_en_zh
+concept,ORCA output,ORCA输出,ORCA输出,,orca6_glossary_en_zh
+concept,ORCA input file,ORCA输入文件,ORCA输入文件,,orca6_glossary_en_zh
+concept,input block,输入块,输入块,,orca6_glossary_en_zh
+concept,input blocks,输入块,输入块,,orca6_glossary_en_zh
+concept,input line,输入行,输入行,,orca6_glossary_en_zh
+concept,input keyword,输入关键字,输入关键字,,orca6_glossary_en_zh
+concept,input keywords,输入关键字,输入关键字,,orca6_glossary_en_zh
+concept,simple input keyword,简单输入关键字（! 级别关键字）,简单输入关键字,! 级别关键字,orca6_glossary_en_zh
+concept,simple input keywords,简单输入关键字（! 级别关键字）,简单输入关键字,! 级别关键字,orca6_glossary_en_zh
+concept,command line,命令行,命令行,,orca6_glossary_en_zh
+concept,error message,错误信息,错误信息,,orca6_glossary_en_zh
+concept,filename,文件名,文件名,,orca6_glossary_en_zh
+concept,file names,文件名,文件名,,orca6_glossary_en_zh
+concept,basename,文件基名（ORCA 中指输入文件去掉扩展名后的名称）,文件基名,ORCA 中指输入文件去掉扩展名后的名称,orca6_glossary_en_zh
+concept,memory,内存,内存,,orca6_glossary_en_zh
+concept,disk,磁盘,磁盘,,orca6_glossary_en_zh
+concept,disk space,磁盘空间,磁盘空间,,orca6_glossary_en_zh
+concept,parallel,并行,并行,,orca6_glossary_en_zh
+concept,computational cost,计算成本,计算成本,,orca6_glossary_en_zh
+concept,computation time,计算时间,计算时间,,orca6_glossary_en_zh
+concept,computational time,计算时间,计算时间,,orca6_glossary_en_zh
+concept,installation,安装,安装,,orca6_glossary_en_zh
+concept,structure,结构,结构,,orca6_glossary_en_zh
+concept,interaction,相互作用,相互作用,,orca6_glossary_en_zh
+concept,transformation,变换,变换,,orca6_glossary_en_zh
+concept,perturbation,微扰,微扰,,orca6_glossary_en_zh
+concept,algorithm,算法,算法,,orca6_glossary_en_zh
+concept,selection,选择,选择,,orca6_glossary_en_zh
+concept,mixing,混合,混合,,orca6_glossary_en_zh
+concept,angle,角度,角度,,orca6_glossary_en_zh
+concept,definition,定义,定义,,orca6_glossary_en_zh
+concept,reference,参考（基准）,参考,视语境可译基准或参考文献,orca6_glossary_en_zh
+concept,request,请求,请求,,orca6_glossary_en_zh
+concept,format,格式,格式,,orca6_glossary_en_zh
+concept,plot,绘图,绘图,,orca6_glossary_en_zh
+concept,root,根（本征解或对应的电子态；root 索引用于指定目标态）,根,本征解或对应的电子态；root 索引用于指定目标态,orca6_glossary_en_zh
+concept,roots,根（多个本征解或对应的电子态）,根,多个本征解或对应的电子态,orca6_glossary_en_zh
+concept,number of roots,根数（所求本征态数；是否包含基态取决于方法）,根数,所求本征态数；是否包含基态取决于方法,orca6_glossary_en_zh
+concept,number of electrons,电子数,电子数,,orca6_glossary_en_zh
+concept,number of atoms,原子数,原子数,,orca6_glossary_en_zh
+concept,IR,红外（光谱）,红外光谱,亦简称红外,orca6_glossary_en_zh
+concept,alpha,α（自旋函数/自旋轨道标签；通常对应自旋向上）,α,自旋函数/自旋轨道标签；通常对应自旋向上,orca6_glossary_en_zh
+concept,beta,β（自旋函数/自旋轨道标签；通常对应自旋向下）,β,自旋函数/自旋轨道标签；通常对应自旋向下,orca6_glossary_en_zh
+generic,sigma,σ,σ,,orca6_glossary_en_zh
+concept,queuing system,排队系统,排队系统,,orca6_additions
+concept,rotamers,旋转异构体,旋转异构体,,orca6_additions
+concept,dianion,双阴离子,双阴离子,,orca6_additions
+concept,low-lying excited states,低能激发态,低能激发态,,orca6_additions
+concept,picture change,表象变换（picture change）,表象变换,picture change,orca6_additions
+concept,state-specific,特定态（state-specific）,特定态,state-specific,orca6_additions
+concept,state-averaged,态平均（state-averaged）,态平均,state-averaged,orca6_additions
+concept,sum-over-states,态求和（sum-over-states）,态求和,sum-over-states,orca6_additions
+concept,symmetry-perfected geometry,经对称性完善的几何结构,经对称性完善的几何结构,,orca6_additions
+concept,vibronic spectra,电子振动光谱,电子振动光谱,,orca6_additions
+concept,master/slave concept,主/从（master/slave）概念,主/从概念,master/slave,orca6_additions
+orcaname,compound scripting language,compound 脚本语言（compound 不译）,compound 脚本语言,compound 不译,orca6_additions
+concept,double-hybrid functionals,双杂化（DH）泛函,双杂化泛函,简称 DH 泛函,orca6_additions
+concept,conical intersection,锥形交叉点,锥形交叉点,,orca6_additions
+concept,transition metal complex,过渡金属配合物,过渡金属配合物,,orca6_additions
+concept,scaling behavior,标度行为,标度行为,,orca6_additions
+concept,prefactor,前因子,前因子,已修复 ORCA 6 前导空格,orca6_additions
+concept,counterpoise correction,反校正（counterpoise 校正）,反校正,counterpoise 校正,orca6_additions
+concept,BB-CP,Boys–Bernardi 反校正（BB-CP）,Boys–Bernardi 反校正,BB-CP,orca6_additions
+concept,NICS,核独立化学屏蔽（NICS）,核独立化学屏蔽,NICS；正文按“化学屏蔽”处理,orca6_additions
+concept,dummy atoms,虚拟原子（dummy atoms）,虚拟原子,dummy atoms，区别于幽灵原子,orca6_additions
+concept,occupation number smearing,占据数展宽,占据数展宽,,orca6_additions
+concept,broken-symmetry solution,对称破缺解,对称破缺解,,orca6_additions
+concept,spin contamination,自旋污染,自旋污染,,orca6_additions
+concept,unrestricted corresponding orbitals,非限制性对应轨道（UCO）,非限制性对应轨道,UCO,orca6_additions
+concept,wall clock time,墙钟时间,墙钟时间,,orca6_additions
+concept,cavitation energy,空腔化能,空腔化能,,orca6_additions
+concept,switching function,切换函数,切换函数,,orca6_additions
+concept,outlying charge correction,外溢电荷校正,外溢电荷校正,,orca6_additions
+concept,Fockian,Fock 算符,Fock 算符,,orca6_additions
+concept,correlation consistent,相关一致（correlation consistent）,相关一致,correlation consistent,orca6_additions
+concept,decontracted,去收缩,去收缩,,orca6_additions
+concept,recontracted,重新收缩,重新收缩,,orca6_additions
+concept,minimally augmented,最小增广（ma- 基组）,最小增广,ma- 基组,orca6_additions
+concept,tight functions,紧致函数,紧致函数,,orca6_additions
+concept,polarization functions,极化函数,极化函数,,orca6_additions
+concept,primitive functions,原始函数（未收缩）,原始函数,未收缩基函数,orca6_additions
+concept,even-tempered,等比（even-tempered）,等比,even-tempered,orca6_additions
+concept,pivoted Cholesky decomposition,带主元的 Cholesky 分解,带主元的 Cholesky 分解,,orca6_additions
+concept,Coulomb metric,库仑度规,库仑度规,,orca6_additions
+concept,ansatz,拟设（ansatz）,拟设,ansatz,orca6_additions
+concept,Composite Methods (3c methods),组合方法（3c 方法）,组合方法,3c 方法,orca6_additions
+concept,formula tape,公式带（formula tape）,公式带,formula tape,orca6_additions
+concept,dressed,缀饰（dressed）,缀饰,dressed,orca6_additions
+concept,on-top pair density,on-top 对密度,on-top 对密度,,orca6_additions
+concept,spin-adaptation,自旋适配,自旋适配,,orca6_additions
+concept,range-separated hybrid functionals,范围分离杂化泛函,范围分离杂化泛函,,orca6_additions
+concept,opposite-spin,反自旋,反自旋,,orca6_additions
+concept,same-spin,同自旋,同自旋,,orca6_additions
+concept,size extensive,尺寸广延,尺寸广延,,orca6_additions
+concept,cardinal number,基数（zeta 基组级数）,基数,zeta 基组级数,orca6_additions
+concept,size consistency,尺寸一致性,尺寸一致性,,orca6_additions
+concept,internally contracted,内收缩（internally contracted）,内收缩,internally contracted,orca6_additions
+concept,Cluster in molecules,分子内簇（CIM）,分子内簇,CIM,orca6_additions
+concept,regularized MP2,正则化 MP2,正则化 MP2,,orca6_additions
+concept,spin-opposite-scaled,自旋相反分量标度（SOS）,自旋相反分量标度,SOS；按 r5 裁决统一译名，与 opposite-spin（反自旋）区分,orca6_additions
+concept,frozen core,冻结芯（FC）近似,冻结芯近似,FC 近似,orca6_additions
+concept,link atoms,连接原子（QM/MM）,连接原子,QM/MM,orca6_additions
+concept,improper dihedral,非正常二面角,非正常二面角,,orca6_additions
+concept,crossing hyperline,交叉超线,交叉超线,,orca6_additions
+concept,branching plane,分支平面,分支平面,,orca6_additions
+concept,trust radius,信任半径,信任半径,,orca6_additions
+concept,anharmonic,非谐,非谐,,orca6_additions
+concept,harmonic,简谐,简谐,,orca6_additions
+concept,mechanochemistry,力化学,力化学,,orca6_additions
+concept,bias potential,偏势,偏势,,orca6_additions
+concept,wall potential,壁势,壁势,,orca6_additions
+concept,host-guest,主客体（HOST/GUEST）,主客体,HOST/GUEST,orca6_additions
+concept,swarm intelligence,群体智能,群体智能,,orca6_additions
+concept,reactomer,反应异构体（reactomer）,反应异构体,reactomer,orca6_additions
+concept,string method,弦方法,弦方法,,orca6_additions
+concept,image-dependent pair potential,像点依赖对势（IDPP）,像点依赖对势,IDPP,orca6_additions
+concept,oscillator strength,振子强度,振子强度,,orca6_additions
+concept,length representation,长度表示,长度表示,,orca6_additions
+concept,velocity representation,速度表示,速度表示,,orca6_additions
+concept,pro-atomic density,前原子密度,前原子密度,,orca6_additions
+concept,free valence,自由价,自由价,,orca6_additions
+concept,root homing,根跟随（root homing）,根跟随,root homing,orca6_additions
+concept,left-hand/right-hand solutions,左解/右解,左解/右解,,orca6_additions
+concept,single-molecule magnet,单分子磁体（SMM）,单分子磁体,SMM,orca6_additions
+concept,blocking barrier,阻塞势垒,阻塞势垒,,orca6_additions
+concept,rotatory strength,旋光强度,旋光强度,,orca6_additions
+concept,avoided crossing,避免交叉,避免交叉,,orca6_additions
+concept,deformation density,形变密度,形变密度,,orca6_additions
+concept,metadynamics,元动力学,元动力学,,orca6_additions
+concept,restraint,限制（restraint，区别于约束 constraint）,限制,restraint，区别于约束 constraint,orca6_additions
+concept,MNDO,修正的忽略双原子重叠（MNDO）,修正的忽略双原子重叠,MNDO,orca6_additions
+concept,supercell,超胞,超胞,,orca6_additions
+concept,solution locking,解的锁定（锁定已收敛的解）,解的锁定,锁定已收敛的解,orca6_additions
+concept,nuclear pairs,原子核对,原子核对,,orca6_additions
+concept,functional translation,泛函转译（MC-PDFT）,泛函转译,MC-PDFT,orca6_additions
+concept,complex functional translation,复数泛函转译（MC-PDFT）,复数泛函转译,MC-PDFT,orca6_additions
+concept,diabatic state,透热态（diabatic state）,透热态,diabatic state，区别于非绝热,orca6_additions
+concept,diabatic coupling,透热态耦合（diabatic coupling）,透热态耦合,diabatic coupling,orca6_additions
+concept,conformational ensemble,构象系综,构象系综,,orca6_additions
+concept,real solid harmonic orbitals,实球谐轨道,实球谐轨道,,orca6_additions
+abbr,ACCCI,加速组态相互作用（ACCCI）,加速组态相互作用,Accelerated Configuration Interaction,orca7_appendix_glossary
+abbr,AO,原子轨道（AO）,原子轨道,Atomic Orbital,orca7_appendix_glossary
+abbr,AS,活性空间（AS）,活性空间,Active Space,orca7_appendix_glossary
+abbr,AVAS,原子价活性空间（AVAS）,原子价活性空间,Atomic Valence Active Space,orca7_appendix_glossary
+abbr,CAS-srDFT,完全活性空间短程密度泛函理论（CAS-srDFT）,完全活性空间短程密度泛函理论,Complete Active Space Short-Range Density Functional Theory,orca7_appendix_glossary
+abbr,cc-pVXZ,cc-pVXZ 基组（Dunning 相关一致极化价层 X 重 ζ 基组家族）,cc-pVXZ 基组,Dunning's Correlation Consistent Polarized Valence Basis Set Family of x-tuple Zeta Quality,orca7_appendix_glossary
+abbr,CFC,COSMO 精细空腔（CFC）,COSMO 精细空腔,COSMO Fine Cavity,orca7_appendix_glossary
+abbr,CFGCI,基于组态的组态相互作用（CFGCI）,基于组态的组态相互作用,Configuration-Based Configuration Interaction,orca7_appendix_glossary
+abbr,CISD,单双激发组态相互作用（CISD）,单双激发组态相互作用,Configuration Interaction with Singles and Doubles,orca7_appendix_glossary
+abbr,COSMO,类导体屏蔽模型（COSMO）,类导体屏蔽模型,Conductor-like Screening Model,orca7_appendix_glossary
+abbr,COSX,球链交换积分近似（COSX）,球链交换积分近似,Chain-of-Spheres for Exchange,orca7_appendix_glossary
+abbr,CSF-ROHF,任意组态态函数限制性开壳层 Hartree-Fock（CSF-ROHF）,任意组态态函数限制性开壳层 Hartree-Fock,Restricted Open-Shell Hartree-Fock for Arbitrary CSFs,orca7_appendix_glossary
+abbr,CSF-ROPT2,基于 CSF-ROHF 参考态的限制性开壳层二阶微扰理论（CSF-ROPT2）,基于 CSF-ROHF 参考态的限制性开壳层二阶微扰理论,Restricted Open-Shell Second-Order Perturbation Theory on a CSF-ROHF Reference；正文中通常保留 CSF-ROPT2,orca7_appendix_glossary
+abbr,CSFCI,基于组态态函数的组态相互作用（CSFCI）,基于组态态函数的组态相互作用,Configuration State Function Configuration Interaction,orca7_appendix_glossary
+abbr,DKH,Douglas–Kroll–Hess 相对论方法（DKH）,Douglas–Kroll–Hess 相对论方法,Douglas Kroll Hess,orca7_appendix_glossary
+abbr,DPCM,介电极化连续介质模型（DPCM）,介电极化连续介质模型,Dielectric Polarizable Continuum Model,orca7_appendix_glossary
+abbr,DROP,基于参考表面投影的离散化空腔方法（DROP）,基于参考表面投影的离散化空腔方法,Discretization via Reference-Onto-Surface Projection,orca7_appendix_glossary
+abbr,FB,Foster–Boys 轨道定域化（FB）,Foster–Boys 轨道定域化,Foster Boys Orbital Localization,orca7_appendix_glossary
+abbr,FMM,快速多极子方法（FMM）,快速多极子方法,Fast Multipole Method,orca7_appendix_glossary
+abbr,GMRES,广义最小残差法（GMRES）,广义最小残差法,Generalized Minimal Residual Method,orca7_appendix_glossary
+abbr,GOSTSHYP,GOSTSHYP（空腔表面镶嵌高斯势模拟静水压方法）,空腔表面镶嵌高斯势模拟静水压方法,Gaussians On Surface Tesserae Simulate Hydrostatic Pressure；正文中通常保留 GOSTSHYP,orca7_appendix_glossary
+abbr,GS-ROCIS,广义自旋限制性开壳层单激发组态相互作用（GS-ROCIS）,广义自旋限制性开壳层单激发组态相互作用,General-spin Restricted Open-Shell Configuration Interaction Singles,orca7_appendix_glossary
+abbr,GVPT2,广义振动二阶微扰理论（GVPT2）,广义振动二阶微扰理论,Generalized Vibrational Perturbation Theory of Second Order,orca7_appendix_glossary
+abbr,IAO,本征原子轨道（IAO）,本征原子轨道,Intrinsic Atomic Orbitals,orca7_appendix_glossary
+abbr,IBO,本征键轨道（IBO）,本征键轨道,Intrinsic Bond Orbitals,orca7_appendix_glossary
+abbr,IEF-PCM,积分方程形式极化连续介质模型（IEF-PCM）,积分方程形式极化连续介质模型,Integral Equation Formalism Polarizable Continuum Model,orca7_appendix_glossary
+abbr,iSwiG,改进的切换高斯离散化空腔（iSwiG）,改进的切换高斯离散化空腔,Improved Switching/Gaussian,orca7_appendix_glossary
+abbr,LMO,定域分子轨道（LMO）,定域分子轨道,Localized Molecular Orbital,orca7_appendix_glossary
+abbr,LPB,线性化 Poisson–Boltzmann（LPB）,线性化 Poisson–Boltzmann,Linearized Poisson–Boltzmann,orca7_appendix_glossary
+abbr,MOIST,MOIST（模块化开源隐式溶剂化工具包）,模块化开源隐式溶剂化工具包,Modular and Open-source Implicit Solvation Toolkit；正文中通常保留 MOIST,orca7_appendix_glossary
+abbr,MT,行进四面体（MT）,行进四面体,Marching Tetrahedra,orca7_appendix_glossary
+abbr,NLE,非局域静电模型（NLE）,非局域静电模型,Nonlocal Electrostatics,orca7_appendix_glossary
+abbr,OO,轨道优化（OO）,轨道优化,Orbital-optimized,orca7_appendix_glossary
+abbr,PBC,周期性边界条件（PBC）,周期性边界条件,Periodic Boundary Conditions,orca7_appendix_glossary
+abbr,PM,Pipek–Mezey 轨道定域化（PM）,Pipek–Mezey 轨道定域化,Pipek-Mezey Orbital Localization,orca7_appendix_glossary
+abbr,PP,赝势（PP）,赝势,Pseudopotential,orca7_appendix_glossary
+abbr,pV,压力–体积功（pV）,压力–体积功,Pressure–Volume Work,orca7_appendix_glossary
+abbr,RAS,限制活性空间（RAS）,限制活性空间,Restricted Active Space,orca7_appendix_glossary
+abbr,SAS,溶剂可及表面（SAS）,溶剂可及表面,Solvent-Accessible Surface,orca7_appendix_glossary
+abbr,SES,溶剂排阻表面（SES）,溶剂排阻表面,Solvent-Excluded Surface,orca7_appendix_glossary
+abbr,SLIC,溶剂化层界面条件（SLIC）,溶剂化层界面条件,Solvation-Layer Interface Condition；正文中通常保留 SLIC,orca7_appendix_glossary
+abbr,SS(V)PE,表面与体积极化静电模拟（SS(V)PE）,表面与体积极化静电模拟,Surface and Simulation of Volume Polarization for Electrostatics,orca7_appendix_glossary
+abbr,SSC,自旋–自旋耦合（SSC）,自旋–自旋耦合,Spin-Spin Coupling,orca7_appendix_glossary
+abbr,SvdW,光滑 van der Waals 表面（SvdW）,光滑 van der Waals 表面,Smooth van der Waals Surface,orca7_appendix_glossary
+abbr,UCO,非限制性对应轨道（UCO）,非限制性对应轨道,Unrestricted Corresponding Orbital,orca7_appendix_glossary
+abbr,vdW,范德华（vdW）,范德华,van der Waals,orca7_appendix_glossary
+abbr,WBO,Wiberg 键级（WBO）,Wiberg 键级,Wiberg Bond Order,orca7_appendix_glossary
+abbr,WFT,波函数理论（WFT）,波函数理论,Wave Function Theory,orca7_appendix_glossary
+abbr,XMCD,X 射线磁圆二色性（XMCD）,X 射线磁圆二色性,X-ray Magnetic Circular Dichroism,orca7_appendix_glossary
+abbr,XPS,X 射线光电子能谱（XPS）,X 射线光电子能谱,X-ray Photoelectron Spectroscopy,orca7_appendix_glossary
+abbr,ZPE,零点能（ZPE）,零点能,Zero-Point Energy,orca7_appendix_glossary
+orcaname,SURFF,SURFF（ORCA 7 通用力场，不译）,SURFF,"Simple, Universal and Robust Force Field，不译",orca7_features
+orcaname,LEDAW,LEDAW（局域能量分解自动化分析软件包，不译）,LEDAW,Integrated Software Suite with GUI for Automating LED Analysis，不译,orca7_features
+abbr,PSA,极性表面积（PSA）,极性表面积,Polar Surface Area,orca7_features
+abbr,DHS,Dewar–Healy–Stewart 方法（DHS）,Dewar–Healy–Stewart 方法,用于定位一阶鞍点/过渡态的双端括号法,orca7_features
+abbr,ROPT2,限制性开壳层二阶微扰理论（ROPT2）,限制性开壳层二阶微扰理论,Restricted Open-Shell Second-Order Perturbation Theory；正文中通常保留 ROPT2,orca7_features
+abbr,DFT/MRCI,密度泛函理论/多参考组态相互作用（DFT/MRCI）,密度泛函理论/多参考组态相互作用,Density Functional Theory / Multireference Configuration Interaction,orca7_features
+abbr,AC0,线性化绝热连接（AC0）,线性化绝热连接,Linearized Adiabatic Connection,orca7_features
+abbr,NEVPTS,单激发 N 电子价态微扰理论（NEVPTS）,单激发 N 电子价态微扰理论,N-Electron Valence State Perturbation Theory within Singles,orca7_features
+abbr,NEVPTX,任意阶 N 电子价态微扰理论（NEVPTX）,任意阶 N 电子价态微扰理论,Arbitrary-order NEVPT(SD) perturbation theory,orca7_features
+abbr,XHCFF,扩展静水压压缩力场（XHCFF）,扩展静水压压缩力场,eXtended Hydrostatic Compression Force Field,orca7_features
+orcaname,CrystalPrep,CrystalPrep（ORCA 晶体结构前处理工具，不译）,CrystalPrep,ORCA 晶体结构前处理与分层建模工具，不译,orca7_features
+orcaname,AutoDeltaSCF,AutoDeltaSCF（自动化 ΔSCF 光谱计算 Compound 类，不译）,AutoDeltaSCF,Compound 脚本中用于自动化 DeltaSCF 激发态光谱计算的类，不译,orca7_features
+abbr,DeltaSCF,ΔSCF 方法（DeltaSCF）,ΔSCF 方法,通过 SCF 收敛至非基态电子组态的激发态计算方法,orca7_features
+concept,Bubblepole,Bubblepole 近似（基于球形分区与层次多极展开的库仑近似）,Bubblepole 近似,缩写 BUPO；用于 COS-BUPO/J,orca7_features
+abbr,COS-BUPO/J,COS-BUPO/J（结合球链近似与 Bubblepole 多极展开的线性标度库仑积分方法）,COS-BUPO/J,ORCA 7 线性标度半数值库仑近似，不译,orca7_features
+orcaname,GARC,GARC（ORCA 广义收缩 ANO 基组家族，不译）,GARC,含 GARC-ANO(n)、GARC-nZ 等系列，主体名称不译,orca7_features
+abbr,RIC-MRCC,重整化内收缩多参考耦合簇（RIC-MRCC）,重整化内收缩多参考耦合簇,Renormalized Internally Contracted Multireference Coupled Cluster,orca7_features
+orcaname,r2SCAN,r2SCAN（正则化恢复 SCAN meta-GGA 泛函，不译）,r2SCAN,泛函名，不译；亦作 R2SCAN,orca7_features
+abbr,GPU,图形处理器（GPU）,图形处理器,Graphics Processing Unit；正文中通常保留 GPU,orca7_features
+orcaname,ORCA Python Interface,ORCA Python 接口（OPI）,ORCA Python 接口,缩写 OPI,orca7_features
+orcaname,SmartSCF,SmartSCF（ORCA 7 智能 SCF 求解器家族，不译）,SmartSCF,含 SmartSCF、SmartSCF(AH)、SmartSCF(BFGS)，不译,orca7_features
+abbr,RIJK,库仑与交换积分恒等算符分解近似（RIJK）,库仑与交换积分恒等算符分解近似,Resolution of the Identity for Coulomb (J) and Exchange (K),orca7_features
+orcaname,RITrafo,RITrafo（基于 RI 变换的分子轨道积分表示，不译）,RITrafo,ORCA RI-transformed MO integrals 模式，不译,orca7_features
+orcaname,Skala,Skala（Microsoft 交换相关泛函，不译）,Skala,Microsoft Skala 交换相关泛函，不译,orca7_features
+orcaname,cuEST,cuEST（NVIDIA GPU 加速电子结构积分库，不译）,cuEST,NVIDIA cuEST GPU 加速库，不译,orca7_features

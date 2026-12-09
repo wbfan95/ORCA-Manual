@@ -1,0 +1,255 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:2
+msgid "Conical Intersections"
+msgstr "锥形交叉点"
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:6
+#, python-brace-format
+msgid ""
+"The minima in the conical intersection seam-space between two states (named "
+"here I and J) can be found by using regular geometry optimization "
+"algorithms, except that the gradient to be optimized is "
+"{cite}`maeda_updated_2010`:"
+msgstr ""
+"两个态（此处记为 I 和 J）之间锥形交叉点缝隙空间中的极小值可以用常规的几何优化算法求得，只是待优化的梯度为 "
+"{cite}`maeda_updated_2010`："
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:8
+#, python-brace-format
+msgid "\\mathbf{g} = \\mathbf{g'}_{diff}  + \\mathbf{Pg}_{mean}"
+msgstr "\\mathbf{g} = \\mathbf{g'}_{diff}  + \\mathbf{Pg}_{mean}"
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:11
+#, python-brace-format
+msgid ""
+"where $\\mathbf{g'}_{diff} = 2(E_I-E_J)(\\partial E_I / \\partial q - "
+"\\partial E_J / \\partial q)$ is parallel to the gradient difference vector;"
+" $\\mathbf{g}_{mean}$ is the gradient mean and $\\mathbf{P}$ is a projection"
+" matrix that projects out the gradient difference ($\\mathbf{x}$) and non-"
+"adiabatic coupling ($\\mathbf{y}$) direction components:"
+msgstr ""
+"其中 $\\mathbf{g'}_{diff} = 2(E_I-E_J)(\\partial E_I / \\partial q - \\partial"
+" E_J / \\partial q)$ 平行于梯度差向量；$\\mathbf{g}_{mean}$ 是梯度平均值，$\\mathbf{P}$ "
+"是一个投影矩阵，它把梯度差（$\\mathbf{x}$）方向和非绝热耦合（$\\mathbf{y}$）方向的分量投影掉："
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:13
+#, python-brace-format
+msgid "\\mathbf{P} = \\mathbf{1} - \\mathbf{x x^T} - \\mathbf{y y^T}"
+msgstr "\\mathbf{P} = \\mathbf{1} - \\mathbf{x x^T} - \\mathbf{y y^T}"
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:17
+msgid ""
+"Now we have three approaches to solve this problem in ORCA, which are "
+"explained below."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:20
+msgid "Gradient Projection"
+msgstr "梯度投影"
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:22
+msgid ""
+"This is exactly what has been described above and will be chosen as default "
+"whenever NACMEs between I and J are available. It is in principle the "
+"fastest and most accurate method. It can be invoked by setting:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:30
+#, python-brace-format
+msgid ""
+"OBS.: Turning on the ETF (see Sec. "
+"{numref}`sec:spectroscopyproperties.tddft.nacmes.etf`) can improve the "
+"optimization when using the full Gradient Projection method."
+msgstr ""
+"注意：开启 ETF（见 {numref}`sec:spectroscopyproperties.tddft.nacmes.etf` "
+"节）可以在使用完整梯度投影方法时改善优化效果。"
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:33
+msgid "Gradient Projection Without NACME"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:35
+#, python-brace-format
+msgid ""
+"It is an approximation to the method above that one gets by completely "
+"neglecting the NACMEs. It is essentially equivalent to finding a surface "
+"crossing point and will not necessarily find minima inside the CI seam-"
+"space, although the final $\\Delta E_{IJ}$ should be zero."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:44
+msgid "Updated Branching Plane"
+msgstr "更新分支平面"
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:46
+#, python-brace-format
+msgid ""
+"Here the idea is to start from a guess NACME, which is any unit vector "
+"perpendicular to $\\mathbf{x}$, and do a progressive update on it, similar "
+"to the BFGS update on the Hessian {cite}`maeda_updated_2010`. The branching "
+"plane defined by $\\mathbf{x}$ and $\\mathbf{y}$ then becomes iteratively "
+"more accurate until convergence is achieved. It has been shown to be quite "
+"accurate and is the default whenever NACMEs are not available. It can be "
+"used with:"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:54
+#, python-brace-format
+msgid ""
+"Finally, the $\\Delta E_{IJ}$ energy threshold for the optimization can be "
+"altered with:"
+msgstr "最后，优化的 $\\Delta E_{IJ}$ 能量阈值可以通过以下方式修改："
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:63
+msgid "Example: CI Between Ground and Excited State"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:65
+msgid ""
+"As a further example for such an analysis we show the conical intersection "
+"optimization of the ground and first excited state of singlet ethylene."
+msgstr "作为此类分析的进一步示例，我们展示单重态乙烯的基态与第一激发态的锥形交叉点优化。"
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:68
+#, python-brace-format
+msgid ""
+"This is currently only available using TD-DFT and will be expanded in future"
+" versions. More details about the specific options are given in "
+"{ref}`sec:spectroscopyproperties.tddft`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:72
+msgid ""
+"Even though locating the CI of a TD-DFT excited state and the reference "
+"state is supported, it is not the recommended way of finding the ground-"
+"state/excited-state CI, because such CIs are not described properly by TD-"
+"DFT. In particular, TD-DFT even predicts the wrong dimensionality for the "
+"intersection space. Instead, it is advised to use SF-TD-DFT for this "
+"purpose, e.g. use the $T_1$ state as the reference state, and calculate both"
+" the $S_0$ and $S_1$ states as excited states. (*vide infra*)"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:89
+msgid ""
+"You can often use a structure between the optimized structures of both "
+"states for your CI optimization. If this doesn't work, you might try a scan "
+"to get a better initial guess."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:92
+#, python-brace-format
+msgid ""
+"The results of the CI optimization are given in the following output. The "
+"energy difference between the ground and excited state is printed as E diff."
+" (CI), being reasonably close for a conical intersection. For a description "
+"of the calculation of the non-adiabatic couplings at this geometry, see "
+"{numref}`sec:spectroscopyproperties.tddft.nacmes.numnacme`."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:153
+msgid "CI Minima Between Excited States"
+msgstr "激发态之间的 CI 极小值"
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:155
+msgid ""
+"In an analogous way, the conical intersection minima between two excited "
+"states can be requested by selecting both an `IROOT` and a `JROOT`, as shown"
+" below."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:176
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:181
+msgid "Simple input keywords for conical intersection optimizations."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:185
+#: ../../source/contents/structurereactivity/conicalintersections.md:200
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:186
+#: ../../source/contents/structurereactivity/conicalintersections.md:202
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:188
+msgid "`CI-OPT`"
+msgstr "`CI-OPT`"
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:189
+msgid "Activates conical-intersection optimization"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:196
+#, python-format
+msgid ""
+"`%conical` block input keywords for conical intersection optimizations."
+msgstr ""
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:201
+msgid "Option"
+msgstr "选项"
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:204
+msgid "`Method`"
+msgstr "`Method`"
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:205
+msgid "`Gradient_Projection` or `GP`"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:206
+msgid "Full gradient-projection approach; default when NACMEs are available"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:209
+msgid "`GP_NoNACME`"
+msgstr "`GP_NoNACME`"
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:210
+msgid "Gradient projection without NACMEs"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:213
+msgid "`UBP`"
+msgstr "`UBP`"
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:214
+msgid "Updated branching plane method; default when NACMEs are not available"
+msgstr ""
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:216
+msgid "`ETol`"
+msgstr "`ETol`"
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:217
+msgid "`<real>`"
+msgstr "`<real>`"
+
+#: ../../source/contents/structurereactivity/conicalintersections.md:218
+msgid "Energy threshold for the CI optimization"
+msgstr ""

@@ -1,0 +1,186 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/modelchemistries/caspt2.md:2
+msgid "Complete Active Space Peturbation Theory (CASPT2 and CASPT2-K)"
+msgstr "完全活性空间微扰理论（CASPT2 与 CASPT2-K）"
+
+#: ../../source/contents/modelchemistries/caspt2.md:6
+#, python-brace-format
+msgid ""
+"The fully internally contracted CASPT2 (FIC-CASPT2) approach is available "
+"with real, imaginary and IPEA "
+"shifts.{cite}`caspt2,caspt2Shift,caspt2IShift`. The ORCA implementation "
+"employs a reformulation of the CASPT2, that completely avoids the fourth "
+"order reduced density matrix, that would appear in the canonical "
+"implementation.{cite}`kollmar_d4efficient_2021` Some concepts are shared by "
+"a recent development reported by Sokolov and "
+"coworkers.{cite}`sokolov_mradc_2020` The modification allows calculations "
+"with large active spaces without approximating the results e.g. with the "
+"cumulant expansion."
+msgstr ""
+"完全内部收缩的 CASPT2（FIC-CASPT2）方法支持实数位移、虚数位移和 IPEA "
+"位移。{cite}`caspt2,caspt2Shift,caspt2IShift`。ORCA 的实现采用了对 CASPT2 "
+"的一种重新表述，完全避免了标准实现中会出现的四阶约化密度矩阵。{cite}`kollmar_d4efficient_2021` 其中一些概念与 "
+"Sokolov 及其合作者最近报道的一项进展是共通的。{cite}`sokolov_mradc_2020` "
+"这一改进使得在大活性空间中进行计算成为可能，而无需（例如用累积量展开）对结果进行近似。"
+
+#: ../../source/contents/modelchemistries/caspt2.md:17
+#, python-brace-format
+msgid ""
+"It should be noted that the IPEA shift in OpenMOLCAS slightly deviates from "
+"ORCA.{cite}`openmolcas2019`. Here, the IPEA shift, $\\lambda$, is added to "
+"the matrix elements of the internally contracted CSFs "
+"$\\Phi^{pr}_{qs}=E^p_qE^r_s|\\Psi^0>$ with the generalized Fock operator"
+msgstr ""
+"需要注意的是，OpenMOLCAS 中的 IPEA 位移与 ORCA 略有不同。{cite}`openmolcas2019`。此处，IPEA 位移 "
+"$\\lambda$ 被加到内部收缩 CSF $\\Phi^{pr}_{qs}=E^p_qE^r_s|\\Psi^0>$ 与广义 Fock "
+"算符之间的矩阵元上"
+
+#: ../../source/contents/modelchemistries/caspt2.md:22
+#, python-brace-format
+msgid ""
+"<\\Phi^{p'r'}_{q's'}|\\hat{F}|\\Phi^{pr}_{qs}>+=<\\Phi^{p'r'}_{q's'}|\\Phi^{pr}_{qs}>"
+" \\cdot \\frac{\\lambda}{2}\\cdot "
+"(4+\\gamma^p_p-\\gamma^q_q+\\gamma^r_r-\\gamma^s_s),"
+msgstr ""
+"<\\Phi^{p'r'}_{q's'}|\\hat{F}|\\Phi^{pr}_{qs}>+=<\\Phi^{p'r'}_{q's'}|\\Phi^{pr}_{qs}>"
+" \\cdot \\frac{\\lambda}{2}\\cdot "
+"(4+\\gamma^p_p-\\gamma^q_q+\\gamma^r_r-\\gamma^s_s),"
+
+#: ../../source/contents/modelchemistries/caspt2.md:24
+#, python-brace-format
+msgid ""
+"where $\\gamma^p_q=<\\Psi^0|E^p_q|\\Psi^0>$ is the expectation value of the "
+"spin-traced excitation operator.{cite}`caspt2ipea2` The labels p,q,r,s refer"
+" to general molecular orbitals (inactive, active and virtual). Irrespective "
+"of the ORCA implementation, the validity of the IPEA shift in general "
+"remains questionable and is thus by default disabled.{cite}`zobel_ipea_2016`"
+" ORCA features an alternative formulation, named **CASPT2-K**, that revises "
+"the zeroth order Hamiltonian itself.{cite}`caspt2k` Here, two additional "
+"Fock matrices are introduced for excitation classes that add or remove "
+"electrons from the active space. The new Fock matrices are derived from the "
+"generalized Koopmans' matrices corresponding to electron ionization and "
+"attachment processes. The resulting method is less prone to intruder states "
+"and the same time more accurate compared to the canonical CASPT2 approach. "
+"For more a detailed discussion, we refer to the paper by Kollmar et "
+"al.{cite}`caspt2k`"
+msgstr ""
+"式中 $\\gamma^p_q=<\\Psi^0|E^p_q|\\Psi^0>$ 是自旋求迹激发算符的期望值。{cite}`caspt2ipea2` "
+"标记 p、q、r、s 泛指一般分子轨道（非活性、活性和虚轨道）。撇开 ORCA 的实现不谈，IPEA "
+"位移的普遍有效性总体上仍存疑，因此默认情况下被禁用。{cite}`zobel_ipea_2016` ORCA 提供了一种名为 **CASPT2-K** "
+"的替代表述，它对零阶哈密顿量本身进行了修正。{cite}`caspt2k` 这里，针对向活性空间加入或从中移除电子的激发类，引入了两个额外的 Fock "
+"矩阵。新的 Fock 矩阵由对应于电子电离和电子附着过程的广义 Koopmans 矩阵导出。与标准 CASPT2 "
+"方法相比，所得方法更不容易出现侵入态，同时精度也更高。更详细的讨论请参阅 Kollmar 等人的论文。{cite}`caspt2k`"
+
+#: ../../source/contents/modelchemistries/caspt2.md:39
+msgid ""
+"CASPT2 and CASPT2-K belong to the same family of approaches as "
+"[NEVPT2](sec:modelchemistries.nevpt2).  Both methods are called in complete "
+"analogy to the FIC-NEVPT2 approach.  Note that the methodology can be "
+"combined with the [RI approximation](sec:modelchemistries.nevpt2.ri). "
+"However, unlike NEVPT2, the CASPT2 formulations require the storage of the "
+"entire wave function. Hence, the scope  of accessible systems is far more "
+"limited compared to the NEVPT2 implementation in ORCA. Below is concise "
+"[list with the accessible options](sec:modelchemistries.caspt2.keywords)."
+msgstr ""
+"CASPT2 和 CASPT2-K 与 [NEVPT2](sec:modelchemistries.nevpt2) "
+"属于同一类方法。这两种方法的调用方式与 FIC-NEVPT2 方法完全类似。请注意，该方法学可以与 [RI "
+"近似](sec:modelchemistries.nevpt2.ri) 结合使用。然而，与 NEVPT2 不同，CASPT2 "
+"的表述需要存储整个波函数。因此，与 ORCA 中的 NEVPT2 "
+"实现相比，可处理体系的范围要受限得多。下面是[可用选项的简要列表](sec:modelchemistries.caspt2.keywords)。"
+
+#: ../../source/contents/modelchemistries/caspt2.md:63
+msgid ""
+"CASPT2 can also be set using the simple keywords on top of any valid CASSCF "
+"input."
+msgstr "CASPT2 也可以在任何有效的 CASSCF 输入之上通过简单关键字来设置。"
+
+#: ../../source/contents/modelchemistries/caspt2.md:74
+msgid "Example Nitrogen molecule"
+msgstr "示例：氮分子"
+
+#: ../../source/contents/modelchemistries/caspt2.md:76
+#, python-brace-format
+msgid ""
+"In this short section, we add the CASPT2 results to the previously computed "
+"[NEVPT2 potential energy surface](sec:modelchemistries.nevpt2.n2)  of the "
+"N$_{2}$ molecule."
+msgstr ""
+"在这一小节中，我们把 CASPT2 的结果添加到之前为 N$_{2}$ 分子计算的 [NEVPT2 "
+"势能面](sec:modelchemistries.nevpt2.n2) 中。"
+
+#: ../../source/contents/modelchemistries/caspt2.md:100
+msgid ""
+"The CASPT2 output lists the settings prior to the computation. The printed "
+"reference weights should be checked. Small **reference weights** indicate "
+"intruder states. Along the lines, the program also prints the **smallest "
+"denominators** in the perturbation expression (highlighted in the snippet "
+"below). Small denominator may lead to intruder states."
+msgstr ""
+"CASPT2 "
+"输出会在计算前列出相关设置。应检查打印出的参考权重。较小的**参考权重**预示存在侵入态。同样地，程序还会打印微扰表达式中的**最小分母**（在下方的代码片段中高亮显示）。分母过小可能导致侵入态。"
+
+#: ../../source/contents/modelchemistries/caspt2.md:184
+#, python-brace-format
+msgid ""
+"Note that the program prints CASPT2-D results prior entering the CASPT2 "
+"iterations.{cite}`caspt2` In case of intruder states, the residual equation "
+"may not converge. The program will not abort. Hence, it is important to "
+"check convergence for every CASPT2 run. In this particular example with the "
+"small basis sets, there are no intruder states."
+msgstr ""
+"请注意，程序会在进入 CASPT2 迭代之前打印 CASPT2-D 结果。{cite}`caspt2` "
+"若存在侵入态，残差方程可能无法收敛。程序不会中止。因此，每次 CASPT2 计算都检查收敛性非常重要。在这个使用小基组的特定示例中，不存在侵入态。"
+
+#: ../../source/contents/modelchemistries/caspt2.md:193
+msgid ""
+"Potential Energy Surface of the N$_2$ molecule from CASSCF(6,6) and CASPT2 "
+"calculations (def2-SVP)."
+msgstr "由 CASSCF(6,6) 和 CASPT2 计算（def2-SVP）得到的 N$_2$ 分子势能面。"
+
+#: ../../source/contents/modelchemistries/caspt2.md:197
+#, python-brace-format
+msgid ""
+"The potential energy surface in {numref}`fig:caspt2scan` is indeed very "
+"similar to the FIC-NEVPT2 approach, which is more efficient (no iterations) "
+"and robust (absence of intruder states). The figure also shows the CASPT2-K "
+"results, which is typically a compromise between the two methods. As "
+"expected, the largest deviation from CASPT2 is observed at the dissociation "
+"limit, where the open shell character dominates the reference wave function."
+" In this example, the discrepancy between the three methods is rather "
+"subtle. However, the results may differ substantially on some challenging "
+"systems, such as Chromium dimer studied in the CASPT2-K publication. "
+"{cite}`caspt2k`. Despite its flaws, the CASPT2 method is of historical "
+"importance and remains a popular methodology. In the future we might "
+"consider further extension such as the (X)MS-CASPT2.{cite}`xmscaspt2`"
+msgstr ""
+"{numref}`fig:caspt2scan` 中的势能面确实与 FIC-NEVPT2 "
+"方法的结果非常相似，后者更高效（无需迭代）也更稳健（不存在侵入态）。图中还给出了 CASPT2-K 的结果，它通常介于两种方法之间。正如预期，与 "
+"CASPT2 "
+"的最大偏差出现在解离极限处，此时开壳层特性在参考波函数中占主导。在本例中，三种方法之间的差异相当细微。然而，在一些具有挑战性的体系上，结果可能差别很大，例如"
+" CASPT2-K 论文中研究的铬二聚体。{cite}`caspt2k`。尽管存在缺陷，CASPT2 "
+"方法仍具有重要的历史意义，并且至今仍被广泛使用。未来我们可能会考虑进一步的扩展，例如 (X)MS-CASPT2。{cite}`xmscaspt2`"
+
+#: ../../source/contents/modelchemistries/caspt2.md:212
+msgid "Keywords"
+msgstr "关键字"

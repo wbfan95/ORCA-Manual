@@ -1,0 +1,1664 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/modelchemistries/mreom.md:5
+msgid "Multireference Equation of Motion Coupled-Cluster (MR-EOM-CC)"
+msgstr "多参考运动方程耦合簇（MR-EOM-CC）"
+
+#: ../../source/contents/modelchemistries/mreom.md:7
+#, python-brace-format
+msgid ""
+"The Multireference Equation of Motion Coupled-Cluster (MR-EOM-CC ) "
+"methodology "
+"{cite}`datta2011pICMRCC,datta2012mreom,demel2013mreom,nooijen2014mreom,huntington2015mreom_orb_select,huntington2015mreom_bench`"
+" has been implemented in ORCA. The strength of the MR-EOM-CC  methodology "
+"lies in its ability to calculate many excited states from a single state-"
+"averaged CASSCF solution, for which only a single set of amplitudes needs to"
+" be solved and the final transformed Hamiltonian is diagonalized over a "
+"small manifold of excited states only through an uncontracted MRCI problem. "
+"Hence, a given MR-EOM-CC  calculation involves three steps, performed by "
+"three separate modules in ORCA :"
+msgstr ""
+"多参考运动方程耦合簇（MR-EOM-CC）方法 "
+"{cite}`datta2011pICMRCC,datta2012mreom,demel2013mreom,nooijen2014mreom,huntington2015mreom_orb_select,huntington2015mreom_bench`"
+" 已在 ORCA 中实现。MR-EOM-CC 方法的优势在于能够从单个态平均 CASSCF "
+"解出发计算大量激发态：只需求解一组振幅，而最终的变换哈密顿量仅在一个较小的激发态流形上通过非收缩 MRCI 问题进行对角化。因此，一次 MR-EOM-"
+"CC 计算包含三个步骤，由 ORCA 中三个独立的模块完成："
+
+#: ../../source/contents/modelchemistries/mreom.md:9
+msgid "a state-averaged CASSCF calculation (CASSCF module),"
+msgstr "一次态平均 CASSCF 计算（CASSCF 模块），"
+
+#: ../../source/contents/modelchemistries/mreom.md:11
+msgid ""
+"the solution of amplitude equations and the calculation of the elements of "
+"the similarity transformed Hamiltonians (MDCI module),"
+msgstr "求解振幅方程并计算各相似变换哈密顿量的矩阵元（MDCI 模块），"
+
+#: ../../source/contents/modelchemistries/mreom.md:14
+msgid ""
+"and the uncontracted MRCI diagonalization of the final similarity "
+"transformed Hamiltonian (MRCI module)."
+msgstr "以及对最终的相似变换哈密顿量进行非收缩 MRCI 对角化（MRCI 模块）。"
+
+#: ../../source/contents/modelchemistries/mreom.md:17
+#, python-brace-format
+msgid ""
+"The current implementation allows for MR-EOM-T|T$^{\\dagger}$-h-v, MR-"
+"EOM-T|T$^{\\dagger}$|SXD-h-v and MR-EOM-T|T$^{\\dagger}$|SXD|U-h-v "
+"calculations. A more detailed description of these methods and the available"
+" input parameters will be given in "
+"Sec. {numref}`sec:modelchemistries.mreom.details`. We also note that the "
+"theoretical details underlying these methods can be found in "
+"Ref. {cite}`huntington2015mreom_bench`. In "
+"Sec. {numref}`sec:modelchemistries.mreom.calc.sacas`, we will discuss a "
+"strategy for the selection of the state-averaged CAS and other steps for "
+"setting up an MR-EOM-CC  calculation in more detail. Furthermore, we will "
+"discuss how spin-orbit coupling effects can be included in MR-EOM-CC  "
+"calculations, a projection scheme to aid with convergence difficulties in "
+"the iteration of the $T$ amplitude equations, an orbital selection scheme to"
+" reduce the size of the inactive core and virtual subspaces in the "
+"calculation of excitation energies and a strategy for obtaining nearly size-"
+"consistent results in MR-EOM-CC The purpose of this section is simply to "
+"provide a simple example which illustrates the most basic usage of the MR-"
+"EOM-CC  implementation in ORCA."
+msgstr ""
+"当前实现支持 MR-EOM-T|T$^{\\dagger}$-h-v、MR-EOM-T|T$^{\\dagger}$|SXD-h-v 和 MR-"
+"EOM-T|T$^{\\dagger}$|SXD|U-h-v 计算。这些方法及可用输入参数的更详细描述将在第 "
+"{numref}`sec:modelchemistries.mreom.details` 节中给出。我们还指出，这些方法的理论细节可参见文献 "
+"{cite}`huntington2015mreom_bench`。在第 "
+"{numref}`sec:modelchemistries.mreom.calc.sacas` 节中，我们将更详细地讨论态平均 CAS "
+"的选择策略以及建立 MR-EOM-CC 计算的其他步骤。此外，我们还将讨论如何在 MR-EOM-CC 计算中包含自旋轨道耦合效应、帮助解决 $T$ "
+"振幅方程迭代中收敛困难的投影方案、在激发能计算中缩减非活性芯空间和虚空间大小的轨道选择方案，以及在 MR-EOM-CC "
+"中获得近乎尺寸一致结果的策略。本节的目的仅在于提供一个简单示例，以说明 ORCA 中 MR-EOM-CC 实现的最基本用法。"
+
+#: ../../source/contents/modelchemistries/mreom.md:20
+msgid "A Simple MR-EOM-CC  Calculation"
+msgstr "一个简单的 MR-EOM-CC 计算"
+
+#: ../../source/contents/modelchemistries/mreom.md:22
+#, python-brace-format
+msgid ""
+"Let us consider an MR-EOM-T|T$^{\\dagger}$|SXD|U-h-v calculation on "
+"formaldehyde. An MR-EOM-T|T$^{\\dagger}$|SXD|U-h-v calculation is specified "
+"via the `MR-EOM` keyword along with the specification of a state-averaged "
+"CASSCF calculation (i.e. CASSCF(nel, norb) calculation with the number of "
+"roots of each multiplicity to be included in the state-averaging for the "
+"reference state) and the number of desired roots in each multiplicity block "
+"for the final MRCI diagonalization. We note that the CASSCF module is "
+"described in section {numref}`sec:modelchemistries.casscf` and that a "
+"description of the MRCI module is given in "
+"section {numref}`sec:modelchemistries.mrci`. Here, we have a state-averaged "
+"CAS(6,4) calculation, comprised of 3 singlets and 3 triplets and we request "
+"6 singlet roots and 6 triplet roots in our final MRCI diagonalization "
+"(i.e. the roots to be computed in the MR-EOM-T|T$^{\\dagger}$|SXD|U-h-v "
+"calculation):"
+msgstr ""
+"让我们考虑针对甲醛的 MR-EOM-T|T$^{\\dagger}$|SXD|U-h-v 计算。MR-"
+"EOM-T|T$^{\\dagger}$|SXD|U-h-v 计算通过 `MR-EOM` 关键字指定，同时需要指定一个态平均 CASSCF 计算（即 "
+"CASSCF(nel, norb) 计算，其中给出参考态态平均中每个自旋多重度应包含的根数）以及最终 MRCI "
+"对角化中每个多重度块所需计算的根数。CASSCF 模块在第 {numref}`sec:modelchemistries.casscf` "
+"节中描述，MRCI 模块的描述见第 {numref}`sec:modelchemistries.mrci` 节。这里，我们进行一个由 3 个单重态和 3"
+" 个三重态组成的态平均 CAS(6,4) 计算，并在最终 MRCI 对角化中请求 6 个单重态根和 6 个三重态根（即在 MR-"
+"EOM-T|T$^{\\dagger}$|SXD|U-h-v 计算中要计算的根）："
+
+#: ../../source/contents/modelchemistries/mreom.md:58
+#, python-brace-format
+msgid ""
+"One can alternatively perform an MR-EOM-T|T$^{\\dagger}$-h-v or MR-"
+"EOM-T|T$^{\\dagger}$|SXD-h-v calculation by replacing the `MR-EOM` keyword, "
+"in the first line of the input above, by `MR-EOM-T|Td` or `MR-EOM-T|Td|SXD`,"
+" respectively. Namely, replacing the first line of the input above with"
+msgstr ""
+"也可以将上面输入第一行中的 `MR-EOM` 关键字分别替换为 `MR-EOM-T|Td` 或 `MR-EOM-T|Td|SXD`，从而进行 MR-"
+"EOM-T|T$^{\\dagger}$-h-v 或 MR-EOM-T|T$^{\\dagger}$|SXD-h-v 计算。即，将上面输入的第一行替换为"
+
+#: ../../source/contents/modelchemistries/mreom.md:68
+#, python-brace-format
+msgid "runs the MR-EOM-T|T$^{\\dagger}$-h-v calculation, while"
+msgstr "即可运行 MR-EOM-T|T$^{\\dagger}$-h-v 计算，而"
+
+#: ../../source/contents/modelchemistries/mreom.md:74
+#, python-brace-format
+msgid "runs the MR-EOM-T|T$^{\\dagger}$|SXD-h-v calculation."
+msgstr "则运行 MR-EOM-T|T$^{\\dagger}$|SXD-h-v 计算。"
+
+#: ../../source/contents/modelchemistries/mreom.md:76
+#, python-brace-format
+msgid ""
+"The final MRCI diagonalization manifold includes 2h1p, 1h1p, 2h, 1h and 1p "
+"excitations in MR-EOM-T|T$^{\\dagger}$-h-v calculations, 2h, 1p and 1h "
+"excitations in MR-EOM-T|T$^{\\dagger}$|SXD-h-v calculations and 1h and 1p "
+"excitations in MR-EOM-T|T$^{\\dagger}$|SXD|U-h-v calculations. Note that in "
+"the `%mdci` block, we have set the convergence tolerance (`STol`) for the "
+"residual equations for the amplitudes to $10^{-7}$, as this default value is"
+" overwritten with the usage of the `TightSCF`, `VeryTightSCF`, etc. "
+"keywords. It is always important to inspect the values of the largest $T$, "
+"$S$ (here, we use $S$ to denote the entire set of $S$, $X$ and $D$ "
+"amplitudes) and $U$ amplitudes. If there are amplitudes that are large "
+"(absolute values $> 0.15$), the calculated results should be regarded with "
+"suspicion. For the above calculation, we obtain:"
+msgstr ""
+"在 MR-EOM-T|T$^{\\dagger}$-h-v 计算中，最终的 MRCI 对角化流形包含 2h1p、1h1p、2h、1h 和 1p 激发；在"
+" MR-EOM-T|T$^{\\dagger}$|SXD-h-v 计算中包含 2h、1p 和 1h 激发；而在 MR-"
+"EOM-T|T$^{\\dagger}$|SXD|U-h-v 计算中仅包含 1h 和 1p 激发。请注意，在 `%mdci` "
+"块中，我们将振幅残差方程的收敛容差（`STol`）设为 $10^{-7}$，因为使用 `TightSCF`、`VeryTightSCF` "
+"等关键字会覆盖该默认值。检查最大的 $T$、$S$（这里我们用 $S$ 表示 $S$、$X$ 和 $D$ 振幅的全体）和 $U$ "
+"振幅的值始终很重要。如果存在较大的振幅（绝对值 $> 0.15$），则应对计算结果持怀疑态度。对于上述计算，我们得到："
+
+#: ../../source/contents/modelchemistries/mreom.md:111
+msgid "for the $T$ amplitudes,"
+msgstr "以上为 $T$ 振幅的结果，"
+
+#: ../../source/contents/modelchemistries/mreom.md:135
+msgid "for the $S$ amplitudes, and"
+msgstr "以上为 $S$ 振幅的结果，而"
+
+#: ../../source/contents/modelchemistries/mreom.md:159
+#, python-brace-format
+msgid ""
+"for the $U$ amplitudes. Hence, one can see that there are no unusually large"
+" amplitudes for this calculation. **We note that there can be convergence "
+"issues with the $\\boldsymbol{T}$ amplitude iterations and that in such "
+"cases, the flag:**"
+msgstr ""
+"以上为 $U$ 振幅的结果。因此可以看出，该计算中没有异常大的振幅。**需要指出，$\\boldsymbol{T}$ "
+"振幅迭代可能出现收敛问题，此时应将如下标志：**"
+
+#: ../../source/contents/modelchemistries/mreom.md:168
+#, python-brace-format
+msgid ""
+"**should be added to the `%mdci` block.** The convergence issues are caused "
+"by the presence of nearly singular $T_2$ amplitudes and setting the "
+"`DoSingularPT` flag to `true` activates a procedure which projects out the "
+"offending amplitudes (in each iteration) and replaces them by suitable "
+"perturbative amplitudes. For more information, see the examples in section "
+"{numref}`sec:modelchemistries.mreom.singularpt`."
+msgstr ""
+"**添加到 `%mdci` 块中。** 收敛问题由近奇异的 $T_2$ 振幅引起；将 `DoSingularPT` 标志设为 `true` "
+"会激活一个过程，该过程（在每次迭代中）投影去除有问题的振幅，并用适当的微扰振幅代替它们。更多信息请参见第 "
+"{numref}`sec:modelchemistries.mreom.singularpt` 节中的示例。"
+
+#: ../../source/contents/modelchemistries/mreom.md:175
+#, python-brace-format
+msgid ""
+"After the computation of the amplitudes and the elements of the similarity "
+"transformed Hamiltonians, within the MDCI module, the calculation enters the"
+" MRCI module. For a complete, step by step description of the output of an "
+"MRCI calculation, we refer the reader to the example described in section "
+"{numref}`sec:modelchemistries.mrci.example`. Let us first focus on the "
+"results for the singlet states (`CI-BLOCK 1`). Following the convergence of "
+"the Davidson diagonalization (default) or DIIS procedure, the following "
+"results of the MRCI calculation for the singlet states are printed:"
+msgstr ""
+"在 MDCI 模块中完成振幅和各相似变换哈密顿量矩阵元的计算之后，计算进入 MRCI 模块。关于 MRCI 计算输出的完整逐步描述，请读者参考第 "
+"{numref}`sec:modelchemistries.mrci.example` 节中描述的示例。我们首先关注单重态（`CI-BLOCK "
+"1`）的结果。在 Davidson 对角化（默认）或 DIIS 过程收敛之后，将打印出 MRCI 计算对单重态的如下结果："
+
+#: ../../source/contents/modelchemistries/mreom.md:236
+#, python-brace-format
+msgid ""
+"For each state, the total energy is given in $E_\\text{h}$; the weight of "
+"the reference configurations (`RefWeight`) in the given state is provided, "
+"and the energy differences from the lowest lying state are given in eV and "
+"cm$^{-1}$. Also, in each case, the weights and a description of the "
+"configurations which contribute most strongly to the given state are also "
+"provided. See section {numref}`sec:modelchemistries.mrci.example` for a "
+"discussion of the notation that is used for the description of the various "
+"configurations. To avoid confusion, we note that in the literature "
+"concerning the MR-EOM methodology "
+"{cite}`datta2012mreom,demel2013mreom,nooijen2014mreom,huntington2015mreom_orb_select,huntington2015mreom_bench,liu2015mreom_bench,liu2015mreom_bench_SOC`,"
+" the term \"%active\" is used to denote the reference weight multiplied by "
+"100%. In general, `RefWeight ` should be $> 0.9$, such that the states are "
+"dominated by reference space configurations. This criterion is satisfied for"
+" the first three states and the reference weight of the fourth state is "
+"sufficiently close to $0.9$. **However, the reference weights of the two "
+"higher lying states (especially state 4) are too small and these states "
+"should be discarded as the resulting energies will be inaccurate "
+"(i.e. states with significant contributions from configurations outside the "
+"reference space cannot be treated accurately)** ."
+msgstr ""
+"对每个态，总能量以 $E_\\text{h}$ 给出；同时提供该态中参考组态的权重（`RefWeight`），并以 eV 和 cm$^{-1}$ "
+"给出与最低能态的能量差。此外，每种情况下还提供对该态贡献最大的组态的权重和描述。关于描述各种组态所用记号的讨论，请参见第 "
+"{numref}`sec:modelchemistries.mrci.example` 节。为避免混淆，我们指出，在有关 MR-EOM 方法的文献 "
+"{cite}`datta2012mreom,demel2013mreom,nooijen2014mreom,huntington2015mreom_orb_select,huntington2015mreom_bench,liu2015mreom_bench,liu2015mreom_bench_SOC`"
+" 中，术语 \"%active\" 用于表示参考权重乘以 100%。一般而言，`RefWeight ` 应 $> "
+"0.9$，使各态以参考空间组态为主。前三个态满足该判据，第四个态的参考权重也足够接近 $0.9$。**然而，两个较高能态（尤其是态 "
+"4）的参考权重过小，这些态应被舍弃，因为由此得到的能量将不准确（即，对来自参考空间之外组态有显著贡献的态无法准确处理）**。"
+
+#: ../../source/contents/modelchemistries/mreom.md:256
+msgid ""
+"In the case of the triplet states (`CI-BLOCK 2`), we obtain the following "
+"results:"
+msgstr "对于三重态（`CI-BLOCK 2`），我们得到如下结果："
+
+#: ../../source/contents/modelchemistries/mreom.md:299
+msgid ""
+"Here, we see that the first three states have reference weights which are $>"
+" 0.9$, while the reference weights of the final three states are well below "
+"that threshold. Hence, the latter three states should be discarded from any "
+"meaningful analysis."
+msgstr "这里我们看到，前三个态的参考权重 $> 0.9$，而最后三个态的参考权重远低于该阈值。因此，后三个态应从任何有意义的分析中舍弃。"
+
+#: ../../source/contents/modelchemistries/mreom.md:304
+msgid ""
+"Following the printing of the CI results for the final CI block, the states "
+"are ordered according to increasing energy and the vertical transition "
+"energies are printed:"
+msgstr "在打印完最终 CI 块的 CI 结果之后，各态按能量递增的顺序排列，并打印垂直跃迁能："
+
+#: ../../source/contents/modelchemistries/mreom.md:330
+msgid ""
+"Furthermore, following the generation of the (approximate) densities, the "
+"absorption and CD spectra are printed:"
+msgstr "此外，在生成（近似）密度之后，将打印吸收光谱和圆二色谱："
+
+#: ../../source/contents/modelchemistries/mreom.md:365
+msgid ""
+"It is important to note that the transition moments and oscillator strengths"
+" (and state dipole moments) have been blindly computed by the MRCI module "
+"and currently, no effort has been made to include the effects of the various"
+" similarity transformations in the evaluation of these quantities. Hence "
+"these quantities are only approximate and should only be used as a "
+"qualitative aid to determine which states are dipole allowed or forbidden. "
+"Furthermore, since the calculated densities are approximate, so are the "
+"results of the population analysis that are printed before the absorption "
+"and CD spectra."
+msgstr ""
+"需要特别注意的是，跃迁矩和振子强度（以及各态的偶极矩）是由 MRCI "
+"模块盲目计算的，目前尚未做出任何努力在这些量的求值中包含各种相似变换的影响。因此，这些量只是近似的，仅应用作判断哪些态为偶极允许或偶极禁阻的定性辅助手段。此外，由于计算的密度是近似的，在吸收光谱和圆二色谱之前打印的布居分析结果同样是近似的。"
+
+#: ../../source/contents/modelchemistries/mreom.md:376
+msgid ""
+"While both the CASSCF and MRCI modules can make use of spatial point-group "
+"symmetry to some extent, the MR-EOM-CC  implementation is currently limited "
+"to calculations in $C_1$ symmetry."
+msgstr ""
+"尽管 CASSCF 和 MRCI 模块都可在一定程度上利用空间点群对称性，但 MR-EOM-CC 实现目前仅限于 $C_1$ 对称性下的计算。"
+
+#: ../../source/contents/modelchemistries/mreom.md:382
+msgid "Capabilities"
+msgstr "功能"
+
+#: ../../source/contents/modelchemistries/mreom.md:384
+#, python-brace-format
+msgid ""
+"The MR-EOM-CC  methodology can be used to calculate a desired number of "
+"states for both closed- and open-shell systems from a single state-averaged "
+"CASSCF solution. Currently, the approach is limited to serial calculations "
+"and to smaller systems in smaller active spaces. One should be aware that in"
+" the most cost-effective MR-EOM-T|T$^{\\dagger}$|SXD|U-h-v approach "
+"(i.e. the smallest diagonalization manifold), an MRCI diagonalization is "
+"performed over all 1h and 1p excited configurations out of the CAS, which "
+"will inevitably limit the size of the initial CAS which can be used. We have"
+" also implemented an orbital selection scheme which can be used to reduce "
+"the size of the inactive core and virtual subspaces in the calculation of "
+"excitation energies, and this can be employed to extend the applicability of"
+" the approach to larger systems. The current implementation can also be used"
+" in conjunction with the spin-orbit coupling submodule "
+"({ref}`sec:modelchemistries.mrci.soc`) of the MRCI module to calculate spin-"
+"orbit coupling effects in MR-EOM-CC  calculations to first order. These and "
+"other features of the current implementation will be discussed in "
+"{ref}`sec:modelchemistries.mreom.details`."
+msgstr ""
+"MR-EOM-CC 方法可用于从单个态平均 CASSCF "
+"解出发，为闭壳层和开壳层体系计算所需数目的态。目前，该方法仅限于串行计算以及较小活性空间中的较小体系。应当注意，在性价比最高的 MR-"
+"EOM-T|T$^{\\dagger}$|SXD|U-h-v 方法（即对角化流形最小）中，MRCI 对角化要在 CAS 之外的所有 1h 和 1p "
+"激发组态上进行，这将不可避免地限制可采用的初始 CAS "
+"的大小。我们还实现了一种轨道选择方案，可用于在激发能计算中缩减非活性芯空间和虚空间的大小，从而将该方法的适用范围扩展到更大的体系。当前实现还可以与 "
+"MRCI 模块的自旋轨道耦合子模块（{ref}`sec:modelchemistries.mrci.soc`）结合使用，以在 MR-EOM-CC "
+"计算中一阶地计算自旋轨道耦合效应。当前实现的这些及其他特性将在 {ref}`sec:modelchemistries.mreom.details` "
+"中讨论。"
+
+#: ../../source/contents/modelchemistries/mreom.md:404
+#: ../../source/contents/modelchemistries/mreom.md:1866
+msgid "Perturbative MR-EOM-CCPT"
+msgstr "微扰 MR-EOM-CCPT"
+
+#: ../../source/contents/modelchemistries/mreom.md:406
+#, python-brace-format
+msgid ""
+"The MR-EOM-CC  family of methods now also features an almost fully "
+"perturbative approach called MR-EOM-T {cite}`Lechner2021`. This method "
+"shares the features of the MR-EOM-CC  parent method while using non-"
+"iterative perturbative estimates for the $\\hat T$ and $\\hat S,\\hat "
+"X,\\hat D$ amplitudes. This slightly reduces the accuracy compared to "
+"iterative MR-EOM-CC  while reducing runtime. Furthermore, convergence issues"
+" due to nearly singular $\\hat T$ and $\\hat S,\\hat X,\\hat D$ amplitudes "
+"cannot occur anymore."
+msgstr ""
+"MR-EOM-CC 方法家族现在还提供了一种几乎完全微扰式的方法，称为 MR-EOM-T {cite}`Lechner2021`。该方法具有 MR-"
+"EOM-CC 母方法的特性，同时对 $\\hat T$ 和 $\\hat S,\\hat X,\\hat D$ 振幅采用非迭代的微扰估算。与迭代 MR-"
+"EOM-CC 相比，这会略微降低精度，但缩短了运行时间。此外，由近奇异的 $\\hat T$ 和 $\\hat S,\\hat X,\\hat D$ "
+"振幅引起的收敛问题也不会再出现。"
+
+#: ../../source/contents/modelchemistries/mreom.md:415
+msgid ""
+"This method can be invoked by adding the keyword `DoMREOM_MRPT True` to the "
+"`%mdci` block."
+msgstr "通过在 `%mdci` 块中添加关键字 `DoMREOM_MRPT True` 即可调用该方法。"
+
+#: ../../source/contents/modelchemistries/mreom.md:419
+msgid ""
+"Details on the Multireference Equation of Motion Coupled-Cluster (MR-EOM-CC "
+") Theory"
+msgstr "多参考运动方程耦合簇（MR-EOM-CC）理论细节"
+
+#: ../../source/contents/modelchemistries/mreom.md:421
+#, python-brace-format
+msgid ""
+"In analogy with single reference EOM-CC and STEOM-CC (see "
+"sections {numref}`sec:spectroscopyproperties.eom` "
+"and {numref}`sec:spectroscopyproperties.steom`), Multireference Equation of "
+"Motion Coupled-Cluster (MR-EOM-CC ) "
+"theory {cite}`datta2011pICMRCC,datta2012mreom,demel2013mreom,nooijen2014mreom,huntington2015mreom_orb_select,huntington2015mreom_bench`"
+" can be viewed a transform and diagonalize approach to molecular electronic "
+"structure theory. An MR-EOM-CC  calculation involves a single state-averaged"
+" CASSCF calculation, incorporating a few low-lying states and the solution "
+"of a single set of cluster amplitudes, which define a sequence of "
+"similarity-transformed Hamiltonians. The ultimate goal of these many-body "
+"transformations is to effectively decouple the CAS configurations from "
+"important excited configurations (e.g., 2p2h, 2p1h, 1p1h, etc.) which "
+"comprise the first-order interacting space. Through the definition of "
+"suitable cluster operators, in each of the transformations, most of these "
+"excitations can be included in an internally contracted fashion. Hence, the "
+"resulting final transformed Hamiltonian can be diagonalized over a small "
+"subspace of the original first-order interacting space to gain access to "
+"many electronic states. As discussed in section "
+"{numref}`sec:modelchemistries.mreom`, the MR-EOM-CC  implementation in ORCA "
+"therefore makes use of the CASSCF module (to obtain the state-averaged "
+"CASSCF reference), the MDCI module for the solution of the amplitude "
+"equations and the calculation of the elements of the various similarity "
+"transformed Hamiltonians and the MRCI module for the diagonalization of the "
+"final transformed Hamiltonian. Some desirable features of this methodology "
+"are:"
+msgstr ""
+"与单参考 EOM-CC 和 STEOM-CC 类似（分别见第 {numref}`sec:spectroscopyproperties.eom` 节和第 "
+"{numref}`sec:spectroscopyproperties.steom` 节），多参考运动方程耦合簇（MR-EOM-CC）理论 "
+"{cite}`datta2011pICMRCC,datta2012mreom,demel2013mreom,nooijen2014mreom,huntington2015mreom_orb_select,huntington2015mreom_bench`"
+" 可视为分子电子结构理论中的一种“变换并对角化”方法。一次 MR-EOM-CC 计算包含一次态平均 CASSCF "
+"计算（纳入少数低能态）以及单组簇振幅的求解，这些簇振幅定义了一系列相似变换哈密顿量。这些多体变换的最终目标是有效地使 CAS "
+"组态与构成一阶相互作用空间的重要激发组态（如 2p2h、2p1h、1p1h "
+"等）解耦。通过定义合适的簇算符，在每次变换中，这些激发中的大多数都能以内收缩的方式被包含。因此，最终得到的变换哈密顿量可以在原始一阶相互作用空间的一个小子空间上对角化，从而获得许多电子态。如第"
+" {numref}`sec:modelchemistries.mreom` 节所述，ORCA 中的 MR-EOM-CC 实现因此利用 CASSCF "
+"模块（获得态平均 CASSCF 参考）、MDCI 模块（求解振幅方程并计算各相似变换哈密顿量的矩阵元）以及 MRCI "
+"模块（对最终变换哈密顿量进行对角化）。该方法的一些理想特性如下："
+
+#: ../../source/contents/modelchemistries/mreom.md:423
+msgid ""
+"Many states can be obtained through the diagonalization of a similarity "
+"transformed Hamiltonian over a compact diagonalization manifold (e.g. the "
+"final diagonalization space in MR-EOM-T|T$^\\dagger$|SXD|U only includes the"
+" CAS configurations and 1h and 1p configurations)."
+msgstr ""
+"通过在紧凑的对角化流形上对相似变换哈密顿量进行对角化，可以获得许多态（例如 MR-EOM-T|T$^\\dagger$|SXD|U "
+"中的最终对角化空间仅包含 CAS 组态以及 1h 和 1p 组态）。"
+
+#: ../../source/contents/modelchemistries/mreom.md:429
+msgid ""
+"Only a single state-averaged CASSCF calculation and the solution of a single"
+" set of amplitudes is required to define the final similarity transformed "
+"Hamiltonian and the results are typically quite insensitive to the precise "
+"definition of the CAS (only a few low-lying multiplets need to be included "
+"in the state-averaging)"
+msgstr ""
+"只需一次态平均 CASSCF 计算和单组振幅的求解即可定义最终的相似变换哈密顿量，且结果通常对 CAS "
+"的精确定义相当不敏感（态平均中只需包含少数低能多重态）"
+
+#: ../../source/contents/modelchemistries/mreom.md:435
+msgid ""
+"The MR-EOM-CC  approach is rigorously invariant to rotations of the orbitals"
+" in the inactive, active and virtual subspaces, and it preserves both spin "
+"and spatial symmetry."
+msgstr "MR-EOM-CC 方法对非活性、活性和虚子空间中轨道的旋转严格不变，并同时保持自旋和空间对称性。"
+
+#: ../../source/contents/modelchemistries/mreom.md:440
+msgid ""
+"The details of the various MR-EOM-CC  transformations that are considered in"
+" the ORCA implementation of MR-EOM-CC. The equations for the operator "
+"components and the residual equations which determine the corresponding "
+"amplitudes also appear in the Table. Note that we use the usual (Einstein) "
+"convention that repeated indices are summed over."
+msgstr ""
+"ORCA 的 MR-EOM-CC 实现中所考虑的各种 MR-EOM-CC "
+"变换的细节。表中还给出了算符分量的方程以及确定相应振幅的残差方程。注意，我们采用通常的（Einstein）约定，即对重复指标求和。"
+
+#: ../../source/contents/modelchemistries/mreom.md:444
+msgid "Name"
+msgstr "名称"
+
+#: ../../source/contents/modelchemistries/mreom.md:445
+msgid "Transformation"
+msgstr "变换"
+
+#: ../../source/contents/modelchemistries/mreom.md:446
+msgid "Operators"
+msgstr "算符"
+
+#: ../../source/contents/modelchemistries/mreom.md:447
+msgid "Operator Components"
+msgstr "算符分量"
+
+#: ../../source/contents/modelchemistries/mreom.md:448
+msgid "Residual Equation"
+msgstr "残差方程"
+
+#: ../../source/contents/modelchemistries/mreom.md:450
+#, python-brace-format
+msgid "{rspan}`1` T"
+msgstr "{rspan}`1` T"
+
+#: ../../source/contents/modelchemistries/mreom.md:451
+msgid "$\\widehat{\\xbar{H}}=e^{-\\widehat{T} }\\widehat{H}e^{\\widehat{T} }$"
+msgstr "$\\widehat{\\xbar{H}}=e^{-\\widehat{T} }\\widehat{H}e^{\\widehat{T} }$"
+
+#: ../../source/contents/modelchemistries/mreom.md:452
+#, python-brace-format
+msgid "$\\widehat{T}=\\widehat{T}_1+\\widehat{T}_2$"
+msgstr "$\\widehat{T}=\\widehat{T}_1+\\widehat{T}_2$"
+
+#: ../../source/contents/modelchemistries/mreom.md:453
+#, python-brace-format
+msgid "$\\widehat{T}_1=t_i^a\\widehat{E}_i^a$"
+msgstr "$\\widehat{T}_1=t_i^a\\widehat{E}_i^a$"
+
+#: ../../source/contents/modelchemistries/mreom.md:454
+msgid ""
+"$R^{a}_i=\\sum_{\\mathfrak{m} }w_{\\mathfrak{m} "
+"}\\left\\langle\\Phi_{\\mathfrak{m} }\\right\\vert "
+"\\widehat{E}^{i}_{a}\\widehat{\\xbar{H}}\\left\\vert\\Phi_{\\mathfrak{m} "
+"}\\right\\rangle$"
+msgstr ""
+"$R^{a}_i=\\sum_{\\mathfrak{m} }w_{\\mathfrak{m} "
+"}\\left\\langle\\Phi_{\\mathfrak{m} }\\right\\vert "
+"\\widehat{E}^{i}_{a}\\widehat{\\xbar{H}}\\left\\vert\\Phi_{\\mathfrak{m} "
+"}\\right\\rangle$"
+
+#: ../../source/contents/modelchemistries/mreom.md:455
+msgid ""
+"$=\\xbar{h}_0+\\xbar{h}^p_q\\big\\{\\widehat{E}^{p}_{q}\\big\\}+\\xbar{h}^{pq}_{rs}\\big\\{\\widehat{E}^{pq}_{rs}\\big\\}+\\ldots$"
+msgstr ""
+"$=\\xbar{h}_0+\\xbar{h}^p_q\\big\\{\\widehat{E}^{p}_{q}\\big\\}+\\xbar{h}^{pq}_{rs}\\big\\{\\widehat{E}^{pq}_{rs}\\big\\}+\\ldots$"
+
+#: ../../source/contents/modelchemistries/mreom.md:457
+#, python-brace-format
+msgid "$\\widehat{T}_2=\\frac{1}{2}t_{ij}^{ab}\\widehat{E}_{ij}^{ab}$"
+msgstr "$\\widehat{T}_2=\\frac{1}{2}t_{ij}^{ab}\\widehat{E}_{ij}^{ab}$"
+
+#: ../../source/contents/modelchemistries/mreom.md:458
+#, python-brace-format
+msgid "$R_{ij}^{ab}=\\xbar{h}^{ab}_{ij}$"
+msgstr "$R_{ij}^{ab}=\\xbar{h}^{ab}_{ij}$"
+
+#: ../../source/contents/modelchemistries/mreom.md:459
+#, python-brace-format
+msgid "{rspan}`1` T$^{\\dagger}$"
+msgstr "{rspan}`1` T$^{\\dagger}$"
+
+#: ../../source/contents/modelchemistries/mreom.md:460
+msgid "$\\widehat{\\xbar{H}}_2e^{-\\widehat{T}^{\\dagger} }$"
+msgstr "$\\widehat{\\xbar{H}}_2e^{-\\widehat{T}^{\\dagger} }$"
+
+#: ../../source/contents/modelchemistries/mreom.md:461
+#, python-brace-format
+msgid "$\\widehat{T}^{\\dagger}=\\widehat{T}^{\\dagger}_1+\\widehat{T}^{\\dagger}_2$"
+msgstr "$\\widehat{T}^{\\dagger}=\\widehat{T}^{\\dagger}_1+\\widehat{T}^{\\dagger}_2$"
+
+#: ../../source/contents/modelchemistries/mreom.md:462
+#, python-brace-format
+msgid "$\\widehat{T}^{\\dagger}_1=t_a^i\\widehat{E}_a^i$"
+msgstr "$\\widehat{T}^{\\dagger}_1=t_a^i\\widehat{E}_a^i$"
+
+#: ../../source/contents/modelchemistries/mreom.md:463
+#, python-brace-format
+msgid "None (*i.e.* set $t^{i}_{a}\\approx t^a_i$)"
+msgstr "无（*即* 令 $t^{i}_{a}\\approx t^a_i$）"
+
+#: ../../source/contents/modelchemistries/mreom.md:464
+msgid ""
+"$=\\widetilde{h}_0+\\widetilde{h}\\,^{p}_{q}\\big\\{\\widehat{E}^{p}_{q}\\big\\}+\\widetilde{h}\\,^{pq}_{rs}\\big\\{\\widehat{E}^{pq}_{rs}\\big\\}+\\ldots$"
+msgstr ""
+"$=\\widetilde{h}_0+\\widetilde{h}\\,^{p}_{q}\\big\\{\\widehat{E}^{p}_{q}\\big\\}+\\widetilde{h}\\,^{pq}_{rs}\\big\\{\\widehat{E}^{pq}_{rs}\\big\\}+\\ldots$"
+
+#: ../../source/contents/modelchemistries/mreom.md:466
+#, python-brace-format
+msgid "$\\widehat{T}^{\\dagger}_2=\\frac{1}{2}t_{ab}^{ij}\\widehat{E}_{ab}^{ij}$"
+msgstr "$\\widehat{T}^{\\dagger}_2=\\frac{1}{2}t_{ab}^{ij}\\widehat{E}_{ab}^{ij}$"
+
+#: ../../source/contents/modelchemistries/mreom.md:467
+#, python-brace-format
+msgid "None (*i.e.* set $t^{ij}_{ab}\\approx t^{ab}_{ij}$)"
+msgstr "无（*即* 令 $t^{ij}_{ab}\\approx t^{ab}_{ij}$）"
+
+#: ../../source/contents/modelchemistries/mreom.md:468
+msgid "SXD"
+msgstr "SXD"
+
+#: ../../source/contents/modelchemistries/mreom.md:469
+msgid ""
+"$\\widehat{\\xbar{F}}=\\big\\{e^{\\widehat{S}+\\widehat{X}+\\widehat{D} "
+"}\\big\\}^{-1}\\widehat{\\mathcal{H} "
+"}_2\\big\\{e^{\\widehat{S}+\\widehat{X}+\\widehat{D} }\\big\\}$"
+msgstr ""
+"$\\widehat{\\xbar{F}}=\\big\\{e^{\\widehat{S}+\\widehat{X}+\\widehat{D} "
+"}\\big\\}^{-1}\\widehat{\\mathcal{H} "
+"}_2\\big\\{e^{\\widehat{S}+\\widehat{X}+\\widehat{D} }\\big\\}$"
+
+#: ../../source/contents/modelchemistries/mreom.md:470
+#, python-brace-format
+msgid "$\\widehat{S}=\\widehat{S}_2$"
+msgstr "$\\widehat{S}=\\widehat{S}_2$"
+
+#: ../../source/contents/modelchemistries/mreom.md:471
+#, python-brace-format
+msgid "$\\widehat{S}_2=s_{i'j'}^{aw}\\widehat{E}_{i'j'}^{aw}$"
+msgstr "$\\widehat{S}_2=s_{i'j'}^{aw}\\widehat{E}_{i'j'}^{aw}$"
+
+#: ../../source/contents/modelchemistries/mreom.md:472
+#, python-brace-format
+msgid "$R^{aw}_{i'j'}=\\xbar{f}\\,^{aw}_{i'j'}$"
+msgstr "$R^{aw}_{i'j'}=\\xbar{f}\\,^{aw}_{i'j'}$"
+
+#: ../../source/contents/modelchemistries/mreom.md:474
+msgid ""
+"$=\\xbar{f}_0+\\xbar{f}\\,^{p}_{q}\\big\\{\\widehat{E}^{p}_{q}\\big\\}+\\xbar{f}\\,^{pq}_{rs}\\big\\{\\widehat{E}^{pq}_{rs}\\big\\}+\\ldots$"
+msgstr ""
+"$=\\xbar{f}_0+\\xbar{f}\\,^{p}_{q}\\big\\{\\widehat{E}^{p}_{q}\\big\\}+\\xbar{f}\\,^{pq}_{rs}\\big\\{\\widehat{E}^{pq}_{rs}\\big\\}+\\ldots$"
+
+#: ../../source/contents/modelchemistries/mreom.md:475
+#, python-brace-format
+msgid "$\\widehat{X}=\\widehat{X}_2$"
+msgstr "$\\widehat{X}=\\widehat{X}_2$"
+
+#: ../../source/contents/modelchemistries/mreom.md:476
+#, python-brace-format
+msgid "$\\widehat{X}_2=x_{i'x}^{aw}\\widehat{E}_{i'x}^{aw}$"
+msgstr "$\\widehat{X}_2=x_{i'x}^{aw}\\widehat{E}_{i'x}^{aw}$"
+
+#: ../../source/contents/modelchemistries/mreom.md:477
+#, python-brace-format
+msgid "$R^{aw}_{i'x}=\\xbar{f},^{aw}_{i'x}$"
+msgstr "$R^{aw}_{i'x}=\\xbar{f},^{aw}_{i'x}$"
+
+#: ../../source/contents/modelchemistries/mreom.md:480
+#, python-brace-format
+msgid "$\\widehat{D}=\\widehat{D}_2$"
+msgstr "$\\widehat{D}=\\widehat{D}_2$"
+
+#: ../../source/contents/modelchemistries/mreom.md:481
+#, python-brace-format
+msgid "$\\widehat{D}_2=d_{xi'}^{aw}\\widehat{E}_{xi'}^{aw}$"
+msgstr "$\\widehat{D}_2=d_{xi'}^{aw}\\widehat{E}_{xi'}^{aw}$"
+
+#: ../../source/contents/modelchemistries/mreom.md:482
+#, python-brace-format
+msgid "$R^{aw}_{xi'}=\\xbar{f}\\,^{aw}_{xi'}$"
+msgstr "$R^{aw}_{xi'}=\\xbar{f}\\,^{aw}_{xi'}$"
+
+#: ../../source/contents/modelchemistries/mreom.md:483
+msgid "U"
+msgstr "U"
+
+#: ../../source/contents/modelchemistries/mreom.md:484
+msgid "$\\widehat{G}=e^{-\\widehat{U} }\\widehat{\\xbar{F}}_2e^{\\widehat{U} }$"
+msgstr "$\\widehat{G}=e^{-\\widehat{U} }\\widehat{\\xbar{F}}_2e^{\\widehat{U} }$"
+
+#: ../../source/contents/modelchemistries/mreom.md:485
+#, python-brace-format
+msgid "$\\widehat{U}=\\widehat{U}_2$"
+msgstr "$\\widehat{U}=\\widehat{U}_2$"
+
+#: ../../source/contents/modelchemistries/mreom.md:486
+#, python-brace-format
+msgid "$\\widehat{U}_2=u_{i'j'}^{wx}\\widehat{E}_{i'j'}^{wx}$"
+msgstr "$\\widehat{U}_2=u_{i'j'}^{wx}\\widehat{E}_{i'j'}^{wx}$"
+
+#: ../../source/contents/modelchemistries/mreom.md:487
+#, python-brace-format
+msgid "$R^{wx}_{i'j'}=g^{wx}_{i'j'}$"
+msgstr "$R^{wx}_{i'j'}=g^{wx}_{i'j'}$"
+
+#: ../../source/contents/modelchemistries/mreom.md:489
+msgid ""
+"$=g_0+g^{p}_{q}\\big\\{\\widehat{E}^{p}_{q}\\big\\}+g^{pq}_{rs}\\big\\{\\widehat{E}^{pq}_{rs}\\big\\}+\\ldots$"
+msgstr ""
+"$=g_0+g^{p}_{q}\\big\\{\\widehat{E}^{p}_{q}\\big\\}+g^{pq}_{rs}\\big\\{\\widehat{E}^{pq}_{rs}\\big\\}+\\ldots$"
+
+#: ../../source/contents/modelchemistries/mreom.md:495
+#, python-brace-format
+msgid ""
+"As the details concerning the MR-EOM-CC  methodology are rather involved, we"
+" refer the interested reader to "
+"Refs. {cite}`datta2011pICMRCC,datta2012mreom,demel2013mreom,nooijen2014mreom,huntington2015mreom_orb_select,huntington2015mreom_bench`"
+" for a more detailed discussion. Note that the details concerning the "
+"implementation of MR-EOM-CC  in ORCA can be found in "
+"Refs. {cite}`huntington2015mreom_orb_select` and "
+"{cite}`huntington2015mreom_bench`. In the following discussion, we note that"
+" general spatial orbitals $p,q,r,s$, which comprise the molecular orbital "
+"basis, are partitioned into (doubly occupied) inactive core orbitals "
+"$i',j',k',l'$, occupied orbitals $i,j,k,l$ (i.e. the union of the inactive "
+"core and active orbital subspaces), active orbitals $w,x,y,z$ and virtual "
+"orbitals $a,b,c,d$. In general, the many-body similarity transformations "
+"assume the general form"
+msgstr ""
+"由于 MR-EOM-CC 方法的细节相当繁复，我们请有兴趣的读者参阅文献 "
+"{cite}`datta2011pICMRCC,datta2012mreom,demel2013mreom,nooijen2014mreom,huntington2015mreom_orb_select,huntington2015mreom_bench`"
+" 以获得更详细的讨论。注意，ORCA 中 MR-EOM-CC 实现的细节可参见文献 "
+"{cite}`huntington2015mreom_orb_select` 和 "
+"{cite}`huntington2015mreom_bench`。在下面的讨论中，我们指出，构成分子轨道基的一般空间轨道 $p,q,r,s$ "
+"被划分为（双占据的）非活性芯轨道 $i',j',k',l'$、占据轨道 $i,j,k,l$（即非活性芯与活性轨道子空间的并集）、活性轨道 "
+"$w,x,y,z$ 和虚轨道 $a,b,c,d$。一般而言，多体相似变换具有如下一般形式"
+
+#: ../../source/contents/modelchemistries/mreom.md:509
+msgid ""
+"\\begin{aligned}\n"
+"\\widehat{G}=\\big\\{e^{\\widehat{Y} }\\big\\}^{-1}\\widehat{\\xbar{H}}_{2}\\big\\{e^{\\widehat{Y} }\\big\\}=g_0+\\sum_{p,q}g^{p}_{q}\\big\\{\\widehat{E}^{p}_{q}\\big\\}+\\sum_{p,q,r,s}g^{pq}_{rs}\\big\\{\\widehat{E}^{pq}_{rs}\\big\\}+\\ldots,\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"\\widehat{G}=\\big\\{e^{\\widehat{Y} }\\big\\}^{-1}\\widehat{\\xbar{H}}_{2}\\big\\{e^{\\widehat{Y} }\\big\\}=g_0+\\sum_{p,q}g^{p}_{q}\\big\\{\\widehat{E}^{p}_{q}\\big\\}+\\sum_{p,q,r,s}g^{pq}_{rs}\\big\\{\\widehat{E}^{pq}_{rs}\\big\\}+\\ldots,\\end{aligned}"
+
+#: ../../source/contents/modelchemistries/mreom.md:512
+msgid ""
+"in which $\\widehat{Y}$ is a cluster operator and $\\widehat{\\xbar{H}}_2$ "
+"is  the bare Hamiltonian or a similarity transformed Hamiltonian truncated "
+"up to two-body operators. The braces indicate Kutzelnigg-Mukherjee normal "
+"ordering {cite}`mukherjee1997normalorder,kutzelnigg1997normalorder`, which "
+"is used extensively in the definition of the MR-EOM-CC  formalism. The "
+"various transformations which need to be considered in the ORCA "
+"implementation of MR-EOM-CC  are summarized in {numref}`table:mreom.trans`. "
+"The table also includes the expressions for the operator components of the "
+"various internally contracted cluster operators and the residual equations "
+"that must be solved for the various amplitudes. Note that the residual "
+"equations are typically of the many-body type (i.e. obtained by setting the "
+"corresponding elements of the similarity transformed Hamiltonian to zero). "
+"The only exception is the residual equation which defines the $t_i^a$ "
+"amplitudes, which is a projected equation of the form"
+msgstr ""
+"其中 $\\widehat{Y}$ 是一个簇算符，而 $\\widehat{\\xbar{H}}_2$ "
+"是裸哈密顿量或截断至两体算符的相似变换哈密顿量。花括号表示 Kutzelnigg-Mukherjee 正规排序 "
+"{cite}`mukherjee1997normalorder,kutzelnigg1997normalorder`，它在 MR-EOM-CC "
+"形式体系的定义中被广泛使用。ORCA 的 MR-EOM-CC 实现中需要考虑的各种变换总结于 {numref}`table:mreom.trans` "
+"中。该表还给出了各种内收缩簇算符的算符分量表达式，以及必须对各种振幅求解的残差方程。注意，残差方程通常属于多体类型（即通过令相似变换哈密顿量的相应矩阵元为零而得到）。唯一的例外是定义"
+" $t_i^a$ 振幅的残差方程，它是如下形式的投影方程"
+
+#: ../../source/contents/modelchemistries/mreom.md:528
+msgid ""
+"R_i^a=\\sum_{\\mathfrak{m} }w_{\\mathfrak{m} "
+"}\\big\\langle\\Phi_{\\mathfrak{m} }\\vert "
+"\\widehat{E}^{i}_a\\widehat{H}\\vert\\Phi_{\\mathfrak{m} }\\big\\rangle."
+msgstr ""
+"R_i^a=\\sum_{\\mathfrak{m} }w_{\\mathfrak{m} "
+"}\\big\\langle\\Phi_{\\mathfrak{m} }\\vert "
+"\\widehat{E}^{i}_a\\widehat{H}\\vert\\Phi_{\\mathfrak{m} }\\big\\rangle."
+
+#: ../../source/contents/modelchemistries/mreom.md:530
+msgid ""
+"Here, $\\vert \\Phi_{\\mathfrak{m} }\\big\\rangle$ is the "
+"$\\mathfrak{m}^{\\text{th} }$ state included in the state averaged CAS, with"
+" weight $w_{\\mathfrak{m} }$. The reason the equation for the singles is of "
+"the projected form is that it satisfies the Brillouin theorem (i.e. the "
+"first order singles vanish for all $i$ and $a$), whereas the corresponding "
+"many-body equation ($\\bar{h}_i^a=0)$ does not."
+msgstr ""
+"这里，$\\vert \\Phi_{\\mathfrak{m} }\\big\\rangle$ 是态平均 CAS 中包含的第 "
+"$\\mathfrak{m}^{\\text{th} }$ 个态，其权重为 $w_{\\mathfrak{m} "
+"}$。单激发方程之所以采用投影形式，是因为它满足 Brillouin 定理（即一阶单激发振幅对所有 $i$ 和 $a$ 均为零），而相应的多体方程 "
+"($\\bar{h}_i^a=0)$ 则不满足。"
+
+#: ../../source/contents/modelchemistries/mreom.md:538
+msgid "Details of the three MR-EOM-CC  approaches implemented in ORCA"
+msgstr "ORCA 中实现的三种 MR-EOM-CC 方法的细节"
+
+#: ../../source/contents/modelchemistries/mreom.md:547
+#, python-brace-format
+msgid ""
+"Note that there are three different MR-EOM-CC  approaches which have been "
+"implemented in ORCA. Namely, the current implementation allows for MR-"
+"EOM-T|T$^\\dagger$-h-v, MR-EOM-T|T$^\\dagger$|SXD-h-v and MR-"
+"EOM-T|T$^\\dagger$|SXD|U-h-v calculations. At this point it is useful to "
+"discuss the naming convention used for these approaches. We use a vertical "
+"line to separate each transformation involved in the sequence of "
+"transformations defining the given MR-EOM-CC  approach. For example, "
+"T|T$^\\dagger$|SXD indicates that a T transformation, is followed by a "
+"T$^\\dagger$ transformation, which is then followed by an SXD "
+"transformation. The h-v indicates that the elements of the transformed "
+"Hamiltonian have been hermitized (h) and vertex symmetrized (v) before "
+"entering the MRCI diagonalization (see "
+"Ref. {cite}`huntington2015mreom_bench` for more information). Essentially, "
+"this means that the full eightfold symmetry of the two-electron integrals "
+"(and hermiticity of the one-body elements) have been enforced upon the "
+"elements of the transformed Hamiltonian. The details of the three MR-EOM-CC"
+"  approaches are summarized in Table {numref}`table:mreom.details`. This "
+"table includes the keyword (in the first line of input) used to initiate the"
+" calculation in ORCA, the various operators involved, and the configurations"
+" included in the final diagonalization manifold. One can clearly see that "
+"the MR-EOM-T|T$^\\dagger$|SXD|U-h-v approach is the most cost effective, as "
+"it only includes the 1h and 1p configurations, beyond the CAS, in the final "
+"diagonalization manifold."
+msgstr ""
+"请注意，ORCA 中实现了三种不同的 MR-EOM-CC 方法，即当前实现支持 MR-EOM-T|T$^\\dagger$-h-v、MR-"
+"EOM-T|T$^\\dagger$|SXD-h-v 和 MR-EOM-T|T$^\\dagger$|SXD|U-h-v "
+"计算。此处有必要讨论这些方法的命名约定。我们用竖线分隔定义给定 MR-EOM-CC "
+"方法的变换序列中的各个变换。例如，T|T$^\\dagger$|SXD 表示先进行 T 变换，接着是 T$^\\dagger$ 变换，然后是 SXD "
+"变换。h-v 表示变换哈密顿量的矩阵元在进入 MRCI 对角化之前已被厄米化（h）和顶点对称化（v）（更多信息参见文献 "
+"{cite}`huntington2015mreom_bench`）。本质上，这意味着双电子积分的完整八重对称性（以及一体矩阵元的厄米性）已被强制施加于变换哈密顿量的矩阵元上。三种"
+" MR-EOM-CC 方法的细节总结于表 {numref}`table:mreom.details` 中。该表包括在 ORCA "
+"中启动计算所用的关键字（输入的第一行）、所涉及的各种算符，以及最终对角化流形中包含的组态。可以清楚地看到，MR-"
+"EOM-T|T$^\\dagger$|SXD|U-h-v 方法的性价比最高，因为其最终对角化流形在 CAS 之外仅包含 1h 和 1p 组态。"
+
+#: ../../source/contents/modelchemistries/mreom.md:571
+msgid ""
+"Some `%mdci` keywords which are important for controlling MR-EOM-CC "
+"calculations are (i.e. default values are given here):"
+msgstr "一些对控制 MR-EOM-CC 计算很重要的 `%mdci` 关键字如下（这里给出的是默认值）："
+
+#: ../../source/contents/modelchemistries/mreom.md:589
+#, python-brace-format
+msgid ""
+"As discussed below, the orbital selection scheme is activated by adding "
+"`!OrbitalSelection` to the simple input line. Keywords that are specific to "
+"the CASSCF and MRCI modules are discussed in "
+"sections {numref}`sec:modelchemistries.casscf` "
+"and {numref}`sec:modelchemistries.mrci`, respectively. We note that in MR-"
+"EOM-T|T$^\\dagger$-h-v and MR-EOM-T|T$^\\dagger$|SXD-h-v calculations, it is"
+" possible to override the default excitation classes in the final MRCI "
+"diagonalization. This is done by specifying `excitations none` and then "
+"explicitly setting the excitation flags within a given multiplicity block. "
+"For example, if we wanted to have 1h, 1p, 1h1p, 2h and 2h1p excitations in "
+"the final diagonalization manifold, we would specify (i.e. here we have "
+"requested 6 singlets and have a CAS(6,4) reference):"
+msgstr ""
+"如下文所述，轨道选择方案通过在简单输入行中添加 `!OrbitalSelection` 来激活。CASSCF 和 MRCI 模块专用的关键字分别在第 "
+"{numref}`sec:modelchemistries.casscf` 节和第 "
+"{numref}`sec:modelchemistries.mrci` 节中讨论。我们指出，在 MR-EOM-T|T$^\\dagger$-h-v 和 "
+"MR-EOM-T|T$^\\dagger$|SXD-h-v 计算中，可以覆盖最终 MRCI 对角化的默认激发类。做法是指定 `excitations "
+"none`，然后在给定的多重度块中显式设置激发标志。例如，如果想在最终对角化流形中包含 1h、1p、1h1p、2h 和 2h1p "
+"激发，则应指定（这里我们请求了 6 个单重态，并使用 CAS(6,4) 参考）："
+
+#: ../../source/contents/modelchemistries/mreom.md:620
+msgid "The Steps Required to Run an MR-EOM-CC  Calculation"
+msgstr "运行 MR-EOM-CC 计算所需的步骤"
+
+#: ../../source/contents/modelchemistries/mreom.md:622
+#, python-brace-format
+msgid ""
+"To illustrate the various steps required in a typical MR-EOM-CC calculation,"
+" we will consider the calculation of the excitation energies of the neutral "
+"Fe atom at the MR-EOM-T|T$^{\\dagger}$|SXD|U-h-v level of theory."
+msgstr ""
+"为了说明典型 MR-EOM-CC 计算所需的各个步骤，我们将考虑在 MR-EOM-T|T$^{\\dagger}$|SXD|U-h-v "
+"理论水平下计算中性 Fe 原子的激发能。"
+
+#: ../../source/contents/modelchemistries/mreom.md:625
+msgid "State-Averaged CASSCF Calculation"
+msgstr "态平均 CASSCF 计算"
+
+#: ../../source/contents/modelchemistries/mreom.md:627
+#, python-brace-format
+msgid ""
+"Evidently, the first step is to determine a suitable state-averaged CASSCF "
+"reference for the subsequent MR-EOM-CC  calculation. In choosing the state-"
+"averaged CAS for an MR-EOM-CC  calculation, we typically include a few of "
+"the low-lying multiplets that have the same character as the (much larger "
+"number of) states that we wish to compute in the final MR-EOM calculation. "
+"For the neutral Fe atom, we typically have electronic states which have "
+"either 4s$^2$3d$^6$ character or 4s$^1$3d$^7$ character. From the NIST "
+"atomic spectra database {cite}`nist_atomic_spectra,nave1994Fe`, we find that"
+" the lowest lying $^5$D multiplet is of 4s$^2$3d$^6$ character and the "
+"higher lying $^5$F multiplet is of 4s$^1$3d$^7$ character. Hence, we can set"
+" up a state-averaged CASSCF(8,6) calculation (i.e. 8 electrons in 6 orbitals"
+" (4s and 3d)) which includes the $^5$D and $^5$F states and choose the "
+"weights such that the average occupation of the 4s orbital is 1.5. As "
+"discussed in Ref. {cite}`liu2015mreom_bench`, this is done to avoid a "
+"preference toward either of the 4s configurations in the state-averaging. We"
+" will run the state-averaged CASSCF calculation, making use of the second "
+"order DKH (see {ref}`sec:essentials.relativistic.dkh`) method for the "
+"inclusion of relativistic effects in a Def2-TZVPP basis (i.e. the DKH-"
+"Def2-TZVPP relativistically recontracted basis, listed in section "
+"{numref}`sec:essentials.basisset`). The input file for the state-averaged "
+"CASSCF(8,6) calculation takes the form:"
+msgstr ""
+"显然，第一步是为后续的 MR-EOM-CC 计算确定一个合适的态平均 CASSCF 参考。在为 MR-EOM-CC 计算选择态平均 CAS "
+"时，我们通常纳入少数几个与最终 MR-EOM 计算中希望计算的（数目多得多的）态具有相同特征的低能多重态。对于中性 Fe 原子，其电子态通常要么具有 "
+"4s$^2$3d$^6$ 特征，要么具有 4s$^1$3d$^7$ 特征。从 NIST 原子光谱数据库 "
+"{cite}`nist_atomic_spectra,nave1994Fe` 可以发现，最低的 $^5$D 多重态具有 4s$^2$3d$^6$ "
+"特征，而较高的 $^5$F 多重态具有 4s$^1$3d$^7$ 特征。因此，我们可以建立一个包含 $^5$D 和 $^5$F 态的态平均 "
+"CASSCF(8,6) 计算（即 6 个轨道（4s 和 3d）中的 8 个电子），并选择权重使 4s 轨道的平均占据为 1.5。如文献 "
+"{cite}`liu2015mreom_bench` 所讨论，这样做是为了避免态平均偏向任何一种 4s 组态。我们将运行态平均 CASSCF "
+"计算，使用二阶 DKH 方法（见 {ref}`sec:essentials.relativistic.dkh`）在 Def2-TZVPP "
+"基组下包含相对论效应（即 DKH-Def2-TZVPP 相对论重新收缩基组，列于第 {numref}`sec:essentials.basisset` "
+"节）。态平均 CASSCF(8,6) 计算的输入文件如下："
+
+#: ../../source/contents/modelchemistries/mreom.md:667
+msgid ""
+"Here, we have requested 12 quintet states (the lowest lying $^5$D and $^5$F "
+"multiplets) and we have chosen the weights to be 0.7 for the five $^5$D "
+"states and 0.5 for the seven $^5$F states, such that the overall occupation "
+"of the 4s orbital will be 1.5. Once the calculation has converged, it is "
+"important to inspect the results printed in the final macro-iteration of the"
+" CASSCF calculation (macro-iteration 8 in this case). In this case, we have:"
+msgstr ""
+"这里，我们请求了 12 个五重态（最低的 $^5$D 和 $^5$F 多重态），并将五个 $^5$D 态的权重选为 0.7、七个 $^5$F "
+"态的权重选为 0.5，使得 4s 轨道的整体占据为 1.5。计算收敛后，检查 CASSCF 计算最终宏迭代（此处为宏迭代 "
+"8）中打印的结果非常重要。此时我们得到："
+
+#: ../../source/contents/modelchemistries/mreom.md:700
+msgid ""
+"Directly below `CI-ITERATION 0`, the final CAS-CI energies are printed, and "
+"one observes that they follow the correct degeneracy pattern (i.e. 5 states "
+"with energy `-1271.258899450` and 7 states with energy `-1271.186288591`). "
+"Furthermore, the final state-averaged CASSCF energy (`E(CAS)= "
+"-1271.222594021`) and occupation numbers (`N(occ)= 1.50000 1.30000 1.30000 "
+"1.30000 1.30000 1.30000`) are also printed. As expected, the occupation "
+"number of the 4s orbital is indeed 1.5, while the 3d orbitals each have an "
+"occupation of 1.3."
+msgstr ""
+"紧接在 `CI-ITERATION 0` 下方，打印了最终的 CAS-CI 能量，可以观察到它们遵循正确的简并模式（即 5 个能量为 "
+"`-1271.258899450` 的态和 7 个能量为 `-1271.186288591` 的态）。此外，还打印了最终的态平均 CASSCF "
+"能量（`E(CAS)= -1271.222594021`）和占据数（`N(occ)= 1.50000 1.30000 1.30000 1.30000 "
+"1.30000 1.30000`）。正如预期，4s 轨道的占据数确实为 1.5，而 3d 轨道的占据各为 1.3。"
+
+#: ../../source/contents/modelchemistries/mreom.md:709
+msgid "Selection of the States to Include in the MR-EOM-CC  Calculation"
+msgstr "MR-EOM-CC 计算中所含态的选择"
+
+#: ../../source/contents/modelchemistries/mreom.md:711
+msgid ""
+"Once a satisfactory CASSCF reference has been obtained, the next step is to "
+"determine the number of states to include in the MR-EOM-CC  calculation. "
+"From the NIST atomic spectra database, one finds that the higher lying "
+"states of 4s$^2$3d$^6$ and 4s$^1$3d$^7$ character are either singlets, "
+"triplets, or quintets. To figure out how many states should be included in "
+"each multiplicity block, one can perform an inexpensive CAS-CI calculation. "
+"This is done by reading in the orbitals from the previous CASSCF calculation"
+" (here they are stored in the file `CAS.gbw`) and requesting a single "
+"iteration (i.e. using the `NoIter` keyword) of a state-averaged CASSCF "
+"calculation:"
+msgstr ""
+"获得满意的 CASSCF 参考之后，下一步是确定 MR-EOM-CC 计算中要包含的态数。从 NIST 原子光谱数据库可以发现，具有 "
+"4s$^2$3d$^6$ 和 4s$^1$3d$^7$ "
+"特征的较高能态为单重态、三重态或五重态。为了确定每个多重度块中应包含多少个态，可以进行一次代价低廉的 CAS-CI 计算。做法是读取上一次 CASSCF"
+" 计算的轨道（这里它们存储在文件 `CAS.gbw` 中），并请求态平均 CASSCF 计算只做一次迭代（即使用 `NoIter` 关键字）："
+
+#: ../../source/contents/modelchemistries/mreom.md:741
+msgid ""
+"Here, after some experimentation, we have chosen 15 quintets, 90 triplets "
+"and 55 singlets. It is important that we calculate states up to sufficiently"
+" high energy (i.e. all the states that are of interest) and it is imperative"
+" that we have complete multiplets. Hence, several iterations of this "
+"procedure might be required to choose the proper number of states for each "
+"multiplet. The relevant section of the output file which should be analyzed "
+"is the `SA-CASSCF TRANSITION ENERGIES`. For the above calculation, we obtain"
+" (i.e. only the CAS-CI energies for the first 33 roots are shown here):"
+msgstr ""
+"这里，经过一些尝试之后，我们选择了 15 个五重态、90 个三重态和 55 "
+"个单重态。重要的是要计算到能量足够高的态（即所有我们感兴趣的态），并且必须包含完整的多重态。因此，可能需要对该过程进行若干次迭代，才能为每个多重态选择合适的态数。输出文件中应分析的相关部分是"
+" `SA-CASSCF TRANSITION ENERGIES`。对于上述计算，我们得到（这里仅显示前 33 个根的 CAS-CI 能量）："
+
+#: ../../source/contents/modelchemistries/mreom.md:793
+msgid "Running the MR-EOM-CC  Calculation"
+msgstr "运行 MR-EOM-CC 计算"
+
+#: ../../source/contents/modelchemistries/mreom.md:795
+msgid ""
+"Now that we have chosen a suitable CASSCF reference and the states that we "
+"wish to calculate, we can finally proceed with the MR-EOM calculation. The "
+"following input file runs an MR-EOM-T|T$^\\dagger$|SXD|U-h-v calculation for"
+" 15 quintet, 90 triplet and 55 singlet states of the neutral Fe atom "
+"(i.e. the CASSCF orbitals are read from `CAS.gbw`):"
+msgstr ""
+"既然我们已经选定了合适的 CASSCF 参考和想要计算的态，现在终于可以进行 MR-EOM 计算了。以下输入文件对中性 Fe 原子的 15 "
+"个五重态、90 个三重态和 55 个单重态运行 MR-EOM-T|T$^\\dagger$|SXD|U-h-v 计算（即从 `CAS.gbw` 读取 "
+"CASSCF 轨道）："
+
+#: ../../source/contents/modelchemistries/mreom.md:844
+#, python-brace-format
+msgid ""
+"Note that since the default frozen core settings exclude the 3p orbitals "
+"from the correlation treatment, we have used an energy window (i.e. the line"
+" `ewin -6, 10000` in both the `%mdci` and `%mrci` blocks) such that they are"
+" included in the current calculation. We note that a detailed discussion of "
+"the input and output of an MR-EOM-CC  calculation has already been given in "
+"section {numref}`sec:modelchemistries.mreom` and thus, we do not repeat it "
+"here. It is important to reiterate that one should always inspect the values"
+" of the largest (T, S and U) amplitudes. Ideally, the largest amplitudes "
+"should be smaller than 0.1 and should not exceed 0.15. If some amplitudes "
+"are larger than 0.15, it might be necessary to revisit the definition of the"
+" CAS and the weights used. For the T amplitudes, an alternative solution is "
+"to use the projection/singular PT scheme discussed in "
+"section {numref}`sec:modelchemistries.mreom.singularpt` below."
+msgstr ""
+"请注意，由于默认的冻结芯设置将 3p 轨道排除在相关处理之外，我们使用了一个能量窗口（即 `%mdci` 和 `%mrci` 块中的行 `ewin "
+"-6, 10000`），使它们包含在当前计算中。我们指出，关于 MR-EOM-CC 计算输入和输出的详细讨论已在第 "
+"{numref}`sec:modelchemistries.mreom` 节中给出，故此处不再重复。需要再次强调的是，应始终检查最大的（T、S 和 "
+"U）振幅的值。理想情况下，最大振幅应小于 0.1，且不应超过 0.15。如果某些振幅大于 0.15，则可能需要重新审视 CAS 的定义和所用的权重。对于"
+" T 振幅，另一种解决办法是使用下文第 {numref}`sec:modelchemistries.mreom.singularpt` "
+"节中讨论的投影/奇异 PT 方案。"
+
+#: ../../source/contents/modelchemistries/mreom.md:859
+#, python-brace-format
+msgid ""
+"As discussed in section {numref}`sec:modelchemistries.mreom`, the excitation"
+" energies are printed under the heading `TRANSITION ENERGIES`. For the "
+"current calculation, we obtain the following results (only the results for "
+"33 states are shown here):"
+msgstr ""
+"如第 {numref}`sec:modelchemistries.mreom` 节所述，激发能打印在 `TRANSITION ENERGIES` "
+"标题之下。对于当前计算，我们得到如下结果（这里仅显示 33 个态的结果）："
+
+#: ../../source/contents/modelchemistries/mreom.md:908
+#, python-brace-format
+msgid ""
+"It is also important to recall that one should always inspect the reference "
+"weights for each state, as only states which are dominated by reference "
+"space configurations can be treated accurately at the MR-EOM level of "
+"theory. Generally, the reference weights should be larger than (or close "
+"to) 0.9. In each multiplicity block, the individual state energies and "
+"reference weights can be found following convergence of the MRCI procedure, "
+"under the heading `CI-RESULTS` (see "
+"section {numref}`sec:modelchemistries.mreom` for a more detailed "
+"discussion)."
+msgstr ""
+"还需要记住的是，应始终检查每个态的参考权重，因为只有以参考空间组态为主的态才能在 MR-EOM "
+"理论水平下得到准确处理。一般而言，参考权重应大于（或接近）0.9。在 MRCI 过程收敛之后，每个多重度块中各态的能量和参考权重可在 `CI-"
+"RESULTS` 标题下找到（更详细的讨论见第 {numref}`sec:modelchemistries.mreom` 节）。"
+
+#: ../../source/contents/modelchemistries/mreom.md:917
+msgid ""
+"Approximate Inclusion of Spin-Orbit Coupling Effects in MR-EOM-CC  "
+"Calculations"
+msgstr "在 MR-EOM-CC 计算中近似包含自旋轨道耦合效应"
+
+#: ../../source/contents/modelchemistries/mreom.md:919
+#, python-brace-format
+msgid ""
+"The effects of spin-orbit coupling can approximately be included in MR-EOM-"
+"CC  calculations using the SOC submodule of the MRCI module. This can be "
+"viewed as a first order approximation to the inclusion of spin-orbit "
+"coupling effects in MR-EOM-CC. In a more rigorous formulation, one would "
+"have to consider the various similarity transformations of the spin-orbit "
+"coupling operator. The details of the SOC submodule of the MRCI module have "
+"already been discussed in detail in "
+"Sec. {numref}`sec:modelchemistries.mrci.soc` and its usage within the MR-EOM"
+" formalism is identical to that discussed therein. Let us consider the "
+"calculation of spin-orbit coupling effects in the excitation spectrum of the"
+" neutral Fe atom considered in the previous section. The input file for this"
+" calculation is:"
+msgstr ""
+"利用 MRCI 模块的 SOC 子模块，可以在 MR-EOM-CC 计算中近似地包含自旋轨道耦合效应。这可以视为在 MR-EOM-CC "
+"中包含自旋轨道耦合效应的一阶近似。在更严格的表述中，则必须考虑自旋轨道耦合算符的各种相似变换。MRCI 模块 SOC 子模块的细节已在第 "
+"{numref}`sec:modelchemistries.mrci.soc` 节中详细讨论，其在 MR-EOM "
+"形式体系中的用法与该节所述完全相同。让我们考虑上一节所讨论的中性 Fe 原子激发光谱中自旋轨道耦合效应的计算。该计算的输入文件为："
+
+#: ../../source/contents/modelchemistries/mreom.md:978
+#, python-brace-format
+msgid ""
+"In contrast with the calculation performed in "
+"section {numref}`sec:modelchemistries.mreom.calc`, the convergence "
+"thresholds have been tightened in all aspects of the calculation (i.e. the "
+"use of the `ExtremeSCF` keyword, `etol` and `gtol` (CASSCF energy and "
+"orbital gradient convergence tolerance) are set to $1 \\times 10^{-12}$ and "
+"the convergence tolerance for the residuals in the MR-EOM-CC  amplitude "
+"iterations have been set to $1 \\times 10^{-12}$). We note that with the use"
+" of the `ExtremeSCF` keyword, the convergence tolerance on the energy "
+"(`Etol`) and residual (`Rtol`) in the MRCI portion of the calculation are "
+"also set to $1 \\times 10^{-12}$. Although it is not absolutely necessary, "
+"we have used very strict convergence thresholds to preserve the degeneracies"
+" of the various multiplets as much as possible. The output of spin-orbit "
+"corrected MR-EOM-CC  spectrum appears under the heading `SOC CORRECTED "
+"ABSORPTION SPECTRUM VIA TRANSITION DIPOLE MOMENTS`:"
+msgstr ""
+"与第 {numref}`sec:modelchemistries.mreom.calc` 节中进行的计算相比，该计算在所有方面都收紧了收敛阈值（即使用 "
+"`ExtremeSCF` 关键字，`etol` 和 `gtol`（CASSCF 能量和轨道梯度收敛容差）均设为 $1 \\times "
+"10^{-12}$，且 MR-EOM-CC 振幅迭代中残差的收敛容差也设为 $1 \\times 10^{-12}$）。我们指出，使用 "
+"`ExtremeSCF` 关键字时，计算中 MRCI 部分的能量（`Etol`）和残差（`Rtol`）收敛容差也会设为 $1 \\times "
+"10^{-12}$。虽然并非绝对必要，但我们使用了非常严格的收敛阈值，以便尽可能保持各多重态的简并性。经自旋轨道校正的 MR-EOM-CC "
+"光谱输出出现在 `SOC CORRECTED ABSORPTION SPECTRUM VIA TRANSITION DIPOLE MOMENTS` "
+"标题之下："
+
+#: ../../source/contents/modelchemistries/mreom.md:1002
+msgid ""
+"It is possible to obtain more accurate results by performing an MR-"
+"EOM-T|T$^\\dagger$|SXD-h-v calculation and including the 1h1p excitations. "
+"It is important to note that these calculations are significantly more "
+"expensive. As discussed above, to run an MR-EOM-T|T$^\\dagger$|SXD-h-v "
+"calculation, the keyword `MR-EOM-T|Td|SXD` must appear in the first line of "
+"input and, in order to activate the 1h1p excitations in each multiplicity "
+"block of the MRCI calculation, the `%mrci` block takes the form:"
+msgstr ""
+"通过进行 MR-EOM-T|T$^\\dagger$|SXD-h-v 计算并包含 1h1p "
+"激发，可以获得更准确的结果。需要注意的是，这些计算的代价要高得多。如上所述，要运行 MR-EOM-T|T$^\\dagger$|SXD-h-v "
+"计算，关键字 `MR-EOM-T|Td|SXD` 必须出现在输入的第一行，并且为了在 MRCI 计算的每个多重度块中激活 1h1p 激发，`%mrci`"
+" 块的形式如下："
+
+#: ../../source/contents/modelchemistries/mreom.md:1048
+msgid ""
+"We use `excitations none` to set the default excitation flags to false and "
+"then manually set the 1h (`Flags[is]`), 1p (`Flags[sa]`), 1h1p (`Flags[ia]`)"
+" and 2h (`Flags[ijss]`) excitation flags to true."
+msgstr ""
+"我们使用 `excitations none` 将默认激发标志设为 false，然后手动将 "
+"1h（`Flags[is]`）、1p（`Flags[sa]`）、1h1p（`Flags[ia]`）和 2h（`Flags[ijss]`）激发标志设为 "
+"true。"
+
+#: ../../source/contents/modelchemistries/mreom.md:1053
+msgid ""
+"Currently, MR-EOM-T|T$^\\dagger$|SXD|U-h-v calculations can only be run with"
+" the default excitation classes in the final MRCI (i.e. 1h and 1p). Any "
+"other input options for the excitation flags will automatically be "
+"overwritten and set to the default values."
+msgstr ""
+"目前，MR-EOM-T|T$^\\dagger$|SXD|U-h-v 计算只能在最终 MRCI 中使用默认激发类（即 1h 和 "
+"1p）来运行。激发标志的任何其他输入选项都会被自动覆盖并设为默认值。"
+
+#: ../../source/contents/modelchemistries/mreom.md:1058
+msgid ""
+"Only the inclusion of spin-orbit coupling effects has been tested for MR-"
+"EOM-CC  calculations. Other features that are available in the MRCI module "
+"(e.g. spin-spin coupling, magnetic property calculations, etc.) have not "
+"been tested for use within MR-EOM calculations."
+msgstr ""
+"对于 MR-EOM-CC 计算，目前仅测试了自旋轨道耦合效应的包含。MRCI 模块中可用的其他功能（如自旋-自旋耦合、磁性质计算等）尚未在 MR-EOM"
+" 计算中进行测试。"
+
+#: ../../source/contents/modelchemistries/mreom.md:1066
+msgid ""
+"A Projection/Singular PT Scheme to Overcome Convergence Issues in the T "
+"Amplitude Iterations"
+msgstr "克服 T 振幅迭代中收敛问题的投影/奇异 PT 方案"
+
+#: ../../source/contents/modelchemistries/mreom.md:1068
+#, python-brace-format
+msgid ""
+"In certain cases, there may be nearly singular T$_2$ amplitudes (often, but "
+"not always large in magnitude), which can cause convergence issues in the "
+"solution of the T amplitude equations. Hence, it is sometimes necessary to "
+"discard some of the amplitudes to remedy these convergence problems. The "
+"nearly singular T$_2$ amplitudes are of the form $t^{ab}_{wx}$, where "
+"($w,x$) is a pair of active orbitals which corresponds to a small eigenvalue"
+" (pair occupation number $n_{wx}$) of the two-body reduced density matrix "
+"(RDM). When nearly singular amplitudes are present, it is possible to employ"
+" a singular PT/projection scheme (i.e. Scheme I described in "
+"Ref. {cite}`datta2011pICMRCC`), using the two-body RDM as the metric matrix,"
+" to discard these nearly singular amplitudes and replace them with suitable "
+"perturbative estimates. As a first example, let us consider the following "
+"calculation on the cyclopentadiene molecule:"
+msgstr ""
+"在某些情况下，可能存在近奇异的 T$_2$ 振幅（其幅值通常较大，但并不总是如此），这会在求解 T "
+"振幅方程时引起收敛问题。因此，有时需要舍弃一些振幅来补救这些收敛问题。近奇异的 T$_2$ 振幅形如 "
+"$t^{ab}_{wx}$，其中（$w,x$）是一对活性轨道，对应于两体约化密度矩阵（RDM）的一个小本征值（对占据数 "
+"$n_{wx}$）。当存在近奇异振幅时，可以采用奇异 PT/投影方案（即文献 {cite}`datta2011pICMRCC` 中描述的方案 "
+"I），以两体 RDM 作为度规矩阵，舍弃这些近奇异振幅并用适当的微扰估算代替它们。作为第一个例子，让我们考虑对环戊二烯分子的如下计算："
+
+#: ../../source/contents/modelchemistries/mreom.md:1124
+msgid ""
+"The T amplitude iterations do not converge after 60 iterations and show no "
+"signs of convergence (i.e. final largest residual of 0.000458135 and "
+"oscillatory behavior over a significant portion of the iterations). If we "
+"inspect the largest T amplitudes,"
+msgstr ""
+"T 振幅迭代在 60 次迭代后不收敛，且没有任何收敛迹象（即最终最大残差为 0.000458135，且在相当一部分迭代中呈振荡行为）。如果我们检查最大的"
+" T 振幅，"
+
+#: ../../source/contents/modelchemistries/mreom.md:1151
+msgid ""
+"one can see that there are no unusually large amplitudes. If we turn on the "
+"singular PT/projection scheme by adding the line `DoSingularPT true` to the "
+"`%mdci` block:"
+msgstr "可以看到并没有异常大的振幅。如果通过在 `%mdci` 块中添加行 `DoSingularPT true` 来开启奇异 PT/投影方案："
+
+#: ../../source/contents/modelchemistries/mreom.md:1163
+msgid ""
+"and rerun the calculation, we find that the T amplitude iterations now "
+"successfully converge in 22 iterations. If we look at the largest T "
+"amplitudes:"
+msgstr "并重新运行计算，我们发现 T 振幅迭代现在在 22 次迭代内成功收敛。如果我们查看最大的 T 振幅："
+
+#: ../../source/contents/modelchemistries/mreom.md:1189
+msgid ""
+"most of the amplitudes corresponding to the active pair $(w,x)=(19,19)$ no "
+"longer appear in the list (i.e. they are nearly singular amplitudes which "
+"have been projected out). The only one that does appear in the list, "
+"corresponds to a projected perturbative estimate (e.g. `19-> 41 19-> 41 "
+"0.020463`)."
+msgstr ""
+"对应于活性对 $(w,x)=(19,19)$ "
+"的大多数振幅不再出现在列表中（即它们是已被投影去除的近奇异振幅）。列表中唯一出现的那一个对应于投影后的微扰估算（例如 `19-> 41 19-> 41 "
+"0.020463`）。"
+
+#: ../../source/contents/modelchemistries/mreom.md:1195
+#, python-brace-format
+msgid ""
+"By default, when the singular PT/projection scheme is active, the amplitudes"
+" $t^{ab}_{wx}$ for which the pair occupation numbers satisfy $n_{wx}<0.01$ "
+"(i.e. `SingularPTThresh = 0.01`), are replaced by perturbative amplitudes in"
+" the procedure. However, in some cases, it might be necessary to increase "
+"the `SingularPTThresh` threshold beyond the default value to achieve "
+"convergence. One such example is the ferrocene molecule. Consider the "
+"following calculation:"
+msgstr ""
+"默认情况下，当奇异 PT/投影方案处于激活状态时，对占据数满足 $n_{wx}<0.01$（即 `SingularPTThresh = "
+"0.01`）的振幅 $t^{ab}_{wx}$ 会在该过程中被微扰振幅所代替。然而，在某些情况下，可能需要将 `SingularPTThresh` "
+"阈值提高到默认值之上才能实现收敛。二茂铁分子就是一个这样的例子。考虑以下计算："
+
+#: ../../source/contents/modelchemistries/mreom.md:1254
+msgid ""
+"The T amplitude iterations do not converge after 50 iterations, even though "
+"the singular PT/projection scheme is activated. If we increase "
+"`SingularPTThresh` to 0.05 by adding `SingularPTThresh 0.05` to the `%mdci` "
+"block:"
+msgstr ""
+"即使激活了奇异 PT/投影方案，T 振幅迭代在 50 次迭代后仍不收敛。如果通过在 `%mdci` 块中添加 `SingularPTThresh "
+"0.05` 将 `SingularPTThresh` 提高到 0.05："
+
+#: ../../source/contents/modelchemistries/mreom.md:1267
+msgid "the T amplitude iterations successfully converge in 25 iterations."
+msgstr "则 T 振幅迭代在 25 次迭代内成功收敛。"
+
+#: ../../source/contents/modelchemistries/mreom.md:1269
+msgid ""
+"In conclusion, it occasionally happens that the T amplitude iterations do "
+"not converge. In these cases, the singular PT/projection scheme can be "
+"activated (`DoSingularPT true`) to overcome these convergence difficulties. "
+"Sometimes, like in the case of ferrocene, it is necessary to adjust the "
+"threshold for the singular PT/projection procedure (`SingularPTThresh`) to "
+"achieve convergence. If the procedure still fails with larger values of the "
+"threshold, then it might be necessary to revisit the definition of the "
+"state-averaged CAS."
+msgstr ""
+"总之，T 振幅迭代偶尔会出现不收敛的情况。在这些情况下，可以激活奇异 PT/投影方案（`DoSingularPT "
+"true`）来克服这些收敛困难。有时，例如二茂铁的情形，则需要调整奇异 "
+"PT/投影过程的阈值（`SingularPTThresh`）才能实现收敛。如果阈值取更大数值后该过程仍然失败，则可能需要重新审视态平均 CAS 的定义。"
+
+#: ../../source/contents/modelchemistries/mreom.md:1279
+msgid ""
+"An Orbital Selection Scheme for More Efficient Calculations of Excitation "
+"Spectra with MR-EOM"
+msgstr "用于更高效计算 MR-EOM 激发光谱的轨道选择方案"
+
+#: ../../source/contents/modelchemistries/mreom.md:1281
+#, python-brace-format
+msgid ""
+"As described in Ref. {cite}`huntington2015mreom_orb_select`, the MR-EOM "
+"implementation in ORCA can make use of a sophisticated scheme to discard "
+"inactive and virtual orbitals, which are not important for the description "
+"of the excited states of interest. The selection of inactive core orbitals "
+"is based on the eigenvalues of the core orbital selection density"
+msgstr ""
+"如文献 {cite}`huntington2015mreom_orb_select` 所述，ORCA 中的 MR-EOM "
+"实现可以利用一种精巧的方案来舍弃对所关注激发态的描述不重要的非活性轨道和虚轨道。非活性芯轨道的选择基于芯轨道选择密度的本征值"
+
+#: ../../source/contents/modelchemistries/mreom.md:1288
+msgid ""
+"D_{i'j'}=D^{t}_{i'j'}+\\frac{\\text{Tr}\\left( D^t "
+"\\right)}{\\text{Tr}\\left( D^s \\right)+\\text{Tr}\\left( D^u "
+"\\right)}\\left( D^s_{i'j'}+D^u_{i'j'} \\right),"
+msgstr ""
+"D_{i'j'}=D^{t}_{i'j'}+\\frac{\\text{Tr}\\left( D^t "
+"\\right)}{\\text{Tr}\\left( D^s \\right)+\\text{Tr}\\left( D^u "
+"\\right)}\\left( D^s_{i'j'}+D^u_{i'j'} \\right),"
+
+#: ../../source/contents/modelchemistries/mreom.md:1290
+msgid "in which"
+msgstr "其中"
+
+#: ../../source/contents/modelchemistries/mreom.md:1292
+msgid ""
+"\\begin{aligned}\n"
+"D^t_{i'j'}&=\\sum_{w,a,b}t_{i'w}^{ab^{(1) }}\\left( 2t_{j'w}^{ab^{(1) }}-t_{j'w}^{ba^{(1) }} \\right), \\\\\n"
+"D^s_{i'j'}&=\\sum_{k,w,a}\\Big[s_{i'k}^{aw^{(1) }}\\left(2_{j'k}^{aw^{(1) }}-s_{kj'}^{aw^{(1) }}\\right)+s_{ki'}^{aw^{(1) }}\\left(2s_{kj'}^{aw^{(1) }}-s_{j'k}^{aw^{(1) }}\\right) \\Big], \\\\\n"
+"D^u_{i'j'}&=\\sum_{k',w,x}u_{i'k'}^{wx^{(1) }}\\left( 2u_{j'k'}^{wx^{(1) }}-u_{k'j'}^{wx^{(1) }} \\right),\\end{aligned}"
+msgstr ""
+"\\begin{aligned}\n"
+"D^t_{i'j'}&=\\sum_{w,a,b}t_{i'w}^{ab^{(1) }}\\left( 2t_{j'w}^{ab^{(1) }}-t_{j'w}^{ba^{(1) }} \\right), \\\\\n"
+"D^s_{i'j'}&=\\sum_{k,w,a}\\Big[s_{i'k}^{aw^{(1) }}\\left(2_{j'k}^{aw^{(1) }}-s_{kj'}^{aw^{(1) }}\\right)+s_{ki'}^{aw^{(1) }}\\left(2s_{kj'}^{aw^{(1) }}-s_{j'k}^{aw^{(1) }}\\right) \\Big], \\\\\n"
+"D^u_{i'j'}&=\\sum_{k',w,x}u_{i'k'}^{wx^{(1) }}\\left( 2u_{j'k'}^{wx^{(1) }}-u_{k'j'}^{wx^{(1) }} \\right),\\end{aligned}"
+
+#: ../../source/contents/modelchemistries/mreom.md:1297
+msgid ""
+"are respectively, the contributions from the first order $t_{i'w}^{ab^{(1) "
+"}}$, $s_{i'k}^{aw^{(1) }}$ and $u_{i'k'}^{wx^{(1) }}$ amplitudes (i.e. note "
+"that all amplitudes have at least one active label). Similarly, the "
+"selection of virtual orbitals is based upon the eigenvalues of the virtual "
+"orbital selection density"
+msgstr ""
+"分别是来自一阶 $t_{i'w}^{ab^{(1) }}$、$s_{i'k}^{aw^{(1) }}$ 和 $u_{i'k'}^{wx^{(1) }}$"
+" 振幅的贡献（注意，所有振幅都至少含有一个活性指标）。类似地，虚轨道的选择则基于虚轨道选择密度的本征值"
+
+#: ../../source/contents/modelchemistries/mreom.md:1303
+msgid ""
+"\\rho_{ab}=\\rho^t_{ab}+\\frac{\\text{Tr}\\left( \\rho^t "
+"\\right)}{\\text{Tr}\\left( \\rho^s \\right)} \\rho^s_{ab},"
+msgstr ""
+"\\rho_{ab}=\\rho^t_{ab}+\\frac{\\text{Tr}\\left( \\rho^t "
+"\\right)}{\\text{Tr}\\left( \\rho^s \\right)} \\rho^s_{ab},"
+
+#: ../../source/contents/modelchemistries/mreom.md:1305
+msgid ""
+"in which, the contribution $\\rho^t$, from the first order $T_2$ amplitudes,"
+" is given by"
+msgstr "其中，来自一阶 $T_2$ 振幅的贡献 $\\rho^t$ 由下式给出"
+
+#: ../../source/contents/modelchemistries/mreom.md:1308
+msgid ""
+"\\rho^t_{ab}=\\sum_{k,w,c}t_{wk}^{ac^{(1) }}\\left( 2t_{wk}^{bc^{(1) "
+"}}-t_{wk}^{cb^{(1) }}\\right) +\\sum_{i',w,c}t_{i'w}^{ac^{(1) }}\\left( "
+"2t_{i'w}^{bc^{(1) }}-t_{i'w}^{cb^{(1) }} \\right),"
+msgstr ""
+"\\rho^t_{ab}=\\sum_{k,w,c}t_{wk}^{ac^{(1) }}\\left( 2t_{wk}^{bc^{(1) "
+"}}-t_{wk}^{cb^{(1) }}\\right) +\\sum_{i',w,c}t_{i'w}^{ac^{(1) }}\\left( "
+"2t_{i'w}^{bc^{(1) }}-t_{i'w}^{cb^{(1) }} \\right),"
+
+#: ../../source/contents/modelchemistries/mreom.md:1310
+msgid ""
+"and the contribution $\\rho^s$, from the first order $S_2$ amplitudes, is "
+"given by"
+msgstr "而来自一阶 $S_2$ 振幅的贡献 $\\rho^s$ 则由下式给出"
+
+#: ../../source/contents/modelchemistries/mreom.md:1313
+msgid ""
+"\\rho^s_{ab}=\\sum_{i',k,w}s_{i'k}^{aw^{(1) }}\\left( 2s_{i'k}^{bw^{(1) "
+"}}-s_{ki'}^{bw^{(1) }} \\right)+\\sum_{i',w,x}s_{xi'}^{aw^{(1) }}\\left( "
+"2s_{xi'}^{bw^{(1) }}-s_{i'x}^{bw^{(1) }} \\right)."
+msgstr ""
+"\\rho^s_{ab}=\\sum_{i',k,w}s_{i'k}^{aw^{(1) }}\\left( 2s_{i'k}^{bw^{(1) "
+"}}-s_{ki'}^{bw^{(1) }} \\right)+\\sum_{i',w,x}s_{xi'}^{aw^{(1) }}\\left( "
+"2s_{xi'}^{bw^{(1) }}-s_{i'x}^{bw^{(1) }} \\right)."
+
+#: ../../source/contents/modelchemistries/mreom.md:1315
+msgid ""
+"Diagonalization of the core orbital selection density $D_{i'j'}$ and the "
+"virtual orbital selection density $\\rho_{ab}$ then yields two respective "
+"sets of eigenvalues $\\{\\lambda_{i'}\\}$ and $\\{\\lambda_a\\}$. We have "
+"found it useful to compute the ratios,"
+msgstr ""
+"对芯轨道选择密度 $D_{i'j'}$ 和虚轨道选择密度 $\\rho_{ab}$ 进行对角化，便分别得到两组本征值 "
+"$\\{\\lambda_{i'}\\}$ 和 $\\{\\lambda_a\\}$。我们发现计算如下比值很有用，"
+
+#: ../../source/contents/modelchemistries/mreom.md:1320
+msgid ""
+"\\mathcal{R}_{\\text{core} }=\\frac{\\sum_{i'=0}^{n_{\\text{core} }^{\\text{excluded} }} \\lambda_{i'} }{\\sum_{i'=0}^{n_{\\text{core} }}\n"
+"\\lambda_{i'} } \\times 100\\%, "
+msgstr ""
+"\\mathcal{R}_{\\text{core} }=\\frac{\\sum_{i'=0}^{n_{\\text{core} }^{\\text{excluded} }} \\lambda_{i'} }{\\sum_{i'=0}^{n_{\\text{core} }}\n"
+"\\lambda_{i'} } \\times 100\\%, "
+
+#: ../../source/contents/modelchemistries/mreom.md:1323
+msgid ""
+"\\mathcal{R}_{\\text{virt} }=\\frac{\\sum_{a=0}^{n_{\\text{virt} }^{\\text{excluded} }}\n"
+"\\lambda_{a} }{\\sum_{a=0}^{n_{\\text{virt} }}\n"
+"\\lambda_{a} } \\times 100\\%, "
+msgstr ""
+"\\mathcal{R}_{\\text{virt} }=\\frac{\\sum_{a=0}^{n_{\\text{virt} }^{\\text{excluded} }}\n"
+"\\lambda_{a} }{\\sum_{a=0}^{n_{\\text{virt} }}\n"
+"\\lambda_{a} } \\times 100\\%, "
+
+#: ../../source/contents/modelchemistries/mreom.md:1327
+msgid ""
+"of the sum of the excluded eigenvalues to the sum over all eigenvalues. The "
+"orbital selection in the core and virtual subspaces is then based upon the "
+"values of these ratios, as will be discussed below."
+msgstr "即被排除本征值之和与全部本征值之和的比值。芯空间和虚空间中的轨道选择随后便基于这些比值的数值进行，下文将对此进行讨论。"
+
+#: ../../source/contents/modelchemistries/mreom.md:1331
+msgid ""
+"The orbital selection procedure is activated by adding the keyword "
+"`OrbitalSelection` to the first line of input, e.g."
+msgstr "轨道选择过程通过在输入第一行中添加关键字 `OrbitalSelection` 来激活，例如"
+
+#: ../../source/contents/modelchemistries/mreom.md:1338
+msgid ""
+"There are two threshold parameters `CoreThresh` and `VirtualThresh`, which "
+"are used to determine which inactive core and virtual orbitals are to be "
+"discarded in the orbital selection procedure, respectively. Namely, all "
+"inactive core orbitals for which $\\mathcal{R_{\\text{core} }}<$ "
+"`CoreThresh` (i.e. $\\mathcal{R_{\\text{core} }}$ as defined in "
+"Eq. {eq}`os_eq8`) are discarded and all virtual orbitals satisfying the "
+"condition $\\mathcal{R_{\\text{virt} }}<$ `VirtualThresh` "
+"(i.e. $\\mathcal{R_{\\text{virt} }}$ as defined in Eq. {eq}`os_eq9`) are "
+"discarded. The default values of these thresholds are `CoreThresh = 0.0` (no"
+" core orbital selection) and `VirtualThresh = 1.0`. However, the values of "
+"these parameters can easily be changed by redefining them in the `%mdci` "
+"block:"
+msgstr ""
+"有两个阈值参数 `CoreThresh` 和 `VirtualThresh`，分别用于确定在轨道选择过程中舍弃哪些非活性芯轨道和虚轨道。即，所有满足 "
+"$\\mathcal{R_{\\text{core} }}<$ `CoreThresh`（即 {eq}`os_eq8` 式中定义的 "
+"$\\mathcal{R_{\\text{core} }}$）的非活性芯轨道都将被舍弃，所有满足条件 "
+"$\\mathcal{R_{\\text{virt} }}<$ `VirtualThresh`（即 {eq}`os_eq9` 式中定义的 "
+"$\\mathcal{R_{\\text{virt} }}$）的虚轨道也都将被舍弃。这些阈值的默认值为 `CoreThresh = "
+"0.0`（不进行芯轨道选择）和 `VirtualThresh = 1.0`。不过，只需在 `%mdci` 块中重新定义这些参数，即可轻松修改它们的值："
+
+#: ../../source/contents/modelchemistries/mreom.md:1361
+#, python-brace-format
+msgid ""
+"Let us consider the calculation of the previous section "
+"({ref}`sec:modelchemistries.mreom.singularpt`) on ferrocene, with the "
+"orbital selection procedure activated (using the default thresholds):"
+msgstr ""
+"让我们考虑上一节（{ref}`sec:modelchemistries.mreom.singularpt`）中对二茂铁的计算，并激活轨道选择过程（使用默认阈值）："
+
+#: ../../source/contents/modelchemistries/mreom.md:1417
+msgid ""
+"The details of the orbital selection procedure are printed under the heading"
+" `ORBITAL SELECTION`:"
+msgstr "轨道选择过程的细节打印在 `ORBITAL SELECTION` 标题之下："
+
+#: ../../source/contents/modelchemistries/mreom.md:1447
+msgid ""
+"Comparing the number of virtual orbitals before the orbital selection "
+"procedure (171) with the number that are left after orbital selection (77), "
+"we see that more than half have been discarded (94). The canonical "
+"calculation (without orbital selection) takes 149373 seconds to run and "
+"yields the following excitation energies:"
+msgstr ""
+"将轨道选择过程之前的虚轨道数目（171）与轨道选择之后剩下的数目（77）进行比较，可以看到超过一半（94 个）已被舍弃。正则计算（无轨道选择）需要运行 "
+"149373 秒，并给出如下激发能："
+
+#: ../../source/contents/modelchemistries/mreom.md:1491
+msgid ""
+"In contrast, the calculation with the orbital selection procedure activated "
+"runs in 28977 seconds (a factor of 5 speedup) and produces the following "
+"excitation energies:"
+msgstr "相比之下，激活轨道选择过程的计算只需 28977 秒即可完成（提速 5 倍），并给出如下激发能："
+
+#: ../../source/contents/modelchemistries/mreom.md:1533
+msgid ""
+"We note that the excitation energies in the orbital selection procedure "
+"agree very nicely with those of the canonical calculation. However, the "
+"total energies are significantly different, as we currently have not "
+"implemented a procedure to correct them. Hence, the following warning is "
+"particularly important."
+msgstr ""
+"我们指出，轨道选择过程得到的激发能与正则计算的结果符合得非常好。然而，总能量却差别显著，因为我们目前尚未实现对其进行校正的过程。因此，下面的警告尤为重要。"
+
+#: ../../source/contents/modelchemistries/mreom.md:1539
+msgid "WARNING"
+msgstr "警告"
+
+#: ../../source/contents/modelchemistries/mreom.md:1541
+msgid ""
+"The orbital selection procedure should only be used for the calculation of "
+"excitation energies. Total energies computed with the orbital selection "
+"procedure have not been corrected and can differ greatly from the canonical "
+"results."
+msgstr "轨道选择过程只应用于激发能的计算。用轨道选择过程计算的总能量未经校正，可能与正则结果相差很大。"
+
+#: ../../source/contents/modelchemistries/mreom.md:1546
+msgid ""
+"Before leaving the discussion of the orbital selection procedure, we note "
+"that there is also a keyword `PrintOrbSelect`, which can be added to the "
+"`%mdci` block to print the eigenvalues of the inactive core orbital "
+"selection and virtual orbital selection densities and the corresponding "
+"values of $\\mathcal{R}_{\\text{core} }$ and $\\mathcal{R}_{\\text{virt} }$ "
+"defined in Eqs. {eq}`os_eq8` and {eq}`os_eq9`, respectively. This is useful "
+"if one wants to manually select the orbitals to discard in the orbital "
+"selection procedure by adjusting the values of `CoreThresh` and "
+"`VirtualThresh`. We note that the program terminates after printing. In the "
+"case of the calculation on ferrocene, if we modify the `%mdci` block to read"
+msgstr ""
+"在结束关于轨道选择过程的讨论之前，我们指出还有一个关键字 `PrintOrbSelect`，它可以添加到 `%mdci` "
+"块中，用于打印非活性芯轨道选择密度和虚轨道选择密度的本征值，以及分别在 {eq}`os_eq8` 式和 {eq}`os_eq9` 式中定义的 "
+"$\\mathcal{R}_{\\text{core} }$ 和 $\\mathcal{R}_{\\text{virt} }$ "
+"的对应数值。如果希望通过调整 `CoreThresh` 和 `VirtualThresh` "
+"的值来手动选择轨道选择过程中要舍弃的轨道，这将很有用。注意，程序在打印之后即终止。对于二茂铁的计算，如果我们将 `%mdci` 块修改为"
+
+#: ../../source/contents/modelchemistries/mreom.md:1569
+msgid ""
+"we find the following information in the `ORBITAL SELECTION` section of the "
+"output (only the first 50 values for the virtual orbital selection density "
+"are shown here):"
+msgstr "我们会在输出的 `ORBITAL SELECTION` 部分找到以下信息（这里仅显示虚轨道选择密度的前 50 个数值）："
+
+#: ../../source/contents/modelchemistries/mreom.md:1667
+msgid ""
+"In conclusion, the orbital selection scheme provides a more efficient way to"
+" calculate accurate excitation spectra within the framework of MR-EOM-CC It "
+"can be used to extend the applicability of this approach to larger systems "
+"and we expect it to be much more effective in larger systems where the "
+"chromophore is localized to a small part of the molecule. We reiterate that "
+"it is currently limited to the calculation of excitation energies and should"
+" not be used if one is interested in total energies."
+msgstr ""
+"总之，轨道选择方案为在 MR-EOM-CC "
+"框架内计算准确的激发光谱提供了一种更高效的途径。它可用于将该方法的适用范围扩展到更大的体系，并且我们预期，在生色团局限于分子一小部分的较大体系中，它将更加有效。我们重申，它目前仅限于激发能的计算，如果关注总能量则不应使用。"
+
+#: ../../source/contents/modelchemistries/mreom.md:1676
+msgid ""
+"Nearly Size Consistent Results with MR-EOM-CC  by Employing an MR-CEPA(0) "
+"Shift in the Final Diagonalization Procedure"
+msgstr "在最终对角化过程中采用 MR-CEPA(0) 移位获得近乎尺寸一致的 MR-EOM-CC 结果"
+
+#: ../../source/contents/modelchemistries/mreom.md:1678
+#, python-brace-format
+msgid ""
+"One drawback of the MR-EOM-CC  methodology is that it is not size-extensive "
+"(or size-consistent). The size-extensivity errors arise due to the final "
+"uncontracted MR-CI diagonalization step. Namely, they result from the "
+"components of the eigenvectors of the transformed Hamiltonian, which lie "
+"outside of the CASSCF reference space (e.g. 1h, 1p, etc. configurations). As"
+" more of the excitation classes are included through the successive "
+"similarity transformations of the Hamiltonian, the size of the final "
+"diagonalization manifold is greatly decreased resulting in much smaller "
+"size-extensivity errors upon going from MR-EOM-T|T$^\\dagger$-h-v to MR-"
+"EOM-T|T$^\\dagger$|SXD|U-h-v. To illustrate this, let us consider the "
+"O$_2$---O$_2$ dimer where the O$_2$ molecules are separated by a large "
+"distance. For the O$_2$ monomer, we employ a minimal active space consisting"
+" of 2 electrons distributed amongst the two $\\pi^*$ orbitals and we only "
+"consider the ground $^3\\Sigma^{-}_g$ state (no state-averaging). In the MR-"
+"EOM-CC  calculations, we also calculate the higher lying $^1\\Delta_g$ and "
+"$^1\\Sigma_g^{+}$ singlet states. For example, the input file for the MR-"
+"EOM-T|T$^\\dagger$|SXD|U-h-v calculation is given by:"
+msgstr ""
+"MR-EOM-CC 方法的一个缺点是它不具有尺寸广延性（即尺寸一致性）。尺寸广延性误差源于最终的非收缩 MR-CI "
+"对角化步骤。具体来说，它们来自变换哈密顿量本征向量中位于 CASSCF 参考空间之外的分量（如 1h、1p "
+"等组态）。随着通过哈密顿量的逐次相似变换包含更多的激发类，最终对角化流形的大小大大减小，使得从 MR-EOM-T|T$^\\dagger$-h-v 到 "
+"MR-EOM-T|T$^\\dagger$|SXD|U-h-v 时尺寸广延性误差小得多。为了说明这一点，让我们考虑 O$_2$---O$_2$ "
+"二聚体，其中两个 O$_2$ 分子相距很远。对于 O$_2$ 单体，我们采用一个极小活性空间，由分布在两个 $\\pi^*$ 轨道上的 2 "
+"个电子组成，并且只考虑基态 $^3\\Sigma^{-}_g$（不做态平均）。在 MR-EOM-CC 计算中，我们还计算较高的 "
+"$^1\\Delta_g$ 和 $^1\\Sigma_g^{+}$ 单重态。例如，MR-EOM-T|T$^\\dagger$|SXD|U-h-v "
+"计算的输入文件如下："
+
+#: ../../source/contents/modelchemistries/mreom.md:1729
+msgid ""
+"In the case of the dimer, we take the reference state as the coupled quintet"
+" state which is formed as the product "
+"$^3\\Sigma_g^+\\otimes\\,^3\\Sigma_g^+$ of the monomer states. We note that "
+"at large separation, in the non-interacting limit, the dimer state energies "
+"can be decomposed as the sum of monomer state energies. There are various "
+"possibilities, taking into account the degeneracies of the various states:"
+msgstr ""
+"对于二聚体，我们将参考态取为由单体态的乘积 $^3\\Sigma_g^+\\otimes\\,^3\\Sigma_g^+$ "
+"形成的耦合五重态。我们指出，在间距很大、无相互作用的极限下，二聚体态的能量可以分解为单体态能量之和。考虑到各态的简并度，存在多种可能性："
+
+#: ../../source/contents/modelchemistries/mreom.md:1737
+#, python-brace-format
+msgid ""
+"a singlet, a triplet, and a quintet with energy "
+"$E(^3\\Sigma_g^{-}+\\,^3\\Sigma_g^{-})$,"
+msgstr "一个能量为 $E(^3\\Sigma_g^{-}+\\,^3\\Sigma_g^{-})$ 的单重态、一个三重态和一个五重态，"
+
+#: ../../source/contents/modelchemistries/mreom.md:1740
+#, python-brace-format
+msgid "four triplets with energy $E(^3\\Sigma_g^{-}+\\,^1\\Delta_g)$,"
+msgstr "四个能量为 $E(^3\\Sigma_g^{-}+\\,^1\\Delta_g)$ 的三重态，"
+
+#: ../../source/contents/modelchemistries/mreom.md:1742
+#, python-brace-format
+msgid "two triplets with energy $E(^3\\Sigma_g^{-}+\\,^1\\Sigma_g^{+})$,"
+msgstr "两个能量为 $E(^3\\Sigma_g^{-}+\\,^1\\Sigma_g^{+})$ 的三重态，"
+
+#: ../../source/contents/modelchemistries/mreom.md:1744
+msgid "four singlets with energy $E(^1\\Delta_g+\\,^1\\Delta_g)$,"
+msgstr "四个能量为 $E(^1\\Delta_g+\\,^1\\Delta_g)$ 的单重态，"
+
+#: ../../source/contents/modelchemistries/mreom.md:1746
+msgid "four singlets with energy $E(^1\\Delta_g+\\,^1\\Sigma_g^+)$,"
+msgstr "四个能量为 $E(^1\\Delta_g+\\,^1\\Sigma_g^+)$ 的单重态，"
+
+#: ../../source/contents/modelchemistries/mreom.md:1748
+#, python-brace-format
+msgid "a singlet with energy $E(^1\\Sigma_g^{+}+\\,^1\\Sigma_g^{+})$."
+msgstr "一个能量为 $E(^1\\Sigma_g^{+}+\\,^1\\Sigma_g^{+})$ 的单重态。"
+
+#: ../../source/contents/modelchemistries/mreom.md:1750
+msgid ""
+"Hence, in the final diagonalization step of the MR-EOM-CC  calculation, we "
+"must ask for 10 singlets, 7 triplets and 1 quintet. The input file for the "
+"MR-EOM-T|T$^\\dagger|$SXD|U-h-v calculation on the dimer is given by:"
+msgstr ""
+"因此，在 MR-EOM-CC 计算的最终对角化步骤中，我们必须请求 10 个单重态、7 个三重态和 1 个五重态。对二聚体进行 MR-"
+"EOM-T|T$^\\dagger|$SXD|U-h-v 计算的输入文件如下："
+
+#: ../../source/contents/modelchemistries/mreom.md:1794
+#, python-brace-format
+msgid ""
+"In Table {numref}`sc_energies1`, we have compiled the results of the size "
+"consistency test, taking the difference of the dimer state energies (at "
+"large separation) and the sum of the monomer state energies (in "
+"$\\text{m}E_\\text{h}$). It is evident that as more excitation classes are "
+"included in the similarity transformed Hamiltonian and the size of the final"
+" diagonalization manifold is decreased, the size-consistency errors "
+"decrease. Of particular note are the results for the MR-"
+"EOM-T|T$^\\dagger$|SXD|U-h-v approach (only includes 1h and 1p "
+"configurations in the final diagonalization manifold), for which the largest"
+" deviation is $1.25 \\times 10^{-2}~\\text{m}E_\\text{h}$. The much larger "
+"deviations for the MR-EOM-T|T$^\\dagger|$SXD-h-v approach clearly "
+"demonstrate the large effect that the 2h excitations have on the size-"
+"consistency errors."
+msgstr ""
+"表 {numref}`sc_energies1` 汇总了尺寸一致性测试的结果，即二聚体态能量（大间距下）与单体态能量之和的差值（以 "
+"$\\text{m}E_\\text{h}$ "
+"计）。显而易见，随着相似变换哈密顿量中包含更多的激发类、最终对角化流形的大小减小，尺寸一致性误差也随之减小。特别值得注意的是 MR-"
+"EOM-T|T$^\\dagger$|SXD|U-h-v 方法（其最终对角化流形仅包含 1h 和 1p 组态）的结果，其最大偏差为 $1.25 "
+"\\times 10^{-2}~\\text{m}E_\\text{h}$。MR-EOM-T|T$^\\dagger|$SXD-h-v "
+"方法大得多的偏差清楚地表明 2h 激发对尺寸一致性误差的巨大影响。"
+
+#: ../../source/contents/modelchemistries/mreom.md:1809
+#, python-brace-format
+msgid ""
+"Test for size consistency in MR-EOM-CC Differences in energy (in "
+"mE$_\\text{h}$) between the  $_2$---O$_2$ dimer energies (at large "
+"separation) and the sum of the monomer energies for the ground state and "
+"various excited states. The results were obtained in an aug-cc-pVTZ basis "
+"using minimal active spaces."
+msgstr ""
+"MR-EOM-CC 的尺寸一致性测试：$_2$---O$_2$ 二聚体能量（大间距下）与基态及各激发态单体能量之和之间的能量差（以 "
+"mE$_\\text{h}$ 计）。结果在 aug-cc-pVTZ 基组下采用极小活性空间获得。"
+
+#: ../../source/contents/modelchemistries/mreom.md:1822
+msgid ""
+"To reduce the size-consistency errors, one can make use of the MR-CEPA(0) "
+"shift in the final diagonalization step. This MR-CEPA(0) shift can easily be"
+" activated by adding the line"
+msgstr "为了减小尺寸一致性误差，可以在最终对角化步骤中利用 MR-CEPA(0) 移位。这一 MR-CEPA(0) 移位只需添加行"
+
+#: ../../source/contents/modelchemistries/mreom.md:1830
+#, python-brace-format
+msgid ""
+"to the beginning of the `%mrci` block. The results of the size-consistency "
+"test with the use of the MR-CEPA(0) shift are tabulated in "
+"Table {numref}`sc_energies2`. For each of the methods, we see a marked "
+"improvement over the results of Table {ref}`sc_energies1`, which do not make"
+" use of the MR-CEPA(0) shift. The greatest improvement occurs in the MR-"
+"EOM-T|T$^\\dagger$|SXD-h-v and the MR-EOM-T|T$^\\dagger$|SXD|U-h-v results. "
+"Namely, the errors in the former case are on the order of nano Hartrees, "
+"while the errors in the MR-EOM-T|T$^\\dagger$|SXD|U-h-v results are not "
+"detectable (sub-nano Hartree), as the energy is only printed with nine "
+"decimal places. It is interesting to note that upon adding the 1h1p "
+"configurations to the diagonalization manifold in the MR-"
+"EOM-T|T$^\\dagger$|SXD-h-v calculations (i.e. with 1h1p), the size-"
+"consistency errors increase greatly. Hence, it appears that the use of the "
+"MR-CEPA(0) shift is most effective at reducing the size-consistency errors "
+"resulting from the presence of the 1h, 1p and 2h configurations in the final"
+" diagonalization manifold. In any case, one can easily take advantage of "
+"this approach to obtain nearly size-consistent results with both the MR-"
+"EOM-T|T$^\\dagger$|SXD-h-v and MR-EOM-T|T$^\\dagger$|SXD|U-h-v methods."
+msgstr ""
+"到 `%mrci` 块的开头即可轻松激活。使用 MR-CEPA(0) 移位的尺寸一致性测试结果列于表 {numref}`sc_energies2` "
+"中。对每一种方法，我们都看到相对于表 {ref}`sc_energies1` 中未使用 MR-CEPA(0) 移位的结果有明显改善。改善最大的是 MR-"
+"EOM-T|T$^\\dagger$|SXD-h-v 和 MR-EOM-T|T$^\\dagger$|SXD|U-h-v "
+"的结果。具体而言，前一种情形的误差为纳哈特里量级，而 MR-EOM-T|T$^\\dagger$|SXD|U-h-v "
+"结果的误差则无法检测（亚纳哈特里），因为能量只打印到九位小数。值得注意的是，在 MR-EOM-T|T$^\\dagger$|SXD-h-v "
+"计算中向对角化流形加入 1h1p 组态（即包含 1h1p）后，尺寸一致性误差大幅增加。因此，MR-CEPA(0) 移位似乎对减小最终对角化流形中存在 "
+"1h、1p 和 2h 组态所导致的尺寸一致性误差最为有效。无论如何，都可以轻松利用这一方法，在 MR-EOM-T|T$^\\dagger$|SXD-"
+"h-v 和 MR-EOM-T|T$^\\dagger$|SXD|U-h-v 两种方法下获得近乎尺寸一致的结果。"
+
+#: ../../source/contents/modelchemistries/mreom.md:1853
+#, python-brace-format
+msgid ""
+"Test for size consistency in MR-EOM-CC using the MR-CEPA(0) shift: "
+"Differences in energy (in mE$_\\text{h}$) between the O$_2$---O$_2$ dimer "
+"energies (at large separation) and the sum of the monomer energies for the "
+"ground state and various excited states. The results were obtained in an "
+"aug-cc-pVTZ basis using minimal active spaces and the MR-CEPA(0) shift was "
+"applied in the final diagonalization in each case."
+msgstr ""
+"使用 MR-CEPA(0) 移位的 MR-EOM-CC 尺寸一致性测试：O$_2$---O$_2$ "
+"二聚体能量（大间距下）与基态及各激发态单体能量之和之间的能量差（以 mE$_\\text{h}$ 计）。结果在 aug-cc-pVTZ "
+"基组下采用极小活性空间获得，且每种情形下都在最终对角化中应用了 MR-CEPA(0) 移位。"
+
+#: ../../source/contents/modelchemistries/mreom.md:1868
+#, python-brace-format
+msgid ""
+"The MR-EOM-T approach was developed for situations where the full accuracy "
+"of the iterative MR-EOM-CC  method is not required. It performs on par with "
+"other multireference perturbation theories such as fic-NEVPT2 and does not "
+"have the convergence difficulties with the $\\hat T$ and $\\hat S,\\hat "
+"X,\\hat D$ amplitudes like its iterative parent method as these amplitudes "
+"are computed in a non-iterative fashion. The only iterative part of the MR-"
+"EOM-T method is the calculation of the $\\hat U$ amplitudes since they are "
+"quick to converge anyways {cite}`Lechner2021`."
+msgstr ""
+"MR-EOM-T 方法是为不需要迭代 MR-EOM-CC 方法之完全精度的情形而开发的。它的表现与其他多参考微扰理论（如 fic-"
+"NEVPT2）相当，并且不像其迭代母方法那样在 $\\hat T$ 和 $\\hat S,\\hat X,\\hat D$ "
+"振幅上存在收敛困难，因为这些振幅是以非迭代方式计算的。MR-EOM-T 方法中唯一迭代的部分是 $\\hat U$ 振幅的计算，因为它们本来就很快收敛 "
+"{cite}`Lechner2021`。"
+
+#: ../../source/contents/modelchemistries/mreom.md:1878
+msgid ""
+"The setup procedure for the MR-EOM-T method is the same as for the MR-EOM-CC"
+"  method, and the foregoing also applies to the perturbative variant. Please"
+" note that the orbital selection scheme has not been tested with this "
+"variant and should be unnecessary anyways since calculations are much faster"
+" than with the iterative MR-EOM-CC  method."
+msgstr ""
+"MR-EOM-T 方法的设置步骤与 MR-EOM-CC "
+"方法相同，前文所述也适用于该微扰变体。请注意，轨道选择方案尚未在该变体中进行测试，而且应该也无必要，因为计算比迭代 MR-EOM-CC 方法快得多。"
+
+#: ../../source/contents/modelchemistries/mreom.md:1884
+msgid ""
+"To invoke the new variant, set up the calculation as you would for an MR-"
+"EOM-CC  calculation and then add the keyword `DoMREOM_MRPT True` to the "
+"`%mdci` block."
+msgstr ""
+"要调用这一新变体，请像进行 MR-EOM-CC 计算那样设置计算，然后在 `%mdci` 块中添加关键字 `DoMREOM_MRPT True`。"
+
+#: ../../source/contents/modelchemistries/mreom.md:1888
+msgid ""
+"The results are interpreted just like results for the iterative MR-EOM-CC  "
+"method. After transforming the Hamiltonian with the perturbatively estimated"
+" amplitudes and the final MRCIS diagonalization step, the final state "
+"energies are printed along with their reference weights. For reliable "
+"results, we again recommend that the reference weight be \\>90%."
+msgstr ""
+"结果的解读方式与迭代 MR-EOM-CC 方法的结果相同。在用微扰估算的振幅对哈密顿量进行变换并完成最终 MRCIS "
+"对角化步骤之后，将打印最终的态能量及其参考权重。为获得可靠的结果，我们再次建议参考权重应 \\>90%。"

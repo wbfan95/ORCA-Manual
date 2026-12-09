@@ -1,0 +1,4435 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, FACCTs and contributors
+# This file is distributed under the same license as the ORCA 7.0 Manual
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ORCA 7.0 Manual\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:36+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/contents/essentials/scf.md:4
+msgid "Self-Consistent-Field (SCF)"
+msgstr "自洽场（SCF）"
+
+#: ../../source/contents/essentials/scf.md:6
+#, python-brace-format
+msgid ""
+"The self-consistent field approximation describes each electron in the "
+"average field of all other electrons. It is the starting point for many "
+"quantum-chemical calculations. The self-consistent field equations are "
+"solved in an iterative manner and this chapter focuses mainly on how to "
+"achieve convergence. For the different ways to describe the SCF state, see "
+"Section {ref}`sec:modelchemistries.hftype`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:8
+msgid ""
+"SCF convergence is a central practical issue in electronic-structure "
+"calculations. The cost of a Hartree--Fock or Kohn--Sham calculation is "
+"usually dominated by repeated density, Fock-matrix and orbital-update steps."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:10
+msgid ""
+"The SCF equations are highly non-linear and solving them is a complex "
+"undertaking. Most reasonable chemical structures and basis sets will "
+"converge nicely using out-of-the-box algorithms. However, convergence "
+"problems can be encountered in unusual bonding situations or complex open-"
+"shell systems. In this case, the experience of the user can greatly help the"
+" program to reach a satisfactory convergence."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:12
+msgid ""
+"While ORCA has a sophisticated machinery to guide the calculations as "
+"quickly and safely as possible to convergence, overly aggressive convergence"
+" accelerators may converge to the wrong state, oscillate, or produce a "
+"formally small energy change while the orbitals are not stationary. Hence, "
+"we recommend devoting some attention to the progress of the convergence - "
+"increasing the number of SCF iterations to hundreds or thousands of "
+"iterations is commonly not the answer and rarely leads to a happy place."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:14
+msgid "ORCA provides two powerful and complementary SCF solver families:"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:16
+msgid ""
+"**LeanSCF**, the robust production SCF driver that has served well as a "
+"default solver ever since the big ORCA rewrite in ORCA 6.0. It contains the "
+"traditional globalizers and local accelerators: damping, level shifting, AO-"
+"DIIS, SOSCF and TRAH. TRAH is the most globally convergent algorithm that "
+"leads to a highly converged wave function (however, usually at the expense "
+"of some extra CPU time). LeanSCF is optimized for low memory usage and "
+"robust convergence"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:17
+msgid ""
+"**SmartSCF** is a sophisticated SCF solver that in most instances is "
+"superior to LeanSCF. SmartSCF introduces a hierarchy of different, "
+"interconnected algorithms for convergence acceleration together with a "
+"sophisticated monitoring machinery that launches fallback strategies to help"
+" problematic SCF cases to converge. Its core, the adaptive DIIS solver, will"
+" converge very quickly and smoothly by itself in the majority of cases. Its "
+"endgame can be accelerated with quasi-Newton or augmented Hessian/Newton-"
+"Raphson related steps that lead to highly converged wavefunctions. SmartSCF "
+"has a similar but slightly higher memory footprint than LeanSCF"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:19
+msgid ""
+"Both solvers attempt to reduce the SCF residual, but they emphasize "
+"different diagnostics. LeanSCF historically monitors density changes, energy"
+" changes and DIIS error. SmartSCF is deliberately more orbital-gradient "
+"centered and by default regards a calculation as converged only when the "
+"maximum orbital-gradient component is below the requested threshold."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:21
+msgid ""
+"The two solvers also differ in the amount of \"liberty\" they allow the SCF "
+"process. LeanSCF is fairly liberal in that it does not reject steps that "
+"lead locally uphill or oscillate. LeanSCF is fairly strict though in "
+"preventing crazy and exploding steps. SmartSCF, on the other hand, tightly "
+"monitors the SCF convergence trajectory and takes measures to reduce the "
+"energy or the gradient further if it runs into trouble. This means that for "
+"calculations that start from a bad initial guess, SmartSCF is more likely to"
+" stay on the electronic configuration of the initial guess while LeanSCF may"
+" well find a lower energy solution. While TRAH is not guaranteed to find the"
+" global minimum (see below), it is designed to be globally convergent and "
+"guide the calculation to a local minimum."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:23
+#, python-brace-format
+msgid ""
+"For an orthonormal molecular-orbital coefficient matrix $C$, the occupied "
+"(index $i$) --virtual (index $a$) rotation parameters $x_{ai}$ describe the "
+"relevant variations of the determinant. For example, for a closed-shell wave"
+" function, the orbital gradient is:"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:25
+#, python-brace-format
+msgid "  g_{ai} =  4 F_{ai}"
+msgstr "  g_{ai} =  4 F_{ai}"
+
+#: ../../source/contents/essentials/scf.md:29
+#, python-brace-format
+msgid ""
+"in the current MO basis, where $F_{ai}$ is the Hartree-Fock or Kohn-Sham "
+"operator. At a stationary SCF solution the occupied--virtual block of the "
+"appropriate Fock operator vanishes and this is a necessary and sufficient "
+"condition for a SCF solution."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:31
+msgid "The AO-DIIS error in 'commutator DIIS' is the commutator residual"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:33
+msgid "  R = F P S - S P F,"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:37
+msgid ""
+"where $F$ is the AO Fock matrix, $P$ is the AO density matrix and $S$ is the"
+" AO overlap matrix. This commutator must vanish for a valid SCF solution."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:40
+msgid ""
+"For open-shell calculations, especially transition-metal complexes, check "
+"not only the final SCF convergence message but also the electronic "
+"structure. Do not automatically discard a high deviation of $\\langle "
+"S^2\\rangle$ from $S(S+1)$ as a bad wavefunction or \"high spin "
+"contamination\". It is highly rewarding to look at unrestricted "
+"corresponding orbital overlaps and spin populations because they reveal "
+"situations in which the variational principle attempted to describe a spin "
+"coupling situation that is outside the scope of a UHF wavefunction. You may "
+"consider using ORCA's sophisticated generalized ROHF machinery in such "
+"cases."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:44
+msgid "LeanSCF"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:47
+msgid "Damping and Level Shifting"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:49
+msgid ""
+"Damping and level shifting are opening-game stabilizers. They are not "
+"intended to be fast near convergence, but they can prevent wild oscillations"
+" while the density is still far away from self-consistency. They are part of"
+" the traditional LeanSCF opening game and are mostly useful before DIIS, MO-"
+"DIIS or SOSCF enter their effective convergence region."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:52
+msgid "Damping"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:54
+msgid "Damping mixes the newly generated density with the previous density:"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:56
+msgid ""
+"P_{\\mathrm{new}}^{\\mathrm{damped}}\n"
+"= (1-\\alpha)P_{\\mathrm{new}} + \\alpha P_{\\mathrm{old}},"
+msgstr ""
+"P_{\\mathrm{new}}^{\\mathrm{damped}}\n"
+"= (1-\\alpha)P_{\\mathrm{new}} + \\alpha P_{\\mathrm{old}},"
+
+#: ../../source/contents/essentials/scf.md:61
+msgid ""
+"where $0 \\le \\alpha < 1$ is the damping factor. Large $\\alpha$ values "
+"make the SCF more conservative. Damping is turned off once the DIIS error is"
+" below `DampErr`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:63
+#: ../../source/contents/essentials/scf.md:125
+#: ../../source/contents/essentials/scf.md:198
+#: ../../source/contents/essentials/scf.md:277
+#: ../../source/contents/essentials/scf.md:342
+#: ../../source/contents/essentials/scf.md:520
+#: ../../source/contents/essentials/scf.md:1280
+#: ../../source/contents/essentials/scf.md:1340
+msgid "Simple keywords:"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:70
+#, python-format
+msgid ""
+"The older convenience keywords `SlowConv`, `VerySlowConv`, `NormalConv`, and"
+" `EasyConv` still exist for compatibility, but they should be regarded as "
+"**legacy presets**. They change several damping, level-shift, DIIS and "
+"sometimes response-solver defaults at once. For new input files it is "
+"usually clearer to choose the desired solver explicitly, for example with "
+"`SmartSCF`, `SmartSCF(AH)`, `TRAH`, or a specific `%scf` block."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:72
+#: ../../source/contents/essentials/scf.md:132
+#: ../../source/contents/essentials/scf.md:207
+#: ../../source/contents/essentials/scf.md:353
+#: ../../source/contents/essentials/scf.md:517
+#: ../../source/contents/essentials/scf.md:700
+#: ../../source/contents/essentials/scf.md:752
+#: ../../source/contents/essentials/scf.md:797
+msgid "Input block variables and defaults:"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:77
+msgid "LeanSCF damping options."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:81
+#: ../../source/contents/essentials/scf.md:141
+#: ../../source/contents/essentials/scf.md:216
+#: ../../source/contents/essentials/scf.md:295
+#: ../../source/contents/essentials/scf.md:362
+#: ../../source/contents/essentials/scf.md:539
+#: ../../source/contents/essentials/scf.md:569
+#: ../../source/contents/essentials/scf.md:709
+#: ../../source/contents/essentials/scf.md:761
+#: ../../source/contents/essentials/scf.md:806
+#: ../../source/contents/essentials/scf.md:924
+#: ../../source/contents/essentials/scf.md:1001
+#: ../../source/contents/essentials/scf.md:1148
+msgid "Option"
+msgstr "选项"
+
+#: ../../source/contents/essentials/scf.md:82
+#: ../../source/contents/essentials/scf.md:142
+#: ../../source/contents/essentials/scf.md:217
+#: ../../source/contents/essentials/scf.md:363
+#: ../../source/contents/essentials/scf.md:540
+#: ../../source/contents/essentials/scf.md:570
+#: ../../source/contents/essentials/scf.md:710
+#: ../../source/contents/essentials/scf.md:762
+#: ../../source/contents/essentials/scf.md:807
+#: ../../source/contents/essentials/scf.md:1002
+#: ../../source/contents/essentials/scf.md:1087
+#: ../../source/contents/essentials/scf.md:1149
+#: ../../source/contents/essentials/scf.md:1296
+#: ../../source/contents/essentials/scf.md:1355
+msgid "Default"
+msgstr "默认值"
+
+#: ../../source/contents/essentials/scf.md:83
+#: ../../source/contents/essentials/scf.md:143
+#: ../../source/contents/essentials/scf.md:218
+#: ../../source/contents/essentials/scf.md:297
+#: ../../source/contents/essentials/scf.md:364
+#: ../../source/contents/essentials/scf.md:541
+#: ../../source/contents/essentials/scf.md:571
+#: ../../source/contents/essentials/scf.md:711
+#: ../../source/contents/essentials/scf.md:763
+#: ../../source/contents/essentials/scf.md:808
+#: ../../source/contents/essentials/scf.md:926
+#: ../../source/contents/essentials/scf.md:1003
+#: ../../source/contents/essentials/scf.md:1150
+#: ../../source/contents/essentials/scf.md:1261
+#: ../../source/contents/essentials/scf.md:1521
+msgid "Meaning"
+msgstr "含义"
+
+#: ../../source/contents/essentials/scf.md:84
+msgid "`CNVDamp`"
+msgstr "`CNVDamp`"
+
+#: ../../source/contents/essentials/scf.md:85
+#: ../../source/contents/essentials/scf.md:145
+#: ../../source/contents/essentials/scf.md:220
+#: ../../source/contents/essentials/scf.md:299
+#: ../../source/contents/essentials/scf.md:366
+#: ../../source/contents/essentials/scf.md:369
+#: ../../source/contents/essentials/scf.md:384
+#: ../../source/contents/essentials/scf.md:387
+#: ../../source/contents/essentials/scf.md:543
+#: ../../source/contents/essentials/scf.md:606
+#: ../../source/contents/essentials/scf.md:931
+#: ../../source/contents/essentials/scf.md:936
+#: ../../source/contents/essentials/scf.md:939
+#: ../../source/contents/essentials/scf.md:942
+#: ../../source/contents/essentials/scf.md:946
+#: ../../source/contents/essentials/scf.md:1023
+#: ../../source/contents/essentials/scf.md:1113
+#: ../../source/contents/essentials/scf.md:1118
+#: ../../source/contents/essentials/scf.md:1161
+#: ../../source/contents/essentials/scf.md:1177
+#: ../../source/contents/essentials/scf.md:1314
+msgid "`true`"
+msgstr "`true`"
+
+#: ../../source/contents/essentials/scf.md:86
+msgid "Enables static damping."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:87
+msgid "`DampFac`"
+msgstr "`DampFac`"
+
+#: ../../source/contents/essentials/scf.md:88
+msgid "`0.7`"
+msgstr "`0.7`"
+
+#: ../../source/contents/essentials/scf.md:89
+msgid "Fraction of the old density mixed into the new density."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:90
+msgid "`DampErr`"
+msgstr "`DampErr`"
+
+#: ../../source/contents/essentials/scf.md:91
+#: ../../source/contents/essentials/scf.md:311
+#: ../../source/contents/essentials/scf.md:582
+#: ../../source/contents/essentials/scf.md:1019
+msgid "`0.1`"
+msgstr "`0.1`"
+
+#: ../../source/contents/essentials/scf.md:92
+msgid "DIIS-error threshold below which damping is turned off."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:93
+msgid "`DampMin`"
+msgstr "`DampMin`"
+
+#: ../../source/contents/essentials/scf.md:94
+#: ../../source/contents/essentials/scf.md:713
+#: ../../source/contents/essentials/scf.md:716
+msgid "`0.0`"
+msgstr "`0.0`"
+
+#: ../../source/contents/essentials/scf.md:95
+msgid ""
+"Minimum allowed damping factor for algorithms that adjust the damping "
+"factor."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:96
+msgid "`DampMax`"
+msgstr "`DampMax`"
+
+#: ../../source/contents/essentials/scf.md:97
+msgid "`0.98`"
+msgstr "`0.98`"
+
+#: ../../source/contents/essentials/scf.md:98
+msgid ""
+"Maximum allowed damping factor for algorithms that adjust the damping "
+"factor."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:101
+#: ../../source/contents/essentials/scf.md:158
+#: ../../source/contents/essentials/scf.md:244
+#: ../../source/contents/essentials/scf.md:692
+msgid "Example:"
+msgstr "示例："
+
+#: ../../source/contents/essentials/scf.md:115
+msgid "Level Shifting"
+msgstr "能级移动"
+
+#: ../../source/contents/essentials/scf.md:117
+msgid ""
+"Level shifting raises the virtual orbital energies during the "
+"diagonalization step. This suppresses excessive occupied--virtual mixing and"
+" can prevent state flipping in early iterations. In simple perturbative "
+"language the first-order mixing is controlled by denominators of the form"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:119
+msgid "  x_{ai}^{(1)} \\approx -\\frac{F_{ai}}{\\epsilon_a-\\epsilon_i+\\Delta},"
+msgstr "  x_{ai}^{(1)} \\approx -\\frac{F_{ai}}{\\epsilon_a-\\epsilon_i+\\Delta},"
+
+#: ../../source/contents/essentials/scf.md:123
+msgid ""
+"where $\\Delta$ is the level shift. Analogously, the program may transform "
+"the Fock matrix into the MO basis and shifts the virtual diagonal block by "
+"the level shift prior to diagonalization."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:137
+msgid "LeanSCF level-shift options."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:144
+msgid "`CNVShift`"
+msgstr "`CNVShift`"
+
+#: ../../source/contents/essentials/scf.md:146
+msgid "Enables level shifting."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:147
+msgid "`LevelShift` / `LShift`"
+msgstr "`LevelShift` / `LShift`"
+
+#: ../../source/contents/essentials/scf.md:148
+msgid "`0.25` Eh"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:149
+msgid "Shift applied to the virtual orbital block during stabilization."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:150
+msgid "`ShiftErr`"
+msgstr "`ShiftErr`"
+
+#: ../../source/contents/essentials/scf.md:151
+msgid "`0.001`"
+msgstr "`0.001`"
+
+#: ../../source/contents/essentials/scf.md:152
+msgid "DIIS-error threshold below which level shifting is turned off."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:153
+msgid "`SCFMinAllowedGap`"
+msgstr "`SCFMinAllowedGap`"
+
+#: ../../source/contents/essentials/scf.md:154
+msgid "`0.1` Eh"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:155
+msgid ""
+"Minimum allowed HOMO--LUMO gap before conservative fallback behavior is "
+"triggered."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:170
+msgid "DIIS and SOSCF"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:172
+msgid ""
+"LeanSCF contains two closely related DIIS families. In ORCA terminology it "
+"is useful to distinguish them by the space in which extrapolation is "
+"performed:"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:174
+msgid ""
+"**AO-DIIS** is the standard Pulay commutator-DIIS algorithm and the current "
+"default. It extrapolates AO Fock matrices and minimizes an AO commutator "
+"residual."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:175
+msgid ""
+"**MO-DIIS** (historically called **KDIIS** in ORCA) extrapolates orbital "
+"rotations or rotation angles. It is therefore a DIIS algorithm in the "
+"orbital-optimization variables themselves."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:177
+msgid ""
+"Both are serious and useful SCF convergence algorithms. AO-DIIS is the "
+"default primarily because its opening game is often a little more forgiving "
+"when the initial density is still far from self-consistency. MO-DIIS/KDIIS "
+"is a powerful and clean alternative and performs best once the orbital-"
+"rotation picture is well behaved."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:180
+msgid "AO-DIIS: Commutator DIIS"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:182
+msgid ""
+"Direct inversion in the iterative subspace (DIIS) constructs a linear "
+"combination of previous Fock matrices such that the residual norm is "
+"minimized:"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:184
+msgid "  F_{\\mathrm{DIIS}} = \\sum_i c_i F_i, \\qquad \\sum_i c_i = 1."
+msgstr "  F_{\\mathrm{DIIS}} = \\sum_i c_i F_i, \\qquad \\sum_i c_i = 1."
+
+#: ../../source/contents/essentials/scf.md:188
+msgid "The residual used by AO-DIIS is the AO commutator"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:190
+msgid "  R = F P S - S P F."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:194
+msgid ""
+"DIIS is efficient and robust once the SCF is close enough that the residuals"
+" behave approximately linearly. The coefficient-bias parameter `DIISBfac` "
+"favors the lowest-energy vector and helps when the DIIS equations become "
+"nearly linearly dependent. The default value is 1.05."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:196
+msgid ""
+"The value of `DIISMaxEq` is the maximum number of old Fock matrices to "
+"remember. Values of 5--7 are often good. Should standard DIIS not achieve "
+"convergence, some experimentation with this parameter can be worthwhile. The"
+" start of DIIS is controlled by `DIISStart`, whose default value is 0.2. A "
+"different way of controlling the DIIS start is `DIISMaxIt`, which sets the "
+"maximum number of cycles after which DIIS starts irrespective of the error "
+"value."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:212
+msgid "LeanSCF AO-DIIS options."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:219
+#: ../../source/contents/essentials/scf.md:301
+msgid "`CNVDIIS`"
+msgstr "`CNVDIIS`"
+
+#: ../../source/contents/essentials/scf.md:221
+msgid "Enables AO-DIIS."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:222
+#: ../../source/contents/essentials/scf.md:316
+msgid "`DIISStart`"
+msgstr "`DIISStart`"
+
+#: ../../source/contents/essentials/scf.md:223
+#: ../../source/contents/essentials/scf.md:378
+msgid "`0.2`"
+msgstr "`0.2`"
+
+#: ../../source/contents/essentials/scf.md:224
+msgid "DIIS-error threshold for starting DIIS."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:225
+msgid "`DIISMaxIt`"
+msgstr "`DIISMaxIt`"
+
+#: ../../source/contents/essentials/scf.md:226
+msgid "`12`"
+msgstr "`12`"
+
+#: ../../source/contents/essentials/scf.md:227
+msgid ""
+"Latest iteration at which DIIS is started even if `DIISStart` was not "
+"reached."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:228
+#: ../../source/contents/essentials/scf.md:313
+msgid "`DIISMaxEq`"
+msgstr "`DIISMaxEq`"
+
+#: ../../source/contents/essentials/scf.md:229
+#: ../../source/contents/essentials/scf.md:314
+msgid "`5`"
+msgstr "`5`"
+
+#: ../../source/contents/essentials/scf.md:230
+msgid ""
+"Maximum number of stored DIIS equations/Fock matrices used by ordinary DIIS."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:231
+msgid "`DIISBfac`"
+msgstr "`DIISBfac`"
+
+#: ../../source/contents/essentials/scf.md:232
+#: ../../source/contents/essentials/scf.md:1009
+msgid "`1.05`"
+msgstr "`1.05`"
+
+#: ../../source/contents/essentials/scf.md:233
+msgid "Bias factor in favor of the lowest-energy DIIS vector."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:234
+msgid "`DIISMaxC`"
+msgstr "`DIISMaxC`"
+
+#: ../../source/contents/essentials/scf.md:235
+#: ../../source/contents/essentials/scf.md:1014
+msgid "`10.0`"
+msgstr "`10.0`"
+
+#: ../../source/contents/essentials/scf.md:236
+msgid "Maximum allowed DIIS coefficient magnitude."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:237
+msgid "`DIISAdaptive`"
+msgstr "`DIISAdaptive`"
+
+#: ../../source/contents/essentials/scf.md:238
+#: ../../source/contents/essentials/scf.md:302
+#: ../../source/contents/essentials/scf.md:305
+#: ../../source/contents/essentials/scf.md:609
+#: ../../source/contents/essentials/scf.md:719
+#: ../../source/contents/essentials/scf.md:725
+#: ../../source/contents/essentials/scf.md:765
+#: ../../source/contents/essentials/scf.md:928
+#: ../../source/contents/essentials/scf.md:1358
+msgid "`false`"
+msgstr "`false`"
+
+#: ../../source/contents/essentials/scf.md:239
+msgid "Enables adaptive DIIS selection when requested."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:242
+msgid ""
+"`! ADIIS` sets `DIISAdaptive=true` and increases `DIISMaxEq` to 15. This is "
+"a more flexible AO-DIIS policy and can be useful when ordinary fixed-history"
+" DIIS is too rigid. AO-DIIS usually leads to more regular, smoother, and "
+"tighter convergence than the default DIIS. It may, however, get 'trapped' in"
+" unproductive plateaus when the starting orbitals are bad."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:259
+#: ../../source/contents/essentials/scf.md:1063
+msgid "MO-DIIS / KDIIS"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:261
+msgid ""
+"MO-DIIS, historically called KDIIS in ORCA, applies the DIIS idea directly "
+"to orbital rotations rather than to AO Fock matrices. The SCF wave function "
+"is updated through an orbital rotation,"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:263
+msgid "  C_{\\mathrm{new}} = C\\,U(x),"
+msgstr "  C_{\\mathrm{new}} = C\\,U(x),"
+
+#: ../../source/contents/essentials/scf.md:267
+msgid ""
+"where $x$ denotes the nonredundant rotation-angle parameters. The goal is to"
+" drive the orbital gradient"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:269
+#, python-brace-format
+msgid "  g_p = \\frac{\\partial E}{\\partial x_p}"
+msgstr "  g_p = \\frac{\\partial E}{\\partial x_p}"
+
+#: ../../source/contents/essentials/scf.md:273
+msgid ""
+"to zero by extrapolating in the space of these rotation variables. This "
+"makes MO-DIIS closely related to the orbital-optimization viewpoint of SCF "
+"convergence and to SOSCF-type methods."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:275
+msgid ""
+"In many cases MO-DIIS is superior to AO-DIIS, especially after a reasonable "
+"orbital frame has been established. It is not the default mainly because AO-"
+"DIIS tends to have a more robust early phase when the initial density and "
+"orbital ordering are still poor."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:286
+msgid "Important defaults set by the `! KDIIS` simple keyword include:"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:291
+msgid "Main MO-DIIS/KDIIS settings selected by the simple keyword."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:296
+msgid "Value set by `! KDIIS`"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:298
+msgid "`CNVKDIIS`"
+msgstr "`CNVKDIIS`"
+
+#: ../../source/contents/essentials/scf.md:300
+msgid "Enables MO-DIIS/KDIIS."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:303
+msgid "Disables AO-DIIS in favor of MO-DIIS."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:304
+#: ../../source/contents/essentials/scf.md:365
+msgid "`CNVSOSCF`"
+msgstr "`CNVSOSCF`"
+
+#: ../../source/contents/essentials/scf.md:306
+msgid ""
+"Keeps the calculation in the MO-DIIS algorithm rather than switching to "
+"SOSCF."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:307
+msgid "`CNVShift`, `CNVDamp`"
+msgstr "`CNVShift`, `CNVDamp`"
+
+#: ../../source/contents/essentials/scf.md:308
+msgid "`false`, `false`"
+msgstr "`false`, `false`"
+
+#: ../../source/contents/essentials/scf.md:309
+msgid "Turns off the ordinary AO-DIIS opening-game stabilizers."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:310
+msgid "`LevelShift`"
+msgstr "`LevelShift`"
+
+#: ../../source/contents/essentials/scf.md:312
+msgid "Conservative orbital-energy shift for the MO-DIIS route."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:315
+msgid "Number of DIIS equations."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:317
+#: ../../source/contents/essentials/scf.md:722
+msgid "`1.0`"
+msgstr "`1.0`"
+
+#: ../../source/contents/essentials/scf.md:318
+msgid "Startup threshold."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:319
+msgid "`KDIISTransformation`"
+msgstr "`KDIISTransformation`"
+
+#: ../../source/contents/essentials/scf.md:320
+msgid "`Cayley`"
+msgstr "`Cayley`"
+
+#: ../../source/contents/essentials/scf.md:321
+msgid "Orbital-update transformation."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:322
+msgid "`KDIISInitialDamping`"
+msgstr "`KDIISInitialDamping`"
+
+#: ../../source/contents/essentials/scf.md:323
+msgid "`1`"
+msgstr "`1`"
+
+#: ../../source/contents/essentials/scf.md:324
+msgid "Initial damping for the MO-DIIS route."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:327
+msgid ""
+"`! NoKDIIS` or `! NoMODIIS` restores the ordinary LeanSCF AO-DIIS/SOSCF "
+"defaults. MO-DIIS is available for RHF, UHF and CASSCF wave functions."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:330
+msgid "SOSCF"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:332
+msgid ""
+"SOSCF is an approximately quadratically convergent (quasi-Newton) variant of"
+" the SCF procedure. It computes an initial guess to the inverse orbital "
+"Hessian and then uses a quasi-Newton update, usually L-BFGS in current ORCA "
+"defaults, to improve this inverse Hessian as iterations accumulate."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:334
+msgid "The basic local step taken by SOSCF is:"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:336
+#, python-brace-format
+msgid "  x_{k+1}=x_k-H_k^{-1}g_k."
+msgstr "  x_{k+1}=x_k-H_k^{-1}g_k."
+
+#: ../../source/contents/essentials/scf.md:340
+#, python-brace-format
+msgid ""
+"As the inverse Hessian improves, the calculation enters a superlinear or "
+"nearly quadratic regime. The drawback is that SOSCF is a local method. If it"
+" is invoked while the orbital gradient is still large, the quadratic model "
+"may be poor and the procedure can diverge. Therefore SOSCF is most useful "
+"for removing slow DIIS tails, for example when DIIS stalls at an error "
+"around $10^{-3}$ or $10^{-4}$. However, SOSCF in ORCA is a robust "
+"convergence algorithm. It may oscillate occasionally but almost always will "
+"find a stationary point. By default it is engaged after the AO-DIIS "
+"procedure has established some initial convergence."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:358
+msgid "LeanSCF SOSCF options."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:367
+msgid "Enables SOSCF availability."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:368
+msgid "`AutoSOSCF`"
+msgstr "`AutoSOSCF`"
+
+#: ../../source/contents/essentials/scf.md:370
+msgid "Allows LeanSCF to start SOSCF automatically when appropriate."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:371
+msgid "`SOSCFStart`"
+msgstr "`SOSCFStart`"
+
+#: ../../source/contents/essentials/scf.md:372
+msgid "`0.0033`"
+msgstr "`0.0033`"
+
+#: ../../source/contents/essentials/scf.md:373
+msgid "Gradient/DIIS-error threshold for starting SOSCF."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:374
+msgid "`SOSCFMaxIt`"
+msgstr "`SOSCFMaxIt`"
+
+#: ../../source/contents/essentials/scf.md:375
+msgid "`150`"
+msgstr "`150`"
+
+#: ../../source/contents/essentials/scf.md:376
+msgid "Latest iteration at which SOSCF may start."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:377
+msgid "`SOSCFMaxStep`"
+msgstr "`SOSCFMaxStep`"
+
+#: ../../source/contents/essentials/scf.md:379
+msgid "Maximum SOSCF orbital step."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:380
+msgid "`SOSCFHessUp`"
+msgstr "`SOSCFHessUp`"
+
+#: ../../source/contents/essentials/scf.md:381
+msgid "`LBFGS`"
+msgstr "`LBFGS`"
+
+#: ../../source/contents/essentials/scf.md:382
+msgid ""
+"Hessian-update formula.  Simple keywords can select `LBFGS`, `LSR1`, "
+"`LPowell` or `LBofill`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:383
+msgid "`RobustSOSCF`"
+msgstr "`RobustSOSCF`"
+
+#: ../../source/contents/essentials/scf.md:385
+msgid "Enables robust positive-definite safeguards."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:386
+msgid "`SOSCFBlockDiag`"
+msgstr "`SOSCFBlockDiag`"
+
+#: ../../source/contents/essentials/scf.md:388
+msgid "Uses block-diagonal preconditioning/startup where applicable."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:391
+msgid ""
+"For difficult transition-metal calculations, a conservative `SOSCFStart` "
+"such as `1e-3` or smaller is often safer than starting SOSCF too early."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:396
+msgid "TRAH"
+msgstr "TRAH"
+
+#: ../../source/contents/essentials/scf.md:398
+msgid ""
+"The **trust-region augmented-Hessian (TRAH)** SCF method is the most robust "
+"LeanSCF convergence machinery. It is designed for difficult cases where "
+"DIIS, MO-DIIS or SOSCF cannot provide reliable progress. It uses information"
+" from the electronic Hessian and controls the orbital step by a trust "
+"radius. TRAH is particularly useful for open-shell systems, transition-metal"
+" complexes and cases with complex electronic structures. The price to pay "
+"for the robustness is that in most of the reasonably well behaved SCF cases,"
+" TRAH will take a little more wall-clock time to solution (usually less than"
+" a factor of two) but will also usually converge more tightly than first-"
+"order methods. Hence, TRAH is the method of choice if robust, tight "
+"convergence is desired and is more important than the time taken to "
+"solution."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:400
+msgid "The TRAH-SCF procedure can be activated manually:"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:406
+#, python-format
+msgid ""
+"or it can be triggered automatically by `AutoTRAH true` in the `%scf` block,"
+" which is enabled by default. The simple input keyword `! TRAH` starts TRAH "
+"from the beginning and disables the ordinary DIIS/SOSCF convergers. The "
+"automatic mode monitors the convergence behavior of the electronic gradient "
+"norm. After a minimum number of SCF iterations, `AutoTRAHIter`, the "
+"algorithm analyzes the last `AutoTRAHNInter` values of the gradient norm on "
+"a logarithmic scale. If the fitted convergence rate is too slow according to"
+" `AutoTRAHTol`, the ordinary SCF is stopped and TRAH is initiated from the "
+"current orbitals."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:408
+msgid ""
+"This mechanism allows ORCA to switch to the more robust TRAH machinery only "
+"when necessary, while avoiding unnecessary overhead for easy calculations. "
+"The keyword `! NoTRAH` disables the automatic TRAH fallback."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:410
+msgid "To disable automatic activation:"
+msgstr "要禁用自动激活："
+
+#: ../../source/contents/essentials/scf.md:416
+msgid "or"
+msgstr "或"
+
+#: ../../source/contents/essentials/scf.md:424
+#, python-brace-format
+msgid ""
+"As an example, a high-spin $\\mathrm{Rh}_{12}^+$ cluster, for which DIIS "
+"fails to converge can be treated with TRAH, steadily reducing the gradient "
+"norm below $10^{-6}$:"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:427
+#, python-brace-format
+msgid ""
+"TRAH-SCF gradient norm of a PBE/def2-TZVP calculation for a "
+"$\\mathrm{Rh}_{12}^+$ cluster in high-spin configuration ($\\mathrm{M_s} = "
+"36$). Structure from Ref. {cite}`Harding2010`."
+msgstr ""
+"对高自旋构型（$\\mathrm{M_s} = 36$）的 $\\mathrm{Rh}_{12}^+$ 团簇进行 PBE/def2-TZVP 计算所得的"
+" TRAH-SCF 梯度范数。结构来自文献 {cite}`Harding2010`。"
+
+#: ../../source/contents/essentials/scf.md:432
+msgid "Practical Notes on TRAH"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:434
+msgid "Near the solution, TRAH can achieve quadratic convergence."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:435
+msgid ""
+"In exact arithmetic and absent numerical noise, the trust-region formulation"
+" is designed to make reliable progress. If convergence still fails, increase"
+" `MaxIter` or tighten numerical thresholds such as grid and integral "
+"accuracy."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:436
+msgid ""
+"Some functionals lack ORCA-native kernels. For such cases, LibXC versions of"
+" the functional may be needed for TRAH support."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:437
+msgid ""
+"TRAH is a robust convergence algorithm, not a substitute for a chemically "
+"meaningful starting occupation. For difficult open-shell cases, the "
+"electronic state and orbital occupations should still be inspected."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:441
+msgid "Theory"
+msgstr "理论"
+
+#: ../../source/contents/essentials/scf.md:443
+msgid ""
+"TRAH builds a quadratic model of the SCF energy as a function of orbital "
+"rotations $x$:"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:445
+#, python-brace-format
+msgid "E(x) = E_0 + g^T x + \\frac{1}{2}x^T H x, \\qquad \\|x\\| \\le h."
+msgstr "E(x) = E_0 + g^T x + \\frac{1}{2}x^T H x, \\qquad \\|x\\| \\le h."
+
+#: ../../source/contents/essentials/scf.md:449
+msgid ""
+"Minimizing this model under the trust-region constraint leads to level-"
+"shifted Newton equations,"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:451
+msgid "  (H-\\mu I)x = -g."
+msgstr "  (H-\\mu I)x = -g."
+
+#: ../../source/contents/essentials/scf.md:455
+msgid ""
+"Instead of solving these equations directly, TRAH solves the scaled "
+"augmented-Hessian eigenvalue problem"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:457
+#, python-brace-format
+msgid ""
+"\\begin{pmatrix}\n"
+"  0 & \\alpha g^T \\\\\n"
+"  \\alpha g & H\n"
+"\\end{pmatrix}\n"
+"\\begin{pmatrix}\n"
+"  1 \\\\\n"
+"  \\tilde{x}\n"
+"\\end{pmatrix}\n"
+"= \\mu\n"
+"\\begin{pmatrix}\n"
+"  1 \\\\\n"
+"  \\tilde{x}\n"
+"\\end{pmatrix}."
+msgstr ""
+"\\begin{pmatrix}\n"
+"  0 & \\alpha g^T \\\\\n"
+"  \\alpha g & H\n"
+"\\end{pmatrix}\n"
+"\\begin{pmatrix}\n"
+"  1 \\\\\n"
+"  \\tilde{x}\n"
+"\\end{pmatrix}\n"
+"= \\mu\n"
+"\\begin{pmatrix}\n"
+"  1 \\\\\n"
+"  \\tilde{x}\n"
+"\\end{pmatrix}."
+
+#: ../../source/contents/essentials/scf.md:473
+msgid ""
+"The Davidson algorithm is used for iterative diagonalization until the "
+"residual norm of the trial step is below `TolFacMicro * ||g||`, but not "
+"below `MinTolMicro`. The scaling factor $\\alpha$ is adjusted to satisfy the"
+" trust-region constraint. In the near-quadratic region TRAH may switch to a "
+"Newton-like mode,"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:475
+msgid "  Hx = -g."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:480
+msgid "Performance and Implementation Details"
+msgstr "性能与实现细节"
+
+#: ../../source/contents/essentials/scf.md:482
+msgid ""
+"TRAH is MPI-parallel and supports large molecules using AO-based Fock and "
+"sigma-vector operations."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:483
+msgid ""
+"It supports `RIJ`, `RIJONX`, `RIJK`, and `RIJCOSX` and is compatible with "
+"solvation models such as C-PCM and SMD."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:484
+msgid ""
+"It is implemented for RHF/RKS and UHF/UKS. ROHF/ROKS are not generally "
+"supported by the LeanSCF TRAH implementation."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:485
+msgid ""
+"Similar to CP-SCF and TD-DFT, gradient and Hessian operations use AO-basis "
+"sigma vectors for efficiency."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:487
+msgid ""
+"Grid parameters that can speed up TRAH response-like steps are controlled "
+"through the response-grid variables, for example:"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:498
+msgid ""
+"These grids are significantly smaller than the SCF COSX and XC grids which "
+"leads to the fortunate situation that the micro-iterations are a fair bit "
+"faster than the macro-iterations for these contributions."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:501
+msgid "Active Orbital Window"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:503
+msgid ""
+"TRAH also allows you to optimize only those orbitals that lie inside an "
+"active MO window by specifying the first internal and last virtual MO:"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:510
+msgid ""
+"All other orbitals are then set by orbitals given by the [initial "
+"guess](sec:essentials.initialguess)."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:512
+msgid ""
+"Note that [unrestricted SCF](sec:modelchemistries.hftype) calculations take "
+"the same window for both alpha and beta MOs."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:515
+msgid "Keywords"
+msgstr "关键字"
+
+#: ../../source/contents/essentials/scf.md:535
+msgid "AutoTRAH options."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:542
+msgid "`AutoTRAH`"
+msgstr "`AutoTRAH`"
+
+#: ../../source/contents/essentials/scf.md:544
+msgid "Enables automatic TRAH fallback."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:545
+msgid "`AutoTRAHTol`"
+msgstr "`AutoTRAHTol`"
+
+#: ../../source/contents/essentials/scf.md:546
+msgid "`1.125`"
+msgstr "`1.125`"
+
+#: ../../source/contents/essentials/scf.md:547
+msgid "Log-slope criterion for insufficient gradient decrease."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:548
+msgid "`AutoTRAHIter`"
+msgstr "`AutoTRAHIter`"
+
+#: ../../source/contents/essentials/scf.md:549
+#: ../../source/contents/essentials/scf.md:1169
+#: ../../source/contents/essentials/scf.md:1320
+msgid "`50`"
+msgstr "`50`"
+
+#: ../../source/contents/essentials/scf.md:550
+msgid "First iteration at which AutoTRAH monitoring may trigger."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:551
+msgid "`AutoTRAHNInter`"
+msgstr "`AutoTRAHNInter`"
+
+#: ../../source/contents/essentials/scf.md:552
+msgid "`10`"
+msgstr "`10`"
+
+#: ../../source/contents/essentials/scf.md:553
+msgid "Number of iterations used for the convergence-rate fit."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:554
+#: ../../source/contents/essentials/scf.md:630
+msgid "`AutoTRAHForceStartIter`"
+msgstr "`AutoTRAHForceStartIter`"
+
+#: ../../source/contents/essentials/scf.md:555
+msgid "`10000`"
+msgstr "`10000`"
+
+#: ../../source/contents/essentials/scf.md:556
+msgid "Iteration at which TRAH is force-started."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:557
+msgid "`TRAHStart` / `StartGrad`"
+msgstr "`TRAHStart` / `StartGrad`"
+
+#: ../../source/contents/essentials/scf.md:558
+msgid "`1e-16`"
+msgstr "`1e-16`"
+
+#: ../../source/contents/essentials/scf.md:559
+msgid "Gradient threshold for AutoTRAH start."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:565
+#, python-format
+msgid "Main `%scf trah ... end` options."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:572
+msgid "`MaxRed`"
+msgstr "`MaxRed`"
+
+#: ../../source/contents/essentials/scf.md:573
+msgid "`24`"
+msgstr "`24`"
+
+#: ../../source/contents/essentials/scf.md:574
+msgid ""
+"Maximum number of Davidson microiterations / maximum reduced-space "
+"dimension."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:575
+msgid "`MaxRej` / `MaxReject`"
+msgstr "`MaxRej` / `MaxReject`"
+
+#: ../../source/contents/essentials/scf.md:576
+#: ../../source/contents/essentials/scf.md:594
+#: ../../source/contents/essentials/scf.md:603
+#: ../../source/contents/essentials/scf.md:615
+msgid "implementation default"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:577
+msgid "Maximum number of rejected macro steps."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:578
+msgid "`NStart`"
+msgstr "`NStart`"
+
+#: ../../source/contents/essentials/scf.md:579
+msgid "`2`"
+msgstr "`2`"
+
+#: ../../source/contents/essentials/scf.md:580
+msgid "Number of Davidson start vectors.  At least two are recommended."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:581
+msgid "`TolFacMicro`"
+msgstr "`TolFacMicro`"
+
+#: ../../source/contents/essentials/scf.md:583
+msgid ""
+"Microiteration convergence factor; target is approximately `TolFacMicro * "
+"||G||`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:584
+msgid "`MinTolMicro`"
+msgstr "`MinTolMicro`"
+
+#: ../../source/contents/essentials/scf.md:585
+#: ../../source/contents/essentials/scf.md:612
+msgid "`1e-2`"
+msgstr "`1e-2`"
+
+#: ../../source/contents/essentials/scf.md:586
+msgid "Minimum accuracy of the microiterations."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:587
+msgid "`QuadRegionStart`"
+msgstr "`QuadRegionStart`"
+
+#: ../../source/contents/essentials/scf.md:588
+msgid "`1e-4`"
+msgstr "`1e-4`"
+
+#: ../../source/contents/essentials/scf.md:589
+msgid "Start Newton--Raphson behavior when `||G||` is below this value."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:590
+msgid "`TRadius`"
+msgstr "`TRadius`"
+
+#: ../../source/contents/essentials/scf.md:591
+msgid "`0.4`"
+msgstr "`0.4`"
+
+#: ../../source/contents/essentials/scf.md:592
+msgid "Initial trust radius."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:593
+msgid "`HessRoot`"
+msgstr "`HessRoot`"
+
+#: ../../source/contents/essentials/scf.md:595
+msgid "Augmented-Hessian root to follow."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:596
+msgid "`AlphaMin`, `AlphaMax`"
+msgstr "`AlphaMin`, `AlphaMax`"
+
+#: ../../source/contents/essentials/scf.md:597
+msgid "`0.1`, `1000.0`"
+msgstr "`0.1`, `1000.0`"
+
+#: ../../source/contents/essentials/scf.md:598
+msgid "Lower and upper bounds of the gradient-scaling parameter."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:599
+msgid "`QCAlg`"
+msgstr "`QCAlg`"
+
+#: ../../source/contents/essentials/scf.md:600
+msgid "`AH`"
+msgstr "`AH`"
+
+#: ../../source/contents/essentials/scf.md:601
+msgid "Quadratic-convergence algorithm, `AH` or `NR`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:602
+msgid "`StepLenAlg`"
+msgstr "`StepLenAlg`"
+
+#: ../../source/contents/essentials/scf.md:604
+msgid "Trust-step length algorithm, `Bisection` or `Brent`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:605
+msgid "`Randomize`"
+msgstr "`Randomize`"
+
+#: ../../source/contents/essentials/scf.md:607
+msgid "Adds white noise to Davidson start vectors."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:608
+msgid "`PseudoRand`"
+msgstr "`PseudoRand`"
+
+#: ../../source/contents/essentials/scf.md:610
+msgid "Uses pseudo-random numbers for reproducibility."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:611
+msgid "`MaxNoise`"
+msgstr "`MaxNoise`"
+
+#: ../../source/contents/essentials/scf.md:613
+msgid "Maximum random-number magnitude."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:614
+msgid "`TRAHX`"
+msgstr "`TRAHX`"
+
+#: ../../source/contents/essentials/scf.md:616
+msgid "Uses COSX-like machinery in the TRAH microiterations when applicable."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:617
+msgid "`OrbUpdate`"
+msgstr "`OrbUpdate`"
+
+#: ../../source/contents/essentials/scf.md:618
+msgid "`Taylor`"
+msgstr "`Taylor`"
+
+#: ../../source/contents/essentials/scf.md:619
+msgid "Orbital update algorithm, `Taylor` or `Cayley`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:620
+msgid "`InactiveMOs`"
+msgstr "`InactiveMOs`"
+
+#: ../../source/contents/essentials/scf.md:621
+msgid "`Canonical`"
+msgstr "`Canonical`"
+
+#: ../../source/contents/essentials/scf.md:622
+msgid "Treatment of inactive MOs, `Canonical` or `NotSet`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:623
+msgid "`Precond`"
+msgstr "`Precond`"
+
+#: ../../source/contents/essentials/scf.md:624
+msgid "`Diag`"
+msgstr "`Diag`"
+
+#: ../../source/contents/essentials/scf.md:625
+msgid "Preconditioner type, `Diag`, `Full` or `None`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:626
+msgid "`PreconMaxRed`"
+msgstr "`PreconMaxRed`"
+
+#: ../../source/contents/essentials/scf.md:627
+msgid "`250`"
+msgstr "`250`"
+
+#: ../../source/contents/essentials/scf.md:628
+msgid "Maximum dimension of the full Hessian used for preconditioning."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:629
+msgid "`StartIter`"
+msgstr "`StartIter`"
+
+#: ../../source/contents/essentials/scf.md:631
+#, python-format
+msgid "Force-start iteration as accepted inside the `%scf trah` block."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:632
+msgid "`StartGrad`"
+msgstr "`StartGrad`"
+
+#: ../../source/contents/essentials/scf.md:633
+msgid "`AutoTRAHStart`"
+msgstr "`AutoTRAHStart`"
+
+#: ../../source/contents/essentials/scf.md:634
+#, python-format
+msgid ""
+"Force-start gradient threshold as accepted inside the `%scf trah` block."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:637
+msgid "A compact example is:"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:665
+msgid ""
+"`Precond = Full` uses the exact Hessian for a subset of important MO pairs, "
+"improving convergence for small RHF/UHF systems. It is not necessarily "
+"advantageous for large molecules or DFT calculations. For the full "
+"preconditioner, RI and an auxiliary `/C` basis must be available."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:669
+msgid "Special Features"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:671
+msgid ""
+"The following features are tied to the LeanSCF infrastructure. They are "
+"listed here because they influence SCF convergence and orbital occupations, "
+"even though they are not themselves general-purpose convergence algorithms."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:676
+msgid "Finite Temperature SCF Calculations"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:679
+#: ../../source/contents/essentials/scf.md:739
+#: ../../source/contents/essentials/scf.md:781
+msgid "This feature only works with LeanSCF."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:682
+msgid ""
+"A finite electronic temperature can be used to apply Fermi-like occupation-"
+"number smearing over the orbitals of the system. This may help convergence "
+"in very small-gap or nearly metallic situations. Through the smearing, "
+"electrons are distributed according to Fermi statistics among the available "
+"orbitals. The chemical potential is determined by the condition that the "
+"total number of electrons remains correct."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:684
+msgid "The occupations are"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:686
+#, python-brace-format
+msgid "  n_p = \\frac{1}{1+\\exp[(\\epsilon_p-\\mu)/(k_B T)]},"
+msgstr "  n_p = \\frac{1}{1+\\exp[(\\epsilon_p-\\mu)/(k_B T)]},"
+
+#: ../../source/contents/essentials/scf.md:690
+msgid ""
+"where $\\mu$ is the chemical potential. Gradients can be computed in the "
+"presence of occupation-number smearing."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:705
+msgid "Finite-temperature SCF options."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:712
+msgid "`SmearTemp`"
+msgstr "`SmearTemp`"
+
+#: ../../source/contents/essentials/scf.md:714
+msgid "Electronic smearing temperature in Kelvin.  Zero disables smearing."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:715
+msgid "`SmearTempMin`"
+msgstr "`SmearTempMin`"
+
+#: ../../source/contents/essentials/scf.md:717
+msgid "Minimum smearing temperature used when annealing is active."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:718
+msgid "`DoAnnealing`"
+msgstr "`DoAnnealing`"
+
+#: ../../source/contents/essentials/scf.md:720
+msgid "Enables cooling of the electronic temperature during the SCF."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:721
+msgid "`AnnealThresh`"
+msgstr "`AnnealThresh`"
+
+#: ../../source/contents/essentials/scf.md:723
+msgid "Energy threshold for beginning the cooling process."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:724
+msgid "`ReduceEThresh`"
+msgstr "`ReduceEThresh`"
+
+#: ../../source/contents/essentials/scf.md:726
+msgid "Reduces the cooling threshold during the SCF."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:730
+msgid ""
+"Finite-temperature SCF, fractional occupation numbers and FOD analysis "
+"cannot be used together with SOSCF methods."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:736
+msgid "Fractional Occupation Numbers"
+msgstr "分数占据数"
+
+#: ../../source/contents/essentials/scf.md:742
+#, python-brace-format
+msgid ""
+"Only a basic implementation of fractional occupation numbers is presently "
+"provided. It is meant to deal with orbitally degenerate states in UHF/UKS "
+"calculations. Mainly it was implemented to avoid symmetry breaking in DFT "
+"calculations on orbitally degenerate molecules and atoms. The program checks"
+" the orbital energies of the initial guess orbitals, finds degenerate sets "
+"and averages the occupation numbers among them. Currently the criterion for "
+"degenerate orbitals is $10^{-3}$ Eh."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:744
+msgid "The fractional occupation option is invoked by:"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:757
+msgid "Fractional-occupation options."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:764
+#: ../../source/contents/essentials/scf.md:2098
+msgid "`FracOcc`"
+msgstr "`FracOcc`"
+
+#: ../../source/contents/essentials/scf.md:766
+msgid ""
+"Enables automatic fractional occupations for degenerate UHF/UKS orbitals."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:769
+msgid ""
+"The power of fractional occupation numbers goes far beyond what is presently"
+" implemented in the program, and future releases may make more use of them. "
+"The program prints a warning whenever it uses fractional occupation numbers."
+" The fractionally occupied orbitals should be checked to ensure they are "
+"actually the intended ones."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:772
+msgid ""
+"Using `GuessMode = CMatrix` will cause problems because there are no orbital"
+" energies for the initial guess orbitals. The program will then average over"
+" all orbitals, which is usually meaningless."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:778
+msgid "Local SCF Method"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:784
+#, python-brace-format
+msgid ""
+"The Local SCF (LSCF) method developed by X. Assfeld and J.-L. Rivail "
+"{cite}`LSCF` allows single-determinant wavefunctions to be optimized while "
+"keeping selected orbitals frozen, i.e. unchanged, while all orbitals still "
+"fulfill the orthogonality requirements. The LSCF method may be applied to "
+"unrestricted Hartree--Fock or DFT calculations."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:786
+#, python-format
+msgid ""
+"The use of the LSCF method consists of selecting the set of orbitals to "
+"freeze during the SCF process according to the guess orbitals of the "
+"calculation. The selection is done with the `LSCFalpha` and/or `LSCFbeta` "
+"keywords in the `%scf` block for alpha and beta orbitals, respectively. "
+"Intervals are used to define the selection, and one may use up to five "
+"intervals."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:788
+msgid ""
+"In the example below, `LSCFalpha 0,1,4,4,10,12` freezes alpha orbitals 0--1,"
+" orbital 4, and orbitals 10--12. Similarly, `LSCFbeta 0,3,5,5` freezes beta "
+"orbitals 0--3 and orbital 5."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:802
+msgid "Local-SCF options."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:809
+msgid "`LSCFalpha`"
+msgstr "`LSCFalpha`"
+
+#: ../../source/contents/essentials/scf.md:810
+#: ../../source/contents/essentials/scf.md:813
+msgid "`0` followed by `-1`"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:811
+msgid "Alpha-orbital intervals to freeze."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:812
+msgid "`LSCFbeta`"
+msgstr "`LSCFbeta`"
+
+#: ../../source/contents/essentials/scf.md:814
+msgid "Beta-orbital intervals to freeze."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:817
+msgid ""
+"The energy of frozen orbitals is meaningless because they are not "
+"eigenfunctions of the Fockian. During the LSCF process, the energy of "
+"occupied frozen orbitals is artificially defined as the lowest occupied "
+"orbital energy of the guess orbitals minus 1000 Eh. For virtual frozen "
+"orbitals, the energy is defined as the highest virtual orbital energy plus "
+"1000 Eh. Thus occupied frozen orbitals are sorted at the beginning of the "
+"orbital distribution and virtual frozen orbitals at the end."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:820
+msgid "Delta-SCF and MOM-Related Calculations"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:822
+msgid ""
+"Delta-SCF is an occupation-controlled SCF procedure rather than a general "
+"convergence accelerator. It is mentioned here because it changes the "
+"recommended convergence strategy. The simple keyword `! DeltaSCF` activates "
+"the Delta-SCF machinery, disables automatic TRAH, removes level shifting by "
+"default and allows negative or very small gaps by setting a very permissive "
+"minimum allowed gap. It also selects an SOSCF Hessian update suitable for "
+"the constrained/excited-state optimization."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:824
+#, python-brace-format, python-format
+msgid ""
+"The relevant `%scf` variables include `DeltaSCF`, `DoMOM`, `PMOM`, "
+"`AverageOcc`, `KeepInitialRef`, `SetAlpha`, `SetBeta`, `RemoveAlpha`, "
+"`RemoveBeta`, `IonizeAlpha`, `IonizeBeta`, and the corresponding occupation "
+"constraints. The detailed Delta-SCF input conventions are documented with "
+"the excited-state/Delta-SCF material elsewhere in "
+"{numref}`sec:spectroscopyproperties.deltascf`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:826
+msgid ""
+"Here the main practical point is that Delta-SCF changes the state-following "
+"problem: convergence of the SCF equations and preservation of the intended "
+"occupation pattern must both be checked."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:831
+msgid "SmartSCF"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:833
+msgid ""
+"SmartSCF is an adaptive SCF driver with several layers of solvers that each "
+"are monitored and have their own troubleshooting machinery. SmartSCF uses "
+"the same energy, density and Fock-matrix machinery as LeanSCF, but it owns "
+"separate AO-DIIS, MO-DIIS/KDIIS, BFGS/BDIIS and AH/NR optimizers. Its "
+"various layers can therefore be combined without mixing their histories with"
+" the corresponding LeanSCF machinery."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:835
+msgid ""
+"The SmartSCF solver-selection policy is taken exclusively from the `Smart*` "
+"fields described below. In particular, SmartSCF does **not** inherit the "
+"LeanSCF solver-selection flags `CNVDIIS`, `CNVSOSCF`, `CNVTRAH`, `CNVNRSCF`,"
+" `AutoTRAH`, `SOSCFStart` or `NRSCFStart`. The ordinary damping and level-"
+"shift controls are different: `CNVDamp`, `DampFac`, `CNVShift` and "
+"`LevelShift` may still supply numerical stabilization parameters for "
+"SmartSCF opening steps, but they do not select a LeanSCF converger inside "
+"SmartSCF."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:838
+msgid "Simple Input Presets"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:840
+#, python-format
+msgid ""
+"The simple keywords are presets: each one writes a complete or partial set "
+"of `Smart*` fields before the `%scf` block is processed. They are therefore "
+"not all equivalent to setting only `CNVSmartSCF=true`. For custom "
+"combinations it is clearer to select one simple preset and then override "
+"individual controls in `%scf`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:845
+msgid "SmartSCF simple-input presets."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:849
+msgid "Simple keyword"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:850
+msgid "Effective SmartSCF route"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:851
+msgid "Important preset values"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:852
+msgid "`SmartSCF`, `SmartSCF(DIIS)`, `SmartSCF(AODIIS)`"
+msgstr "`SmartSCF`, `SmartSCF(DIIS)`, `SmartSCF(AODIIS)`"
+
+#: ../../source/contents/essentials/scf.md:853
+msgid "Full-diagonalization opening followed by adaptive AO-DIIS."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:854
+msgid ""
+"Enables `SmartDIIS` and `SmartAODIIS`; disables MO-DIIS, BFGS, BDIIS and "
+"AH/NR."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:856
+msgid "`SmartSCF(MODIIS)`, `SmartSCF(KDIIS)`, `SmartSCF(MO-DIIS)`"
+msgstr "`SmartSCF(MODIIS)`, `SmartSCF(KDIIS)`, `SmartSCF(MO-DIIS)`"
+
+#: ../../source/contents/essentials/scf.md:857
+msgid "Mixed AO-DIIS and MO-DIIS/KDIIS."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:858
+msgid ""
+"Enables both AO-DIIS and MO-DIIS; MO-DIIS takes over from AO-DIIS. Disables "
+"BFGS, BDIIS and AH/NR. AO-DIIS remains available as the opening solver and "
+"fallback."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:860
+#: ../../source/contents/essentials/scf.md:2065
+msgid "`SmartSCF(BFGS)`"
+msgstr "`SmartSCF(BFGS)`"
+
+#: ../../source/contents/essentials/scf.md:861
+#: ../../source/contents/essentials/scf.md:865
+msgid "AO-DIIS followed by BFGS with BDIIS acceleration."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:862
+msgid "Disables MO-DIIS and AH/NR; sets `SmartBFGSStart=1e-4`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:863
+msgid ""
+"`SmartSCF(AODIIS-BFGS)`, `SmartSCF(AODIIS/BFGS)`, `SmartSCF(AO-DIIS-BFGS)`, "
+"`SmartSCF(AO-DIIS/BFGS)`"
+msgstr ""
+"`SmartSCF(AODIIS-BFGS)`, `SmartSCF(AODIIS/BFGS)`, `SmartSCF(AO-DIIS-BFGS)`, "
+"`SmartSCF(AO-DIIS/BFGS)`"
+
+#: ../../source/contents/essentials/scf.md:866
+msgid "Equivalent to `SmartSCF(BFGS)` in the current implementation."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:867
+msgid ""
+"`SmartSCF(MODIIS-BFGS)`, `SmartSCF(MODIIS/BFGS)`, `SmartSCF(KDIIS-BFGS)`, "
+"`SmartSCF(KDIIS/BFGS)`, `SmartSCF(MO-DIIS-BFGS)`, `SmartSCF(MO-DIIS/BFGS)`"
+msgstr ""
+"`SmartSCF(MODIIS-BFGS)`, `SmartSCF(MODIIS/BFGS)`, `SmartSCF(KDIIS-BFGS)`, "
+"`SmartSCF(KDIIS/BFGS)`, `SmartSCF(MO-DIIS-BFGS)`, `SmartSCF(MO-DIIS/BFGS)`"
+
+#: ../../source/contents/essentials/scf.md:870
+msgid ""
+"Initial opening step, then explicit MO-DIIS/KDIIS, followed by BFGS with "
+"BDIIS acceleration."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:872
+msgid "Disables AO-DIIS and AH/NR; sets `SmartBFGSStart=1e-4`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:873
+#: ../../source/contents/essentials/scf.md:2071
+msgid "`SmartSCF(AUTO)`"
+msgstr "`SmartSCF(AUTO)`"
+
+#: ../../source/contents/essentials/scf.md:874
+msgid "AO-DIIS, MO-DIIS/KDIIS and BFGS/BDIIS, with automatic AH fallback."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:875
+msgid "Sets `SmartSecondOrderMode=1`; this mode is experimental."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:876
+#: ../../source/contents/essentials/scf.md:2073
+msgid "`SmartSCF(AH)`"
+msgstr "`SmartSCF(AH)`"
+
+#: ../../source/contents/essentials/scf.md:877
+msgid "AO-DIIS followed by an explicit augmented-Hessian finalizer."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:878
+msgid ""
+"Disables MO-DIIS, BFGS and BDIIS; sets `SmartSecondOrderMode=2` and "
+"`SmartSOStart=3.33e-4`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:880
+#: ../../source/contents/essentials/scf.md:2075
+msgid "`SmartSCF(NR)`"
+msgstr "`SmartSCF(NR)`"
+
+#: ../../source/contents/essentials/scf.md:881
+msgid ""
+"AO-DIIS and MO-DIIS/KDIIS followed by an explicit Newton--Raphson finalizer."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:883
+msgid ""
+"Disables BFGS and BDIIS; sets `SmartSecondOrderMode=3` and "
+"`SmartSOStart=3.33e-4`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:885
+#: ../../source/contents/essentials/scf.md:2077
+msgid "`LeanSCFStart`"
+msgstr "`LeanSCFStart`"
+
+#: ../../source/contents/essentials/scf.md:886
+msgid "Start in LeanSCF and hand the current orbitals to SmartSCF."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:887
+msgid ""
+"Sets `SmartHandover=true`, `SmartHandoverThresh=3.33e-2` and enables AO-DIIS"
+" and MO-DIIS.  It does not reset the current BFGS, BDIIS or second-order "
+"fields; with otherwise untouched block defaults, BFGS/BDIIS remain enabled "
+"and the second-order mode is off."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:891
+#: ../../source/contents/essentials/scf.md:2079
+msgid "`Lean2AH`"
+msgstr "`Lean2AH`"
+
+#: ../../source/contents/essentials/scf.md:892
+msgid ""
+"Start in LeanSCF and hand over directly to the pure SmartSCF AH finalizer."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:894
+msgid ""
+"Uses `SmartHandoverThresh=1e-4`, `SmartSOStart=5e-4` and "
+"`SmartSecondOrderMode=2`; disables all SmartSCF DIIS, MO-DIIS, BFGS and "
+"BDIIS stages."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:897
+#: ../../source/contents/essentials/scf.md:2081
+msgid "`NoSmartSCF`"
+msgstr "`NoSmartSCF`"
+
+#: ../../source/contents/essentials/scf.md:898
+#: ../../source/contents/essentials/scf.md:2082
+msgid "Disable SmartSCF."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:899
+msgid "Return solver selection to the ordinary LeanSCF machinery."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:903
+msgid "The raw block"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:911
+#, python-format
+msgid ""
+"does not apply the `! SmartSCF` preset. All unspecified SmartSCF fields "
+"retain their user-facing defaults. Consequently, the raw block above enables"
+" AO-DIIS, MO-DIIS, BFGS and BDIIS, with no AH/NR mode. Use the stage-"
+"selection flags explicitly when constructing a solver in `%scf`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:915
+msgid "SmartSCF Stage Selection"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:920
+msgid "Canonical SmartSCF stage-selection options."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:925
+msgid "User-facing default"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:927
+msgid "`CNVSmartSCF`"
+msgstr "`CNVSmartSCF`"
+
+#: ../../source/contents/essentials/scf.md:929
+msgid "Enables the SmartSCF driver."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:930
+msgid "`SmartDIIS`"
+msgstr "`SmartDIIS`"
+
+#: ../../source/contents/essentials/scf.md:932
+msgid ""
+"Global permission flag for the SmartSCF first-order DIIS family. If it is "
+"false, both `SmartAODIIS` and `SmartMODIIS` are disabled irrespective of "
+"their individual values."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:935
+#: ../../source/contents/essentials/scf.md:966
+msgid "`SmartAODIIS`"
+msgstr "`SmartAODIIS`"
+
+#: ../../source/contents/essentials/scf.md:937
+msgid "Enables AO-Fock/commutator DIIS when `SmartDIIS=true`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:938
+#: ../../source/contents/essentials/scf.md:968
+msgid "`SmartMODIIS`"
+msgstr "`SmartMODIIS`"
+
+#: ../../source/contents/essentials/scf.md:940
+msgid "Enables orbital-rotation MO-DIIS/KDIIS when `SmartDIIS=true`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:941
+msgid "`SmartBFGS`"
+msgstr "`SmartBFGS`"
+
+#: ../../source/contents/essentials/scf.md:943
+msgid ""
+"Enables the SmartSCF BFGS/SOSCF layer.  Explicit AH or NR mode disables BFGS"
+" during the option transfer even if this flag is true."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:945
+#: ../../source/contents/essentials/scf.md:970
+msgid "`SmartBDIIS`"
+msgstr "`SmartBDIIS`"
+
+#: ../../source/contents/essentials/scf.md:947
+msgid ""
+"Enables DIIS acceleration of BFGS/SOSCF steps.  It is effective only when "
+"BFGS itself is active."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:949
+msgid "`SmartSecondOrderMode` / `SmartSOMode`"
+msgstr "`SmartSecondOrderMode` / `SmartSOMode`"
+
+#: ../../source/contents/essentials/scf.md:950
+#: ../../source/contents/essentials/scf.md:1299
+msgid "`0`"
+msgstr "`0`"
+
+#: ../../source/contents/essentials/scf.md:951
+msgid ""
+"Selects no second-order solver (`0`), automatic AH (`1`), explicit AH (`2`) "
+"or explicit NR (`3`)."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:955
+msgid ""
+"The canonical names above are recommended in new input files. The accepted "
+"compatibility aliases are:"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:960
+msgid "SmartSCF solver-selection aliases."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:964
+#: ../../source/contents/essentials/scf.md:1086
+#: ../../source/contents/essentials/scf.md:1295
+#: ../../source/contents/essentials/scf.md:1354
+msgid "Canonical option"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:965
+msgid "Accepted aliases"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:967
+msgid "`SmartAODIISSCF`"
+msgstr "`SmartAODIISSCF`"
+
+#: ../../source/contents/essentials/scf.md:969
+msgid "`SmartKDIIS`, `SmartMODIISSCF`, `SmartKDIISSCF`"
+msgstr "`SmartKDIIS`, `SmartMODIISSCF`, `SmartKDIISSCF`"
+
+#: ../../source/contents/essentials/scf.md:971
+msgid "`SmartBFGSDIIS`"
+msgstr "`SmartBFGSDIIS`"
+
+#: ../../source/contents/essentials/scf.md:972
+#: ../../source/contents/essentials/scf.md:1298
+msgid "`SmartSecondOrderMode`"
+msgstr "`SmartSecondOrderMode`"
+
+#: ../../source/contents/essentials/scf.md:973
+msgid "`SmartSOMode`"
+msgstr "`SmartSOMode`"
+
+#: ../../source/contents/essentials/scf.md:977
+msgid "SmartSCF Opening Game and AO-DIIS"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:979
+msgid "SmartSCF AO-DIIS uses the AO commutator residual"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:981
+msgid "  R=FPS-SPF,"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:985
+msgid ""
+"but surrounds ordinary Pulay extrapolation with an explicit opening and "
+"monitoring policy. The rough opening game can use damped or undamped full-"
+"diagonalization steps (`FDMP` and `FDII`). The orbital mixing in these steps"
+" is protected by the first-order coefficient condition"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:987
+msgid ""
+"  \\left|\\frac{F_{ai}}{\\epsilon_a-\\epsilon_i+\\Delta}\\right|\n"
+"  \\le c_{\\max},"
+msgstr ""
+"  \\left|\\frac{F_{ai}}{\\epsilon_a-\\epsilon_i+\\Delta}\\right|\n"
+"  \\le c_{\\max},"
+
+#: ../../source/contents/essentials/scf.md:992
+#, python-brace-format
+msgid ""
+"where `SmartMax1stOrderCoeff` supplies $c_{\\max}$. SmartSCF adjusts the "
+"level shift $\\Delta$ when necessary so that excessive occupied--virtual "
+"mixing and orbital flipping are avoided."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:997
+msgid "SmartSCF AO-DIIS, monitoring and opening controls."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1004
+msgid "`SmartDIISMaxEq` / `SmartDIISMaxDim`"
+msgstr "`SmartDIISMaxEq` / `SmartDIISMaxDim`"
+
+#: ../../source/contents/essentials/scf.md:1005
+msgid "`15`"
+msgstr "`15`"
+
+#: ../../source/contents/essentials/scf.md:1006
+msgid ""
+"Maximum number of AO-DIIS equations used in one extrapolation. The internal "
+"stored history is allocated as twice this value."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1008
+msgid "`SmartDIISBFac`"
+msgstr "`SmartDIISBFac`"
+
+#: ../../source/contents/essentials/scf.md:1010
+msgid ""
+"Bias factor in favor of the lowest-energy Pulay vector.  This is an alias "
+"for the common low-level `DIISBfac` field; it is not stored separately for "
+"SmartSCF."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1013
+msgid "`SmartDIISMaxC`"
+msgstr "`SmartDIISMaxC`"
+
+#: ../../source/contents/essentials/scf.md:1015
+msgid ""
+"Maximum allowed Pulay coefficient magnitude.  This is an alias for the "
+"common low-level `DIISMaxC` field and is also used as the MO-DIIS maximum "
+"coefficient."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1018
+msgid "`SmartMax1stOrderCoeff`"
+msgstr "`SmartMax1stOrderCoeff`"
+
+#: ../../source/contents/essentials/scf.md:1020
+msgid ""
+"Maximum first-order occupied--virtual coefficient used by the automatic "
+"level-shift safeguards in opening and MO-DIIS steps."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1022
+msgid "`SmartMonitor`"
+msgstr "`SmartMonitor`"
+
+#: ../../source/contents/essentials/scf.md:1024
+msgid ""
+"Enables SmartSCF convergence monitoring, policy changes and status "
+"diagnostics."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1026
+msgid "`SmartResetFreq` / `SmartDirectResetFreq`"
+msgstr "`SmartResetFreq` / `SmartDirectResetFreq`"
+
+#: ../../source/contents/essentials/scf.md:1027
+msgid "`25`"
+msgstr "`25`"
+
+#: ../../source/contents/essentials/scf.md:1028
+msgid ""
+"Frequency of full Fock rebuilds in an incremental/direct sequence. A value "
+"of `1` disables incremental updating and requests a full build every cycle."
+"  Values below `1` are reset to `1`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1031
+msgid "`SmartConvCheckMode`"
+msgstr "`SmartConvCheckMode`"
+
+#: ../../source/contents/essentials/scf.md:1032
+#: ../../source/contents/essentials/scf.md:1052
+msgid "`Gradient`"
+msgstr "`Gradient`"
+
+#: ../../source/contents/essentials/scf.md:1033
+#, python-format
+msgid ""
+"Selects the SmartSCF convergence criteria.  The thresholds are the ordinary "
+"`%scf` values `TolE`, `TolErr` and `TolG`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1037
+msgid "The SmartSCF convergence modes have the following meanings:"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1042
+msgid "SmartSCF convergence-check modes."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1046
+#: ../../source/contents/essentials/scf.md:1259
+msgid "Mode"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1047
+msgid "Required criteria"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1048
+msgid "`All`"
+msgstr "`All`"
+
+#: ../../source/contents/essentials/scf.md:1049
+msgid "Energy change, AO-DIIS error and orbital gradient."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1050
+msgid "`Energy`"
+msgstr "`Energy`"
+
+#: ../../source/contents/essentials/scf.md:1051
+msgid "Energy change only."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1053
+msgid "Orbital gradient only; this is the production default."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1054
+msgid "`Sloppy`"
+msgstr "`Sloppy`"
+
+#: ../../source/contents/essentials/scf.md:1055
+msgid "Energy change and orbital gradient."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1058
+msgid ""
+"The one-electron-energy convergence check used by some LeanSCF paths is not "
+"enabled by SmartSCF. The default gradient-centered mode is the recommended "
+"choice because a small energy change alone does not prove that the orbitals "
+"are stationary."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1065
+msgid ""
+"MO-DIIS, historically called KDIIS in ORCA, extrapolates orbital rotations "
+"rather than AO Fock matrices. The wavefunction is updated as"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1067
+msgid "  C_{\\mathrm{new}}=C\\,U(x),"
+msgstr "  C_{\\mathrm{new}}=C\\,U(x),"
+
+#: ../../source/contents/essentials/scf.md:1071
+msgid ""
+"and the Pulay vectors are constructed in the common-reference orbital-"
+"rotation coordinates $x$. Safety checks are applied to the incremental "
+"predictor displacement"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1073
+msgid "  \\Delta x=x_{\\mathrm{DIIS}}-x_{\\mathrm{current}},"
+msgstr "  \\Delta x=x_{\\mathrm{DIIS}}-x_{\\mathrm{current}},"
+
+#: ../../source/contents/essentials/scf.md:1077
+msgid ""
+"not to the absolute common-reference coordinate. In the normal mixed AO-"
+"DIIS/MO-DIIS policy, AO-DIIS remains available as an opening solver and "
+"fallback if an MO-DIIS proposal is rejected."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1082
+msgid "SmartSCF MO-DIIS/KDIIS controls."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1088
+#: ../../source/contents/essentials/scf.md:1297
+#: ../../source/contents/essentials/scf.md:1356
+msgid "Meaning and accepted aliases"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1089
+msgid "`SmartMODIISMaxEq`"
+msgstr "`SmartMODIISMaxEq`"
+
+#: ../../source/contents/essentials/scf.md:1090
+msgid "`6`"
+msgstr "`6`"
+
+#: ../../source/contents/essentials/scf.md:1091
+msgid ""
+"Maximum MO-DIIS history length.  Aliases: `SmartKDIISMaxEq`, "
+"`SmartMODIISMaxDim`, `SmartKDIISMaxDim`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1093
+msgid "`SmartMODIISMinEq`"
+msgstr "`SmartMODIISMinEq`"
+
+#: ../../source/contents/essentials/scf.md:1094
+#: ../../source/contents/essentials/scf.md:1099
+#: ../../source/contents/essentials/scf.md:1172
+#: ../../source/contents/essentials/scf.md:1310
+msgid "`3`"
+msgstr "`3`"
+
+#: ../../source/contents/essentials/scf.md:1095
+msgid ""
+"Minimum number of vectors before ordinary MO-DIIS extrapolation. Aliases: "
+"`SmartKDIISMinEq`, `SmartMODIISMinDim`, `SmartKDIISMinDim`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1098
+msgid "`SmartMODIISStartIter`"
+msgstr "`SmartMODIISStartIter`"
+
+#: ../../source/contents/essentials/scf.md:1100
+msgid ""
+"Earliest macroiteration at which MO-DIIS may start.  Alias: "
+"`SmartKDIISStartIter`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1102
+msgid "`SmartMODIISCollect`"
+msgstr "`SmartMODIISCollect`"
+
+#: ../../source/contents/essentials/scf.md:1103
+#: ../../source/contents/essentials/scf.md:1362
+msgid "`3.33e-2`"
+msgstr "`3.33e-2`"
+
+#: ../../source/contents/essentials/scf.md:1104
+msgid ""
+"Begin collecting MO-DIIS vectors when either the DIIS-error or orbital-"
+"gradient trigger enters this region.  Alias: `SmartKDIISCollect`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1107
+msgid "`SmartMODIISStart`"
+msgstr "`SmartMODIISStart`"
+
+#: ../../source/contents/essentials/scf.md:1108
+msgid "`1.0e-2`"
+msgstr "`1.0e-2`"
+
+#: ../../source/contents/essentials/scf.md:1109
+msgid ""
+"Allow MO-DIIS proposals when either the DIIS-error or orbital-gradient "
+"trigger enters this region.  Alias: `SmartKDIISStart`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1112
+msgid "`SmartMODIISSemiCanon`"
+msgstr "`SmartMODIISSemiCanon`"
+
+#: ../../source/contents/essentials/scf.md:1114
+msgid ""
+"Establish a semicanonical startup gauge for the common-reference rotation "
+"coordinates.  Aliases: `SmartKDIISSemiCanon`, `SmartMODIISSemiCanonical`, "
+"`SmartKDIISSemiCanonical`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1117
+msgid "`SmartMODIISAdaptive`"
+msgstr "`SmartMODIISAdaptive`"
+
+#: ../../source/contents/essentials/scf.md:1119
+msgid ""
+"Enables adaptive removal of unproductive or nearly dependent Pulay vectors."
+"  Aliases: `SmartKDIISAdaptive`, `SmartMODIISAdapt`, `SmartKDIISAdapt`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1124
+msgid ""
+"Collection and launch use an **either/or** policy: the corresponding DIIS-"
+"error or gradient threshold is sufficient; both do not have to be satisfied."
+" The normal production settings use the Kollmar $\\theta$-plus-update step, "
+"automatic level shifting and adaptive vector dropping. "
+"`SmartMax1stOrderCoeff` controls the primary component cap, while "
+"`SCFMinAllowedGap` supplies a denominator floor for pathological zero or "
+"very small gaps."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1126
+msgid ""
+"An explicit MO-DIIS opening is selected by `SmartMODIIS=true` together with "
+"`SmartAODIIS=false`. In that special case the transfer routine deliberately "
+"overrides the ordinary MO-DIIS startup thresholds: the first macroiteration "
+"still generates a physical FDMP/full-diagonalization point, and the one-"
+"point Kollmar update may start from the following iteration. Thus "
+"`SmartMODIISStartIter`, `SmartMODIISMinEq`, `SmartMODIISCollect` and "
+"`SmartMODIISStart` do not retain their ordinary meanings in this explicit-"
+"opening mode. The combined `SmartSCF(MODIIS-BFGS)` family of simple keywords"
+" selects this route; `SmartSCF(MODIIS)` does not, because that preset "
+"deliberately keeps AO-DIIS enabled."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1129
+msgid "BFGS/SOSCF and BDIIS"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1131
+msgid ""
+"The SmartSCF BFGS layer is a local quasi-Newton accelerator not unlike SOSCF"
+" in LeanSCF. It begins collecting step/gradient pairs before it is allowed "
+"to take step control,"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1133
+#, python-brace-format
+msgid "  s_k=x_{k+1}-x_k, \\qquad y_k=g_{k+1}-g_k,"
+msgstr "  s_k=x_{k+1}-x_k, \\qquad y_k=g_{k+1}-g_k,"
+
+#: ../../source/contents/essentials/scf.md:1137
+msgid ""
+"and uses these secant pairs to improve an approximate inverse orbital "
+"Hessian. This separation between **collection** and **start** gives the "
+"local Hessian model time to mature before BFGS is trusted."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1139
+msgid ""
+"BDIIS is a separate accelerator for BFGS/SOSCF steps in which DIIS is used "
+"to extrapolate BFGS proposed steps. `SmartBDIIS` does not turn on BFGS by "
+"itself; it is effective only when `SmartBFGS=true` and no explicit AH/NR "
+"mode has suppressed BFGS. It often significantly improves the stability and "
+"convergence rate of BFGS."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1144
+msgid "SmartSCF BFGS/BDIIS controls."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1151
+msgid "`SmartBFGSCollect`"
+msgstr "`SmartBFGSCollect`"
+
+#: ../../source/contents/essentials/scf.md:1152
+msgid "`3.33e-3`"
+msgstr "`3.33e-3`"
+
+#: ../../source/contents/essentials/scf.md:1153
+msgid ""
+"Orbital-gradient threshold for collecting BFGS secant information. The "
+"transferred DIIS-error collection threshold is three times this value."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1156
+msgid "`SmartBFGSStart` / `SmartSOSCFStart`"
+msgstr "`SmartBFGSStart` / `SmartSOSCFStart`"
+
+#: ../../source/contents/essentials/scf.md:1157
+msgid "`1.0e-4`"
+msgstr "`1.0e-4`"
+
+#: ../../source/contents/essentials/scf.md:1158
+msgid ""
+"Value transferred to both the BFGS gradient and DIIS-error launch "
+"thresholds."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1160
+msgid "`SmartSubMatrixBFGS`"
+msgstr "`SmartSubMatrixBFGS`"
+
+#: ../../source/contents/essentials/scf.md:1162
+msgid ""
+"Initializes the BFGS inverse-Hessian model from an explicit active occupied"
+"--virtual Hessian submatrix when the required RI infrastructure is "
+"available."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1165
+#: ../../source/contents/essentials/scf.md:1316
+msgid "`SmartSubMatrixNocc`"
+msgstr "`SmartSubMatrixNocc`"
+
+#: ../../source/contents/essentials/scf.md:1166
+#: ../../source/contents/essentials/scf.md:1317
+msgid "`20`"
+msgstr "`20`"
+
+#: ../../source/contents/essentials/scf.md:1167
+msgid "Maximum number of occupied orbitals in the active-submatrix window."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1168
+#: ../../source/contents/essentials/scf.md:1319
+msgid "`SmartSubMatrixNvirt`"
+msgstr "`SmartSubMatrixNvirt`"
+
+#: ../../source/contents/essentials/scf.md:1170
+msgid "Maximum number of virtual orbitals in the active-submatrix window."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1171
+msgid "`SmartMaxBFGSLineSearches`"
+msgstr "`SmartMaxBFGSLineSearches`"
+
+#: ../../source/contents/essentials/scf.md:1173
+msgid ""
+"Maximum number of BFGS escape/troubleshooting line searches. Aliases: "
+"`SmartMaxBFGSLineSearch`, `SmartBFGSMaxLS`, `SmartBFGSMaxLineSearch`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1176
+msgid "`SmartCampKing`"
+msgstr "`SmartCampKing`"
+
+#: ../../source/contents/essentials/scf.md:1178
+msgid "Enables the Camp--King troubleshooting step."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1181
+#, python-format
+msgid ""
+"The transferred production settings use a BFGS history of 15 vectors, a "
+"minimum history of two, an earliest start iteration of three and a BDIIS "
+"history of 15. These low-level dimensions are currently fixed and have no "
+"separate `%scf` keyword. The active-submatrix model can require a "
+"significant temporary RI transformation. Reduce `SmartSubMatrixNocc` and "
+"`SmartSubMatrixNvirt`, or disable `SmartSubMatrixBFGS`, if this startup is "
+"too demanding."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1184
+msgid "BFGS Probation, Repair, and First-Order Relaunch"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1186
+msgid ""
+"BFGS is deliberately probationary because it is significantly less robust "
+"than DIIS. During its initial steps, SmartSCF retains enough first-order "
+"state to return to the available DIIS path if the quasi-Newton model is not "
+"reliable. Only after BFGS has survived probation does the standard mixed "
+"policy retire AO-DIIS."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1188
+msgid ""
+"A BFGS or BDIIS proposal is protected by step-size controls and a local line"
+" search. If the proposal raises the gradient norm, SmartSCF restores the "
+"pre-step orbitals, scans shorter steps and accepts only a point that "
+"satisfies the local improvement policy. Repeated failures reduce the "
+"admissible BFGS step. If the line-search limit is reached, BFGS is disabled "
+"for the remainder of that SCF and control returns to an available first-"
+"order solver. In the standard AO-DIIS/BFGS presets this means an explicit "
+"AO-DIIS relaunch; in an explicit MO-DIIS opening there may be no AO-DIIS "
+"stage to relaunch."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1190
+msgid "Typical diagnostics include"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1197
+msgid ""
+"This behavior is intentional: BFGS is a powerful local accelerator, but it "
+"is not allowed to trap the calculation if its local Hessian model is wrong."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1200
+msgid "Camp--King Rescue Step"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1202
+msgid ""
+"The `SmartCampKing` option enables a plateau-breaking rescue step. The Camp"
+"--King construction moves along a controlled path from the current orbitals "
+"toward the orbitals obtained by diagonalizing the current Fock matrix. "
+"SmartSCF constructs a Cayley rotation path"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1204
+msgid "  C(\\alpha)=C_0\\,U(\\alpha K), \\qquad 0\\leq\\alpha\\leq1,"
+msgstr "  C(\\alpha)=C_0\\,U(\\alpha K), \\qquad 0\\leq\\alpha\\leq1,"
+
+#: ../../source/contents/essentials/scf.md:1208
+msgid ""
+"where $K$ connects the two orbital frames. The full endpoint is tested "
+"first. If it is not useful, shorter points are scanned and only an improving"
+" point is accepted. Otherwise the original orbitals are restored."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1210
+msgid ""
+"Camp--King is a rescue policy, not the normal convergence algorithm. It may "
+"be used after a relaunched DIIS sequence stalls or before a local BFGS model"
+" is rebuilt. If the rescue is not useful, SmartSCF may return control to the"
+" caller rather than apply the same unproductive repair repeatedly."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1213
+msgid "Augmented-Hessian and Newton--Raphson Finalizers"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1215
+msgid ""
+"SmartSCF implements augmented-Hessian (AH) and Newton--Raphson (NR) steps as"
+" local convergence finalizers. Unlike LeanSCF TRAH, these methods are not "
+"intended as globally convergent opening solvers. They are launched in the "
+"near-quadratic tail, where one successful AH or NR macrostep can remove a "
+"long DIIS tail and produce a tightly stationary wavefunction. AH is normally"
+" preferred over pure NR."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1217
+msgid "The AH finalizer solves the local augmented eigenvalue problem"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1219
+#, python-brace-format
+msgid ""
+"\\begin{pmatrix}\n"
+"0 & g^T \\\\\n"
+"g & H\n"
+"\\end{pmatrix}\n"
+"\\begin{pmatrix}\n"
+"1 \\\\\n"
+"x\n"
+"\\end{pmatrix}\n"
+"=\\lambda\n"
+"\\begin{pmatrix}\n"
+"1 \\\\\n"
+"x\n"
+"\\end{pmatrix},"
+msgstr ""
+"\\begin{pmatrix}\n"
+"0 & g^T \\\\\n"
+"g & H\n"
+"\\end{pmatrix}\n"
+"\\begin{pmatrix}\n"
+"1 \\\\\n"
+"x\n"
+"\\end{pmatrix}\n"
+"=\\lambda\n"
+"\\begin{pmatrix}\n"
+"1 \\\\\n"
+"x\n"
+"\\end{pmatrix},"
+
+#: ../../source/contents/essentials/scf.md:1235
+msgid "whereas NR solves the projected response equation"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1237
+msgid "  Hx=-g."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1241
+msgid ""
+"Both are implemented as Krylov micro-solvers. SmartSCF can construct an "
+"explicit Hessian submatrix in a small occupied/virtual window. Its "
+"eigenpairs supply the startup vector and block preconditioner. Output such "
+"as"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1247
+msgid "reports whether the local model is positive and well conditioned."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1250
+msgid "Second-Order Mode Selection"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1255
+msgid "SmartSCF second-order modes and accepted values."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1260
+msgid "Accepted values"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1262
+msgid "No second order"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1263
+msgid "`0`, `Off`, `None`, `No`, `SmartSOOff`"
+msgstr "`0`, `Off`, `None`, `No`, `SmartSOOff`"
+
+#: ../../source/contents/essentials/scf.md:1264
+msgid "Do not launch AH or NR."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1265
+msgid "Automatic AH"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1266
+msgid "`1`, `Auto`, `SmartSOAuto`"
+msgstr "`1`, `Auto`, `SmartSOAuto`"
+
+#: ../../source/contents/essentials/scf.md:1267
+msgid "Enable experimental automatic AH fallback.  BFGS remains available."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1268
+msgid "Explicit AH"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1269
+msgid "`2`, `AH`, `SmartSOAH`, `SmartSOTRAH`"
+msgstr "`2`, `AH`, `SmartSOAH`, `SmartSOTRAH`"
+
+#: ../../source/contents/essentials/scf.md:1270
+msgid "Enable the explicit AH finalizer and suppress BFGS."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1271
+msgid "Explicit NR"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1272
+msgid "`3`, `NR`, `NRSCF`, `SmartSONR`, `SmartSONRSCF`"
+msgstr "`3`, `NR`, `NRSCF`, `SmartSONR`, `SmartSONRSCF`"
+
+#: ../../source/contents/essentials/scf.md:1273
+msgid "Enable the explicit NR finalizer and suppress BFGS."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1277
+#, python-format
+msgid ""
+"`SmartSOTRAH` and `SmartTRAHStart` are historical SmartSCF aliases for its "
+"AH finalizer. They do **not** select LeanSCF TRAH. The bare value `TRAH` is "
+"deliberately not accepted for `SmartSecondOrderMode`, because it would "
+"interfere with the separate `%scf trah... end` input block. Use `AH` in new "
+"SmartSCF input files."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1291
+msgid "SmartSCF AH/NR controls."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1300
+msgid "Selects the mode listed above.  Alias: `SmartSOMode`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1301
+msgid "`SmartSOStart`"
+msgstr "`SmartSOStart`"
+
+#: ../../source/contents/essentials/scf.md:1302
+msgid "`5.0e-4`"
+msgstr "`5.0e-4`"
+
+#: ../../source/contents/essentials/scf.md:1303
+msgid ""
+"Value transferred to both the DIIS-error and gradient launch thresholds for "
+"AH/NR.  Aliases: `SmartAHStart`, `SmartNRStart`, `SmartTRAHStart`, "
+"`SmartNRSCFStart`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1306
+msgid "`SmartTrustRadius`"
+msgstr "`SmartTrustRadius`"
+
+#: ../../source/contents/essentials/scf.md:1307
+msgid "`5.0e-3`"
+msgstr "`5.0e-3`"
+
+#: ../../source/contents/essentials/scf.md:1308
+msgid "Initial trust radius for AH/NR trial steps."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1309
+msgid "`SmartMaxSOSteps`"
+msgstr "`SmartMaxSOSteps`"
+
+#: ../../source/contents/essentials/scf.md:1311
+msgid ""
+"Maximum number of unproductive second-order macrosteps before the finalizer "
+"is abandoned.  Alias: `SmartMaxAHSteps`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1313
+msgid "`SmartSubMatrixSO`"
+msgstr "`SmartSubMatrixSO`"
+
+#: ../../source/contents/essentials/scf.md:1315
+msgid "Enables active-submatrix startup and preconditioning for AH/NR."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1318
+msgid "Maximum number of occupied orbitals in the shared active window."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1321
+msgid "Maximum number of virtual orbitals in the shared active window."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1324
+msgid ""
+"The general block default is `SmartSOStart=5e-4`. The explicit simple "
+"keywords `! SmartSCF(AH)` and `! SmartSCF(NR)` overwrite it with `3.33e-4`; "
+"`! Lean2AH` uses `5e-4` so that the handed-over point enters the finalizer "
+"reliably."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1327
+msgid "Second-Order Fallback and Second Chances"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1329
+msgid ""
+"AH and NR are local \"finalizers\". If they behave correctly, they will cut "
+"a potentially long DIIS or BFGS tail short to one- or two macroiterations "
+"and will deliver tight SCF convergence. However, outside the quadratic "
+"region, AH or NR steps can be disastrous. Hence, before a trial, SmartSCF "
+"saves rollback orbitals. If the trial point is rejected, the saved orbitals "
+"are restored and the rejected point never becomes the starting point of the "
+"next macroiteration."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1331
+msgid ""
+"In mixed modes with a first-order solver still available, a failed AH/NR "
+"attempt returns to that solver. The standard policy gives the finalizer one "
+"later second chance after lowering its launch threshold by one order of "
+"magnitude. If the second attempt also fails, AH/NR is disabled for the "
+"remainder of that SCF and the first-order path continues."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1333
+msgid ""
+"For pure handover-finalizer modes such as `! Lean2AH`, the SmartSCF DIIS, "
+"MO-DIIS and BFGS layers are intentionally disabled. A rejected AH step "
+"therefore returns control to the caller instead of taking a fallback full-"
+"diagonalization or damping step that would destroy the handed-over local "
+"point."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1336
+msgid "LeanSCF to SmartSCF Handover"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1338
+msgid ""
+"For difficult calculations it can be useful to let LeanSCF perform the rough"
+" opening game and hand the resulting orbitals to SmartSCF only when the "
+"wavefunction is locally reasonable. The two drivers share the physical "
+"orbital state but keep separate histories and temporary optimizer data."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1350
+msgid "LeanSCF-to-SmartSCF handover options."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1357
+msgid "`SmartHandover`"
+msgstr "`SmartHandover`"
+
+#: ../../source/contents/essentials/scf.md:1359
+msgid ""
+"Start with LeanSCF and enter SmartSCF when the handover criterion is "
+"satisfied.  Alias: `Lean2Smart`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1361
+msgid "`SmartHandoverThresh`"
+msgstr "`SmartHandoverThresh`"
+
+#: ../../source/contents/essentials/scf.md:1363
+msgid ""
+"Handover threshold.  The LeanSCF DIIS error or SOSCF maximum orbital "
+"gradient may satisfy it.  Alias: `Lean2SmartThresh`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1367
+msgid ""
+"`! LeanSCFStart` sets `CNVSmartSCF=true`, `SmartHandover=true`, "
+"`SmartHandoverThresh=3.33e-2`, and enables both SmartSCF AO-DIIS and MO-"
+"DIIS. It does not explicitly overwrite `SmartBFGS`, `SmartBDIIS` or "
+"`SmartSecondOrderMode`; their current block/default values therefore remain "
+"in force."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1369
+msgid ""
+"`! Lean2AH` is a deliberately pure finalizer preset. It sets "
+"`SmartHandoverThresh=1e-4`, `SmartSecondOrderMode=2` and "
+"`SmartSOStart=5e-4`, and disables SmartSCF AO-DIIS, MO-DIIS, BFGS and BDIIS "
+"so that AH receives the handover point directly."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1371
+msgid "When the handover is triggered, ORCA prints messages of the form"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1379
+msgid "SmartSCF to LeanSCF Troubleshooting"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1381
+msgid ""
+"SmartSCF contains several internal repair mechanisms. Most do not leave "
+"SmartSCF: they reset histories, restore rollback orbitals, rebuild a local "
+"model, perform a Camp--King rescue, retire MO-DIIS or BFGS after repeated "
+"rejection, or return from AH/NR to an available first-order solver. Only "
+"when these repairs are exhausted, or when a pure finalizer rejects its trial"
+" step, does SmartSCF deliberately give control back to the caller. This is a"
+" controlled continuation, not necessarily a numerical failure."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1383
+msgid "Typical messages are"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1391
+msgid ""
+"The restart point is the best accepted SmartSCF orbital state. LeanSCF, "
+"SOSCF or TRAH can continue from that point using their own histories."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1394
+msgid "Internal SmartSCF Repair Mechanisms"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1399
+msgid "SmartSCF fallback and repair policies."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1403
+msgid "Situation"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1404
+msgid "Diagnostic symptom"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1405
+msgid "SmartSCF action"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1406
+msgid "Rough opening game"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1407
+msgid "Large DIIS error or orbital gradient."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1408
+msgid ""
+"Use physical full-diagonalization opening steps with damping, level shifting"
+" and the `SmartMax1stOrderCoeff` bound before a DIIS proposal is trusted."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1411
+msgid "Incremental Fock safety"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1412
+msgid "Long direct/incremental sequence."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1413
+msgid ""
+"Force a full Fock build according to `SmartResetFreq`, and after handover or"
+" major policy resets."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1415
+msgid "AO-DIIS plateau"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1416
+msgid "AO-DIIS no longer decreases the residual usefully."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1417
+msgid ""
+"Reset the AO-DIIS history and relaunch it from the current accepted "
+"orbitals."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1419
+msgid "MO-DIIS rejection"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1420
+msgid "Repeated unsafe or unproductive MO-DIIS proposals."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1421
+msgid ""
+"Drop adaptive history vectors; after repeated rejection, retire MO-DIIS and "
+"continue with another enabled first-order stage."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1423
+msgid "Relaunched DIIS still stalls"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1424
+msgid "A fresh first-order history remains unproductive."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1425
+msgid ""
+"Try one Camp--King rescue if `SmartCampKing=true`; otherwise return control "
+"to the caller."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1427
+msgid "BFGS probation"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1428
+msgid "BFGS has started but has not yet proved reliable."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1429
+msgid ""
+"Preserve first-order fallback state and retire AO-DIIS only after accepted "
+"local steps in the standard mixed route."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1431
+msgid "Bad BFGS or BDIIS step"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1432
+msgid "The gradient increases or repeated shortening is required."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1433
+msgid ""
+"Restore rollback orbitals, line-search along the proposed step, reduce the "
+"admissible BFGS step and retire BDIIS if necessary."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1435
+msgid "BFGS model failure"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1436
+msgid "The line-search limit is reached or the local model is unproductive."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1437
+msgid ""
+"Disable BFGS for the rest of the SCF and return to an available first-order "
+"solver; normally AO-DIIS in the standard BFGS preset."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1439
+msgid "Catastrophic local BFGS step"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1440
+msgid ""
+"A high-gradient local step causes both a large energy rise and a large "
+"gradient increase."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1442
+msgid ""
+"Optionally try Camp--King, rebuild the BFGS/H0 model at the repaired point, "
+"retire BDIIS and protect subsequent pure BFGS steps."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1444
+msgid "Rejected AH/NR step"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1445
+msgid "The local second-order trial is not accepted."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1446
+msgid ""
+"Restore rollback orbitals.  In mixed mode, return to a first-order solver "
+"and try AH/NR once more at a threshold lower by one order of magnitude."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1449
+msgid "Second AH/NR failure"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1450
+msgid "The second local launch also fails."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1451
+msgid ""
+"Disable AH/NR for the remainder of the SCF and continue with an available "
+"first-order solver."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1455
+msgid "Practical troubleshooting choices:"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1457
+msgid ""
+"If `SmartSCF(BFGS)` stalls, compare with `SmartSCF(DIIS)` or ordinary "
+"LeanSCF/SOSCF to determine whether the local BFGS model is the issue."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1458
+msgid ""
+"If `SmartSCF(AH)` rejects steps, lower `SmartSOStart` so that AH starts "
+"later, or use `Lean2AH` so that LeanSCF prepares a cleaner handover point."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1459
+msgid ""
+"If the wavefunction is far from a minimum or the active-submatrix spectrum "
+"contains important negative modes, use LeanSCF/TRAH rather than forcing a "
+"local AH/NR finalizer."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1460
+msgid ""
+"If an active-submatrix transformation is too memory demanding, reduce "
+"`SmartSubMatrixNocc` and `SmartSubMatrixNvirt`, or disable the corresponding"
+" submatrix guess."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1461
+msgid ""
+"A convergence accelerator locates a stationary determinant; it does not "
+"establish that the determinant represents the chemically correct or stable "
+"electronic state."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1464
+msgid "Comparison of Solvers"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1466
+msgid ""
+"The following examples compare the solvers for calculations converged to "
+"`VeryTightSCF`. The convergence plots use the maximum orbital gradient norm "
+"as the vertical axis and count Fock or sigma builds on the horizontal axis. "
+"Counting sigma builds is important because TRAH and AH/NR may perform "
+"several inner microiterations per macroiteration."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1468
+msgid ""
+"The first test is a well-behaved closed-shell B3LYP calculation on "
+"penicillin, a fairly ordinary organic molecule. In this example, "
+"SmartSCF(DIIS) and SmartSCF(BFGS) are nearly identical and converge to the "
+"required maximum orbital-gradient threshold in 13 SCF iterations. "
+"LeanSCF(DIIS/SOSCF) takes more steps and shows the characteristic "
+"oscillatory behavior, finishing after 17 SCF cycles. TRAH is already highly "
+"converged after only a few macroiterations, but these macroiterations "
+"contain many sigma builds, so the wall time is larger. SmartSCF(AH) "
+"converges tightly in a single final augmented-Hessian step, but this step "
+"contains several AH microiterations. Consequently, SmartSCF(AH) is slightly "
+"less efficient here than SmartSCF(DIIS) or SmartSCF(BFGS). All solvers "
+"converge to the same energy to within pico-Hartree accuracy."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1474
+msgid ""
+"SCF convergence and timing comparison for a closed-shell "
+"B3LYP/RIJCOSX/def2-SVP calculation on penicillin."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1477
+msgid ""
+"The second example is a bis-imidazole coordinated low-spin ferric heme "
+"group. This case is more demanding because the low-spin $d^5$ configuration "
+"is nearly orbitally degenerate. Nevertheless, all ORCA convergers reach the "
+"target. The SmartSCF first-order algorithms again require the fewest Fock "
+"builds and the shortest wall time. LeanSCF converges tightly but somewhat "
+"more irregularly, while TRAH converges very tightly but with a larger number"
+" of sigma builds. Again, all convergers reach essentially the same final "
+"energy."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1483
+msgid ""
+"SCF convergence and timing comparison for a low-spin ferric heme model with "
+"two imidazole ligands."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1486
+msgid ""
+"The last example is the ferricenium ion. Removing one electron from closed-"
+"shell ferrocene produces an orbitally degenerate $^2E$ state that is Jahn--"
+"Teller active. A more appropriate treatment would use a CAS(2,2) description"
+" or a $g$-ROHF treatment of the degenerate doublet state. Here the "
+"deliberately difficult single-determinant calculation is useful as a stress "
+"test for the recovery behavior of the SCF algorithms."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1488
+msgid ""
+"LeanSCF(DIIS/SOSCF) and TRAH both struggle but eventually converge. "
+"SmartSCF(BFGS) detects that the local BFGS model is not productive, performs"
+" its repair attempts, and ultimately returns control to AO-DIIS, which "
+"completes the convergence. The quasi-Newton methods therefore take a more "
+"dramatic path through orbital-gradient space, whereas TRAH proceeds more "
+"regularly but uses many microiterations. SmartSCF(AH) initially launches too"
+" early, rejects the AH step, returns to AO-DIIS, and succeeds after a later "
+"AH launch with a threshold lower by one order of magnitude. This illustrates"
+" the role of the second-chance AH policy."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1490
+msgid ""
+"In this pathological example the SmartSCF calculations converge to an SCF "
+"solution that is later found to be unstable, and the stability analysis "
+"reconvergence returns to the same higher-energy solution. The LeanSCF and "
+"TRAH routes find a better solution, albeit not without substantial "
+"convergence trouble. This example is therefore also a reminder that "
+"convergence acceleration and stability analysis answer different questions: "
+"a solver can efficiently locate a stationary point, but the electronic state"
+" must still be checked."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1496
+msgid ""
+"SCF convergence and timing comparison for the ferricenium ion, a "
+"deliberately difficult orbitally degenerate test case."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1501
+msgid "Table of Convergence Tolerances"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1503
+#, python-format
+msgid ""
+"Before discussing solver choices it is important to define what is meant by "
+"converged. ORCA provides compound convergence keywords, either as simple "
+"input keywords such as `! TightSCF` or in the `%scf` block:"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1511
+msgid "The core scalar tolerances are:"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1516
+msgid "Basic SCF convergence variables."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1520
+#: ../../source/contents/essentials/scf.md:1553
+#: ../../source/contents/essentials/scf.md:1761
+msgid "Variable"
+msgstr "变量"
+
+#: ../../source/contents/essentials/scf.md:1522
+msgid "Normal default"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1523
+#: ../../source/contents/essentials/scf.md:1558
+#: ../../source/contents/essentials/scf.md:1581
+#: ../../source/contents/essentials/scf.md:1606
+#: ../../source/contents/essentials/scf.md:1631
+#: ../../source/contents/essentials/scf.md:1656
+#: ../../source/contents/essentials/scf.md:1681
+#: ../../source/contents/essentials/scf.md:1706
+#: ../../source/contents/essentials/scf.md:1731
+msgid "`TolE`"
+msgstr "`TolE`"
+
+#: ../../source/contents/essentials/scf.md:1524
+msgid "Energy change between iterations."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1525
+#: ../../source/contents/essentials/scf.md:1528
+#: ../../source/contents/essentials/scf.md:1534
+msgid "`1e-6`"
+msgstr "`1e-6`"
+
+#: ../../source/contents/essentials/scf.md:1526
+#: ../../source/contents/essentials/scf.md:1562
+#: ../../source/contents/essentials/scf.md:1585
+#: ../../source/contents/essentials/scf.md:1610
+#: ../../source/contents/essentials/scf.md:1635
+#: ../../source/contents/essentials/scf.md:1660
+#: ../../source/contents/essentials/scf.md:1685
+#: ../../source/contents/essentials/scf.md:1710
+#: ../../source/contents/essentials/scf.md:1735
+msgid "`TolRMSP`"
+msgstr "`TolRMSP`"
+
+#: ../../source/contents/essentials/scf.md:1527
+msgid "RMS density change."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1529
+#: ../../source/contents/essentials/scf.md:1560
+#: ../../source/contents/essentials/scf.md:1583
+#: ../../source/contents/essentials/scf.md:1608
+#: ../../source/contents/essentials/scf.md:1633
+#: ../../source/contents/essentials/scf.md:1658
+#: ../../source/contents/essentials/scf.md:1683
+#: ../../source/contents/essentials/scf.md:1708
+#: ../../source/contents/essentials/scf.md:1733
+msgid "`TolMAXP`"
+msgstr "`TolMAXP`"
+
+#: ../../source/contents/essentials/scf.md:1530
+msgid "Maximum density change."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1531
+msgid "`1e-5`"
+msgstr "`1e-5`"
+
+#: ../../source/contents/essentials/scf.md:1532
+#: ../../source/contents/essentials/scf.md:1564
+#: ../../source/contents/essentials/scf.md:1587
+#: ../../source/contents/essentials/scf.md:1612
+#: ../../source/contents/essentials/scf.md:1637
+#: ../../source/contents/essentials/scf.md:1662
+#: ../../source/contents/essentials/scf.md:1687
+#: ../../source/contents/essentials/scf.md:1712
+#: ../../source/contents/essentials/scf.md:1737
+msgid "`TolErr`"
+msgstr "`TolErr`"
+
+#: ../../source/contents/essentials/scf.md:1533
+msgid "DIIS error threshold."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1535
+#: ../../source/contents/essentials/scf.md:1572
+#: ../../source/contents/essentials/scf.md:1595
+#: ../../source/contents/essentials/scf.md:1620
+#: ../../source/contents/essentials/scf.md:1645
+#: ../../source/contents/essentials/scf.md:1670
+#: ../../source/contents/essentials/scf.md:1695
+#: ../../source/contents/essentials/scf.md:1720
+#: ../../source/contents/essentials/scf.md:1743
+msgid "`TolG`"
+msgstr "`TolG`"
+
+#: ../../source/contents/essentials/scf.md:1536
+msgid "Orbital-gradient threshold."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1537
+#: ../../source/contents/essentials/scf.md:1540
+msgid "`5e-5`"
+msgstr "`5e-5`"
+
+#: ../../source/contents/essentials/scf.md:1538
+#: ../../source/contents/essentials/scf.md:1574
+#: ../../source/contents/essentials/scf.md:1597
+#: ../../source/contents/essentials/scf.md:1622
+#: ../../source/contents/essentials/scf.md:1647
+#: ../../source/contents/essentials/scf.md:1672
+#: ../../source/contents/essentials/scf.md:1697
+#: ../../source/contents/essentials/scf.md:1722
+#: ../../source/contents/essentials/scf.md:1745
+msgid "`TolX`"
+msgstr "`TolX`"
+
+#: ../../source/contents/essentials/scf.md:1539
+msgid "Maximum orbital-rotation threshold."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1541
+#: ../../source/contents/essentials/scf.md:1604
+#: ../../source/contents/essentials/scf.md:1629
+#: ../../source/contents/essentials/scf.md:1654
+#: ../../source/contents/essentials/scf.md:1679
+#: ../../source/contents/essentials/scf.md:1704
+#: ../../source/contents/essentials/scf.md:1729
+msgid "`ConvCheckMode`"
+msgstr "`ConvCheckMode`"
+
+#: ../../source/contents/essentials/scf.md:1542
+msgid "Which convergence criteria are required."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1543
+msgid "`EnergyCheck`"
+msgstr "`EnergyCheck`"
+
+#: ../../source/contents/essentials/scf.md:1549
+msgid "Threshold choices for convergence keywords."
+msgstr "收敛关键字的阈值选择。"
+
+#: ../../source/contents/essentials/scf.md:1554
+#: ../../source/contents/essentials/scf.md:1762
+msgid "Value"
+msgstr "取值"
+
+#: ../../source/contents/essentials/scf.md:1556
+#, python-brace-format
+msgid "{cspan}`1` *Sloppy* (`!SloppySCF`/`Convergence Sloppy`)"
+msgstr "{cspan}`1` *Sloppy*（`!SloppySCF`/`Convergence Sloppy`）"
+
+#: ../../source/contents/essentials/scf.md:1559
+#: ../../source/contents/essentials/scf.md:1700
+msgid "3e-5"
+msgstr "3e-5"
+
+#: ../../source/contents/essentials/scf.md:1561
+#: ../../source/contents/essentials/scf.md:1565
+#: ../../source/contents/essentials/scf.md:1586
+#: ../../source/contents/essentials/scf.md:1596
+#: ../../source/contents/essentials/scf.md:1598
+#: ../../source/contents/essentials/scf.md:1675
+msgid "1e-4"
+msgstr "1e-4"
+
+#: ../../source/contents/essentials/scf.md:1563
+#: ../../source/contents/essentials/scf.md:1582
+#: ../../source/contents/essentials/scf.md:1609
+#: ../../source/contents/essentials/scf.md:1613
+#: ../../source/contents/essentials/scf.md:1671
+#: ../../source/contents/essentials/scf.md:1673
+msgid "1e-5"
+msgstr "1e-5"
+
+#: ../../source/contents/essentials/scf.md:1566
+#: ../../source/contents/essentials/scf.md:1589
+#: ../../source/contents/essentials/scf.md:1614
+#: ../../source/contents/essentials/scf.md:1639
+#: ../../source/contents/essentials/scf.md:1664
+#: ../../source/contents/essentials/scf.md:1689
+#: ../../source/contents/essentials/scf.md:1714
+#: ../../source/contents/essentials/scf.md:1739
+msgid "`Thresh`"
+msgstr "`Thresh`"
+
+#: ../../source/contents/essentials/scf.md:1567
+#: ../../source/contents/essentials/scf.md:1590
+#: ../../source/contents/essentials/scf.md:1682
+#: ../../source/contents/essentials/scf.md:1686
+#: ../../source/contents/essentials/scf.md:1709
+#: ../../source/contents/essentials/scf.md:1713
+msgid "1e-9"
+msgstr "1e-9"
+
+#: ../../source/contents/essentials/scf.md:1568
+#: ../../source/contents/essentials/scf.md:1591
+#: ../../source/contents/essentials/scf.md:1616
+#: ../../source/contents/essentials/scf.md:1641
+#: ../../source/contents/essentials/scf.md:1666
+#: ../../source/contents/essentials/scf.md:1691
+#: ../../source/contents/essentials/scf.md:1716
+#: ../../source/contents/essentials/scf.md:1741
+msgid "`TCut`"
+msgstr "`TCut`"
+
+#: ../../source/contents/essentials/scf.md:1569
+#: ../../source/contents/essentials/scf.md:1571
+#: ../../source/contents/essentials/scf.md:1592
+#: ../../source/contents/essentials/scf.md:1594
+#: ../../source/contents/essentials/scf.md:1615
+#: ../../source/contents/essentials/scf.md:1619
+#: ../../source/contents/essentials/scf.md:1640
+#: ../../source/contents/essentials/scf.md:1707
+#: ../../source/contents/essentials/scf.md:1711
+msgid "1e-10"
+msgstr "1e-10"
+
+#: ../../source/contents/essentials/scf.md:1570
+#: ../../source/contents/essentials/scf.md:1593
+#: ../../source/contents/essentials/scf.md:1618
+#: ../../source/contents/essentials/scf.md:1643
+#: ../../source/contents/essentials/scf.md:1668
+#: ../../source/contents/essentials/scf.md:1693
+#: ../../source/contents/essentials/scf.md:1718
+#: ../../source/contents/essentials/scf.md:1749
+msgid "`BFCut`"
+msgstr "`BFCut`"
+
+#: ../../source/contents/essentials/scf.md:1573
+#: ../../source/contents/essentials/scf.md:1575
+msgid "3e-4"
+msgstr "3e-4"
+
+#: ../../source/contents/essentials/scf.md:1576
+#: ../../source/contents/essentials/scf.md:1599
+#: ../../source/contents/essentials/scf.md:1624
+#: ../../source/contents/essentials/scf.md:1649
+#: ../../source/contents/essentials/scf.md:1674
+#: ../../source/contents/essentials/scf.md:1699
+#: ../../source/contents/essentials/scf.md:1724
+#: ../../source/contents/essentials/scf.md:1747
+msgid "`Z_Tol`"
+msgstr "`Z_Tol`"
+
+#: ../../source/contents/essentials/scf.md:1577
+msgid "5e-3"
+msgstr "5e-3"
+
+#: ../../source/contents/essentials/scf.md:1579
+#, python-brace-format
+msgid "{cspan}`1` *Loose* (`!LooseSCF`/`Convergence Loose`)"
+msgstr "{cspan}`1` *Loose*（`!LooseSCF`/`Convergence Loose`）"
+
+#: ../../source/contents/essentials/scf.md:1584
+#: ../../source/contents/essentials/scf.md:1625
+msgid "1e-3"
+msgstr "1e-3"
+
+#: ../../source/contents/essentials/scf.md:1588
+msgid "5e-4"
+msgstr "5e-4"
+
+#: ../../source/contents/essentials/scf.md:1600
+msgid "3e-3"
+msgstr "3e-3"
+
+#: ../../source/contents/essentials/scf.md:1602
+#, python-brace-format
+msgid ""
+"{cspan}`1` *Normal* (`!NormalSCF`/`Convergence "
+"Normal`/`!MediumSCF`/`Convergence Medium`)"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1605
+#: ../../source/contents/essentials/scf.md:1630
+#: ../../source/contents/essentials/scf.md:1655
+#: ../../source/contents/essentials/scf.md:1680
+#: ../../source/contents/essentials/scf.md:1705
+msgid "2"
+msgstr "2"
+
+#: ../../source/contents/essentials/scf.md:1607
+#: ../../source/contents/essentials/scf.md:1611
+msgid "1e-6"
+msgstr "1e-6"
+
+#: ../../source/contents/essentials/scf.md:1617
+#: ../../source/contents/essentials/scf.md:1669
+msgid "1e-11"
+msgstr "1e-11"
+
+#: ../../source/contents/essentials/scf.md:1621
+#: ../../source/contents/essentials/scf.md:1623
+msgid "5e-5"
+msgstr "5e-5"
+
+#: ../../source/contents/essentials/scf.md:1627
+#, python-brace-format
+msgid "{cspan}`1` *Strong* (`!StrongSCF`/`Convergence Strong`)"
+msgstr "{cspan}`1` *Strong*（`!StrongSCF`/`Convergence Strong`）"
+
+#: ../../source/contents/essentials/scf.md:1632
+msgid "3e-7"
+msgstr "3e-7"
+
+#: ../../source/contents/essentials/scf.md:1634
+#: ../../source/contents/essentials/scf.md:1638
+#: ../../source/contents/essentials/scf.md:1725
+msgid "3e-6"
+msgstr "3e-6"
+
+#: ../../source/contents/essentials/scf.md:1636
+#: ../../source/contents/essentials/scf.md:1659
+msgid "1e-7"
+msgstr "1e-7"
+
+#: ../../source/contents/essentials/scf.md:1642
+#: ../../source/contents/essentials/scf.md:1644
+msgid "3e-11"
+msgstr "3e-11"
+
+#: ../../source/contents/essentials/scf.md:1646
+#: ../../source/contents/essentials/scf.md:1648
+msgid "2e-5"
+msgstr "2e-5"
+
+#: ../../source/contents/essentials/scf.md:1650
+msgid "7e-4"
+msgstr "7e-4"
+
+#: ../../source/contents/essentials/scf.md:1652
+#, python-brace-format
+msgid "{cspan}`1` *Tight* (`!TightSCF`/`Convergence Tight`)"
+msgstr "{cspan}`1` *Tight*（`!TightSCF`/`Convergence Tight`）"
+
+#: ../../source/contents/essentials/scf.md:1657
+#: ../../source/contents/essentials/scf.md:1684
+#: ../../source/contents/essentials/scf.md:1688
+msgid "1e-8"
+msgstr "1e-8"
+
+#: ../../source/contents/essentials/scf.md:1661
+msgid "5e-9"
+msgstr "5e-9"
+
+#: ../../source/contents/essentials/scf.md:1663
+msgid "5e-7"
+msgstr "5e-7"
+
+#: ../../source/contents/essentials/scf.md:1665
+msgid "2.5e-11"
+msgstr "2.5e-11"
+
+#: ../../source/contents/essentials/scf.md:1667
+msgid "2.5e-12"
+msgstr "2.5e-12"
+
+#: ../../source/contents/essentials/scf.md:1677
+#, python-brace-format
+msgid "{cspan}`1` *VeryTight* (`!VeryTightSCF`/`Convergence VeryTight`)"
+msgstr "{cspan}`1` *VeryTight*（`!VeryTightSCF`/`Convergence VeryTight`）"
+
+#: ../../source/contents/essentials/scf.md:1690
+#: ../../source/contents/essentials/scf.md:1694
+msgid "1e-12"
+msgstr "1e-12"
+
+#: ../../source/contents/essentials/scf.md:1692
+#: ../../source/contents/essentials/scf.md:1732
+#: ../../source/contents/essentials/scf.md:1734
+#: ../../source/contents/essentials/scf.md:1736
+#: ../../source/contents/essentials/scf.md:1738
+msgid "1e-14"
+msgstr "1e-14"
+
+#: ../../source/contents/essentials/scf.md:1696
+#: ../../source/contents/essentials/scf.md:1698
+msgid "2e-6"
+msgstr "2e-6"
+
+#: ../../source/contents/essentials/scf.md:1702
+#, python-brace-format
+msgid "{cspan}`1` *ExtraTight* (`!ExtraTightSCF`/`Convergence ExtraTight`)"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1715
+#: ../../source/contents/essentials/scf.md:1719
+msgid "1e-13"
+msgstr "1e-13"
+
+#: ../../source/contents/essentials/scf.md:1717
+msgid "1e-15"
+msgstr "1e-15"
+
+#: ../../source/contents/essentials/scf.md:1721
+#: ../../source/contents/essentials/scf.md:1723
+msgid "2e-7"
+msgstr "2e-7"
+
+#: ../../source/contents/essentials/scf.md:1727
+#, python-brace-format
+msgid "{cspan}`1` *Extreme* (`!ExtremeSCF`/`Convergence Extreme`)"
+msgstr "{cspan}`1` *Extreme*（`!ExtremeSCF`/`Convergence Extreme`）"
+
+#: ../../source/contents/essentials/scf.md:1730
+msgid "0"
+msgstr "0"
+
+#: ../../source/contents/essentials/scf.md:1740
+#: ../../source/contents/essentials/scf.md:1742
+#: ../../source/contents/essentials/scf.md:1750
+msgid "3e-16"
+msgstr "3e-16"
+
+#: ../../source/contents/essentials/scf.md:1744
+#: ../../source/contents/essentials/scf.md:1746
+msgid "1e-09"
+msgstr "1e-09"
+
+#: ../../source/contents/essentials/scf.md:1748
+msgid "3e-06"
+msgstr "3e-06"
+
+#: ../../source/contents/essentials/scf.md:1756
+msgid ""
+"Additional threshold choices set by the simple input keys (`!StrongSCF`, "
+"...etc.)"
+msgstr "由简单输入关键字（`!StrongSCF`、...等）设定的附加阈值选择"
+
+#: ../../source/contents/essentials/scf.md:1760
+msgid "Block"
+msgstr "输入块"
+
+#: ../../source/contents/essentials/scf.md:1764
+#, python-brace-format
+msgid "{cspan}`2` *Sloppy* (`!SloppySCF`/`Convergence Sloppy`)"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1765
+#: ../../source/contents/essentials/scf.md:1788
+#: ../../source/contents/essentials/scf.md:1814
+#: ../../source/contents/essentials/scf.md:1840
+#: ../../source/contents/essentials/scf.md:1866
+#: ../../source/contents/essentials/scf.md:1892
+#: ../../source/contents/essentials/scf.md:1927
+#: ../../source/contents/essentials/scf.md:1962
+msgid "`casscf`"
+msgstr "`casscf`"
+
+#: ../../source/contents/essentials/scf.md:1766
+#: ../../source/contents/essentials/scf.md:1789
+#: ../../source/contents/essentials/scf.md:1815
+#: ../../source/contents/essentials/scf.md:1841
+#: ../../source/contents/essentials/scf.md:1867
+#: ../../source/contents/essentials/scf.md:1893
+#: ../../source/contents/essentials/scf.md:1928
+#: ../../source/contents/essentials/scf.md:1963
+msgid "`GTol`"
+msgstr "`GTol`"
+
+#: ../../source/contents/essentials/scf.md:1767
+#: ../../source/contents/essentials/scf.md:1790
+msgid "5.0e-3"
+msgstr "5.0e-3"
+
+#: ../../source/contents/essentials/scf.md:1769
+#: ../../source/contents/essentials/scf.md:1775
+#: ../../source/contents/essentials/scf.md:1781
+#: ../../source/contents/essentials/scf.md:1792
+#: ../../source/contents/essentials/scf.md:1801
+#: ../../source/contents/essentials/scf.md:1807
+#: ../../source/contents/essentials/scf.md:1818
+#: ../../source/contents/essentials/scf.md:1827
+#: ../../source/contents/essentials/scf.md:1833
+#: ../../source/contents/essentials/scf.md:1844
+#: ../../source/contents/essentials/scf.md:1853
+#: ../../source/contents/essentials/scf.md:1859
+#: ../../source/contents/essentials/scf.md:1870
+#: ../../source/contents/essentials/scf.md:1879
+#: ../../source/contents/essentials/scf.md:1885
+#: ../../source/contents/essentials/scf.md:1896
+#: ../../source/contents/essentials/scf.md:1914
+#: ../../source/contents/essentials/scf.md:1920
+#: ../../source/contents/essentials/scf.md:1931
+#: ../../source/contents/essentials/scf.md:1949
+#: ../../source/contents/essentials/scf.md:1955
+#: ../../source/contents/essentials/scf.md:1966
+#: ../../source/contents/essentials/scf.md:1987
+#: ../../source/contents/essentials/scf.md:1993
+msgid "`ETol`"
+msgstr "`ETol`"
+
+#: ../../source/contents/essentials/scf.md:1770
+#: ../../source/contents/essentials/scf.md:1793
+#: ../../source/contents/essentials/scf.md:1828
+#: ../../source/contents/essentials/scf.md:1831
+#: ../../source/contents/essentials/scf.md:1834
+#: ../../source/contents/essentials/scf.md:1837
+#: ../../source/contents/essentials/scf.md:1900
+#: ../../source/contents/essentials/scf.md:1903
+msgid "1.0e-6"
+msgstr "1.0e-6"
+
+#: ../../source/contents/essentials/scf.md:1771
+#: ../../source/contents/essentials/scf.md:1794
+#: ../../source/contents/essentials/scf.md:1820
+#: ../../source/contents/essentials/scf.md:1846
+#: ../../source/contents/essentials/scf.md:1872
+#: ../../source/contents/essentials/scf.md:1898
+#: ../../source/contents/essentials/scf.md:1933
+#: ../../source/contents/essentials/scf.md:1968
+msgid "`mdci`"
+msgstr "`mdci`"
+
+#: ../../source/contents/essentials/scf.md:1772
+#: ../../source/contents/essentials/scf.md:1795
+#: ../../source/contents/essentials/scf.md:1798
+#: ../../source/contents/essentials/scf.md:1821
+#: ../../source/contents/essentials/scf.md:1824
+#: ../../source/contents/essentials/scf.md:1847
+#: ../../source/contents/essentials/scf.md:1850
+#: ../../source/contents/essentials/scf.md:1873
+#: ../../source/contents/essentials/scf.md:1876
+#: ../../source/contents/essentials/scf.md:1899
+#: ../../source/contents/essentials/scf.md:1902
+#: ../../source/contents/essentials/scf.md:1934
+#: ../../source/contents/essentials/scf.md:1937
+#: ../../source/contents/essentials/scf.md:1969
+#: ../../source/contents/essentials/scf.md:1975
+msgid "`STol`"
+msgstr "`STol`"
+
+#: ../../source/contents/essentials/scf.md:1773
+#: ../../source/contents/essentials/scf.md:1796
+#: ../../source/contents/essentials/scf.md:1799
+msgid "1.0e-4"
+msgstr "1.0e-4"
+
+#: ../../source/contents/essentials/scf.md:1774
+#: ../../source/contents/essentials/scf.md:1800
+#: ../../source/contents/essentials/scf.md:1826
+#: ../../source/contents/essentials/scf.md:1852
+#: ../../source/contents/essentials/scf.md:1878
+#: ../../source/contents/essentials/scf.md:1913
+#: ../../source/contents/essentials/scf.md:1948
+#: ../../source/contents/essentials/scf.md:1986
+msgid "`mrci`"
+msgstr "`mrci`"
+
+#: ../../source/contents/essentials/scf.md:1776
+#: ../../source/contents/essentials/scf.md:1779
+#: ../../source/contents/essentials/scf.md:1782
+#: ../../source/contents/essentials/scf.md:1785
+#: ../../source/contents/essentials/scf.md:1802
+#: ../../source/contents/essentials/scf.md:1805
+#: ../../source/contents/essentials/scf.md:1808
+#: ../../source/contents/essentials/scf.md:1811
+#: ../../source/contents/essentials/scf.md:1874
+#: ../../source/contents/essentials/scf.md:1877
+#: ../../source/contents/essentials/scf.md:1894
+msgid "1.0e-5"
+msgstr "1.0e-5"
+
+#: ../../source/contents/essentials/scf.md:1778
+#: ../../source/contents/essentials/scf.md:1784
+#: ../../source/contents/essentials/scf.md:1804
+#: ../../source/contents/essentials/scf.md:1810
+#: ../../source/contents/essentials/scf.md:1830
+#: ../../source/contents/essentials/scf.md:1836
+#: ../../source/contents/essentials/scf.md:1856
+#: ../../source/contents/essentials/scf.md:1862
+#: ../../source/contents/essentials/scf.md:1882
+#: ../../source/contents/essentials/scf.md:1888
+#: ../../source/contents/essentials/scf.md:1917
+#: ../../source/contents/essentials/scf.md:1923
+#: ../../source/contents/essentials/scf.md:1952
+#: ../../source/contents/essentials/scf.md:1958
+#: ../../source/contents/essentials/scf.md:1990
+#: ../../source/contents/essentials/scf.md:1996
+msgid "`RTol`"
+msgstr "`RTol`"
+
+#: ../../source/contents/essentials/scf.md:1780
+#: ../../source/contents/essentials/scf.md:1806
+#: ../../source/contents/essentials/scf.md:1832
+#: ../../source/contents/essentials/scf.md:1858
+#: ../../source/contents/essentials/scf.md:1884
+#: ../../source/contents/essentials/scf.md:1919
+#: ../../source/contents/essentials/scf.md:1954
+#: ../../source/contents/essentials/scf.md:1992
+msgid "`cis`"
+msgstr "`cis`"
+
+#: ../../source/contents/essentials/scf.md:1787
+#, python-brace-format
+msgid "{cspan}`2` *Loose* (`!LooseSCF`/`Convergence Loose`)"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1797
+#: ../../source/contents/essentials/scf.md:1823
+#: ../../source/contents/essentials/scf.md:1849
+#: ../../source/contents/essentials/scf.md:1875
+#: ../../source/contents/essentials/scf.md:1901
+#: ../../source/contents/essentials/scf.md:1936
+#: ../../source/contents/essentials/scf.md:1974
+msgid "`autoci`"
+msgstr "`autoci`"
+
+#: ../../source/contents/essentials/scf.md:1813
+#, python-brace-format
+msgid ""
+"{cspan}`2` *Normal* (`!NormalSCF`/`Convergence "
+"Normal`/`!MediumSCF`/`Convergence Medium`)"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1816
+msgid "1.0e-3"
+msgstr "1.0e-3"
+
+#: ../../source/contents/essentials/scf.md:1819
+#: ../../source/contents/essentials/scf.md:1915
+#: ../../source/contents/essentials/scf.md:1918
+#: ../../source/contents/essentials/scf.md:1921
+#: ../../source/contents/essentials/scf.md:1924
+#: ../../source/contents/essentials/scf.md:1935
+#: ../../source/contents/essentials/scf.md:1938
+msgid "1.0e-7"
+msgstr "1.0e-7"
+
+#: ../../source/contents/essentials/scf.md:1822
+#: ../../source/contents/essentials/scf.md:1825
+msgid "2.5e-5"
+msgstr "2.5e-5"
+
+#: ../../source/contents/essentials/scf.md:1839
+#, python-brace-format
+msgid "{cspan}`2` *Strong* (`!StrongSCF`/`Convergence Strong`)"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1842
+msgid "5.00e-4"
+msgstr "5.00e-4"
+
+#: ../../source/contents/essentials/scf.md:1845
+msgid "6.66e-8"
+msgstr "6.66e-8"
+
+#: ../../source/contents/essentials/scf.md:1848
+#: ../../source/contents/essentials/scf.md:1851
+msgid "7.50e-6"
+msgstr "7.50e-6"
+
+#: ../../source/contents/essentials/scf.md:1854
+#: ../../source/contents/essentials/scf.md:1857
+#: ../../source/contents/essentials/scf.md:1860
+#: ../../source/contents/essentials/scf.md:1863
+msgid "6.66e-7"
+msgstr "6.66e-7"
+
+#: ../../source/contents/essentials/scf.md:1865
+#, python-brace-format
+msgid "{cspan}`2` *Tight* (`!TightSCF`/`Convergence Tight`)"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1868
+msgid "2.5e-4"
+msgstr "2.5e-4"
+
+#: ../../source/contents/essentials/scf.md:1871
+msgid "2.5e-8"
+msgstr "2.5e-8"
+
+#: ../../source/contents/essentials/scf.md:1880
+#: ../../source/contents/essentials/scf.md:1883
+#: ../../source/contents/essentials/scf.md:1886
+#: ../../source/contents/essentials/scf.md:1889
+msgid "2.5e-7"
+msgstr "2.5e-7"
+
+#: ../../source/contents/essentials/scf.md:1891
+#, python-brace-format
+msgid "{cspan}`2` *VeryTight* (`!VeryTightSCF`/`Convergence VeryTight`)"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1897
+msgid "1.0e-8"
+msgstr "1.0e-8"
+
+#: ../../source/contents/essentials/scf.md:1905
+#: ../../source/contents/essentials/scf.md:1940
+#: ../../source/contents/essentials/scf.md:1978
+msgid "`D3Thresh`"
+msgstr "`D3Thresh`"
+
+#: ../../source/contents/essentials/scf.md:1906
+#: ../../source/contents/essentials/scf.md:1909
+#: ../../source/contents/essentials/scf.md:1912
+#: ../../source/contents/essentials/scf.md:1941
+#: ../../source/contents/essentials/scf.md:1944
+#: ../../source/contents/essentials/scf.md:1947
+#: ../../source/contents/essentials/scf.md:1979
+#: ../../source/contents/essentials/scf.md:1982
+#: ../../source/contents/essentials/scf.md:1985
+msgid "1.0e-14"
+msgstr "1.0e-14"
+
+#: ../../source/contents/essentials/scf.md:1908
+#: ../../source/contents/essentials/scf.md:1943
+#: ../../source/contents/essentials/scf.md:1981
+msgid "`D4Thresh`"
+msgstr "`D4Thresh`"
+
+#: ../../source/contents/essentials/scf.md:1911
+#: ../../source/contents/essentials/scf.md:1946
+#: ../../source/contents/essentials/scf.md:1984
+msgid "`D5Thresh`"
+msgstr "`D5Thresh`"
+
+#: ../../source/contents/essentials/scf.md:1926
+#, python-brace-format
+msgid "{cspan}`2` *ExtraTight* (`!ExtraTightSCF`/`Convergence ExtraTight`)"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1929
+msgid "2.5e-6"
+msgstr "2.5e-6"
+
+#: ../../source/contents/essentials/scf.md:1932
+msgid "2.5e-10"
+msgstr "2.5e-10"
+
+#: ../../source/contents/essentials/scf.md:1950
+#: ../../source/contents/essentials/scf.md:1953
+#: ../../source/contents/essentials/scf.md:1956
+#: ../../source/contents/essentials/scf.md:1959
+msgid "2.5e-9"
+msgstr "2.5e-9"
+
+#: ../../source/contents/essentials/scf.md:1961
+#, python-brace-format
+msgid "{cspan}`2` *Extreme* (`!ExtremeSCF`/`Convergence Extreme`)"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:1964
+#: ../../source/contents/essentials/scf.md:1970
+#: ../../source/contents/essentials/scf.md:1976
+msgid "1.0e-9"
+msgstr "1.0e-9"
+
+#: ../../source/contents/essentials/scf.md:1967
+#: ../../source/contents/essentials/scf.md:1988
+#: ../../source/contents/essentials/scf.md:1991
+#: ../../source/contents/essentials/scf.md:1994
+#: ../../source/contents/essentials/scf.md:1997
+msgid "1.0e-12"
+msgstr "1.0e-12"
+
+#: ../../source/contents/essentials/scf.md:1972
+msgid "`TCutInt`"
+msgstr "`TCutInt`"
+
+#: ../../source/contents/essentials/scf.md:1973
+msgid "0.0"
+msgstr "0.0"
+
+#: ../../source/contents/essentials/scf.md:2000
+#, python-brace-format, python-format
+msgid ""
+"There is an additional set of convergence keywords, `!SCFCONV<n>` or `%scf "
+"Convergence SCFCONV<n> end` with $n$ = 6--12 (e.g. `!SCFCONV8`), which sets "
+"`TolE` = $10^{-n}$ and *most* of the other tolerances listed above to "
+"appropriate values. However, some, like `Z_Tol`, `TolRMSP`, and `TolMAXP` "
+"are not adjusted! Hence, it is recommended to use the keywords given above "
+"instead."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2002
+msgid ""
+"If `ConvCheckMode=0`, *all* convergence criteria have to be satisfied for "
+"the program to accept the calculation as converged, which is a rigorous "
+"criterion. In this mode, the program also has mechanisms to decide that a "
+"calculation is converged even if one convergence criterion is not fulfilled "
+"but the others are overachieved. `ConvCheckMode=1` means that one criterion "
+"is enough. This is quite dangerous, so ensure that none of the criteria are "
+"too weak, otherwise the result will be unreliable. The default "
+"`ConvCheckMode=2` is a check of medium rigor --- the program checks for the "
+"change in total energy and for the change in the one-electron energy. If the"
+" ratio of total energy and one-electron energy is constant, the self-"
+"consistent field does not fluctuate anymore and the calculation can be "
+"considered converged. If you have small eigenvalues of the overlap matrix, "
+"the density may not be converged to the number of significant figures "
+"requested by `TolMAXP` and `TolRMSP`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2004
+msgid ""
+"`ConvForced` is a flag to prevent time-consuming calculations on non-"
+"converged wave functions. It will default to `ConvForced=1` for Post-HF "
+"methods, Excited States runs and Broken Symmetry calculations. You can "
+"overwrite this default behavior by setting `ConvForced=0`."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2006
+msgid ""
+"Irrespective of the `ConvForced` value that has been chosen, properties or "
+"numerical calculations (NumGrad, NumFreq) will not be performed on non-"
+"converged wavefunctions!"
+msgstr "无论选择了何种 `ConvForced` 取值，性质计算或数值计算（NumGrad、NumFreq）都不会在未收敛的波函数上执行！"
+
+#: ../../source/contents/essentials/scf.md:2008
+#, python-brace-format, python-format
+msgid ""
+"There is an additional set of convergence keywords, `!SCFCONV<n>` or `%scf "
+"Convergence SCFCONV<n> end`, with $n=6\\ldots12$. These set `TolE = 10^{-n}`"
+" and many related tolerances, but not all secondary thresholds are adjusted."
+" The named compound keys above are recommended instead."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2010
+msgid ""
+"`ConvForced` prevents expensive post-SCF calculations from being performed "
+"on non-converged wavefunctions. It defaults to method-dependent behavior and"
+" is set automatically for post-HF, excited-state, broken-symmetry and "
+"property calculations where non-converged orbitals would be unsafe."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2015
+msgid "Tips and Tricks"
+msgstr "技巧与窍门"
+
+#: ../../source/contents/essentials/scf.md:2017
+msgid ""
+"**Start with the right solver family.** For most ordinary cases "
+"SmartSCF(DIIS) (equal to SmartSCF) is the most efficient choice and, "
+"combined with a second-order finisher (SmartSCF(AH)), leads to highly "
+"converged wave functions. However, LeanSCF DIIS/SOSCF is a strong default. "
+"For very difficult open-shell cases, TRAH is the safest globally convergent "
+"algorithm in case the other convergers are struggling."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2019
+msgid ""
+"**Do not just increase the number of iterations.** The default of 125 SCF "
+"iterations is very generous. Calculations that do not converge in about "
+"50-60 iterations are extremely unlikely to converge in 100, 200, 500 or 1000"
+" iterations. It is a much better strategy to diagnose the convergence "
+"problems and provide a better guess for the orbitals. For example, for "
+"radicals start from the related closed shell orbitals (that almost always "
+"converge smoothly), for near orbitally degenerate systems start from a "
+"nearby ion with a simple, nondegenerate ground state. For calculations on "
+"the verge of numerical stability due to diffuse functions, first converge "
+"the calculations without the diffuse functions. It is this kind of "
+"troubleshooting that experienced computational chemists have learned to deal"
+" with."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2021
+msgid ""
+"**Do not start local second-order solvers too early.** SOSCF, "
+"SmartSCF(BFGS), AH and NR are local methods. If they are started far from "
+"the local basin they may reject steps or hand control back to a more global "
+"solver."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2023
+msgid ""
+"**Use handover for mixed behavior.** If LeanSCF stabilizes the opening game "
+"but has a long tail, use `! Lean2AH` or `SmartHandover` to let LeanSCF "
+"prepare the wavefunction and SmartSCF(AH) finish it."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2025
+msgid ""
+"**Use TRAH for truly rough cases.** If DIIS oscillates, the gap is "
+"problematic, or the SmartSCF active-submatrix spectrum reports negative "
+"modes, use TRAH rather than forcing a local finalizer."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2027
+msgid ""
+"**Inspect the orbitals.** If the calculation converges to the wrong state, "
+"use `Print[P_GuessOrb]`, `Rotate`, broken-symmetry tools or stability "
+"analysis to prepare a better initial state."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2029
+msgid ""
+"**Do not rely on energy-only convergence.** A small energy change is not "
+"enough if the orbital gradient or DIIS error is still large. This is "
+"especially important for SmartSCF and for response/property calculations."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2031
+msgid ""
+"**Use finite temperature only for the cases it is meant for.** Smearing can "
+"help near-degenerate UHF/UKS cases but is a LeanSCF feature and should not "
+"be mixed with local SOSCF-style optimizers."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2034
+msgid "Keyword Reference"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2039
+msgid "Simple input keywords for SCF convergence and solver selection."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2043
+msgid "Keyword"
+msgstr "关键字"
+
+#: ../../source/contents/essentials/scf.md:2044
+msgid "Description"
+msgstr "说明"
+
+#: ../../source/contents/essentials/scf.md:2045
+#, python-brace-format
+msgid "{cspan}`1` *LeanSCF globalizers and local accelerators*"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2046
+msgid "`DIIS` / `NoDIIS`"
+msgstr "`DIIS` / `NoDIIS`"
+
+#: ../../source/contents/essentials/scf.md:2047
+msgid "Enable or disable LeanSCF AO-DIIS."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2048
+msgid "`ADIIS` / `NoADIIS`"
+msgstr "`ADIIS` / `NoADIIS`"
+
+#: ../../source/contents/essentials/scf.md:2049
+msgid "Enable adaptive/new DIIS settings or restore ordinary DIIS settings."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2050
+msgid "`KDIIS` / `MODIIS` / `NoKDIIS` / `NoMODIIS`"
+msgstr "`KDIIS` / `MODIIS` / `NoKDIIS` / `NoMODIIS`"
+
+#: ../../source/contents/essentials/scf.md:2051
+msgid "Enable or disable MO-DIIS, i.e. rotation-angle DIIS."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2052
+msgid "`SOSCF` / `NoSOSCF`"
+msgstr "`SOSCF` / `NoSOSCF`"
+
+#: ../../source/contents/essentials/scf.md:2053
+msgid "Enable or disable SOSCF availability."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2054
+msgid "`TRAH` / `NoTRAH`"
+msgstr "`TRAH` / `NoTRAH`"
+
+#: ../../source/contents/essentials/scf.md:2055
+msgid "Run TRAH or disable automatic TRAH fallback."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2056
+msgid "`Damp` / `NoDamp`"
+msgstr "`Damp` / `NoDamp`"
+
+#: ../../source/contents/essentials/scf.md:2057
+msgid "Enable or disable damping."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2058
+msgid "`LShift` / `NoLShift`"
+msgstr "`LShift` / `NoLShift`"
+
+#: ../../source/contents/essentials/scf.md:2059
+msgid "Enable or disable level shifting."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2060
+#, python-brace-format
+msgid "{cspan}`1` *SmartSCF*"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2061
+msgid "`SmartSCF` / `SmartSCF(DIIS)` / `SmartSCF(AODIIS)`"
+msgstr "`SmartSCF` / `SmartSCF(DIIS)` / `SmartSCF(AODIIS)`"
+
+#: ../../source/contents/essentials/scf.md:2062
+msgid ""
+"Full-diagonalization opening followed by SmartSCF AO-DIIS; MO-DIIS, BFGS and"
+" AH/NR are disabled."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2063
+msgid "`SmartSCF(MODIIS)` / `SmartSCF(KDIIS)` / `SmartSCF(MO-DIIS)`"
+msgstr "`SmartSCF(MODIIS)` / `SmartSCF(KDIIS)` / `SmartSCF(MO-DIIS)`"
+
+#: ../../source/contents/essentials/scf.md:2064
+msgid "Enable the mixed SmartSCF AO-DIIS and MO-DIIS/KDIIS first-order route."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2066
+msgid "Enable SmartSCF AO-DIIS followed by BFGS with BDIIS step acceleration."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2067
+msgid ""
+"`SmartSCF(AODIIS-BFGS)` / `SmartSCF(AODIIS/BFGS)` / `SmartSCF(AO-DIIS-BFGS)`"
+" / `SmartSCF(AO-DIIS/BFGS)`"
+msgstr ""
+"`SmartSCF(AODIIS-BFGS)` / `SmartSCF(AODIIS/BFGS)` / `SmartSCF(AO-DIIS-BFGS)`"
+" / `SmartSCF(AO-DIIS/BFGS)`"
+
+#: ../../source/contents/essentials/scf.md:2068
+msgid "Explicit aliases for the current AO-DIIS--BFGS/BDIIS route."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2069
+msgid ""
+"`SmartSCF(MODIIS-BFGS)` / `SmartSCF(MODIIS/BFGS)` / `SmartSCF(KDIIS-BFGS)` /"
+" `SmartSCF(KDIIS/BFGS)` / `SmartSCF(MO-DIIS-BFGS)` / `SmartSCF(MO-"
+"DIIS/BFGS)`"
+msgstr ""
+"`SmartSCF(MODIIS-BFGS)` / `SmartSCF(MODIIS/BFGS)` / `SmartSCF(KDIIS-BFGS)` /"
+" `SmartSCF(KDIIS/BFGS)` / `SmartSCF(MO-DIIS-BFGS)` / `SmartSCF(MO-"
+"DIIS/BFGS)`"
+
+#: ../../source/contents/essentials/scf.md:2070
+msgid ""
+"Use an explicit MO-DIIS/KDIIS opening after the first physical point, "
+"followed by BFGS/BDIIS; AO-DIIS is disabled."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2072
+msgid ""
+"Enable AO-DIIS, MO-DIIS, BFGS/BDIIS and experimental automatic AH fallback."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2074
+msgid "Enable SmartSCF AO-DIIS followed by the explicit AH finalizer."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2076
+msgid ""
+"Enable SmartSCF AO-DIIS and MO-DIIS followed by the explicit Newton--Raphson"
+" finalizer."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2078
+msgid ""
+"Start with LeanSCF and hand over to SmartSCF; enables AO-DIIS and MO-DIIS "
+"but leaves current BFGS/BDIIS and second-order fields unchanged."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2080
+msgid ""
+"Start with LeanSCF and hand over directly to the pure SmartSCF AH finalizer."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2083
+#, python-brace-format
+msgid "{cspan}`1` *Solver parameter presets*"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2084
+msgid "`EasyConv`"
+msgstr "`EasyConv`"
+
+#: ../../source/contents/essentials/scf.md:2085
+msgid ""
+"Legacy convenience preset; assumes easy convergence and changes damping/DIIS"
+" settings."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2086
+msgid "`NormalConv`"
+msgstr "`NormalConv`"
+
+#: ../../source/contents/essentials/scf.md:2087
+msgid "Legacy convenience preset for ordinary convergence-control defaults."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2088
+msgid "`SlowConv`"
+msgstr "`SlowConv`"
+
+#: ../../source/contents/essentials/scf.md:2089
+msgid ""
+"Legacy convenience preset for more conservative damping and a longer "
+"convergence path."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2090
+msgid "`VerySlowConv`"
+msgstr "`VerySlowConv`"
+
+#: ../../source/contents/essentials/scf.md:2091
+msgid ""
+"Legacy convenience preset with stronger damping and conservative settings "
+"for difficult cases."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2092
+msgid "`SCFCONV<n>`"
+msgstr "`SCFCONV<n>`"
+
+#: ../../source/contents/essentials/scf.md:2093
+#, python-brace-format
+msgid ""
+"Sets `TolE=10^{-n}` and many related tolerances; named convergence keys are "
+"preferred."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2094
+#, python-brace-format
+msgid "{cspan}`1` *Convergence thresholds*"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2095
+msgid ""
+"`SloppySCF`, `LooseSCF`, `NormalSCF`, `StrongSCF`, `TightSCF`, "
+"`VeryTightSCF`, `ExtraTightSCF`, `ExtremeSCF`"
+msgstr ""
+"`SloppySCF`, `LooseSCF`, `NormalSCF`, `StrongSCF`, `TightSCF`, "
+"`VeryTightSCF`, `ExtraTightSCF`, `ExtremeSCF`"
+
+#: ../../source/contents/essentials/scf.md:2096
+msgid "Select compound convergence thresholds."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2097
+#, python-brace-format
+msgid "{cspan}`1` *Special LeanSCF features*"
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2099
+msgid "Enable fractional occupations."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2100
+msgid "`Smear` / `NoSmear`"
+msgstr "`Smear` / `NoSmear`"
+
+#: ../../source/contents/essentials/scf.md:2101
+msgid "Enable or disable electronic-temperature smearing."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2102
+msgid "`FOD`"
+msgstr "`FOD`"
+
+#: ../../source/contents/essentials/scf.md:2103
+msgid ""
+"Perform [FOD analysis](sec:spectroscopyproperties.fod) with default "
+"settings."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2104
+msgid "`DeltaSCF`"
+msgstr "`DeltaSCF`"
+
+#: ../../source/contents/essentials/scf.md:2105
+msgid "Enable Delta-SCF/MOM-style occupation control."
+msgstr ""
+
+#: ../../source/contents/essentials/scf.md:2106
+msgid "`LSCFalpha`, `LSCFbeta`"
+msgstr "`LSCFalpha`, `LSCFbeta`"
+
+#: ../../source/contents/essentials/scf.md:2107
+msgid "Select alpha/beta orbital intervals for the Local-SCF method."
+msgstr ""
