@@ -632,10 +632,17 @@ def run(args: argparse.Namespace) -> int:
     return 0
 
 
+DEFAULT_GEMINI_MODEL = "gemini-3.1-flash-lite-preview"
+
+
+def default_gemini_model() -> str:
+    return load_api_key_from_env(("GEMINI_MODEL",)) or DEFAULT_GEMINI_MODEL
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Translate untranslated ORCA 7.0 .po entries via Gemini or Google Translate v2")
     parser.add_argument("--backend", choices=["gemini", "google-v2"], default="gemini")
-    parser.add_argument("--model", default="gemini-2.5-flash")
+    parser.add_argument("--model", default=default_gemini_model())
     parser.add_argument("--api-key-env", default=None, help="Override environment variable name for API key lookup")
     parser.add_argument("--po", default=None, help="Single (or comma-separated) .po path relative to LC_MESSAGES")
     parser.add_argument("--batch-size", type=int, default=40)

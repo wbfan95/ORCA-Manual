@@ -126,7 +126,7 @@ Offline rebuild from an already populated `upstream/` cache:
    .venv\Scripts\python.exe tools/po_workflow.py export_many   # or: export / import / compile
    ```
 3. **LLM / MT-assisted translation (`tools/translate_po.py`, `tools/benchmark_translation.py`)**:
-   Copy `.env.example` to `.env` (never commit `.env`) and set `GOOGLE_CLOUD_KEY` (for Gemini; recommended free-tier model: `gemini-3.1-flash-lite-preview`) or optional `GOOGLE_TRANSLATE_KEY` (for `--backend google-v2`).
+   Copy `.env.example` to `.env` (never commit `.env`) and set `GOOGLE_CLOUD_KEY` (for Gemini; default model: `gemini-3.1-flash-lite-preview`) or optional `GOOGLE_TRANSLATE_KEY` (for `--backend google-v2`).
    ```powershell
    # Preview payload without API calls
    .venv\Scripts\python.exe tools/translate_po.py --po contents/preface/foreword.po --dry-run
@@ -158,7 +158,7 @@ Offline rebuild from an already populated `upstream/` cache:
 
 `.github/workflows/deploy-pages.yml` runs on every `push` to `main` (and `workflow_dispatch`): it runs gettext extraction, `sphinx-intl build`, `check_translation.py --allow-untranslated`, English + `zh_CN` HTML builds with 0-warning assertions, and deploys a combined `site/` artifact with Chinese HTML at `/` and English HTML at `/en/` (with `.nojekyll`). PR checks run via `.github/workflows/docs-build.yml`.
 
-To activate GitHub Pages in the repository, set **Settings -> Pages -> Source** to **GitHub Actions**; the site is published at `https://wbfan95.github.io/ORCA-Manual/` (or `https://wbfan95.github.io/orca/` if the repository is renamed to `orca`).
+To activate GitHub Pages in the repository, set **Settings -> Pages -> Source** to **GitHub Actions**. Keeping the repository name `ORCA-Manual` gives the canonical URL `https://wbfan95.github.io/ORCA-Manual/` (Chinese at `/`, English at `/en/`). Note that GitHub Pages project subpaths are **case-sensitive** and match the exact repository name (`ORCA-Manual`), so lowercase `/orca-manual/` returns `404` unless the repository itself is lowercase `orca-manual` or a redirect page is placed in `wbfan95.github.io`.
 
 ### XeLaTeX PDF Generation
 

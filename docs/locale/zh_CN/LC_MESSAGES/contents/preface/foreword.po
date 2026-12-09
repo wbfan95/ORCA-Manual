@@ -26,11 +26,11 @@ msgstr "<span data-index=\"remove-from-meili\" hidden></span>"
 
 #: ../../source/contents/preface/foreword.md:8
 msgid "Foreword"
-msgstr ""
+msgstr "前言"
 
 #: ../../source/contents/preface/foreword.md:11
 msgid "Version 7.0.0"
-msgstr ""
+msgstr "版本 7.0.0"
 
 #: ../../source/contents/preface/foreword.md:13
 msgid ""
@@ -45,6 +45,10 @@ msgid ""
 "is, in our view, by far the most efficient and most powerful version of the "
 "program that we have ever created."
 msgstr ""
+"在不到 18 个月前的 2025 年 6 月 17 日，我们发布了 ORCA 6.1。当 ORCA 6 于 2024 年 7 月 1 "
+"日发布时，继程序进行了里程碑式的重写之后，我们承诺新的、更加精简的基础架构将使我们能够以一种前所未有的速度开发该程序。ORCA 6.1 "
+"初步展示了这意味着什么。对于 ORCA 7，我认为我们可以肯定地说，为 ORCA 6 所付出的巨大努力已经得到了回报。ORCA 7 "
+"是一个规模更大、内容更全面的版本，我们非常自豪地向您展示我们认为迄今为止所创造的最高效、最强大的程序版本。"
 
 #: ../../source/contents/preface/foreword.md:15
 #, python-format
@@ -82,6 +86,18 @@ msgid ""
 "([COS-BUPO/J](sec:essentials.integralhandling.bubblepole)). The full list of"
 " new features can be found in the changelog."
 msgstr ""
+"自 ORCA 6 发布以来，ORCA 的受欢迎程度大幅增长。注册学术用户数量多年来一直大致呈二次方增长，在撰写本文时已超过 150000 "
+"人。同样，[FACCTs](https://www.faccts.de) 在商业市场上也取得了显著成功，已有超过 80 家公司获得了 ORCA "
+"的许可，其中包括制药、化学、材料和软件行业中一些最大的参与者。这些数字是我在大约 30 年前开始编写 ORCA "
+"时完全无法想象的。用户社区的热情是我们继续推动量子化学乃至理论化学可能性边界的巨大动力源泉。我们的目标是为用户提供易于使用、能做出准确预测并提供最先进性能的工具。我们希望"
+" ORCA "
+"能够成为实践化学家、生物化学家、材料科学家和光谱学家（仅举几例我们的用户群体）的世界与受物理学第一性原理支配的量子世界之间的桥梁。当计算结果不仅有助于理解实验结果，而且能激发新想法并最终启发新实验时，这是特别令人欣慰的。在"
+" ORCA 7 "
+"中，我们继续在计算基础设施上投入巨资。这使得计算化学中许多“基础”任务的速度显著加快，例如使用密度泛函理论或相关波函数方法计算结构、能量、振动频率、光谱和反应路径。许多计算现在的运行速度比以前快"
+" 20-30%，有些甚至快 50-60%。对于一个已经以高效著称的程序来说，我们认为这是实质性的进步。ORCA 7 的众多发展包括更快的积分、大大增强的"
+" RI-JK 基础设施、解析 RI-JK Hessian 矩阵、[RPAC](sec:modelchemistries.rpa)（以及 σ "
+"泛函）的高效实现，以及一种新的库仑项线性标度近似（[COS-"
+"BUPO/J](sec:essentials.integralhandling.bubblepole)）。新功能的完整列表可以在更新日志中找到。"
 
 #: ../../source/contents/preface/foreword.md:19
 msgid ""
@@ -96,6 +112,11 @@ msgid ""
 "[DOCKER](sec:structurereactivity.docker) and "
 "[SOLVATOR](sec:structurereactivity.solvator)."
 msgstr ""
+"ORCA 7 的一个主要亮点是由 FACCTs 的 Bernardo de Souza 开发的 "
+"[SURFF](sec:modelchemistries.surff) 力场。SURFF 与 ORCA "
+"无缝集成，结合了高精度和出色的计算效率，使我们能够处理拥有数百万个原子的系统。也许更令人兴奋的是，将 SURFF 与 ORCA 的其他部分（如 "
+"[QM/MM](sec:multiscalesimulations.qmmm.orca)、[分子动力学](sec:moldyn)、[GOAT](sec:structurereactivity.goat)、[DOCKER](sec:structurereactivity.docker)"
+" 和 [SOLVATOR](sec:structurereactivity.solvator)）结合使用所带来的可能性。"
 
 #: ../../source/contents/preface/foreword.md:21
 msgid ""
@@ -109,6 +130,10 @@ msgid ""
 "calculations on NVIDIA GPUs. This is, of course, only the prelude to more "
 "extensive GPU support in future versions of ORCA."
 msgstr ""
+"我们还花费了大量精力来提高 ORCA 的互操作性。[JSON](sec:orca_2json) 接口、复合功能和性质文件都得到了进一步增强。此外，我们将"
+" ORCA 与许多令人兴奋的外部发展联系起来，包括微软的 [Skala](sec:modelchemistries.dft.skala) 泛函和 "
+"[NVIDIA 的 cuEST 库](sec:essentials.gpu)。有了后者，ORCA 已经可以在 NVIDIA GPU 上执行极其高效的 "
+"Hartree-Fock 和 DFT 能量及梯度计算。当然，这只是未来版本 ORCA 中更广泛 GPU 支持的前奏。"
 
 #: ../../source/contents/preface/foreword.md:23
 msgid ""
@@ -122,6 +147,9 @@ msgid ""
 " many collaborators around the world, for their skill, their creativity, "
 "their dedication and, not least, their patience in making ORCA 7 a reality."
 msgstr ""
+"创建 ORCA 7 是一项艰巨的任务。ORCA "
+"发布所投入的许多工作对于程序用户来说并不显而易见。让我感到非常高兴的是，尽管涉及的工作量巨大，但团队中依然充满快乐。能与这么多才华横溢、对这个项目充满热情的人一起工作，我感到非常荣幸。我衷心感谢马克斯·普朗克煤炭研究所和"
+" FACCTs 开发团队的所有成员，以及我们在世界各地的许多合作者，感谢他们的技能、创造力、奉献精神，以及使 ORCA 7 成为现实的耐心。"
 
 #: ../../source/contents/preface/foreword.md:25
 msgid ""
@@ -131,6 +159,8 @@ msgid ""
 "Above all, we hope that it will help you do great science. Now it is your "
 "turn - enjoy ORCA 7!"
 msgstr ""
+"对于你们，ORCA 社区，非常感谢你们对该项目的忠诚和持续的热情！我们希望当你们使用 ORCA 7 "
+"工作时，能感受到我们在创建它时所投入的一点快乐。最重要的是，我们希望它能帮助你们做出伟大的科学成果。现在轮到你们了——享受 ORCA 7 吧！"
 
 #: ../../source/contents/preface/foreword.md:28
 msgid "Frank Neese"
@@ -138,8 +168,8 @@ msgstr "Frank Neese"
 
 #: ../../source/contents/preface/foreword.md:30
 msgid "On behalf of the ORCA development teams"
-msgstr ""
+msgstr "代表 ORCA 开发团队"
 
 #: ../../source/contents/preface/foreword.md:32
 msgid "December 4th, 2026"
-msgstr ""
+msgstr "2026 年 12 月 4 日"

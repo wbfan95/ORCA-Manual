@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/contents/modelchemistries/surff.md:4
 msgid "SURFF: Simple, Universal and Robust Force Field"
-msgstr ""
+msgstr "SURFF：简单、通用且稳健的力场"
 
 #: ../../source/contents/modelchemistries/surff.md:6
 #, python-brace-format
@@ -34,6 +34,9 @@ msgid ""
 "force field from the input structure and total charge. No system-specific "
 "parameter files are required, including for metal-containing systems."
 msgstr ""
+"SURFF {cite}`desouza2026surff` 是一种通用的、基于压缩物理的原子间势，自 ORCA 7 "
+"起提供，旨在对从小型分子到蛋白质及大型分子组装体等各类体系进行快速计算。它涵盖了全部 118 "
+"种元素，并能根据输入结构和总电荷自动构建力场。无需特定体系的参数文件，即使对于含金属的体系也是如此。"
 
 #: ../../source/contents/modelchemistries/surff.md:8
 msgid ""
@@ -42,12 +45,14 @@ msgid ""
 "calculations. Its near-linear scaling and low memory requirements make "
 "calculations on systems containing millions of atoms practical."
 msgstr ""
+"典型应用包括几何优化、构象搜索、分子动力学以及在 QM/MM "
+"模拟中描述环境。其近线性的标度特性和较低的内存需求使得对包含数百万个原子的体系进行计算变得切实可行。"
 
 #: ../../source/contents/modelchemistries/surff.md:15
 msgid ""
 "Examples of large systems optimized with SURFF. Blue is the crystal "
 "structure and orange is SURFF-optimized. hRMSD is the heavy-atom RMSD."
-msgstr ""
+msgstr "使用 SURFF 优化的超大型体系示例。蓝色为晶体结构，橙色为 SURFF 优化结构。hRMSD 为重原子 RMSD。"
 
 #: ../../source/contents/modelchemistries/surff.md:19
 msgid "Basic Usage"
@@ -55,7 +60,7 @@ msgstr "基本用法"
 
 #: ../../source/contents/modelchemistries/surff.md:21
 msgid "Let us start with a geometry optimization of caffeine:"
-msgstr ""
+msgstr "让我们从咖啡因的几何优化开始："
 
 #: ../../source/contents/modelchemistries/surff.md:54
 msgid ""
@@ -63,11 +68,11 @@ msgid ""
 " needed to calculate the energy, such as equilibrium bond lengths, force "
 "constants, and atomic charges. The geometry is then optimized using the "
 "resulting force field. No basis set is needed."
-msgstr ""
+msgstr "SURFF 首先识别分子连通性，并分配计算能量所需的量，例如平衡键长、力常数和原子电荷。随后使用所得力场对几何结构进行优化。无需基组。"
 
 #: ../../source/contents/modelchemistries/surff.md:56
 msgid "You should see the output as:"
-msgstr ""
+msgstr "你应该会看到如下输出："
 
 #: ../../source/contents/modelchemistries/surff.md:91
 msgid ""
@@ -77,6 +82,8 @@ msgid ""
 "what SURFF really needed for the build. Typically, it needs less memory to "
 "run the following steps."
 msgstr ""
+"第一部分是基于体系某些特征的内存*估计值*，但在力场完全构建之前，无法完全确定实际内存。因此，末尾的 `Maximum memory used` 数值是"
+" SURFF 构建过程实际所需的内存。通常，运行后续步骤所需的内存较少。"
 
 #: ../../source/contents/modelchemistries/surff.md:93
 msgid ""
@@ -86,6 +93,8 @@ msgid ""
 "charges before proceeding. It means SURFF will likely not be able to build "
 "proper parameters for the system, but this should be very rare."
 msgstr ""
+"密度替代迭代限制为 8 个循环。达到此限制并不一定意味着结果无效。然而，如果最终的 MaxPDiff "
+"保持在单位量级，请在继续之前检查连通性和分配的电荷。这意味着 SURFF 可能无法为该体系构建合适的参数，但这应该非常罕见。"
 
 #: ../../source/contents/modelchemistries/surff.md:95
 msgid ""
@@ -94,10 +103,12 @@ msgid ""
 " and gradients, the previous `surff.tmp` file generated is read and an "
 "updated memory estimate for the run is printed:"
 msgstr ""
+"此参数构建过程仅需执行一次，此后能量和梯度的计算就变得非常简单。对于每次能量和梯度的调用，都会读取之前生成的 `surff.tmp` "
+"文件，并打印出该运行更新后的内存估计值："
 
 #: ../../source/contents/modelchemistries/surff.md:108
 msgid "Now it will finally compute energies and maybe gradients:"
-msgstr ""
+msgstr "现在它最终将计算能量，可能还会计算梯度："
 
 #: ../../source/contents/modelchemistries/surff.md:128
 msgid ""
@@ -105,6 +116,7 @@ msgid ""
 "evaluations. Maximum memory used reports the peak recorded so far and may "
 "therefore include the earlier force-field initialization."
 msgstr ""
+"内存估计值在初始化和能量/梯度评估之前打印。Maximum memory used 报告的是迄今为止记录的峰值，因此可能包含早期的力场初始化过程。"
 
 #: ../../source/contents/modelchemistries/surff.md:131
 msgid ""
@@ -113,12 +125,14 @@ msgid ""
 "of steps, but orders of magnitude faster than the regular `! Opt` algorithm "
 "for larger systems."
 msgstr ""
+"`!L-Opt` 是与 SURFF 配合使用的最佳选项。它是一种线性标度的 L-BFGS 优化器，虽然在步数方面效率较低，但对于大型体系，其速度比常规的"
+" `! Opt` 算法快几个数量级。"
 
 #: ../../source/contents/modelchemistries/surff.md:134
 msgid ""
 "For larger systems, coordinates can be read from an `.xyz` file in the usual"
 " way:"
-msgstr ""
+msgstr "对于大型体系，可以按照通常方式从 `.xyz` 文件读取坐标："
 
 #: ../../source/contents/modelchemistries/surff.md:142
 msgid ""
@@ -127,17 +141,18 @@ msgid ""
 "unintended close contacts. An incorrect connectivity assignment will persist"
 " throughout the calculation."
 msgstr ""
+"此处 `0` 为总电荷；请根据你的体系进行更改。开始之前，请检查质子化状态，添加缺失的原子，并移除意外的近距离接触。错误的连通性分配将贯穿整个计算过程。"
 
 #: ../../source/contents/modelchemistries/surff.md:145
 msgid "How It Works"
-msgstr ""
+msgstr "工作原理"
 
 #: ../../source/contents/modelchemistries/surff.md:147
 msgid ""
 "SURFF combines the usual bonded terms for bonds, angles, dihedrals, and "
 "impropers with electrostatics, dispersion, short-range repulsion, and "
 "directional hydrogen-bond and sigma-hole interactions."
-msgstr ""
+msgstr "SURFF 将键、角、二面角及非正常二面角等常规键合项与静电、色散、短程排斥以及定向氢键和 sigma 空穴相互作用相结合。"
 
 #: ../../source/contents/modelchemistries/surff.md:149
 msgid ""
@@ -148,6 +163,8 @@ msgid ""
 " atomic properties (electronegativity, IP, EA, etc.), using a compact set of"
 " about 250 fitted parameters."
 msgstr ""
+"进入这些项的量取决于化学环境。例如，同一元素在不同分子中可能具有不同的电荷、平衡键长和力常数。这些量是使用约 250 "
+"个拟合参数的紧凑集合，从分子图、替代密度模型和列表化的原子性质（电负性、IP、EA 等）中生成的。"
 
 #: ../../source/contents/modelchemistries/surff.md:151
 msgid ""
@@ -157,15 +174,17 @@ msgid ""
 "approximation reduces the cost of long-range interactions making SURFF "
 "effectively linear scaling up to 50 million atoms (see plot a below)."
 msgstr ""
+"此处拓扑结构和电荷之间的区别很有用：分子图保持固定，而电荷可以通过极化和电荷转移对周围环境做出响应。简化的快速多极近似降低了长程相互作用的成本，使得 "
+"SURFF 在处理多达 5000 万个原子时能实现有效的线性标度（见下文图 a）。"
 
 #: ../../source/contents/modelchemistries/surff.md:158
 msgid ""
 "Scaling tests for SURFF using a) water boxes, b) diverse chemical systems."
-msgstr ""
+msgstr "SURFF 的标度测试：a) 水盒子，b) 多样化的化学体系。"
 
 #: ../../source/contents/modelchemistries/surff.md:162
 msgid "When should I use SURFF?"
-msgstr ""
+msgstr "我应该何时使用 SURFF？"
 
 #: ../../source/contents/modelchemistries/surff.md:164
 msgid ""
@@ -175,6 +194,8 @@ msgid ""
 "expensive quantum-chemical calculation, or as the potential for sampling "
 "molecular configurations."
 msgstr ""
+"当需要快速获得化学上合理的结构或近似能量时，SURFF "
+"特别有用，尤其是对于大型或难以参数化的体系。它可以作为昂贵的量子化学计算之前的第一步，或者作为采样分子组态的势能。"
 
 #: ../../source/contents/modelchemistries/surff.md:166
 msgid ""
@@ -184,6 +205,7 @@ msgid ""
 "may still require refinement. Broad element coverage does not imply equal "
 "accuracy for every chemical environment."
 msgstr ""
+"其准确性取决于性质和化学体系。非共价相互作用和构象能量可以接近半经验方法的精度，但小的能量差和金属配合物构象异构体的排序可能仍需要精修。广泛的元素覆盖范围并不意味着在所有化学环境下都具有相同的准确性。"
 
 #: ../../source/contents/modelchemistries/surff.md:168
 msgid ""
@@ -192,6 +214,8 @@ msgid ""
 "Vibrational frequencies are currently obtained by numerical differentiation "
 "of analytical gradients."
 msgstr ""
+"它可以用作 ORCA 中 GOAT、DOCKER、SOLVATOR "
+"以及任何其他需要能量和梯度的模块的常规势能面。振动频率目前通过解析梯度的数值微分获得。"
 
 #: ../../source/contents/modelchemistries/surff.md:171
 msgid ""
@@ -202,10 +226,13 @@ msgid ""
 "provide rough reaction-energy estimates. For reactive simulations, place the"
 " reacting region in the QM part of a QM/SURFF calculation."
 msgstr ""
+"SURFF "
+"默认使用固定的分子拓扑结构和简谐键。因此，它无法描述涉及成键、断键或质子转移的连续反应路径。尽管如此，分别初始化的反应物和产物结构之间的能量差仍可提供粗略的反应能量估计。对于反应性模拟，请将反应区域置于"
+" QM/SURFF 计算的 QM 部分中。"
 
 #: ../../source/contents/modelchemistries/surff.md:175
 msgid "System Topology and Input"
-msgstr ""
+msgstr "体系拓扑与输入"
 
 #: ../../source/contents/modelchemistries/surff.md:177
 msgid ""
@@ -215,13 +242,16 @@ msgid ""
 "thresholds for bond distances/bond orders, and any small change of +- 0.1 Å "
 "can always lead to important differences."
 msgstr ""
+"SURFF "
+"拥有一种经过测试且相对完善的算法，用于从笛卡尔坐标构建体系拓扑（图）。它在大多数情况下都能正常工作，但不可能做到万无一失，因为它取决于键长/键级的阈值，且任何"
+" +- 0.1 Å 的微小变化都可能导致重要的差异。"
 
 #: ../../source/contents/modelchemistries/surff.md:179
 msgid ""
 "That's why, starting from version 7.0, ORCA also accepts files which contain"
 " the connectivity matrix, or topology of the molecule such as `.mol` and "
 "`.sdf`:"
-msgstr ""
+msgstr "这就是为什么从 7.0 版本开始，ORCA 也接受包含连通性矩阵或分子拓扑结构的文件，例如 `.mol` 和 `.sdf`："
 
 #: ../../source/contents/modelchemistries/surff.md:194
 msgid ""
@@ -230,13 +260,15 @@ msgid ""
 "atom types assigned. There are no such types in SURFF, and the bond orders "
 "are assigned internally during initialization."
 msgstr ""
+"除了坐标之外，**ORCA 从这些文件中读取的唯一内容是原子间的连接关系**。SURFF 会完全忽略任何指定的键级或原子类型。SURFF "
+"中不存在此类类型，且键级是在初始化过程中内部指定的。"
 
 #: ../../source/contents/modelchemistries/surff.md:198
 msgid ""
 "Other connectivity formats, such as `.mol2`, should be converted to `.mol` "
 "or `.sdf` before use. Check that the conversion preserves connectivity and "
 "atom ordering."
-msgstr ""
+msgstr "其他连接格式（例如 `.mol2`）在使用前应转换为 `.mol` 或 `.sdf`。请检查转换过程是否保留了连接关系和原子顺序。"
 
 #: ../../source/contents/modelchemistries/surff.md:201
 msgid ""
@@ -246,12 +278,14 @@ msgid ""
 " create some bonds and reuse that as an input to build the force field you "
 "need."
 msgstr ""
+"此外，SURFF 总是会打印一个 `basename.mol` 文件，其中包含了 SURFF "
+"“所见”的分子确切拓扑结构。你可以打开该文件并检查连接关系。如果某些地方不符合你的预期，你可以删除或创建一些键，并将其重新用作输入来构建你所需的力场。"
 
 #: ../../source/contents/modelchemistries/surff.md:203
 msgid ""
 "If you want to change the Cartesian coordinates via `* XYZFile` or `* XYZ`, "
 "but keep the same topology (graph), irrespective of these coordinates, use:"
-msgstr ""
+msgstr "如果你想通过 `* XYZFile` 或 `* XYZ` 更改笛卡尔坐标，但无论这些坐标如何，都保持相同的拓扑结构（图），请使用："
 
 #: ../../source/contents/modelchemistries/surff.md:211
 msgid ""
@@ -262,6 +296,9 @@ msgid ""
 "output. The topology given on the input block - if given - always has higher"
 " priority and won't be overwritten."
 msgstr ""
+"在这里，你可以使用 `.mol`、`.sdf` 或初始构建后生成的 `surff.tmp` 文件。原子顺序应与输入中给出的严格一致。如果在坐标块中给出了"
+" `.mol` 或 "
+"`.sdf`，此关键字将不起作用，并且输出中会打印一条解释说明。输入块中给出的拓扑结构（如果已给出）始终具有最高优先级，且不会被覆盖。"
 
 #: ../../source/contents/modelchemistries/surff.md:214
 msgid ""
@@ -273,6 +310,8 @@ msgid ""
 " file as for most force fields. The topology will not change during the "
 "calculation anymore after the parameters are defined."
 msgstr ""
+"在 SURFF "
+"的语境下，**拓扑结构连同总电荷一起决定了基础参数**。这意味着，即使你需要从头开始，无论是通过输入文件给出的还是自动创建的拓扑结构，都定义了系统的所有基本属性，如键长、参考角度、电荷等。与大多数力场不同，这里不需要单独的参数文件。参数定义后，拓扑结构在计算过程中将不再改变。"
 
 #: ../../source/contents/modelchemistries/surff.md:218
 msgid ""
@@ -281,10 +320,11 @@ msgid ""
 " parameters, but effectively different charges due to polarization, "
 "energies, gradients and etc., which is a function of the actual coordinates."
 msgstr ""
+"是的，这意味着同一分子的不同构象，只要被视为具有相同的拓扑结构，就将具有完全相同的基础参数，但由于极化、能量、梯度等（这些是实际坐标的函数）的影响，实际上会具有不同的电荷。"
 
 #: ../../source/contents/modelchemistries/surff.md:222
 msgid "Proteins and Other Complex Structures"
-msgstr ""
+msgstr "蛋白质和其他复杂结构"
 
 #: ../../source/contents/modelchemistries/surff.md:224
 msgid ""
@@ -297,6 +337,8 @@ msgid ""
 "Checking the topology is therefore an important part of preparing the "
 "calculation."
 msgstr ""
+"在此有必要强调一点：SURFF 不需要任何外部参数文件，因为 "
+"**拓扑结构连同总电荷一起决定了基础参数**。这意味着拓扑结构，即原子的连接方式，定义了给定系统的所有参数。一个键的差异，特别是在较小的系统中，可能会导致电荷、力常数、键长等发生显著变化。因此，检查拓扑结构是准备计算的重要部分。"
 
 #: ../../source/contents/modelchemistries/surff.md:226
 msgid ""
@@ -306,6 +348,8 @@ msgid ""
 "controlled via the topology given [via a custom input "
 "file](#sec:modelchemistries.surff.topology), makes sense."
 msgstr ""
+"在处理蛋白质和其他大型复杂系统时，这一点尤为重要，因为需要确保 SURFF 创建的拓扑结构（可以通过创建的 `basename.mol` "
+"文件检查）或通过 [自定义输入文件](#sec:modelchemistries.surff.topology) 完全控制的拓扑结构是合理的。"
 
 #: ../../source/contents/modelchemistries/surff.md:228
 msgid ""
@@ -316,12 +360,15 @@ msgid ""
 " If they can not generate these exact file types, converting from `.mol2` or"
 " any other is easy."
 msgstr ""
+"大多数分子构建器都可以打开 `.mol` 文件，并将写入其中的所有键显示为 3D 图像上的键。此外，大多数构建器都可以创建 `.mol` 或 "
+"`.sdf` 文件，并将图像上显示的键写入这些文件。你可以轻松地通过图形界面创建或断开新键。如果它们无法生成这些确切的文件类型，从 `.mol2` "
+"或任何其他格式进行转换也很容易。"
 
 #: ../../source/contents/modelchemistries/surff.md:231
 msgid ""
 "When ORCA reads PDB files, **it will not take any topology from them**. Only"
 " the Cartesian coordinates are read."
-msgstr ""
+msgstr "当 ORCA 读取 PDB 文件时，**它不会从中获取任何拓扑结构**。仅读取笛卡尔坐标。"
 
 #: ../../source/contents/modelchemistries/surff.md:234
 msgid ""
@@ -330,6 +377,8 @@ msgid ""
 " that SURFF will create a topology different from what you intended. The "
 "best way to avoid problems is to control it yourself."
 msgstr ""
+"如果你打算在分子动力学（MD）模拟后的快照中运行某些内容，或者你的结构来自某种高度扭曲的几何结构，那么 SURFF "
+"很有可能会创建出与你预期不同的拓扑结构。避免问题的最好方法是自己控制它。"
 
 #: ../../source/contents/modelchemistries/surff.md:236
 msgid ""
@@ -342,10 +391,14 @@ msgid ""
 "geometries, will be assigned to the same topology, and will thus keep the "
 "same underlying force field."
 msgstr ""
+"例如，你可以为蛋白质创建一个具有所需拓扑结构的参考 `.mol` 文件，并使用 `TopoFile` "
+"关键字来输入它。参考拓扑结构和每个坐标文件必须包含相同顺序的相同原子。满足此要求后，即使几何结构被严重扭曲，`TopoFile` "
+"也能保持连接关系。随后给出的任何 `.xyz` 或 `.pdb` "
+"作为坐标输入，即使具有完全不同的几何结构，也会被分配到相同的拓扑结构，从而保持相同的底层力场。"
 
 #: ../../source/contents/modelchemistries/surff.md:239
 msgid "Implicit Solvation Models"
-msgstr ""
+msgstr "隐式溶剂化模型"
 
 #: ../../source/contents/modelchemistries/surff.md:241
 msgid ""
@@ -353,12 +406,14 @@ msgid ""
 "[ALPB](../essentials/solvationmodels.md), and right now it is using the "
 "exact same parametrization as for GFN-FF. So any run like:"
 msgstr ""
+"当前 SURFF 的隐式溶剂化模型是 [ALPB](../essentials/solvationmodels.md)，现阶段它使用的是与 GFN-FF"
+" 完全相同的参数化。因此，任何类似以下的运行："
 
 #: ../../source/contents/modelchemistries/surff.md:247
 msgid ""
 "will use implicit solvation of water to treat that. All solvents available "
 "for the original GFN-FF code are also here."
-msgstr ""
+msgstr "将使用水的隐式溶剂化来处理。原始 GFN-FF 代码中可用的所有溶剂也适用于此。"
 
 #: ../../source/contents/modelchemistries/surff.md:250
 msgid ""
@@ -366,10 +421,12 @@ msgid ""
 "systems will become **very** costly. We will work on a linear-scaling model "
 "more suitable for SURFF in the future, but for now this is also valid."
 msgstr ""
+"请注意，ALPB 是一种二次标度模型，因此对于大型系统来说，其计算代价会变得**非常**昂贵。我们未来将致力于开发一种更适合 SURFF "
+"的线性标度模型，但目前该模型也是有效的。"
 
 #: ../../source/contents/modelchemistries/surff.md:254
 msgid "Combination with Other Methods via QM/SURFF"
-msgstr ""
+msgstr "通过 QM/SURFF 与其他方法的结合"
 
 #: ../../source/contents/modelchemistries/surff.md:256
 msgid ""
@@ -379,6 +436,9 @@ msgid ""
 "these, check the section about [ORCA's multiscale "
 "capabilities](#sec:multiscalesimulations.qmmm.orca)."
 msgstr ""
+"通过在输入中选择 `! QM/SURFF`，SURFF 可以用作 QM/MM 计算的 MM 部分。目前，它默认使用 **加和（additive）** "
+"方案和 **静电（electrostatic）** 嵌入。有关这些内容的更多详细信息，请查看关于 [ORCA "
+"多尺度功能](#sec:multiscalesimulations.qmmm.orca) 的章节。"
 
 #: ../../source/contents/modelchemistries/surff.md:258
 msgid ""
@@ -387,6 +447,8 @@ msgid ""
 "charge is zero and the QM charge is +3 with multiplicity 1, the input will "
 "look like:"
 msgstr ""
+"作为一个输入示例，假设你有一个包含 25 万个原子的系统，但只想用更高水平的 DFT 研究其中的一部分。如果总电荷为零，且 QM 电荷为 "
+"+3，自旋多重度为 1，则输入如下："
 
 #: ../../source/contents/modelchemistries/surff.md:272
 msgid ""
@@ -395,21 +457,23 @@ msgid ""
 "Again, this can be combined with any other ORCA functionality like the NEB-"
 "TS for reactivity, etc."
 msgstr ""
+"ORCA 将自动放置所有连接原子，运行所需的计算，并在最后打印总能量和梯度。同样，这可以与任何其他 ORCA 功能结合使用，例如用于反应性的 NEB-"
+"TS 等。"
 
 #: ../../source/contents/modelchemistries/surff.md:275
 msgid "Implicit solvation models will not work with the current QM/SURFF."
-msgstr ""
+msgstr "隐式溶剂化模型不适用于当前的 QM/SURFF。"
 
 #: ../../source/contents/modelchemistries/surff.md:283
 msgid ""
 "Example of a possible split for QM/SURFF, where the ball-and-stick atoms are"
 " treated on a higher QM level, while the rest of the protein is treated with"
 " SURFF."
-msgstr ""
+msgstr "QM/SURFF 可能的拆分示例，其中球棍模型原子在更高的 QM 水平上处理，而蛋白质的其余部分则使用 SURFF 处理。"
 
 #: ../../source/contents/modelchemistries/surff.md:287
 msgid "Print Levels"
-msgstr ""
+msgstr "打印级别"
 
 #: ../../source/contents/modelchemistries/surff.md:289
 msgid ""
@@ -418,12 +482,14 @@ msgid ""
 "generated. At `PrintLevel High`, maybe the first most important are the "
 "fragments found by SURFF and their assigned formal charges, as shown by:"
 msgstr ""
+"通过在 `%SURFF` 模块下设置更高的 `PrintLevel`，您可以获得有关所生成力场参数的更详细信息。在 `PrintLevel High` "
+"下，最重要的可能首先是 SURFF 找到的片段及其分配的形式电荷，如下所示："
 
 #: ../../source/contents/modelchemistries/surff.md:299
 msgid ""
 "here we have a fragment number, the total formal charge and the atomic "
 "indexes."
-msgstr ""
+msgstr "这里有片段编号、总形式电荷和原子索引。"
 
 #: ../../source/contents/modelchemistries/surff.md:301
 msgid ""
@@ -434,10 +500,12 @@ msgid ""
 "the common sense, it is also an internal flag for SURFF to discriminate "
 "between certain different chemistries."
 msgstr ""
+"然后还会打印参考角度和力常数/势垒、总电荷以及其他量。请注意，最终键表中报告的 BDE 并非总键解离能，而是 SURFF 内部使用的一个量。打印出的原子"
+" `Tag` 并非通常意义上的类型，它也是 SURFF 用于区分某些不同化学性质的内部标志。"
 
 #: ../../source/contents/modelchemistries/surff.md:304
 msgid "Parallelization using OpenMP"
-msgstr ""
+msgstr "使用 OpenMP 进行并行化"
 
 #: ../../source/contents/modelchemistries/surff.md:306
 msgid ""
@@ -445,6 +513,8 @@ msgid ""
 "using OpenMPI. This in general means you don't have to do anything except "
 "setting the usual `! SURFF L-Opt Pal8` flags."
 msgstr ""
+"SURFF 使用 OpenMP 进行并行运行，这与使用 OpenMPI 运行的 ORCA 其余部分不同。这意味着通常情况下，除了设置常规的 `! "
+"SURFF L-Opt Pal8` 标志外，您无需执行任何其他操作。"
 
 #: ../../source/contents/modelchemistries/surff.md:308
 msgid ""
@@ -454,6 +524,9 @@ msgid ""
 "environment flags like `OMP_NUM_THREADS` or `OMP_STACKSIZE` might have an "
 "impact on the OpenMP part."
 msgstr ""
+"`Pal8` 在此处将同时应用于 OpenMPI 和 OpenMP。在 QM/SURFF 的情况下，QM 计算期间将通过 OpenMPI 使用 8 "
+"个核心，而在各自的阶段，SURFF 将通过 OpenMP 使用 8 个核心。一些环境变量标志（如 `OMP_NUM_THREADS` 或 "
+"`OMP_STACKSIZE`）可能会对 OpenMP 部分产生影响。"
 
 #: ../../source/contents/modelchemistries/surff.md:311
 msgid "Keywords"
@@ -461,7 +534,7 @@ msgstr "关键字"
 
 #: ../../source/contents/modelchemistries/surff.md:316
 msgid "`%SURFF` block input keywords for SURFF."
-msgstr ""
+msgstr "用于 SURFF 的 `%SURFF` 模块输入关键字。"
 
 #: ../../source/contents/modelchemistries/surff.md:320
 msgid "Keyword"
@@ -481,13 +554,13 @@ msgstr "`TopoFile`"
 
 #: ../../source/contents/modelchemistries/surff.md:325
 msgid "`\"molecule.mol\"` or `\"molecule.sdf\"` or `\"molecule.surff.tmp\"`"
-msgstr ""
+msgstr "`\"molecule.mol\"` 或 `\"molecule.sdf\"` 或 `\"molecule.surff.tmp\"`"
 
 #: ../../source/contents/modelchemistries/surff.md:326
 msgid ""
 "A structure file with same atom ordering as the input to fix a certain "
 "topology."
-msgstr ""
+msgstr "一个与输入具有相同原子排序的结构文件，用于固定特定的拓扑结构。"
 
 #: ../../source/contents/modelchemistries/surff.md:328
 msgid "`ElecShift`"
@@ -506,7 +579,7 @@ msgstr "`[double]`"
 msgid ""
 "Multiplier of sum of vdW radii to set the cutoff for charge-transfer and "
 "polarization. Default 3.5."
-msgstr ""
+msgstr "范德华半径之和的乘数，用于设置电荷转移和极化的截断值。默认值为 3.5。"
 
 #: ../../source/contents/modelchemistries/surff.md:332
 msgid "`VdwShift`"
@@ -516,7 +589,7 @@ msgstr "`VdwShift`"
 msgid ""
 "Multiplier of sum of vdW radii to set the cutoff for van der Waals "
 "interactions. Default 6.0."
-msgstr ""
+msgstr "范德华半径之和的乘数，用于设置范德华相互作用的截断值。默认值为 6.0。"
 
 #: ../../source/contents/modelchemistries/surff.md:336
 msgid "`PauliShift`"
@@ -526,7 +599,7 @@ msgstr "`PauliShift`"
 msgid ""
 "Multiplier of sum of vdW radii to set the cutoff for the Pauli repulsion. "
 "Default 2.0."
-msgstr ""
+msgstr "范德华半径之和的乘数，用于设置泡利排斥的截断值。默认值为 2.0。"
 
 #: ../../source/contents/modelchemistries/surff.md:340
 msgid "`DensityThresh`"
@@ -534,7 +607,7 @@ msgstr "`DensityThresh`"
 
 #: ../../source/contents/modelchemistries/surff.md:342
 msgid "Convergence criterion for density and charge models. Default 1e-3."
-msgstr ""
+msgstr "密度和电荷模型的收敛阈值。默认值为 1e-3。"
 
 #: ../../source/contents/modelchemistries/surff.md:344
 msgid "`BondType`"
@@ -542,11 +615,11 @@ msgstr "`BondType`"
 
 #: ../../source/contents/modelchemistries/surff.md:345
 msgid "`Harmonic` or `Morse`"
-msgstr ""
+msgstr "`Harmonic` 或 `Morse`"
 
 #: ../../source/contents/modelchemistries/surff.md:346
 msgid "Type of bond function. Default is `Harmonic`."
-msgstr ""
+msgstr "键函数类型。默认值为 `Harmonic`。"
 
 #: ../../source/contents/modelchemistries/surff.md:348
 msgid "`PrintLevel`"
@@ -558,7 +631,7 @@ msgstr "`Low`"
 
 #: ../../source/contents/modelchemistries/surff.md:350
 msgid "Print level of the output. Default is `Low`."
-msgstr ""
+msgstr "输出的打印级别。默认值为 `Low`。"
 
 #: ../../source/contents/modelchemistries/surff.md:353
 msgid "`Normal`"
@@ -576,7 +649,7 @@ msgstr "`ElecEnGradMinE`"
 msgid ""
 "An internal threshold for the multipole method. Set it to zero together with"
 " `ElecEnGradMinF` to recover full pairwise Coulomb. Do not change otherwise."
-msgstr ""
+msgstr "多极方法的一个内部阈值。将其与 `ElecEnGradMinF` 一起设置为零以恢复完整的成对库仑相互作用。除非必要，否则请勿更改。"
 
 #: ../../source/contents/modelchemistries/surff.md:364
 msgid "`ElecEnGradMinF`"
@@ -586,4 +659,4 @@ msgstr "`ElecEnGradMinF`"
 msgid ""
 "An internal threshold for the multipole method. Set it to zero together with"
 " `ElecEnGradMinE` to recover full pairwise Coulomb. Do not change otherwise."
-msgstr ""
+msgstr "多极方法的一个内部阈值。将其与 `ElecEnGradMinE` 一起设置为零以恢复完整的成对库仑相互作用。除非必要，否则请勿更改。"

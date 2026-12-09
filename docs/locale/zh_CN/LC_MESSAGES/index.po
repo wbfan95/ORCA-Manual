@@ -38,7 +38,7 @@ msgstr "参考文献与索引"
 
 #: ../../source/index.md:1
 msgid "Suggested Topics"
-msgstr ""
+msgstr "建议主题"
 
 #: ../../source/index.md:6 ../../source/index.md:11
 msgid "DFT"
@@ -50,7 +50,7 @@ msgstr "![DFT](images/dft.svg)"
 
 #: ../../source/index.md:14 ../../source/index.md:19
 msgid "DLPNO-CC"
-msgstr ""
+msgstr "DLPNO-CC"
 
 #: ../../source/index.md:19
 msgid "![DLPNO-CC](images/dlpnoccsdt.svg)"
@@ -58,7 +58,7 @@ msgstr "![DLPNO-CC](images/dlpnoccsdt.svg)"
 
 #: ../../source/index.md:22
 msgid "Conformers (GOAT)"
-msgstr ""
+msgstr "构象异构体 (GOAT)"
 
 #: ../../source/index.md:27
 msgid "![GOAT](images/goat.svg)"
@@ -70,7 +70,7 @@ msgstr "GOAT"
 
 #: ../../source/index.md:30 ../../source/index.md:35
 msgid "SURFF"
-msgstr ""
+msgstr "SURFF"
 
 #: ../../source/index.md:35
 msgid "![SURFF](images/Surff.svg)"
@@ -86,7 +86,7 @@ msgstr "ORCA"
 
 #: ../../source/index.md:55
 msgid "**- An *ab initio*, DFT and semiempirical SCF-MO package -**"
-msgstr "**- 一个 *ab initio*、DFT 与半经验 SCF-MO 程序包 -**"
+msgstr "**- 一个 *从头算*、DFT 与半经验 SCF-MO 程序包 -**"
 
 #: ../../source/index.md:57
 msgid "**Version 7.0**"
@@ -96,13 +96,15 @@ msgstr "**版本 7.0**"
 msgid ""
 "*Design and Scientific Directorship:* **Frank Neese**\\ *Technical "
 "Directorship:* **Frank Wennmohs**"
-msgstr ""
+msgstr "*设计与科学指导：* **Frank Neese**\\ *技术指导：* **Frank Wennmohs**"
 
 #: ../../source/index.md:63
 msgid ""
 "Max-Planck-Institut für Kohlenforschung\\ Kaiser-Wilhelm-Platz 1, 45470 "
 "Mülheim a. d. Ruhr, Germany\\ `department-mts@kofo.mpg.de`"
 msgstr ""
+"Max-Planck-Institut für Kohlenforschung\\ Kaiser-Wilhelm-Platz 1, 45470 "
+"Mülheim a. d. Ruhr, Germany\\ `department-mts@kofo.mpg.de`"
 
 #: ../../source/index.md:68
 msgid "*With contributions from:*"
@@ -125,6 +127,20 @@ msgid ""
 "Bernardo de Souza, Georgi L. Stoychev, Van Anh Tran, Mihkel Ugandi, Willem "
 "Van den Heuvel, Zikuan Wang, Hang Xu"
 msgstr ""
+"*MPI für Kohlenforschung：*\\ Ahmet Altun, Daniel Aravena, Michael Atanasov, "
+"Alexander A. Auer, Ute Becker, Giovanni Bistoni, Markus Bursch, Dmytro "
+"Bykov, Marcos Casanova-Páez, Vijay G. Chilkuri, Pauline Colinet, Dipayan "
+"Datta, Achintya Kumar Dutta, Nicolas Foglia, Dmitry Ganyushin, Miquel "
+"Garcia-Rates, Tiago L. C. Gouveia, Yang Guo, Andreas Hansen, Ingolf Harden, "
+"Benjamin Helmich-Paris, Lee Huntington, Róbert Izsák, Riya Kayal, Emily "
+"Kempfer, Christian Kollmar, Axel Koslowski, Simone Kossmann, Lucas Lang, "
+"Marvin Lechner, Spencer Leger, Dagmar Lenk, Dimitrios G. Liakos, Dimitrios "
+"Manganas, Soubhik Mondal, Dimitrios A. Pantazis, Anastasios Papadopoulos, "
+"Taras Petrenko, Petra Pikulová, Peter Pinski, Shashank V. Rao, Christoph "
+"Reimann, Marius Retegan, Christoph Riplinger, Michael Roemelt, Masaaki "
+"Saitow, Barbara Sandhöfer, Yorick L. A. Schmerwitz, Kantharuban Sivalingam, "
+"Bernardo de Souza, Georgi L. Stoychev, Van Anh Tran, Mihkel Ugandi, Willem "
+"Van den Heuvel, Zikuan Wang, Hang Xu"
 
 #: ../../source/index.md:84
 msgid ""
@@ -133,6 +149,10 @@ msgid ""
 "Anastasios Papadopoulos, Christoph Plett, Gianluca Regni, Christoph "
 "Riplinger, Bernardo de Souza, Pit Steinbach, Georgi L. Stoychev"
 msgstr ""
+"*FACCTs GmbH：*\\ Markus Bursch, Nicolas Foglia, Miquel Garcia-Rates, Ingolf "
+"Harden, Benjamin Helmich-Paris, Hagen Neugebauer, Mustafa C. Ozdemir, "
+"Anastasios Papadopoulos, Christoph Plett, Gianluca Regni, Christoph "
+"Riplinger, Bernardo de Souza, Pit Steinbach, Georgi L. Stoychev"
 
 #: ../../source/index.md:87
 msgid ""
@@ -143,12 +163,18 @@ msgid ""
 "Müller, Jiri Pittner, Philipp Pracht, Gianluca Regni, Kalman Szenes (Reiher "
 "group), Liviu Ungur, Edward Valeev, Lukas Wittmann"
 msgstr ""
+"*其他机构：*\\ Vilhjálmur Åsgeirsson, Christoph Bannwarth, Giovanni Bistoni, "
+"Martin Brehm, Ronald Cardenas, Garnet Chan, Martina Colucci, Sebastian "
+"Ehlert, Robin Feldmann (Reiher group), Marvin Friede, Lars Goerigk, Stefan "
+"Grimme, Waldemar Hujo, Mihály Kállay, Holger Kruse, Marcel Müller, Jiri "
+"Pittner, Philipp Pracht, Gianluca Regni, Kalman Szenes (Reiher group), Liviu"
+" Ungur, Edward Valeev, Lukas Wittmann"
 
 #: ../../source/index.md:90
 msgid ""
 "*Additional contributions to the manual from:*\\ Wolfgang Schneider, Gregor "
 "Giesen, Johannes Grün"
-msgstr ""
+msgstr "*以下人员为手册作出了额外贡献：*\\ Wolfgang Schneider, Gregor Giesen, Johannes Grün"
 
 #: ../../source/index.md:94
 msgid ""
@@ -156,3 +182,6 @@ msgid ""
 "download=\"orca_manual_7_0_0.pdf\" target=\"_blank\" class=\"orca-"
 "btn\">Download PDF</a>"
 msgstr ""
+"<a href=\"https://orca-manual.mpi-muelheim.mpg.de/_static/pdf/orca.pdf\" "
+"download=\"orca_manual_7_0_0.pdf\" target=\"_blank\" class=\"orca-btn\">下载 "
+"PDF</a>"

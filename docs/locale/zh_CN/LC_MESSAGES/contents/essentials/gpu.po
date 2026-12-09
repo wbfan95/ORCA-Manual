@@ -22,30 +22,30 @@ msgstr ""
 
 #: ../../source/contents/essentials/gpu.md:4
 msgid "GPU Acceleration"
-msgstr ""
+msgstr "GPU 加速"
 
 #: ../../source/contents/essentials/gpu.md:7
 msgid ""
 "GPU acceleration is currently only available on Linux systems with Nvidia "
 "GPUs."
-msgstr ""
+msgstr "GPU 加速目前仅在配备 Nvidia GPU 的 Linux 系统上可用。"
 
 #: ../../source/contents/essentials/gpu.md:10
 msgid ""
 "Starting with ORCA 7.0, GPU acceleration has been added to the program. In "
 "the following subsections, some overview on the necessary setup to run these"
 " calculations and the currently supported calculations is given."
-msgstr ""
+msgstr "从 ORCA 7.0 开始，程序中增加了 GPU 加速功能。在接下来的小节中，将概述运行这些计算所需的设置以及当前支持的计算类型。"
 
 #: ../../source/contents/essentials/gpu.md:14
 msgid "GPU Setup"
-msgstr ""
+msgstr "GPU 设置"
 
 #: ../../source/contents/essentials/gpu.md:16
 msgid ""
 "ORCA is not distributed with the libraries to run the GPU calculations, it "
 "is only linked against them."
-msgstr ""
+msgstr "ORCA 发行版不包含运行 GPU 计算所需的库，仅在运行时链接到这些库。"
 
 #: ../../source/contents/essentials/gpu.md:18
 msgid ""
@@ -55,63 +55,66 @@ msgid ""
 "VERSION` in the header of the output. In general, if you can influence it "
 "prefer CUDA 13 over 12 for better performance."
 msgstr ""
+"针对 CUDA 12 和 CUDA 13 的 ORCA 二进制文件是分别提供的。如果您的系统上已经安装了 Nvidia GPU 驱动程序，请使用 "
+"`nvidia-smi` 获取硬件详细信息和支持的 CUDA 版本。查看输出头部的 `CUDA VERSION`。通常情况下，如果条件允许，建议优先选择"
+" CUDA 13 而非 12，以获得更好的性能。"
 
 #: ../../source/contents/essentials/gpu.md:23
 msgid ""
 "Before downloading the corresponding ORCA binaries, make sure you have "
 "installed the necessary Nvidia libraries according to the chosen CUDA "
 "version."
-msgstr ""
+msgstr "在下载相应的 ORCA 二进制文件之前，请确保已根据所选的 CUDA 版本安装了必要的 Nvidia 库。"
 
 #: ../../source/contents/essentials/gpu.md:25
 msgid "Necessary Nvidia libraries (either choose CUDA 12 or 13):"
-msgstr ""
+msgstr "必要的 Nvidia 库（选择 CUDA 12 或 13）："
 
 #: ../../source/contents/essentials/gpu.md:26
 msgid "cuEST v 0.3.0 and upwards (compiled against your chosen CUDA version)"
-msgstr ""
+msgstr "cuEST v 0.3.0 及以上版本（针对您选择的 CUDA 版本编译）"
 
 #: ../../source/contents/essentials/gpu.md:27
 msgid "CUDA Toolkit with at least the following libraries"
-msgstr ""
+msgstr "CUDA Toolkit，至少包含以下库"
 
 #: ../../source/contents/essentials/gpu.md:28
 msgid "CUDA Runtime"
-msgstr ""
+msgstr "CUDA Runtime"
 
 #: ../../source/contents/essentials/gpu.md:29
 msgid "cuBLAS"
-msgstr ""
+msgstr "cuBLAS"
 
 #: ../../source/contents/essentials/gpu.md:30
 msgid "cuSolver"
-msgstr ""
+msgstr "cuSolver"
 
 #: ../../source/contents/essentials/gpu.md:31
 msgid "cuSparse"
-msgstr ""
+msgstr "cuSparse"
 
 #: ../../source/contents/essentials/gpu.md:32
 msgid "nvrtc"
-msgstr ""
+msgstr "nvrtc"
 
 #: ../../source/contents/essentials/gpu.md:33
 msgid "nvJitLink"
-msgstr ""
+msgstr "nvJitLink"
 
 #: ../../source/contents/essentials/gpu.md:35
 msgid ""
 "Instructions on the download and install of these packages can be found "
 "under the following links:"
-msgstr ""
+msgstr "有关下载和安装这些软件包的说明，请参阅以下链接："
 
 #: ../../source/contents/essentials/gpu.md:36
 msgid "cuEST https://developer.nvidia.com/cuda/cuda-x-libraries/cuest"
-msgstr ""
+msgstr "cuEST https://developer.nvidia.com/cuda/cuda-x-libraries/cuest"
 
 #: ../../source/contents/essentials/gpu.md:37
 msgid "CUDA Toolkit https://developer.nvidia.com/cuda/toolkit"
-msgstr ""
+msgstr "CUDA Toolkit https://developer.nvidia.com/cuda/toolkit"
 
 #: ../../source/contents/essentials/gpu.md:39
 msgid ""
@@ -120,6 +123,8 @@ msgid ""
 "directories for shared libraries be sure to add them to `LD_LIBRARY_PATH` "
 "before an ORCA run (for example in your submission script):"
 msgstr ""
+"请务必按照其文档中的说明安装这些软件包。如果这些库不在共享库的标准系统级目录中，请确保在运行 ORCA 之前将它们添加到 "
+"`LD_LIBRARY_PATH` 中（例如在您的提交脚本中）："
 
 #: ../../source/contents/essentials/gpu.md:42
 #, python-brace-format
@@ -133,33 +138,33 @@ msgstr ""
 #: ../../source/contents/essentials/gpu.md:44
 msgid ""
 "These are example paths, please look where your libraries are installed."
-msgstr ""
+msgstr "这些是示例路径，请查看您的库实际安装的位置。"
 
 #: ../../source/contents/essentials/gpu.md:47
 msgid "Methods with GPU Acceleration"
-msgstr ""
+msgstr "支持 GPU 加速的方法"
 
 #: ../../source/contents/essentials/gpu.md:50
 msgid "The use of the GPU can be enabled in general in the `%method` block:"
-msgstr ""
+msgstr "通常可以在 `%method` 模块中启用 GPU 的使用："
 
 #: ../../source/contents/essentials/gpu.md:58
 msgid "ORCA 7.0.0:"
-msgstr ""
+msgstr "ORCA 7.0.0："
 
 #: ../../source/contents/essentials/gpu.md:60
 msgid ""
 "GPU acceleration is supported for SCF methods using RIJK only (not RIJ "
 "methods)."
-msgstr ""
+msgstr "GPU 加速仅支持使用 RIJK 的 SCF 方法（不支持 RIJ 方法）。"
 
 #: ../../source/contents/essentials/gpu.md:61
 msgid "first analytical gradients for JK in the RI-JK approximation"
-msgstr ""
+msgstr "RI-JK 近似下 JK 的一阶解析梯度"
 
 #: ../../source/contents/essentials/gpu.md:63
 msgid "An example for such a calculation using the PBE0 DFT method:"
-msgstr ""
+msgstr "使用 PBE0 DFT 方法进行此类计算的示例："
 
 #: ../../source/contents/essentials/gpu.md:77
 msgid ""
@@ -167,6 +172,8 @@ msgid ""
 "enable `RI-JK`. When using the RI-JK approximation, the auxiliary basis set "
 "needs to defined in the `%basis` block."
 msgstr ""
+"除了 `!PBE0` 方法关键字和 `def2-SVP` 基组外，我们还需要启用 `RI-JK`。使用 RI-JK 近似时，需要在 `%basis` "
+"模块中定义辅助基组。"
 
 #: ../../source/contents/essentials/gpu.md:80
 msgid ""
@@ -175,13 +182,15 @@ msgid ""
 " is recommended as only the RI-approximated J and K contributions to the "
 "Fock matrix are computed on the GPU for the ORCA 7.0.0 release."
 msgstr ""
+"GPU 的使用可以与基于 CPU 的 MPI 并行化结合使用，如上例所示，或者使用更简单的 `PAL8` 关键字。事实上，建议使用多个 CPU，因为在 "
+"ORCA 7.0.0 版本中，只有 RI 近似下的 Fock 矩阵的 J 和 K 贡献是在 GPU 上计算的。"
 
 #: ../../source/contents/essentials/gpu.md:83
 msgid ""
 "The RI-JK method needs quite a lot of GPU memory to save the necessary "
 "intermediates, hence this method is restricted by its memory footprint. "
 "Direct methods with less memory footprint are planned for future releases."
-msgstr ""
+msgstr "RI-JK 方法需要大量的 GPU 内存来保存必要的中间量，因此该方法受其内存占用的限制。未来版本计划提供内存占用更小的直接计算方法。"
 
 #: ../../source/contents/essentials/gpu.md:86
 msgid ""
@@ -189,3 +198,4 @@ msgid ""
 "however the energies are not correct. Please use the CPU-only version for "
 "range-separated hybrid DFT calculations!"
 msgstr ""
+"范围分离杂化泛函可以通过 `UseGPU   true` 进行配置，但计算出的能量是不正确的。请对范围分离杂化 DFT 计算使用仅限 CPU 的版本！"

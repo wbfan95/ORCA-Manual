@@ -30,36 +30,38 @@ msgstr "<span data-index=\"remove-from-meili\" hidden></span>"
 
 #: ../../source/contents/preface/highlights.md:8
 msgid "**[SURFF](sec:modelchemistries.surff)**"
-msgstr ""
+msgstr "**[SURFF](sec:modelchemistries.surff)**"
 
 #: ../../source/contents/preface/highlights.md:9
 msgid ""
 "Simple, Universal and Robust Force Field, fully integrated with GOAT, "
 "DOCKER, SOLVATOR, MD and QM/SURFF."
-msgstr ""
+msgstr "简单、通用且稳健的力场，与 GOAT、DOCKER、SOLVATOR、MD 和 QM/SURFF 完全集成。"
 
 #: ../../source/contents/preface/highlights.md:11
 msgid "**[SCF](sec:essentials.scf)**"
-msgstr ""
+msgstr "**[SCF](sec:essentials.scf)**"
 
 #: ../../source/contents/preface/highlights.md:12
 msgid ""
 "New [SCF solvers](sec:essentials.scf.smartscf): SmartSCF, SmartSCF(AH) and "
 "SmartSCF(BFGS)."
 msgstr ""
+"新的 [SCF 求解器](sec:essentials.scf.smartscf)：SmartSCF、SmartSCF(AH) 和 "
+"SmartSCF(BFGS)。"
 
 #: ../../source/contents/preface/highlights.md:13
 msgid ""
 "New [RIJK](sec:essentials.ri.rijk) machinery with improved performance for "
 "energies, gradients and response properties, including generally contracted "
 "basis sets."
-msgstr ""
+msgstr "新的 [RIJK](sec:essentials.ri.rijk) 机制，提升了能量、梯度和响应性质的计算性能，包括对一般收缩基组的支持。"
 
 #: ../../source/contents/preface/highlights.md:14
 msgid ""
 "Analytical SCF Hessians using RIJK for RHF/UHF references, including support"
 " for range-separated functionals."
-msgstr ""
+msgstr "使用 RIJK 进行 RHF/UHF 参考态的解析 SCF 海森矩阵计算，包括对距离分离泛函的支持。"
 
 #: ../../source/contents/preface/highlights.md:15
 msgid ""
@@ -67,12 +69,14 @@ msgid ""
 " four-index and three-index representations for efficient CIS/TD-DFT, CP-SCF"
 " and stability calculations."
 msgstr ""
+"[RI 变换分子轨道积分 (RITrafo)](sec:essentials.ri.ritrafo)：用于高效 CIS/TD-DFT、CP-SCF "
+"和稳定性计算的可选四指标和三指标表示。"
 
 #: ../../source/contents/preface/highlights.md:16
 msgid ""
 "Extended [ROHF stability analysis](sec:essentials.stabilityanalysis), "
 "including RIJK and transformed-integral variants."
-msgstr ""
+msgstr "扩展的 [ROHF 稳定性分析](sec:essentials.stabilityanalysis)，包括 RIJK 和变换积分变体。"
 
 #: ../../source/contents/preface/highlights.md:17
 msgid ""
@@ -80,36 +84,38 @@ msgid ""
 "scaling, semi-numerical chain-of-spheres method for the Coulomb interaction "
 "in Hartree--Fock and DFT."
 msgstr ""
+"用于哈特里-福克和 DFT 中库仑相互作用的新的 [COS-"
+"BUPO/J](sec:essentials.integralhandling.bubblepole) 线性标度半数值球链方法。"
 
 #: ../../source/contents/preface/highlights.md:19
 msgid "**[GPU Acceleration](sec:essentials.gpu)**"
-msgstr ""
+msgstr "**[GPU 加速](sec:essentials.gpu)**"
 
 #: ../../source/contents/preface/highlights.md:20
 msgid "NVIDIA cuEST acceleration for RIJK."
-msgstr ""
+msgstr "用于 RIJK 的 NVIDIA cuEST 加速。"
 
 #: ../../source/contents/preface/highlights.md:22
 msgid "**[DeltaSCF](sec:spectroscopyproperties.deltascf)**"
-msgstr ""
+msgstr "**[DeltaSCF](sec:spectroscopyproperties.deltascf)**"
 
 #: ../../source/contents/preface/highlights.md:23
 msgid "Transition density matrices between nonorthogonal DeltaSCF states."
-msgstr ""
+msgstr "非正交 DeltaSCF 态之间的跃迁密度矩阵。"
 
 #: ../../source/contents/preface/highlights.md:24
 msgid ""
 "Transition dipole moments and corresponding oscillator strengths in the "
 "dipole-length representation."
-msgstr ""
+msgstr "偶极长度表示下的跃迁偶极矩及相应的振子强度。"
 
 #: ../../source/contents/preface/highlights.md:25
 msgid "Generalized Mulliken--Hush diabatic couplings."
-msgstr ""
+msgstr "广义 Mulliken-Hush 透热态耦合。"
 
 #: ../../source/contents/preface/highlights.md:26
 msgid "Gradient-expansion and Davidson-update preconditioners."
-msgstr ""
+msgstr "梯度展开和 Davidson 更新预条件子。"
 
 #: ../../source/contents/preface/highlights.md:27
 msgid ""
@@ -117,10 +123,11 @@ msgid ""
 "automated excited-state spectra with restricted open-shell and unrestricted "
 "references, including optional spin purification."
 msgstr ""
+"[AutoDeltaSCF](sec:workflowsautomation.compound_examples.autodeltascf)，用于具有限制性开壳层和非限制性参考态的自动化激发态光谱计算，包括可选的自旋纯化。"
 
 #: ../../source/contents/preface/highlights.md:29
 msgid "**[CIS/TD-DFT](sec:spectroscopyproperties.tddft)**"
-msgstr ""
+msgstr "**[CIS/TD-DFT](sec:spectroscopyproperties.tddft)**"
 
 #: ../../source/contents/preface/highlights.md:30
 msgid ""
@@ -128,147 +135,150 @@ msgid ""
 "Hessians](sec:spectroscopyproperties.tddft.Hessian) in the Tamm--Dancoff "
 "approximation for HF and DFT, including CPCM."
 msgstr ""
+"HF 和 DFT 在 Tamm-Dancoff 近似下的 "
+"[解析激发态海森矩阵](sec:spectroscopyproperties.tddft.Hessian)，包括 CPCM。"
 
 #: ../../source/contents/preface/highlights.md:31
 msgid ""
 "[General ROHF CIS/TDA and RPA](sec:spectroscopyproperties.tddft.rohf) "
 "implementations."
-msgstr ""
+msgstr "[通用 ROHF CIS/TDA 和 RPA](sec:spectroscopyproperties.tddft.rohf) 实现。"
 
 #: ../../source/contents/preface/highlights.md:33
 msgid "**[RI-RPA](sec:modelchemistries.rpa)**"
-msgstr ""
+msgstr "**[RI-RPA](sec:modelchemistries.rpa)**"
 
 #: ../../source/contents/preface/highlights.md:34
 msgid ""
 "RI-RPA with KS and HF reference orbitals: relaxed densities and analytical "
 "gradients."
-msgstr ""
+msgstr "具有 KS 和 HF 参考轨道的 RI-RPA：弛豫密度和解析梯度。"
 
 #: ../../source/contents/preface/highlights.md:35
 msgid ""
 "RI-RPA with Görling's sigma-functionals: energies, relaxed densities and "
 "analytical gradients."
-msgstr ""
+msgstr "具有 Görling sigma 泛函的 RI-RPA：能量、弛豫密度和解析梯度。"
 
 #: ../../source/contents/preface/highlights.md:36
 msgid ""
 "RI-RPA with implicit solvation (CPCM and SMD): energies, relaxed densities "
 "and analytical gradients."
-msgstr ""
+msgstr "具有隐式溶剂化（CPCM 和 SMD）的 RI-RPA：能量、弛豫密度和解析梯度。"
 
 #: ../../source/contents/preface/highlights.md:37
 msgid ""
 "RI-RPA with [ADFT](sec:modelchemistries.analyticdft) reference orbitals: "
 "energies, relaxed densities and analytical gradients."
 msgstr ""
+"具有 [ADFT](sec:modelchemistries.analyticdft) 参考轨道的 RI-RPA：能量、弛豫密度和解析梯度。"
 
 #: ../../source/contents/preface/highlights.md:39
 msgid "**[RIJKMP2](sec:modelchemistries.mp2.rijkmp2)**"
-msgstr ""
+msgstr "**[RIJKMP2](sec:modelchemistries.mp2.rijkmp2)**"
 
 #: ../../source/contents/preface/highlights.md:40
 msgid ""
 "Dedicated RIJK-MP2 and spin-component-scaled MP2 implementation based on RI-"
 "JK reference states, with substantial speedups"
-msgstr ""
+msgstr "基于 RI-JK 参考态的专用 RIJK-MP2 和自旋分量缩放 MP2 实现，具有显著的速度提升。"
 
 #: ../../source/contents/preface/highlights.md:41
 msgid ""
 "Energies and analytical gradients, with or without frozen core, for RHF, UHF"
 " and high-spin ROHF references; CPCM support."
-msgstr ""
+msgstr "针对 RHF、UHF 和高自旋 ROHF 参考态的能量和解析梯度（含或不含冻结芯），支持 CPCM。"
 
 #: ../../source/contents/preface/highlights.md:42
 msgid ""
 "Orbital-optimized RIJK-MP2 with several optimization strategies, and "
 "applications in double-hybrid DFT."
-msgstr ""
+msgstr "具有多种优化策略的轨道优化 RIJK-MP2，以及在双杂化 DFT 中的应用。"
 
 #: ../../source/contents/preface/highlights.md:44
 msgid "**[CSF-ROPT2](sec:modelchemistries.ropt2)**"
-msgstr ""
+msgstr "**[CSF-ROPT2](sec:modelchemistries.ropt2)**"
 
 #: ../../source/contents/preface/highlights.md:45
 msgid ""
 "Second-order restricted open-shell perturbation theory for arbitrary CSF-"
 "ROHF reference wavefunctions."
-msgstr ""
+msgstr "针对任意 CSF-ROHF 参考波函数的二阶限制性开壳层微扰理论。"
 
 #: ../../source/contents/preface/highlights.md:47
 msgid "**[AUTOCI](sec:modelchemistries.autoci)**"
-msgstr ""
+msgstr "**[AUTOCI](sec:modelchemistries.autoci)**"
 
 #: ../../source/contents/preface/highlights.md:48
 msgid ""
 "Renormalized internally contracted multireference coupled-cluster theory "
 "(RIC-MRCC)."
-msgstr ""
+msgstr "重整化内收缩多参考耦合簇理论（RIC-MRCC）。"
 
 #: ../../source/contents/preface/highlights.md:49
 msgid ""
 "Magnetic properties and quasi-degenerate perturbation theory using energies "
 "from multireference methods (g-tensors, zero-field splitting and related "
 "properties)."
-msgstr ""
+msgstr "使用多参考方法能量的磁性质和准简并微扰理论（g-张量、零场分裂及相关性质）。"
 
 #: ../../source/contents/preface/highlights.md:50
 msgid "NEVPTX: arbitrary-order NEVPT(SD) correction."
-msgstr ""
+msgstr "NEVPTX：任意阶 NEVPT(SD) 校正。"
 
 #: ../../source/contents/preface/highlights.md:51
 msgid "RHF/UHF-CC2 and CC3 analytical gradients."
-msgstr ""
+msgstr "RHF/UHF-CC2 和 CC3 解析梯度。"
 
 #: ../../source/contents/preface/highlights.md:52
 msgid ""
 "RHF/UHF-CC2 and CC3 second-order response (polarizabilities, NMR shieldings,"
 " EPR g-tensors, orbital hyperfine contributions and related properties)."
-msgstr ""
+msgstr "RHF/UHF-CC2 和 CC3 二阶响应（极化率、NMR 屏蔽、EPR g-张量、轨道超精细贡献及相关性质）。"
 
 #: ../../source/contents/preface/highlights.md:53
 msgid ""
 "CC EPR g-tensors based on a common gauge origin and unrelaxed densities."
-msgstr ""
+msgstr "基于公共规范原点和未弛豫密度的 CC EPR g-张量。"
 
 #: ../../source/contents/preface/highlights.md:54
 msgid ""
 "Exact two-electron contribution to the CC EPR g-tensor PSO term, in addition"
 " to SOMF and effective-nuclear-charge approximations."
-msgstr ""
+msgstr "除 SOMF 和有效核电荷近似外，CC EPR g-张量 PSO 项的精确双电子贡献。"
 
 #: ../../source/contents/preface/highlights.md:55
 msgid ""
 "Nuclear-orbit contribution to the CC EPR A-tensor (hyperfine coupling)."
-msgstr ""
+msgstr "CC EPR A-张量（超精细耦合）的核轨道贡献。"
 
 #: ../../source/contents/preface/highlights.md:56
 msgid "Spin-spin contribution to the CC EPR D-tensor (zero-field splitting)."
-msgstr ""
+msgstr "CC EPR D-张量（零场分裂）的自旋-自旋贡献。"
 
 #: ../../source/contents/preface/highlights.md:57
 msgid "CCSD NMR J-coupling (Fermi-contact contribution)."
-msgstr ""
+msgstr "CCSD NMR J-耦合（费米接触贡献）。"
 
 #: ../../source/contents/preface/highlights.md:58
 msgid "EOM-CCSD:"
-msgstr ""
+msgstr "EOM-CCSD："
 
 #: ../../source/contents/preface/highlights.md:59
 msgid "RHF and UHF AUTOCI-EOMCCSD energies and gradients."
-msgstr ""
+msgstr "RHF 和 UHF AUTOCI-EOMCCSD 能量与梯度。"
 
 #: ../../source/contents/preface/highlights.md:60
 msgid "Absorption intensities through the OPS interface."
-msgstr ""
+msgstr "通过 OPS 接口实现的吸收强度。"
 
 #: ../../source/contents/preface/highlights.md:61
 msgid "Root tracking for excited-state geometry optimization."
-msgstr ""
+msgstr "激发态几何结构优化的根追踪。"
 
 #: ../../source/contents/preface/highlights.md:63
 msgid "**[SHARK Integral Engine](sec:essentials.shark)**"
-msgstr ""
+msgstr "**[SHARK 积分引擎](sec:essentials.shark)**"
 
 #: ../../source/contents/preface/highlights.md:64
 msgid ""
@@ -276,6 +286,8 @@ msgid ""
 "engine](sec:essentials.shark.intengine) with automatic selection of the more"
 " efficient algorithm for individual four-center integral batches."
 msgstr ""
+"新的 [Obara--"
+"Saika/原生混合积分引擎](sec:essentials.shark.intengine)，可针对单个四中心积分批次自动选择更高效的算法。"
 
 #: ../../source/contents/preface/highlights.md:65
 msgid ""
@@ -283,6 +295,7 @@ msgid ""
 "implementation integrated into SHARK, offering speedups for suitable "
 "calculations."
 msgstr ""
+"[COSX26](sec:essentials.ri.rijcosx.cosx26)：一种集成在 SHARK 中的替代交换实现，可为合适的计算提供加速。"
 
 #: ../../source/contents/preface/highlights.md:66
 msgid ""
@@ -291,10 +304,12 @@ msgid ""
 "gradients, explicit Hessian contributions, geometric CP-SCF right-hand sides"
 " and magnetic-field derivatives."
 msgstr ""
+"大幅改进的 [解析 ECP 积分](sec:essentials.basisset.ecps.integrals)，包括能量、梯度、显式 Hessian"
+" 贡献、几何 CP-SCF 右端项以及磁场导数。"
 
 #: ../../source/contents/preface/highlights.md:68
 msgid "**Properties**"
-msgstr ""
+msgstr "**性质**"
 
 #: ../../source/contents/preface/highlights.md:69
 msgid ""
@@ -303,6 +318,8 @@ msgid ""
 "and DFT, including GGA, hybrid and gauge-invariant meta-GGA functionals, "
 "CPCM, ECPs and point charges."
 msgstr ""
+"用于 HF 和 DFT 的 [电子磁化率](sec:spectroscopyproperties.nmr.magnetizability)，包括 "
+"GGA、杂化和规范不变的 meta-GGA 泛函、CPCM、ECP 和点电荷。"
 
 #: ../../source/contents/preface/highlights.md:70
 msgid ""
@@ -311,38 +328,40 @@ msgid ""
 "RIJCOSX implementations, with the integral approximation selected "
 "consistently with the SCF treatment by default."
 msgstr ""
+"统一的 [SOMF 自旋-轨道算符](sec:spectroscopyproperties.soc.intapproxsomf)，包括 RIJK 和 "
+"RIJCOSX 实现，默认情况下积分近似与 SCF 处理方式保持一致。"
 
 #: ../../source/contents/preface/highlights.md:71
 msgid ""
 "The default common gauge origin for EPR g-tensors is now the center of spin "
 "density."
-msgstr ""
+msgstr "EPR g-张量的默认公共规范原点现在为自旋密度中心。"
 
 #: ../../source/contents/preface/highlights.md:72
 msgid "[Polar surface area (PSA)](sec:spectroscopyproperties.psa)."
-msgstr ""
+msgstr "[极性表面积 (PSA)](sec:spectroscopyproperties.psa)。"
 
 #: ../../source/contents/preface/highlights.md:73
 msgid ""
 "SCF linear response: SOC0 treatment of the second-order hyperfine A-tensor "
 "contribution (default), with the conventional treatment also available."
-msgstr ""
+msgstr "SCF 线性响应：二阶超精细 A-张量贡献的 SOC0 处理（默认），同时也提供常规处理方式。"
 
 #: ../../source/contents/preface/highlights.md:74
 msgid ""
 "Analytical gradients of isotropic Fermi-contact and spin-dipole hyperfine "
 "couplings for HF and DFT."
-msgstr ""
+msgstr "HF 和 DFT 的各向同性费米接触和自旋偶极超精细耦合的解析梯度。"
 
 #: ../../source/contents/preface/highlights.md:75
 msgid "QDPT and magnetic properties:"
-msgstr ""
+msgstr "QDPT 和磁性质："
 
 #: ../../source/contents/preface/highlights.md:76
 msgid ""
 "Support for FIC-NEVPT2, FIC-NEVPT3, FIC-NEVPT4(SD), FIC-MRCI and related "
 "multireference correlation methods."
-msgstr ""
+msgstr "支持 FIC-NEVPT2、FIC-NEVPT3、FIC-NEVPT4(SD)、FIC-MRCI 及相关的多参考相关方法。"
 
 #: ../../source/contents/preface/highlights.md:77
 msgid ""
@@ -351,30 +370,32 @@ msgid ""
 "dichroism](sec:spectroscopyproperties.qdpt_magnetic_properties) within the "
 "unified QDPT framework."
 msgstr ""
+"统一 QDPT 框架内的 "
+"[g-张量、零场分裂、磁化强度、磁化率和磁圆二色性](sec:spectroscopyproperties.qdpt_magnetic_properties)。"
 
 #: ../../source/contents/preface/highlights.md:78
 msgid ""
 "[Dynamic polarizabilities](sec:spectroscopyproperties.elprop.dynamic) with "
 "dipole--quadrupole and quadrupole--quadrupole electric perturbations."
-msgstr ""
+msgstr "具有偶极-四极和四极-四极电微扰的 [动态极化率](sec:spectroscopyproperties.elprop.dynamic)。"
 
 #: ../../source/contents/preface/highlights.md:79
 msgid ""
 "Improved Raman polarizability gradients, including XC-grid point and grid-"
 "weight derivatives."
-msgstr ""
+msgstr "改进的拉曼极化率梯度，包括 XC-网格点和网格权重导数。"
 
 #: ../../source/contents/preface/highlights.md:81
 msgid "**[Basis Sets](sec:essentials.basisset)**"
-msgstr ""
+msgstr "**[基组](sec:essentials.basisset)**"
 
 #: ../../source/contents/preface/highlights.md:82
 msgid "SIGMA basis sets."
-msgstr ""
+msgstr "SIGMA 基组。"
 
 #: ../../source/contents/preface/highlights.md:83
 msgid "Grimme's non-adaptive qavg-vSZPs minimal basis set."
-msgstr ""
+msgstr "Grimme 的非自适应 qavg-vSZPs 极小基组。"
 
 #: ../../source/contents/preface/highlights.md:84
 msgid ""
@@ -382,82 +403,87 @@ msgid ""
 "ORCA](sec:essentials.basisset.builtin.garc), available for nonrelativistic "
 "and scalar-relativistic Hamiltonians:"
 msgstr ""
+"为 ORCA 开发的新的 [基组族](sec:essentials.basisset.builtin.garc)，适用于非相对论和标量相对论哈密顿量："
 
 #: ../../source/contents/preface/highlights.md:85
 msgid "`GARC-ANO(n)`: large ANO basis sets, `n = 1–5`."
-msgstr ""
+msgstr "`GARC-ANO(n)`：大型 ANO 基组，`n = 1–5`。"
 
 #: ../../source/contents/preface/highlights.md:86
 msgid "`GARC-nZ`: smaller def2-based ANOs (`n = SZ, DZ, TZ, QZ`)."
-msgstr ""
+msgstr "`GARC-nZ`：较小的基于 def2 的 ANO 基组（`n = SZ, DZ, TZ, QZ`）。"
 
 #: ../../source/contents/preface/highlights.md:87
 msgid ""
 "`PARC-nZVP` (`n = D, T, Q`): ANO essential part with uncontracted, extended "
 "primitive polarization sets."
-msgstr ""
+msgstr "`PARC-nZVP`（`n = D, T, Q`）：ANO 核心部分，带有未收缩的扩展原始极化基组。"
 
 #: ../../source/contents/preface/highlights.md:88
 msgid ""
 "`adef2-nZVP` (`n = D, T, Q`): recontracted def2 bases, with diffuse and "
 "core-polarization extensions where available."
-msgstr ""
+msgstr "`adef2-nZVP`（`n = D, T, Q`）：重新收缩的 def2 基组，在可用时带有弥散和芯极化扩展。"
 
 #: ../../source/contents/preface/highlights.md:89
 msgid ""
 "`EP-VnZ` (`n = D, T, Q`): extended polarization with an adef2 essential "
 "space and PARC polarization; a recommended balanced choice."
-msgstr ""
+msgstr "`EP-VnZ`（`n = D, T, Q`）：带有 adef2 核心空间和 PARC 极化的扩展极化基组；一种推荐的平衡选择。"
 
 #: ../../source/contents/preface/highlights.md:90
 msgid "`ccano-nZ`: ANO basis sets based on correlation-consistent primitives."
-msgstr ""
+msgstr "`ccano-nZ`：基于相关一致原始函数的 ANO 基组。"
 
 #: ../../source/contents/preface/highlights.md:91
 msgid ""
 "`acc-pVnZ`: ANO essential space with cc-pVnZ polarization functions; "
 "augmented and core-valence extensions where available."
-msgstr ""
+msgstr "`acc-pVnZ`：带有 cc-pVnZ 极化函数的 ANO 核心空间；在可用时带有增强和芯-价扩展。"
 
 #: ../../source/contents/preface/highlights.md:93
 msgid "**[DFT](sec:modelchemistries.dft)**"
-msgstr ""
+msgstr "**[DFT](sec:modelchemistries.dft)**"
 
 #: ../../source/contents/preface/highlights.md:94
 msgid "Microsoft's [Skala](sec:modelchemistries.dft.skala) functional."
-msgstr ""
+msgstr "微软的 [Skala](sec:modelchemistries.dft.skala) 泛函。"
 
 #: ../../source/contents/preface/highlights.md:95
 msgid ""
 "[LibXC](sec:modelchemistries.dft.libxc) 7.1.2 with COACH, LAK, SSB, CF22D, "
 "FX175-WPBE and many more functionals."
 msgstr ""
+"[LibXC](sec:modelchemistries.dft.libxc) 7.1.2，包含 "
+"COACH、LAK、SSB、CF22D、FX175-WPBE 等众多泛函。"
 
 #: ../../source/contents/preface/highlights.md:97
 msgid "**[Solvation](sec:essentials.solvationmodels)**"
-msgstr ""
+msgstr "**[溶剂化](sec:essentials.solvationmodels)**"
 
 #: ../../source/contents/preface/highlights.md:98
 msgid ""
 "openCOSMO-RS [sigma "
 "profiles](sec:essentials.solvationmodels.opencosmors.sigmaprofiles)."
 msgstr ""
+"openCOSMO-RS [sigma "
+"分布](sec:essentials.solvationmodels.opencosmors.sigmaprofiles)。"
 
 #: ../../source/contents/preface/highlights.md:99
 msgid ""
 "[MOIST](sec:essentials.solvationmodels.moist): Modular and Open-source "
 "Implicit Solvation Toolkit."
-msgstr ""
+msgstr "[MOIST](sec:essentials.solvationmodels.moist)：模块化开源隐式溶剂化工具包。"
 
 #: ../../source/contents/preface/highlights.md:101
 msgid "**[CASSCF](sec:modelchemistries.casscf)**"
-msgstr ""
+msgstr "**[CASSCF](sec:modelchemistries.casscf)**"
 
 #: ../../source/contents/preface/highlights.md:102
 msgid ""
 "MRPT2: linearized adiabatic connection (AC0) and NEVPTS, including ICE-SCF "
 "references; FCIDUMP export."
-msgstr ""
+msgstr "MRPT2：线性化绝热连接（AC0）和 NEVPTS，包含 ICE-SCF 参考；支持 FCIDUMP 导出。"
 
 #: ../../source/contents/preface/highlights.md:103
 msgid ""
@@ -465,122 +491,127 @@ msgid ""
 "response](sec:spectroscopyproperties.casscfresp), including additional CI "
 "solvers and Pople, DIIS, conjugate-gradient and Davidson response solvers."
 msgstr ""
+"扩展了 [CASSCF 和 ICE-SCF 线性响应](sec:spectroscopyproperties.casscfresp)，包括额外的 CI "
+"求解器以及 Pople、DIIS、共轭梯度和 Davidson 响应求解器。"
 
 #: ../../source/contents/preface/highlights.md:105
 msgid "**[CrystalPrep](sec:utilities.crystalprep)**"
-msgstr ""
+msgstr "**[CrystalPrep](sec:utilities.crystalprep)**"
 
 #: ../../source/contents/preface/highlights.md:106
 msgid ""
 "Complete rewrite with improved robustness, performance, automatic region "
 "assignment and other new features."
-msgstr ""
+msgstr "完全重写，提高了鲁棒性、性能、自动区域分配以及其他新功能。"
 
 #: ../../source/contents/preface/highlights.md:108
 msgid "**[DHS](sec:structurereactivity.dhs)**"
-msgstr ""
+msgstr "**[DHS](sec:structurereactivity.dhs)**"
 
 #: ../../source/contents/preface/highlights.md:109
 msgid ""
 "New method to locate first-order saddle points based on Dewar--Healy--"
 "Stewart ideas."
-msgstr ""
+msgstr "基于 Dewar–Healy–Stewart 思想定位一阶鞍点的新方法。"
 
 #: ../../source/contents/preface/highlights.md:111
 msgid ""
 "**[DLPNO-CCSD(T)](sec:modelchemistries.mdci.localcorrelation.selectpnos)**"
 msgstr ""
+"**[DLPNO-CCSD(T)](sec:modelchemistries.mdci.localcorrelation.selectpnos)**"
 
 #: ../../source/contents/preface/highlights.md:112
 msgid "New higher-accuracy presets: `NormalPNO/2026` and `TightPNO/2026`."
-msgstr ""
+msgstr "新的更高精度预设：`NormalPNO/2026` 和 `TightPNO/2026`。"
 
 #: ../../source/contents/preface/highlights.md:114
 msgid "**Energy Decomposition**"
-msgstr ""
+msgstr "**能量分解**"
 
 #: ../../source/contents/preface/highlights.md:115
 msgid ""
 "`BSSE` correction for [EDA-NOCV](sec:spectroscopyproperties.nocv.bsse)."
-msgstr ""
+msgstr "用于 [EDA-NOCV](sec:spectroscopyproperties.nocv.bsse) 的 `BSSE` 校正。"
 
 #: ../../source/contents/preface/highlights.md:116
 msgid "Atomic Decomposition of London Dispersion (EDA-ADLD)."
-msgstr ""
+msgstr "London 色散的原子分解（EDA-ADLD）。"
 
 #: ../../source/contents/preface/highlights.md:117
 msgid ""
 "ADLD for nonlocal functionals "
 "([ADLD(NL)](sec:spectroscopyproperties.adldnl.dftnl))."
-msgstr ""
+msgstr "针对非局域泛函的 ADLD（[ADLD(NL)](sec:spectroscopyproperties.adldnl.dftnl)）。"
 
 #: ../../source/contents/preface/highlights.md:118
 msgid "[Open-shell CovaLED](sec:spectroscopyproperties.led.covaled.os)."
-msgstr ""
+msgstr "[开壳层 CovaLED](sec:spectroscopyproperties.led.covaled.os)。"
 
 #: ../../source/contents/preface/highlights.md:120
 msgid ""
 "**[External Methods](sec:structurereactivity.optimization.externalmethods)**"
-msgstr ""
+msgstr "**[外部方法](sec:structurereactivity.optimization.externalmethods)**"
 
 #: ../../source/contents/preface/highlights.md:121
 msgid "`ExtOpt` interface to analytical Hessians."
-msgstr ""
+msgstr "用于解析 Hessian 矩阵的 `ExtOpt` 接口。"
 
 #: ../../source/contents/preface/highlights.md:122
 msgid "External/QM2 and External/MM gradients with electrostatic embedding."
-msgstr ""
+msgstr "具有静电嵌入的 External/QM2 和 External/MM 梯度。"
 
 #: ../../source/contents/preface/highlights.md:124
 msgid "**Geometry Input**"
-msgstr ""
+msgstr "**几何结构输入**"
 
 #: ../../source/contents/preface/highlights.md:125
 msgid ""
 "Support for [MOL/SDF](sec:essentials.coordinates.readfromexternal) file "
 "formats and improved PDB file storage performance."
 msgstr ""
+"支持 [MOL/SDF](sec:essentials.coordinates.readfromexternal) 文件格式，并改进了 PDB "
+"文件存储性能。"
 
 #: ../../source/contents/preface/highlights.md:127
 msgid "**Geometry Optimizations and Scans**"
-msgstr ""
+msgstr "**几何优化与扫描**"
 
 #: ../../source/contents/preface/highlights.md:128
 msgid ""
 "[Generalized internal/redundant "
 "coordinates](sec:structurereactivity.geomopt.incgic)."
-msgstr ""
+msgstr "[广义内坐标/冗余坐标](sec:structurereactivity.geomopt.incgic)。"
 
 #: ../../source/contents/preface/highlights.md:130
 msgid "**[IRC](sec:structurereactivity.irc)**"
-msgstr ""
+msgstr "**[IRC](sec:structurereactivity.irc)**"
 
 #: ../../source/contents/preface/highlights.md:131
 msgid ""
 "Improved IRC with mass-weighted coordinates, LQA and Bulirsch--Stoer "
 "corrector steps, and new Hessian update methods."
-msgstr ""
+msgstr "改进的 IRC，具有质量加权坐标、LQA 和 Bulirsch–Stoer 校正步，以及新的 Hessian 矩阵更新方法。"
 
 #: ../../source/contents/preface/highlights.md:133
 msgid "**[MDCI](sec:modelchemistries.mdci)**"
-msgstr ""
+msgstr "**[MDCI](sec:modelchemistries.mdci)**"
 
 #: ../../source/contents/preface/highlights.md:134
 msgid "UHF IP-EOM-DLPNO."
-msgstr ""
+msgstr "UHF IP-EOM-DLPNO。"
 
 #: ../../source/contents/preface/highlights.md:136
 msgid "**Periodic Boundary Conditions for MM**"
-msgstr ""
+msgstr "**MM 的周期性边界条件**"
 
 #: ../../source/contents/preface/highlights.md:137
 msgid ""
 "Smooth particle-mesh Ewald algorithm for [periodic boundary "
 "conditions](sec:modelchemistries.nonbondint.pbc)."
-msgstr ""
+msgstr "用于 [周期性边界条件](sec:modelchemistries.nonbondint.pbc) 的平滑粒子网格 Ewald 算法。"
 
 #: ../../source/contents/preface/highlights.md:139
 msgid ""
 "For a detailed change log of ORCA 7.0, please see the [detailed change "
 "log](sec:appendix.changelog)."
-msgstr ""
+msgstr "关于 ORCA 7.0 的详细变更日志，请参见 [详细变更日志](sec:appendix.changelog)。"
