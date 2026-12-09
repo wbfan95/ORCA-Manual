@@ -15,8 +15,9 @@ Reproducible Sphinx source mirror, verification suite, and localization-ready bu
 | Path | Purpose |
 | :--- | :--- |
 | `.readthedocs.yaml` | ReadTheDocs v2 build config (`ubuntu-24.04`, Python `3.12`, `pre_build` `.po` -> `.mo` compile) |
-| `.github/workflows/docs-build.yml` | Deterministic GitHub Actions CI: POT extraction, `check_translation.py`, EN + `zh_CN` HTML builds, 0-warning checks |
-| `.env.example` | Placeholder template for `GOOGLE_CLOUD_KEY` (Gemini Developer API) and optional `GEMINI_MODEL` |
+| `.github/workflows/deploy-pages.yml` | GitHub Pages auto-deploy on `push` to `main`: builds `zh_CN` at `/` and `en` at `/en/` |
+| `.github/workflows/docs-build.yml` | PR & manual CI check: POT extraction, `check_translation.py`, EN + `zh_CN` HTML builds, 0-warning checks |
+| `.env.example` | Placeholder template for `GOOGLE_CLOUD_KEY` (Gemini), `GEMINI_MODEL`, and optional `GOOGLE_TRANSLATE_KEY` (`google-v2`) |
 | `requirements-docs.txt` | Pinned Sphinx/MyST/Furo/bibtex/intl runtime dependencies for RTD & local builds |
 | `requirements-tools.txt` | Additional crawler/HTML/PO tooling dependencies (`beautifulsoup4`, `requests`, `polib`) |
 | `docs/source/conf.py` | Sphinx config, MyST extensions, custom lexers, `READTHEDOCS_LANGUAGE` & XeLaTeX hooks |
@@ -124,26 +125,40 @@ Offline rebuild from an already populated `upstream/` cache:
    .venv\Scripts\python.exe tools/po_workflow.py stats
    .venv\Scripts\python.exe tools/po_workflow.py export_many   # or: export / import / compile
    ```
-3. **LLM-assisted translation (`tools/translate_po.py`)**:
-   Copy `.env.example` to `.env` (never commit `.env`) and set your Gemini Developer API key `GOOGLE_CLOUD_KEY` (and optional `GEMINI_MODEL`).
+3. **LLM / MT-assisted translation (`tools/translate_po.py`, `tools/benchmark_translation.py`)**:
+   Copy `.env.example` to `.env` (never commit `.env`) and set `GOOGLE_CLOUD_KEY` (for Gemini; recommended free-tier model: `gemini-3.1-flash-lite-preview`) or optional `GOOGLE_TRANSLATE_KEY` (for `--backend google-v2`).
    ```powershell
    # Preview payload without API calls
    .venv\Scripts\python.exe tools/translate_po.py --po contents/preface/foreword.po --dry-run
 
-   # Translate using fuzzy TM hints where available
-   .venv\Scripts\python.exe tools/translate_po.py --po contents/preface/foreword.po --use-fuzzy-tm
+   # Translate via Gemini with rate-limit/batch controls and fuzzy TM hints
+   .venv\Scripts\python.exe tools/translate_po.py --po contents/preface/foreword.po `
+     --model gemini-3.1-flash-lite-preview --batch-size 12 --max-chars 8000 `
+     --rpm-delay 4.5 --thinking-budget 0 --use-fuzzy-tm
+
+   # Alternative Google Cloud Translation v2 backend (uses GOOGLE_TRANSLATE_KEY)
+   .venv\Scripts\python.exe tools/translate_po.py --backend google-v2 --po contents/preface/foreword.po
+
+   # Benchmark configured models (writes docs/_build/translation_benchmark.json)
+   .venv\Scripts\python.exe tools/benchmark_translation.py
    ```
 4. **Validate PO/MO/HTML parity & update progress (`tools/check_translation.py`)**:
    ```powershell
    .venv\Scripts\sphinx-intl.exe build -d docs/locale
    .venv\Scripts\python.exe tools/check_translation.py --allow-untranslated --write-progress
    ```
-5. **Build English & Chinese HTML locally** (and verify both in GitHub Actions via `.github/workflows/docs-build.yml`):
+5. **Build English & Chinese HTML locally**:
    ```powershell
    .venv\Scripts\python.exe -m sphinx -b html docs/source docs/_build/html -w docs/_build/warnings_en.txt
    $env:READTHEDOCS_LANGUAGE="zh_CN"; .venv\Scripts\python.exe -m sphinx -b html docs/source docs/_build/html_zh -w docs/_build/warnings_zh.txt
    .venv\Scripts\python.exe tools/check_translation.py --allow-untranslated --html
    ```
+
+### GitHub Pages Automatic Deployment
+
+`.github/workflows/deploy-pages.yml` runs on every `push` to `main` (and `workflow_dispatch`): it runs gettext extraction, `sphinx-intl build`, `check_translation.py --allow-untranslated`, English + `zh_CN` HTML builds with 0-warning assertions, and deploys a combined `site/` artifact with Chinese HTML at `/` and English HTML at `/en/` (with `.nojekyll`). PR checks run via `.github/workflows/docs-build.yml`.
+
+To activate GitHub Pages in the repository, set **Settings -> Pages -> Source** to **GitHub Actions**; the site is published at `https://wbfan95.github.io/ORCA-Manual/` (or `https://wbfan95.github.io/orca/` if the repository is renamed to `orca`).
 
 ### XeLaTeX PDF Generation
 

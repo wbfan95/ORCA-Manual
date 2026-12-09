@@ -1,14 +1,19 @@
 # -*- coding: utf-8 -*-
-"""LLM translation CLI for remaining untranslated ORCA 7.0 zh_CN .po entries.
+"""LLM and MT translation CLI for remaining untranslated ORCA 7.0 zh_CN .po entries.
 
-Supports Gemini Developer API with dynamic per-batch glossary injection from
-docs/terms/glossary_llm.json, optional fuzzy TM hints from docs/locale/fuzzy_tm.jsonl,
-and strict protected-markup token parity validation before saving .po files.
+Supports:
+- Gemini Developer API (`--backend gemini`) with dynamic per-batch glossary injection
+  from docs/terms/glossary_llm.json, optional fuzzy TM hints from docs/locale/fuzzy_tm.jsonl,
+  optional thinking budget, and usageMetadata accounting.
+- Google Cloud Translation API v2 (`--backend google-v2`) with HTML span protection for
+  all `po_workflow._mask` tokens.
+- Strict protected-markup `token_multiset` parity validation before saving .po files.
 """
 
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import math
 import os
@@ -24,7 +29,7 @@ TOOLS_DIR = Path(__file__).resolve().parent
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
-from po_workflow import stable_id, token_multiset
+from po_workflow import PROTECT_PATTERNS, stable_id, token_multiset
 
 ROOT = Path(__file__).resolve().parent.parent
 LOCALE = ROOT / "docs" / "locale" / "zh_CN" / "LC_MESSAGES"
@@ -48,26 +53,62 @@ SYSTEM_PROMPT = (
     "5. Do not add explanations or extra text. Return strictly JSON matching the schema."
 )
 
+_SPAN_PLACEHOLDER_RE = re.compile(
+    r'<span\b[^>]*\bdata-k=["\']?(\d+)["\']?[^>]*>.*?</span>',
+    flags=re.DOTALL | re.IGNORECASE,
+)
+_PRINTF_PLACEHOLDER_RE = re.compile(r"%\([A-Za-z0-9_]+\)[sdfr]|%[sd]")
 
-def load_api_key_from_env() -> str | None:
+
+def load_api_key_from_env(env_names: tuple[str, ...] = ("GOOGLE_CLOUD_KEY", "GEMINI_API_KEY")) -> str | None:
     """Lightweight stdlib .env loader; never logs or prints the secret."""
-    for env_name in ("GOOGLE_CLOUD_KEY", "GEMINI_API_KEY"):
+    for env_name in env_names:
         val = os.environ.get(env_name, "").strip()
         if val:
             return val
     if not ENV_PATH.exists():
         return None
+    env_map: dict[str, str] = {}
     for raw_line in ENV_PATH.read_text(encoding="utf-8").splitlines():
         line = raw_line.strip()
         if not line or line.startswith("#") or "=" not in line:
             continue
         k, v = line.split("=", 1)
         k = k.strip()
-        if k in ("GOOGLE_CLOUD_KEY", "GEMINI_API_KEY"):
+        if k in env_names:
             v = v.strip().strip('"').strip("'")
             if v:
-                return v
+                env_map[k] = v
+    for env_name in env_names:
+        if env_name in env_map:
+            return env_map[env_name]
     return None
+
+
+def resolve_api_key(backend: str, api_key_env: str | None = None) -> str:
+    """Resolve and validate API key for the selected backend without exposing key values."""
+    if backend == "google-v2":
+        names = (api_key_env,) if api_key_env else ("GOOGLE_TRANSLATE_KEY",)
+        key = load_api_key_from_env(names)
+        if not key:
+            raise RuntimeError(
+                f"Missing {'/'.join(names)} in environment or .env. "
+                "Cloud Translation v2 requires a standard GCP 'AIza...' API key saved as "
+                "GOOGLE_TRANSLATE_KEY in .env (or specified via --api-key-env)."
+            )
+        if key.startswith("AQ."):
+            raise RuntimeError(
+                f"Key loaded from {'/'.join(names)} starts with 'AQ.', which is not accepted by "
+                "Cloud Translation v2. Cloud Translation v2 requires a standard GCP 'AIza...' API key "
+                "saved as GOOGLE_TRANSLATE_KEY in .env."
+            )
+        return key
+
+    names = (api_key_env,) if api_key_env else ("GOOGLE_CLOUD_KEY", "GEMINI_API_KEY")
+    key = load_api_key_from_env(names)
+    if not key:
+        raise RuntimeError(f"No {' or '.join(names)} found in environment or .env.")
+    return key
 
 
 def load_glossary_llm() -> list[dict]:
@@ -139,6 +180,43 @@ def collect_untranslated(po_arg: str | None) -> list[tuple[Path, str, list[polib
     return work_files
 
 
+def build_batches(
+    work_files: list[tuple[Path, str, list[polib.POEntry]]],
+    batch_size: int,
+    max_chars: int,
+) -> tuple[list[tuple[Path, str, list[dict]]], int, int]:
+    """Group untranslated entries per file using both entry-count and char-budget limits."""
+    batches: list[tuple[Path, str, list[dict]]] = []
+    total_entries = 0
+    total_chars = 0
+    for po_path, po_rel, entries in work_files:
+        batch: list[dict] = []
+        batch_chars = 0
+        for e in entries:
+            total_entries += 1
+            msg_len = len(e.msgid)
+            total_chars += msg_len
+            item = {
+                "id": stable_id(po_rel, e.msgctxt, e.msgid),
+                "msgctxt": e.msgctxt or "",
+                "msgid": e.msgid,
+                "entry": e,
+            }
+            if batch and (
+                len(batch) >= batch_size
+                or batch_chars >= max_chars
+                or batch_chars + msg_len > max_chars
+            ):
+                batches.append((po_path, po_rel, batch))
+                batch = []
+                batch_chars = 0
+            batch.append(item)
+            batch_chars += msg_len
+        if batch:
+            batches.append((po_path, po_rel, batch))
+    return batches, total_entries, total_chars
+
+
 def estimate_tokens(text: str) -> int:
     # Conservative token estimate (~3.6 chars/token for mixed technical English/Markdown)
     return max(1, math.ceil(len(text) / 3.6))
@@ -181,41 +259,164 @@ def build_batch_payload(
     return user_prompt, tm_hits
 
 
+def collect_protected_spans(text: str) -> list[tuple[int, int, str]]:
+    """Find non-overlapping protected spans matching `po_workflow._mask` plus printf placeholders."""
+    spans: list[tuple[int, int, str]] = []
+    remaining = list(text)
+
+    def take(start: int, end: int, token: str | None = None) -> None:
+        tok = text[start:end] if token is None else token
+        tok_end = start + len(tok) if token is not None else end
+        if tok and tok_end > start:
+            spans.append((start, tok_end, tok))
+        remaining[start:end] = " " * (end - start)
+
+    fences = re.compile(r"(?m)^ {0,3}(?P<fence>`{3,}|~{3,})[^\n]*\n[\s\S]*?^ {0,3}(?P=fence)[ \t]*$")
+    for match in fences.finditer(text):
+        take(match.start(), match.end())
+
+    inline_spans = re.compile(
+        r"\{[A-Za-z][\w:-]*\}`[^`]*`"
+        r"|(?P<ticks>`+)(?!`)(?P<content>.+?)(?<!`)(?P=ticks)(?!`)"
+        r"|\$\$[\s\S]*?\$\$"
+        r"|(?<!\\)\$(?!\$)[^$\n]+\$(?!\$)",
+        re.S,
+    )
+    for match in inline_spans.finditer("".join(remaining)):
+        take(match.start(), match.end())
+
+    start = 0
+    while True:
+        plain = "".join(remaining)
+        start = plain.find("](", start)
+        if start < 0:
+            break
+        end, depth = start + 2, 1
+        while end < len(text) and depth:
+            if text[end] == "\\":
+                end += 2
+                continue
+            depth += (text[end] == "(") - (text[end] == ")")
+            end += 1
+        if depth == 0:
+            take(start, end)
+        start = end
+
+    urls = re.compile(r"<https?://[^>\n]+>|https?://[A-Za-z0-9\-._~:/?#@!$&'()*+,;=%]+")
+    for match in urls.finditer("".join(remaining)):
+        token = match.group().rstrip(".,;:!?，。；：")
+        if not token.startswith("<"):
+            token = token.rstrip("*")
+            while token.endswith(")") and token.count(")") > token.count("("):
+                token = token[:-1]
+            token = token.rstrip(".,;:!?，。；：")
+        take(match.start(), match.end(), token)
+
+    plain = "".join(remaining)
+    for pat in PROTECT_PATTERNS[7:]:
+        for match in re.finditer(pat, plain):
+            token = match.group().rstrip(".,;:，。；：")
+            take(match.start(), match.end(), token)
+
+    for match in _PRINTF_PLACEHOLDER_RE.finditer("".join(remaining)):
+        take(match.start(), match.end(), match.group())
+
+    spans.sort(key=lambda s: (s[0], -(s[1] - s[0])))
+    deduped: list[tuple[int, int, str]] = []
+    last_end = 0
+    for s, e, tok in spans:
+        if s < last_end:
+            continue
+        deduped.append((s, e, tok))
+        last_end = e
+    return deduped
+
+
+def mask_for_google_v2(text: str) -> tuple[str, list[str]]:
+    """HTML-escape prose and wrap protected tokens in `<span class="notranslate" data-k="N">`."""
+    spans = collect_protected_spans(text)
+    tokens: list[str] = []
+    parts: list[str] = []
+    cursor = 0
+    for idx, (start, end, tok) in enumerate(spans):
+        if start > cursor:
+            parts.append(html.escape(text[cursor:start], quote=False))
+        tokens.append(tok)
+        parts.append(f'<span class="notranslate" data-k="{idx}">{html.escape(tok, quote=False)}</span>')
+        cursor = end
+    if cursor < len(text):
+        parts.append(html.escape(text[cursor:], quote=False))
+    return "".join(parts), tokens
+
+
+def unmask_from_google_v2(translated_html: str, tokens: list[str]) -> str:
+    """Restore protected tokens verbatim while HTML-unescaping only surrounding prose."""
+    out: list[str] = []
+    cursor = 0
+    for match in _SPAN_PLACEHOLDER_RE.finditer(translated_html):
+        if match.start() > cursor:
+            out.append(html.unescape(translated_html[cursor:match.start()]))
+        idx = int(match.group(1))
+        if 0 <= idx < len(tokens):
+            out.append(tokens[idx])
+        else:
+            out.append(html.unescape(match.group(0)))
+        cursor = match.end()
+    if cursor < len(translated_html):
+        out.append(html.unescape(translated_html[cursor:]))
+    return "".join(out)
+
+
+def _extract_usage(data: dict) -> dict[str, int]:
+    meta = data.get("usageMetadata") or {}
+    return {
+        "promptTokenCount": int(meta.get("promptTokenCount") or 0),
+        "candidatesTokenCount": int(meta.get("candidatesTokenCount") or 0),
+        "thoughtsTokenCount": int(meta.get("thoughtsTokenCount") or 0),
+        "totalTokenCount": int(meta.get("totalTokenCount") or 0),
+    }
+
+
 def call_gemini(
     api_key: str,
     model: str,
     user_prompt: str,
     max_retries: int = 4,
-) -> dict[str, str]:
+    thinking_budget: int | None = None,
+) -> tuple[dict[str, str], dict[str, int]]:
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     headers = {
         "Content-Type": "application/json",
         "x-goog-api-key": api_key,
     }
+    gen_config: dict = {
+        "temperature": 0.1,
+        "responseMimeType": "application/json",
+        "responseSchema": {
+            "type": "OBJECT",
+            "properties": {
+                "translations": {
+                    "type": "ARRAY",
+                    "items": {
+                        "type": "OBJECT",
+                        "properties": {
+                            "id": {"type": "STRING"},
+                            "msgstr": {"type": "STRING"},
+                        },
+                        "required": ["id", "msgstr"],
+                    },
+                }
+            },
+            "required": ["translations"],
+        },
+    }
+    if thinking_budget is not None:
+        gen_config["thinkingConfig"] = {"thinkingBudget": thinking_budget}
+
     body = {
         "system_instruction": {"parts": [{"text": SYSTEM_PROMPT}]},
         "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
-        "generationConfig": {
-            "temperature": 0.1,
-            "responseMimeType": "application/json",
-            "responseSchema": {
-                "type": "OBJECT",
-                "properties": {
-                    "translations": {
-                        "type": "ARRAY",
-                        "items": {
-                            "type": "OBJECT",
-                            "properties": {
-                                "id": {"type": "STRING"},
-                                "msgstr": {"type": "STRING"},
-                            },
-                            "required": ["id", "msgstr"],
-                        },
-                    }
-                },
-                "required": ["translations"],
-            },
-        },
+        "generationConfig": gen_config,
     }
 
     delay = 2.0
@@ -230,7 +431,8 @@ def call_gemini(
                 .get("text", "")
             )
             parsed = json.loads(text)
-            return {item["id"]: item["msgstr"] for item in parsed.get("translations", [])}
+            trans_map = {item["id"]: item["msgstr"] for item in parsed.get("translations", [])}
+            return trans_map, _extract_usage(data)
 
         if resp.status_code == 402:
             raise RuntimeError(
@@ -252,72 +454,120 @@ def call_gemini(
     raise RuntimeError("Gemini API request exhausted retries.")
 
 
+def call_google_v2(
+    api_key: str,
+    batch_items: list[dict],
+    max_retries: int = 4,
+) -> dict[str, str]:
+    url = "https://translation.googleapis.com/language/translate/v2"
+    headers = {
+        "Content-Type": "application/json",
+        "X-goog-api-key": api_key,
+    }
+    masked_entries = [mask_for_google_v2(it["msgid"]) for it in batch_items]
+    body = {
+        "q": [html_q for html_q, _ in masked_entries],
+        "source": "en",
+        "target": "zh-CN",
+        "format": "html",
+    }
+
+    delay = 2.0
+    for attempt in range(max_retries + 1):
+        resp = requests.post(url, headers=headers, json=body, timeout=120)
+        if resp.status_code == 200:
+            data = resp.json()
+            rows = data.get("data", {}).get("translations", [])
+            if len(rows) != len(batch_items):
+                raise RuntimeError(
+                    f"Cloud Translation v2 returned {len(rows)} items for {len(batch_items)} inputs."
+                )
+            out: dict[str, str] = {}
+            for it, (_html_q, tokens), row in zip(batch_items, masked_entries, rows):
+                out[it["id"]] = unmask_from_google_v2(row.get("translatedText", ""), tokens)
+            return out
+
+        if resp.status_code in (429, 500, 502, 503, 504) and attempt < max_retries:
+            retry_after = resp.headers.get("Retry-After")
+            wait_s = float(retry_after) if retry_after and retry_after.isdigit() else delay
+            time.sleep(min(wait_s, 60.0))
+            delay *= 2.0
+            continue
+
+        err_snippet = (resp.text or "")[:300]
+        raise RuntimeError(f"Cloud Translation v2 failed with HTTP {resp.status_code}: {err_snippet}")
+
+    raise RuntimeError("Cloud Translation v2 request exhausted retries.")
+
+
 def run(args: argparse.Namespace) -> int:
+    if args.batch_size < 1 or args.max_chars < 1:
+        raise RuntimeError("--batch-size and --max-chars must both be positive integers.")
+
     work_files = collect_untranslated(args.po)
-    glossary = load_glossary_llm()
-    fuzzy_tm = load_fuzzy_tm() if args.use_fuzzy_tm else None
+    glossary = load_glossary_llm() if args.backend == "gemini" else []
+    fuzzy_tm = load_fuzzy_tm() if (args.backend == "gemini" and args.use_fuzzy_tm) else None
 
-    batches: list[tuple[Path, str, list[dict]]] = []
-    total_entries = 0
-    total_chars = 0
-    for po_path, po_rel, entries in work_files:
-        items = []
-        for e in entries:
-            total_entries += 1
-            total_chars += len(e.msgid)
-            items.append({
-                "id": stable_id(po_rel, e.msgctxt, e.msgid),
-                "msgctxt": e.msgctxt or "",
-                "msgid": e.msgid,
-                "entry": e,
-            })
-        for i in range(0, len(items), args.batch_size):
-            batches.append((po_path, po_rel, items[i : i + args.batch_size]))
-
+    batches, total_entries, total_chars = build_batches(work_files, args.batch_size, args.max_chars)
     if args.max_batches is not None:
         batches = batches[: args.max_batches]
 
     est_input_tokens = 0
     tm_hit_entries = 0
-    sys_tokens = estimate_tokens(SYSTEM_PROMPT)
-    for _po_path, _po_rel, batch_items in batches:
-        prompt, tm_hits = build_batch_payload(batch_items, glossary, fuzzy_tm)
-        tm_hit_entries += tm_hits
-        est_input_tokens += sys_tokens + estimate_tokens(prompt)
+    html_payload_chars = 0
+    protected_span_count = 0
+
+    if args.backend == "gemini":
+        sys_tokens = estimate_tokens(SYSTEM_PROMPT)
+        for _po_path, _po_rel, batch_items in batches:
+            prompt, tm_hits = build_batch_payload(batch_items, glossary, fuzzy_tm)
+            tm_hit_entries += tm_hits
+            est_input_tokens += sys_tokens + estimate_tokens(prompt)
+    else:
+        for _po_path, _po_rel, batch_items in batches:
+            for it in batch_items:
+                html_q, toks = mask_for_google_v2(it["msgid"])
+                html_payload_chars += len(html_q)
+                protected_span_count += len(toks)
+                est_input_tokens += estimate_tokens(html_q)
 
     est_output_tokens = math.ceil(sum(len(it["msgid"]) for _, _, b in batches for it in b) / 2.8)
 
     if args.dry_run:
-        summary = {
+        summary: dict = {
             "backend": args.backend,
-            "model": args.model,
-            "use_fuzzy_tm": bool(args.use_fuzzy_tm),
+            "model": args.model if args.backend == "gemini" else None,
+            "use_fuzzy_tm": bool(args.use_fuzzy_tm) if args.backend == "gemini" else False,
             "files_with_untranslated": len(work_files),
             "untranslated_entries": total_entries,
             "untranslated_chars": total_chars,
             "batch_size": args.batch_size,
+            "max_chars": args.max_chars,
             "estimated_batches": len(batches),
             "fuzzy_tm_hits_in_batches": tm_hit_entries,
             "estimated_input_tokens": est_input_tokens,
             "estimated_output_tokens": est_output_tokens,
             "estimated_total_tokens": est_input_tokens + est_output_tokens,
         }
+        if args.backend == "google-v2":
+            summary["estimated_html_payload_chars"] = html_payload_chars
+            summary["estimated_protected_spans"] = protected_span_count
         print(json.dumps(summary, ensure_ascii=False, indent=2))
         return 0
 
-    api_key = load_api_key_from_env()
-    if not api_key:
-        print(
-            "ERROR: No GOOGLE_CLOUD_KEY or GEMINI_API_KEY found in environment or .env.",
-            file=sys.stderr,
-        )
-        return 2
+    api_key = resolve_api_key(args.backend, args.api_key_env)
 
     applied = 0
     rejected_parity = 0
     missing_from_resp = 0
+    requests_sent = 0
+    usage_totals = {
+        "promptTokenCount": 0,
+        "candidatesTokenCount": 0,
+        "thoughtsTokenCount": 0,
+        "totalTokenCount": 0,
+    }
 
-    # Group batches by file so we save each file cleanly after its batches succeed
     by_file: dict[Path, list[tuple[str, list[dict]]]] = {}
     for po_path, po_rel, batch_items in batches:
         by_file.setdefault(po_path, []).append((po_rel, batch_items))
@@ -332,8 +582,23 @@ def run(args: argparse.Namespace) -> int:
         dirty = False
         try:
             for po_rel, batch_items in file_batches:
-                prompt, _ = build_batch_payload(batch_items, glossary, fuzzy_tm)
-                trans_map = call_gemini(api_key, args.model, prompt)
+                if args.rpm_delay > 0 and requests_sent > 0:
+                    time.sleep(args.rpm_delay)
+                requests_sent += 1
+
+                if args.backend == "gemini":
+                    prompt, _ = build_batch_payload(batch_items, glossary, fuzzy_tm)
+                    trans_map, usage = call_gemini(
+                        api_key,
+                        args.model,
+                        prompt,
+                        thinking_budget=args.thinking_budget,
+                    )
+                    for k in usage_totals:
+                        usage_totals[k] += usage.get(k, 0)
+                else:
+                    trans_map = call_google_v2(api_key, batch_items)
+
                 for it in batch_items:
                     eid = it["id"]
                     msgstr = trans_map.get(eid, "")
@@ -354,27 +619,30 @@ def run(args: argparse.Namespace) -> int:
             if dirty:
                 po.save(str(po_path))
 
-    print(
-        json.dumps(
-            {
-                "applied": applied,
-                "rejected_parity": rejected_parity,
-                "missing_from_response": missing_from_resp,
-            },
-            ensure_ascii=False,
-            indent=2,
-        )
-    )
+    result = {
+        "backend": args.backend,
+        "model": args.model if args.backend == "gemini" else None,
+        "requests_sent": requests_sent,
+        "applied": applied,
+        "rejected_parity": rejected_parity,
+        "missing_from_response": missing_from_resp,
+        "usage": usage_totals,
+    }
+    print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Translate untranslated ORCA 7.0 .po entries via Gemini API")
-    parser.add_argument("--backend", choices=["gemini"], default="gemini")
+    parser = argparse.ArgumentParser(description="Translate untranslated ORCA 7.0 .po entries via Gemini or Google Translate v2")
+    parser.add_argument("--backend", choices=["gemini", "google-v2"], default="gemini")
     parser.add_argument("--model", default="gemini-2.5-flash")
+    parser.add_argument("--api-key-env", default=None, help="Override environment variable name for API key lookup")
     parser.add_argument("--po", default=None, help="Single (or comma-separated) .po path relative to LC_MESSAGES")
-    parser.add_argument("--batch-size", type=int, default=20)
+    parser.add_argument("--batch-size", type=int, default=40)
+    parser.add_argument("--max-chars", type=int, default=6000)
     parser.add_argument("--max-batches", type=int, default=None)
+    parser.add_argument("--rpm-delay", type=float, default=0.0, help="Seconds to sleep between API requests")
+    parser.add_argument("--thinking-budget", type=int, default=None, help="Optional Gemini thinkingBudget")
     parser.add_argument("--use-fuzzy-tm", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
