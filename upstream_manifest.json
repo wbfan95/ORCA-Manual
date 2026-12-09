@@ -1,0 +1,3536 @@
+{
+  "base_url": "https://www.faccts.de/docs/orca/7.0/manual/",
+  "synced_at": "2026-12-09T03:48:25Z",
+  "doc_count": 150,
+  "image_count": 282,
+  "files": {
+    "_images/15-crown-5.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 876692,
+      "sha256": "0cb88de9225e0daf2fc010b4cfc09ac11addd2fcb5247a58e9e1e3e5f2085d6c"
+    },
+    "_images/61.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 75442,
+      "sha256": "ee953e16f15f8c36d3451416c11014da1293236c084a5e5e75f84bd3bd5011b5"
+    },
+    "_images/610.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 111460,
+      "sha256": "423270676fd6164320659f1f0a854c5ed8a68a8628a0cd3ec11736decb11ac0b"
+    },
+    "_images/611.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 58546,
+      "sha256": "176d1200df15c72bcef4a21ffb4f2e3f1ec0137f5e7c2f0e38890dfd2d0716fa"
+    },
+    "_images/612.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 49504,
+      "sha256": "8688735b2b0d92a9567cbd6b6cfa8b7a38ab436b9cab0d1b126f3c3ec126ab1e"
+    },
+    "_images/613.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 53399,
+      "sha256": "34e4cdaa18e057f9bc629c758f8cc2073848b59f3ef39643c46f5fdab6d786d6"
+    },
+    "_images/614.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 58480,
+      "sha256": "12e38587501b00e2696e368c7e8748de5621b888b7a0a761fb69c7628b99f18f"
+    },
+    "_images/616.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 101805,
+      "sha256": "860298bd352e3a5ff54f2cd3fe3c92c48957ef3f09a053e72ff998901f55434f"
+    },
+    "_images/617.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 17472,
+      "sha256": "42c35ca9ed2cb16f5239ebcc12fd62cc26a209c92a225f0a661b77bb974767cb"
+    },
+    "_images/618.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 18111,
+      "sha256": "97a18b90015bee9ddf803c22735856e664bb160bda99109cd1c236bb1e231bb7"
+    },
+    "_images/619.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 19041,
+      "sha256": "27e736ad3542cd459083ea214b31a74e4d3a5ddd6cef47d158f8d12544a5328f"
+    },
+    "_images/62.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 76957,
+      "sha256": "19700f81072ef9834eaa3eeea5117ad31b100198b3a55e13b9c516825a534c7d"
+    },
+    "_images/620.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 19900,
+      "sha256": "3fef79da21ccc0c1bca249b97e685ef712c7819d82f88076438e89a365a35e0b"
+    },
+    "_images/621.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 133899,
+      "sha256": "0e74025e433f7c28ee298d9eba0a0e96310a09ee2ad3c13ff44081a4be1bd42d"
+    },
+    "_images/622.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 127745,
+      "sha256": "2eda733b1dd16523bd7774a16c679a223bc62453b1e6000bf584180f8f1b92cb"
+    },
+    "_images/623.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 116219,
+      "sha256": "aa4db8d8a5ebca5de1b4090b6703c33bc081fe8a2dc333ca38f45a6f93ea762c"
+    },
+    "_images/624.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 124173,
+      "sha256": "32ba7821e75c9e48028722af19838ae314d5317d7f641da4e3b16ef1318538e7"
+    },
+    "_images/625.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 134935,
+      "sha256": "c0d4390721e601464c821505c19d41c3749c0d1e94a12b76b4517f7b15e40ea9"
+    },
+    "_images/626.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 139171,
+      "sha256": "2e0d8869e184931cf4794333679d673cdb359a18db573c83857cdcabd917766e"
+    },
+    "_images/627.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 87851,
+      "sha256": "511580eabcfa32789cf38828736be1a848643c1004c69304d6be3114c5010763"
+    },
+    "_images/628.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 45658,
+      "sha256": "f33addfd58bd3ad58869a02ee81092d3aadc5929c335e7ef51b518968e8dba3e"
+    },
+    "_images/629.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 73471,
+      "sha256": "ef3566efe4897642ccb1f5510bf77eb19273d72c2923d71e6d72a06835346e56"
+    },
+    "_images/63.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 116955,
+      "sha256": "f5109375d05d10e5f9f444ebea24903f50afa88769f46945890ccedbe20d97c3"
+    },
+    "_images/630.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 88383,
+      "sha256": "e8dc23299f0b06a878bbd4048e29b0aac0936ecbe030b845e8bcdc7dd811ec3a"
+    },
+    "_images/631.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 4863863,
+      "sha256": "ccf641e47fa25a242eb8e46e36f1a1c1c016c20eec8fa77838c14db1f9c0c331"
+    },
+    "_images/632.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 5289421,
+      "sha256": "16a6842a8e60171cc58eca2cf25da763547ef1615c41137158166c7d01a212b8"
+    },
+    "_images/633.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 73413,
+      "sha256": "cd38f697a08b669214a4265bf5b6f160575c865cf3b0cb3b0022da5ebdad74dd"
+    },
+    "_images/634.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 73117,
+      "sha256": "deea2972a17a588956a678dcfeec0ede5878a08ea6472529e858e09eca74827f"
+    },
+    "_images/635.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 119313,
+      "sha256": "e9ede01652310afad0e0947aae972b080f48469869a1388cf102e1431e4be603"
+    },
+    "_images/636.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 83533,
+      "sha256": "6fb1d45483c6d63c79d54b72543703cda93f45de10098f61d8bff8983c11cb72"
+    },
+    "_images/637.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 148661,
+      "sha256": "53ab442c8cd5d5ab88b38586628b3fce1d093d091bed4540a8ad724769f4a765"
+    },
+    "_images/638.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 1087876,
+      "sha256": "c086f6f3ef5a09f7a992256eb8a2c65861764b948e113824e6b5d19098dd9c97"
+    },
+    "_images/639.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 27092058,
+      "sha256": "c6502f94533da03ec13cd2fb4020cde4b9577f15e30f9c4784f77c3beb6c04d5"
+    },
+    "_images/639_1.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 429430,
+      "sha256": "04def38c933f0ad9c0361407e253b1516f47c9d695048ee624889a6c76e61821"
+    },
+    "_images/64.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 70701,
+      "sha256": "5e80b8fd35ecfca38724f9b47abc3cdbd19dcc00ec52539ace118378eba3338c"
+    },
+    "_images/640.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 24192,
+      "sha256": "cf517458c0e669249c468ee2b923b947681d8a00fe1d5e298c1216d5550932a9"
+    },
+    "_images/65.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 21128,
+      "sha256": "7988f8c984d02e360bf2fb1f3f78d5a9f7945a9c025b61a6304e1c7ccfb40c0d"
+    },
+    "_images/66.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 18204,
+      "sha256": "20851db446fa0599d4c6485f37e986ebb18f4425c5df1776dbd3b176b9c3e38d"
+    },
+    "_images/67.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 55815,
+      "sha256": "b1377a8ce97399cdea2b8c8cbd4bd1f9577d0ca74763ca44da2d3f6f31479b6a"
+    },
+    "_images/68.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 52416,
+      "sha256": "0a8c0cbb829f477a40dff6928a7d3a9403a4623c5448183484ccf94d5d4191ae"
+    },
+    "_images/69.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 63324,
+      "sha256": "98962287fa17c23c0d6e0dbbf1fdce9e69df93af50a950f5ee6703da1940bc1a"
+    },
+    "_images/71.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 19346,
+      "sha256": "c2fb53e53f5b1365a04e9c77244f74cea1fbee1b777a85cd80cb471dfb544211"
+    },
+    "_images/710.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 63045,
+      "sha256": "18d077ed707b2318ad91764f2ddcda585d21d8f39cb3a3834a37ba9ef56fcffc"
+    },
+    "_images/713.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 35165,
+      "sha256": "72a59e25fdda06f6a018ee3c70c6f96f796cea5ca99b975879a44700af9e4d61"
+    },
+    "_images/714.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 69925,
+      "sha256": "8468fc1a3b9df3d2fb5c459bd98780cc1022917bc90164758b1b72031690354a"
+    },
+    "_images/715.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 46437,
+      "sha256": "b6e636c386e87c77ca90004505a0bc9356627d5db15bcb5b6eb4a45e663ea878"
+    },
+    "_images/716.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 40737,
+      "sha256": "6860074a21a07ef68cb8a7b3230558f23063990516e0a2901d3582a8d9ac91b3"
+    },
+    "_images/717.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 41369,
+      "sha256": "ed37c4c3ab2963fa7e9fee339a90fb33d74a190eb552c2e94b581df19cdc9eef"
+    },
+    "_images/718.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 43601,
+      "sha256": "8ccb0e70d46e8fa3b6dda5a23eb1732e83499a55e9605dcf446bde818c15b616"
+    },
+    "_images/719.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 26977,
+      "sha256": "7588943f1629682c344e2049b2fdf7eca4ff004ba3a5a8a9bb2c868489fa9bd8"
+    },
+    "_images/72.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 16816,
+      "sha256": "562c1e8c725ad010ed69f9c62165810aae027b18330a97d4b938fd8405d816dc"
+    },
+    "_images/720.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 36157,
+      "sha256": "c3b1f29b3ba4872cdc49f3b845034f6bdb603c822d8f84cda5da176408dbeefd"
+    },
+    "_images/721.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 56029,
+      "sha256": "acfbc3cf30f493fe20fe52a25e111c298e628342bac975ec5cc2b5bb999a8172"
+    },
+    "_images/722.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 32221,
+      "sha256": "ceda2ba9ef1c349ddb654dca4c70cfe7b39d1448e47fd0c5be85e51a865e1179"
+    },
+    "_images/723.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 42097,
+      "sha256": "d6b3869099a9b01fafb782d4fad6a138372eaa0d1367f9e37c860534646ee59e"
+    },
+    "_images/724.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 48125,
+      "sha256": "2a0a41a8ec00edc638f9cf560818047f49db359d71c4871df5b07e0492e6a87b"
+    },
+    "_images/725.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 50189,
+      "sha256": "4e98d54f2049ec7f2f278d5c3f217684f47c834ae53a14b7eaa76a67ca157a6c"
+    },
+    "_images/726.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 48121,
+      "sha256": "9532a214d8afbbf31e2bb858f31e2f644236e7a034ddc8a91494717dff17066e"
+    },
+    "_images/727.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 65073,
+      "sha256": "5d6d7ba8c14ea760ab0a6a17bbcd7b2337d63bc9d722016d1200339f7df04dfc"
+    },
+    "_images/728.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 48749,
+      "sha256": "b93659bfdcc0facd257d36f29912bd69577e6036bc50e7c72e858f2e42e90f47"
+    },
+    "_images/729.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 28493,
+      "sha256": "e9b87d74b3aa3a4467040c42e7ba2cf397d66fd98699d5df40a39e2dbd00d208"
+    },
+    "_images/73.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 15372,
+      "sha256": "15ac4370f1074a51c36a4fefb8ff23621f5a20820cd74f97d95a2843a6f030fe"
+    },
+    "_images/730.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 116337,
+      "sha256": "9c487d1e37e17e25bffef0d0f6df15fa444ba442a09e02dc0173fe2e8aa92a7a"
+    },
+    "_images/731.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 72225,
+      "sha256": "518fecd16076fb785cb85199dfcc3fc9297a0b725406fd81383c343fd546e3dc"
+    },
+    "_images/732.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 35709,
+      "sha256": "90188ef1319f8ae116ff960aa920306ff4df96757068a642ba1f40230a05afd9"
+    },
+    "_images/733.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 33821,
+      "sha256": "a94cae430d322a6e3f9c81bb5ad98e29ea66b0777ff7a7a704dd448f98037ae2"
+    },
+    "_images/734.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 41672,
+      "sha256": "d816c3b770d5880733a9e152e0dbda683159af0a1dee71ef21d88a14225a67d7"
+    },
+    "_images/735.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 25445,
+      "sha256": "178e42573b09453d3d55a8539ca1d770e6775c2a431e946935c77720365d9d86"
+    },
+    "_images/736.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 30441,
+      "sha256": "c4e1d469fc7dd90d02534430afd9db59e67b73e297606973a04e1bf36f231cfb"
+    },
+    "_images/737.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 37224,
+      "sha256": "72d980795d58d25df071c5a8853a92ae8f746fc2b0513a1607fc30334690b146"
+    },
+    "_images/738.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 38718,
+      "sha256": "3b4de94c63824158dc52551cf3f7203fd2ffc418cd82b69bd098ae268f329e32"
+    },
+    "_images/74.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 26358,
+      "sha256": "8f7a6fecb3ad1001d166130f124cd3bef06eea04aa977335ecda07ae0d392bcb"
+    },
+    "_images/741.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 78883,
+      "sha256": "b26b9500bb114941741712cda86c96ee89ac449ee5d5762ac8633042abdf7a86"
+    },
+    "_images/742.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 2260249,
+      "sha256": "77b931d0e869d8504f55f46f5037504dc878c03aef0b1e68d014277e9568c696"
+    },
+    "_images/743.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 117524,
+      "sha256": "df29e52dda4e9bd205a3044c5407731ab68f0d392fb7c1f9d4ff793b748d9073"
+    },
+    "_images/75.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 16059,
+      "sha256": "dd901fded618aefa3d91bf301fbe4f523d9bb4332a35fa89e7b643683f615414"
+    },
+    "_images/76.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 16758,
+      "sha256": "2fa5814f4820ff17a402bc92fcb56552f4bc9da76cc99eacc0ff7e72bf2ecf93"
+    },
+    "_images/77.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 124518,
+      "sha256": "1ce9c0f123914feed3f9dc58ee3c80749a06e067a9a8d27b9736177675b0272c"
+    },
+    "_images/78.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 67189,
+      "sha256": "6d6bec04e52ab13d50be569b01a9bc2df56b0697e049bd7bd653c38a210f94ca"
+    },
+    "_images/79.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 87642,
+      "sha256": "0d726bfaa2813c067ed3a44078f233702a4528c00333d39cf52a483b2038b0be"
+    },
+    "_images/C-O_molecular_orbitals.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 282013,
+      "sha256": "594bb7886ee786e1662b47ac207ff37cbf3df240d00c0e432e403cbb5185ead1"
+    },
+    "_images/CAS-NTOs-H2CO.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 1555440,
+      "sha256": "7720f0cc50b2977c4a6d8049e92ef63f51384f90a5f64b4f14c08316bdb6c962"
+    },
+    "_images/CASDFT_c2h4_scan.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 315909,
+      "sha256": "e6ba03d75cb5d1422eb47b146ea047145c77810adcfc98a832acc29d96f9bd6a"
+    },
+    "_images/CASDFT_c2h4_scan_around-90.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 258159,
+      "sha256": "30730a75082b1b27770cc0eca3efd0492f21275923fb33676a4fb4522a78dd59"
+    },
+    "_images/DLPNO-2026-ISOL18.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 40494,
+      "sha256": "a509511595d99421841f64adc3afeab83125e5e300dd962c15cd3396cc5ca63e"
+    },
+    "_images/DLPNO-2026-S66.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 68472,
+      "sha256": "6aace6d6fed8ff9a3bd70b3ce2678f5fb9fe2575a8d78b75c01c89df032cee15"
+    },
+    "_images/DLPNO-Crambin.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 315263,
+      "sha256": "9b2dc65bdd73dc31d873f7280764d02c0acf5eee7692cf3be09571d931a9eb99"
+    },
+    "_images/DLPNO-NEV-Fe.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 56046,
+      "sha256": "e87a40ca21b584acbca725cd4b4f41fbf3fa0f68df408d3f2a14cb3550999856"
+    },
+    "_images/DLPNO-Scaling1.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 473147,
+      "sha256": "65b9482fabfa452d77f857c129c4380a42fb6e177387632abdfd32b0d8b616a2"
+    },
+    "_images/DLPNO-Scaling2.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 414360,
+      "sha256": "65f4b705cf0be0dcb0142b8c8d69481000d6810caf97825141ce6903689ac2b4"
+    },
+    "_images/DLPNO-triplet-alkane.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 121318,
+      "sha256": "5242e24f04c5f7c54fd559a83b222a466af4a00c07eee11577a796d3b15ac9a8"
+    },
+    "_images/DLPNO_MP2_Scaling.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 119774,
+      "sha256": "4515e6388b201aa13bcd01956adc740ff4abae52a8a8683651c1b8b3a5d49a6e"
+    },
+    "_images/FMM_treeBoxes.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 38955,
+      "sha256": "05a55aa53030ddaac93fd154a13ccc4102e34fba30d1c7893d383cb3813f66d6"
+    },
+    "_images/FN25_image1.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 546719,
+      "sha256": "43dfb3e30e141f20e084f4f3cefe4661fcb05ce419e64c100d3d1ca5b1eea06c"
+    },
+    "_images/FN25_image2.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 861411,
+      "sha256": "3916cc6240e1b4f0b88c0e8c33ff7cd931eb531134c04886cb1c242b17060a23"
+    },
+    "_images/FN25_image3.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 603353,
+      "sha256": "8e2628fdc1041789a431e207b2a29fba1731397b39459612c1b47db842f2113a"
+    },
+    "_images/FN25_image4.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 236238,
+      "sha256": "e65f5779079152edc51e38d6a009aad61e1d885f33b5968553e3bc2aef7181bb"
+    },
+    "_images/FN25_image5.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 426741,
+      "sha256": "87a902fb3ef6d653f9b6d29727d56597a4dc3b972591bd55c4c285934661e36f"
+    },
+    "_images/FeCl4_SGDFT_K_alpha_XES.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 869296,
+      "sha256": "a0ca3a10c3974b8e758a92aaa9db47144b21cd243b6858ce1c2ce6e5a3ab726a"
+    },
+    "_images/FeCl4_SGDFT_K_beta_XES.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 3431252,
+      "sha256": "80e88c8d86749cba97fdc90db135a6cc320ab70fb4309f12835958991ff1b92f"
+    },
+    "_images/FeCl4_SGDFT_K_edge_XAS.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 856618,
+      "sha256": "fd141d02a6d017554903801c4f3a561af2757ce8c33a2b6acc4c2a3cc68986cd"
+    },
+    "_images/FeCl6_RASCI_K_beta_XES.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 499412,
+      "sha256": "ae3f74f7a089ce3453c514be768486a6e7dd1179a87b107e207039211604685a"
+    },
+    "_images/GOAT_PES.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 504175,
+      "sha256": "51b428238e1d3af516bb0e0852982757718c5562bb517fe2cb4da32dcc9cf89f"
+    },
+    "_images/GOAT_au8.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 295972,
+      "sha256": "ac15c2d790401663e6e0801e3d8bf96a40195a24721972975ae3c249a94077f1"
+    },
+    "_images/GOAT_his.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 18041,
+      "sha256": "f13da9243d1bf52de873c2827dbc24a51857f33ec954ac6955605a2eee80629e"
+    },
+    "_images/GOAT_his_ensemble.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 1329578,
+      "sha256": "b670dab0dff1886704241f36f2f7b6c244117bd4a8c089e7841655650cc5fb11"
+    },
+    "_images/GOAT_react_o2.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 75634,
+      "sha256": "04fef60cc3a24c1899df57365c0d52cca9196e1fd3d66e885dd941408210a273"
+    },
+    "_images/GOAT_react_o2_products.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 1444958,
+      "sha256": "6e280c4c1dd66b3448a0561ed95c7edb66ec505ea5a5c2cec0a2a392ceb3eee1"
+    },
+    "_images/ICE1-alter.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 396399,
+      "sha256": "a1bc21eec0411e2c845306f152e61828513902a1ad05bb4bb2dc6016b2ac2afa"
+    },
+    "_images/ICE10.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 20167,
+      "sha256": "12c12825cdf28fe93ad01e7e3b7726b39d174d761faf1a810b2547f4380ce53b"
+    },
+    "_images/ICE11.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 92615,
+      "sha256": "21bcbbd521a73d8b16d2cfefe04e516eb6263a66e80b5277581c0681d995a45c"
+    },
+    "_images/ICE12.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 75015,
+      "sha256": "cccdee7b762869c2394a7dd22aa124b2a4003118a2f87c74fa1875ca2b4f2987"
+    },
+    "_images/ICE13.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 27867,
+      "sha256": "16d5644e6ede351e7f501703ac8bbf140b048d21ec3c4ccecfeab3006065823f"
+    },
+    "_images/ICE2.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 33363,
+      "sha256": "45a0609aaf29f1a7787b19c510241e36dab1372733366876ee80d6b405d1f7dd"
+    },
+    "_images/ICE3_new.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 145810,
+      "sha256": "3ed8857e2ef8198f3a03b296c4cfaefc3e535c7ad390622c316d90527eed6fe8"
+    },
+    "_images/ICE4.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 69742,
+      "sha256": "601868b2a0dd4868c097b51e1aa564e64883faa1c7d303bf3ea2f427d407bdf8"
+    },
+    "_images/ICE5.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 98535,
+      "sha256": "f52b02384d9d46e7db2c1b8216b712381e9e311ebf3372fb1f7e6ab01e2099d9"
+    },
+    "_images/ICE6.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 120675,
+      "sha256": "5a9f85ba26d7e7b10f921a55ceaef456c28ac0259e00644437acd76a40b2986c"
+    },
+    "_images/ICE7.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 142159,
+      "sha256": "b751bd20c97b30396106b84871c8fa2605a39a10c3b07bec0a8f0f367fb3c5e9"
+    },
+    "_images/ICE8.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 135791,
+      "sha256": "72cf760b568b912574410d6d3ffd23ea9c385ed68b6d4842e879486b25097e2b"
+    },
+    "_images/ICE9.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 127891,
+      "sha256": "f8be98fbf79f362fd9130ca9acf3a7b4bc7a8a06175a458f075734084d6bce76"
+    },
+    "_images/LED_HeatMap.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 627680,
+      "sha256": "c519dc980a93e0821b332e6e7fd8632b52c19e0534e865a1acf4a56df24033e8"
+    },
+    "_images/LFT_Integrals.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 96698,
+      "sha256": "20b5c71aef7d2b0d0ad1ec05b07351b9593a218fecb467270aa951e93c367c4e"
+    },
+    "_images/MCRPA_ni-II-h2o-6-ntos.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 478716,
+      "sha256": "d319a3738c09e0c0120e5b138a6a2b930e29fbe6f4c65b161ec16c07b06e20bc"
+    },
+    "_images/MCRPA_ni-II-h2o-6.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 135152,
+      "sha256": "8308c96c0cd4862fceb21a00ed4e539ebdac502ca927b9e9b3a73fea3563b263"
+    },
+    "_images/MCRPA_nto-tdm.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 13029,
+      "sha256": "bbb978f86edb0214e488e4ed11234ee89d8dd597e3332c5ccf0fb6378d39be6d"
+    },
+    "_images/MCRPA_ozone-cvs-ntos.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 935884,
+      "sha256": "aefbe44ea17000224c01e000c315f48416d48402951ffb0acdf3001357d30a73"
+    },
+    "_images/Moessbauer.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 154955,
+      "sha256": "0a819548dbc91378d80728c66e16d4f55cadaf5a33b0210a9c7b272e60dc6846"
+    },
+    "_images/NOCVs_densities_Li_NH3.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 2097074,
+      "sha256": "81c4c492a51783ce3e3fdfcd38ab535db8b18cf7dc112dc6306d9faeb97514a7"
+    },
+    "_images/Ni_L_edge_LFT_XAS.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 421323,
+      "sha256": "123feb5df350129eae7c75c116612b30efb324d8587764a88aff403e4423fdf9"
+    },
+    "_images/ORCA_Logo_2.svg": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:37:41 GMT",
+      "size": 6406,
+      "sha256": "c16e7d33be65bae9a1bac86872181f5bf91cb0627fcc1b454881a58bf8dfe3ca"
+    },
+    "_images/QMMM_ActiveRegion.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 81435,
+      "sha256": "cee334c5c65282a69af75e46915fbf8bfa97fccbe9b8b7cff7786d9c1e44a554"
+    },
+    "_images/ROCIS_RIXS.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 751246,
+      "sha256": "d42da72b574860c142c21d9ad9119069a12b82454828d05fa68cde28ae5093d2"
+    },
+    "_images/RelaxationPathwaysSVR.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 46608,
+      "sha256": "8a9a333aa3d3b3445d61008ca81e52019474f079a18cd539e37ea1a08b524e3f"
+    },
+    "_images/SF_benzyne.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 25109,
+      "sha256": "f7370baca9fd3ed9c7efe09da9223209cce7cdce4fc4a5d5ee0ef3f4b16283f3"
+    },
+    "_images/Surff.svg": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:43:10 GMT",
+      "size": 10774,
+      "sha256": "4c19d1ce578533d3a67742ac86fe8badc92c2d2125e2189b4444e14fb71e6208"
+    },
+    "_images/Thymine_O_kedge_STEOM.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 182200,
+      "sha256": "0bc5a1e5e132d29cae0bd9ab6024c848aca6141f4a30c24ff18af95e6215f52b"
+    },
+    "_images/Thymine_O_kedge_STEOM_NTO.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 1109938,
+      "sha256": "b96431f788ffd7d8195f4797866e0acac76df8c7ab99f709302040b15ae7a2c4"
+    },
+    "_images/VibModes.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 206099,
+      "sha256": "81c1c6c37d6b8bdee8770e997b4531803973dc082ccb9590087cc5dbb48f4d96"
+    },
+    "_images/abs_ecd_fluor_cpfluor.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 1062046,
+      "sha256": "a7396ff9f078f5ad4857c142c0e3ef511e0d28c50377851caa8971f7ebece4e8"
+    },
+    "_images/alanine_pressure.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 182217,
+      "sha256": "e96df6afb210ef15a8ec38d42874f3706f2e7630f0353d9f3b8cf4eeaa94c422"
+    },
+    "_images/avas-pz-mos-tryptophan-000.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 76503,
+      "sha256": "2c60b966a5b7e47baa28a8dc6ee39eaefd98654a24cdca8af11629b927e76e15"
+    },
+    "_images/avas-pz-mos-tryptophan-001.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 82380,
+      "sha256": "ee1979bf8759eacb0d635033b12b3b867b4cbf9504e32b18392bf931ff2d7d52"
+    },
+    "_images/avas-pz-mos-tryptophan-002.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 98438,
+      "sha256": "ab6219df3e05af2a10c0405eb95f17d479c138833f41e46937f022620a9a3cdc"
+    },
+    "_images/avas-pz-mos-tryptophan-003.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 102012,
+      "sha256": "217f771b99e12dfbd406dee9704b95a911e1e6e20624df67942dd7231e4ab12a"
+    },
+    "_images/avas-pz-mos-tryptophan-004.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 103344,
+      "sha256": "5b241e5a1ef6016c18a7c25279cc67fa65e85a9e195b404fdd1e71eca1693807"
+    },
+    "_images/avas-pz-mos-tryptophan-005.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 89065,
+      "sha256": "dc187a21d0b020fa90cfc5d272f25da62c551036e5ba36f0b20db22c3eeb967d"
+    },
+    "_images/avas-pz-mos-tryptophan-006.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 92563,
+      "sha256": "605e44d54b32f5f7104967c17681300c06a56dc7e641d246df5b5db62a3dcb10"
+    },
+    "_images/avas-pz-mos-tryptophan-007.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 98230,
+      "sha256": "373b2718b1f95e80e98810f410ab5bac5588f086fe8a58296ecccaa8f4457372"
+    },
+    "_images/avas-pz-mos-tryptophan-008.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 86506,
+      "sha256": "015dafbef51f085d230ee0d25448654cb3a68c8401cdd53329fd7f0210ec0406"
+    },
+    "_images/avas-system-1-2-collage-000.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 59232,
+      "sha256": "2c1bd2b7598fd58480fcf6b46b1b72f8dfd7c77c2fbb9dce7729564f7730bf81"
+    },
+    "_images/avas-system-1-2-collage-001.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 53423,
+      "sha256": "b96e490e5c14cfa745447c8b1e1d89ecb2f4fc850f0dfabe66a07ba2acead2e9"
+    },
+    "_images/avas-system-1-2-collage-002.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 52969,
+      "sha256": "e435c9c50c9516999d19f774f238088848f36da97b11735313c3efbb2cb94420"
+    },
+    "_images/avas-system-1-2-collage-003.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 81856,
+      "sha256": "e0c62103104f7934189ce17f7bde4b714c2927ef5db41f06c0748db7308ef6c0"
+    },
+    "_images/avas-val-d-cucl4-2--000.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 61248,
+      "sha256": "1ecb1dc0639de0b2b999b067993aa959dae977a1403b727383adf56705da5936"
+    },
+    "_images/avas-val-d-cucl4-2--001.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 43898,
+      "sha256": "57d5270eceef4d0b7e541b45b1685c486491ce1dc323b5bd35a41ce87233b16d"
+    },
+    "_images/avas-val-d-cucl4-2--002.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 70257,
+      "sha256": "1721403d0c130f0b4e70c0020ed4cfe479de97c4e2fbb75f28c4fbd69248cec7"
+    },
+    "_images/avas-val-d-cucl4-2--003.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 36489,
+      "sha256": "df93c85491e70978bdb05ea2b395c75737f4d6fe1b6d265373c15dcbdd3eb490"
+    },
+    "_images/avas-val-d-cucl4-2--004.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 43233,
+      "sha256": "a2c98b9900ef8e63fc6a61d0a71302527b12f4d1746714d7c424179ab4c81d43"
+    },
+    "_images/cas_orbanalyze_entropy_re2.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 3181066,
+      "sha256": "e517808714c302babd4aa9100d646a99e1e64f3923d55667793084a1937fa44c"
+    },
+    "_images/cas_orbanalyze_mutcorr_re2.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 4440235,
+      "sha256": "340b4594b4d01a07990a25d5e397fcef30c5e38a589db6087c39fc887bddd8d1"
+    },
+    "_images/cf3sch3_st.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 84909,
+      "sha256": "cddf13d744463c2d5ad57764f9e674cf139783b1c7ef9693e2019dc11a1ad500"
+    },
+    "_images/cineb_mb.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 87381,
+      "sha256": "0b56ee23af8e7b3034cc0be321a439e913684354a4fc4d6ec9d590d7326674f3"
+    },
+    "_images/covaled-map.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 84081,
+      "sha256": "f67d79dcd5e80ac21e9cb4b9f09ee1728f4154e536af9196c100cb45b5652e74"
+    },
+    "_images/cpf_cpp.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 991940,
+      "sha256": "e34e75f2c37931ec1f5d5f849d8c466b513288f1db3ab9046eafaee025ea04c6"
+    },
+    "_images/da_1.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 225481,
+      "sha256": "9c24a4f8ea9d34ddaae29f9de99734511b445730a5972252c08dd254b1910365"
+    },
+    "_images/da_2.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 216636,
+      "sha256": "aef128ceaf46cda96e6df6441f1935b107f4b8aa7adadecbbe769d93be02947b"
+    },
+    "_images/da_3.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 198466,
+      "sha256": "15d77b8882d15187ce1e5519e51e296be6d72ade4252af4188a77a790d5d72c3"
+    },
+    "_images/deltascf_basics.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 95462,
+      "sha256": "e4b832206f6ba02dba22c6d7bf782487a74cd344c42aeccc89891f03f183775a"
+    },
+    "_images/dft.svg": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:43:10 GMT",
+      "size": 613578,
+      "sha256": "a73eb2ea0f9e7cf7405341c83a1938e7ae8480b82bf87b2ce6830c5b51652242"
+    },
+    "_images/dhs-ex.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 1042255,
+      "sha256": "dd2afa0a5792286ede32c8a8ee4085fc712fe00736eec63e9caed8c2da939b67"
+    },
+    "_images/diffuse_excitation.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 227033,
+      "sha256": "b8f72a886544c94237f2a983b2447f3043ab90f827ca604d54f10429c846c5ee"
+    },
+    "_images/dlpnoccsdt.svg": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:43:10 GMT",
+      "size": 473669,
+      "sha256": "5783e50c982102bd6c62923dbff6156a09e11f0d32f6a6f7023a223b2f899dab"
+    },
+    "_images/docker_PSO.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 714704,
+      "sha256": "1ca494ba7f2322908aed9d8842064c89eec606dc7fb9a764c5448e8687ee050a"
+    },
+    "_images/docker_independent.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 225612,
+      "sha256": "644d67a5c63d6b41ba1e044f5037aa6ca4a7a05ffa6f4a3eb47d4ccdc58c05bd"
+    },
+    "_images/docker_uracil.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 424218,
+      "sha256": "3a638adffb9570c369aa01e9eea06a6e88a532331ed2f68192d21ac490ac64d7"
+    },
+    "_images/docker_water_cumulative.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 173060,
+      "sha256": "c75ae2a4232850205e897d51dd604c15a2dcd1d505dbede22e4834a82dcf26ed"
+    },
+    "_images/docker_water_dimer.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 247808,
+      "sha256": "a9c8b46b15098318de82164f28ad856157f37a51d5ed35675b21e37d94260edb"
+    },
+    "_images/drop.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 11186,
+      "sha256": "866bbfda02799d585860ecdff1277c90b155207c89afd2571c1111cfebe83e72"
+    },
+    "_images/drop_15crown5.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 337029,
+      "sha256": "6b3c7309008471b4428ca9a2ba0862e5dbbbcd9b1b2dfdfa6cf1f3428f7a0f88"
+    },
+    "_images/drop_cavity_cpcm.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 106821,
+      "sha256": "4aca78527888b0a9b6b744592377416e20fec13aa8fa86d9ad841348d5c75d3a"
+    },
+    "_images/drop_cavity_gostshyp.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 116285,
+      "sha256": "8563f4147bbdb746eebbec48564bb809a306c5fa81617ed927eae92b73eb4fd8"
+    },
+    "_images/drop_cavity_isodensity_static.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 17130,
+      "sha256": "df1225eed1b40279d9c816644063416d5e8a17dc320485b57af34cbd5a5cbf69"
+    },
+    "_images/drop_cavity_pv.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 144089,
+      "sha256": "c978a669e33b0298d5d8a75c2ccd3e9b48d7498ce454be4aa9d0deb3f8e84ec0"
+    },
+    "_images/drop_cavity_vdw_static.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 43285,
+      "sha256": "90c1243dc5759fb729fae02bf4ad6c2796e03fcdf65fe9a6733f1201864cd5ee"
+    },
+    "_images/drop_solvation_cpcm_static.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 184682,
+      "sha256": "db47e6d408299cbbf961cc951c2fe108143c2510e5698cc0eecdbd7adb45fb66"
+    },
+    "_images/drop_solvation_ief_static.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 76913,
+      "sha256": "3b99b267536fea3b5f17ad509dbe821a28f80ee67a2bbaeec3122958743dc805"
+    },
+    "_images/drop_solvation_lpb_static.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 44519,
+      "sha256": "ebea5355cb4db8ee74ac18410822ba8a26f195c56f83835b90055d18d87cae34"
+    },
+    "_images/drop_solvation_nonlocal_static.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 96068,
+      "sha256": "ff85fdb9b319d9633860c3e2c31fc5ea63c6885c72e87a8a68ff41a84041c87e"
+    },
+    "_images/drop_solvation_slic_static.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 58294,
+      "sha256": "28a41e5fa8f041d7ea473b20163c0059b05dc799efd9658d58be303ab6bfe19f"
+    },
+    "_images/drop_solvation_ssvpe_static.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 60150,
+      "sha256": "bca02153b2903c98e4283a84b3debc9a93528f77407caf83635ab1af851be8f9"
+    },
+    "_images/ecd_ve_esd.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 524971,
+      "sha256": "3a1bb511dfecabee924fa97fdf8d34a3a67e7182a908726953f646ea30187c4b"
+    },
+    "_images/esd_ant_isc.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 197380,
+      "sha256": "1282e6cfae6d527c51284f2fa02eb21b95f20f5b824bdba97d8edfc9af254914"
+    },
+    "_images/esd_ben_abs.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 116013,
+      "sha256": "d3cd05266cf12bdd9d090e14a6b3544bc2d8665365017122a74121a88095af98"
+    },
+    "_images/esd_ben_abs_J.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 103480,
+      "sha256": "fff4aa119d1b4171be6655bf5c066cf373200900fccead8305070e1abefcea2e"
+    },
+    "_images/esd_ben_abs_temp.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 94896,
+      "sha256": "59f178b45fd8735ded26ef8c602a9e34f96403aabcc605c63b260878d1afecfb"
+    },
+    "_images/esd_ben_full.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 127129,
+      "sha256": "376e2156581afe0750ada5e089b623cd76bcfd7d9e5558450c2ad7cd9e30f9b9"
+    },
+    "_images/esd_biacetyl.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 103106,
+      "sha256": "cb5aa359b30017508f643480ece6fad121479e8389c22dafb12c7e614aeaca1f"
+    },
+    "_images/esd_kF_fluor.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 102250,
+      "sha256": "57e3e935412cb36f85dccade7a16e5001c4905e150778b007461b1dba432deea"
+    },
+    "_images/esd_molecules_fluor.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 205801,
+      "sha256": "1682fbd1e69341564d7372e18737ee0c6c3c4b9d7177001ad218c76825e8f4c4"
+    },
+    "_images/esd_phe_rr.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 185963,
+      "sha256": "f3b34b8ad4375179e443a536dd79646599e62ff063c3045acbabb521dae19f3c"
+    },
+    "_images/esd_phe_rr_ISO.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 182611,
+      "sha256": "eed0e986ee406bd4cbe8a175b77761c37dbb288fb59118dab7f9f615eaaceab9"
+    },
+    "_images/esd_pyr.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 122175,
+      "sha256": "a8805a6dd985b95e1d18b62c8d9b8816171e8e054dc1a0b23fa77d0ddc4ff933"
+    },
+    "_images/ethane-dimer-frag.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 223069,
+      "sha256": "b25e8f5b4b934f76c776b051404cf57e929beb20d44d3175686fef1ffb9ddf5a"
+    },
+    "_images/ethyl_crotonate_sim.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 142829,
+      "sha256": "d5ad8957d11a7ffec8384f6565c57b6662524255600bb6f1e6e8939da99a12f2"
+    },
+    "_images/fedimer_ropt.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 543037,
+      "sha256": "6093ca83462fdb6f0f19d6d479b14b91979091b08d845dfc4a49b363d41a9593"
+    },
+    "_images/fod-nibdt.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 681291,
+      "sha256": "3a67917d611665d04347f58ec8854f9080ba45c56bd94a5f7f0bb27d5b89fb8c"
+    },
+    "_images/geom_bondbias.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 52843,
+      "sha256": "66326d2c12527c68837a20cb2082db93be9a35dd8a4242bb834c19d5db1c9380"
+    },
+    "_images/glucagon.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 3752836,
+      "sha256": "7e0b79af69f4db2414d5fe8ce866c16bb204f842fc66c3e6e5ee7d9de7be29ab"
+    },
+    "_images/goat.svg": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:43:10 GMT",
+      "size": 293713,
+      "sha256": "0f8a1b42b303c1b75e60da4eb734db3e368fbdc8e148a8aafc2b1f1e486cadd8"
+    },
+    "_images/h2plus_gostshyp.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 122633,
+      "sha256": "e762d0455189a66c31c4cdb9f4a965f500613dbbafa12d84b85e8c53c6035a1c"
+    },
+    "_images/h2plus_pressure.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 201883,
+      "sha256": "9764105df0c2cf356f6e977de9272464370df822f252eb2ec10363f1e7e745f9"
+    },
+    "_images/helicene_10GPa_molecule.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 39669,
+      "sha256": "d0bc9f4af9cd7b24e7458d0eb623379ec91bd38a2442a6639bccf8a6b03819df"
+    },
+    "_images/helicene_1GPa_molecule.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 39443,
+      "sha256": "4e0f061246edde644b60b4be8e3aa6370f4c3f6501d8fa26cfe25dbf3cfb93bf"
+    },
+    "_images/helicene_25GPa_molecule.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 39895,
+      "sha256": "08e6b18dbe93bc4d50fd106c7537e7a5953f3b11cdf43ddf9aca267d173496ff"
+    },
+    "_images/hydro_t.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 766287,
+      "sha256": "d601d66736386ea43e5f3df066d3ef647bd01ea0cefa0341fc190ebf727bd992"
+    },
+    "_images/ihfsmrcc_ms.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 37378,
+      "sha256": "f1e350c8a5917358cf62b7482ed784d43c7a972394fdbfe1e32580438059100b"
+    },
+    "_images/jacobsladder.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 299647,
+      "sha256": "c2d41504a66d16a1058302d74134f5b9eb6e8cb7f6b22c340fa19875ae3b547e"
+    },
+    "_images/led-map.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 83925,
+      "sha256": "dd3919312906e6fb4cc54928fa11442973d9b701c93ded9dd71f198594b7f02e"
+    },
+    "_images/lego.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 45763,
+      "sha256": "6f0c983543decf654b644013f3e8808bacf6c15a6e835f15c4e8ef130bbe36a0"
+    },
+    "_images/lif.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 86808,
+      "sha256": "4109f23f24202771085b5182debae580299ee629018c272096a3a7677f3646d7"
+    },
+    "_images/moist-dark.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 6563,
+      "sha256": "82f9f7f03ac8085d66c4f71b30c7f9f50fbd18b2ba9d7af1826016b385837c09"
+    },
+    "_images/moist-light.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 6521,
+      "sha256": "2a30127c7657ab182e486de2f6ec657eeb568ea1775ae0f30ad6eaa4a061c8ec"
+    },
+    "_images/mol.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 50562,
+      "sha256": "15805016d385f16aae85f93bde3ba326fecc347fcff36a90cc0bed84e355c941"
+    },
+    "_images/mol_solv.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 48370,
+      "sha256": "4bf897b1f8ebef9fd6628e15a52b864b22725ab3d65e968b953bdd1478fb952d"
+    },
+    "_images/n2_caspt2_scan.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 63321,
+      "sha256": "9ffaebaed0a5ed06b3b80b034dc9286cb85b35f06f4e328a747e849f4e2f99ee"
+    },
+    "_images/ncrystalprep-autoecp.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 1700338,
+      "sha256": "bc855797cd91a2749168e755c526d8f9ff16bfe01db1eab7f41a6c553c7ff2f5"
+    },
+    "_images/ncrystalprep-scmolfrag.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 723887,
+      "sha256": "89eb28317ffd3211413ea951ca885c575de1fec55b8ed8f8dd5cca29fee19fbe"
+    },
+    "_images/ncrystalprep-ucmolfrag.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 95075,
+      "sha256": "4f94843a2f2c3fd768f210a27bf3ded6c1a7bfea7f7a4d6f3b02164cbdc43acc"
+    },
+    "_images/nearir_methanol.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 22741697,
+      "sha256": "af5b02c97e155cb39916a32e34bf88038a8b9f6154d9d608d31cc99532ea1feb"
+    },
+    "_images/nearir_toluene.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 23945923,
+      "sha256": "6cdd1554685d8739fda35f6392367334a84c70bd7a323b6dbbc364bcd580d784"
+    },
+    "_images/neb-forces.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 144332,
+      "sha256": "4cb7ab68e21f66eeda67154ed1a9051d22c26614ac285315524b0b0e7611033c"
+    },
+    "_images/nebts_mb.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 270390,
+      "sha256": "4b0b02aaa63b88de7f8ad49d898e39449fe518f9be1890b525fd6310e9426763"
+    },
+    "_images/nevptx_n2.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 85566,
+      "sha256": "f3e0dc22eec3d8cb78bc4e7f78bd024682f68787db107c51adbda9388eba0503"
+    },
+    "_images/nitrobenzene.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 740335,
+      "sha256": "25a9f912506efbbe7e8c6e238541c9eb22646ee27bf444341d57c96c9e895ec3"
+    },
+    "_images/nitrobenzoic_acid_cpcm.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 289243,
+      "sha256": "8ac4372fba358b38c6e118151c97c3af76037032f2c26ad4c80610b9eb7782c1"
+    },
+    "_images/nitrobenzoic_acid_gostshyp.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 311242,
+      "sha256": "6848834b46fa56afdee30ae8de83411bbe54ba537966e0b60894a2d79ca989d4"
+    },
+    "_images/oec.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 876713,
+      "sha256": "4b2d926cd9fa9d6c82225c1e148daa03813acf68c7204a040a8d3d662363d7ba"
+    },
+    "_images/orca_plot_pyridine_ElDens.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 630759,
+      "sha256": "9abed1bf5caa9265bc35c77c56962c12a95e87aa1b83f6c43ef6ec1b433e5d56"
+    },
+    "_images/orca_plot_pyridine_ElDens_CCSD_minus_HF.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 220553,
+      "sha256": "9fcaed4e4014502c8708987e28e9895d9729b99fd8a0b5f4c81416d18c1adf49"
+    },
+    "_images/orca_plot_pyridine_ElDens_ESPcolour.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 1078279,
+      "sha256": "fd6914fb68f3f652e20d6f5025dce27c989b3572b547220e216ab2c3b3086c25"
+    },
+    "_images/orca_plot_pyridine_HOMO.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 170285,
+      "sha256": "8203163e9eb2ab8fe760bde8aa9c68fdc38de7c0113072690fd8b18ca793419f"
+    },
+    "_images/orca_plot_pyridine_pyridine_s1_casscf_nto_ndo.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 400012,
+      "sha256": "9a6cdbbae7e65d5f5a2856b39727b7e5a1723a6406779820546d3d35d071ac71"
+    },
+    "_images/orcamodules.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 225223,
+      "sha256": "36c0b938b0b2c0a8202de74b4280de45b034a3e42194992b424499105a4c8790"
+    },
+    "_images/orcashells.jpg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 202928,
+      "sha256": "0c293f624c08ff1c4eb4727b640cb50367046dce258da3e2f1ea0f87d952e625"
+    },
+    "_images/pbc-gridsearch.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 35722,
+      "sha256": "ebbfd18d42f1847324405c25d7063fdf324c0dd8d05d2b3044c9fb3d09e42e32"
+    },
+    "_images/pbc-mic.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 12378,
+      "sha256": "e35760be6ae0f42627a7d2e3a4fa7fb2e1d4dad2a8ba6cdf678de8bfba62bbf8"
+    },
+    "_images/pbenzyne_fod.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 195101,
+      "sha256": "6e485ae0b3bcd28da325a49b720d9e258bad9b037f5f49301de47416abb823b1"
+    },
+    "_images/polyaniso1.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 113292,
+      "sha256": "53b3db5cfe9ed9eb9898e9deed900195115e38368df3666f508eeb81295ee219"
+    },
+    "_images/projection.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 75847,
+      "sha256": "2c10cb189af2958ace64bb2c0e5d03f3b720118b8092360d8384030fa5f849f8"
+    },
+    "_images/qmmm-autofrag_prot.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 581737,
+      "sha256": "7dc72d06c6afb320b55e1a7403109c9b726e40734761f6b4a13367b05d86cfa5"
+    },
+    "_images/qmmm-autofrag_rna.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 311100,
+      "sha256": "111a63dec78c5a6023cc578eac2729523e2e40d1aaeb51b2f9b3baf691a94d14"
+    },
+    "_images/reference-cavity.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 52994,
+      "sha256": "4608b546a344c044a58dd018d7bc0b7826859532c3cd4b223468aff3447c3564"
+    },
+    "_images/ricmrcc-tm.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 192135,
+      "sha256": "0a50bc8d041714df80a307793d3bc87a893fbb7c17ef8af70914acad82d7f3d5"
+    },
+    "_images/sas.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 95861,
+      "sha256": "609acfbdc8c2cfbd0921071a9d1dc96137893903ab72d3eccf619533bb72c949"
+    },
+    "_images/scan_GIC.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 132763,
+      "sha256": "9d66720f712def38c837c5508981b4cbe35e9c879a92c15f349c0b8e6672548e"
+    },
+    "_images/scf_solver_comparison_ferric_heme.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 560501,
+      "sha256": "ae9904bbd6294dbad32a77835fa2491053c3d83b66fa4e5682b158596a22ce91"
+    },
+    "_images/scf_solver_comparison_ferricenium.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 566591,
+      "sha256": "b12860f5c71ea7cc8694c184e7cea2188cf9328b288d905685730856f64b61d3"
+    },
+    "_images/scf_solver_comparison_penicillin.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 653631,
+      "sha256": "af9a94a5c041d755efedf6e3aaf61134949b0024aaf80e8ca2165b4342a9bcc8"
+    },
+    "_images/serine.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 629873,
+      "sha256": "5aee9fddb64ae2d7c243b9da2389a2278d4dac74ab55b19eaf5e51c2bf6c2f0c"
+    },
+    "_images/ses.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 80017,
+      "sha256": "0f02e8173810eccaa4adf02d4c2b19e602af26d345417c3bfd424cff663b867b"
+    },
+    "_images/sf-td-dft.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 62575,
+      "sha256": "bbac52bba235a7649c0f3b7ba9461cd1ef2ff9fef04e6a84355006169f5c7fcf"
+    },
+    "_images/singleaniso1.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 99458,
+      "sha256": "2bd3da855c49be920f838e9a3b1f686ce9e7fe8757621c7ec9015b19342f9b0c"
+    },
+    "_images/smooth_cav.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 67039,
+      "sha256": "d2e8f46857e7bc3bcee06c43562bfd8314e41be715daa9910f45023e97199f79"
+    },
+    "_images/solvator_HIS_100water.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 1572114,
+      "sha256": "071efcc3201a5719ebe50b4e0c248d30fc3c832e262df3f51ec449d1c9904637"
+    },
+    "_images/solvator_HIS_100water_droplet.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 1576965,
+      "sha256": "080d37a05d0621eb0c46b0fa368cc51b3ed667792efb67c831cf3611e835e831"
+    },
+    "_images/solvator_HIS_isoprop.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 556264,
+      "sha256": "7665b58d22a5ef24af5fca1ce869371ca87e6edbd92148b199c3333db64234a5"
+    },
+    "_images/solvator_HIS_rad15.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 2850642,
+      "sha256": "11032ca092bb0778b29b344474d6fa380c8eee48cbe20bf02166e6ed37859a39"
+    },
+    "_images/solvator_HIS_wall.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 179071,
+      "sha256": "7c29862463e24dc813812c668e433545bec9ccb090a2be3f797eca1c273094ed"
+    },
+    "_images/solvator_HIS_water.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 206476,
+      "sha256": "1c0559ac1b1353d5f01fea68939acabcad45e186d1a587761228056f1ec75584"
+    },
+    "_images/surff_large.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 5198049,
+      "sha256": "57e8a05ff04acaad70cea0761dc5139e8dece2292555df30745d03faa865754f"
+    },
+    "_images/surff_qmmm_ribbon.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 1341649,
+      "sha256": "af8e61852a09d89cf588ba1c88ae2979bed20199edaa3e2948d18a62428aa2c3"
+    },
+    "_images/surff_scaling.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 1160244,
+      "sha256": "4f8798c744b543f197712f45900c760427c3b2c4a04ebd3844be9ca8d5f17f28"
+    },
+    "_images/svdw-smoothing_animated.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 50685,
+      "sha256": "8576dc8ebd9b52b9a5261ea7744a3afe61f9dcb535b0e1488b34381d976742c7"
+    },
+    "_images/svdw_k_sweep_sketch.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 178415,
+      "sha256": "a260ca48624ad90065aa3697dbe001e49c2f7c8686416d4fb5db842b8aa50ca1"
+    },
+    "_images/symthresh.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 154330,
+      "sha256": "fba058eef356c47301701d6ea9c1a3238549b6457cc7e84602da65b94f411a1d"
+    },
+    "_images/trah_cas_fe_s_cluster.svg": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 202130,
+      "sha256": "3b39ac6b7f5ecf6fefb470efe39556d313674598e6b52ad6666876980484f33e"
+    },
+    "_images/trah_scf_typical.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 543734,
+      "sha256": "cbcbfb41da94a70ce94acd6a03f69524c6f2851ea8fd1187c9bfe6d1239e2e41"
+    },
+    "_images/triethylamine.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 657652,
+      "sha256": "3d241bfd46de39b78c795c8db6cf895412519d2369f45df0a2236d35e651306e"
+    },
+    "_images/vdw.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 70591,
+      "sha256": "d925a73cb0f53dad0cdde0484a87bcd39c40dff66855227bcbec1c890c27ddbf"
+    },
+    "_images/vdw_cav.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 68113,
+      "sha256": "3a69cc418337969b4b5d701b82be0966760cdaa35484beb23f5ad7ccdf3aa14b"
+    },
+    "_images/weight-mapping.png": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 47212,
+      "sha256": "ca3695f3088c01357883964248d3cb843f67dcebb077d5f944f0182a49fe433b"
+    },
+    "_sources/bibliography.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 53,
+      "sha256": "84b457f9834260d95881d30a627065033fd2e0b9866f90d50c5f0203cbcc10b9"
+    },
+    "_sources/contents/appendix/detailedchangelog.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 24468,
+      "sha256": "0c220f761fb67b0d919415bc36f51d102f276a606282e0905102a7677c2d3040"
+    },
+    "_sources/contents/appendix/glossary.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 5581,
+      "sha256": "6e0f547ede03ad4c1e3dd7a7d4762cda179580ac98d5eac8806fe46a6b9a73ba"
+    },
+    "_sources/contents/appendix/public.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 19183,
+      "sha256": "6cb5ce1e923f0688f3dcbf5f6e9f47bf4b19cb37fabe677cfd6798dc84dd4bf4"
+    },
+    "_sources/contents/essentials/basics.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 4586,
+      "sha256": "dd6fb7d5ba00a5ab94c37b1aab0494fe6b7854c6a87b794590be500b158cd53e"
+    },
+    "_sources/contents/essentials/basisset.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 133756,
+      "sha256": "ae7a1ec87ae13d81208b14eb85970f3ca744e0f4dab5523c584684db3e93545e"
+    },
+    "_sources/contents/essentials/coordinates.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 16967,
+      "sha256": "9dc550653b50ea4f4b14578c2a961aa1965010945ed46b3d8b3479dfc6b36047"
+    },
+    "_sources/contents/essentials/counterpoise.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 22476,
+      "sha256": "f800522a74cb14f64eaf1def94842b623f2788e41d92cbd8e20ef19a53fba186"
+    },
+    "_sources/contents/essentials/cpscf.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 9577,
+      "sha256": "e289d37d704fc376f7b17fcccc03ba36f7060bfe031fced2d10b6925298985ab"
+    },
+    "_sources/contents/essentials/finEfield.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 13170,
+      "sha256": "850d91537b8e13e4f8aef7e8bb50dbebcb0a37907d8b18b64da8e9b831e1de93"
+    },
+    "_sources/contents/essentials/fragmentation.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 46074,
+      "sha256": "2426ddceba41a3b1fa495963f84822177fc21e37ec51640a002f75a8a3824208"
+    },
+    "_sources/contents/essentials/frozencore.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 7039,
+      "sha256": "cd8c5825f14aa32679cf57b2cfd65d8f04ade8042615b9416dc675d663066616"
+    },
+    "_sources/contents/essentials/gpu.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 3366,
+      "sha256": "cf7bb85b084b0304807debfc89206a89b0d050568adaca8f3e857f5926d0c6ae"
+    },
+    "_sources/contents/essentials/index_essentials.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 350,
+      "sha256": "82da615095f1fc2de5488e90ebda6776ab08823edfeffba88692f438b2a055be"
+    },
+    "_sources/contents/essentials/initialguess.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 15805,
+      "sha256": "5412ee617ed2c5fc9186c15619dedd28fd63132942a77d37493dde7b45f6328d"
+    },
+    "_sources/contents/essentials/input.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 24514,
+      "sha256": "2bdcaea18730a375fdd861cef29ab96b8a7f1d09cfd0a192a5fba4640b057a4a"
+    },
+    "_sources/contents/essentials/integralhandling.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 36955,
+      "sha256": "c2713faa16b7579b3fbdee52129be8be2d7ab6c93800d22f6e08d50bc8217212"
+    },
+    "_sources/contents/essentials/memory.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 3323,
+      "sha256": "ae7e672f2c50afccf9c4a8e95479208acf31cf262e37b626e4dfde7528d9c4f4"
+    },
+    "_sources/contents/essentials/numericalgradients.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 3308,
+      "sha256": "d546e75be10144c14c778d294852364adfdbe22778a5f01dd10a4142d44dd762"
+    },
+    "_sources/contents/essentials/numericalintegration.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 20586,
+      "sha256": "e5047d9cfdc26af4b045ab0ba96be525f5ca2f8403df0c616eb1dba91e496775"
+    },
+    "_sources/contents/essentials/output.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 10433,
+      "sha256": "31dfe58d4beb5e179140c34b9b3948cef8f4ac450b452755e68469490605015f"
+    },
+    "_sources/contents/essentials/parallel.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 15748,
+      "sha256": "70bbdc48ea16db6ec5d836a48d48e434bc10785ab39818f090337d78a80e97b9"
+    },
+    "_sources/contents/essentials/pressuremodels.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 21913,
+      "sha256": "a115cee08cb22bf6eb7438ca75a94397c9deee907dbc6f736dd160948e476ee8"
+    },
+    "_sources/contents/essentials/relativistic.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 43956,
+      "sha256": "ea6466e5dd449d31d6e42515b1ef236856b8620bf034684583f68a409ecb58c5"
+    },
+    "_sources/contents/essentials/ri.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 42340,
+      "sha256": "540b1348ac356d56498413665c7c7ab2b15e9847fcf767fbabc52501a37a7a13"
+    },
+    "_sources/contents/essentials/scf.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 81802,
+      "sha256": "a94fcc2609439a9b458482af0059ed4c01d2244bafa4c265d35186d942a4aea7"
+    },
+    "_sources/contents/essentials/shark.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 20612,
+      "sha256": "73eeb70e50f73821239478798a38ac9277033cbaaef919c7d968905bf7bf035c"
+    },
+    "_sources/contents/essentials/solvationmodels.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 209986,
+      "sha256": "ebbd4819bdf18564d86cf84b76a099a62902425d6fad0de321ac75fa97487997"
+    },
+    "_sources/contents/essentials/stabilityanalysis.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 9759,
+      "sha256": "1757c2268ecb648e5fd49da7f32cec6cdc439feed7b31b50dc5c3bd9e47e1eb3"
+    },
+    "_sources/contents/essentials/symmetry.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 30370,
+      "sha256": "bedfbf3013575c99cf1a2951be9453921144155b6e09d03613e8bf7e61d1c550"
+    },
+    "_sources/contents/modelchemistries/3cmethods.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 14907,
+      "sha256": "c81f0b6c2aadf0d2c88fc71e335ebc0f6ec7054eaf102f2fe9fc5e420aa212d1"
+    },
+    "_sources/contents/modelchemistries/CASSCF.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 228929,
+      "sha256": "e160e70ca3feda28047b34f8fde6d9e9c4a95a7f14bc819e34c935be88e65c8c"
+    },
+    "_sources/contents/modelchemistries/DensityFunctionalTheory.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 87759,
+      "sha256": "9c3d28a6631844445bdab67b31949f657bd27a710b2f68cb477ff095e7ccd872"
+    },
+    "_sources/contents/modelchemistries/MP2.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 122377,
+      "sha256": "4b40b6c8db2f95cf99361cf5f6fe0de2db9dd7f433ede2c8bfe69973af55203d"
+    },
+    "_sources/contents/modelchemistries/NEVPT2.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 46937,
+      "sha256": "c2f8ee3942522c4b0ef96dfdf909e968eecb69368d9d7b463c35a17383e875f0"
+    },
+    "_sources/contents/modelchemistries/ac0nevs.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 2170,
+      "sha256": "363960db9182ce6e30374dbaa29a26e24647b835c4cf3656e2fdf8f60d9eab73"
+    },
+    "_sources/contents/modelchemistries/analyticdft.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 9501,
+      "sha256": "7e3e0e19581f6f3a1242d3c143d2a75896a12758254975036042f2c8db32b422"
+    },
+    "_sources/contents/modelchemistries/autoci.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 81015,
+      "sha256": "b147511ab83bbfefe7f6853acd4528fca6a1430aadb17d5e328c711b246e109c"
+    },
+    "_sources/contents/modelchemistries/casdft.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 11599,
+      "sha256": "6b910512487dd166ff43b869ea69141e951bf0f166ae1491d790e23b50e9b94e"
+    },
+    "_sources/contents/modelchemistries/caspt2.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 9945,
+      "sha256": "6fea82afd2f81244ce62f5ae61348c6c3a813536db705aed6e22344f3d54be69"
+    },
+    "_sources/contents/modelchemistries/dcdcas2.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 14941,
+      "sha256": "543ef8954a8294b5990d85ef891fb160b73e303588821ea5451cea82683130bb"
+    },
+    "_sources/contents/modelchemistries/dispersioncorrections.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 40420,
+      "sha256": "04de2a9ddac9875eba560d739cd39a9cf10620bf4f6e3c100fffe8736fc41bf3"
+    },
+    "_sources/contents/modelchemistries/dmrg.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 22914,
+      "sha256": "dd6edc4961624a7294a446855195149f16b884f545a890b906899133e0e10f6c"
+    },
+    "_sources/contents/modelchemistries/fci.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 9975,
+      "sha256": "0161c0853d37e2a39808ea89f7bbf505cb3c0f8443dc877dd795007d7bf82480"
+    },
+    "_sources/contents/modelchemistries/hartreefock.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 2239,
+      "sha256": "31dacbad461ed37b4e0ae2a7e383bdad55e5ead4b6ab75246cbc07a92dd171ef"
+    },
+    "_sources/contents/modelchemistries/hftype.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 14548,
+      "sha256": "583e534ad1bb746201bab19033b4f67d320d4fe4450e6e37c3c5184970380c2b"
+    },
+    "_sources/contents/modelchemistries/iceci.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 39170,
+      "sha256": "b73756666aee6b8c6e99efb473b7bb256c778e386628eff8196a4950c95a7d50"
+    },
+    "_sources/contents/modelchemistries/index_modelchemistries.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 312,
+      "sha256": "f948f9c0049709fd8e1106a2b5d54860d207c1d3bf2d08650591a9fd4671c4a6"
+    },
+    "_sources/contents/modelchemistries/mdci.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 173706,
+      "sha256": "145ae9502dd9f9bb880f518ffd3f9bc30fa9d0f3bba0097d3f56a2d21ce88c29"
+    },
+    "_sources/contents/modelchemistries/mm.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 39452,
+      "sha256": "e9ec9bd86919e9344f32f533a3ab913ce840c64535f981522e7ec8124bd132c9"
+    },
+    "_sources/contents/modelchemistries/mrcc.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 1284,
+      "sha256": "650bfffb3a1fa1b639b048c29a08495fe96ac7cc29bdba758916b4dd69215242"
+    },
+    "_sources/contents/modelchemistries/mrci.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 153261,
+      "sha256": "0f6247c65518547f2c5b885f1d9671be19d0ab8a38c6affc72889c7fcc04453d"
+    },
+    "_sources/contents/modelchemistries/mreom.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 82008,
+      "sha256": "009f3f499bd0a7c9a4c8aa1c63d072fde5f1317f6143d27493a824ad1acad44b"
+    },
+    "_sources/contents/modelchemistries/ropt2.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 9564,
+      "sha256": "135d92ccb3949a5b6496154ce3751ab242f7f87ad8eda0b94ea10caa0e461c61"
+    },
+    "_sources/contents/modelchemistries/rpa.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 9754,
+      "sha256": "9162d25e2e3d4df09c327bd02b89eed867fe6b3f46495a134719a663e26d71a2"
+    },
+    "_sources/contents/modelchemistries/semiempirical.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 32186,
+      "sha256": "15550787a4ee913a9977fd7fc2ef17495eb36c7e83014e2d4d0152acc999f574"
+    },
+    "_sources/contents/modelchemistries/surff.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 19212,
+      "sha256": "7640a31d78110f1a9d02a80e66d571c9dbdd176cb5e1c92e377603872437f4c3"
+    },
+    "_sources/contents/moleculardynamics/index_moleculardynamics.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 111,
+      "sha256": "49638ec8268dc09134f8f2ea4f71aa2206318bdb796342d21a9d669a6f701885"
+    },
+    "_sources/contents/moleculardynamics/moldyn.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 119571,
+      "sha256": "311235dc962f99b284e9a333aebdf34b42443c240ebdcc5609265ad09d74f16d"
+    },
+    "_sources/contents/multiscalesimulations/fmm.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 16984,
+      "sha256": "2ca5b68a2c2f1e3c13181c0e5839b8d1359ed3b474504f75efdded0f38abb303"
+    },
+    "_sources/contents/multiscalesimulations/index_multiscalesimulations.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 176,
+      "sha256": "6e61f22db7e683d8ccd01d73262efb9cf34fc2310e1eeb63ad609f0811c846b7"
+    },
+    "_sources/contents/multiscalesimulations/qmmm-crystal.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 14948,
+      "sha256": "14056d0982a356eb26566234b30abcead17fdda4e338285c7a0a033ca57f6a97"
+    },
+    "_sources/contents/multiscalesimulations/qmmm-general.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 36649,
+      "sha256": "fe972df0d803432400a5569fc7ea394f2b38ecb414ca23fbef39f5e8e5a4b9d8"
+    },
+    "_sources/contents/multiscalesimulations/qmmm-molecules.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 13885,
+      "sha256": "2d129685afd3bcdbcda9fc60ac91db72be537a3dc353e8189b95b2eebc0d3b5a"
+    },
+    "_sources/contents/multiscalesimulations/qmmminterfaces.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 15804,
+      "sha256": "6cebe9484c1334b54e757dbdc7359b3fee702d1980ca4efa007ab6b6fa538d56"
+    },
+    "_sources/contents/orcaarchitecture/architecture.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 18844,
+      "sha256": "2a7934c31f823ec725a81274041df1fbd9cb7e79353c65bf6b41d300443f290a"
+    },
+    "_sources/contents/orcaarchitecture/components.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 3339,
+      "sha256": "c71df5d4453f79fa50c043d5bef7757ddcc4e62a63aa20f12be5f650bceb234a"
+    },
+    "_sources/contents/orcaarchitecture/conversionfactors.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 774,
+      "sha256": "0793d22d2018f35c281b7226ba892c7fef05d3e8d1de804f717dd166bd36a6f4"
+    },
+    "_sources/contents/orcaarchitecture/index_orcaarchitecture.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 153,
+      "sha256": "6841bdcd5f095bb805faaa2e3747d11e3a4dd5e89d8899afecd9809266152766"
+    },
+    "_sources/contents/preface/foreword.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 5529,
+      "sha256": "d75562b3dce3c403d671d5305856fce76624232c36f1c7e82e2c39805bb78fd9"
+    },
+    "_sources/contents/preface/highlights.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 9850,
+      "sha256": "67694ef05859766e57f576bec2f5bfa322baae5a07d753993c890ded5097dcc5"
+    },
+    "_sources/contents/preface/howtocite.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 5751,
+      "sha256": "2235c35bb5d6357c0421767e6ae7e237d97754c94e3e2186d47cd84ba754884d"
+    },
+    "_sources/contents/preface/howtousethismanual.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 3401,
+      "sha256": "0480a7fdd7b4853d88f3a28c7ed48cb70d59a7321c02e0c8a9481384804020de"
+    },
+    "_sources/contents/quickstartguide/about.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 1786,
+      "sha256": "ba89737ee27f345dcbd4e36dd4df398e6b929088d23788ea167da9ec2d0e9502"
+    },
+    "_sources/contents/quickstartguide/gui.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 1872,
+      "sha256": "689ceaf1e7e60ef3051340d71e8d0e2896918a5bf42984f13a5d95797c06092e"
+    },
+    "_sources/contents/quickstartguide/hellowater.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 5075,
+      "sha256": "0b536a63cbce2941b4119508e9961f8bcfb6376398eeafdc71cf02091a8e9805"
+    },
+    "_sources/contents/quickstartguide/index_quickstartguide.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 172,
+      "sha256": "123ac7466f10a95383516ef71a2603fb39a27667a45d229f09539457a70122a2"
+    },
+    "_sources/contents/quickstartguide/installation.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 3977,
+      "sha256": "b5af7475cda6bd471ad5e0f898149397249e32db94640bac2371bf1d4632ea5f"
+    },
+    "_sources/contents/quickstartguide/recommendations.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 18859,
+      "sha256": "a77433abcc8f2d7898fcc47b499eb5f715586db184978161dacfb97d45ead9c8"
+    },
+    "_sources/contents/quickstartguide/running.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 3135,
+      "sha256": "1f31783c7b6eae97aeb04798b08f45d8df233b6f43997ac5ea639767e07a98ce"
+    },
+    "_sources/contents/quickstartguide/troubleshooting.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 40341,
+      "sha256": "b708572ddecad4c98a4daa4a694edfa7478ee6fe95dded9faddc88c241a05c63"
+    },
+    "_sources/contents/spectroscopyproperties/CASSCFresp.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 18250,
+      "sha256": "a03fa073a95828424e9b0f1a02e9205d914f5bd73eb78528e68803a00848540c"
+    },
+    "_sources/contents/spectroscopyproperties/adld.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 8004,
+      "sha256": "3723b4dd8000485068726a3f1bf0ad656a73026321f872069bc34ecf5ad47412"
+    },
+    "_sources/contents/spectroscopyproperties/asa.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 10886,
+      "sha256": "4bd9e281755011e3c4f269d156c32137b1720fdaab4f0db61d455849b12cd201"
+    },
+    "_sources/contents/spectroscopyproperties/asageneral.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 92701,
+      "sha256": "37c53892aa7ef839e02043631c408df8f787c23e0ab9136be2fdf667cf907c95"
+    },
+    "_sources/contents/spectroscopyproperties/deltascf.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 47016,
+      "sha256": "b78f890da9a19614de54fb78400f46b8fd13307524416447ae02e3b0ff0955b8"
+    },
+    "_sources/contents/spectroscopyproperties/dftmrci.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 1624,
+      "sha256": "9215cae9f1fb949e8a978501b373ac56bf19acfc02cdb090502b3fd4aef25d71"
+    },
+    "_sources/contents/spectroscopyproperties/dleom.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 5960,
+      "sha256": "598d3c82be2e5b9189d5cb4e420db0304212da8b4acafe35b65cf5c0a2123338"
+    },
+    "_sources/contents/spectroscopyproperties/dlpno-steom.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 4800,
+      "sha256": "a5cec9720aa9daf7ace2fc13aaa28df8beae9c9bc04e52b2249941d1aace1cee"
+    },
+    "_sources/contents/spectroscopyproperties/electric.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 32502,
+      "sha256": "8cebce47370a1addf10174a7bdba0117142e793aeba092096d806ea0c19e4ae1"
+    },
+    "_sources/contents/spectroscopyproperties/eom.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 33033,
+      "sha256": "d634756336b2658213371347db6e57c278c62e1abdd279b7cc192e0ef75f6cdb"
+    },
+    "_sources/contents/spectroscopyproperties/eomcore.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 23924,
+      "sha256": "9092979413a8b74994964ee9edf517a0de1c8ac4004ce2327f150b9ff2ef18ff"
+    },
+    "_sources/contents/spectroscopyproperties/epr.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 65682,
+      "sha256": "22108fa27682fb5f36c36789773e350bce26a70332954583a54e1bf563360216"
+    },
+    "_sources/contents/spectroscopyproperties/esd.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 130193,
+      "sha256": "87cbfd1f037f85ae661c248b62a4e8fe05fa2287f26710357fb5a77f57f0a897"
+    },
+    "_sources/contents/spectroscopyproperties/excitedstates.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 55083,
+      "sha256": "1e0fd3623d3106ac8a39952681c0369b7ecc8e129df0f80fef46b50d1c794583"
+    },
+    "_sources/contents/spectroscopyproperties/fod.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 14655,
+      "sha256": "a0a4958ef8c37c16763bfa0584c90fdf6b0e82a3280cc1d318483317af290e03"
+    },
+    "_sources/contents/spectroscopyproperties/hfld.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 13823,
+      "sha256": "2fbd6fca4a0bd61109a4c41eed431fe6d8838acc9fd748fba5e62311da0f9840"
+    },
+    "_sources/contents/spectroscopyproperties/ihfsmr.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 9791,
+      "sha256": "f3c99be86d83caccbc02fb58c4be7ba5c99c06ca13546310d71512aea4c18219"
+    },
+    "_sources/contents/spectroscopyproperties/index_spectroscopyproperties.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 439,
+      "sha256": "2268d443c702223305addf9b0bc2bde0f8e0774b9905c21f42de72cc2a9cf504"
+    },
+    "_sources/contents/spectroscopyproperties/led.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 76121,
+      "sha256": "a5874583c643693177812871d24c885ab5fbe1ba0f670d2b58bbae564407ae47"
+    },
+    "_sources/contents/spectroscopyproperties/magnx.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 12459,
+      "sha256": "3015efbecca1efc7c6b4ce98abef21216bc0181fd3d1d5068ce48ea330cb2836"
+    },
+    "_sources/contents/spectroscopyproperties/magrelax.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 16147,
+      "sha256": "96032f3f77a54b6dbe6970f62a86e85c8aafb3bb73330ffe3f6f953df197f805"
+    },
+    "_sources/contents/spectroscopyproperties/mcd.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 12407,
+      "sha256": "5207783ec228955c132c565751ff1846c7f5e3c86e9d6b2c8edecb9787c01689"
+    },
+    "_sources/contents/spectroscopyproperties/mcrpa.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 20505,
+      "sha256": "d54a1dff5a462ddbfc4fec86dc7812a51a09f0837ca30c49d0e91db948a236f7"
+    },
+    "_sources/contents/spectroscopyproperties/moessbauer.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 7697,
+      "sha256": "8ddd7d38e35dbe3c7942e98ee783efe5b198f67a22d19c05182cd46edddc73d5"
+    },
+    "_sources/contents/spectroscopyproperties/nbo.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 35007,
+      "sha256": "1cae9c63d55d7a70182cee5ca25add6c51f45a4de181fe1c8cb3aa643b731d8b"
+    },
+    "_sources/contents/spectroscopyproperties/nmr.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 50288,
+      "sha256": "48cac8c9a311c0c3ec4dbdf5842adc8d90498a33c02e5d5daf752c5862d21da7"
+    },
+    "_sources/contents/spectroscopyproperties/nocv.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 43521,
+      "sha256": "8f75109eb89d38c8a426bef1cdfeadd433ae6f6a02a052fb0c6c22d4b4020905"
+    },
+    "_sources/contents/spectroscopyproperties/ops.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 31135,
+      "sha256": "909e7d7fc4d228d773a552edb53b6305099f4ae3cfb9b26c6b5cf89bd5e9162e"
+    },
+    "_sources/contents/spectroscopyproperties/poly_aniso.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 32428,
+      "sha256": "9ae8c14f08b6e1c6713f939e2144618f3a7da3380e4382ce380c43bb8565cd0b"
+    },
+    "_sources/contents/spectroscopyproperties/population.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 48826,
+      "sha256": "0923e5740bd96497ea35214dbfdb266477a5615d988914f4bcbc7f81181125ba"
+    },
+    "_sources/contents/spectroscopyproperties/postHF_magprop.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 3105,
+      "sha256": "3880752e98f324d5724581df06f63d2fb4f9546de224e0731cedd483e839c7d0"
+    },
+    "_sources/contents/spectroscopyproperties/psa.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 4651,
+      "sha256": "184c478e1441096698feb229cd66ddc1c07f09080911ff689ad4419d87ec5f67"
+    },
+    "_sources/contents/spectroscopyproperties/qdpt_magnetic_properties.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 37592,
+      "sha256": "9b269374c127bdae628ba7730ad1e53afdbe16ea8c39334c9de45f1e9f9af825"
+    },
+    "_sources/contents/spectroscopyproperties/rocis.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 78616,
+      "sha256": "412ddbbc13cb4675f1ad3efc9c6d697831f7d51c003f7afd4644690c636a5f84"
+    },
+    "_sources/contents/spectroscopyproperties/single_aniso.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 53627,
+      "sha256": "05da36075dae4d66f7f13f9dc79792c91a6947765d5fdcbe871d003038e9d26b"
+    },
+    "_sources/contents/spectroscopyproperties/spinorbit.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 19702,
+      "sha256": "21064ff28aaa004656cbdbb3e8772c83f4524f025f87bd9bba2294c39b52c2d7"
+    },
+    "_sources/contents/spectroscopyproperties/steom.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 21265,
+      "sha256": "ae630b7e07bbbc99b459467e5099d58a8f53caf717cd3202f5eb29ced1c97c37"
+    },
+    "_sources/contents/spectroscopyproperties/tddft.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 147107,
+      "sha256": "591d017a330a5b77d6f47a1bc5d1ab887e4ff731ae9c9ee48ae18c4ff9f465ff"
+    },
+    "_sources/contents/spectroscopyproperties/vibrations.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 35189,
+      "sha256": "6f1e65a1446b61621743c1d0aab60300367a3b8193e49818882d76b0d1e021da"
+    },
+    "_sources/contents/spectroscopyproperties/vpt2.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 14177,
+      "sha256": "e0864d58818ce2d913ec1b72356b33687c15750c71fcf098c02ba427af5bda35"
+    },
+    "_sources/contents/spectroscopyproperties/xes.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 38184,
+      "sha256": "34059f2060f932d078596307a09d17d21e9146bc33fb4e900c73b92d2abb057c"
+    },
+    "_sources/contents/structurereactivity/conicalintersections.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 10265,
+      "sha256": "69566e40e9cc297f2cc07aea5f88d322824598b1fb56c2290d101ff7fc054634"
+    },
+    "_sources/contents/structurereactivity/dhs.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 15214,
+      "sha256": "136fabce54e217ea4297e016bc3b73aa2ac70ca397b89ad92e34a57a478ea949"
+    },
+    "_sources/contents/structurereactivity/docker.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 30844,
+      "sha256": "92259bcd196d9a15a2ba9235cb604ea8cea8175e7dd30b5352dff081775e5c6b"
+    },
+    "_sources/contents/structurereactivity/frequencies.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 18710,
+      "sha256": "f8586c047c17c580da2675129f872fb3819ce63fb50f7c075411fc0cf261ba9b"
+    },
+    "_sources/contents/structurereactivity/goat.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 39937,
+      "sha256": "7e6652898a8ff3cd1ef450b48dbaa142314add00b59ca8f01a66b55c27bf8369"
+    },
+    "_sources/contents/structurereactivity/index_structurereactivity.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 260,
+      "sha256": "5add828d7d4eb7cdd52463be4358a43bcfa5aa8b5a83fbc3b4e78e13ea6269a5"
+    },
+    "_sources/contents/structurereactivity/irc.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 30804,
+      "sha256": "f713c95ae0dbfdf3f54592ff9a0e8e9fad96dcfdc06db435d612b05a38e4e02a"
+    },
+    "_sources/contents/structurereactivity/mecp.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 9245,
+      "sha256": "42ef71507f8bafdfc5137d0ac46c4caa639ec18e50811a1d32dc2dd59faff5f5"
+    },
+    "_sources/contents/structurereactivity/neb.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 70754,
+      "sha256": "5324f948dbed55aae33578ae7bbfbd8c9780ad4988473de1cb5198dc3ab9db11"
+    },
+    "_sources/contents/structurereactivity/optimizations.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 95516,
+      "sha256": "1d58c0ea20c24db3f05fc8909ce28ef5c2b60e31ce9a466280a4b10ec5dbd271"
+    },
+    "_sources/contents/structurereactivity/optimizations_TS.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 27768,
+      "sha256": "6e7a4908b321557edf80e692059166cf98de6cf9321546914df6856ce93c26c0"
+    },
+    "_sources/contents/structurereactivity/optimizations_scans.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 10084,
+      "sha256": "2ab012bbee3457060ec869f0be4e2ea1e70e8ea82d81245e22376af9d95805c7"
+    },
+    "_sources/contents/structurereactivity/solvator.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 20939,
+      "sha256": "5164d4c2a178c9046a2d2ae6f46888e643351ccb8ee2aa1417f75da045bd4ba8"
+    },
+    "_sources/contents/structurereactivity/thermochemistry.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 25373,
+      "sha256": "665bb16eee8bb61d04d0b04a16680661b9ac40d1b6570c37479e1bb61af43d3b"
+    },
+    "_sources/contents/utilitiesvisualization/index_utilitiesvisualization.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 172,
+      "sha256": "e248a22c2e2f9adaa493b6c755a6e6e1298961a628a39da8e1faab63dce516e3"
+    },
+    "_sources/contents/utilitiesvisualization/orca_2json.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 47864,
+      "sha256": "cce866bdd1e2cd310f11090dbb7ec7c4cbb3cd5d0b00599aab753336ec7734ad"
+    },
+    "_sources/contents/utilitiesvisualization/plots.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 23498,
+      "sha256": "b505dd5befd0585e8b3b602669dd869ffdb0d28d0b4c819ffd6034c57a098a69"
+    },
+    "_sources/contents/utilitiesvisualization/property_file.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 8668,
+      "sha256": "947a24ccadffd0d8f73453c1f4fbf3818d71ceddb5b854a7ed3000bfa130a8a8"
+    },
+    "_sources/contents/utilitiesvisualization/property_file_list.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 254418,
+      "sha256": "5dcf48d49393ad5a1542996ea64696342d74525adcada8118fb8d71209a4a41e"
+    },
+    "_sources/contents/utilitiesvisualization/utilities.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 212576,
+      "sha256": "41c9854e6098af4b9d1d529521d921ac6c2136fe109df3a3e8c5a38ffb5669d7"
+    },
+    "_sources/contents/workflowsautomation/compound.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 17300,
+      "sha256": "3848d931c800590aa1c0babac2b0203898cf91cced3f3181f56d52571a96dbc7"
+    },
+    "_sources/contents/workflowsautomation/compound_examples.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 65624,
+      "sha256": "c8f700e01c29a3eed54b6fc169f5f3a0b49258d30ea08dfd656915bb72e4a901"
+    },
+    "_sources/contents/workflowsautomation/compounddetails.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 204622,
+      "sha256": "59bc40696f497d107b4759e97c9448157b7bd3f62667fc389675edb0841ce9ad"
+    },
+    "_sources/contents/workflowsautomation/index_workflowsautomation.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 185,
+      "sha256": "d9489c0b16572549ecdb61f4f18623bcecb776391e655f03ad195679a48405e5"
+    },
+    "_sources/contents/workflowsautomation/orcapythoninterface.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 1837,
+      "sha256": "b069191cf8202df96d3c7679a5c5312b34ed51c694b5004490afd2c05a33870d"
+    },
+    "_sources/genindex.md.txt": {
+      "etag": null,
+      "last_modified": "Tue, 08 Dec 2026 12:19:04 GMT",
+      "size": 7,
+      "sha256": "f084b1db4213219779bb8482e2256389c8e0a2ececf5996a3139afaa314c3e0a"
+    },
+    "_sources/html_versions.md.txt": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:43:10 GMT",
+      "size": 189,
+      "sha256": "9bad7a4d3fc8d971194626587050d3c5bd1bfb29e1e90a36e357be5c9cb452af"
+    },
+    "_sources/index.md.txt": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:43:10 GMT",
+      "size": 4342,
+      "sha256": "480de8c0514bfc54f46f3135c85dfe64d303e479da56119f4f49e9fb2260b076"
+    },
+    "_static/css/custom.css": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:37:26 GMT",
+      "size": 8527,
+      "sha256": "dfde1a6a7e3dcba2e242b57d008e8632a3948b1e1da5f3824658199bcd1f8d6c"
+    },
+    "_static/documentation_options.js": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:14 GMT",
+      "size": 326,
+      "sha256": "de8a3497ccca195c283ded62845158fb8e45c1bb89803525037bfc260ed108ad"
+    },
+    "_static/orca.svg": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:37:26 GMT",
+      "size": 4665,
+      "sha256": "6eee90d88f9f754e30305c49af1191b834db58cc3d54105feb21253b9330bc59"
+    },
+    "bibliography.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:18 GMT",
+      "size": 463674,
+      "sha256": "d727ac6853405337bc6f5d22041958fab2c49851da98339d445612f63193612f"
+    },
+    "contents/appendix/detailedchangelog.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:18 GMT",
+      "size": 101945,
+      "sha256": "07dce84dacd1638dad98d22d44f0a10af8974a19733f5ac94f4b59cc73db7020"
+    },
+    "contents/appendix/glossary.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:18 GMT",
+      "size": 79021,
+      "sha256": "3c1e29302c8a86740dfddef8dcb29e5765fbc8a6228b102fbdae9b86042fbb3b"
+    },
+    "contents/appendix/public.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:19 GMT",
+      "size": 283307,
+      "sha256": "8a905dcd7c19ff8247205b8eea781ae078b9b3a541dbfbee7716141ceb7150e4"
+    },
+    "contents/essentials/basics.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:19 GMT",
+      "size": 75758,
+      "sha256": "4a3a3b5d7870496b54d5f6fcc8225eb76b7dbb3196beb4a022d7100f6e2440f6"
+    },
+    "contents/essentials/basisset.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:30 GMT",
+      "size": 440639,
+      "sha256": "20243a003f8a62b19bc83fe49b5140291541f8ba4f245dbe76e520e24c2e99ab"
+    },
+    "contents/essentials/coordinates.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:30 GMT",
+      "size": 88306,
+      "sha256": "d8d3adb9645594881949cb45a8aeceda68d385e45b0585d5542fb80d2f2a5312"
+    },
+    "contents/essentials/counterpoise.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:30 GMT",
+      "size": 99898,
+      "sha256": "e738ba688bf7a193ae9ccf36727fda7ab0a55395553d4e088c9f8ceea2f22f36"
+    },
+    "contents/essentials/cpscf.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:30 GMT",
+      "size": 79801,
+      "sha256": "1bb57fed195c243941529514f8cfde199688ba3836c70d79d4bebd74f43f15f9"
+    },
+    "contents/essentials/finEfield.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:31 GMT",
+      "size": 81852,
+      "sha256": "c2dc1761bb3e05d859e23050a5961dce35b60f8c1dd29d4702586dd2fa952487"
+    },
+    "contents/essentials/fragmentation.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:31 GMT",
+      "size": 132573,
+      "sha256": "c8b9a9ab67a5534f67b760ade8aa40fb944bc5b0b4dc1d625d50c6a7038925e3"
+    },
+    "contents/essentials/frozencore.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:31 GMT",
+      "size": 76269,
+      "sha256": "4b0271ad6182804a307c95f087ac0138c37589ade7aa4665d451254b4ec0ea16"
+    },
+    "contents/essentials/gpu.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:31 GMT",
+      "size": 65887,
+      "sha256": "3c524edbd4e8bb96c6d6cf0319d33799ec67c1492fef49216e1b4b7cc15bef00"
+    },
+    "contents/essentials/index_essentials.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:31 GMT",
+      "size": 107954,
+      "sha256": "b59f1ecad10070784611da48a713095aaba6e5e6ccbdb5dcbe6d76677f3c5dea"
+    },
+    "contents/essentials/initialguess.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:31 GMT",
+      "size": 93524,
+      "sha256": "9fac30ecb53df1e3fb280ed06fdf3cb3292b42e4e3b8b94c65337eabe051c95f"
+    },
+    "contents/essentials/input.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:38 GMT",
+      "size": 123319,
+      "sha256": "65e199cecea6fd1e550641eeccc13357d25ff7d4802402a556b55e0d607391f3"
+    },
+    "contents/essentials/integralhandling.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:38 GMT",
+      "size": 126574,
+      "sha256": "9d18db330e3a2a8b0930146c4df70e5b5b265820ad5cab3a2f791209e3e455b0"
+    },
+    "contents/essentials/memory.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:38 GMT",
+      "size": 65221,
+      "sha256": "600d62505ee19ea564d8f82765492db6e0b9d5b4823db6c57e20289a525e9914"
+    },
+    "contents/essentials/numericalgradients.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:38 GMT",
+      "size": 67927,
+      "sha256": "5a87c0f5a99cdf0ce3b5b39c4836ffcdf0d1dc405cc57c8e4cebfb3159aaae12"
+    },
+    "contents/essentials/numericalintegration.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:38 GMT",
+      "size": 115360,
+      "sha256": "12f8dc5ee03d3a356dbc5bb25cd4efc8f4226426fa6e640dc526f72caff3a97c"
+    },
+    "contents/essentials/output.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:38 GMT",
+      "size": 99163,
+      "sha256": "eea27583da10ed9207811d596d5a08c24aaf1029eb7dc42f2348350186fc8ee2"
+    },
+    "contents/essentials/parallel.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:39 GMT",
+      "size": 92177,
+      "sha256": "8be5efda34b3a2c6a93efb9f86f43603900bfc79d7a8f3acbec8d871575c23a1"
+    },
+    "contents/essentials/pressuremodels.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:39 GMT",
+      "size": 102894,
+      "sha256": "4ccd8e3ea3e4626f040d3b4155929416f7a5370e8369c7aeda95bab3735a1558"
+    },
+    "contents/essentials/relativistic.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:41 GMT",
+      "size": 148319,
+      "sha256": "c35abbb78d293367618219acbd6d770f7612b6fb8e55ac84eef6935a6a4aedc1"
+    },
+    "contents/essentials/ri.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:41 GMT",
+      "size": 142820,
+      "sha256": "283c91fd09d5b5775f1e4549fe3980aab2cf10866caff5aa619487fba7525ff2"
+    },
+    "contents/essentials/scf.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:41 GMT",
+      "size": 262370,
+      "sha256": "674852522f32947978a4e26b559f6398d54b9d8111c7d92697e70b413ca31f12"
+    },
+    "contents/essentials/shark.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:41 GMT",
+      "size": 94022,
+      "sha256": "5dff7a6ae6c01c9d9b92bd2c2e3406bc7cdbd8b905ef5a8ae8ed64965efb1148"
+    },
+    "contents/essentials/solvationmodels.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:47 GMT",
+      "size": 471534,
+      "sha256": "652761838c4800dfb89f8679fbee6f8ec05f2e134096fb39798afbda43c960fb"
+    },
+    "contents/essentials/stabilityanalysis.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:47 GMT",
+      "size": 79754,
+      "sha256": "8eb562a5c4dc80e44b1a5e6c03c9dff8724b43cf1ce32c562dce6d7c358cf135"
+    },
+    "contents/essentials/symmetry.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:49 GMT",
+      "size": 125076,
+      "sha256": "3f408deac1e975ed401deeea47ed2e9a836f5fb52f8b5bad387708a0b46e334e"
+    },
+    "contents/modelchemistries/3cmethods.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:49 GMT",
+      "size": 92724,
+      "sha256": "1e011cdb60bf8fde82f5d3374e43410fd6af9acba77c82c218892bf8ae2f99f2"
+    },
+    "contents/modelchemistries/CASSCF.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:52 GMT",
+      "size": 404694,
+      "sha256": "965b9c36700fe7be836b1db4f322eca4624d90dcccfe741bb905c92e8a3059ec"
+    },
+    "contents/modelchemistries/DensityFunctionalTheory.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:53 GMT",
+      "size": 352919,
+      "sha256": "a81a5c1460b8938d4b4ea7293c8a36ccda285c248fb511f37e6be3a05b83cd83"
+    },
+    "contents/modelchemistries/MP2.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:53 GMT",
+      "size": 266251,
+      "sha256": "0db6d740c03459cc6b5072b8566e07ba5b4bd121f62e7107a94ff41322c298d5"
+    },
+    "contents/modelchemistries/NEVPT2.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:53 GMT",
+      "size": 141881,
+      "sha256": "0ffb06d88c9135c520697e0386f39755f031f2a2e51f87847c19f538d70b126c"
+    },
+    "contents/modelchemistries/ac0nevs.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:53 GMT",
+      "size": 66192,
+      "sha256": "3d8cc80f6740a9814bd266c2b8b696b7a179fff73fc33fa575a4a3dc96b567a2"
+    },
+    "contents/modelchemistries/analyticdft.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:53 GMT",
+      "size": 80913,
+      "sha256": "5b2a7ea2e016607f5a9ea54f1ddd1f60a9d2dc3d3f01f57ec34a4314d414cd4f"
+    },
+    "contents/modelchemistries/autoci.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:56 GMT",
+      "size": 220968,
+      "sha256": "2b7eda8eacd7cca5a54c323836085290cffe12fa1e4216e5202e48f3c23f4cb8"
+    },
+    "contents/modelchemistries/casdft.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:56 GMT",
+      "size": 88445,
+      "sha256": "6af96c46fca4c06b2628c93757ca0630f679d9aeb8fd2a0bc5ef702566b32d2b"
+    },
+    "contents/modelchemistries/caspt2.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:56 GMT",
+      "size": 77993,
+      "sha256": "09808249d189b6d73db49dffd164700a799aabadd668e96cd661b8d5e46c072d"
+    },
+    "contents/modelchemistries/dcdcas2.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:56 GMT",
+      "size": 91754,
+      "sha256": "11a98ff37f911c5d0a639b5dc0dd06953f0948c91bf3dd4ce65f01ff17600c34"
+    },
+    "contents/modelchemistries/dispersioncorrections.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:56 GMT",
+      "size": 161065,
+      "sha256": "7feb9681b7660b6e5feef423ca0ab290cb62bcf1942638322711c3469ab27ac9"
+    },
+    "contents/modelchemistries/dmrg.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:56 GMT",
+      "size": 105582,
+      "sha256": "f29bc968b4f5f6a3a403e1e2f4dd047c54c3da3ae5cb411a0d8129af136dc9b5"
+    },
+    "contents/modelchemistries/fci.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:56 GMT",
+      "size": 76121,
+      "sha256": "57305bc14b41af104695668c9807423dc0e4856417959ffc09358b043e6604ea"
+    },
+    "contents/modelchemistries/hartreefock.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:56 GMT",
+      "size": 66386,
+      "sha256": "3b9024cea33cfabc1661a65b8c5a386aeff3fe390365025492986417a5d6bdf2"
+    },
+    "contents/modelchemistries/hftype.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:56 GMT",
+      "size": 93433,
+      "sha256": "406f29e67929cfa08fdcbb084aa95d19531c6629794d9b614073d5451239399b"
+    },
+    "contents/modelchemistries/iceci.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:57 GMT",
+      "size": 118279,
+      "sha256": "77a308f3083480de0bd458723d47a2629ad8261734bc1df103808f808ffd0492"
+    },
+    "contents/modelchemistries/index_modelchemistries.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:57 GMT",
+      "size": 113657,
+      "sha256": "d97e363832df34e34989b86749221aee8dde4ad78149b6b8b31baf2617d8fdc8"
+    },
+    "contents/modelchemistries/mdci.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:44:59 GMT",
+      "size": 344145,
+      "sha256": "d89d3e5decee4a895956e3295dcac3c8b06b3113a6acc4a668b9d72a4e906a1f"
+    },
+    "contents/modelchemistries/mm.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:00 GMT",
+      "size": 141708,
+      "sha256": "cfb11d1a17e3f12869287dfb685853d7f080808638d6fedbe49b000d14397144"
+    },
+    "contents/modelchemistries/mrcc.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:02 GMT",
+      "size": 61759,
+      "sha256": "db2b7bab65b31a18ad4d4e522c0a18ecfaa1001309a274ca318c913a99e7c274"
+    },
+    "contents/modelchemistries/mrci.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:02 GMT",
+      "size": 269531,
+      "sha256": "ef2fcee4217f267ef7379e5ee7c9cd15de24a57fdd63e4ccc7325a2c7694d646"
+    },
+    "contents/modelchemistries/mreom.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:02 GMT",
+      "size": 190665,
+      "sha256": "d72f78988a8e1e3a75c404a638cfefd18cb7ae7910950c72e7370715cad9ebe0"
+    },
+    "contents/modelchemistries/ropt2.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:02 GMT",
+      "size": 81036,
+      "sha256": "30833ea14901a8dc7448fa88169032ae9ba58c87d84fdcb3ddf2f143877c1e35"
+    },
+    "contents/modelchemistries/rpa.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:02 GMT",
+      "size": 87977,
+      "sha256": "d1743b7aae5e7a2ab1aceda7e7011a18a0d401e18382760581bb82d2eca1233f"
+    },
+    "contents/modelchemistries/semiempirical.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:03 GMT",
+      "size": 170666,
+      "sha256": "459db3e93bb5f58bb2a8d49322d27b4b79e98e7139bfe3801b78f3927bb2cbf8"
+    },
+    "contents/modelchemistries/surff.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:03 GMT",
+      "size": 92379,
+      "sha256": "a05a70b23f01c5068434e9d49aa54f6ec4bbedd1197871dc16818a5bd521b7e5"
+    },
+    "contents/moleculardynamics/index_moleculardynamics.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:03 GMT",
+      "size": 66500,
+      "sha256": "c35cfdc250421f154aab8fad2ce3cfe55f51764fbc9a2ff140f049429f2f48ba"
+    },
+    "contents/moleculardynamics/moldyn.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:03 GMT",
+      "size": 289710,
+      "sha256": "6f0900455d0b548cba1779ecdcb6dfe53c488723193b4688daded95a979413ea"
+    },
+    "contents/multiscalesimulations/fmm.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:03 GMT",
+      "size": 94659,
+      "sha256": "7c5f8641a4f421c8ee2b90abcbd510efa7ade0953a01995c2f952790d7fafd35"
+    },
+    "contents/multiscalesimulations/index_multiscalesimulations.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:03 GMT",
+      "size": 70347,
+      "sha256": "6bfd723f8bcd286545f4d2e0e7c5478e2e97b7031a2b6a1f7b50a1c455e65ed6"
+    },
+    "contents/multiscalesimulations/qmmm-crystal.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:03 GMT",
+      "size": 87833,
+      "sha256": "73a07836205456c1aede21a2ee65bf62b5b70fe6b3de7678b0305fc312016047"
+    },
+    "contents/multiscalesimulations/qmmm-general.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:03 GMT",
+      "size": 133763,
+      "sha256": "f0261bc33d690876cf9847370fb42f95302c5a98c78b43f7ade1dcf1b51682c7"
+    },
+    "contents/multiscalesimulations/qmmm-molecules.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:03 GMT",
+      "size": 89534,
+      "sha256": "a997d3a1dd5584f815540aefbdc9c3b58064faaf35e36f4112f7f18177861a53"
+    },
+    "contents/multiscalesimulations/qmmminterfaces.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:03 GMT",
+      "size": 84535,
+      "sha256": "7b4a8a1509fb65872d5b3fd532e2d7cbb989ffd99ebafd77d9893c887c802d3c"
+    },
+    "contents/orcaarchitecture/architecture.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:04 GMT",
+      "size": 88101,
+      "sha256": "078ce7dfa8fb91fdb723264a79944bfe0398ffe4c7b4719ee53aedf36e135bf3"
+    },
+    "contents/orcaarchitecture/components.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:04 GMT",
+      "size": 69770,
+      "sha256": "f767402d5e9a34f202f0cd8610427fb82b8ff3cde2ab36264bc4e59e3a73eb99"
+    },
+    "contents/orcaarchitecture/conversionfactors.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:04 GMT",
+      "size": 62401,
+      "sha256": "53873c6116fa460ced2e2af6d9333adf17d718d87ff8ff512766ab794ad2032b"
+    },
+    "contents/orcaarchitecture/index_orcaarchitecture.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:04 GMT",
+      "size": 62451,
+      "sha256": "5a1e1fe2b9a272a586c06a9d129f0f01b8718cbf3b432db42205b8546d0ce02f"
+    },
+    "contents/preface/foreword.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:04 GMT",
+      "size": 67447,
+      "sha256": "081f8d7197ca46c6bb3c455ee9a41375d4e6860825414741a6944dad46e51927"
+    },
+    "contents/preface/highlights.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:06 GMT",
+      "size": 78734,
+      "sha256": "13f60b38e8f2e85540c5266dee082f45f05496871ea5a0985bf41a08d5df527d"
+    },
+    "contents/preface/howtocite.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:06 GMT",
+      "size": 66632,
+      "sha256": "49497eb43640aebef2521b55d4f27b78a893d50450b069f10424404318197e1c"
+    },
+    "contents/preface/howtousethismanual.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:06 GMT",
+      "size": 65326,
+      "sha256": "d7a84d39be9820fb9969813afe513d6c2beaa2ad561b7017a2bbd2713c512216"
+    },
+    "contents/quickstartguide/about.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:06 GMT",
+      "size": 62564,
+      "sha256": "ef6a305e3b6eb6d477d910c4c42076198ebdddf0ce8110e14582de558d6bdb8c"
+    },
+    "contents/quickstartguide/gui.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:06 GMT",
+      "size": 63575,
+      "sha256": "f73f4174e3319d84b4f98e81b4035861b78e05c4753a20d16cfb8fd94405f6ee"
+    },
+    "contents/quickstartguide/hellowater.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:06 GMT",
+      "size": 66400,
+      "sha256": "faec559e9241e0f4ccb43890e041f70e82190081717a1c78f1d95807484ea137"
+    },
+    "contents/quickstartguide/index_quickstartguide.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:06 GMT",
+      "size": 67598,
+      "sha256": "ba2bbcbed72f2597b9e0a0b5715dd4ef44fe621c703fb0734dc81311a136ce69"
+    },
+    "contents/quickstartguide/installation.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:06 GMT",
+      "size": 68748,
+      "sha256": "15befd2be9d72af9828bc2bac99f443d84bb4e8290b7ae4e7d2bdb35410acb01"
+    },
+    "contents/quickstartguide/recommendations.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:06 GMT",
+      "size": 86403,
+      "sha256": "388f0a9666f90afbef469eeaaa272be26d00b8a733bfa2a28d658e80d992bc06"
+    },
+    "contents/quickstartguide/running.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:06 GMT",
+      "size": 65899,
+      "sha256": "c8b8dd6ec1dd8ef0bcddf0408371b74d35007d94abf63a94bea7646aaecbfb93"
+    },
+    "contents/quickstartguide/troubleshooting.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:06 GMT",
+      "size": 125066,
+      "sha256": "7706a86e3e67bfc56c17ecf84152c99bbeb7f80808bb4469c62cd98b99bfb929"
+    },
+    "contents/spectroscopyproperties/CASSCFresp.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:07 GMT",
+      "size": 95688,
+      "sha256": "86ffb7326cb929eea3a30a4c9d4910295cf60023efc3228c5ff2bdfeb08f40bc"
+    },
+    "contents/spectroscopyproperties/adld.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:07 GMT",
+      "size": 77273,
+      "sha256": "49afd9763e691fd6b9821c2cd66b09c74c8a30fc702728d3411c70d69c0cbbcb"
+    },
+    "contents/spectroscopyproperties/asa.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:07 GMT",
+      "size": 74498,
+      "sha256": "c9838e8cc67eea51aac84f1b2ec70d5f0abecda796b947363a23bc3018a8d491"
+    },
+    "contents/spectroscopyproperties/asageneral.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:07 GMT",
+      "size": 203685,
+      "sha256": "4d642a14bac5330c0d024868f54f29b7250cd0c6cd8efdb406ae288adfd84fd7"
+    },
+    "contents/spectroscopyproperties/deltascf.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:07 GMT",
+      "size": 146078,
+      "sha256": "f485869296d1a3e058cd911beb8be7b22b03aaf2d8da37bc84f46060e242e8d2"
+    },
+    "contents/spectroscopyproperties/dftmrci.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:07 GMT",
+      "size": 62890,
+      "sha256": "6bda1a69c13db3c23345ac9b3252fb5ac4ebd850eb1343732cf1ab708e81efee"
+    },
+    "contents/spectroscopyproperties/dleom.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:07 GMT",
+      "size": 70019,
+      "sha256": "e5c64d8c6c132d37e501adf0c2bb6f28e81d359548a6e5e728baa175388a1a8d"
+    },
+    "contents/spectroscopyproperties/dlpno-steom.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:07 GMT",
+      "size": 67387,
+      "sha256": "b0f330baedc8401da9daf0278efe4fcdb4e4164a5ecb498094617a53ec999992"
+    },
+    "contents/spectroscopyproperties/electric.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:07 GMT",
+      "size": 113512,
+      "sha256": "8551d9e022c2d4a3c331dc8167ddcab1643409086bc138cfe056495d14f11beb"
+    },
+    "contents/spectroscopyproperties/eom.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:08 GMT",
+      "size": 124138,
+      "sha256": "007872152227e0ace4797606610bdbfafdd92a99f2e612d1a37512c1f37e8180"
+    },
+    "contents/spectroscopyproperties/eomcore.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:08 GMT",
+      "size": 88950,
+      "sha256": "c77820649bea6b0e3e98d68e80497798672fe3964c6509022057498af9a00689"
+    },
+    "contents/spectroscopyproperties/epr.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:08 GMT",
+      "size": 178112,
+      "sha256": "67eb53bca984fb928e9c3ac4a2f960524c58b78941107afb68dfabacf48d9b06"
+    },
+    "contents/spectroscopyproperties/esd.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:10 GMT",
+      "size": 266471,
+      "sha256": "fcafdf65bf0c55c3d93f96e5f1d4fe1479efceb75e01e4d9eb9e25bd600ed8ef"
+    },
+    "contents/spectroscopyproperties/excitedstates.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:10 GMT",
+      "size": 136440,
+      "sha256": "fe3ff1f0f02e16c81f025e9f5fe354264c86f2c33ed452955d6b44941d87ffcb"
+    },
+    "contents/spectroscopyproperties/fod.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:10 GMT",
+      "size": 86927,
+      "sha256": "1dbfa229e75794cf5e9cd43b6064b85b0afef2ed9440674a679e3ac0b6da8aab"
+    },
+    "contents/spectroscopyproperties/hfld.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:10 GMT",
+      "size": 84018,
+      "sha256": "101f2e5e74e09c8adc5937d703130a28c7ddd1612c2d70c62e4f4f522ed599da"
+    },
+    "contents/spectroscopyproperties/ihfsmr.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:11 GMT",
+      "size": 79549,
+      "sha256": "c8ff41723af24f22d0c6321279e16bea4a15b065051010302faef571db202f26"
+    },
+    "contents/spectroscopyproperties/index_spectroscopyproperties.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:11 GMT",
+      "size": 131913,
+      "sha256": "fe576e860fe37c0b0231099581bcf9043ea93fd8093dd83d74700af07be9b900"
+    },
+    "contents/spectroscopyproperties/led.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:11 GMT",
+      "size": 188279,
+      "sha256": "9229505bbe5de6ee5b7f22f0bfe6d5ebcb018163e7a444eaca31a3d5ad7b5e51"
+    },
+    "contents/spectroscopyproperties/magnx.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:11 GMT",
+      "size": 84110,
+      "sha256": "a788231d663abeb0bb418a347eeba9a391f68fd5d98adab136933f7b2ba51214"
+    },
+    "contents/spectroscopyproperties/magrelax.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:11 GMT",
+      "size": 88276,
+      "sha256": "08fd6bce87b13bb92d7479870ca64da7601f7cf67f2ebe2d3624c40d22c77567"
+    },
+    "contents/spectroscopyproperties/mcd.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:11 GMT",
+      "size": 79705,
+      "sha256": "61fdb4322a0c134077b4177e622d5f969750deae8fb790d1ad250458f790758a"
+    },
+    "contents/spectroscopyproperties/mcrpa.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:11 GMT",
+      "size": 94568,
+      "sha256": "5f33224199cb063b1bbb751ff8ab18092431473e74aa5f226ed2dffb1b1f16fd"
+    },
+    "contents/spectroscopyproperties/moessbauer.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:11 GMT",
+      "size": 75737,
+      "sha256": "2da3207fdc9d9f19882efc6136d763b6eac7df7db6c6d6f0a585c169ab06cc5a"
+    },
+    "contents/spectroscopyproperties/nbo.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:11 GMT",
+      "size": 101920,
+      "sha256": "ae1df66f0baba483c6c0a0edf8cc97ba5066ab050f91c6a8f827fdf03c0de21f"
+    },
+    "contents/spectroscopyproperties/nmr.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:12 GMT",
+      "size": 143721,
+      "sha256": "1abd1b28967bb283c128c87b949bc77aae2eb1eecfaffcf794798702fd27697b"
+    },
+    "contents/spectroscopyproperties/nocv.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:12 GMT",
+      "size": 132141,
+      "sha256": "57557318b557144a1526e350c44df77909b692ca1268676cea5ba29787ec309d"
+    },
+    "contents/spectroscopyproperties/ops.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:12 GMT",
+      "size": 153994,
+      "sha256": "40d39c18c9b845d5a140e520ce7a8f7272de914af7079be81bc84f12d09f276e"
+    },
+    "contents/spectroscopyproperties/poly_aniso.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:12 GMT",
+      "size": 115775,
+      "sha256": "b8d4269d7bd0cfb6efa37cba97b6990dc44ea1cd7d5dd8c04d5cd52794390c18"
+    },
+    "contents/spectroscopyproperties/population.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:12 GMT",
+      "size": 155498,
+      "sha256": "28efdd50cf0c6cf1fdb7dd655e8b00fa9957395ef868697a95f76a29772bdf1e"
+    },
+    "contents/spectroscopyproperties/postHF_magprop.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:12 GMT",
+      "size": 65736,
+      "sha256": "d2f06349ce2e2a1beac1f5ee325d4394035a34afc02e3615006fc9f5a321eb98"
+    },
+    "contents/spectroscopyproperties/psa.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:12 GMT",
+      "size": 67924,
+      "sha256": "83fe8242c05504637994a490b2d223c0aee4847649891c59013edde795821783"
+    },
+    "contents/spectroscopyproperties/qdpt_magnetic_properties.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:14 GMT",
+      "size": 112117,
+      "sha256": "ee86a0181406319537660e29fb42487c5bf528f0b13cb4afa60a8e112f279d25"
+    },
+    "contents/spectroscopyproperties/rocis.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:15 GMT",
+      "size": 172963,
+      "sha256": "2fa4831b663918605c61668f6bfa34ded549a8a046b7b9f043486551d00ff3af"
+    },
+    "contents/spectroscopyproperties/single_aniso.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:15 GMT",
+      "size": 141085,
+      "sha256": "8bc7fc728a2ee43da4be4fbed247cb02fcc887f5b0a7a9a043d7c3cb3111b612"
+    },
+    "contents/spectroscopyproperties/spinorbit.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:15 GMT",
+      "size": 101920,
+      "sha256": "fe6867ee32bbe219f39a05c18fc8d6168619418c4e1ae5485ee8c74e6209af9a"
+    },
+    "contents/spectroscopyproperties/steom.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:15 GMT",
+      "size": 94128,
+      "sha256": "2d1ffda8a7f4a1ecff1efda7e9919378aae13c7111e08025064c7b407a9cae52"
+    },
+    "contents/spectroscopyproperties/tddft.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:15 GMT",
+      "size": 298387,
+      "sha256": "ffc898b63a628e6c0bed927f65972bee0c4d4137ad621eb60da01a6d925df06d"
+    },
+    "contents/spectroscopyproperties/vibrations.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:15 GMT",
+      "size": 128682,
+      "sha256": "4b818a6a1bb9f0a7d0f6e42503d59878907f75a33bfcde2aae5c1776b090f126"
+    },
+    "contents/spectroscopyproperties/vpt2.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:16 GMT",
+      "size": 80619,
+      "sha256": "5bc1e67fdd9ca0bd396eb5b93244373610c4dcc43354ae1b29822e9452210da5"
+    },
+    "contents/spectroscopyproperties/xes.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:16 GMT",
+      "size": 114217,
+      "sha256": "4150de0c6848aabc27fa7532a38a4617bb4f67a407ffdaf67875e3424dfd0257"
+    },
+    "contents/structurereactivity/conicalintersections.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:16 GMT",
+      "size": 77760,
+      "sha256": "1f2602dda18ddd543ba708953e5b5f4682546967d95f4d62cee3e030d614c8f8"
+    },
+    "contents/structurereactivity/dhs.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:16 GMT",
+      "size": 80453,
+      "sha256": "2f6fb11a3c307f94663caf32aaa34f4a153670559ac7b4dc20062a0e5caf876d"
+    },
+    "contents/structurereactivity/docker.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:16 GMT",
+      "size": 120869,
+      "sha256": "36dd305452d164bd2d604c97912d151f1c0a776004d8ebf118a29b70f8a9e200"
+    },
+    "contents/structurereactivity/frequencies.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:16 GMT",
+      "size": 94037,
+      "sha256": "75ff8830868b7106371b49a124e1a32a558568663216edcb47af371344e921aa"
+    },
+    "contents/structurereactivity/goat.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:16 GMT",
+      "size": 133560,
+      "sha256": "139ece08010677d394b12234b2e79db0126b8042231014e6d7180f3198fa157c"
+    },
+    "contents/structurereactivity/index_structurereactivity.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:16 GMT",
+      "size": 83391,
+      "sha256": "e88e764be169d58216e984624196045f53b09727ded9bf426b311286b591c54f"
+    },
+    "contents/structurereactivity/irc.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:16 GMT",
+      "size": 120007,
+      "sha256": "c8aea78e0777df7c76a5353662c8f685c80f133c851e2deb4d97049ef114d984"
+    },
+    "contents/structurereactivity/mecp.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:16 GMT",
+      "size": 78725,
+      "sha256": "6247787aa7b96630f1d246386d30425ab57493f1f2d6dfb01e20baa1f7bc0fc2"
+    },
+    "contents/structurereactivity/neb.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:17 GMT",
+      "size": 170359,
+      "sha256": "bdf529709a72595945e9dc513614f2e209f255bf315e7cd491c26910462eb488"
+    },
+    "contents/structurereactivity/optimizations.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:19 GMT",
+      "size": 242339,
+      "sha256": "b33d31f24cb87f821ae8b05afe633e0ee529ef959ce774e9efa63c9850730b79"
+    },
+    "contents/structurereactivity/optimizations_TS.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:19 GMT",
+      "size": 112497,
+      "sha256": "d1eb93d0eb7831c5a8663d0dfb9b614b26dc9798eaf71ecca8bc79f21672e7fc"
+    },
+    "contents/structurereactivity/optimizations_scans.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:19 GMT",
+      "size": 78126,
+      "sha256": "b4b030f776ac871c3c29bddb207e2f930f2929e253663b58335548537e1786ba"
+    },
+    "contents/structurereactivity/solvator.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:19 GMT",
+      "size": 102187,
+      "sha256": "4e8f061a07379ff692c92c36bc49c84f261daf774024abf616fac5b814b18bcb"
+    },
+    "contents/structurereactivity/thermochemistry.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:19 GMT",
+      "size": 103563,
+      "sha256": "6516a6576c47ad076e191ddb5665ae5d831e7e120325c32951acd08b360163dc"
+    },
+    "contents/utilitiesvisualization/index_utilitiesvisualization.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:19 GMT",
+      "size": 77540,
+      "sha256": "d97b092e75f355f7174b8a90b41e0c19c3fadd51cbf50d406e7b1df9ec1f422b"
+    },
+    "contents/utilitiesvisualization/orca_2json.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:19 GMT",
+      "size": 177795,
+      "sha256": "73536b825ca48aae24c44a0572cd1054b8006600ee4de070d0b85f30df5fbad0"
+    },
+    "contents/utilitiesvisualization/plots.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:19 GMT",
+      "size": 99839,
+      "sha256": "a13a48ec13c5d4f6cc01fdd6a2a49173ffc69de4df0dca94719f139c9dd4c86e"
+    },
+    "contents/utilitiesvisualization/property_file.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:21 GMT",
+      "size": 849826,
+      "sha256": "ba79be1b4f8a6c187c1c83b020a690d45a18cdfe878c405d81cd274e90460e0f"
+    },
+    "contents/utilitiesvisualization/property_file_list.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:22 GMT",
+      "size": 832187,
+      "sha256": "debb7c6b539481fc75dd035e4a07c457b62159ba80a5d7e20ae0b74dfa282586"
+    },
+    "contents/utilitiesvisualization/utilities.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:24 GMT",
+      "size": 639072,
+      "sha256": "9fc3fa2483d49d8eaf4ac52ed969f8e4f13ebc72836262707b8e5f91fb8de0c6"
+    },
+    "contents/workflowsautomation/compound.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:24 GMT",
+      "size": 83096,
+      "sha256": "9d4fe345b3d39629d6618cad7616413069dd76485da15bc3e8679e43c03856b6"
+    },
+    "contents/workflowsautomation/compound_examples.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:25 GMT",
+      "size": 141462,
+      "sha256": "58ef2cdd064c636d3cc31ee1f083b379b2a2875e1a9caaac05b499855e2d8d37"
+    },
+    "contents/workflowsautomation/compounddetails.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:25 GMT",
+      "size": 461092,
+      "sha256": "db52096d2a4bb2a5d46f7405eb8c5dfdef39b02463189a699d63283e9e3b57ec"
+    },
+    "contents/workflowsautomation/index_workflowsautomation.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:25 GMT",
+      "size": 78971,
+      "sha256": "b7e992e12a7e513b1b370f223db0d1366800f897b7c5a41b12e9fefd57c002d2"
+    },
+    "contents/workflowsautomation/orcapythoninterface.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:27 GMT",
+      "size": 63799,
+      "sha256": "d29d9ad52bb3106e6d709a6d27ceb126374c0cf78d318bbf624eb796088a5be1"
+    },
+    "genindex.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:28 GMT",
+      "size": 128880,
+      "sha256": "3b28dab9bdd8846b49a36060bda16a578946d3a38dcef7ecee6ea41a878b8a3c"
+    },
+    "html_versions.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:27 GMT",
+      "size": 61162,
+      "sha256": "b49fbe8a58e6b4e2ace1fddf09bd209ab35b75177ce20c386ad968adf45d3cb5"
+    },
+    "index.html": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:28 GMT",
+      "size": 783994,
+      "sha256": "9e5653322f0566200e641ba7718b45c395ad47c347f47008cba0c656517e8cba"
+    },
+    "objects.inv": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:28 GMT",
+      "size": 60228,
+      "sha256": "80f61a81a4c64eb28ee95f6065df5117dc2f3ef09fc4cd52a53079840defa281"
+    },
+    "searchindex.js": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:28 GMT",
+      "size": 1127154,
+      "sha256": "960b8be6416042bfcce6a743d0d64f6f6e5030b664e7c58e50b712f41cbf7680"
+    },
+    "sitemap.xml": {
+      "etag": null,
+      "last_modified": "Wed, 09 Dec 2026 01:45:28 GMT",
+      "size": 16001,
+      "sha256": "784156ee34f2e3fd42659f4f9f39bcfe180f0ac93fde82bc5e33f210ea658e5d"
+    }
+  }
+}

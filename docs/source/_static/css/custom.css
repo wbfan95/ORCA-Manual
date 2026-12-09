@@ -1,0 +1,97 @@
+/* ORCA 7.0 Manual custom styles (Furo light & dark mode safe) */
+
+:root {
+  --orca-marker-color: #00AEC3;
+}
+
+.table > :not(caption) > * > * {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 500;
+}
+
+/* Sidebar and link hover accents */
+.sidebar-tree .current > .reference,
+.sidebar-tree .reference:hover {
+  color: var(--color-brand-primary);
+}
+
+article a:hover {
+  color: var(--color-brand-content);
+}
+
+/* List markers in main article content */
+article ul > li::marker,
+article ol > li::marker {
+  color: var(--orca-marker-color);
+}
+
+/* Feature cards (adapts automatically to Furo light & dark themes) */
+.feature-card {
+  background-color: var(--color-background-secondary);
+  color: var(--color-foreground-primary);
+  border: 1px solid var(--color-background-border);
+  border-left: 3px solid var(--color-brand-primary);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-card:hover {
+  border-color: var(--color-brand-primary);
+}
+
+.feature-card > :last-child {
+  margin-bottom: 0;
+}
+
+/* Action / download button */
+.orca-btn,
+a.orca-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.6em 1.2em;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff !important;
+  background-color: #00AEC3 !important;
+  border: 1px solid #00AEC3;
+  border-radius: 4px;
+  text-decoration: none !important;
+  transition: color 0.3s ease, border-color 0.3s ease;
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.orca-btn::before,
+a.orca-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, #008b9c, #00AEC3);
+  z-index: -1;
+  background-size: 0% 100%;
+  background-repeat: no-repeat;
+  background-position: left;
+  transition: background-size 0.35s ease-in-out;
+}
+
+.orca-btn:hover::before,
+a.orca-btn:hover::before {
+  background-size: 100% 100%;
+}
+
+.orca-btn:hover,
+a.orca-btn:hover {
+  color: #ffffff !important;
+}
